@@ -139,7 +139,7 @@ const endV=()=>{const {bad,all,ok,need}=gate(),id=ID.join(''),n=after(...ID),i=n
  return `<h2>${ok?T(`Cleared: ${all-bad.length} / ${all}`,`통과: ${all-bad.length} / ${all}`):T(`Almost: ${all-bad.length} / ${all}`,`조금만 더: ${all-bad.length} / ${all}`)}</h2>${ok?'':`<div>${T(`${need} right answers clear the day. Review the idea, then try a new problem.`,`${need}개를 맞히면 통과예요. 개념을 다시 보고 새 문제로 확인해요.`)}</div>`}${bad.length?`<div class="fix">${bad.slice(0,3).map(k=>`<div><span>${T(...ask(k).skill)}</span><button data-j="${ask(k).see}">${T('Review','개념 보기')}</button><button data-r="${k}">${T('New try','새 문제')}</button></div>`).join('')}</div>`:''}${w.length?`<div class="dim">${T('Weak spots: '+w.map(k=>ask(k).skill[0]).join(', '),'약한 곳: '+w.map(k=>ask(k).skill[1]).join(', '))}</div>`:''}<b>${T('What next?','다음은?')}</b><div class="nx">${L[o]?`<button data-lv="${o}"><b>${T(...(o==='hard'?['Detailed version of today','']:['Easy version of today','오늘 내용 쉬운 버전']).map(q=>q+(passed(id,o)?' ✓':'')))}</b></button>`:''}${i?`<a class="btn ${ok?'go':''}" href="#${n.join('')}"><b>${n[0]!==ID[0]?T(`Next course: ${C[i.course].n[0]}`,`다음 과정: ${C[i.course].n[1]}`):T(`Next: day ${i.n}`,`다음: ${i.n}일차`)}</b>${T(i.title[0],i.title[1])}</a>`:''}</div>`};
 /* a day whose lesson is not written yet */
 const soon=lost=>{const i=dayInfo(...ID),p=before(...ID),n=after(...ID);
- $('#top').innerHTML=`<a class="btn" id="toc" href="index.html">Contents 목차</a><span style="flex:1"></span>`;main.className='';
+ $('#top').innerHTML=`<a class="btn" id="toc" href="index.html">Contents</a><span style="flex:1"></span>`;main.className='';
  main.innerHTML=`<h2>${T(`Day ${i.n}: ${i.title[0]}`,`${i.n}일차: ${i.title[1]}`)}</h2><div>${T(i.w[3],i.w[4])}</div><div class="say">${lost?T('The lesson did not load. Check the internet connection, then try again.','수업을 불러오지 못했어요. 인터넷 연결을 확인하고 다시 해 보세요.'):T('This lesson is not written yet.','이 수업은 아직 만들지 않았어요.')}</div>${lost?`<button data-go="again">${T('Try again','다시 불러오기')}</button>`:''}`;
  $('#foot').innerHTML=(RET?`<button class="ret" data-go="ret">${T('Return','보던 곳')}</button>`:'')+(p?`<a class="btn" href="#${p.join('')}">${T('Day before','전날')}</a>`:'')+(n?`<a class="btn go" href="#${n.join('')}">${T('Day after','다음 날')}</a>`:'');};
 
@@ -163,7 +163,7 @@ function draw(top){
  if(!L)return soon();
  let i=at();if(i<0){S.at='home';i=0}
  const s=SCR[i],k=s.id,wait=!!Q[k]&&S.ans[k]==null,home=k==='home',ss=secs(),mine=SCR.filter(q=>q.sec===s.sec);
- $('#top').innerHTML=home||k==='end'?`<a class="btn" id="toc" href="index.html">Contents 목차</a><span style="flex:1"></span><button id="sec" class="plain" data-l="${ss[0]}">${T('Go to ▾','이동 ▾')}</button>`
+ $('#top').innerHTML=home||k==='end'?`<a class="btn" id="toc" href="index.html">Contents</a><span style="flex:1"></span><button id="sec" class="plain" data-l="${ss[0]}">${T('Go to ▾','이동 ▾')}</button>`
   :`<button id="sec" data-l="${s.sec}"><i>${ss.map(q=>{const g=SCR.filter(z=>z.sec===q),a=g.filter(z=>SCR.indexOf(z)<=i).length;return `<b><u style="width:${a/g.length*100}%"></u></b>`}).join('')}</i><span class="lbl">${T(`${SEC[s.sec][0]} ${mine.indexOf(s)+1}/${mine.length}`,`${SEC[s.sec][1]} ${mine.indexOf(s)+1}/${mine.length}`)} ▾</span></button>${L.hard?`<button id="lvl" class="${LV}" data-lv="${LV==='easy'?'hard':'easy'}">${T(...LVN[LV])}</button>`:''}`;
  main.className=home?'home':'';main.innerHTML=s.v();
  const ret=RET&&(RET.id!==ID.join('')||RET.lv!==LV||RET.at!==k);
