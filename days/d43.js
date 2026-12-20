@@ -1,0 +1,240 @@
+/* Day 43. Optimization: fence, box, closest point. Check the ends and the second derivative. */
+{
+const nd=(F,x)=>(F(x+1e-5)-F(x-1e-5))/2e-5, ap=(a,b)=>Math.abs(a-b)<=1e-4*Math.max(1,Math.abs(b)), PI=Math.PI;
+const P=e=>[e,''], o=(t,w)=>[t,w,''], s=(m,w)=>[m,w,''];
+const X=(see,skill,en,ok,sol,chk,steps,opts)=>({see,skill,en,ko:'',ok,sol,chk,steps,o:opts});
+/* best value of F on [a,b] by a fine grid: [argmax, max] or [argmin, min] */
+const best=(F,a,b,sgn=1)=>{let bx=a,bv=sgn*F(a);const g=(lo,hi)=>{for(let i=0;i<=20000;i++){const x=lo+(hi-lo)*i/20000,v=sgn*F(x);if(v>bv){bv=v;bx=x}}};g(a,b);const w=(b-a)/20000;g(Math.max(a,bx-w),Math.min(b,bx+w));return [bx,sgn*bv]};
+/* ---------- pictures ---------- */
+const svg=(h,b,alt)=>`<svg viewBox="0 0 360 ${h}" role="img" aria-label="${alt}">${b}</svg>`;
+const T=(X,Y,t,c='var(--ink)',a='middle',z=15)=>`<text x="${X}" y="${Y}" text-anchor="${a}" font-size="${z}" font-weight="700" fill="${c}">${t}</text>`;
+/* fenced rectangle: short side x, long side L */
+const rect=(x,L,lab=['x','20 − x'],k=8)=>svg(122,`<rect x="${180-L*k/2}" y="30" width="${L*k}" height="${x*k}" fill="#8fd8f2" stroke="var(--red)" stroke-width="5" stroke-dasharray="9 5"/>`+T(180,22,lab[1])+T(180-L*k/2-10,30+x*k/2+5,lab[0],'var(--ink)','end')+T(180,30+x*k/2+5,'area','#14233f'),'A fenced rectangle');
+/* sheet of cardboard with corner squares cut: side 12, cut c */
+const net=c=>{const k=9,X0=126,Y0=12,W=12*k;return svg(148,`<rect x="${X0}" y="${Y0}" width="${W}" height="${W}" fill="#8fd8f2" stroke="#14233f" stroke-width="3"/>`+[[0,0],[1,0],[0,1],[1,1]].map(([i,j])=>`<rect x="${X0+i*(W-c*k)}" y="${Y0+j*(W-c*k)}" width="${c*k}" height="${c*k}" fill="var(--soft)" stroke="var(--red)" stroke-width="2.5" stroke-dasharray="5 4"/>`).join('')+T(X0+c*k/2,Y0+c*k/2+5,'x','var(--red)')+T(X0+W/2,Y0+W+17,'12')+T(X0-8,Y0+W/2+5,'12','var(--ink)','end'),'A square sheet with corners cut');};
+const AF=x=>x*(20-x);
+const fenceLive=v=>({fig:plot({x:[0,20],y:[-10,110],h:170,xt:[5,10,15],yt:[50,100],items:[['f',AF,'red'],['v',v,'dim'],['dot',v,AF(v)]]}),read:[['Width x (m)','',r2(v)],['Length 20 − x (m)','',r2(20-v)],['Area (m²)','',r2(AF(v))]],say:['The 40 m fence fixes the sum: width plus length is 20. Slide the width and watch the area: it rises, tops out at 10 by 10, then falls.','']});
+const flatLive=v=>{const m=20-2*v;return {fig:plot({x:[0,20],y:[-10,110],h:170,xt:[5,10,15],yt:[50,100],items:[['f',AF,'red'],['seg',v-3,AF(v)-3*m,v+3,AF(v)+3*m,'blue'],['dot',v,AF(v)]]}),read:[['Slope of the tangent','',r2(m)]],say:[m>0?'The slope is positive: the area is still rising. The best width is further to the right.':m<0?'The slope is negative: the area is falling. The best width is to the left.':'The tangent is flat. This is the top of the hill: the best width.','']}};
+
+LESSON({id:'d43',min:40,
+easy:{
+goals:[['Turn a word problem into one function of one letter',''],['Find the best value where the slope is 0, then check the ends',''],['Use the second derivative to tell a top from a bottom','']],
+idea:[
+{id:'why',t:['The best value',''],b:[{say:['A farmer has 40 m of fence and wants the biggest field. A company wants the cheapest box. These are best-value problems: find a maximum or a minimum.','']},{uses:[['Fences','','Most area for the fence you have.',''],['Boxes','','Least material for the volume.',''],['AI','','Training lowers a loss: it looks for the smallest value.','']]}]},
+{id:'recipe',t:['The recipe',''],b:[{table:[['Step','Do'],['1','Draw it. Name the letters.'],['2','Write what you want to make best.'],['3','Use the limit to leave one letter.'],['4','Set the derivative to 0.'],['5','Check the ends and the bending.']]},{say:['The limit might be a fence length or a volume. It lets us replace one letter with the other.','']}]},
+{id:'fence',t:['Try the fence',''],b:[{fig:()=>rect(6,14)},{p:['40 m of fence. Width #x#, length #20 − x#, so the area is #A = x(20 − x)#.','']}]},
+{id:'slide',t:['Slide the width',''],b:[{slide:{min:1,max:19,step:1,v:4,t:['Width x (m)','']},live:fenceLive}]},
+{id:'flat',t:['The top is flat',''],b:[{pick:{v:4,o:[[4,'x = 4'],[10,'x = 10'],[16,'x = 16']]},live:flatLive},{p:['So we solve #A′ = 0#. See [[optim]].','']}]},
+{id:'ends',t:['Check the ends',''],b:[{fig:()=>plot({x:[-1.5,3.5],y:[-1,10],h:150,items:[['f',x=>x*x,'red',-1,3],['dot',0,0],['dot',3,9],['dot',-1,1]]})},{say:['#f = x^2# on #[−1, 3]#. The flat point 0 is the lowest. The highest value sits at an end, #x = 3#. Always compare the flat points with both ends. See [[endpt]].','']}]},
+{id:'one',t:['In one sentence',''],b:[{say:['Write one function of one letter, find where its slope is 0, then compare those points with the two ends.','']},{p:['Recall: the derivative of #20x − x^2# uses the [[power]] rule on each term.','']},{map:[['optim','Today.',''],['endpt','Do not skip the ends.',''],['second','Top or bottom?',''],['deriv','Slope 0 means flat.','']]}]}],
+steps:[
+{id:'fenceS',t:['The fence, line by line',''],b:[{fig:()=>rect(6,14)},{q:'P = 40, \\t{best area}?',walk:[['A = x(20 − x) = 20x − x^2','The fence is the perimeter: #2x + 2L = 40#, so #L = 20 − x#. One letter left. Domain: 0 < x < 20.',''],['\\frac{dA}{dx} = 20 − 2x','Power rule on each term. This slope is with respect to x, not time.',''],['20 − 2x = 0, x = 10','A flat tangent: the top of the hill.',''],['A(10) = 100, A″ = −2','A″ is negative: bending down, a maximum. At the ends A = 0. Best: 10 by 10, area 100 m².','']]}]},
+{id:'boxS',t:['A box from a sheet',''],b:[{fig:()=>net(2)},{q:'V = x(12 − 2x)^2, 0 ≤ x ≤ 6',walk:[['V = x(12 − 2x)^2','Cut squares of side x from a 12 by 12 sheet and fold. Base side 12 − 2x, height x. Made-up sheet.',''],['V′ = (12 − 2x)^2 + x · 2(12 − 2x)(−2)','[[product]] rule, and [[chain]] rule for the square. The inside #12 − 2x# has derivative −2.',''],['V′ = (12 − 2x)(12 − 6x)','Pull out #12 − 2x#. Zero at x = 6 and x = 2.',''],['V(0) = 0, V(2) = 128, V(6) = 0','Compare with the ends. Best: cut x = 2, volume 128 cm³.','']]}]},
+{id:'closeS',t:['The closest point',''],b:[{fig:()=>plot({x:[-1,8],y:[-1,4],h:150,items:[['f',Math.sqrt,'red',0,8],['seg',4,0,3.5,Math.sqrt(3.5),'ink',1],['dot',4,0,'(4, 0)'],['dot',3.5,Math.sqrt(3.5)]]})},{q:'y = \\sqrt{x}, (4, 0), \\t{closest}?',walk:[['D^2 = (x − 4)^2 + x','Distance squared: the root sign is gone, and D is smallest where #D^2# is smallest.',''],['\\frac{d(D^2)}{dx} = 2(x − 4) + 1','[[chain]] rule on #(x − 4)^2#, and 1 from #x#.',''],['2(x − 4) + 1 = 0, x = 3.5','Solve: #2x − 8 + 1 = 0#.',''],['D^2 = 0.25 + 3.5 = 3.75','The closest point is #(3.5, \\sqrt{3.5})#. At x = 0 the distance squared is 16, larger.','']]}]}],
+drill:[
+{q:'A = x(60 − 2x), \\t{best } x = ?',hint:P('A fence along a wall needs only three sides. Set the slope to 0.'),chk:()=>ap(best(x=>x*(60-2*x),0,30)[0],15),
+ steps:[s('\\frac{dA}{dx} = 60 − 4x','Power rule on #60x − 2x^2#.'),s('60 − 4x = 0, x = 15','A flat tangent.'),s('A(15) = 15 · 30 = 450','The ends give 0, so this is the maximum: 450 m².')],
+ help:[{say:['The area is zero at the ends and positive between, so there is a top. The top is where the slope is 0. Easier: #A = x(10 − x)#.',''],q:'A = x(10 − x)',steps:[s('\\frac{dA}{dx} = 10 − 2x','Slope of #10x − x^2#.'),s('10 − 2x = 0, x = 5','Your problem has #60 − 4x#.')],
+  ck:{ask:P('Same rule: #A = x(8 − x)#. Where is the slope 0?'),q:'x = ?',o:['4','8','2'],why:P('Right: #A′ = 8 − 2x = 0#, so x = 4. An 8 solves #A = 0#, the zeros of the area, not of its slope. A 2 divides by 4: #8 − 2x = 0# gives 4, not 2. Check: A(4) = 16, A(3) = 15, A(5) = 15. Rule: set the derivative to 0.')}}]},
+{q:'S = x^2 + (12 − x)^2, \\t{smallest } S = ?',hint:P('Two numbers add to 12. Find where the slope of the sum of squares is 0.'),chk:()=>ap(best(x=>x*x+(12-x)**2,0,12,-1)[1],72),
+ steps:[s('S = 2x^2 − 24x + 144','Expand: #(12 − x)^2 = 144 − 24x + x^2#.'),s('S′ = 4x − 24 = 0, x = 6','Power rule, then solve.'),s('S(6) = 36 + 36 = 72','S″ = 4 is positive: a bowl, so a minimum. The ends give 144, larger.')],
+ help:[{say:['A minimum is the bottom of a bowl, where the slope is 0 too. Easier: two numbers add to 4.',''],q:'S = x^2 + (4 − x)^2',steps:[s('S′ = 2x − 2(4 − x) = 4x − 8','Chain rule on the second square.'),s('x = 2, S = 8','Your problem has the sum 12.')],
+  ck:{ask:P('Two numbers add to 6. What is the smallest sum of squares?'),q:'S_{min} = ?',o:['18','36','9'],why:P('Right: x = 3 gives 9 + 9 = 18. A 36 is #6^2 + 0^2#, the value at an end, which is the largest. A 9 is only one square: both numbers count. Check: 2 and 4 give 20, bigger than 18. Rule: the best split is equal.')}}]},
+{q:'D^2 = (x − 3)^2 + (2x)^2, \\t{closest } x = ?',hint:P('Closest point on the line y = 2x to the point (3, 0). Use the distance squared.'),chk:()=>ap(best(x=>(x-3)**2+4*x*x,-3,6,-1)[0],.6),
+ steps:[s('\\frac{d(D^2)}{dx} = 2(x − 3) + 8x','Chain rule on the first term, power rule on #4x^2#.'),s('10x − 6 = 0','Collect: #2x − 6 + 8x#.'),s('x = 0.6, point (0.6, 1.2)','(D²)″ = 10 > 0, a bowl, so this is the least: D² = 5.76 + 1.44 = 7.2.')],
+ help:[{say:['The distance is smallest where its square is smallest. Easier: the line y = x and the point (5, 0).',''],q:'D^2 = (x − 5)^2 + x^2',steps:[s('2(x − 5) + 2x = 0','Slope of the distance squared.'),s('x = 2.5','Halfway: the closest point sits under the middle.')],
+  ck:{ask:P('Closest point of the line y = x to (4, 0): what is x?'),q:'x = ?',o:['2','4','1'],why:P('Right: #2(x − 4) + 2x = 0#, so x = 2. A 4 is the x of the point itself, but then y = 4 is far away. A 1 halves twice. Check: x = 2 gives D² = 4 + 4 = 8, and x = 1 gives 9 + 1 = 10. Rule: set the derivative of D² to 0.')}}]},
+{q:'f(x) = x^3 − 3x, [0, 3], \\t{largest } f = ?',hint:P('Find the flat points inside, then compare them with both ends.'),chk:()=>ap(best(x=>x**3-3*x,0,3)[1],18),
+ steps:[s('f′ = 3x^2 − 3','Power rule.'),s('3x^2 − 3 = 0, x = 1','The other root, x = −1, is outside [0, 3].'),s('f(0) = 0, f(1) = −2, f(3) = 18','Compare the flat point and both ends.'),s('largest: 18 at x = 3','The best value is at an end.')],
+ help:[{say:['Always list the flat points and both ends, then compare. Easier: #g = x^2 − 4x# on [0, 5].',''],q:'g = x^2 − 4x, [0, 5]',steps:[s('g′ = 2x − 4 = 0, x = 2','Flat point: g(2) = −4.'),s('g(0) = 0, g(5) = 5','Largest is 5, at an end.')],
+  ck:{ask:P('#h = x^2 − 2x# on [0, 4]. What is the largest value?'),q:'h_{max} = ?',o:['8','−1','0'],why:P('Right: the flat point x = 1 gives −1, the ends give 0 and 8, so 8. A −1 is only the flat point, which is the lowest here. A 0 is the left end only. Check: h(4) = 16 − 8 = 8. Rule: compare the flat points with both ends.')}}]}],
+memo:{t:['Four lines to keep',''],cards:[[['best value',''],['slope 0 inside, then check the ends','']],[['one letter',''],['use the limit to remove the other','']],[['top or bottom',''],['#f″ < 0# top, #f″ > 0# bottom','']],[['distance',''],['minimize #D^2#, no root sign','']]]},
+mix:[
+{v:[
+X('fenceS',['Fence area',''],'You have 24 m of fence for a rectangle. Which width gives the largest area?',0,'A = x(12 − x), x = 6',()=>ap(best(x=>x*(12-x),0,12)[0],6),
+ [s('A = x(12 − x)','The sum of width and length is 12.'),s('A′ = 12 − 2x = 0','Flat tangent.'),s('x = 6','A″ = −2 < 0, a top. A 6 by 6 square, area 36; the ends give 0.')],
+ [o('6 m','#A′ = 12 − 2x = 0# gives x = 6. Check: A(6) = 36, A(5) = 35, A(7) = 35.'),
+  o('12 m','You used the whole half-perimeter as the width. Then the length is 0 and the area is 0. Check: A(12) = 12 · 0 = 0. Rule: width plus length is 12, so each is less than 12.'),
+  o('24 m','You used the whole fence as the width, forgetting that four sides share it. Check: width 24 and length 0 would need 48 m. Rule: the perimeter is #2x + 2L = 24#.'),
+  o('3 m','You halved twice: 24 ÷ 8. Check: A(3) = 27, but A(6) = 36 is bigger. Rule: solve #12 − 2x = 0#, not 24 ÷ 8.')]),
+X('fenceS',['Fence along a wall',''],'A wall forms one side of a rectangle. 40 m of fence covers the other three sides. Which width x of the two short sides gives the largest area?',1,'A = x(40 − 2x), x = 10',()=>ap(best(x=>x*(40-2*x),0,20)[0],10),
+ [s('A = x(40 − 2x)','Two sides of length x, one side of 40 − 2x.'),s('A′ = 40 − 4x = 0','Flat tangent.'),s('x = 10','A″ = −4 < 0, a top. Long side 20, area 200; the ends give 0.')],
+ [o('20 m','That is where the area is 0: #x(40 − 2x) = 0#. You solved A = 0, not A′ = 0. Check: A(20) = 0. Rule: the best value is where the slope is 0.'),
+  o('10 m','#A′ = 40 − 4x = 0#. Check: A(10) = 200, A(9) = 198, A(11) = 198.'),
+  o('13.3 m','You split 40 into three equal sides. But the wall side may be longer than the others. Check: x = 13.3 gives A = 13.3 · 13.4 = 177, less than 200. Rule: write the area, then find its top.'),
+  o('40 m','You used the whole fence on one side. Check: that leaves nothing for the other sides, A = 40 · (−40), impossible. Rule: sides add up to 40, #2x + L = 40#.')])],
+help:[{say:['The area is zero at both ends and positive between, so it has a top where the slope is 0. Easier: 8 m of fence for a rectangle, #A = x(4 − x)#.',''],q:'A = x(4 − x)',steps:[s('A′ = 4 − 2x = 0','Slope of #4x − x^2#.'),s('x = 2','Your problem has other numbers.')],
+ ck:{ask:P('#A = x(6 − x)#. Which x gives the largest area?'),q:'x = ?',o:['3','6','2'],why:P('Right: #A′ = 6 − 2x = 0#, so x = 3. A 6 is where the area is 0. A 2 divides 6 by 3: the derivative has 2x, so divide by 2. Check: A(3) = 9, A(2) = 8. Rule: set A′ to 0.')}}]},
+{v:[
+X('ends',['Largest on an interval',''],'What is the largest value of #f(x) = x^2# on #[−1, 3]#?',1,'\\t{ends: f(−1) = 1, f(3) = 9}',()=>ap(best(x=>x*x,-1,3)[1],9),
+ [s('f′ = 2x = 0, x = 0','Flat point: f(0) = 0.'),s('f(−1) = 1, f(3) = 9','Both ends.'),s('largest: 9','Compare all three.')],
+ [o('0','That is the flat point, which is the lowest value here, not the highest. Check: f(3) = 9 is bigger than 0. Rule: compare the flat point with the ends.'),
+  o('9','The ends are 1 and 9, the flat point 0. The largest is 9, at x = 3.'),
+  o('1','That is the left end only. Check: the right end is f(3) = 9, bigger. Rule: check both ends.'),
+  o('3','That is the x where it happens, not the value. Check: the question asks for f, and f(3) = 9. Rule: answer with the output.')]),
+X('ends',['Largest on an interval',''],'What is the largest value of #f(x) = 12x − x^3# on #[0, 3]#?',3,'f′ = 12 − 3x² = 0, x = 2, f = 16',()=>ap(best(x=>12*x-x**3,0,3)[1],16),
+ [s('f′ = 12 − 3x^2 = 0, x = 2','Flat point inside: f(2) = 16.'),s('f(0) = 0, f(3) = 9','Both ends.'),s('largest: 16','The flat point wins this time.')],
+ [o('9','You looked only at the end x = 3. Check: f(2) = 24 − 8 = 16 is bigger. Rule: compare the flat points too.'),
+  o('0','That is the left end. Check: f(1) = 11 is already bigger. Rule: the ends are candidates, not automatic winners.'),
+  o('24','You used #12x# at x = 2 and forgot to subtract #x^3 = 8#. Check: f(2) = 24 − 8 = 16. Rule: put x in every term.'),
+  o('16','#f′ = 0# at x = 2 and #f(2) = 24 − 8 = 16#, bigger than the ends 0 and 9.')])],
+help:[{say:['List the flat points inside the interval and both ends, then pick the biggest value. Easier: #g = x^2 − 4x# on [0, 5].',''],q:'g = x^2 − 4x, [0, 5]',steps:[s('g′ = 2x − 4 = 0, x = 2','Flat point: g(2) = −4, the lowest.'),s('g(0) = 0, g(5) = 5','Largest: 5, at an end.')],
+ ck:{ask:P('#h = x^2 − 6x# on [0, 7]. What is the largest value?'),q:'h_{max} = ?',o:['7','−9','0'],why:P('Right: the flat point x = 3 gives −9, the ends give 0 and 7, so 7. A −9 is the lowest value. A 0 is the left end only: h(7) = 49 − 42 = 7 is bigger. Rule: compare the flat points with both ends.')}}]}],
+test:[
+{v:[
+X('recipe',['What to set to 0',''],'To find the best value of a function, what do you set equal to 0?',0,'\\t{the derivative}',()=>ap(nd(x=>x*(20-x),10),0),null,
+ [o('the derivative','A top or bottom has a flat tangent, and slope 0 means derivative 0. Check: A′(10) = 0 for #x(20 − x)#.'),
+  o('the function itself','That finds where the function is 0, like the zeros of the area. Check: #x(20 − x) = 0# gives x = 0 and 20, where the area is smallest. Rule: set #f′ = 0#.'),
+  o('the second derivative','That finds where bending changes, not the best value. Check: #A″ = −2# is never 0. Rule: #f′ = 0# first, #f″# later to tell top from bottom.'),
+  o('the answer','You set the best value itself to 0, but you do not know it yet. Check: the best area of #x(20 − x)# is 100, not 0. Rule: set the derivative to 0, then put that x into the function.')]),
+X('recipe',['The derivative',''],'#A(x) = x(20 − x)#. What is #A′(x)#?',2,'20 − 2x',()=>ap(nd(x=>x*(20-x),4),12),null,
+ [o('#20 − x#','You differentiated only the bracket. Check: A′(4) would be 16 but the slope at x = 4 is 12. Rule: expand first: #20x − x^2#.'),
+  o('#−2x#','You differentiated #x^2# but dropped #20x#. Check: A′(4) = −8, but A is rising at 4. Rule: every term counts.'),
+  o('#20 − 2x#','Expand to #20x − x^2#, then power rule on each. Check: A′(4) = 12.'),
+  o('#20 − 2#','You treated #x^2# as #2#. Check: that slope would never change with x. Rule: #(x^2)′ = 2x#.')])]},
+{v:[
+X('flat',['Reading a slope',''],'At the top of a smooth hill, what is the slope of the tangent?',1,'0',()=>ap(nd(x=>x*(20-x),10),0),null,
+ [o('positive','A positive slope means still rising. Check: A′(4) = 12 > 0 and the area is still rising at x = 4. At the very top it stops rising.'),
+  o('0','At the top it stops rising and has not yet started falling: flat. Check: A′(10) = 0.'),
+  o('negative','A negative slope means falling, which happens after the top. Check: A′(16) = −12.'),
+  o('1','Nothing makes it 1. Check: A′ goes from 12 at x = 4 to 0 at x = 10 to −12 at x = 16. Rule: top means slope 0.')]),
+X('flat',['Which way to go',''],'For #A = x(20 − x)#, the slope at x = 4 is 12. Is the best width to the left or right of 4?',3,'\\t{slope > 0: still rising}',()=>ap(nd(x=>x*(20-x),4),12),null,
+ [o('To the left','Positive slope means the area rises as x grows, so going left makes it worse. Check: A(3) = 51 and A(4) = 64. Rule: move the way the slope points.'),
+  o('Exactly at 4','At the best point the slope is 0, not 12. Check: A′(4) = 12 ≠ 0.'),
+  o('There is no best width','There is: the area is zero at both ends and positive between. Check: A(10) = 100.'),
+  o('To the right','Slope 12 is positive: the area is still rising. Check: A(5) = 75 > A(4) = 64, and the top is at 10.')])]},
+{v:[
+X('ends',['Ends matter',''],'What is the largest value of #f(x) = x# on #[0, 5]#?',2,'\\t{f′ = 1, never 0: an end}',()=>ap(best(x=>x,0,5)[1],5),null,
+ [o('0','That is the left end, the smallest value. Check: f(5) = 5 > 0. Rule: compare both ends.'),
+  o('1','That is the slope, not a value. Check: f′ = 1 everywhere. Rule: the question asks for f.'),
+  o('5','The slope is 1, never 0, so there is no flat point. The largest value is at the end: f(5) = 5.'),
+  o('There is none','A continuous function on a closed interval always has a largest value. Check: f(5) = 5. Rule: check the ends.')]),
+X('ends',['Ends matter',''],'What is the largest value of #g(x) = x^2 − 4x# on #[0, 5]#?',0,'g(5) = 5',()=>ap(best(x=>x*x-4*x,0,5)[1],5),null,
+ [o('5','The flat point x = 2 gives −4, the ends give 0 and 5. The largest is 5, at x = 5.'),
+  o('0','That is the left end only. Check: g(5) = 25 − 20 = 5 is bigger. Rule: check both ends.'),
+  o('−4','That is the flat point, which is the lowest here. Check: g(0) = 0 is bigger. Rule: a flat point may be a bottom.'),
+  o('2','That is the x of the flat point, not a value. Check: g(2) = −4. Rule: give the output.')])]},
+{v:[
+X('fenceS',['Largest product',''],'Two numbers add to 20. What is the largest product?',1,'x(20 − x), x = 10',()=>ap(best(x=>x*(20-x),0,20)[1],100),null,
+ [o('200','You multiplied 10 by 20: one number is not 20. Check: if x = 10 the other is 10. Rule: the numbers add to 20.'),
+  o('100','#x(20 − x)# peaks at x = 10: 10 · 10 = 100.'),
+  o('10','That is each number, not the product. Check: the product is 10 · 10 = 100. Rule: answer what is asked.'),
+  o('99','9 times 11 is close but not the maximum. Check: 10 · 10 = 100 > 99. Rule: the exact top is at the flat point.')]),
+X('closeS',['Smallest sum of squares',''],'Two numbers add to 8. What is the smallest value of the sum of their squares?',0,'x² + (8 − x)², x = 4',()=>ap(best(x=>x*x+(8-x)**2,0,8,-1)[1],32),null,
+ [o('32','#S′ = 4x − 16 = 0# gives x = 4: 16 + 16 = 32.'),
+  o('64','That is #8^2 + 0^2#, the value at an end. It is the largest, not the smallest. Check: 4 and 4 give 32. Rule: compare with the flat point.'),
+  o('4','That is each number, not the sum of squares. Check: 4² + 4² = 32. Rule: answer what is asked.'),
+  o('16','You counted one square only. Check: both numbers are squared: 16 + 16 = 32. Rule: the sum has two terms.')])]}]},
+
+hard:{
+goals:[['State when a best value is guaranteed and where it can be',''],['Explain why the slope is 0 at an inside extreme, and when the test fails',''],['Solve box, can and closest point problems, checking the ends','']],
+idea:[
+{id:'hevt',t:['The exact statement',''],easy:'ends',b:[{say:['If #f# is continuous on a closed interval #[a, b]#, it has a largest and a smallest value there. Each occurs at an end or at a critical point inside: where #f′ = 0# or #f′# does not exist.','']},{p:['Both conditions matter. #f = 1/x# on #(0, 1]# has no largest value: it grows without limit near 0, and the interval is not closed at 0.','']},{fig:()=>plot({x:[0,1.2],y:[0,8],h:110,items:[['f',x=>1/x,'red',.12,1.2],['dot',1,1,'',0],['dot',.12,1/.12,'',1]]})}]},
+{id:'hfermat',t:['Why the slope is 0',''],easy:'flat',b:[{pick:{v:3,o:[[3,['left of the top','']],[10,['at the top','']],[17,['right of the top','']]]},live:flatLive},{say:['Left of an inside top the function rises: positive slope. Right of it, it falls: negative slope. A smooth slope cannot jump over 0, so it equals 0 at the top. This is Fermat: an inside extreme has #f′ = 0#.','']}]},
+{id:'hsecond',t:['Top or bottom?',''],easy:'ends',b:[{vs:[{t:['#f″ < 0#',''],l:['\\t{bends down}','\\t{top: maximum}']},{t:['#f″ > 0#',''],l:['\\t{bends up}','\\t{bottom: minimum}']}]},{say:['If #f″ = 0# at a flat point, the test says nothing. #x^4# has a bottom at 0, #x^3# has none, and both have #f″(0) = 0#. Then look at the sign of #f′# on each side.','']},{p:['The test also says nothing about ends, where #f′# need not be 0. See [[second]].','']}]},
+{id:'htrap',t:['The traps',''],easy:'recipe',b:[{parts:[['1','Forgetting the ends: the best value may sit there.',''],['2','Forgetting the domain: a flat point outside the allowed range does not count.',''],['3','Leaving two letters: use the limit to remove one before differentiating.',''],['4','Answering with x when asked for the value, or the other way round.','']]}]}],
+steps:[
+{id:'hbox',t:['Least material',''],easy:'boxS',b:[{q:'x^2h = 32, S = x^2 + 4xh, \\t{least } S',walk:[['S = x^2 + 4xh, h = \\frac{32}{x^2}','An open box with a square base: base #x^2#, four sides #4xh#. The volume 32 removes #h#.',''],['S = x^2 + \\frac{128}{x}','Substitute: #4x · 32/x^2 = 128/x#. One letter, domain x > 0.',''],['S′ = 2x − \\frac{128}{x^2} = 0','Power rule: #(128x^{−1})′ = −128x^{−2}#. See [[power]].',''],['x^3 = 64, x = 4, h = 2','S″ = 2 + 256/x³ > 0: a bottom. S(4) = 16 + 32 = 48. The ends x → 0 and ∞ make S huge.','']]}]},
+{id:'hcan',t:['The can',''],easy:'boxS',b:[{q:'V = πr^2h = 54π, S = 2πr^2 + 2πrh',walk:[['h = \\frac{54}{r^2}','Volume fixes the height: #πr^2h = 54π#.',''],['S = 2πr^2 + \\frac{108π}{r}','Substitute: #2πr · 54/r^2 = 108π/r#.',''],['S′ = 4πr − \\frac{108π}{r^2} = 0','Power rule on each term.',''],['r^3 = 27, r = 3, h = 6','Then h = 54/9 = 6 = 2r: the best can is as tall as it is wide. S″ > 0, a bottom.','']]}]},
+{id:'hdist',t:['A trap with distance',''],easy:'closeS',b:[{fig:()=>plot({x:[-2,2],y:[-.5,3],h:120,items:[['f',x=>x*x,'red'],['dot',0,1,'(0, 1)'],['dot',Math.SQRT1_2,.5],['dot',-Math.SQRT1_2,.5]]})},{q:'y = x^2, (0, 1), \\t{closest}?',walk:[['D^2 = x^2 + (x^2 − 1)^2 = x^4 − x^2 + 1','Distance squared from (0, 1) to a point on the curve.',''],['\\frac{d(D^2)}{dx} = 4x^3 − 2x = 2x(2x^2 − 1)','Power rule on each term, then factor.',''],['x = 0 \\t{ or } x = ±\\frac{1}{\\sqrt{2}}','Three flat points.',''],['D^2(0) = 1, D^2(±0.707) = 0.75','The two outer points are closest. The flat point x = 0 is a local maximum of the distance.','']]}]}],
+drill:[
+{ask:P('A rectangular plot of 800 m² borders a river and needs fence on three sides. Least fence?'),q:'xy = 800, F = x + 2y, \\t{least } F',hint:P('The river side needs no fence: F counts x once and y twice. Remove y with the area.'),chk:()=>ap(best(x=>x+1600/x,1,200,-1)[0],40),
+ steps:[s('y = \\frac{800}{x}','The area fixes y.'),s('F = x + \\frac{1600}{x}','#2y = 1600/x#.'),s('F′ = 1 − \\frac{1600}{x^2} = 0','Power rule on #1600x^{−1}#.'),s('x = 40, y = 20, F = 80','A bottom: F″ = 3200/x³ > 0.')],
+ help:[{say:['When two letters appear, the limit gives one in terms of the other. Easier: area 9, fence #F = x + y# on two sides.',''],q:'xy = 9, F = x + y',steps:[s('F = x + \\frac{9}{x}','y = 9/x.'),s('F′ = 1 − 9/x² = 0, x = 3','Your problem has 1600.')],
+  ck:{ask:P('#xy = 16#, #F = x + y#. Which x gives the least F?'),q:'x = ?',o:['4','16','8'],why:P('Right: #F′ = 1 − 16/x^2 = 0#, so x = 4. A 16 skips the square root of #x^2 = 16#. An 8 halves 16 instead of rooting it. Check: F(4) = 8, F(8) = 10. Rule: solve #x^2 = 16#.')}}]},
+{ask:P('The flat point may be outside the allowed range.'),q:'P(x) = −x^2 + 10x, [0, 3], \\t{largest } P = ?',hint:P('Find the flat point, then ask if it is inside [0, 3].'),chk:()=>ap(best(x=>-x*x+10*x,0,3)[1],21),
+ steps:[s('P′ = −2x + 10 = 0, x = 5','The flat point.'),s('5 is outside [0, 3]','It is not allowed, so it does not count.'),s('P(0) = 0, P(3) = 21','Compare the ends: P is still rising at 3.'),s('largest: 21 at x = 3','The best value is at the end.')],
+ help:[{say:['A flat point outside the allowed range cannot be used. The function then only rises or only falls on the interval, so the best value is at an end. Easier: #g = −x^2 + 6x# on [0, 2].',''],q:'g = −x^2 + 6x, [0, 2]',steps:[s('g′ = −2x + 6 = 0, x = 3','Outside [0, 2].'),s('g(2) = 8','At the end.')],
+  ck:{ask:P('#h = −x^2 + 8x# on [0, 3]. What is the largest value?'),q:'h_{max} = ?',o:['15','16','0'],why:P('Right: the flat point x = 4 is outside, so h(3) = −9 + 24 = 15. A 16 is h(4), but x = 4 is not allowed. A 0 is the left end, but h is rising. Check: h(3) = 15 > h(2) = 12. Rule: only points in the interval count.')}}]},
+{ask:P('A flat point where f″ = 0.'),q:'f(x) = x^4 − 4x^3, [−1, 4], \\t{largest } f = ?',hint:P('f′ = 4x²(x − 3). Check the flat points and both ends.'),chk:()=>ap(best(x=>x**4-4*x**3,-1,4)[1],5),
+ steps:[s('f′ = 4x^3 − 12x^2 = 4x^2(x − 3)','Power rule, then factor.'),s('x = 0 \\t{ or } x = 3','Two flat points. At 0, f′ does not change sign: no top and no bottom.'),s('f(−1) = 5, f(0) = 0, f(3) = −27, f(4) = 0','Compare every candidate.'),s('largest: 5 at x = −1','The end wins. The smallest is −27 at x = 3.')],
+ help:[{say:['Check the ends and every flat point. A flat point need not be an extreme. Easier: #g = x^3# on [−1, 2].',''],q:'g = x^3, [−1, 2]',steps:[s('g′ = 3x^2 = 0, x = 0','Flat, but g keeps rising.'),s('g(−1) = −1, g(2) = 8','Largest 8, smallest −1, both at ends.')],
+  ck:{ask:P('#k = x^3# on [−2, 1]. What is the smallest value?'),q:'k_{min} = ?',o:['−8','0','1'],why:P('Right: the flat point x = 0 is not an extreme, so the ends decide: k(−2) = −8. A 0 is the flat point value, but the function passes through it. A 1 is the right end, the largest. Check: k(−1) = −1 > −8. Rule: compare the ends.')}}]}],
+teach:[
+['Why must I check the ends?','','The largest or smallest value is at a place where the slope is 0, or at an end of the interval. A hill can climb right up to the edge, so the edge may beat every flat point. Example: x² − 4x on [0, 5] has its flat point at 2 with value −4, but the end x = 5 gives 5. Trap: giving the flat point as the answer.',''],
+['Why is the slope 0 at a top?','','At an inside top the function rises on the left, so its slope is positive there, and falls on the right, so its slope is negative. A smooth slope cannot jump over 0, so it is 0 at the top itself. Example: A = x(20 − x) has slope 12 at x = 4, 0 at x = 10, −12 at x = 16. Trap: assuming every flat point is a top or bottom: x³ at 0 is not.',''],
+['Why can I minimize D² instead of D?','','The square root is an increasing function: if D² gets smaller, D gets smaller, and they are smallest at the same x. D² has no root sign, so it is easier to differentiate. Example: for y = √x and (4, 0), D² = (x − 4)² + x, derivative 2(x − 4) + 1. Trap: forgetting to take the root if you want the distance itself.',''],
+['What does the second derivative test do, and when does it fail?','','At a flat point, f″ > 0 means the curve bends up like a bowl, so a minimum; f″ < 0 means a hilltop, so a maximum. It fails when f″ = 0: then you must look at the sign of f′ on each side. Example: x⁴ has f″(0) = 0 but a minimum, x³ has f″(0) = 0 and none. Trap: using it at an end.',''],
+['Why must the interval be closed and the function continuous?','','If the interval is open at an end, the function may head towards a best value it never reaches; if the function jumps or blows up, it may have no largest value. Example: 1/x on (0, 1] grows without limit near 0, so there is no maximum. On a closed interval with a continuous function, the best values exist, so searching is safe.','']],
+mix:[
+{v:[
+X('hbox',['Least material, open box',''],'An open box with a square base must hold 32 cm³. Which base side uses the least material?',0,'x³ = 64',()=>ap(best(x=>x*x+128/x,.5,20,-1)[0],4),
+ [s('S = x^2 + \\frac{128}{x}','Substitute #h = 32/x^2#.'),s('S′ = 2x − \\frac{128}{x^2} = 0','Flat tangent.'),s('x^3 = 64, x = 4','Cube root of 64.')],
+ [o('4 cm','#2x = 128/x^2# gives #x^3 = 64#, x = 4. Check: S(4) = 48, S(3) = 51.7, S(5) = 50.6.'),
+  o('2 cm','That is the height #h = 32/16 = 2#, not the base side. Check: x = 2 would make S = 4 + 64 = 68, much more. Rule: answer for the letter asked.'),
+  o('8 cm','You took the square root of 64 instead of the cube root. Check: S(8) = 64 + 16 = 80, far more than 48. Rule: #x^3 = 64# needs the cube root.'),
+  o('3.17 cm','You wrote the sides as #2xh# instead of #4xh#, so #S = x^2 + 64/x# and #x^3 = 32#. An open box has four sides. Check: S(3.17) = 10.0 + 40.4 = 50.4, more than S(4) = 48. Rule: four sides, #4xh = 128/x#.')]),
+X('hbox',['Least material, closed box',''],'A closed box with a square base must hold 1000 cm³. Which base side uses the least material?',1,'S = 2x² + 4000/x',()=>ap(best(x=>2*x*x+4000/x,1,50,-1)[0],10),
+ [s('S = 2x^2 + \\frac{4000}{x}','Two squares plus four sides: #4x · 1000/x^2#.'),s('S′ = 4x − \\frac{4000}{x^2} = 0','Flat tangent.'),s('x^3 = 1000, x = 10','A cube.')],
+ [o('12.6 cm','You used the open-top formula #S = x^2 + 4000/x#, which gives #x^3 = 2000#. This box has a lid, so #2x^2# differentiates to #4x#. Check: S(12.6) = 317 + 317 = 634 > 600. Rule: count the top.'),
+  o('10 cm','#4x = 4000/x^2# gives #x^3 = 1000#, x = 10. Check: S(10) = 200 + 400 = 600; S(9) = 162 + 444 = 606.'),
+  o('15.9 cm','You forgot the 4 on the left: #x = 4000/x^2# gives #x^3 = 4000#. But #(2x^2)′ = 4x#. Check: S(15.9) = 505 + 252 = 757 > 600. Rule: differentiate the square term fully.'),
+  o('31.6 cm','You took the square root of 1000, but #x^3 = 1000# needs the cube root. Check: S(31.6) = 1997 + 127 is huge. Rule: cube root.')])],
+help:[{say:['Use the volume to remove the height, then differentiate the material. Easier: open box, volume 4, base side x: #S = x^2 + 16/x#.',''],q:'S = x^2 + \\frac{16}{x}',steps:[s('S′ = 2x − \\frac{16}{x^2} = 0','Power rule.'),s('x^3 = 8, x = 2','Cube root. Your problem has other numbers.')],
+ ck:{ask:P('#S = x^2 + 54/x#. Which x gives the least S?'),q:'x = ?',o:['3','27','6'],why:P('Right: #2x = 54/x^2#, so #x^3 = 27#, x = 3. A 27 forgets the cube root. A 6 has no source: #x^3 = 27# gives 3, not 6. Check: S(3) = 27, S(6) = 45. Rule: cube root of #x^3 = 27#.')}}]},
+{v:[
+X('hcan',['The can',''],'A can must hold 54π cm³. Which radius uses the least metal (top, bottom and side)?',2,'r³ = 27',()=>ap(best(r=>2*PI*r*r+108*PI/r,.5,20,-1)[0],3),
+ [s('S = 2πr^2 + \\frac{108π}{r}','Height from the volume.'),s('4πr = \\frac{108π}{r^2}','Flat tangent.'),s('r^3 = 27, r = 3','Then h = 6.')],
+ [o('2.38 cm','You differentiated #2πr^2# as #8πr#, so #r^3 = 13.5#. Check: S(2.38) = 11.3π + 45.4π = 56.7π, above S(3) = 54π. Rule: #(2πr^2)′ = 4πr#, so #r^3 = 27#.'),
+  o('6 cm','That is the height #h = 54/9 = 6#, not the radius. Check: r = 6 gives S = 72π + 18π = 90π, far more. Rule: answer for the letter asked.'),
+  o('3 cm','#4πr^3 = 108π# gives #r^3 = 27#, r = 3. Check: S(3) = 18π + 36π = 54π; S(2) = 8π + 54π = 62π.'),
+  o('27 cm','You stopped at #r^3 = 27# without taking the cube root. Check: r = 27 gives S = 1458π + 4π, far above S(3) = 54π. Rule: #r^3 = 27# means r = 3.')]),
+X('hcan',['Fence by a river',''],'A rectangular field of 800 m² borders a river; fence is needed on three sides. Which length x of the side parallel to the river gives the least fence?',2,'F = x + 1600/x',()=>ap(best(x=>x+1600/x,1,200,-1)[0],40),
+ [s('F = x + \\frac{1600}{x}','The two other sides are y = 800/x each.'),s('F′ = 1 − \\frac{1600}{x^2} = 0','Flat tangent.'),s('x = 40','Square root of 1600.')],
+ [o('28.3 m','You counted the side y once: #F = x + 800/x#, giving #x^2 = 800#. But two sides need fence: #2y = 1600/x#. Check: F(28.3) = 84.9 > 80. Rule: count every fenced side.'),
+  o('20 m','That is the other side, y = 800/40 = 20. Check: x = 20 gives F = 20 + 80 = 100. Rule: answer for the letter asked.'),
+  o('40 m','#x^2 = 1600#, x = 40. Check: F(40) = 80, F(30) = 83.3, F(50) = 82.'),
+  o('1600 m','You stopped at #x^2 = 1600#. Check: a 1600 m side would need 1600 m of fence. Rule: take the square root.')])],
+help:[{say:['Fixed volume or area gives one letter in terms of another, then you differentiate. Easier: #S = x^2 + 16/x# has its least value where #2x = 16/x^2#.',''],q:'2x = \\frac{16}{x^2}',steps:[s('x^3 = 8, x = 2','Cube root.')],
+ ck:{ask:P('#2x = 250/x^2#. What is x?'),q:'x = ?',o:['5','125','50'],why:P('Right: #x^3 = 125#, x = 5. A 125 forgets the cube root. A 50 is 250 ÷ 5: you divided instead of taking a cube root. Check: 2 · 5 = 10 and 250/25 = 10. Rule: cube root of 125.')}}]},
+{v:[
+X('hdist',['Closest to (0, 1)',''],'For points on #y = x^2#, what is the smallest value of #D^2#, the squared distance to #(0, 1)#?',1,'\\t{x⁴ − x² + 1, min 0.75}',()=>ap(best(x=>x*x+(x*x-1)**2,-2,2,-1)[1],.75),
+ [s('D^2 = x^4 − x^2 + 1','Distance squared.'),s('4x^3 − 2x = 0, x = ±0.707','Flat points.'),s('D^2 = 0.25 − 0.5 + 1 = 0.75','Smaller than D²(0) = 1.')],
+ [o('1','That is #D^2# at the flat point x = 0, which is a local maximum of the distance. Check: x = 0.5 gives 0.0625 − 0.25 + 1 = 0.8125 < 1. Rule: compare all flat points.'),
+  o('0.75','At #x = ±1/\\sqrt{2}#: #0.25 − 0.5 + 1 = 0.75#. Check: x = 0 gives 1, x = 1 gives 1, both bigger.'),
+  o('0.5','You gave y = 0.5, the height of the closest point, not D². Check: D² = x² + (y − 1)² = 0.5 + 0.25 = 0.75. Rule: answer what is asked.'),
+  o('0.866','That is the distance #D = \\sqrt{0.75}#, not its square. Check: the question asks for #D^2#. Rule: read the quantity.')]),
+X('hdist',['Closest to (3, 0)',''],'For points on #y = \\sqrt{x}#, what is the smallest squared distance to #(3, 0)#?',3,'(x − 3)² + x, x = 2.5',()=>ap(best(x=>(x-3)**2+x,0,9,-1)[1],2.75),
+ [s('D^2 = (x − 3)^2 + x','Distance squared.'),s('2(x − 3) + 1 = 0, x = 2.5','Flat tangent.'),s('D^2 = 0.25 + 2.5 = 2.75','Compare with the end x = 0: 9.')],
+ [o('0','You kept only the horizontal gap #(x − 3)^2#, zero at x = 3. But the point on the curve there is #(3, \\sqrt{3})#, not (3, 0). Check: D²(3) = 3. Rule: include the vertical gap, the #+ x# term.'),
+  o('2.5','That is the x of the closest point, not D². Check: D² = 0.25 + 2.5. Rule: answer what is asked.'),
+  o('9','That is the end x = 0, the largest distance squared. Check: x = 2.5 gives 2.75. Rule: compare the ends with the flat point.'),
+  o('2.75','#D^2(2.5) = 0.25 + 2.5 = 2.75#. Check: x = 3 gives 3, x = 2 gives 3, x = 0 gives 9.')])],
+help:[{say:['Write D² from the two gaps, differentiate, find the flat points, then compare. Easier: points on #y = x# and the point (4, 0): #D^2 = (x − 4)^2 + x^2#.',''],q:'D^2 = (x − 4)^2 + x^2',steps:[s('2(x − 4) + 2x = 0, x = 2','Flat tangent.'),s('D^2 = 4 + 4 = 8','Your problem has other curves.')],
+ ck:{ask:P('Points on #y = x# and the point (6, 0): what is the smallest #D^2#?'),q:'D^2_{min} = ?',o:['18','36','3'],why:P('Right: #2(x − 6) + 2x = 0#, x = 3, D² = 9 + 9 = 18. A 36 is D² at x = 0, an end. A 3 is the x of the closest point. Check: x = 4 gives 4 + 16 = 20. Rule: put x back into D².')}}]}],
+test:[
+{v:[
+X('hevt',['Why no maximum',''],'#f(x) = 1/x# on #(0, 1]# has no largest value. Which condition of the theorem fails?',2,'\\t{closed interval at 0}',()=>ap(1/.001,1000),null,
+ [o('f is not continuous inside','It is continuous on (0, 1]. The trouble is the missing end 0. Check: f is smooth at x = 0.5.'),
+  o('f has no flat point','Not the issue: a closed interval would still give an end. Check: on [0.1, 1] the largest is f(0.1) = 10. Rule: the problem is the interval.'),
+  o('The interval is not closed at 0','The values grow without limit as x → 0, but 0 is not allowed. Check: f(0.1) = 10, f(0.01) = 100, no top.'),
+  o('f is not differentiable','It is differentiable on (0, 1]. Check: f′ = −1/x². Rule: the theorem needs continuity and a closed interval, not differentiability.')]),
+X('hevt',['Does a best value exist?',''],'On which interval is a largest value of #f(x) = x^2# guaranteed by the theorem?',1,'[−2, 3]',()=>ap(best(x=>x*x,-2,3)[1],9),null,
+ [o('#(−2, 3)#','Open at both ends: the values near 3 approach 9 but 3 is not allowed, so no largest. Check: f(2.9) = 8.41, f(2.99) = 8.94, never 9. Rule: closed interval.'),
+  o('#[−2, 3]#','Closed and f is continuous: a largest value exists, here 9 at x = 3.'),
+  o('#(−∞, ∞)#','The values grow without limit: no largest. Check: f(10) = 100, f(100) = 10000. Rule: bounded closed interval.'),
+  o('#(0, 3]#','Fine at 3 but open at 0; for #x^2# the largest is at 3 anyway, though the theorem does not promise it. Check: for 1/x on (0, 3] it fails. Rule: use the closed interval.')])]},
+{v:[
+X('hsecond',['Second derivative test',''],'#f(x) = x^3 − 3x#, #f′(1) = 0#, #f″(1) = 6#. What does that say at x = 1?',0,'\\t{f″ > 0: bottom}',()=>ap(nd(x=>3*x*x-3,1),6)&&ap(nd(x=>x**3-3*x,1),0),null,
+ [o('A local minimum','#f″ > 0# means the curve bends up like a bowl. Check: f(1) = −2, f(0.9) = −1.97, f(1.1) = −1.97.'),
+  o('A local maximum','That needs #f″ < 0#. Check: f(1) = −2 is lower than both sides: f(0.9) = −1.97. Rule: positive bending, bottom.'),
+  o('Nothing: the test fails','It fails only when #f″ = 0#. Here #f″ = 6#. Rule: #f″ ≠ 0# decides.'),
+  o('An end','x = 1 is a flat point inside; ends are the borders of the interval. Check: f′(1) = 0. Rule: a flat point is not an end.')]),
+X('hsecond',['When the test fails',''],'#f(x) = x^4#. At x = 0, #f′ = 0# and #f″ = 0#. What can you say?',3,'\\t{f″ = 0: look at f′ on each side}',()=>ap(0**4,0),null,
+ [o('It is a maximum','The curve rises on both sides: f(±0.1) = 0.0001 > 0. Rule: a maximum has values below it nearby.'),
+  o('It is neither a maximum nor a minimum','That is true for x³, not x⁴. Check: f(−0.1) = 0.0001 and f(0.1) = 0.0001, both above f(0) = 0.'),
+  o('The test shows a minimum','The test needs #f″ > 0#. Here #f″ = 0#, so it shows nothing. Rule: use another way.'),
+  o('The test fails: look at f′ on each side','f′ = 4x³ is negative left of 0 and positive right: a minimum, found by the sign of f′.')])]},
+{v:[
+X('htrap',['Outside the interval',''],'#P(x) = −x^2 + 10x# on #[0, 3]#: P′ = 0 at x = 5. What is the largest value of P?',3,'P(3) = 21',()=>ap(best(x=>-x*x+10*x,0,3)[1],21),null,
+ [o('25','That is P(5), but x = 5 is outside [0, 3]. Check: P(3) = 21. Rule: only points in the interval count.'),
+  o('0','That is the left end. P is rising: P(1) = 9 already. Rule: compare both ends.'),
+  o('5','That is the x of the flat point, outside the interval, and not a value. Rule: the flat point must be inside, and the answer is a value.'),
+  o('21','5 is outside, so the ends decide: P(0) = 0 and P(3) = −9 + 30 = 21.')]),
+X('htrap',['Which candidate wins',''],'What is the largest value of #f(x) = x^3 − 3x# on #[−1, 3]#?',0,'f(3) = 18',()=>ap(best(x=>x**3-3*x,-1,3)[1],18),null,
+ [o('18','Flat points x = −1, 1: f = 2, −2. Ends: f(−1) = 2, f(3) = 18. Largest 18.'),
+  o('2','That is f(−1), a flat point and end, but f(3) = 27 − 9 = 18 is bigger. Rule: check the other end.'),
+  o('−2','That is the flat point x = 1, which is a minimum. Check: f(3) = 18. Rule: compare all candidates.'),
+  o('0','That is f(0), a plain point with no reason to be best. Check: f(3) = 18. Rule: only flat points and ends are candidates.')])]}]}
+});
+}
