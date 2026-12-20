@@ -33,12 +33,12 @@ const m=s=>`<span class="m">${s}</span>`;
 const mx=s=>m(/<\/?(i|sup|sub|span|b)\b[^<]*>|&\w+;/.test(s)?s:M(s));
 /* also turns a bare e^x in plain text into a power, where # marks cannot be used (inside a sentence in quotes) */
 const fmt=(s,k=0)=>String(s).replace(/#([^#]+)#|([\w)])\^(?:\{([^{}]+)\}|\(([^()]+)\)|([−-]?(?:[\w.]*\w|□)))/g,(_,q,b,u,v,w)=>q?mx(q):`${b}<sup>${u||v||w}</sup>`).replace(/\[\[(\w+)(?:\|([^\]]+))?\]\]( rule\b)?/g,(_,id,l,r='')=>{if(!CON[id])throw Error('no concept '+id);return (l?K(id,l):KN(id,k))+(/rule$/.test(l||CON[id].n[0])?'':r)}).replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>');
-const T=(e,k)=>`<span class="en" lang="en">${fmt(e)}</span><span class="ko">${fmt(k,1)}</span>`;
+const T=e=>`<span class="en" lang="en">${fmt(e)}</span>`; /* English only (2026-12-21); Korean data is ignored */
 const tt=q=>Array.isArray(q)?T(...q):fmt(q);
 const x='<i>x</i>',h='<i>h</i>',f='<i>f</i>',a='<i>a</i>';
 const neg=n=>n<0?'−'+(-n):''+n;
 const r2=(n,d=2)=>neg(+(+n).toFixed(d));
-const word=(e,k)=>e+' '+k;
+const word=e=>e;
 const tx=(X,Y,t,o='')=>`<text x="${X}" y="${Y}" text-anchor="middle" font-size="17" font-weight="700" fill="var(--ink)" ${o}>${t}</text>`;
 
 /* ---------- pictures ---------- */
@@ -69,7 +69,7 @@ const flow=(q,alt='Machines in a row 이어진 기계')=>{const n=q.length,w=360
 /* ---------- lesson state ---------- */
 let L=null,LV='easy',ID=['d',1],S={},SCR=[],Q={},HELP={},main,zOpen=null,RET=store.get('ret',null);
 const SEC={idea:['Idea','개념'],steps:['Steps','예제'],drill:['Practice','연습'],mix:['Mixed','종합'],test:['Test','시험'],level:['Level','수준']};
-const LVN={easy:['Easy','쉬움'],hard:['Hard','어려움']};
+const LVN={easy:['Easy','쉬움'],hard:['Detailed','']};
 const key=(lv=LV)=>ID.join('')+'-'+lv;
 const save=()=>{store.set('s-'+key(),S);if(L.hard)store.set('level',LV);store.set('ret',RET)};
 const passed=(id,lv)=>store.get('pass-'+id+'-'+lv,0);
@@ -131,12 +131,12 @@ const block=(b,s)=>{
  throw Error('unknown block in '+s.id)};
 const memo=({t,cards})=>{const D=n=>{const d=new Date();d.setDate(d.getDate()+n);return `${d.getMonth()+1}/${d.getDate()}`};return `<h2>${T(...t)}</h2><div class="dim">${T('Say the meaning out loud, then flip.','뜻을 말해 본 뒤 카드를 뒤집으세요.')}</div><div class="two">${cards.map(([q,r],i)=>`<button class="card ${S.open['c'+i]?'f':''}" data-t="c${i}">${S.open['c'+i]?`<span>${tt(r)}</span>`:`<b style="font-size:18px">${tt(q)}</b>`}</button>`).join('')}</div><b>${T('Review days','다시 꺼내 볼 날')}</b><div class="dates">${[1,3,7,14].map(n=>`<span><b>${D(n)}</b>${T(n===1?'1 day later':n+' days later',n+'일 뒤')}</span>`).join('')}</div>`};
 const teach=list=>`<h2>${T('Explain it to a friend','친구에게 설명하기')}</h2><div class="dim">${T('Answer out loud first. Then tap to compare.','먼저 소리 내어 답해요. 그다음 눌러서 비교해요.')}</div>${list.map(([e,k,p,q],i)=>`<div class="ln ${S.tq===i?'now':''}"><button data-s="tq:${S.tq===i?-1:i}"><b>${T(e,k)}</b></button>${S.tq===i?`<span class="t">${T(p,q)}</span>`:''}</div>`).join('')}`;
-const lvCards=()=>`<div class="two lvs">${['easy','hard'].filter(l=>L[l]).map(l=>`<button data-lv="${l}" class="${l===LV?'on':''}" aria-pressed="${l===LV}"><b>${T(...LVN[l].map(q=>q+(passed(ID.join(''),l)?' ✓':'')))}</b>${l==='easy'?T('From zero, with pictures','처음부터, 그림으로'):T('Enough to teach a friend','친구를 가르칠 만큼')}</button>`).join('')}</div>`;
+const lvCards=()=>`<div class="two lvs">${['easy','hard'].filter(l=>L[l]).map(l=>`<button data-lv="${l}" class="${l===LV?'on':''}" aria-pressed="${l===LV}"><b>${T(...LVN[l].map(q=>q+(passed(ID.join(''),l)?' ✓':'')))}</b>${l==='easy'?T('Beginner: from zero, with pictures'):T('Every reason, so you can explain it to others')}</button>`).join('')}</div>`;
 const homeV=()=>{const i=dayInfo(...ID);return `<div class="ht"><div class="dim">${T(`${C[i.course].n[0]}, day ${i.n}, about ${L.min||40} minutes`,`${C[i.course].n[1]} ${i.n}일차, 약 ${L.min||40}분`)}</div><h1>${T(i.title[0],i.title[1])}</h1><b>${T('After this you can','끝나면 할 수 있어요')}</b><ol>${L[LV].goals.map(g=>`<li>${T(...g)}</li>`).join('')}</ol>${L.hard?lvCards():''}</div>`};
 /* mastery gate: mixed problems and test together, one mistake allowed (docs/requirements.md) */
 const gate=()=>{const bad=[...missed('m'),...missed('q')],all=Object.keys(Q).filter(k=>'mq'.includes(k[0])).length,miss=1;return {bad,all,ok:bad.length<=miss,need:all-miss}};
 const endV=()=>{const {bad,all,ok,need}=gate(),id=ID.join(''),n=after(...ID),i=n&&dayInfo(...n),o=LV==='easy'?'hard':'easy',w=missed('d');if(ok)store.set('pass-'+key(),1);
- return `<h2>${ok?T(`Cleared: ${all-bad.length} / ${all}`,`통과: ${all-bad.length} / ${all}`):T(`Almost: ${all-bad.length} / ${all}`,`조금만 더: ${all-bad.length} / ${all}`)}</h2>${ok?'':`<div>${T(`${need} right answers clear the day. Review the idea, then try a new problem.`,`${need}개를 맞히면 통과예요. 개념을 다시 보고 새 문제로 확인해요.`)}</div>`}${bad.length?`<div class="fix">${bad.slice(0,3).map(k=>`<div><span>${T(...ask(k).skill)}</span><button data-j="${ask(k).see}">${T('Review','개념 보기')}</button><button data-r="${k}">${T('New try','새 문제')}</button></div>`).join('')}</div>`:''}${w.length?`<div class="dim">${T('Weak spots: '+w.map(k=>ask(k).skill[0]).join(', '),'약한 곳: '+w.map(k=>ask(k).skill[1]).join(', '))}</div>`:''}<b>${T('What next?','다음은?')}</b><div class="nx">${L[o]?`<button data-lv="${o}"><b>${T(...(o==='hard'?['Hard version of today','오늘 내용 어려운 버전']:['Easy version of today','오늘 내용 쉬운 버전']).map(q=>q+(passed(id,o)?' ✓':'')))}</b></button>`:''}${i?`<a class="btn ${ok?'go':''}" href="#${n.join('')}"><b>${n[0]!==ID[0]?T(`Next course: ${C[i.course].n[0]}`,`다음 과정: ${C[i.course].n[1]}`):T(`Next: day ${i.n}`,`다음: ${i.n}일차`)}</b>${T(i.title[0],i.title[1])}</a>`:''}</div>`};
+ return `<h2>${ok?T(`Cleared: ${all-bad.length} / ${all}`,`통과: ${all-bad.length} / ${all}`):T(`Almost: ${all-bad.length} / ${all}`,`조금만 더: ${all-bad.length} / ${all}`)}</h2>${ok?'':`<div>${T(`${need} right answers clear the day. Review the idea, then try a new problem.`,`${need}개를 맞히면 통과예요. 개념을 다시 보고 새 문제로 확인해요.`)}</div>`}${bad.length?`<div class="fix">${bad.slice(0,3).map(k=>`<div><span>${T(...ask(k).skill)}</span><button data-j="${ask(k).see}">${T('Review','개념 보기')}</button><button data-r="${k}">${T('New try','새 문제')}</button></div>`).join('')}</div>`:''}${w.length?`<div class="dim">${T('Weak spots: '+w.map(k=>ask(k).skill[0]).join(', '),'약한 곳: '+w.map(k=>ask(k).skill[1]).join(', '))}</div>`:''}<b>${T('What next?','다음은?')}</b><div class="nx">${L[o]?`<button data-lv="${o}"><b>${T(...(o==='hard'?['Detailed version of today','']:['Easy version of today','오늘 내용 쉬운 버전']).map(q=>q+(passed(id,o)?' ✓':'')))}</b></button>`:''}${i?`<a class="btn ${ok?'go':''}" href="#${n.join('')}"><b>${n[0]!==ID[0]?T(`Next course: ${C[i.course].n[0]}`,`다음 과정: ${C[i.course].n[1]}`):T(`Next: day ${i.n}`,`다음: ${i.n}일차`)}</b>${T(i.title[0],i.title[1])}</a>`:''}</div>`};
 /* a day whose lesson is not written yet */
 const soon=lost=>{const i=dayInfo(...ID),p=before(...ID),n=after(...ID);
  $('#top').innerHTML=`<a class="btn" id="toc" href="index.html">Contents 목차</a><span style="flex:1"></span>`;main.className='';
