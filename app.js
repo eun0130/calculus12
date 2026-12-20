@@ -1,7 +1,6 @@
 /* Lesson engine. Screens are data (see docs/design.md); this file turns them into pages, checks answers and moves around. */
 const $=s=>document.querySelector(s);
 const store={get(k,d){try{return JSON.parse(localStorage.getItem('calc12-'+k))??d}catch{return d}},set(k,v){try{localStorage.setItem('calc12-'+k,JSON.stringify(v))}catch{}}};
-let lang=store.get('language','both');
 
 /* ---------- text: #maths#, [[concept]] or [[concept|label]], **bold** ---------- */
 const UP=new Set('sin cos tan sec csc cot ln log lim arcsin arccos arctan max min'.split(' '));
@@ -36,7 +35,7 @@ const tt=q=>Array.isArray(q)?T(...q):fmt(q);
 const x='<i>x</i>',h='<i>h</i>',f='<i>f</i>',a='<i>a</i>';
 const neg=n=>n<0?'−'+(-n):''+n;
 const r2=(n,d=2)=>neg(+(+n).toFixed(d));
-const word=(e,k)=>lang==='en'?e:lang==='ko'?k:e+' '+k;
+const word=(e,k)=>e+' '+k;
 const tx=(X,Y,t,o='')=>`<text x="${X}" y="${Y}" text-anchor="middle" font-size="17" font-weight="700" fill="var(--ink)" ${o}>${t}</text>`;
 
 /* ---------- pictures ---------- */
@@ -69,7 +68,7 @@ let L=null,LV='easy',ID=['d',1],S={},SCR=[],Q={},HELP={},main,zOpen=null,RET=sto
 const SEC={idea:['Idea','개념'],steps:['Steps','예제'],drill:['Practice','연습'],mix:['Mixed','종합'],test:['Test','시험'],level:['Level','수준']};
 const LVN={easy:['Easy','쉬움'],hard:['Hard','어려움']};
 const key=(lv=LV)=>ID.join('')+'-'+lv;
-const save=()=>{store.set('s-'+key(),S);store.set('language',lang);store.set('level',LV);store.set('ret',RET)};
+const save=()=>{store.set('s-'+key(),S);store.set('level',LV);store.set('ret',RET)};
 const passed=(id,lv)=>store.get('pass-'+id+'-'+lv,0);
 const at=()=>SCR.findIndex(s=>s.id===S.at);
 const IDK=["I don't know",'모르겠어요'];
@@ -135,9 +134,9 @@ const endV=()=>{const {bad,all,ok,need}=gate(),id=ID.join(''),n=after(...ID),i=n
  return `<h2>${ok?T(`Cleared: ${all-bad.length} / ${all}`,`통과: ${all-bad.length} / ${all}`):T(`Almost: ${all-bad.length} / ${all}`,`조금만 더: ${all-bad.length} / ${all}`)}</h2>${ok?'':`<div>${T(`${need} right answers clear the day. Review the idea, then try a new problem.`,`${need}개를 맞히면 통과예요. 개념을 다시 보고 새 문제로 확인해요.`)}</div>`}${bad.length?`<div class="fix">${bad.slice(0,3).map(k=>`<div><span>${T(...ask(k).skill)}</span><button data-j="${ask(k).see}">${T('Review','개념 보기')}</button><button data-r="${k}">${T('New try','새 문제')}</button></div>`).join('')}</div>`:''}${w.length?`<div class="dim">${T('Weak spots: '+w.map(k=>ask(k).skill[0]).join(', '),'약한 곳: '+w.map(k=>ask(k).skill[1]).join(', '))}</div>`:''}<b>${T('What next?','다음은?')}</b><div class="nx">${L[o]?`<button data-lv="${o}"><b>${T(...(o==='hard'?['Hard version of today','오늘 내용 어려운 버전']:['Easy version of today','오늘 내용 쉬운 버전']).map(q=>q+(passed(id,o)?' ✓':'')))}</b></button>`:''}${i?`<a class="btn ${ok?'go':''}" href="#${n.join('')}"><b>${n[0]!==ID[0]?T(`Next course: ${C[i.course].n[0]}`,`다음 과정: ${C[i.course].n[1]}`):T(`Next: day ${i.n}`,`다음: ${i.n}일차`)}</b>${T(i.title[0],i.title[1])}</a>`:''}</div>`};
 /* a day whose lesson is not written yet */
 const soon=()=>{const i=dayInfo(...ID),p=before(...ID),n=after(...ID);
- $('#top').innerHTML=`<a class="btn" id="toc" href="index.html">Contents 목차</a><span style="flex:1"></span><button id="lang"></button>`;main.className='';
+ $('#top').innerHTML=`<a class="btn" id="toc" href="index.html">Contents 목차</a><span style="flex:1"></span>`;main.className='';
  main.innerHTML=`<h2>${T(`Day ${i.n}: ${i.title[0]}`,`${i.n}일차: ${i.title[1]}`)}</h2><div>${T(i.w[3],i.w[4])}</div><div class="say">${T('This lesson is not written yet.','이 수업은 아직 만들지 않았어요.')}</div>`;
- $('#foot').innerHTML=(RET?`<button class="ret" data-go="ret">${T('Return','보던 곳')}</button>`:'')+(p?`<a class="btn" href="#${p.join('')}">${T('Day before','전날')}</a>`:'')+(n?`<a class="btn go" href="#${n.join('')}">${T('Day after','다음 날')}</a>`:'');langBtn()};
+ $('#foot').innerHTML=(RET?`<button class="ret" data-go="ret">${T('Return','보던 곳')}</button>`:'')+(p?`<a class="btn" href="#${p.join('')}">${T('Day before','전날')}</a>`:'')+(n?`<a class="btn go" href="#${n.join('')}">${T('Day after','다음 날')}</a>`:'');};
 
 /* ---------- building a lesson ---------- */
 const pr=(o,i,of)=>()=>{const k='p'+(i+1),n=S.open[k]??0;return `<h2>${T(`Practice ${i+1} / ${of}`,`연습 ${i+1} / ${of}`)}</h2>${o.ask?`<div>${T(...o.ask)}</div>`:''}${o.fig?o.fig():''}<div style="font-size:19px">${mx(o.q)}</div>${n?'':`<div class="say"><b>${T('Think first','먼저 생각해 보기')}</b>${T(...o.hint)}</div>`}${walk(k,o.steps,0)}${!n&&o.help?easyBtn(k):''}`};
@@ -153,17 +152,16 @@ function build(){
 /* if a screen is a little too tall for the phone, tighten spacing and type one notch at a time */
 const fit=(el,over)=>{el.classList.remove('t1','t2');for(const c of['t1','t2']){if(over()<=1)return;el.classList.remove('t1');el.classList.add(c)}};
 const fitMain=()=>fit(main,()=>main.scrollHeight-main.clientHeight);
-const langBtn=()=>{$('#app').className=lang==='both'?'both':'only-'+lang;const b=$('#lang');b.textContent={both:'EN + 한',en:'EN',ko:'한국어'}[lang];b.setAttribute('aria-label','Language 언어')};
 function draw(top){
  if(!L)return soon();
  let i=at();if(i<0){S.at='home';i=0}
  const s=SCR[i],k=s.id,wait=!!Q[k]&&S.ans[k]==null,home=k==='home',ss=secs(),mine=SCR.filter(q=>q.sec===s.sec);
- $('#top').innerHTML=home||k==='end'?`<a class="btn" id="toc" href="index.html">Contents 목차</a><span style="flex:1"></span><button id="sec" class="plain" data-l="${ss[0]}">${T('Go to ▾','이동 ▾')}</button><button id="lang"></button>`
-  :`<button id="sec" data-l="${s.sec}"><i>${ss.map(q=>{const g=SCR.filter(z=>z.sec===q),a=g.filter(z=>SCR.indexOf(z)<=i).length;return `<b><u style="width:${a/g.length*100}%"></u></b>`}).join('')}</i><span class="lbl">${T(`${SEC[s.sec][0]} ${mine.indexOf(s)+1}/${mine.length}`,`${SEC[s.sec][1]} ${mine.indexOf(s)+1}/${mine.length}`)} ▾</span></button>${L.hard?`<button id="lvl" class="${LV}" data-lv="${LV==='easy'?'hard':'easy'}">${T(...LVN[LV])}</button>`:''}<button id="lang"></button>`;
+ $('#top').innerHTML=home||k==='end'?`<a class="btn" id="toc" href="index.html">Contents 목차</a><span style="flex:1"></span><button id="sec" class="plain" data-l="${ss[0]}">${T('Go to ▾','이동 ▾')}</button>`
+  :`<button id="sec" data-l="${s.sec}"><i>${ss.map(q=>{const g=SCR.filter(z=>z.sec===q),a=g.filter(z=>SCR.indexOf(z)<=i).length;return `<b><u style="width:${a/g.length*100}%"></u></b>`}).join('')}</i><span class="lbl">${T(`${SEC[s.sec][0]} ${mine.indexOf(s)+1}/${mine.length}`,`${SEC[s.sec][1]} ${mine.indexOf(s)+1}/${mine.length}`)} ▾</span></button>${L.hard?`<button id="lvl" class="${LV}" data-lv="${LV==='easy'?'hard':'easy'}">${T(...LVN[LV])}</button>`:''}`;
  main.className=home?'home':'';main.innerHTML=s.v();
  const ret=RET&&(RET.id!==ID.join('')||RET.lv!==LV||RET.at!==k);
  $('#foot').innerHTML=(ret?`<button class="ret" data-go="ret">${T('Return','보던 곳')}</button>`:'')+(i?`<button data-go="back">${T('Back','이전')}</button>`:'')+(k==='end'?`<a class="btn go" href="index.html">${T('Contents','전체 목차')}</a>`:`<button class="go" data-go="next" ${wait?'disabled':''}>${home?T('Start','시작하기'):wait?T('Pick an answer','답을 골라 주세요'):T('Next','다음')}</button>`);
- langBtn();fitMain();if(top)main.scrollTop=0;save();
+ fitMain();if(top)main.scrollTop=0;save();
 }
 const fresh=()=>({at:'home',ans:{},open:{},ver:{},tq:-1,...L.init});
 /* S holds one level; each level keeps its own place */
@@ -190,10 +188,9 @@ function route(){
 /* links to another page also leave the target in storage, in case the viewer drops the # part */
 document.addEventListener('click',e=>{const l=e.target.closest('a[href*="#"]');if(!l)return;const g=l.getAttribute('href'),t='#'+g.split('#')[1];if(l.dataset.ret!=null&&L){mark();save()}else if(g[0]==='#'){RET=null;store.set('ret',null)}if(g[0]!=='#')store.set('goto',t);else if(location.hash===t){e.preventDefault();route()}});
 function boot(){
- $('#app').innerHTML='<div id="top"></div><main id="main"></main><footer id="foot"></footer>';main=$('#main');
+ $('#app').className='both';$('#app').innerHTML='<div id="top"></div><main id="main"></main><footer id="foot"></footer>';main=$('#main');
  addEventListener('hashchange',route);route();
  document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
-  if(b.id==='lang'){lang={both:'en',en:'ko',ko:'both'}[lang];store.set('language',lang);return draw()}
   if(d.go==='ret'&&RET&&RET.id!==ID.join('')){const r=RET;RET=null;store.set('ret',null);location.hash=`${r.id}-${r.lv}-${r.at}`;return}
   if(!L)return;const k=S.at;
   if(d.go){
