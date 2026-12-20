@@ -4,6 +4,8 @@ const store={get(k,d){try{return JSON.parse(localStorage.getItem('calc12-'+k))??
 
 /* ---------- text: #maths#, [[concept]] or [[concept|label]], **bold** ---------- */
 const UP=new Set('sin cos tan sec csc cot ln log lim arcsin arccos arctan max min'.split(' '));
+/* a prime never starts a new line */
+const PR='\u2060′';
 function M(s){
  let i=0;
  const seq=end=>{let o='';while(i<s.length&&s[i]!==end)o+=tok();i++;return o};
@@ -22,14 +24,15 @@ function M(s){
   if(q=/^[a-zA-Z]+/.exec(r)){i+=q[0].length;return UP.has(q[0])?q[0]:[...q[0]].map(c=>`<i>${c}</i>`).join('')}
   if(q=/^(<=|>=|!=|->)/.exec(r)){i+=2;return {'<=':'≤','>=':'≥','!=':'≠','->':'→'}[q[0]]}
   if(q=/^\d+(\.\d+)?/.exec(r)){i+=q[0].length;return q[0]}
-  const c=s[i++];return c==='{'?seq('}'):({'-':'−',"'":'′','<':'&lt;','>':'&gt;','θ':'<i>θ</i>'})[c]??c;
+  const c=s[i++];return c==='{'?seq('}'):({'-':'−',"'":PR,'′':PR,'<':'&lt;','>':'&gt;','θ':'<i>θ</i>'})[c]??c;
  }
  return seq(null);
 }
 const m=s=>`<span class="m">${s}</span>`;
 /* a maths string: older lessons hold ready HTML, newer ones the short form */
 const mx=s=>m(/<\/?(i|sup|sub|span|b)\b[^<]*>|&\w+;/.test(s)?s:M(s));
-const fmt=(s,k=0)=>String(s).replace(/#([^#]+)#/g,(_,q)=>mx(q)).replace(/\[\[(\w+)(?:\|([^\]]+))?\]\]/g,(_,id,l)=>{if(!CON[id])throw Error('no concept '+id);return l?K(id,l):KN(id,k)}).replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>');
+/* also turns a bare e^x in plain text into a power, where # marks cannot be used (inside a sentence in quotes) */
+const fmt=(s,k=0)=>String(s).replace(/#([^#]+)#|([\w)])\^(?:\{([^{}]+)\}|\(([^()]+)\)|([−-]?(?:[\w.]*\w|□)))/g,(_,q,b,u,v,w)=>q?mx(q):`${b}<sup>${u||v||w}</sup>`).replace(/\[\[(\w+)(?:\|([^\]]+))?\]\]( rule\b)?/g,(_,id,l,r='')=>{if(!CON[id])throw Error('no concept '+id);return (l?K(id,l):KN(id,k))+(/rule$/.test(l||CON[id].n[0])?'':r)}).replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>');
 const T=(e,k)=>`<span class="en" lang="en">${fmt(e)}</span><span class="ko">${fmt(k,1)}</span>`;
 const tt=q=>Array.isArray(q)?T(...q):fmt(q);
 const x='<i>x</i>',h='<i>h</i>',f='<i>f</i>',a='<i>a</i>';
@@ -68,7 +71,7 @@ let L=null,LV='easy',ID=['d',1],S={},SCR=[],Q={},HELP={},main,zOpen=null,RET=sto
 const SEC={idea:['Idea','개념'],steps:['Steps','예제'],drill:['Practice','연습'],mix:['Mixed','종합'],test:['Test','시험'],level:['Level','수준']};
 const LVN={easy:['Easy','쉬움'],hard:['Hard','어려움']};
 const key=(lv=LV)=>ID.join('')+'-'+lv;
-const save=()=>{store.set('s-'+key(),S);store.set('level',LV);store.set('ret',RET)};
+const save=()=>{store.set('s-'+key(),S);if(L.hard)store.set('level',LV);store.set('ret',RET)};
 const passed=(id,lv)=>store.get('pass-'+id+'-'+lv,0);
 const at=()=>SCR.findIndex(s=>s.id===S.at);
 const IDK=["I don't know",'모르겠어요'];
@@ -81,11 +84,13 @@ const question=k=>{const q=ask(k),c=S.ans[k],v=S.open[k]??c,done=c!=null;
 const missed=p=>Object.keys(Q).filter(k=>k[0]===p&&S.ans[k]!==ask(k).ok);
 
 /* walk: lines open one at a time; the viewed line shows what we do and why. [maths, en, ko] */
-const walk=(k,list,first=1)=>{const n=S.open[k]??first,v=Math.min(S.open[k+'v']??n-1,n-1);
- return list.slice(0,n).map(([e,p,q],i)=>`<div class="ln ${i===v?'now':''} ${i===list.length-1?'end':''}"><button data-v="${k}:${i}">${mx(e)}</button>${i===v?`<b class="w">${T('Why?','왜 이렇게 할까요?')}</b><span class="t">${T(p,q)}</span>`:''}</div>`).join('')+(n<list.length?`<button data-more="${k}" data-from="${first}">${n?T('Show the next line','다음 줄 보기'):T('I tried. Show the first line','풀어 봤어요. 첫 줄 보기')}</button>`:'')};
+const walk=(k,list,first=1,extra='')=>{const n=S.open[k]??first,v=Math.min(S.open[k+'v']??n-1,n-1);
+ return list.slice(0,n).map(([e,p,q],i)=>`<div class="ln ${i===v?'now':''} ${i===list.length-1?'end':''}"><button data-v="${k}:${i}">${mx(e)}</button>${i===v?`<b class="w">${T('Why?','왜 이렇게 할까요?')}</b><span class="t">${T(p,q)}</span>`:''}</div>`).join('')+(n<list.length?`${extra&&n?`<div class="two nl">${extra}`:''}<button data-more="${k}" data-from="${first}">${n?T('Show the next line','다음 줄 보기'):T('I tried. Show the first line','풀어 봤어요. 첫 줄 보기')}</button>${extra&&n?'</div>':''}`:'')};
 
 /* side window. Easier example: 1 what it means, 2 step by step, 3 your turn. Closing returns to the same problem. */
-function dlg(id){let d=document.getElementById(id);if(!d){d=document.createElement('dialog');d.id=id;d.className='dlg';$('#app').append(d);d.addEventListener('click',e=>{if(e.target===d)d.close()})}return d}
+function dlg(id){let d=document.getElementById(id);if(!d){d=document.createElement('dialog');d.id=id;d.className='dlg';d.setAttribute('aria-labelledby',id+'t');$('#app').append(d);d.addEventListener('click',e=>{if(e.target===d)d.close()})}return d}
+/* 'the second', 'the last' in an explanation mean the order in the day file; say the place on the screen instead */
+const nth=([e,k],ord)=>{const at=w=>ord.indexOf(/^(sec|mid|둘|두|가)/.test(w)?1:2);return [e.replace(/\b([Tt]he) (second|middle|third|last)(?= one\b| (?!term|part|piece|hour|rate|step|bracket|line|rule|factor|derivative)[a-z])/g,(_,t,w)=>t+' '+['first','second','third'][at(w)]),k.replace(/(둘째|두 번째|셋째|세 번째|가운데|마지막)[은는](?=[ ,])/g,(_,w)=>(/째$/.test(w)&&!/번/.test(w)?['첫째','둘째','셋째']:['첫 번째','두 번째','세 번째'])[at(w)]+'는')]};
 function side_(z){
  const d=dlg('zd'),[k,l]=z.split(':');zOpen=z;let body,foot,title;
  const back=`<button class="go" data-z="x">${T('Back to my problem','내 문제로')}</button>`;
@@ -93,9 +98,9 @@ function side_(z){
  else{const E=HELP[k][+l],id='z'+k+l,t=S.open[id+'t']??0,c=S.open[id+'c'],O=E.ck.o,ord=O.map((_,i)=>(i+E.ck.q.length)%O.length);
   title=+l?T('Even easier','더 쉬운 예시'):T('An easier one','쉬운 예시');
   const tabs=`<div class="chips tb">${[['Meaning','무슨 뜻?'],['Steps','차근차근'],['Your turn','해 보기']].map((q,i)=>`<button data-t3="${id}:${i}" class="${i===t?'on':''}">${T(...q)}</button>`).join('')}</div>`;
-  body=tabs+(t===0?`<div class="bigm">${mx(E.q)}</div>${E.fig?E.fig():''}<div class="say">${T(...E.say)}</div>`:t===1?`<div style="font-size:18px">${mx(E.q)}</div>${walk(id,E.steps)}`:`<div style="font-weight:600">${T(...E.ck.ask)}</div><div class="bigm">${mx(E.ck.q)}</div><div class="chips">${ord.map(i=>`<button data-ck="${id}:${i}" class="${c==null?'':i===0?'ok':i===c?'no':''}">${Array.isArray(O[i])?T(...O[i]):mx(O[i])}</button>`).join('')}</div>${c==null?'':`<div class="say"><b>${c===0?T('Right','맞아요'):T('Not yet. Look again','아직이에요. 다시 볼까요')}</b>${T(...E.ck.why)}</div>`}`);
+  body=tabs+(t===0?`<div class="bigm">${mx(E.q)}</div>${E.fig?E.fig():''}<div class="say">${T(...E.say)}</div>`:t===1?`<div style="font-size:18px">${mx(E.q)}</div>${walk(id,E.steps)}`:`<div style="font-weight:600">${T(...E.ck.ask)}</div><div class="bigm">${mx(E.ck.q)}</div><div class="chips">${ord.map(i=>`<button data-ck="${id}:${i}" class="${c==null?'':i===0?'ok':i===c?'no':''}">${Array.isArray(O[i])?T(...O[i]):mx(O[i])}</button>`).join('')}</div>${c==null?'':`<div class="say"><b>${c===0?T('Right','맞아요'):T('Not yet. Look again','아직이에요. 다시 볼까요')}</b>${T(...nth(E.ck.why,ord))}</div>`}`);
   foot=t<2?`<button data-z="x">${T('Back to my problem','내 문제로')}</button><button class="go" data-t3="${id}:${t+1}">${t?T('Now you try','직접 해 보기'):T('Show me the steps','풀이 보기')}</button>`:(HELP[k][+l+1]?`<button data-z="${k}:${+l+1}">${T('Still hard? Easier','아직 어려워요')}</button>`:`<button data-t3="${id}:1">${T('See steps again','풀이 다시 보기')}</button>`)+back}
- d.innerHTML=`<div class="sheet"><h2>${title}</h2>${body}<div class="two">${foot}</div></div>`;
+ d.innerHTML=`<div class="sheet"><h2 id="zdt">${title}</h2>${body}<div class="two">${foot}</div></div>`;
  if(!d.open)d.showModal();
  fit(d,()=>Math.max(d.scrollHeight-d.clientHeight,d.getBoundingClientRect().height-innerHeight+8));
 }
@@ -103,7 +108,7 @@ function side_(z){
 const secs=()=>Object.keys(SEC).filter(s=>SCR.some(q=>q.sec===s));
 function list_(p){
  const d=dlg('ld');if(!SEC[p])p=secs()[0];
- d.innerHTML=`<div class="sheet"><h2>${T('Go to','이동하기')}</h2><div class="chips tb">${secs().map(q=>`<button data-l="${q}" class="${q===p?'on':''}">${T(...SEC[q])}</button>`).join('')}</div><div class="go2">${SCR.filter(s=>s.sec===p).map(s=>`<button data-j="${s.id}" class="${s.id===S.at?'on':''}">${T(...s.t)}</button>`).join('')}</div><div class="three"><a class="btn" href="index.html">${T('Contents','전체 목차')}</a><button data-go="reset">${T('Start over','처음부터')}</button><button class="go" data-l="x">${T('Close','닫기')}</button></div></div>`;
+ d.innerHTML=`<div class="sheet"><h2 id="ldt">${T('Go to','이동하기')}</h2><div class="chips tb">${secs().map(q=>`<button data-l="${q}" class="${q===p?'on':''}">${T(...SEC[q])}</button>`).join('')}</div><div class="go2">${SCR.filter(s=>s.sec===p).map(s=>`<button data-j="${s.id}" class="${s.id===S.at?'on':''}">${T(...s.t)}</button>`).join('')}</div><div class="three"><a class="btn" href="index.html">${T('Contents','전체 목차')}</a><button data-go="reset">${T('Start over','처음부터')}</button><button class="go" data-l="x">${T('Close','닫기')}</button></div></div>`;
  if(!d.open)d.showModal();
 }
 
@@ -128,18 +133,18 @@ const memo=({t,cards})=>{const D=n=>{const d=new Date();d.setDate(d.getDate()+n)
 const teach=list=>`<h2>${T('Explain it to a friend','친구에게 설명하기')}</h2><div class="dim">${T('Answer out loud first. Then tap to compare.','먼저 소리 내어 답해요. 그다음 눌러서 비교해요.')}</div>${list.map(([e,k,p,q],i)=>`<div class="ln ${S.tq===i?'now':''}"><button data-s="tq:${S.tq===i?-1:i}"><b>${T(e,k)}</b></button>${S.tq===i?`<span class="t">${T(p,q)}</span>`:''}</div>`).join('')}`;
 const lvCards=()=>`<div class="two lvs">${['easy','hard'].filter(l=>L[l]).map(l=>`<button data-lv="${l}" class="${l===LV?'on':''}" aria-pressed="${l===LV}"><b>${T(...LVN[l].map(q=>q+(passed(ID.join(''),l)?' ✓':'')))}</b>${l==='easy'?T('From zero, with pictures','처음부터, 그림으로'):T('Enough to teach a friend','친구를 가르칠 만큼')}</button>`).join('')}</div>`;
 const homeV=()=>{const i=dayInfo(...ID);return `<div class="ht"><div class="dim">${T(`${C[i.course].n[0]}, day ${i.n}, about ${L.min||40} minutes`,`${C[i.course].n[1]} ${i.n}일차, 약 ${L.min||40}분`)}</div><h1>${T(i.title[0],i.title[1])}</h1><b>${T('After this you can','끝나면 할 수 있어요')}</b><ol>${L[LV].goals.map(g=>`<li>${T(...g)}</li>`).join('')}</ol>${L.hard?lvCards():''}</div>`};
-/* mastery gate: mixed problems and test together, about 80% */
-const gate=()=>{const bad=[...missed('m'),...missed('q')],all=Object.keys(Q).filter(k=>'mq'.includes(k[0])).length,miss=Math.max(1,Math.floor(all*.2));return {bad,all,ok:bad.length<=miss,need:all-miss}};
+/* mastery gate: mixed problems and test together, one mistake allowed (docs/requirements.md) */
+const gate=()=>{const bad=[...missed('m'),...missed('q')],all=Object.keys(Q).filter(k=>'mq'.includes(k[0])).length,miss=1;return {bad,all,ok:bad.length<=miss,need:all-miss}};
 const endV=()=>{const {bad,all,ok,need}=gate(),id=ID.join(''),n=after(...ID),i=n&&dayInfo(...n),o=LV==='easy'?'hard':'easy',w=missed('d');if(ok)store.set('pass-'+key(),1);
  return `<h2>${ok?T(`Cleared: ${all-bad.length} / ${all}`,`통과: ${all-bad.length} / ${all}`):T(`Almost: ${all-bad.length} / ${all}`,`조금만 더: ${all-bad.length} / ${all}`)}</h2>${ok?'':`<div>${T(`${need} right answers clear the day. Review the idea, then try a new problem.`,`${need}개를 맞히면 통과예요. 개념을 다시 보고 새 문제로 확인해요.`)}</div>`}${bad.length?`<div class="fix">${bad.slice(0,3).map(k=>`<div><span>${T(...ask(k).skill)}</span><button data-j="${ask(k).see}">${T('Review','개념 보기')}</button><button data-r="${k}">${T('New try','새 문제')}</button></div>`).join('')}</div>`:''}${w.length?`<div class="dim">${T('Weak spots: '+w.map(k=>ask(k).skill[0]).join(', '),'약한 곳: '+w.map(k=>ask(k).skill[1]).join(', '))}</div>`:''}<b>${T('What next?','다음은?')}</b><div class="nx">${L[o]?`<button data-lv="${o}"><b>${T(...(o==='hard'?['Hard version of today','오늘 내용 어려운 버전']:['Easy version of today','오늘 내용 쉬운 버전']).map(q=>q+(passed(id,o)?' ✓':'')))}</b></button>`:''}${i?`<a class="btn ${ok?'go':''}" href="#${n.join('')}"><b>${n[0]!==ID[0]?T(`Next course: ${C[i.course].n[0]}`,`다음 과정: ${C[i.course].n[1]}`):T(`Next: day ${i.n}`,`다음: ${i.n}일차`)}</b>${T(i.title[0],i.title[1])}</a>`:''}</div>`};
 /* a day whose lesson is not written yet */
-const soon=()=>{const i=dayInfo(...ID),p=before(...ID),n=after(...ID);
+const soon=lost=>{const i=dayInfo(...ID),p=before(...ID),n=after(...ID);
  $('#top').innerHTML=`<a class="btn" id="toc" href="index.html">Contents 목차</a><span style="flex:1"></span>`;main.className='';
- main.innerHTML=`<h2>${T(`Day ${i.n}: ${i.title[0]}`,`${i.n}일차: ${i.title[1]}`)}</h2><div>${T(i.w[3],i.w[4])}</div><div class="say">${T('This lesson is not written yet.','이 수업은 아직 만들지 않았어요.')}</div>`;
+ main.innerHTML=`<h2>${T(`Day ${i.n}: ${i.title[0]}`,`${i.n}일차: ${i.title[1]}`)}</h2><div>${T(i.w[3],i.w[4])}</div><div class="say">${lost?T('The lesson did not load. Check the internet connection, then try again.','수업을 불러오지 못했어요. 인터넷 연결을 확인하고 다시 해 보세요.'):T('This lesson is not written yet.','이 수업은 아직 만들지 않았어요.')}</div>${lost?`<button data-go="again">${T('Try again','다시 불러오기')}</button>`:''}`;
  $('#foot').innerHTML=(RET?`<button class="ret" data-go="ret">${T('Return','보던 곳')}</button>`:'')+(p?`<a class="btn" href="#${p.join('')}">${T('Day before','전날')}</a>`:'')+(n?`<a class="btn go" href="#${n.join('')}">${T('Day after','다음 날')}</a>`:'');};
 
 /* ---------- building a lesson ---------- */
-const pr=(o,i,of)=>()=>{const k='p'+(i+1),n=S.open[k]??0;return `<h2>${T(`Practice ${i+1} / ${of}`,`연습 ${i+1} / ${of}`)}</h2>${o.ask?`<div>${T(...o.ask)}</div>`:''}${o.fig?o.fig():''}<div style="font-size:19px">${mx(o.q)}</div>${n?'':`<div class="say"><b>${T('Think first','먼저 생각해 보기')}</b>${T(...o.hint)}</div>`}${walk(k,o.steps,0)}${!n&&o.help?easyBtn(k):''}`};
+const pr=(o,i,of)=>()=>{const k='p'+(i+1),n=S.open[k]??0;return `<h2>${T(`Practice ${i+1} / ${of}`,`연습 ${i+1} / ${of}`)}</h2>${o.ask?`<div>${T(...o.ask)}</div>`:''}${o.fig?o.fig():''}<div style="font-size:19px">${mx(o.q)}</div>${n?'':`<div class="say"><b>${T('Think first','먼저 생각해 보기')}</b>${T(...o.hint)}</div>`}${walk(k,o.steps,0,o.help?`<button data-z="${k}:0">${T('Easier example','쉬운 예시')}</button>`:'')}${!n&&o.help?easyBtn(k):''}`};
 function build(){
  const D=L[LV];Q={};HELP={};SCR=[{id:'home',t:['Start','처음'],v:homeV}];
  for(const sec of['idea','steps'])for(const s of D[sec]||[])SCR.push({...s,sec,v:()=>`${s.raw?'':`<h2>${T(...s.t)}</h2>`}${s.b.map(b=>block(b,s)).join('')}${s.easy&&L.easy?`<button data-easy="${s.easy}">${T('Easier explanation','쉬운 설명 보기')}</button>`:''}`});
@@ -152,6 +157,8 @@ function build(){
 /* if a screen is a little too tall for the phone, tighten spacing and type one notch at a time */
 const fit=(el,over)=>{el.classList.remove('t1','t2');for(const c of['t1','t2']){if(over()<=1)return;el.classList.remove('t1');el.classList.add(c)}};
 const fitMain=()=>fit(main,()=>main.scrollHeight-main.clientHeight);
+/* a redraw removes the button that was pressed: give the keyboard its place back */
+const keep=b=>{const n=[...b.attributes].find(q=>/^data-/.test(q.name)),g=b.closest('dialog')||$('#app');if(!n||document.activeElement!==b)return;queueMicrotask(()=>{if(b.isConnected)return;const o=document.querySelector('dialog[open]')||g,s=[...o.querySelectorAll(`[${n.name}]`)],e=o.isConnected&&(s.find(q=>q.getAttribute(n.name)===n.value&&!q.disabled)||(o===$('#app')?main:o.querySelector('button')));e?.focus({preventScroll:true})})};
 function draw(top){
  if(!L)return soon();
  let i=at();if(i<0){S.at='home';i=0}
@@ -171,35 +178,40 @@ function level(lv,go){
  draw(true);
 }
 const mark=()=>{RET??={id:ID.join(''),lv:LV,at:S.at}};
-function jump(id){const n=SCR.findIndex(s=>s.id===id);if(n<0)return;if(n<at())mark();else RET=null;S.at=id;draw(true)}
+/* the place to return to is dropped only when the student has reached it again */
+const reached=()=>{if(RET&&RET.id===ID.join('')&&RET.lv===LV&&at()>=SCR.findIndex(s=>s.id===RET.at))RET=null};
+function jump(id){const n=SCR.findIndex(s=>s.id===id);if(n<0)return;if(n<at())mark();S.at=id;reached();draw(true)}
 
 let want=null;
 function LESSON(o){if(o.id!==ID.join(''))return;L=o;level(want.lv||store.get('level','easy'),want.go);
  /* drop the section from the address, so a reload keeps the place reached later */
  if(want.lv||want.go)try{history.replaceState(null,'','#'+o.id)}catch{}}
 function route(){
- const q=/^#?([du])(\d+)(?:-(easy|hard))?(?:-(\w+))?$/.exec(location.hash||store.get('goto','')||'#d1')||[0,'d','1'];store.set('goto','');
- ID=[q[1],Math.min(65,Math.max(1,+q[2]))];want={lv:q[3],go:q[4]};L=null;
+ const q=/^#?([du])(\d+)(?:-(easy|hard))?(?:-(\w+))?$/.exec(location.hash||store.get('goto','')||'#'+store.get('last','d1'))||[0,'d','1'];store.set('goto','');
+ ID=[q[1],Math.min(65,Math.max(1,+q[2]))];want={lv:q[3],go:q[4]};L=null;store.set('last',ID.join(''));
  try{sessionStorage.setItem('calc12-toc',JSON.stringify({c:q[1]==='d'?0:1,w:Math.floor((ID[1]-1)/5)}))}catch{}
  document.querySelectorAll('dialog[open]').forEach(d=>d.close());
  if(!dayInfo(...ID).ready)return soon();
- const s=document.createElement('script');s.src='days/'+ID.join('')+'.js';s.onerror=soon;document.body.append(s);
+ const day=ID.join(''),s=document.createElement('script');s.src='days/'+day+'.js';s.onerror=()=>{if(!L&&day===ID.join(''))soon(true)};document.body.append(s);
 }
 /* links to another page also leave the target in storage, in case the viewer drops the # part */
-document.addEventListener('click',e=>{const l=e.target.closest('a[href*="#"]');if(!l)return;const g=l.getAttribute('href'),t='#'+g.split('#')[1];if(l.dataset.ret!=null&&L){mark();save()}else if(g[0]==='#'){RET=null;store.set('ret',null)}if(g[0]!=='#')store.set('goto',t);else if(location.hash===t){e.preventDefault();route()}});
+document.addEventListener('click',e=>{const l=e.target.closest('a[href*="#"]');if(!l)return;const g=l.getAttribute('href'),t='#'+g.split('#')[1];if(l.dataset.ret!=null&&L){mark();save()}else if(g[0]==='#'||!L){RET=null;store.set('ret',null)}if(g[0]!=='#')store.set('goto',t);else if(location.hash===t){e.preventDefault();route()}});
 function boot(){
- $('#app').className='both';$('#app').innerHTML='<div id="top"></div><main id="main"></main><footer id="foot"></footer>';main=$('#main');
+ $('#app').className='both';$('#app').innerHTML='<div id="top"></div><main id="main"></main><footer id="foot"></footer>';main=$('#main');main.tabIndex=-1;
  addEventListener('hashchange',route);route();
+ /* the window or the letters changed size: fit the open screen again */
+ const refit=()=>{if(L)fitMain()};addEventListener('resize',refit);document.fonts?.addEventListener('loadingdone',refit);
  document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
   if(d.go==='ret'&&RET&&RET.id!==ID.join('')){const r=RET;RET=null;store.set('ret',null);location.hash=`${r.id}-${r.lv}-${r.at}`;return}
-  if(!L)return;const k=S.at;
+  if(d.go==='again')return route();
+  if(!L)return;const k=S.at;keep(b);
   if(d.go){
-   if(d.go==='next'||d.go==='back'){S.at=SCR[at()+(d.go==='next'?1:-1)].id;if(RET&&RET.id===ID.join('')&&RET.lv===LV&&at()>=SCR.findIndex(s=>s.id===RET.at))RET=null}
+   if(d.go==='next'||d.go==='back'){S.at=SCR[at()+(d.go==='next'?1:-1)].id;reached()}
    else if(d.go==='ret'){const r=RET;RET=null;save();return level(r.lv,r.at)}
    else if(d.go==='reset'){dlg('ld').close();RET=null;S=fresh()}
    return draw(true)}
   if(d.l){d.l==='x'?dlg('ld').close():list_(d.l);return}
-  if(d.lv){save();RET=null;return level(d.lv,k==='home'||k==='end'?'home':undefined)}
+  if(d.lv){save();if(RET&&RET.id===ID.join(''))RET=null;return level(d.lv,k==='home'||k==='end'?'home':undefined)}
   if(d.easy){mark();save();return level('easy',d.easy)}
   if(d.j){dlg('ld').close();return jump(d.j)}
   if(d.r){delete S.ans[d.r];delete S.open[d.r];S.ver[d.r]=(S.ver[d.r]||0)+1;return jump(d.r)}

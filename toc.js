@@ -31,7 +31,7 @@ const C=[
 ['Differential equations','미분방정식',0,'Predict the future from the rate of change.','변화율로 미래를 예측해요.',[['Separable equations and ln','변수분리와 ln',1],['First-order linear','1계 선형'],['Second-order: springs','2계: 용수철'],['Systems with eigenvalues','연립과 고유값']]],
 ['Final review','총정리',0,'Walk into first year ready.','준비된 1학년으로 입학해요.',[['Calculus clinic','미적분 집중 교정',1],['Linear algebra clinic','선형대수 집중 교정'],['Mock exam, year 1','1학년 모의시험'],['Mock exam, year 2','2학년 모의시험'],['Your next step','다음 공부 정하기']]]]}];
 /* days whose lesson file exists in days/ */
-const READY={d:[1],u:[1]};
+const READY={d:Array.from({length:35},(_,i)=>i+1),u:[1]};
 /* one day by course letter and number (1 to 65) */
 const dayInfo=(c,n)=>{const k=C.findIndex(q=>q.id===c),w=C[k].w[Math.floor((n-1)/5)],i=(n-1)%5;return {c,n,course:k,week:Math.floor((n-1)/5)+1,w,i,title:w[5][i]||TEST,ready:READY[c].includes(n),test:!w[5][i]}};
 /* the day after this one; the last day of Calculus 12 leads into the university course */

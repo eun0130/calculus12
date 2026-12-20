@@ -49,12 +49,12 @@ delta:()=>band(1)+`<rect x="117" y="6" width="87" height="112" fill="#62bfe0" op
 let trail=[],side=0;
 function concept(id){
  let d=document.getElementById('con');
- if(!d){d=document.createElement('dialog');d.id='con';document.getElementById('app').append(d);d.addEventListener('click',e=>{if(e.target===d)d.close()})}
+ if(!d){d=document.createElement('dialog');d.id='con';d.setAttribute('aria-labelledby','cont');document.getElementById('app').append(d);d.addEventListener('click',e=>{if(e.target===d)d.close()})}
  if(!d.open)trail=[];
  if(id==='p0'||id==='p1'){side=+id[1];id=trail[trail.length-1]}else side=0;
  if(id==='back'){trail.pop();id=trail[trail.length-1]}else if(trail[trail.length-1]!==id)trail.push(id);
  const c=CON[id],R=side?[[['Example','예'],c.e],[['Used for','쓰는 곳'],c.u]]:[[['What','무엇'],c.w],[['Why','왜'],c.y]];
- d.innerHTML=`<div class="sheet"><h2>${T(...c.n)}</h2><div class="chips">${[['Meaning','뜻과 이유'],['Example and links','예와 연결']].map((q,i)=>`<button data-k="p${i}" class="${side===i?'on':''}">${T(...q)}</button>`).join('')}</div>${side?'':c.fig?c.fig():FIG[id]?`<svg viewBox="0 0 320 122" role="img" aria-label="${c.n.join(' ')}">${FIG[id]()}</svg>`:''}${R.map(([a,b])=>`<div class="cr"><b>${T(...a)}</b><span>${T(...b)}</span></div>`).join('')}${side?`${(/^u/.test(c.d)?c.d:'d'+c.d)===ID.join('')?'':`<a class="btn" data-ret href="#${/^u/.test(c.d)?c.d:'d'+c.d}">${T('Go to the full lesson','자세한 수업으로 가기')}</a>`}<div class="lk">${c.l.map(q=>K(q,T(...CON[q].n))).join('')}</div>`:''}<div class="two">${trail.length>1?`<button data-k="back">${T('Back','이전 개념')}</button>`:'<span></span>'}<button class="go" data-k="close">${T('Close','닫기')}</button></div></div>`;
+ d.innerHTML=`<div class="sheet"><h2 id="cont">${T(...c.n)}</h2><div class="chips">${[['Meaning','뜻과 이유'],['Example and links','예와 연결']].map((q,i)=>`<button data-k="p${i}" class="${side===i?'on':''}">${T(...q)}</button>`).join('')}</div>${side?'':c.fig?c.fig():FIG[id]?`<svg viewBox="0 0 320 122" role="img" aria-label="${c.n.join(' ')}">${FIG[id]()}</svg>`:''}${R.map(([a,b])=>`<div class="cr"><b>${T(...a)}</b><span>${T(...b)}</span></div>`).join('')}${side?`${(/^u/.test(c.d)?c.d:'d'+c.d)===ID.join('')?'':`<a class="btn" data-ret href="#${/^u/.test(c.d)?c.d:'d'+c.d}">${T('Go to the full lesson','자세한 수업으로 가기')}</a>`}<div class="lk">${c.l.map(q=>K(q,T(...CON[q].n))).join('')}</div>`:''}<div class="two">${trail.length>1?`<button data-k="back">${T('Back','이전 개념')}</button>`:'<span></span>'}<button class="go" data-k="close">${T('Close','닫기')}</button></div></div>`;
  if(!d.open)d.showModal();
 }
 document.addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b)return;e.stopImmediatePropagation();b.dataset.k==='close'?document.getElementById('con').close():concept(b.dataset.k)});
