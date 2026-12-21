@@ -7,6 +7,7 @@
 <meta name="claude:search" content="Table of contents for two 13-week maths courses in English and Korean: Calculus 12, then first and second year university calculus and linear algebra. Tap a week, then a day, and start any part of it in an easy or a hard version. Syllabus, study plan.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Noto+Sans+KR:wght@400;600;700;800&family=STIX+Two+Text:ital,wght@0,500;1,500&display=swap">
 <link rel="stylesheet" href="app.css">
+<style>.tabs{grid-template-columns:repeat(3,1fr)}.tabs .btn{min-height:44px;padding:2px 6px;font-weight:700;font-size:15px}</style>
 </head>
 <body>
 <div id="app"></div>
@@ -19,7 +20,7 @@ try{const o=JSON.parse(sessionStorage.getItem('calc12-toc')||'{}');if(C[o.c])S.c
 $('#app').className='both';$('#app').innerHTML='<div id="top"><div class="tabs"></div></div><div id="view" style="flex:1;display:flex;flex-direction:column;overflow-y:auto"></div>';
 const show=()=>{
  try{sessionStorage.setItem('calc12-toc',JSON.stringify(S))}catch{}
- $('.tabs').innerHTML=C.map((c,i)=>`<button data-c="${i}" class="${i===S.c?'on':''}" aria-pressed="${i===S.c}">${T(...c.n)}</button>`).join('');
+ $('.tabs').innerHTML=C.map((c,i)=>`<button data-c="${i}" class="${i===S.c?'on':''}" aria-pressed="${i===S.c}">${T(...c.n)}</button>`).join('')+'<a class="btn" href="essay/">Essay</a>';
  const c=C[S.c],w=c.w[S.w];
  if(!w){$('#view').innerHTML=`<div class="dim hint" style="padding:0 16px">${T('13 weeks × 5 days. ★ weak spot','13주 × 5일. ★ 약점')}</div><div class="weeks">${c.w.map((k,i)=>`<button data-w="${i}" class="${k[2]?'w':''}"><i>${i+1}</i><span class="en">${k[0]}${k[2]?' ★':''}</span><span class="ko">${k[1]}</span></button>`).join('')}</div>`;return}
  $('#view').innerHTML=`<main><h2>${T(`Week ${S.w+1}: ${w[0]}`,`${S.w+1}주차: ${w[1]}`)}</h2><div>${T(w[3],w[4])}</div><div class="days">${[1,2,3,4,5].map(i=>{const n=S.w*5+i,d=dayInfo(c.id,n),p=['easy','hard'].filter(l=>passed(c.id+n,l));return `<button data-d="${n}" class="${d.title[2]?'w':''} ${d.ready?'':'off'}"><i>${n}</i><span>${T(d.title[0],d.title[1])}</span><b>${!d.ready?T('Soon','준비 중'):p.length?T(p.map(l=>LVN[l][0]+' ✓').join(' '),p.map(l=>LVN[l][1]+' ✓').join(' ')):T('Open','열기')}</b></button>`}).join('')}</div></main><footer><button data-w="-1">${T('All weeks','전체 목차')}</button>${S.w<12?`<button class="go" data-w="${S.w+1}">${T('Next week','다음 주')}</button>`:S.c?`<button class="go" data-w="0">${T('Back to week 1','1주차로')}</button>`:`<button class="go" data-c="1">${T('Next course: University prep','다음 과정: 대학 1~2학년')}</button>`}</footer>`;
