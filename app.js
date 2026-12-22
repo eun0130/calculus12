@@ -32,7 +32,7 @@ const m=s=>`<span class="m">${s}</span>`;
 /* a maths string: older lessons hold ready HTML, newer ones the short form */
 const mx=s=>m(/<\/?(i|sup|sub|span|b)\b[^<]*>|&\w+;/.test(s)?s:M(s));
 /* also turns a bare e^x in plain text into a power, where # marks cannot be used (inside a sentence in quotes) */
-const fmt=(s,k=0)=>String(s).replace(/#([^#]+)#|([\w)])\^(?:\{([^{}]+)\}|\(([^()]+)\)|([−-]?(?:[\w.]*\w|□)))/g,(_,q,b,u,v,w)=>q?mx(q):`${b}<sup>${u||v||w}</sup>`).replace(/\[\[(\w+)(?:\|([^\]]+))?\]\]( rule\b)?/g,(_,id,l,r='')=>{if(!CON[id])throw Error('no concept '+id);return (l?K(id,l):KN(id,k))+(/rule$/.test(l||CON[id].n[0])?'':r)}).replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>');
+const fmt=(s,k=0)=>String(s).replace(/#([^#]+)#|([\w)])\^(?:\{([^{}]+)\}|\(([^()]+)\)|([−-]?(?:[\w.]*\w|□)))|\b([A-Za-z]+)_(?:\{([^{}]+)\}|([A-Za-z0-9]+))/g,(_,q,b,u,v,w,sb,y,z)=>q?mx(q):sb?`${sb}<sub>${y||z}</sub>`:`${b}<sup>${u||v||w}</sup>`).replace(/\[\[(\w+)(?:\|([^\]]+))?\]\]( rule\b)?/g,(_,id,l,r='')=>{if(!CON[id])throw Error('no concept '+id);return (l?K(id,l):KN(id,k))+(/rule$/.test(l||CON[id].n[0])?'':r)}).replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>');
 const T=e=>`<span class="en" lang="en">${fmt(e)}</span>`; /* English only (2026-12-21); Korean data is ignored */
 const tt=q=>Array.isArray(q)?T(...q):fmt(q);
 const x='<i>x</i>',h='<i>h</i>',f='<i>f</i>',a='<i>a</i>';
