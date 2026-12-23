@@ -29,9 +29,9 @@ const C=[
 ['Multiple integrals','중적분',0,'Volume under a surface, slice by slice.','곡면 아래 부피를 조각내어.',[['Double integrals','이중적분'],['Swapping the order','적분 순서 바꾸기'],['Polar coordinates','극좌표'],['Triple integrals','삼중적분']]],
 ['Vector calculus','벡터 미적분',0,'Wind, water and force as arrows.','바람, 물, 힘을 화살표로.',[['Vector fields','벡터장'],['Line integrals','선적분'],["Green's theorem","그린 정리"],['Flux, Stokes and divergence','유량, 스토크스, 발산 정리']]],
 ['Differential equations','미분방정식',0,'Predict the future from the rate of change.','변화율로 미래를 예측해요.',[['Separable equations and ln','변수분리와 ln',1],['First-order linear','1계 선형'],['Second-order: springs','2계: 용수철'],['Systems with eigenvalues','연립과 고유값']]],
-['Final review','총정리',0,'Walk into first year ready.','준비된 1학년으로 입학해요.',[['Calculus clinic','미적분 집중 교정',1],['Linear algebra clinic','선형대수 집중 교정'],['Mock exam, year 1','1학년 모의시험'],['Mock exam, year 2','2학년 모의시험'],['Your next step','다음 공부 정하기']]]]}];
+['Final review','총정리',0,'Walk into first year ready.','준비된 1학년으로 입학해요.',[['Calculus clinic','미적분 집중 교정',1],['Mixed topics clinic','종합 교정'],['Mock final 1','모의시험 1'],['Fix every mistake','오답 모두 고치기'],['Mock final 2','모의시험 2']]]]}];
 /* days whose lesson file exists in days/ */
-const READY={d:Array.from({length:65},(_,i)=>i+1),u:[1]};
+const READY={d:Array.from({length:65},(_,i)=>i+1),u:Array.from({length:65},(_,i)=>i+1)};
 /* one day by course letter and number (1 to 65) */
 const dayInfo=(c,n)=>{const k=C.findIndex(q=>q.id===c),w=C[k].w[Math.floor((n-1)/5)],i=(n-1)%5;return {c,n,course:k,week:Math.floor((n-1)/5)+1,w,i,title:w[5][i]||TEST,ready:READY[c].includes(n),test:!w[5][i]}};
 /* the day after this one; the last day of Calculus 12 leads into the university course */
