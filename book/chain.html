@@ -122,6 +122,8 @@ input[type=range]{width:100%;accent-color:var(--blue)}
 .read{display:grid;grid-template-columns:1fr 1fr;gap:6px;font-size:14px}
 .read>div{background:var(--bluesoft);border-radius:10px;padding:6px 8px}
 .read b{display:block;font-size:18px;font-family:"STIX Two Text",serif}
+.tbl{border-collapse:collapse;width:100%;margin:6px 0;font-size:14px;text-align:center}.tbl th,.tbl td{border:1px solid var(--line);padding:3px 4px}.tbl th{background:var(--bluesoft);font-size:12.5px}
+.les{display:flex;gap:8px;align-items:center;padding:8px 12px;border-radius:12px;background:#fff6d9;border:1.5px solid #ffc93c;color:#1d2433;text-decoration:none;font-size:14px;font-weight:600}.les b{background:#e79b00;color:#fff;border-radius:6px;font-size:11.5px;padding:1px 6px}
 .hint{font-size:12px;color:var(--dim);text-align:center}
 </style>
 </head>
@@ -139,10 +141,10 @@ input[type=range]{width:100%;accent-color:var(--blue)}
  <div class="quote">“A clock is a chain of gears. Turn the first one, and every other one turns at a speed you can work out in advance.”<small>The idea behind this chapter: rates multiply along a chain.</small></div>
  <div class="mapc">
   <div><b>01</b>Gears: why we multiply <em style="margin-left:auto;color:var(--dim);font-style:normal">p. 3</em></div>
-  <div><b>02</b>Chain with powers and roots <em style="margin-left:auto;color:var(--dim);font-style:normal">p. 7</em></div>
-  <div><b style="color:var(--coral)">✦</b>Explore: the growing balloon <em style="margin-left:auto;color:var(--dim);font-style:normal">p. 9</em></div>
-  <div><b style="color:var(--blue)">⚙</b>Tech tool: slope of sin(x²) <em style="margin-left:auto;color:var(--dim);font-style:normal">p. 10</em></div>
-  <div><b style="color:var(--violet)">✔</b>Chapter review <em style="margin-left:auto;color:var(--dim);font-style:normal">p. 11</em></div>
+  <div><b>02</b>Chain with powers and roots <em style="margin-left:auto;color:var(--dim);font-style:normal">p. 9</em></div>
+  <div><b style="color:var(--coral)">✦</b>Explore: the growing balloon <em style="margin-left:auto;color:var(--dim);font-style:normal">p. 11</em></div>
+  <div><b style="color:var(--blue)">⚙</b>Tech tool: slope of sin(x²) <em style="margin-left:auto;color:var(--dim);font-style:normal">p. 12</em></div>
+  <div><b style="color:var(--violet)">✔</b>Chapter review <em style="margin-left:auto;color:var(--dim);font-style:normal">p. 13</em></div>
  </div>
  <div class="hint">Swipe left or tap Next to turn the page →</div>
 </section>
@@ -172,6 +174,7 @@ input[type=range]{width:100%;accent-color:var(--blue)}
 <!-- p3 section 01 opener -->
 <section class="pg" data-t="01 Gears: why we multiply">
  <div class="strip"><div class="n">01</div><div><small>Chapter 6 · The chain rule</small><h1>Gears: why we multiply</h1></div></div>
+ <a class="les" href="../lesson.html#d26"><b>Lesson</b>Day 26: practise with steps, drills and a test ›</a>
  <div class="goal"><b>Learning<br>goal</b><div>Explain why the slope of a chain is a product of slopes, and use the chain rule.</div></div>
  <p class="lead">Gears in a bike, a balloon that grows as you blow, money that grows on money: in each one, one change drives another. The chain rule tells us how fast the last thing changes.</p>
  <h2 class="sec">Functions inside functions</h2>
@@ -185,38 +188,80 @@ input[type=range]{width:100%;accent-color:var(--blue)}
  <div class="side"><b>Recall</b><span>A rate is “how much one thing changes for each 1 of another”, like turns of B per turn of A.</span></div>
 </section>
 
-<!-- p4 composite + see -->
-<section class="pg" data-t="01 Inside and outside">
- <p>A function can work like a machine. When one machine's output goes straight into the next machine, we get a <b>composite function</b>.</p>
- <svg class="fig" viewBox="0 0 360 150" id="machines"></svg>
- <div class="cap">The inside machine <m>g</m> works first; the outside machine <m>f</m> works on its output.</div>
- <p>For <m>y = (3x + 1)^5</m>, the <b style="color:var(--blue)">inside</b> is <m>u = 3x + 1</m> and the <b style="color:var(--coral)">outside</b> is <m>y = u^5</m>. To spot them, ask: <i>what would I work out first on a calculator?</i> That is the inside.</p>
- <div class="side tip"><b>Tip</b><span>Write <m>u</m> for the inside. It turns one hard function into two easy ones.</span></div>
- <div class="see"><b>See</b><div>
-  <div class="row"><m>y = (3x + 1)^5</m><small>inside <m>3x + 1</m> · outside <m>u^5</m></small></div>
-  <div class="row"><m>y = \sqrt{x^2 + 9}</m><small>inside <m>x^2 + 9</m> · outside <m>\sqrt{u}</m></small></div>
-  <div class="row"><m>y = e^{4x}</m><small>inside <m>4x</m> · outside <m>e^u</m></small></div>
-  <div class="row"><m>y = ln(x^2 + 1)</m><small>inside <m>x^2 + 1</m> · outside <m>ln u</m></small></div>
+<!-- p4 composite functions -->
+<section class="pg" data-t="01 Composite functions">
+ <h2 class="sec">Composite functions</h2>
+ <a class="les" href="../lesson.html#d27"><b>Lesson</b>Day 27: spot the outside and inside ›</a>
+ <p>In Think first, turning A made B turn, and B made C turn. Functions can be linked in the same way: the answer of one function becomes the starting number of the next.</p>
+ <p>Take two functions <m>g(x) = 3x + 1</m> and <m>f(u) = u^2</m>. Start with <m>x = 2</m>. First <m>g</m> gives <m>u = 3(2) + 1 = 7</m>. Then <m>f</m> takes that 7 and gives <m>y = 7^2 = 49</m>.</p>
+ <svg class="fig" viewBox="0 0 360 190" id="maps"></svg>
+ <div class="cap">Each <m>x</m> goes to a <m>u</m> by <m>g</m>, and each <m>u</m> goes to a <m>y</m> by <m>f</m>. The long arrow below goes straight from <m>x</m> to <m>y</m>.</div>
+ <p>The function that goes straight from <m>x</m> to <m>y</m> is called the <b>composite function</b> of <m>f</m> and <m>g</m>. We write it as</p>
+ <div class="box"><h4>Composite function</h4><div>
+  <span class="m eq">y = f(g(x))</span>
+  <span style="font-size:14px;color:var(--dim)">Read it as “<m>f</m> of <m>g</m> of <m>x</m>”. Work out <m>g(x)</m> first, then put that answer into <m>f</m>.</span>
  </div></div>
- <div class="prob"><div class="goalmini">You can split a composite into inside and outside.</div>
+ <div class="side"><b>Recall</b><span>You met <m>f(g(x))</m> in Chapter 1, day 2. Here we use it to find slopes.</span></div>
+ <div class="see"><b>See</b><div style="font-size:15px">With <m>g(x) = 3x + 1</m> and <m>f(u) = u^2</m>,
+  <div class="row"><m>f(g(x)) = (3x + 1)^2</m><small>put the whole of <m>3x + 1</m> where <m>u</m> was</small></div>
+  <div class="row"><m>f(g(0)) = f(1) = 1</m><small><m>g</m> first, then <m>f</m></small></div>
+  <div class="row"><m>g(f(1)) = g(1) = 4</m><small>but <m>f(g(1)) = 16</m>: the order matters</small></div>
+ </div></div>
+</section>
+
+<!-- p5 inside and outside -->
+<section class="pg" data-t="01 Inside and outside">
+ <h2 class="sec">Finding the inside and the outside</h2>
+ <p>In <m>f(g(x))</m>, the function <m>g</m> is used first. We call it the <b style="color:var(--blue)">inside function</b>. The function <m>f</m> is used last. We call it the <b style="color:var(--coral)">outside function</b>.</p>
+ <p>To find them in a formula, imagine working it out on a calculator for one number. For <m>y = (3x + 1)^5</m> at <m>x = 2</m>:</p>
+ <div class="al" style="grid-template-columns:auto 1fr;font-size:15px">
+  <span class="chip" style="background:var(--blue)">Step 1</span><span><m>3 · 2 + 1 = 7</m> &nbsp;← done first, so <m>3x + 1</m> is the inside</span>
+  <span class="chip" style="background:var(--coral)">Step 2</span><span><m>7^5 = 16807</m> &nbsp;← done last, so “to the power 5” is the outside</span>
+ </div>
+ <p>We give the inside its own letter, <m>u = 3x + 1</m>. Then <m>y = u^5</m>. One hard function has become two easy ones.</p>
+ <div class="side tip"><b>Tip</b><span>The inside is usually inside brackets, under a root, in a power, or after sin, cos, e or ln.</span></div>
+ <div class="see"><b>See</b><div>
+  <div class="row"><m>y = (3x + 1)^5</m><small>inside <m>u = 3x + 1</m> · outside <m>u^5</m></small></div>
+  <div class="row"><m>y = \sqrt{x^2 + 9}</m><small>inside <m>u = x^2 + 9</m> · outside <m>\sqrt{u}</m></small></div>
+  <div class="row"><m>y = e^{4x}</m><small>inside <m>u = 4x</m> · outside <m>e^u</m></small></div>
+  <div class="row"><m>y = ln(x^2 + 1)</m><small>inside <m>u = x^2 + 1</m> · outside <m>ln u</m></small></div>
+ </div></div>
+ <div class="prob"><div class="goalmini">You can split a composite function into inside and outside.</div>
   <h4>Problem 1 &nbsp;Name the inside and the outside.</h4>
   <div class="parts">
-   <div class="part">(1) <m>y = (x^3 − 2)^4</m> <button class="reveal" data-a="inside #x^3 − 2#, outside #u^4#">Answer</button></div>
-   <div class="part">(2) <m>y = sin(5x)</m> <button class="reveal" data-a="inside #5x#, outside #sin u#">Answer</button></div>
-   <div class="part">(3) <m>y = \frac{1}{(2x + 7)^3}</m> <button class="reveal" data-a="inside #2x + 7#, outside #u^{−3}#">Answer</button></div>
+   <div class="part">(1) <m>y = (x^3 − 2)^4</m> <button class="reveal" data-a="inside #u = x^3 − 2#, outside #u^4#">Answer</button></div>
+   <div class="part">(2) <m>y = sin(5x)</m> <button class="reveal" data-a="inside #u = 5x#, outside #sin u#">Answer</button></div>
+   <div class="part">(3) <m>y = \frac{1}{(2x + 7)^3}</m> <button class="reveal" data-a="inside #u = 2x + 7#, outside #\frac{1}{u^3}#">Answer</button></div>
   </div>
  </div>
 </section>
 
-<!-- p5 rule box + example 1 -->
-<section class="pg" data-t="01 The chain rule">
- <p>Back to the gears. If <m>u</m> changes 3 times as fast as <m>x</m>, and <m>y</m> changes 2 times as fast as <m>u</m>, then <m>y</m> changes <m>3 × 2 = 6</m> times as fast as <m>x</m>. Slopes are rates, so <b>slopes multiply along a chain</b>.</p>
- <div class="box"><h4>The chain rule</h4><div>
-  If <m>y = f(u)</m> and <m>u = g(x)</m>, then
-  <span class="m eq">\frac{dy}{dx} = \frac{dy}{du} · \frac{du}{dx}</span>
-  In one line: <span class="m eq">(f(g(x)))′ = f′(g(x)) · g′(x)</span>
-  <span style="font-size:14px;color:var(--dim)">Outside slope, with the inside left alone, times the inside slope.</span>
+<!-- p6 why slopes multiply -->
+<section class="pg" data-t="01 Why slopes multiply">
+ <h2 class="sec">The derivative of a composite function</h2>
+ <p>Let <m>y = f(u)</m> and <m>u = g(x)</m>. Suppose <m>x</m> changes by a small amount <m>Δx</m>. Then <m>u</m> changes by some amount <m>Δu</m>, and because <m>u</m> changed, <m>y</m> changes by some amount <m>Δy</m>.</p>
+ <svg class="fig" viewBox="0 0 360 96" id="deltas"></svg>
+ <p>The average rate of <m>y</m> compared with <m>x</m> can be split into two rates, as long as <m>Δu ≠ 0</m>:</p>
+ <span class="m eq">\frac{Δy}{Δx} = \frac{Δy}{Δu} · \frac{Δu}{Δx}</span>
+ <span class="why">This is ordinary fraction work: <m>Δu</m> on the top and bottom cancels.</span>
+ <p>Now let <m>Δx</m> shrink towards 0. Then <m>Δu</m> also shrinks towards 0, so each rate becomes a derivative.</p>
+ <div class="see"><b>See</b><div style="font-size:14.5px">Check with numbers: <m>y = (3x + 1)^2</m> at <m>x = 1</m>, so <m>u = 4</m>, with <m>Δx = 0.01</m>.
+  <table class="tbl"><tr><th></th><th>before</th><th>after</th><th>change</th></tr>
+  <tr><td><m>x</m></td><td>1</td><td>1.01</td><td><m>Δx = 0.01</m></td></tr>
+  <tr><td><m>u</m></td><td>4</td><td>4.03</td><td><m>Δu = 0.03</m></td></tr>
+  <tr><td><m>y</m></td><td>16</td><td>16.2409</td><td><m>Δy = 0.2409</m></td></tr></table>
+  <m>\frac{Δu}{Δx} = 3</m> and <m>\frac{Δy}{Δu} ≈ 8.03</m>, so <m>\frac{Δy}{Δx} ≈ 3 × 8.03 = 24.09</m>. The true slope is <m>2u · 3 = 24</m>.
  </div></div>
+ <div class="box"><h4>The chain rule</h4><div>
+  If <m>y = f(u)</m> and <m>u = g(x)</m> can both be differentiated, then
+  <span class="m eq">\frac{dy}{dx} = \frac{dy}{du} · \frac{du}{dx}</span>
+  Written with <m>f</m> and <m>g</m>: <span class="m eq">(f(g(x)))′ = f′(g(x)) · g′(x)</span>
+  <span style="font-size:14px;color:var(--dim)">In words: differentiate the outside and keep the inside as it is, then multiply by the derivative of the inside.</span>
+ </div></div>
+</section>
+
+<!-- p7 example 1 -->
+<section class="pg" data-t="01 Example 1">
  <div class="side"><b>Note</b><span>Leibniz's <m>\frac{dy}{du} · \frac{du}{dx}</m> looks like fractions where <m>du</m> cancels. It is not really cancelling, but it is a great memory aid.</span></div>
  <div class="ex"><h4><span>Example 1</span>Differentiate <m>y = (3x + 1)^5</m></h4><div class="sol">
   <b>Solution</b>Let the inside be <m>u = 3x + 1</m>, so <m>y = u^5</m>.
@@ -262,6 +307,7 @@ input[type=range]{width:100%;accent-color:var(--blue)}
 <!-- p7 section 02 -->
 <section class="pg" data-t="02 Powers and roots">
  <div class="strip"><div class="n">02</div><div><small>Chapter 6 · The chain rule</small><h1>Chain with powers and roots</h1></div></div>
+ <a class="les" href="../lesson.html#d28"><b>Lesson</b>Day 28: practise powers and roots ›</a>
  <div class="goal"><b>Learning<br>goal</b><div>Differentiate a power or a root of any function.</div></div>
  <p>Most chain rule questions are a <b>power of something</b>. Putting the chain rule and the power rule together gives one rule you will use every day.</p>
  <div class="box"><h4>The general power rule</h4><div>
@@ -423,11 +469,14 @@ function gear(cx,cy,r,teeth,col,rot=0){const n=teeth*2,p=[];for(let k=0;k<n;k++)
  return `<polygon points="${p.join(' ')}" fill="${col}" stroke="#1d2433" stroke-width="1.5" stroke-linejoin="round"/><circle cx="${cx}" cy="${cy}" r="${r*.3}" fill="#fff" stroke="#1d2433" stroke-width="1.5"/>`}
 S('opGears',`${gear(70,80,48,12,'#ffc93c')}${gear(152,88,26,7,'#ef5f6b',.2)}${gear(205,60,16,5,'#ffffff',.1)}<g fill="#fff" font-weight="800" font-size="14"><text x="265" y="60">×3</text><text x="265" y="84">×2</text><text x="265" y="112" font-size="18">= ×6</text></g>`);
 S('thinkGears',`<rect width="360" height="170" rx="14" fill="#fff"/>${gear(72,76,52,18,'#ef5f6b')}${gear(150,76,18,6,'#2f7de1',.26)}${gear(212,76,36,12,'#ffc93c',.13)}<g font-weight="900" font-size="15" text-anchor="middle"><text x="72" y="81">A</text><text x="150" y="81" fill="#fff" font-size="12">B</text><text x="212" y="81">C</text></g><g font-size="12" font-weight="700" fill="#5b6576" text-anchor="middle"><text x="72" y="150">A: 1 turn</text><text x="150" y="128">B: ×3</text><text x="212" y="134">C: ×2 of B</text></g><text x="308" y="72" font-size="22" font-weight="900" fill="#0e7c75" text-anchor="middle">C = ?</text><text x="308" y="94" font-size="11" font-weight="700" fill="#5b6576" text-anchor="middle">per turn of A</text>`);
-S('machines',`<defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1d2433"/></marker></defs>
-<g stroke="#1d2433" stroke-width="2" marker-end="url(#ar)"><line x1="34" y1="75" x2="86" y2="75"/><line x1="160" y1="75" x2="206" y2="75"/><line x1="280" y1="75" x2="330" y2="75"/></g>
-<rect x="88" y="40" width="70" height="70" rx="14" fill="#e8f1fd" stroke="#2f7de1" stroke-width="2.5"/><rect x="208" y="40" width="70" height="70" rx="14" fill="#fdecee" stroke="#ef5f6b" stroke-width="2.5"/>
-<g font-family="STIX Two Text,serif" font-style="italic" font-size="26" text-anchor="middle"><text x="123" y="84" fill="#2f7de1">g</text><text x="243" y="84" fill="#ef5f6b">f</text><text x="18" y="83">x</text><text x="183" y="64">u</text><text x="345" y="83">y</text></g>
-<g font-size="12" font-weight="700" text-anchor="middle" fill="#5b6576"><text x="123" y="130">inside: 3x + 1</text><text x="243" y="130">outside: u⁵</text><text x="123" y="30">works first</text><text x="243" y="30">works second</text></g>`);
+S('maps',`<defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1d2433"/></marker><marker id="ar2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#16a39a"/></marker></defs>
+<g fill="none" stroke-width="2"><ellipse cx="55" cy="72" rx="34" ry="56" stroke="#5b6576"/><ellipse cx="180" cy="72" rx="34" ry="56" stroke="#2f7de1"/><ellipse cx="305" cy="72" rx="34" ry="56" stroke="#ef5f6b"/></g>
+<g font-size="13" font-weight="800" text-anchor="middle"><text x="55" y="10">x</text><text x="180" y="10" fill="#2f7de1">u = g(x)</text><text x="305" y="10" fill="#ef5f6b">y = f(u)</text></g>
+<g font-family="STIX Two Text,serif" font-size="17" text-anchor="middle"><text x="55" y="45">0</text><text x="55" y="77">1</text><text x="55" y="109">2</text><text x="180" y="45">1</text><text x="180" y="77">4</text><text x="180" y="109">7</text><text x="305" y="45">1</text><text x="305" y="77">16</text><text x="305" y="109">49</text></g>
+<g stroke="#1d2433" stroke-width="1.5" marker-end="url(#ar)"><line x1="66" y1="40" x2="166" y2="40"/><line x1="66" y1="72" x2="166" y2="72"/><line x1="66" y1="104" x2="166" y2="104"/><line x1="192" y1="40" x2="288" y2="40"/><line x1="192" y1="72" x2="286" y2="72"/><line x1="192" y1="104" x2="286" y2="104"/></g>
+<g font-family="STIX Two Text,serif" font-style="italic" font-size="18" font-weight="700" text-anchor="middle"><text x="117" y="135" fill="#2f7de1">g</text><text x="242" y="135" fill="#ef5f6b">f</text></g>
+<path d="M55 134 Q180 210 300 134" fill="none" stroke="#16a39a" stroke-width="2.5" marker-end="url(#ar2)"/><text x="180" y="168" font-size="14" font-weight="800" fill="#0e7c75" text-anchor="middle">f(g(x))</text>`);
+S('deltas',`<g font-size="14" font-weight="700" text-anchor="middle"><rect x="6" y="20" width="92" height="46" rx="12" fill="#f4f6f9"/><rect x="134" y="20" width="92" height="46" rx="12" fill="#e8f1fd"/><rect x="262" y="20" width="92" height="46" rx="12" fill="#fdecee"/><text x="52" y="49">x moves Δx</text><text x="180" y="49" fill="#2f7de1">u moves Δu</text><text x="308" y="49" fill="#ef5f6b">y moves Δy</text></g><g stroke="#1d2433" stroke-width="2" marker-end="url(#ar)"><line x1="100" y1="43" x2="130" y2="43"/><line x1="228" y1="43" x2="258" y2="43"/></g><g font-size="12" fill="#5b6576" text-anchor="middle"><text x="115" y="86">Δu/Δx</text><text x="243" y="86">Δy/Δu</text></g>`);
 S('bike',`${gear(90,64,40,16,'#ffc93c')}<circle cx="268" cy="64" r="48" fill="none" stroke="#1d2433" stroke-width="5"/>${gear(268,64,16,6,'#ef5f6b')}<path d="M90 21 L268 46 M90 107 L268 82" stroke="#5b6576" stroke-width="3" stroke-dasharray="2 4"/><g font-size="12" font-weight="800" fill="#1d2433" text-anchor="middle"><text x="90" y="68">48</text><text x="268" y="68" fill="#fff">16</text></g>`);
 /* plot helpers */
 function plot(id,fn,x0,x1,y0,y1,extra=''){const W=360,H=+document.getElementById(id).viewBox.baseVal.height,X=x=>20+(x-x0)/(x1-x0)*(W-40),Y=y=>H-16-(y-y0)/(y1-y0)*(H-32);let d='';for(let k=0;k<=240;k++){const x=x0+(x1-x0)*k/240;d+=(k?'L':'M')+X(x).toFixed(1)+' '+Y(fn(x)).toFixed(1)}
