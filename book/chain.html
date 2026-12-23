@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Textbook mock-up: Chain rule</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=STIX+Two+Text:ital,wght@0,500;1,500&display=swap">
+<style>
+:root{--teal:#16a39a;--teal2:#0e7c75;--tealsoft:#e3f6f4;--coral:#ef5f6b;--coralsoft:#fdecee;--sun:#ffc93c;--sunsoft:#fff6d9;--ink:#1d2433;--dim:#5b6576;--line:#d8dee8;--card:#f4f6f9;--violet:#7a5cd6;--violetsoft:#f0ebff;--blue:#2f7de1;--bluesoft:#e8f1fd}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:#fff;color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;-webkit-text-size-adjust:100%}
+button{font:inherit;color:inherit;cursor:pointer}
+/* book: pages side by side, swipe or tap Next */
+#book{display:flex;height:calc(100% - 58px);overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+#book::-webkit-scrollbar{display:none}
+.pg{flex:0 0 100%;width:100%;height:100%;overflow-y:auto;overflow-x:hidden;scroll-snap-align:start;scroll-snap-stop:always;padding:18px 18px 34px;position:relative}
+.pg>*+*{margin-top:14px}
+nav#bar{position:fixed;left:0;right:0;bottom:0;height:58px;padding:0 10px env(safe-area-inset-bottom);display:flex;align-items:center;gap:8px;background:#fff;border-top:1px solid var(--line)}
+nav#bar button{border:0;border-radius:12px;height:42px;padding:0 14px;font-weight:700;background:var(--card)}
+nav#bar .nx{flex:1;background:var(--teal);color:#fff}
+#pno{font-size:13px;color:var(--dim);min-width:72px;text-align:center;font-weight:600}
+/* contents sheet */
+#toc{position:fixed;inset:0;background:rgba(20,26,38,.45);display:none;align-items:flex-end;z-index:9}
+#toc.on{display:flex}
+#toc>div{background:#fff;width:100%;max-height:80%;overflow-y:auto;border-radius:20px 20px 0 0;padding:18px}
+#toc h3{font-size:20px;margin-bottom:8px}
+#toc button{display:flex;width:100%;text-align:left;gap:10px;border:0;background:none;padding:10px 4px;border-bottom:1px dashed var(--line);font-weight:600}
+#toc button span{color:var(--teal);font-weight:800;min-width:34px}
+#toc button em{margin-left:auto;font-style:normal;color:var(--dim);font-weight:500}
+/* maths */
+.m{font-family:"STIX Two Text",Georgia,serif;font-size:1.13em;white-space:nowrap}
+.m i{font-style:italic}
+.fr{display:inline-grid;vertical-align:middle;text-align:center;line-height:1.15;margin:0 2px}
+.fr>span{padding:0 3px}.fr>span:first-child{border-bottom:1.6px solid}
+.rt>span{border-top:1.5px solid;padding:0 2px}
+.up{font-family:Inter,sans-serif;font-size:.86em}
+.eq{display:block;text-align:center;margin:8px 0;font-size:1.2em}
+.al{display:grid;grid-template-columns:auto 1fr;gap:4px 6px;align-items:center;margin:6px 0 2px}
+.al>:nth-child(odd){text-align:right}
+/* textbook parts */
+.chip{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.02em;padding:2px 9px;border-radius:99px;background:var(--teal);color:#fff}
+h2.sec{display:flex;align-items:center;gap:8px;font-size:20px;color:var(--teal2)}
+h2.sec::before{content:"";width:12px;height:22px;border-radius:7px;background:linear-gradient(var(--teal),var(--sun))}
+.goal{display:flex;gap:10px;align-items:flex-start;border:2px solid var(--teal);border-radius:14px;padding:9px 12px;background:#fff}
+.goal b{flex:none;font-size:12px;line-height:1.25;color:#fff;background:var(--teal);border-radius:8px;padding:4px 6px;text-align:center}
+.lead{color:var(--dim);font-size:15px}
+.think{background:var(--card);border-radius:18px;padding:14px;position:relative}
+.tag{display:inline-flex;align-items:center;gap:6px;font-weight:900;font-size:14px;color:#fff;background:var(--coral);padding:3px 10px 3px 6px;border-radius:99px;margin-bottom:8px}
+.tag svg{width:22px;height:22px}
+.q{display:flex;gap:8px;margin-top:6px}.q>b{flex:none;width:22px;height:22px;border-radius:50%;background:var(--teal);color:#fff;font-size:13px;display:grid;place-items:center;margin-top:2px}
+.side{display:flex;gap:8px;font-size:13.5px;line-height:1.5;color:var(--dim);border-left:3px solid var(--sun);padding:4px 0 4px 10px;background:linear-gradient(90deg,var(--sunsoft),#fff 70%);border-radius:0 8px 8px 0}
+.side b{color:var(--ink);flex:none}
+.side.tip{border-color:var(--blue);background:linear-gradient(90deg,var(--bluesoft),#fff 70%)}
+.box{border:2px solid var(--violet);border-radius:16px;overflow:hidden}
+.box h4{background:var(--violetsoft);color:var(--violet);padding:7px 12px;font-size:16px}
+.box>div{padding:10px 12px}
+.see{border:1.5px solid var(--bluesoft);border-radius:14px;padding:10px 12px}.see>b{display:inline-block;color:#fff;background:var(--blue);border-radius:8px;font-size:12px;padding:1px 8px;margin-bottom:4px}.see .row{display:flex;flex-wrap:wrap;gap:2px 10px;align-items:center;padding:5px 0;border-bottom:1px dashed var(--line)}.see .row:last-child{border:0}.see .row small{font-size:13.5px;color:var(--dim)}
+.ex{border:1.5px solid #f6b4ba;border-radius:16px;overflow:hidden}
+.ex h4{background:var(--coralsoft);padding:9px 12px;font-size:15.5px}
+.ex h4 span{color:var(--coral);font-weight:900;margin-right:6px}
+.ex .sol{padding:10px 12px;font-size:15px}
+.ex .sol>b:first-child{color:var(--coral);margin-right:6px}
+.ans{display:flex;justify-content:flex-end;margin-top:6px;font-weight:700;gap:6px;align-items:center}
+.ans::before{content:"Answer";font-size:11px;color:#fff;background:var(--coral);border-radius:5px;padding:1px 5px}
+.why{font-size:13px;color:var(--teal2);background:var(--tealsoft);border-radius:8px;padding:2px 8px;margin:2px 0 6px 0;display:block}
+.prob h4{font-size:16px;line-height:1.55;border-left:4px solid var(--coral);padding-left:8px}
+.prob .goalmini{font-size:12.5px;color:var(--teal2)}
+.prob .goalmini::before{content:"☑ "}
+.parts{display:grid;gap:8px;margin-top:8px}
+.part{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
+.reveal{border:1.5px dashed var(--coral);background:#fff;border-radius:10px;padding:3px 10px;font-size:13px;font-weight:700;color:var(--coral)}
+.reveal.on{border-style:solid;background:var(--coralsoft);color:var(--ink);font-weight:500}
+.together{border:2px dashed var(--teal);border-radius:18px;padding:14px;background:#fbfffe}
+.together .tag{background:var(--teal)}
+.blank{display:inline-flex;min-width:58px;height:30px;padding:0 8px;border:2px solid var(--teal);border-radius:8px;align-items:center;justify-content:center;background:#fff;font-family:"STIX Two Text",serif;font-size:17px;vertical-align:middle;margin:2px}
+.blank.ok{background:var(--tealsoft)}
+.picks{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.picks button{border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:3px 10px;font-family:"STIX Two Text",serif;font-size:16px}
+.picks button.used{opacity:.3}
+.further{border-top:4px solid var(--sun);background:var(--sunsoft);border-radius:0 0 18px 18px;padding:14px}
+.further .tag{background:#e79b00}
+.warn{border:2px solid var(--coral);border-radius:16px;padding:12px;background:#fff}
+.warn h4{color:var(--coral);font-size:15.5px}
+.bad{text-decoration:line-through;text-decoration-color:var(--coral);text-decoration-thickness:2px}
+.fig{display:block;width:100%;height:auto}
+.cap{font-size:12px;color:var(--dim);text-align:center;margin-top:2px}
+/* opener */
+.open{margin:-18px -18px 0;padding:22px 18px 18px;background:linear-gradient(160deg,var(--teal) 0%,#37c6b6 55%,#9be7dd 100%);color:#fff;border-radius:0 0 34px 34px;position:relative;overflow:hidden}
+.open .big{font-size:96px;line-height:.9;font-weight:900;opacity:.95;letter-spacing:-4px}
+.open h1{font-size:34px;line-height:1.1;margin-top:4px}
+.open p{opacity:.95}
+.quote{font-size:17px;line-height:1.45;border-left:4px solid var(--coral);padding-left:12px;font-weight:600}
+.quote small{display:block;font-size:12px;color:var(--dim);font-weight:500;margin-top:4px}
+.ready{border:2px solid var(--line);border-radius:18px;padding:12px}
+.ready h4{font-size:16px;margin-bottom:4px}
+.ready .from{font-size:12px;color:var(--dim);font-weight:700}
+.ready .from a{color:var(--teal2)}
+.mapc{display:grid;gap:8px}
+.mapc>div{display:flex;gap:10px;align-items:center;padding:8px 10px;border-radius:12px;background:var(--card);font-weight:600}
+.mapc>div b{color:var(--teal);font-size:20px;min-width:30px}
+.plan{border-radius:16px;background:var(--tealsoft);padding:12px;font-size:14.5px}
+/* section header strip */
+.strip{margin:-18px -18px 0;padding:16px 18px;background:linear-gradient(90deg,var(--tealsoft),#fff);display:flex;align-items:center;gap:12px}
+.strip .n{font-size:54px;font-weight:900;color:var(--teal);line-height:1;letter-spacing:-2px}
+.strip h1{font-size:24px;line-height:1.15}
+.strip small{display:block;font-size:12px;color:var(--teal2);font-weight:700}
+.explore .strip{background:linear-gradient(90deg,#ffe4ea,#fff)}.explore .strip .n{color:var(--coral);font-size:30px}
+.tool .strip{background:linear-gradient(90deg,#e2eeff,#fff)}.tool .strip .n{color:var(--blue);font-size:30px}
+.review .strip{background:linear-gradient(90deg,#ece6ff,#fff)}.review .strip .n{color:var(--violet);font-size:30px}
+.sum{background:var(--card);border-radius:16px;padding:12px}
+.sum h4{font-size:15px;color:var(--violet)}
+.hl{background:linear-gradient(transparent 55%,#fff07a 55%);padding:0 2px}
+.lvl{display:inline-block;font-weight:900;font-size:13px;color:#fff;border-radius:8px;padding:1px 8px;margin-right:6px}
+.mc{display:grid;gap:6px;margin-top:8px}
+.mc button{text-align:left;border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:7px 10px}
+.mc button.r{border-color:var(--teal);background:var(--tealsoft)}
+.mc button.w{border-color:var(--coral);background:var(--coralsoft)}
+.mc .fb{font-size:13.5px;line-height:1.5;padding:8px 10px;border-radius:10px;display:none}
+.mc .fb.on{display:block}
+.mc .fb.r{background:var(--tealsoft)}.mc .fb.w{background:var(--coralsoft)}
+input[type=range]{width:100%;accent-color:var(--blue)}
+.read{display:grid;grid-template-columns:1fr 1fr;gap:6px;font-size:14px}
+.read>div{background:var(--bluesoft);border-radius:10px;padding:6px 8px}
+.read b{display:block;font-size:18px;font-family:"STIX Two Text",serif}
+.hint{font-size:12px;color:var(--dim);text-align:center}
+</style>
+</head>
+<body>
+<div id="book">
+
+<!-- p1 chapter opener -->
+<section class="pg" data-t="Chapter opener">
+ <div class="open">
+  <div class="big">6</div>
+  <h1>The chain rule</h1>
+  <p>Functions inside functions, and how fast they change</p>
+  <svg class="fig" viewBox="0 0 360 150" id="opGears" aria-label="Three gears turning together"></svg>
+ </div>
+ <div class="quote">“A clock is a chain of gears. Turn the first one, and every other one turns at a speed you can work out in advance.”<small>The idea behind this chapter: rates multiply along a chain.</small></div>
+ <div class="mapc">
+  <div><b>01</b>Gears: why we multiply <em style="margin-left:auto;color:var(--dim);font-style:normal">p. 3</em></div>
+  <div><b>02</b>Chain with powers and roots <em style="margin-left:auto;color:var(--dim);font-style:normal">p. 7</em></div>
+  <div><b style="color:var(--coral)">✦</b>Explore: the growing balloon <em style="margin-left:auto;color:var(--dim);font-style:normal">p. 9</em></div>
+  <div><b style="color:var(--blue)">⚙</b>Tech tool: slope of sin(x²) <em style="margin-left:auto;color:var(--dim);font-style:normal">p. 10</em></div>
+  <div><b style="color:var(--violet)">✔</b>Chapter review <em style="margin-left:auto;color:var(--dim);font-style:normal">p. 11</em></div>
+ </div>
+ <div class="hint">Swipe left or tap Next to turn the page →</div>
+</section>
+
+<!-- p2 get ready -->
+<section class="pg" data-t="Get ready">
+ <h2 class="sec">Get ready</h2>
+ <p class="lead">Three quick checks from earlier chapters. If one feels shaky, tap its link and come back.</p>
+ <div class="ready">
+  <div class="from">Chapter 5 · <a href="../lesson.html#d21">Power rule</a></div>
+  <h4>1 &nbsp;Find <m>\frac{d}{dx} x^5</m>.</h4>
+  <div class="part"><button class="reveal" data-a="#5x^4#: bring the 5 down, then lower the power by one.">Show answer</button></div>
+ </div>
+ <div class="ready">
+  <div class="from">Chapter 1 · <a href="../lesson.html#d2">Composite functions</a></div>
+  <h4>2 &nbsp;If <m>f(u) = u^2</m> and <m>g(x) = 3x + 1</m>, write <m>f(g(x))</m>.</h4>
+  <div class="part"><button class="reveal" data-a="#(3x + 1)^2#: put the whole of #g(x)# where #u# was.">Show answer</button></div>
+ </div>
+ <div class="ready">
+  <div class="from">Chapter 4 · <a href="../lesson.html#d18">Derivative as a rate</a></div>
+  <h4>3 &nbsp;A car's distance is <m>s = 60t</m> km after <m>t</m> hours. How fast is it going?</h4>
+  <div class="part"><button class="reveal" data-a="60 km per hour: the slope #ds/dt# is the speed.">Show answer</button></div>
+ </div>
+ <div class="plan"><b>In this chapter</b> you will learn to find the slope of a function that sits inside another function, such as <m>(3x + 1)^5</m> or <m>\sqrt{x^2 + 9}</m>.<br><b>My plan:</b> two sections a day, then the review page.</div>
+</section>
+
+<!-- p3 section 01 opener -->
+<section class="pg" data-t="01 Gears: why we multiply">
+ <div class="strip"><div class="n">01</div><div><small>Chapter 6 · The chain rule</small><h1>Gears: why we multiply</h1></div></div>
+ <div class="goal"><b>Learning<br>goal</b><div>Explain why the slope of a chain is a product of slopes, and use the chain rule.</div></div>
+ <p class="lead">Gears in a bike, a balloon that grows as you blow, money that grows on money: in each one, one change drives another. The chain rule tells us how fast the last thing changes.</p>
+ <h2 class="sec">Functions inside functions</h2>
+ <div class="think">
+  <div class="tag"><svg viewBox="0 0 24 24"><circle cx="12" cy="10" r="7" fill="#fff"/><path d="M9 18h6v3H9z" fill="#fff"/><path d="M12 6v5" stroke="#ef5f6b" stroke-width="2" stroke-linecap="round"/></svg>Think first</div>
+  <p>Gear <b style="color:var(--coral)">A</b> drives gear <b style="color:var(--blue)">B</b>, and <b style="color:var(--blue)">B</b> drives <b style="color:#c48a00">C</b>. Each turn of A makes B turn 3 times. Each turn of B makes C turn 2 times.</p>
+  <svg class="fig" viewBox="0 0 360 170" id="thinkGears"></svg>
+  <div class="q"><b>1</b><div>A turns once. How many times does C turn? <button class="reveal" data-a="B turns 3 times, and each of those turns C twice, so C turns #3 × 2 = 6# times.">Answer</button></div></div>
+  <div class="q"><b>2</b><div>Do we add the rates or multiply them? <button class="reveal" data-a="Multiply. Adding gives #3 + 2 = 5#, but C really turns 6 times.">Answer</button></div></div>
+ </div>
+ <div class="side"><b>Recall</b><span>A rate is “how much one thing changes for each 1 of another”, like turns of B per turn of A.</span></div>
+</section>
+
+<!-- p4 composite + see -->
+<section class="pg" data-t="01 Inside and outside">
+ <p>A function can work like a machine. When one machine's output goes straight into the next machine, we get a <b>composite function</b>.</p>
+ <svg class="fig" viewBox="0 0 360 150" id="machines"></svg>
+ <div class="cap">The inside machine <m>g</m> works first; the outside machine <m>f</m> works on its output.</div>
+ <p>For <m>y = (3x + 1)^5</m>, the <b style="color:var(--blue)">inside</b> is <m>u = 3x + 1</m> and the <b style="color:var(--coral)">outside</b> is <m>y = u^5</m>. To spot them, ask: <i>what would I work out first on a calculator?</i> That is the inside.</p>
+ <div class="side tip"><b>Tip</b><span>Write <m>u</m> for the inside. It turns one hard function into two easy ones.</span></div>
+ <div class="see"><b>See</b><div>
+  <div class="row"><m>y = (3x + 1)^5</m><small>inside <m>3x + 1</m> · outside <m>u^5</m></small></div>
+  <div class="row"><m>y = \sqrt{x^2 + 9}</m><small>inside <m>x^2 + 9</m> · outside <m>\sqrt{u}</m></small></div>
+  <div class="row"><m>y = e^{4x}</m><small>inside <m>4x</m> · outside <m>e^u</m></small></div>
+  <div class="row"><m>y = ln(x^2 + 1)</m><small>inside <m>x^2 + 1</m> · outside <m>ln u</m></small></div>
+ </div></div>
+ <div class="prob"><div class="goalmini">You can split a composite into inside and outside.</div>
+  <h4>Problem 1 &nbsp;Name the inside and the outside.</h4>
+  <div class="parts">
+   <div class="part">(1) <m>y = (x^3 − 2)^4</m> <button class="reveal" data-a="inside #x^3 − 2#, outside #u^4#">Answer</button></div>
+   <div class="part">(2) <m>y = sin(5x)</m> <button class="reveal" data-a="inside #5x#, outside #sin u#">Answer</button></div>
+   <div class="part">(3) <m>y = \frac{1}{(2x + 7)^3}</m> <button class="reveal" data-a="inside #2x + 7#, outside #u^{−3}#">Answer</button></div>
+  </div>
+ </div>
+</section>
+
+<!-- p5 rule box + example 1 -->
+<section class="pg" data-t="01 The chain rule">
+ <p>Back to the gears. If <m>u</m> changes 3 times as fast as <m>x</m>, and <m>y</m> changes 2 times as fast as <m>u</m>, then <m>y</m> changes <m>3 × 2 = 6</m> times as fast as <m>x</m>. Slopes are rates, so <b>slopes multiply along a chain</b>.</p>
+ <div class="box"><h4>The chain rule</h4><div>
+  If <m>y = f(u)</m> and <m>u = g(x)</m>, then
+  <span class="m eq">\frac{dy}{dx} = \frac{dy}{du} · \frac{du}{dx}</span>
+  In one line: <span class="m eq">(f(g(x)))′ = f′(g(x)) · g′(x)</span>
+  <span style="font-size:14px;color:var(--dim)">Outside slope, with the inside left alone, times the inside slope.</span>
+ </div></div>
+ <div class="side"><b>Note</b><span>Leibniz's <m>\frac{dy}{du} · \frac{du}{dx}</m> looks like fractions where <m>du</m> cancels. It is not really cancelling, but it is a great memory aid.</span></div>
+ <div class="ex"><h4><span>Example 1</span>Differentiate <m>y = (3x + 1)^5</m></h4><div class="sol">
+  <b>Solution</b>Let the inside be <m>u = 3x + 1</m>, so <m>y = u^5</m>.
+  <div class="al"><span><m>\frac{dy}{du}</m></span><span><m>= 5u^4</m></span></div>
+  <span class="why">Power rule on the outside: the 5 comes down, the power drops to 4.</span>
+  <div class="al"><span><m>\frac{du}{dx}</m></span><span><m>= 3</m></span></div>
+  <span class="why">The slope of <m>3x + 1</m> is 3 everywhere.</span>
+  <div class="al"><span><m>\frac{dy}{dx}</m></span><span><m>= 5u^4 · 3 = 15(3x + 1)^4</m></span></div>
+  <span class="why">Multiply, then put the inside back in place of <m>u</m>.</span>
+  <div class="ans"><m>15(3x + 1)^4</m></div>
+ </div></div>
+ <div class="prob"><div class="goalmini">You can use the chain rule on a power of a line.</div>
+  <h4>Problem 2 &nbsp;Differentiate.</h4>
+  <div class="parts">
+   <div class="part">(1) <m>y = (2x − 1)^3</m> <button class="reveal" data-a="#3(2x − 1)^2 · 2 = 6(2x − 1)^2#">Answer</button></div>
+   <div class="part">(2) <m>y = (5 − x)^4</m> <button class="reveal" data-a="#4(5 − x)^3 · (−1) = −4(5 − x)^3#">Answer</button></div>
+   <div class="part">(3) <m>y = e^{4x}</m> <button class="reveal" data-a="#e^{4x} · 4 = 4e^{4x}#">Answer</button></div>
+  </div>
+ </div>
+</section>
+
+<!-- p6 together + further -->
+<section class="pg" data-t="01 Together">
+ <div class="together">
+  <div class="tag"><svg viewBox="0 0 24 24"><circle cx="8" cy="8" r="4" fill="#fff"/><circle cx="16" cy="8" r="4" fill="#fff"/><path d="M2 21c0-5 12-5 12 0M10 21c0-5 12-5 12 0" fill="#fff"/></svg>Together</div>
+  <p>Check the chain rule on <m>y = (3x + 1)^2</m>, where we can also expand. Tap a tile, then tap a box.</p>
+  <p style="margin-top:8px"><b>1</b> Expand: <m>y = 9x^2 + 6x + 1</m>, so <m>y′ =</m> <span class="blank" data-k="18x + 6"></span></p>
+  <p><b>2</b> Chain rule: outside <m>u^2</m> gives <m>2u</m>, inside gives <span class="blank" data-k="3"></span>, so <m>y′ = 2(3x + 1) ·</m> <span class="blank" data-k="3"></span> <m>=</m> <span class="blank" data-k="18x + 6"></span></p>
+  <div class="picks"><button>18x + 6</button><button>3</button><button>18x + 6</button><button>3</button><button>6x + 2</button><button>1</button></div>
+  <p id="tgOk" style="display:none;margin-top:8px;color:var(--teal2);font-weight:700">Both ways give 18x + 6. The chain rule agrees with expanding.</p>
+ </div>
+ <div class="warn"><h4>Common mistake: forgetting the inside slope</h4>
+  <p><span class="bad"><m>\frac{d}{dx}(3x + 1)^5 = 5(3x + 1)^4</m></span></p>
+  <p style="font-size:14.5px">This uses the outside slope only. Check at <m>x = 0</m> with a tiny step: <m>(1.003)^5 − 1 ≈ 0.015</m> over a step of <m>0.001</m> gives a slope of about 15, not 5. <b>Rule:</b> after the outside slope, always multiply by the inside slope.</p>
+ </div>
+ <div class="further"><div class="tag">Think further</div>
+  <p>A bike's pedals turn the front gear; the chain turns the back gear; the back gear turns the wheel. If the front gear has 48 teeth and the back has 16, how many times does the wheel turn for one turn of the pedals?</p>
+  <svg class="fig" viewBox="0 0 360 120" id="bike"></svg>
+  <div class="part"><button class="reveal" data-a="The back gear turns #48 ÷ 16 = 3# times, and the wheel is fixed to it, so 3 times. Change the back gear to 12 teeth and it becomes 4: a chain of rates, multiplied.">Show idea</button></div>
+ </div>
+</section>
+
+<!-- p7 section 02 -->
+<section class="pg" data-t="02 Powers and roots">
+ <div class="strip"><div class="n">02</div><div><small>Chapter 6 · The chain rule</small><h1>Chain with powers and roots</h1></div></div>
+ <div class="goal"><b>Learning<br>goal</b><div>Differentiate a power or a root of any function.</div></div>
+ <p>Most chain rule questions are a <b>power of something</b>. Putting the chain rule and the power rule together gives one rule you will use every day.</p>
+ <div class="box"><h4>The general power rule</h4><div>
+  <span class="m eq">\frac{d}{dx} (u)^n = n u^{n − 1} · u′</span>
+  <span style="font-size:14px;color:var(--dim)">A root is a power too: <m>\sqrt{u} = u^{1/2}</m> and <m>\frac{1}{u^3} = u^{−3}</m>.</span>
+ </div></div>
+ <div class="side"><b>Recall</b><span>Lowering a power by one: <m>\frac{1}{2} − 1 = −\frac{1}{2}</m> and <m>−3 − 1 = −4</m>. Negative powers go <i>down</i>.</span></div>
+ <div class="ex"><h4><span>Example 2</span>Differentiate <m>y = \sqrt{x^2 + 9}</m></h4><div class="sol">
+  <b>Solution</b>Write the root as a power: <m>y = (x^2 + 9)^{1/2}</m>, with inside <m>u = x^2 + 9</m>.
+  <div class="al"><span><m>y′</m></span><span><m>= \frac{1}{2}(x^2 + 9)^{−1/2} · 2x</m></span></div>
+  <span class="why">Power rule on the outside, inside left alone, times the inside slope <m>2x</m>.</span>
+  <div class="al"><span></span><span><m>= \frac{x}{\sqrt{x^2 + 9}}</m></span></div>
+  <span class="why">The ½ and the 2 cancel; a power of <m>−\frac{1}{2}</m> means 1 over a square root.</span>
+  <div class="ans"><m>\frac{x}{\sqrt{x^2 + 9}}</m></div>
+  <span style="font-size:13.5px;color:var(--dim)">Check at <m>x = 4</m>: <m>y = \sqrt{25} = 5</m> and the slope is <m>\frac{4}{5}</m>. On a circle-like curve that is a gentle slope, as the picture shows.</span>
+ </div></div>
+ <svg class="fig" viewBox="0 0 360 170" id="rootPlot"></svg>
+ <div class="cap"><m>y = \sqrt{x^2 + 9}</m> with its tangent at <m>x = 4</m>, slope <m>0.8</m>.</div>
+</section>
+
+<!-- p8 section 02 cont -->
+<section class="pg" data-t="02 Negative powers">
+ <div class="ex"><h4><span>Example 3</span>Differentiate <m>y = \frac{1}{(2x − 5)^3}</m></h4><div class="sol">
+  <b>Solution</b>Rewrite: <m>y = (2x − 5)^{−3}</m>.
+  <div class="al"><span><m>y′</m></span><span><m>= −3(2x − 5)^{−4} · 2</m></span></div>
+  <span class="why">The power drops from −3 to −4 (down, not up), times the inside slope 2.</span>
+  <div class="al"><span></span><span><m>= \frac{−6}{(2x − 5)^4}</m></span></div>
+  <div class="ans"><m>−\frac{6}{(2x − 5)^4}</m></div>
+ </div></div>
+ <div class="prob"><div class="goalmini">You can differentiate powers and roots of functions.</div>
+  <h4>Problem 3 &nbsp;Differentiate.</h4>
+  <div class="parts">
+   <div class="part">(1) <m>y = (x^2 + 1)^{10}</m> <button class="reveal" data-a="#10(x^2 + 1)^9 · 2x = 20x(x^2 + 1)^9#">Answer</button></div>
+   <div class="part">(2) <m>y = \sqrt{1 − 4x}</m> <button class="reveal" data-a="#\frac{1}{2}(1 − 4x)^{−1/2} · (−4) = \frac{−2}{\sqrt{1 − 4x}}#">Answer</button></div>
+   <div class="part">(3) <m>y = \frac{3}{x^2 + 1}</m> <button class="reveal" data-a="#3 · (−1)(x^2 + 1)^{−2} · 2x = \frac{−6x}{(x^2 + 1)^2}#">Answer</button></div>
+  </div>
+ </div>
+ <div class="further"><div class="tag">Think further</div>
+  <p>Is <m>y = (x^2)^3</m> a chain? Find <m>y′</m> with the chain rule, then by first writing <m>x^6</m>. Do they match?</p>
+  <div class="part"><button class="reveal" data-a="Chain: #3(x^2)^2 · 2x = 6x^5#. Simplified: #(x^6)′ = 6x^5#. They match, so the chain rule never disagrees with a shortcut.">Show idea</button></div>
+ </div>
+</section>
+
+<!-- p9 explore -->
+<section class="pg explore" data-t="Explore & connect">
+ <div class="strip"><div class="n">✦</div><div><small>Explore &amp; connect · Science</small><h1>How fast is the balloon growing?</h1></div></div>
+ <p>You blow air into a round balloon. Its radius grows by <b>0.5 cm each second</b>. How fast is its volume growing when the radius is 10 cm?</p>
+ <svg class="fig" viewBox="0 0 360 180" id="balloon"></svg>
+ <div class="box" style="border-color:var(--coral)"><h4 style="background:var(--coralsoft);color:var(--coral)">1 &nbsp;Build the chain</h4><div>
+  Time <m>t</m> drives the radius <m>r</m>, and <m>r</m> drives the volume <m>V = \frac{4}{3}π r^3</m>. So
+  <span class="m eq">\frac{dV}{dt} = \frac{dV}{dr} · \frac{dr}{dt}</span>
+ </div></div>
+ <div class="box" style="border-color:var(--coral)"><h4 style="background:var(--coralsoft);color:var(--coral)">2 &nbsp;Find each link</h4><div>
+  <m>\frac{dV}{dr} = 4π r^2</m>, which is the balloon's surface area. At <m>r = 10</m> this is <m>400π</m>.<br><m>\frac{dr}{dt} = 0.5</m>.
+ </div></div>
+ <div class="box" style="border-color:var(--coral)"><h4 style="background:var(--coralsoft);color:var(--coral)">3 &nbsp;Multiply</h4><div>
+  <m>\frac{dV}{dt} = 400π · 0.5 = 200π ≈ 628</m> cm³ each second.
+ </div></div>
+ <div class="further"><div class="tag">Explore</div><p>At <m>r = 20</m> the radius still grows 0.5 cm a second. Does the volume grow faster or slower than before? By how many times? Explain with the surface area.</p>
+ <div class="part"><button class="reveal" data-a="4 times faster: the surface #4π r^2# is 4 times bigger when #r# doubles, so each 0.5 cm layer holds 4 times more air.">Show idea</button></div></div>
+</section>
+
+<!-- p10 tech tool -->
+<section class="pg tool" data-t="Tech tool">
+ <div class="strip"><div class="n">⚙</div><div><small>Tech tool</small><h1>See the slope of sin(x²)</h1></div></div>
+ <p>Drag the slider. The red line touches <m>y = sin(x^2)</m>. Compare the chain-rule slope with a slope measured from two very close points.</p>
+ <svg class="fig" viewBox="0 0 360 200" id="tool"></svg>
+ <input type="range" id="tx" min="-2.2" max="2.2" step="0.01" value="1">
+ <div class="read">
+  <div>Chain rule <m>2x cos(x^2)</m><b id="r1"></b></div>
+  <div>Two close points<b id="r2"></b></div>
+ </div>
+ <div class="side tip"><b>Try</b><span>Move to <m>x = 0</m>. The slope is 0 there even though <m>cos(0) = 1</m>. Why? The inside slope <m>2x</m> is 0.</span></div>
+ <div class="side"><b>Notice</b><span>Further from 0, the waves get closer together. The inside <m>x^2</m> grows faster, so its slope <m>2x</m> makes the outside wave steeper.</span></div>
+</section>
+
+<!-- p11 review -->
+<section class="pg review" data-t="Chapter review">
+ <div class="strip"><div class="n">✔</div><div><small>Chapter 6 · The chain rule</small><h1>Chapter review</h1></div></div>
+ <div class="sum">
+  <h4>❶ Composite functions</h4>
+  <p style="font-size:14.5px">In <m>f(g(x))</m>, <m>g</m> is the <b>inside</b> (worked out first), <m>f</m> is the <b>outside</b>.</p>
+  <h4 style="margin-top:8px">❷ The chain rule</h4>
+  <p class="eq"><span class="hl"><m>\frac{dy}{dx} = \frac{dy}{du} · \frac{du}{dx}</m></span></p>
+  <p style="font-size:13px;color:var(--dim)">Outside slope (inside left alone) × inside slope. Rates multiply, like gears.</p>
+  <h4 style="margin-top:8px">❸ General power rule</h4>
+  <p class="eq"><span class="hl"><m>(u^n)′ = n u^{n − 1} · u′</m></span></p>
+  <p style="font-size:13px;color:var(--dim)">Roots: <m>\sqrt{u} = u^{1/2}</m>. One over: <m>u^{−n}</m>. Negative powers go down.</p>
+ </div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>01 &nbsp;Find <m>\frac{d}{dx}(4x − 3)^6</m></h4>
+  <div class="mc" data-fb>
+   <button data-w="Outside slope only: #6(4x − 3)^5# forgets the inside slope 4. At #x = 1# a tiny step gives slope about 24, not 6. Rule: multiply by the inside slope.">6(4x − 3)⁵</button>
+   <button data-r="Outside slope #6(4x − 3)^5#, inside slope 4, product #24(4x − 3)^5#. At #x = 1# that is 24, matching a tiny-step check.">24(4x − 3)⁵</button>
+   <button data-w="Power not lowered: #24(4x − 3)^6# keeps the power 6. At #x = 0# the true slope is #24(−3)^5 = −5832#, but this gives #24 · 729 = 17496#. Rule: the outside power drops by one.">24(4x − 3)⁶</button>
+  </div>
+ </div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>02 &nbsp;Find <m>\frac{d}{dx} \sqrt{x^3 + 8}</m> at <m>x = 1</m>.</h4>
+  <div class="mc" data-fb>
+   <button data-w="Inside slope left out: #\frac{1}{2\sqrt{9}} = \frac{1}{6}#. The inside #x^3 + 8# has slope #3x^2 = 3# at #x = 1#. Rule: after the outside slope, multiply by the inside slope.">1/6</button>
+   <button data-r="#\frac{1}{2}(x^3 + 8)^{−1/2} · 3x^2#. At #x = 1#: #\frac{3}{2 · 3} = \frac{1}{2}#.">1/2</button>
+   <button data-w="Power raised instead of lowered: #\frac{1}{2}(9)^{1/2} · 3 = 4.5#. A power of ½ becomes #−\frac{1}{2}#, giving a square root on the bottom. Rule: lower the power by one, even for fractions.">9/2</button>
+  </div>
+ </div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>03 &nbsp;A spill spreads in a circle. Its radius grows 2 m each minute. How fast is the area growing when <m>r = 5</m>?</h4>
+  <div class="mc" data-fb>
+   <button data-w="Only #\frac{dA}{dr} = 2π r = 10π#. That is area per metre of radius, not per minute. Rule: multiply by #\frac{dr}{dt} = 2# to finish the chain.">10π m² per minute</button>
+   <button data-w="Area itself, #π r^2 = 25π#, not its rate. Rule: a rate needs a derivative, here #\frac{dA}{dt} = 2π r · \frac{dr}{dt}#.">25π m² per minute</button>
+   <button data-r="#\frac{dA}{dt} = \frac{dA}{dr} · \frac{dr}{dt} = 2π(5) · 2 = 20π ≈ 62.8# m² per minute.">20π m² per minute</button>
+  </div>
+ </div>
+ <div class="plan"><b>Next chapter:</b> the chain rule with products and quotients. <b>Self-check:</b> ☐ I can name the inside and outside &nbsp;☐ I always multiply by the inside slope &nbsp;☐ I lower negative powers correctly.</div>
+</section>
+
+</div>
+
+<nav id="bar"><button id="prev">‹</button><button id="cbtn">Contents</button><span id="pno"></span><button class="nx" id="next">Next ›</button></nav>
+<div id="toc"><div><h3>Contents</h3><div id="tocl"></div></div></div>
+
+<script>
+/* maths: same short form as the lesson engine (#…# there, <m> here) */
+const UP=new Set('sin cos tan ln log lim'.split(' '));
+function M(s){let i=0;const seq=e=>{let o='';while(i<s.length&&s[i]!==e)o+=tok();i++;return o};const arg=()=>{if(s[i]==='{'){i++;return seq('}')}return tok()};
+ const sup=()=>{let o='';while(s[i]==='^'||s[i]==='_'){const t=s[i++]==='^'?'sup':'sub';o+=`<${t}>${arg()}</${t}>`}return o};
+ function tok(){const r=s.slice(i);let q;
+  if(q=/^\\([a-z]+)/.exec(r)){i+=q[0].length;if(q[1]==='frac'){const a=arg(),b=arg();return `<span class="fr"><span>${a}</span><span>${b}</span></span>`}if(q[1]==='sqrt')return `<span class="rt">√<span>${arg()}</span></span>`;throw Error(q[1])}
+  if(s[i]==='^'||s[i]==='_')return sup();
+  if(q=/^[a-zA-Z]+/.exec(r)){i+=q[0].length;return UP.has(q[0])?q[0]:[...q[0]].map(c=>`<i>${c}</i>`).join('')}
+  if(q=/^\d+(\.\d+)?/.exec(r)){i+=q[0].length;return q[0]}
+  const c=s[i++];return c==='{'?seq('}'):({'-':'−',"'":'′','<':'&lt;','>':'&gt;'})[c]??c}
+ return seq(null)}
+const fmt=t=>t.replace(/#([^#]+)#/g,(_,q)=>`<span class="m">${M(q)}</span>`);
+document.querySelectorAll('m').forEach(e=>e.outerHTML=`<span class="m">${M(e.textContent)}</span>`);
+document.querySelectorAll('.m.eq,.eq .m').forEach(e=>{if(!e.querySelector('i,sup,.fr'))e.innerHTML=M(e.textContent)});
+
+/* pages */
+const book=document.getElementById('book'),P=[...document.querySelectorAll('.pg')],cur=()=>Math.round(book.scrollLeft/book.clientWidth);
+const go=n=>{n=Math.max(0,Math.min(P.length-1,n));book.scrollTo({left:n*book.clientWidth,behavior:'smooth'})};
+const mark=()=>{const n=cur();pno.textContent=`p. ${n+1} / ${P.length}`;prev.disabled=n===0;next.textContent=n===P.length-1?'Done':'Next ›';history.replaceState(null,'','#p'+(n+1))};
+book.addEventListener('scroll',()=>{clearTimeout(book.t);book.t=setTimeout(mark,80)});
+prev.onclick=()=>go(cur()-1);next.onclick=()=>go(cur()+1);
+tocl.innerHTML=P.map((p,i)=>`<button data-p="${i}"><span>${i+1}</span>${p.dataset.t}<em>p. ${i+1}</em></button>`).join('');
+cbtn.onclick=()=>toc.classList.add('on');toc.onclick=e=>{const b=e.target.closest('[data-p]');if(b){toc.classList.remove('on');book.scrollTo({left:b.dataset.p*book.clientWidth})}else if(e.target===toc)toc.classList.remove('on')};
+addEventListener('load',()=>{const n=+(location.hash.slice(2))||1;book.scrollTo({left:(n-1)*book.clientWidth});mark()});
+addEventListener('resize',()=>book.scrollTo({left:cur()*book.clientWidth}));
+
+/* tap to show an answer */
+document.querySelectorAll('.reveal').forEach(b=>b.onclick=()=>{if(b.classList.contains('on'))return;b.classList.add('on');b.innerHTML=fmt(b.dataset.a)});
+/* multiple choice: each option explains itself */
+document.querySelectorAll('.mc').forEach(g=>{const fb=document.createElement('div');fb.className='fb';g.append(fb);
+ g.querySelectorAll('button').forEach(b=>b.onclick=()=>{g.querySelectorAll('button').forEach(x=>x.classList.remove('r','w'));const r='r' in b.dataset;b.classList.add(r?'r':'w');fb.className='fb on '+(r?'r':'w');fb.innerHTML=(r?'<b>Right.</b> ':'<b>Not quite.</b> ')+fmt(r?b.dataset.r:b.dataset.w)})});
+/* together: tap a tile, then a box */
+{let pick=null;const tiles=[...document.querySelectorAll('.picks button')],blanks=[...document.querySelectorAll('.blank')];
+ tiles.forEach(t=>t.onclick=()=>{if(t.classList.contains('used'))return;tiles.forEach(x=>x.style.outline='');pick=t;t.style.outline='2px solid var(--teal)'});
+ blanks.forEach(b=>b.onclick=()=>{if(!pick||b.classList.contains('ok'))return;if(pick.textContent===b.dataset.k){b.textContent=pick.textContent;b.classList.add('ok');pick.classList.add('used');pick.style.outline='';pick=null;if(blanks.every(x=>x.classList.contains('ok')))tgOk.style.display='block'}else{b.animate([{transform:'translateX(-4px)'},{transform:'translateX(4px)'},{transform:'none'}],{duration:220})}})}
+
+/* pictures */
+const S=(id,h)=>{document.getElementById(id).innerHTML=h};
+function gear(cx,cy,r,teeth,col,rot=0){const n=teeth*2,p=[];for(let k=0;k<n;k++){const a0=(k/n)*2*Math.PI+rot,a1=((k+1)/n)*2*Math.PI+rot,R=k%2?r:r+r*0.16;p.push(`${(cx+R*Math.cos(a0)).toFixed(1)},${(cy+R*Math.sin(a0)).toFixed(1)}`,`${(cx+R*Math.cos(a1)).toFixed(1)},${(cy+R*Math.sin(a1)).toFixed(1)}`)}
+ return `<polygon points="${p.join(' ')}" fill="${col}" stroke="#1d2433" stroke-width="1.5" stroke-linejoin="round"/><circle cx="${cx}" cy="${cy}" r="${r*.3}" fill="#fff" stroke="#1d2433" stroke-width="1.5"/>`}
+S('opGears',`${gear(70,80,48,12,'#ffc93c')}${gear(152,88,26,7,'#ef5f6b',.2)}${gear(205,60,16,5,'#ffffff',.1)}<g fill="#fff" font-weight="800" font-size="14"><text x="265" y="60">×3</text><text x="265" y="84">×2</text><text x="265" y="112" font-size="18">= ×6</text></g>`);
+S('thinkGears',`<rect width="360" height="170" rx="14" fill="#fff"/>${gear(72,76,52,18,'#ef5f6b')}${gear(150,76,18,6,'#2f7de1',.26)}${gear(212,76,36,12,'#ffc93c',.13)}<g font-weight="900" font-size="15" text-anchor="middle"><text x="72" y="81">A</text><text x="150" y="81" fill="#fff" font-size="12">B</text><text x="212" y="81">C</text></g><g font-size="12" font-weight="700" fill="#5b6576" text-anchor="middle"><text x="72" y="150">A: 1 turn</text><text x="150" y="128">B: ×3</text><text x="212" y="134">C: ×2 of B</text></g><text x="308" y="72" font-size="22" font-weight="900" fill="#0e7c75" text-anchor="middle">C = ?</text><text x="308" y="94" font-size="11" font-weight="700" fill="#5b6576" text-anchor="middle">per turn of A</text>`);
+S('machines',`<defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1d2433"/></marker></defs>
+<g stroke="#1d2433" stroke-width="2" marker-end="url(#ar)"><line x1="34" y1="75" x2="86" y2="75"/><line x1="160" y1="75" x2="206" y2="75"/><line x1="280" y1="75" x2="330" y2="75"/></g>
+<rect x="88" y="40" width="70" height="70" rx="14" fill="#e8f1fd" stroke="#2f7de1" stroke-width="2.5"/><rect x="208" y="40" width="70" height="70" rx="14" fill="#fdecee" stroke="#ef5f6b" stroke-width="2.5"/>
+<g font-family="STIX Two Text,serif" font-style="italic" font-size="26" text-anchor="middle"><text x="123" y="84" fill="#2f7de1">g</text><text x="243" y="84" fill="#ef5f6b">f</text><text x="18" y="83">x</text><text x="183" y="64">u</text><text x="345" y="83">y</text></g>
+<g font-size="12" font-weight="700" text-anchor="middle" fill="#5b6576"><text x="123" y="130">inside: 3x + 1</text><text x="243" y="130">outside: u⁵</text><text x="123" y="30">works first</text><text x="243" y="30">works second</text></g>`);
+S('bike',`${gear(90,64,40,16,'#ffc93c')}<circle cx="268" cy="64" r="48" fill="none" stroke="#1d2433" stroke-width="5"/>${gear(268,64,16,6,'#ef5f6b')}<path d="M90 21 L268 46 M90 107 L268 82" stroke="#5b6576" stroke-width="3" stroke-dasharray="2 4"/><g font-size="12" font-weight="800" fill="#1d2433" text-anchor="middle"><text x="90" y="68">48</text><text x="268" y="68" fill="#fff">16</text></g>`);
+/* plot helpers */
+function plot(id,fn,x0,x1,y0,y1,extra=''){const W=360,H=+document.getElementById(id).viewBox.baseVal.height,X=x=>20+(x-x0)/(x1-x0)*(W-40),Y=y=>H-16-(y-y0)/(y1-y0)*(H-32);let d='';for(let k=0;k<=240;k++){const x=x0+(x1-x0)*k/240;d+=(k?'L':'M')+X(x).toFixed(1)+' '+Y(fn(x)).toFixed(1)}
+ return {X,Y,svg:`<rect width="360" height="${H}" rx="14" fill="#f4f6f9"/><path d="M20 ${Y(0)}H340M${X(0)} 10V${H-10}" stroke="#9aa3b2" stroke-width="1.2"/><path d="${d}" fill="none" stroke="#2f7de1" stroke-width="3"/>`}}
+{const p=plot('rootPlot',x=>Math.sqrt(x*x+9),-6,6,0,8),t=x=>5+.8*(x-4);S('rootPlot',p.svg+`<path d="M${p.X(1)} ${p.Y(t(1))}L${p.X(6)} ${p.Y(t(6))}" stroke="#ef5f6b" stroke-width="2.5"/><circle cx="${p.X(4)}" cy="${p.Y(5)}" r="5" fill="#ef5f6b"/><text x="${p.X(4)-8}" y="${p.Y(5)-10}" font-size="13" font-weight="800" text-anchor="end">(4, 5)</text><text x="${p.X(0)+6}" y="${p.Y(3)+16}" font-size="12" fill="#5b6576">3</text>`)}
+S('balloon',`<rect width="360" height="180" rx="14" fill="#fdecee"/><g transform="translate(110 88)"><ellipse rx="58" ry="64" fill="#ef5f6b"/><ellipse rx="36" ry="40" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="4 4"/><path d="M0 0L58 0" stroke="#fff" stroke-width="2.5"/><text x="22" y="-6" fill="#fff" font-weight="800" font-size="14" font-family="STIX Two Text,serif" font-style="italic">r</text><ellipse cx="-22" cy="-30" rx="10" ry="16" fill="#fff" opacity=".35"/><path d="M-6 63L6 63L0 72Z" fill="#c9414c"/><path d="M0 72q10 20-6 34" stroke="#5b6576" fill="none" stroke-width="2"/></g>
+<g font-size="13" font-weight="700" fill="#1d2433"><text x="200" y="50">t (seconds)</text><text x="200" y="92">r (cm)</text><text x="200" y="134">V (cm³)</text></g><g fill="#ef5f6b" font-size="12" font-weight="800"><text x="214" y="71">↓ dr/dt = 0.5</text><text x="214" y="113">↓ dV/dr = 4πr²</text></g>`);
+/* tech tool */
+{const f=x=>Math.sin(x*x),d=x=>2*x*Math.cos(x*x),draw=()=>{const a=+tx.value,p=plot('tool',f,-2.4,2.4,-1.4,1.4),s=d(a),y=f(a),L=0.6;
+ document.getElementById('tool').innerHTML=p.svg+`<path d="M${p.X(a-L)} ${p.Y(y-s*L)}L${p.X(a+L)} ${p.Y(y+s*L)}" stroke="#ef5f6b" stroke-width="3"/><circle cx="${p.X(a)}" cy="${p.Y(y)}" r="6" fill="#ef5f6b"/><text x="24" y="24" font-size="13" font-weight="800">x = ${a.toFixed(2)}</text>`;
+ r1.textContent=s.toFixed(3);r2.textContent=((f(a+1e-4)-f(a-1e-4))/2e-4).toFixed(3)};tx.oninput=draw;draw()}
+</script>
+</body>
+</html>
