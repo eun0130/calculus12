@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Chemistry U13: Spectroscopy</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=STIX+Two+Text:ital,wght@0,500;1,500&family=Bangers&display=swap">
+<link rel="stylesheet" href="book.css">
+<style>
+/* this chapter only (shared look: book.css) */
+.parts .part>span{flex:1 1 100%}
+.chemu13go{display:block;margin-top:6px;font-size:13px;font-weight:700;color:var(--teal2)}
+.chemu13p{font-size:15px}
+.cover .ep{font-size:13px}
+.cover h1{font-size:36px;margin-top:6px}
+.cover .six{font-size:56px;top:34px}
+.mapc em{margin-left:auto;color:var(--dim);font-style:normal;white-space:nowrap}
+.board p{margin-top:6px}
+.tbl td,.tbl th{font-size:13px}
+</style>
+</head>
+<body>
+<div id="book">
+
+<!-- 1 -->
+<section class="pg" data-t="Cover">
+ <div class="cm cover">
+  <span class="six">U13</span>
+  <span class="ep">CHEMISTRY · UNIVERSITY YEAR 2</span>
+  <h1>Spectroscopy</h1>
+  <p style="color:#1d2433;font-weight:700">How chemists see molecules</p>
+  <svg class="fig" viewBox="0 0 360 180" id="chemu13_cover"></svg>
+ </div>
+ <div class="quote">No microscope you own can show a bond. But light can <b>shake</b> one, and a magnet can make a hydrogen nucleus <b>answer back</b>.<small>The last chemistry chapter.</small></div>
+ <div class="cast">
+  <div><svg viewBox="0 0 80 80" data-who="j" data-mood="happy"></svg><span><b>Jun</b><br>Second year. Has made something. Not sure what.</span></div>
+  <div><svg viewBox="0 0 80 80" data-who="d" data-mood="point"></svg><span><b>Professor Delta</b><br>A cat shaped like Δ, the sign for “change”.</span></div>
+ </div>
+ <div class="mapc">
+  <div><b>?</b>Get ready<em>p. 2</em></div>
+  <div><b>01</b>IR spectra<em>p. 3</em></div>
+  <div><b>02</b>NMR spectra<em>p. 10</em></div>
+  <div><b style="color:var(--teal)">✎</b>Together<em>p. 17</em></div>
+  <div><b style="color:var(--coral)">✦</b>Explore: spectra in daily life<em>p. 18</em></div>
+  <div><b style="color:var(--blue)">⚙</b>Tech tool: the spectrum lab<em>p. 19</em></div>
+  <div><b style="color:var(--violet)">✔</b>Review and boss battle<em>p. 20</em></div>
+  <div><b style="color:var(--violet)">⚑</b>Milestone check<em>p. 23</em></div>
+  <div><b style="color:var(--violet)">★</b>Your chemistry road<em>p. 24</em></div>
+ </div>
+ <div class="hint">Swipe left or tap Next to turn the page →</div>
+</section>
+
+<!-- 2 -->
+<section class="pg" data-t="Get ready">
+ <div class="cm"><span class="nar">Warm-up</span>
+  <div class="say j" data-mood="proud"><div>I can tell what a liquid is by looking. It is clear. Done.</div></div>
+  <div class="say d" data-mood="think"><div>Water, ethanol and propanone are all clear. Six checks first.</div></div></div>
+ <div class="ready"><div class="from">Chemistry U1 · Light in packets</div>
+  <h4>1 &nbsp;Light of higher frequency carries more or less energy per photon?</h4>
+  <div class="part"><button class="reveal" data-a="<b>More</b>: #E = hf#.">Show answer</button></div>
+  <a class="chemu13go" href="chemu1.html#p4">Rusty? Chemistry U1 ›</a></div>
+ <div class="ready"><div class="from">Chemistry U2 · Dipoles</div>
+  <h4>2 &nbsp;Which bond is more polar: C=O or C–C?</h4>
+  <div class="part"><button class="reveal" data-a="<b>C=O</b>. O pulls the shared electrons, so there is a dipole.">Show answer</button></div>
+  <a class="chemu13go" href="chemu2.html#p10">Rusty? Chemistry U2 ›</a></div>
+ <div class="ready"><div class="from">Chemistry U10 · Line drawings</div>
+  <h4>3 &nbsp;How many H are on the end carbon of a chain?</h4>
+  <div class="part"><button class="reveal" data-a="<b>3</b>: carbon makes 4 bonds, and one goes to the next carbon.">Show answer</button></div>
+  <a class="chemu13go" href="chemu10.html#p4">Rusty? Chemistry U10 ›</a></div>
+ <div class="ready"><div class="from">Chemistry U12 · Functional groups</div>
+  <h4>4 &nbsp;Name the groups: –OH, C=O, –COOH, –COOR.</h4>
+  <div class="part"><button class="reveal" data-a="Alcohol, carbonyl, carboxylic acid, ester.">Show answer</button></div>
+  <a class="chemu13go" href="chemu12.html#p13">Rusty? Chemistry U12 ›</a></div>
+ <div class="ready"><div class="from">Chemistry U12 · Oxidation</div>
+  <h4>5 &nbsp;Propan-2-ol + PCC gives what?</h4>
+  <div class="part"><button class="reveal" data-a="<b>Propanone</b>: a 2° alcohol gives a ketone.">Show answer</button></div>
+  <a class="chemu13go" href="chemu12.html#p9">Rusty? Chemistry U12 ›</a></div>
+ <div class="ready"><div class="from">Chemistry U10 · Isomers</div>
+  <h4>6 &nbsp;Two molecules with the same formula but different joining are called…</h4>
+  <div class="part"><button class="reveal" data-a="<b>Constitutional (structural) isomers</b>. A formula alone cannot tell them apart.">Show answer</button></div>
+  <a class="chemu13go" href="chemu10.html#p9">Rusty? Chemistry U10 ›</a></div>
+</section>
+
+<!-- 3 -->
+<section class="pg" data-ep="1" data-t="01 The smudged bottle">
+ <div class="strip"><div class="n">01</div><div><small>Episode 1 <span class="stars" data-ep="1"></span></small><h1>IR spectra</h1></div></div>
+ <div class="goal"><b>Learning<br>goal</b><div>Read an infrared spectrum and say which functional groups a molecule has, and which it lacks.</div></div>
+ <div class="cm"><span class="nar">A teaching lab on a rainy Vancouver afternoon</span>
+  <svg class="fig" viewBox="0 0 360 140" id="chemu13_lab"></svg>
+  <div class="say j" data-mood="confused"><div>The label got wet. It is ethanol, propanone or ethanoic acid. Do I sniff it?</div></div>
+  <div class="say d shout" data-mood="wow"><div><span class="sfx s">No sniffing!</span> Shine infrared light through a drop and let the bonds tell you.</div></div></div>
+ <div class="think"><div class="tag">Think first</div>
+  <svg class="fig" viewBox="0 0 360 100" id="chemu13_em"></svg>
+  <div class="q"><b>1</b><div>Infrared sits just below red light. Does one IR photon carry more or less energy than a visible photon? <button class="reveal" data-a="Less. Lower frequency, less energy: #E = hf#.">Answer</button></div></div>
+  <div class="q"><b>2</b><div>Too weak to break a bond. What could it do instead? <button class="reveal" data-a="Make the bond vibrate harder: stretch or bend.">Answer</button></div></div></div>
+ <div class="board"><h4>Infrared (IR) spectroscopy</h4>
+  <p>A molecule absorbs IR light whose frequency <b>matches one of its vibrations</b>. Which frequencies go missing tells us which bonds are there.</p></div>
+</section>
+
+<!-- 4 -->
+<section class="pg" data-ep="1" data-t="01 Bonds are springs">
+ <h2 class="sec">A bond is like a spring</h2>
+ <svg class="fig" viewBox="0 0 360 150" id="chemu13_spring"></svg>
+ <p class="chemu13p">Two atoms on a spring bounce at one natural frequency. A <b>stiffer</b> spring is faster. <b>Heavier</b> atoms are slower.</p>
+ <p class="chemu13p">Chemists count in <b>wavenumbers</b>: how many waves fit in 1 cm, written <b>cm⁻¹</b>. More waves per cm means higher frequency and more energy.</p>
+ <div class="board"><h4>Wavenumber of a stretch</h4>
+  <p class="m eq"><m>\t{wavenumber} = \frac{1}{2πc} \sqrt{\frac{k}{μ}}</m></p>
+  <p class="m eq"><m>μ = \frac{m_1 m_2}{m_1 + m_2}</m></p>
+  <p><i>k</i> = bond stiffness (N/m), <i>μ</i> = reduced mass (kg), <i>c</i> = speed of light in cm/s (2.998 × 10¹⁰).</p></div>
+ <h2 class="sec">How we know it works</h2>
+ <p class="chemu13p">Swap H for heavy hydrogen (D, mass 2). The spring is the same, only the mass changes.</p>
+ <p class="chemu13p">C–H: μ = 12×1 ÷ 13 = 0.923 u. C–D: μ = 12×2 ÷ 14 = 1.714 u. So the frequency should drop by <m>\sqrt{\frac{1.714}{0.923}} = 1.36</m>, from about 3000 to about <b>2200 cm⁻¹</b>. Real C–D stretches do appear near 2200.</p>
+ <svg class="fig" viewBox="0 0 360 190" id="chemu13_bars"></svg>
+ <div class="cap">Stretches from the formula. Stiffness values are rounded, typical ones.</div>
+ <div class="side tip"><b>Pattern</b><span>Triple > double > single (stiffness). Bonds to H are high because H is so light.</span></div>
+</section>
+
+<!-- 5 -->
+<section class="pg" data-ep="1" data-t="01 Reading a spectrum">
+ <h2 class="sec">What the graph shows</h2>
+ <p class="chemu13p">The instrument sends IR light through the sample and measures the fraction that gets through, the <b>transmittance</b> (%T). A <b>dip</b> means light was absorbed. The dips are still called “peaks”.</p>
+ <svg class="fig" viewBox="0 0 360 180" id="chemu13_axes"></svg>
+ <div class="cap">Simplified sketch of ethanol, not measured data. Note: the numbers run <b>backwards</b>, high on the left.</div>
+ <table class="tbl"><tr><th>part</th><th>range (cm⁻¹)</th><th>read it as</th></tr>
+  <tr><td><b>diagnostic region</b></td><td>4000 to 1500</td><td>which groups are there</td></tr>
+  <tr><td><b>fingerprint region</b></td><td>1500 to 500</td><td>crowded; match it to a known sample</td></tr></table>
+ <div class="side tip"><b>Order of looking</b><span>1) Is there a C=O dip near 1700? 2) Is there a broad O–H above 3000? 3) Then check the rest.</span></div>
+ <div class="think"><div class="tag">Think first</div>
+  <div class="q"><b>1</b><div>A dip reaches 15 %T. What fraction of that light was stopped or scattered? <button class="reveal" data-a="About 85%.">Answer</button></div></div></div>
+</section>
+
+<!-- 6 -->
+<section class="pg" data-ep="1" data-t="01 The peaks to know">
+ <div class="board"><h4>Where to look (typical ranges)</h4>
+  <p>All values in cm⁻¹.</p>
+  <p><b>O–H</b> alcohol: 3200–3600, broad</p>
+  <p><b>O–H</b> acid: 2500–3300, very broad</p>
+  <p><b>N–H</b>: 3300–3500 · <b>C–H</b>: 2850–3100</p>
+  <p><b>C≡N, C≡C</b>: 2100–2260</p>
+  <p><b>C=O</b>: 1650–1780, strong and sharp</p>
+  <p><b>C=C</b>: 1620–1680 · <b>C–O</b>: 1000–1300</p></div>
+ <svg class="fig" viewBox="0 0 360 170" id="chemu13_s_one"></svg>
+ <div class="cap">Ethanol: broad O–H, C–O near 1050, no C=O.</div>
+ <svg class="fig" viewBox="0 0 360 170" id="chemu13_s_ket"></svg>
+ <div class="cap">Propanone: a tall C=O near 1715, no O–H.</div>
+ <svg class="fig" viewBox="0 0 360 170" id="chemu13_s_acid"></svg>
+ <div class="cap">Ethanoic acid: very broad O–H <b>and</b> C=O. All three are simplified sketches.</div>
+ <div class="side tip"><b>Why broad?</b><span>Hydrogen bonds pull on O–H by different amounts in different molecules, so many frequencies are absorbed.</span></div>
+</section>
+
+<!-- 7 -->
+<section class="pg" data-ep="1" data-t="01 Which vibrations show">
+ <h2 class="sec">No change in dipole, no peak</h2>
+ <p class="chemu13p">Light is a wiggling electric field. It can only push a vibration that <b>changes the molecule’s dipole</b> (how uneven the charge is).</p>
+ <svg class="fig" viewBox="0 0 360 230" id="chemu13_co2"></svg>
+ <div class="cap">CO₂: the even stretch is invisible to IR; the other two motions show.</div>
+ <div class="board"><h4>Selection rule</h4>
+  <p>A vibration absorbs IR only if it <b>changes the dipole moment</b>. N₂ and O₂ do not absorb; CO₂, H₂O and CH₄ do.</p></div>
+ <h2 class="sec">Watching a reaction</h2>
+ <p class="chemu13p">Oxidise ethanol to ethanoic acid (chapter U12). The IR shows the change: a <b>new C=O</b> appears near 1710 and the O–H spreads very wide.</p>
+ <svg class="fig" viewBox="0 0 360 100" id="chemu13_watch"></svg>
+ <div class="side tip"><b>Peak size</b><span>A very polar bond like C=O gives a strong dip. An almost even C=C gives a weak one, sometimes none.</span></div>
+</section>
+
+<!-- 8 -->
+<section class="pg" data-ep="1" data-t="01 Worked examples">
+ <div class="ex"><h4><span>Example 1</span>A compound has a strong dip at 1715 and nothing broad above 3200. Ethanol, propanone or ethanoic acid?<em class="on">on-ramp</em></h4><div class="sol"><b>Solution</b>
+  1715 is C=O<span class="why">So not ethanol.</span>
+  no broad O–H<span class="why">So not the acid.</span>
+  <div class="ans">propanone: Jun’s bottle</div></div></div>
+ <div class="ex"><h4><span>Example 2</span>A bond with k = 1190 N/m joins C (12) and O (16). Where does it absorb?</h4><div class="sol"><b>Solution</b>
+  <m>μ = \frac{12 × 16}{28} = 6.86</m> u = 1.14 × 10⁻²⁶ kg<span class="why">1 u = 1.6605 × 10⁻²⁷ kg.</span>
+  <m>\sqrt{\frac{1190}{1.14 × 10^{−26}}} = 3.23 × 10^{14}</m> per second<span class="why">This is √(k/μ).</span>
+  divide by 2πc = 1.88 × 10¹¹<div class="ans">about 1720 cm⁻¹ (a C=O)</div></div></div>
+ <div class="ex"><h4><span>Example 3</span>How much energy does 1 mol of 1715 cm⁻¹ photons carry?</h4><div class="sol"><b>Solution</b>
+  <m>E = hc × 1715 = 3.41 × 10^{−20}</m> J each<span class="why">h = 6.626 × 10⁻³⁴ J·s, c = 2.998 × 10¹⁰ cm/s.</span>
+  × 6.022 × 10²³<span class="why">A C=O bond needs several hundred kJ/mol to break, so IR only shakes it.</span>
+  <div class="ans">about 20.5 kJ/mol</div></div></div>
+</section>
+
+<!-- 9 -->
+<section class="pg" data-ep="1" data-t="01 Practice and mistakes">
+ <div class="prob"><div class="goalmini">You can read an IR spectrum.</div><h4>Problem set 1</h4>
+  <div class="parts">
+   <div class="part">(1) Very broad dip 2500–3300 plus a strong one at 1710. Group? <button class="reveal" data-a="Carboxylic acid, –COOH.">Answer</button></div>
+   <div class="part">(2) Broad dip at 3350, no dip near 1700. Group? <button class="reveal" data-a="Alcohol, –OH.">Answer</button></div>
+   <div class="part">(3) Which absorbs at a higher wavenumber: C–C, C=C or C≡C? <button class="reveal" data-a="C≡C: the stiffest spring, about 2100.">Answer</button></div>
+   <div class="part">(4) Does O₂ absorb IR? <button class="reveal" data-a="No. Stretching two equal atoms never makes a dipole.">Answer</button></div>
+   <div class="part">(5) Wavelength of 3000 cm⁻¹ light? <button class="reveal" data-a="#\frac{1}{3000}# cm #= 3.33 × 10^{−4}# cm, about 3.33 µm.">Answer</button></div>
+  </div></div>
+ <div class="cm"><span class="nar">Jun’s verdict</span>
+  <svg class="fig" viewBox="0 0 360 150" id="chemu13_wrong1"></svg>
+  <div class="say j" data-mood="proud"><div>A dip near 1050. That is C–O. So it is an alcohol!</div></div>
+  <div class="say d shout" data-mood="wow"><div><span class="sfx s">Look left!</span> No broad O–H. An ester also has C–O.</div></div>
+  <div class="say j" data-mood="facepalm"><div>And there is a C=O at 1740. It is an ester.</div></div></div>
+ <div class="warn"><h4>Common mistake</h4>
+  <p class="no">Naming a group from one dip in the crowded fingerprint region.</p>
+  <p class="yes">Start with the strong dips above 1500, then use C–O as support.</p></div>
+ <div class="further"><div class="tag">Think further</div><p class="chemu13p">Can IR tell propan-1-ol from propan-2-ol?</p>
+  <div class="part"><button class="reveal" data-a="Both show O–H, C–H and C–O. Only the fingerprint differs, so compare with known samples, or use NMR (next).">Show answer</button></div></div>
+</section>
+
+<!-- 10 -->
+<section class="pg" data-ep="2" data-t="02 Inside the magnet">
+ <div class="strip"><div class="n">02</div><div><small>Episode 2 <span class="stars" data-ep="2"></span></small><h1>NMR spectra</h1></div></div>
+ <div class="goal"><b>Learning<br>goal</b><div>Use the number, position, size and splitting of ¹H NMR signals to draw a molecule.</div></div>
+ <div class="cm"><span class="nar">A hospital corridor, outside the MRI room</span>
+  <svg class="fig" viewBox="0 0 360 140" id="chemu13_mri"></svg>
+  <div class="say j" data-mood="wow"><div>A giant magnet takes pictures of my knee? What is it looking at?</div></div>
+  <div class="say d" data-mood="happy"><div>Mostly the <b>H nuclei</b> in water and fat. Chemists use the same physics, called <b>NMR</b>, on a thin tube of solution.</div></div></div>
+ <p class="chemu13p">A ¹H nucleus acts like a tiny magnet. In a strong field it lines up <b>with</b> the field (lower energy) or <b>against</b> it (higher). Radio waves of just the right frequency flip it.</p>
+ <svg class="fig" viewBox="0 0 360 170" id="chemu13_split_e"></svg>
+ <div class="board"><h4>Nuclear magnetic resonance</h4>
+  <p>The energy gap, and so the radio frequency, <b>grows with the field</b>. For ¹H: <b>42.58 MHz per tesla</b>. A 400 MHz instrument has a field of about 9.39 T.</p></div>
+ <div class="side tip"><b>Why so big?</b><span>At 400 MHz and room temperature, the lower state has only about 32 extra nuclei per million. A stronger magnet means a stronger signal.</span></div>
+</section>
+
+<!-- 11 -->
+<section class="pg" data-ep="2" data-t="02 Chemical shift">
+ <h2 class="sec">Electrons shield the nucleus</h2>
+ <p class="chemu13p">Electrons around an H make a small field that works against the magnet. More electron density means <b>more shielding</b>. A nearby O or C=O pulls electrons away (<b>deshielding</b>), so that H needs a higher frequency.</p>
+ <div class="board"><h4>Chemical shift, δ, in ppm</h4>
+  <p class="m eq"><m>δ = \frac{ν_{sample} − ν_{TMS}}{ν_{instrument}} × 10^6</m></p>
+  <p>Zero is <b>TMS</b>, Si(CH₃)₄. “ppm” = parts per million.</p></div>
+ <p class="chemu13p"><b>Why divide?</b> The gap in Hz grows with the magnet, but the ratio does not. A signal 868 Hz from TMS at 400 MHz is <m>\frac{868}{400} = 2.17</m> ppm. At 60 MHz it is 130 Hz, still 2.17 ppm.</p>
+ <svg class="fig" viewBox="0 0 360 220" id="chemu13_scale"></svg>
+ <div class="cap">Typical ¹H shifts. Ranges overlap, and O–H moves around.</div>
+</section>
+
+<!-- 12 -->
+<section class="pg" data-ep="2" data-t="02 Signals and area">
+ <h2 class="sec">How many signals?</h2>
+ <p class="chemu13p">H atoms in the <b>same surroundings</b> are <b>equivalent</b>: they give <b>one</b> signal. Count the different kinds.</p>
+ <svg class="fig" viewBox="0 0 360 230" id="chemu13_equiv"></svg>
+ <h2 class="sec">How big?</h2>
+ <p class="chemu13p">The <b>area</b> under a signal (the <b>integration</b>) is proportional to the number of H in it. It gives a ratio.</p>
+ <svg class="fig" viewBox="0 0 360 160" id="chemu13_integ"></svg>
+ <div class="cap">Methyl ethanoate sketch: two CH₃ groups, equal areas, very different shifts.</div>
+ <div class="think"><div class="tag">Think first</div>
+  <div class="q"><b>1</b><div>A spectrum of C₄H₁₀O has areas 6 : 4. How many H does each signal stand for? <button class="reveal" data-a="6 H and 4 H (they add to 10). That fits ethoxyethane: two CH₃ and two CH₂.">Answer</button></div></div></div>
+</section>
+
+<!-- 13 -->
+<section class="pg" data-ep="2" data-t="02 Splitting">
+ <h2 class="sec">Neighbours split the signal</h2>
+ <p class="chemu13p">An H also feels the tiny magnets of H on the <b>next carbon</b>. Each neighbour points up or down, nudging the field a little.</p>
+ <svg class="fig" viewBox="0 0 360 250" id="chemu13_tree"></svg>
+ <div class="board"><h4>The n + 1 rule</h4>
+  <p>A signal with <b>n</b> equivalent neighbouring H is split into <b>n + 1</b> lines.</p>
+  <p>Heights follow Pascal’s triangle: 1:1, 1:2:1, 1:3:3:1.</p></div>
+ <svg class="fig" viewBox="0 0 360 170" id="chemu13_eth"></svg>
+ <div class="cap">Ethanol sketch. CH₃ sees 2 H: triplet. CH₂ sees 3 H: quartet. Line spacing is widened so you can see it.</div>
+ <div class="side tip"><b>OH is quiet</b><span>O–H hydrogens swap between molecules so fast that they usually show one plain singlet and split nothing. Adding D₂O makes that signal vanish.</span></div>
+</section>
+
+<!-- 14 -->
+<section class="pg" data-ep="2" data-t="02 Carbon-13 and the routine">
+ <h2 class="sec">¹³C NMR: count the carbons</h2>
+ <p class="chemu13p">Only about 1.1% of carbon is ¹³C, the kind NMR sees. In a usual ¹³C spectrum each different carbon gives <b>one line</b>, from 0 to about 220 ppm. A C=O carbon sits far out, near 160–220.</p>
+ <svg class="fig" viewBox="0 0 360 120" id="chemu13_c13"></svg>
+ <div class="cap">Propanone has 3 carbons but only 2 kinds: 2 lines.</div>
+ <h2 class="sec">The detective routine</h2>
+ <svg class="fig" viewBox="0 0 360 280" id="chemu13_flow"></svg>
+ <div class="board"><h4>Rings plus double bonds</h4>
+  <p class="m eq"><m>\t{DBE} = \frac{2C + 2 + N − H − X}{2}</m></p>
+  <p>C, H, N = numbers of those atoms, X = halogens. O is ignored. DBE 1 means one double bond or one ring.</p></div>
+ <p class="chemu13p">C₄H₈O₂: <m>\frac{8 + 2 − 8}{2} = 1</m>. One C=O would use it up.</p>
+</section>
+
+<!-- 15 -->
+<section class="pg" data-ep="2" data-t="02 Worked examples">
+ <div class="ex"><h4><span>Example 4</span>Signals, areas and splitting for butanone, CH₃COCH₂CH₃?<em class="on">on-ramp</em></h4><div class="sol"><b>Solution</b>
+  <svg class="fig" viewBox="0 0 360 160" id="chemu13_ex4"></svg>
+  CH₃ next to C=O: singlet, 3 H, 2.14<span class="why">No H on the carbon next door.</span>
+  CH₂: quartet, 2 H, 2.45<span class="why">3 neighbours.</span>
+  end CH₃: triplet, 3 H, 1.06<span class="why">2 neighbours.</span>
+  <div class="ans">3 signals: s, q, t (3 : 2 : 3)</div></div></div>
+ <div class="ex"><h4><span>Example 5</span>C₃H₇Br shows a doublet (6 H, 1.7) and a septet (1 H, 4.3). Structure?</h4><div class="sol"><b>Solution</b>
+  septet: 6 neighbours<span class="why">6 + 1 = 7 lines.</span>
+  doublet: 1 neighbour<span class="why">Two equal CH₃ on one CH.</span>
+  4.3 ppm: CH next to Br<div class="ans">2-bromopropane</div></div></div>
+ <div class="ex"><h4><span>Example 6</span>C₄H₈O₂, IR 1740. NMR: triplet 1.26 (3 H), singlet 2.04 (3 H), quartet 4.12 (2 H).</h4><div class="sol"><b>Solution</b>
+  1740: ester C=O<span class="why">No broad O–H, so not an acid.</span>
+  t + q: an ethyl group; q at 4.12 means O–CH₂<span class="why">O deshields it.</span>
+  s at 2.04: CH₃ next to C=O<div class="ans">ethyl ethanoate, CH₃COOCH₂CH₃</div></div></div>
+</section>
+
+<!-- 16 -->
+<section class="pg" data-ep="2" data-t="02 Practice and mistakes">
+ <div class="prob"><div class="goalmini">You can read ¹H NMR.</div><h4>Problem set 2</h4>
+  <div class="parts">
+   <div class="part">(1) How many ¹H signals has propanone? <button class="reveal" data-a="One singlet: all 6 H are equivalent.">Answer</button></div>
+   <div class="part">(2) An H has 4 equivalent neighbours. How many lines? <button class="reveal" data-a="5 (a quintet).">Answer</button></div>
+   <div class="part">(3) A peak is 600 Hz from TMS on a 300 MHz instrument. δ? <button class="reveal" data-a="#\frac{600}{300} = 2.00# ppm.">Answer</button></div>
+   <div class="part">(4) A signal at 9.8 ppm suggests what? <button class="reveal" data-a="An aldehyde H, –CHO.">Answer</button></div>
+   <div class="part">(5) How many ¹³C lines has ethanol? <button class="reveal" data-a="Two: two different carbons.">Answer</button></div>
+  </div></div>
+ <div class="cm"><span class="nar">Jun counts lines</span>
+  <svg class="fig" viewBox="0 0 360 110" id="chemu13_wrong2"></svg>
+  <div class="say j" data-mood="proud"><div>A quartet. So that carbon has 4 H!</div></div>
+  <div class="say d" data-mood="laugh"><div>Splitting reports the <b>neighbours</b>, not itself. Area reports itself.</div></div>
+  <div class="say j" data-mood="facepalm"><div>Quartet: 3 H next door. Area 2: CH₂.</div></div></div>
+ <div class="warn"><h4>Common mistake</h4>
+  <p class="no">Lines = number of H in this group.</p>
+  <p class="yes">Lines − 1 = neighbouring H. Area = H in this group.</p></div>
+ <div class="further"><div class="tag">Think further</div><p class="chemu13p">Ethanal, CH₃CHO: what splitting do you expect?</p>
+  <div class="part"><button class="reveal" data-a="CH₃: doublet (1 neighbour), about 2.2. CHO: quartet (3 neighbours), about 9.8.">Show answer</button></div></div>
+</section>
+
+<!-- 17 -->
+<section class="pg" data-ep="2" data-t="Together">
+ <h2 class="sec">Together: the sweet-smelling liquid</h2>
+ <div class="cm"><span class="nar">Made-up lab sample</span>
+  <p class="chemu13p">Formula <b>C₄H₈O₂</b>. IR: strong dip at 1740, nothing broad above 3200. Its ¹H NMR:</p>
+  <svg class="fig" viewBox="0 0 360 160" id="chemu13_tog"></svg></div>
+ <div class="together"><div class="tag">Together</div>
+  <p>Tap a tile, then a box.</p>
+  <p><b>1</b> DBE: <span class="blank" data-k="1"></span></p>
+  <p><b>2</b> The IR dip is a: <span class="blank" data-k="C=O"></span></p>
+  <p><b>3</b> Triplet + quartet = <span class="blank" data-k="ethyl group"></span></p>
+  <p><b>4</b> The singlet at 3.67 is: <span class="blank" data-k="O–CH₃"></span></p>
+  <p><b>5</b> Name: <span class="blank" data-k="methyl propanoate"></span></p>
+  <div class="picks"><button>ethyl ethanoate</button><button>C=O</button><button>O–H</button><button>1</button><button>2</button><button>ethyl group</button><button>O–CH₃</button><button>methyl propanoate</button></div>
+  <p class="done">Solved: CH₃CH₂COOCH₃. Same formula as ethyl ethanoate, different spectrum.</p></div>
+ <svg class="fig" viewBox="0 0 360 130" id="chemu13_twins"></svg>
+ <div class="cap">Where the O–CH group sits decides which signal is near 4 ppm.</div>
+</section>
+
+<!-- 18 -->
+<section class="pg explore" data-t="Explore: spectra in daily life">
+ <div class="strip"><div class="n">✦</div><div><small>Explore &amp; connect</small><h1>Spectra in daily life</h1></div></div>
+ <svg class="fig" viewBox="0 0 360 150" id="chemu13_world"></svg>
+ <div class="cm"><span class="nar">Warm Earth</span>
+  <p class="chemu13p">The ground gives off infrared light. <b>CO₂</b>, <b>water vapour</b> and <b>CH₄</b> absorb some of it, because their vibrations change a dipole. N₂ and O₂, most of the air, do not. That selection rule from page 7 is the heart of the greenhouse effect.</p></div>
+ <div class="cm"><span class="nar">A breath test</span>
+  <p class="chemu13p">In Canada, approved police breath instruments such as the <b>Intoxilyzer 8000C</b> shine IR through a breath sample. It measures near <b>3.4 µm</b> (about 2940 cm⁻¹, C–H stretch) and <b>9.36 µm</b> (about 1070 cm⁻¹, C–O stretch). The more ethanol, the more light is absorbed.</p></div>
+ <div class="cm"><span class="nar">An MRI scan</span>
+  <p class="chemu13p">MRI listens to ¹H nuclei. The field changes from place to place, so frequency tells <b>where</b> the signal came from. No X-rays are used.</p></div>
+ <div class="ex"><h4><span>Lab</span>A 3 T hospital magnet: what radio frequency flips ¹H?</h4><div class="sol"><b>Solution</b>
+  <m>42.58 × 3 = 128</m> MHz<span class="why">Frequency is proportional to field.</span>
+  <div class="ans">about 128 MHz</div></div></div>
+ <div class="further"><div class="tag">Try it</div><p class="chemu13p">Why must you leave metal keys outside the MRI room?</p>
+  <div class="part"><button class="reveal" data-a="The magnet is very strong and always on: it can pull iron objects in fast.">Show idea</button></div></div>
+</section>
+
+<!-- 19 -->
+<section class="pg tool" data-t="Tech tool: the spectrum lab">
+ <div class="strip"><div class="n">⚙</div><div><small>Tech tool</small><h1>The spectrum lab</h1></div></div>
+ <div class="cm"><span class="nar">Build a bond</span><svg class="fig" viewBox="0 0 360 170" id="chemu13_sim1"></svg>
+  <label>Stiffness k: <span id="chemu13_ok"></span><input type="range" id="chemu13_k" min="200" max="1800" step="10" value="1190"></label>
+  <label>Atom A mass: <span id="chemu13_oa"></span><input type="range" id="chemu13_a" min="0" max="3" step="1" value="2"></label>
+  <label>Atom B mass: <span id="chemu13_ob"></span><input type="range" id="chemu13_b" min="0" max="3" step="1" value="3"></label>
+  <div class="read"><div>reduced mass<b id="chemu13_mu"></b></div><div>wavenumber<b id="chemu13_wn"></b></div></div></div>
+ <div class="cm"><span class="nar">Split a signal</span><svg class="fig" viewBox="0 0 360 160" id="chemu13_sim2"></svg>
+  <label>Neighbouring H (n): <span id="chemu13_on"></span><input type="range" id="chemu13_n" min="0" max="6" step="1" value="2"></label>
+  <label>Shift δ: <span id="chemu13_od"></span><input type="range" id="chemu13_d" min="0" max="12" step="0.1" value="1.2"></label>
+  <label>Instrument: <span id="chemu13_of"></span><input type="range" id="chemu13_f" min="60" max="900" step="20" value="400"></label>
+  <div class="read"><div>pattern<b id="chemu13_pt"></b></div><div>distance from TMS<b id="chemu13_hz"></b></div></div></div>
+ <div class="think"><div class="tag">Try these</div>
+  <div class="q"><b>1</b><div>Set k = 490 and B = 12. Change A from 1 to 2. What happens? <button class="reveal" data-a="The wavenumber falls from about 3000 to about 2200.">Answer</button></div></div>
+  <div class="q"><b>2</b><div>Change the instrument from 100 to 900 MHz. Which readout stays put? <button class="reveal" data-a="δ in ppm. The distance in Hz grows 9 times.">Answer</button></div></div></div>
+</section>
+
+<!-- 20 -->
+<section class="pg review" data-t="Review: summary">
+ <div class="strip"><div class="n">✔</div><div><small>Chapter review</small><h1>The whole chapter</h1></div></div>
+ <div class="board"><h4>IR: which bonds?</h4>
+  <p>Stiffer bond or lighter atom: higher cm⁻¹. A peak needs a <b>change in dipole</b>.</p>
+  <p>O–H 3200–3600 · C=O about 1700 · C–O 1000–1300.</p></div>
+ <div class="sum"><h4>¹H NMR: four clues</h4><p class="chemu13p"><span class="hl">Signals</span>: kinds of H. <span class="hl">Shift</span>: surroundings. <span class="hl">Area</span>: how many H. <span class="hl">Splitting</span>: n + 1 from neighbours.</p></div>
+ <div class="sum"><h4>Numbers</h4><p class="chemu13p"><span class="hl">δ = Hz from TMS ÷ MHz</span>. <span class="hl">DBE = (2C + 2 + N − H − X) ÷ 2</span>. ¹³C: one line per kind of carbon.</p></div>
+ <svg class="fig" viewBox="0 0 360 110" id="chemu13_sum"></svg>
+</section>
+
+<!-- 21 -->
+<section class="pg review" data-t="Review: 1–7">
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>1 &nbsp;A strong sharp dip near 1715 cm⁻¹ shows…</h4>
+  <div class="mc">
+   <button data-w="O–H is broad at 3200–3600, about 1500 cm⁻¹ higher than 1715. Rule: 1700 means C=O.">an O–H bond</button>
+   <button data-r="C=O: stiff and very polar, so strong near 1700.">a C=O bond</button>
+   <button data-w="C–H is at 2850–3100, over 1100 cm⁻¹ above 1715. Rule: bonds to H sit high.">a C–H bond</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>2 &nbsp;Why does C–H absorb higher than C–C?</h4>
+  <div class="part"><button class="reveal" data-a="H is very light, so μ is small (0.92 u against 6 u) and #\sqrt{\frac{k}{μ}}# is large.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>3 &nbsp;How many ¹H signals has ethyl ethanoate?</h4>
+  <div class="mc">
+   <button data-w="8 counts every H atom; 8 H fall into 3 sets (3 + 3 + 2). Rule: one signal per kind of H.">8</button>
+   <button data-r="CH₃CO, OCH₂ and the end CH₃.">3</button>
+   <button data-w="2 misses a set: the two CH₃ differ, one next to C=O, one next to CH₂, so 3. Rule: different surroundings, different signal.">2</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>4 &nbsp;A signal is 1480 Hz from TMS at 400 MHz. Find δ and suggest the kind of H.</h4>
+  <div class="part"><button class="reveal" data-a="#\frac{1480}{400} = 3.70# ppm: typical of H on a carbon joined to O.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>5 &nbsp;The CH₂ of an ethyl group appears as a…</h4>
+  <div class="mc">
+   <button data-w="A triplet means 2 neighbours; CH₂ has 3 neighbours (the CH₃). 3 + 1 = 4. Rule: n + 1 counts neighbours.">triplet</button>
+   <button data-r="3 neighbours: 3 + 1 = 4 lines, 1:3:3:1.">quartet</button>
+   <button data-w="A doublet means 1 neighbour; there are 3. Rule: n + 1 counts neighbours.">doublet</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>6 &nbsp;Find the DBE of C₆H₆.</h4>
+  <div class="part"><button class="reveal" data-a="#\frac{12 + 2 − 6}{2} = 4#: for benzene, one ring and three double bonds.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>7 &nbsp;Which gas absorbs no infrared light?</h4>
+  <div class="mc">
+   <button data-w="CO₂ has a zero dipole at rest, but its bend (667) and uneven stretch (2349) change it: 2 peaks. Rule: only the change matters.">CO₂</button>
+   <button data-r="Two equal atoms: stretching keeps the dipole at zero.">N₂</button>
+   <button data-w="CH₄ is even at rest, but some bends and stretches make a dipole, near 3020 and 1310. Rule: only the change matters.">CH₄</button>
+  </div></div>
+</section>
+
+<!-- 22 -->
+<section class="pg review boss" data-t="Review: 8–14 boss battle">
+ <div class="strip"><div class="n">☠</div><div><small>Problems 8–14</small><h1>Boss battle!</h1></div></div>
+ <div class="hp">BOSS HP <i></i></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>8 &nbsp;Propan-2-ol is oxidised. How does the IR show the reaction is done?</h4>
+  <div class="part"><button class="reveal" data-a="The broad O–H near 3350 is gone and a strong C=O appears near 1715.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>9 &nbsp;C₄H₈O: IR 1715; NMR s (3 H), q (2 H), t (3 H).</h4>
+  <div class="mc">
+   <button data-w="Butanal has a CHO signal near 9.8 and 4 kinds of H; here there are 3 kinds. Rule: check for the 9–10 ppm signal.">butanal</button>
+   <button data-r="CH₃CO singlet plus an ethyl group.">butanone</button>
+   <button data-w="An alcohol shows a broad O–H near 3350 and has no C=O, so no dip at 1715. Rule: match the IR first.">but-3-en-2-ol</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>10 &nbsp;C₂H₃Cl₃ shows a doublet (2 H) and a triplet (1 H). Draw it.</h4>
+  <div class="part"><button class="reveal" data-a="1,1,2-trichloroethane, CHCl₂–CH₂Cl. CH₂ sees 1 H (doublet); CH sees 2 H (triplet).">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>11 &nbsp;C₅H₁₂O: singlets of 9 H and 3 H only.</h4>
+  <div class="mc">
+   <button data-w="Pentan-1-ol has a chain of CH₂ groups with splitting and at least 5 signals, not 2. Rule: a 9 H singlet means three equal CH₃.">pentan-1-ol</button>
+   <button data-w="Ethoxypropane has ethyl and propyl: 5 kinds of H, split signals. Rule: singlets mean no neighbouring H.">ethoxypropane</button>
+   <button data-r="(CH₃)₃C gives 9 H; OCH₃ gives 3 H. No neighbours.">methyl tert-butyl ether</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>12 &nbsp;Estimate the C–D stretch if C–H is at 3000 cm⁻¹ (same k).</h4>
+  <div class="part"><button class="reveal" data-a="#3000 × \sqrt{\frac{0.923}{1.714}} = 2200# cm⁻¹.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>13 &nbsp;Moving from a 400 MHz to an 800 MHz instrument, a 2.00 ppm signal…</h4>
+  <div class="mc">
+   <button data-w="4.00 ppm would mean δ depends on the field. In Hz it goes 800 → 1600, and 1600 ÷ 800 = 2.00. Rule: δ is a ratio.">moves to 4.00 ppm</button>
+   <button data-w="It stays 800 Hz only if the field had no effect: at 800 MHz, 2.00 ppm is 1600 Hz. Rule: Hz grows with the field.">stays 800 Hz from TMS</button>
+   <button data-r="Still 2.00 ppm, but 1600 Hz instead of 800 Hz.">stays at 2.00 ppm</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>14 &nbsp;C₃H₆O₂: very broad O–H, C=O at 1710; NMR t (3 H), q (2 H), s (1 H, 11.7).</h4>
+  <div class="part"><button class="reveal" data-a="Propanoic acid, CH₃CH₂COOH. The s at 11.7 is the acid H.">Show solution</button></div></div>
+ <div class="cm clear"><span class="sfx">BOOM!</span>
+  <p><b>Chapter clear!</b> You can name a molecule you have never seen. Stars: <span class="startotal">0</span></p></div>
+</section>
+
+<!-- 23 -->
+<section class="pg" data-t="Milestone check">
+ <h2 class="sec">Milestone 5: ready for upper-year chemistry</h2>
+ <div class="cm"><svg class="fig" viewBox="0 0 360 136" id="chemu13_mile"></svg>
+  <div class="say d" data-mood="point"><div>Three skills: arrows, a short synthesis, spectra. All together now.</div></div></div>
+ <div class="prob"><h4>I can draw a mechanism with curly arrows.</h4>
+  <div class="part">HO⁻ + bromoethane (SN2): draw both arrows. <button class="reveal" data-a="One from a lone pair on O to the carbon holding Br; one from the C–Br bond to Br. Same instant.">Check</button></div>
+  <svg class="fig" viewBox="0 0 360 160" id="chemu13_sn2"></svg>
+  <div class="cap">The picture to compare with: O attacks from the side opposite Br, and the other three groups flip.</div>
+  <a class="chemu13go" href="chemu11.html#p9">Not yet? Chemistry U11 ›</a></div>
+ <div class="prob"><h4>I can plan a short synthesis.</h4>
+  <div class="part">Make butanone from but-1-ene. <button class="reveal" data-a="1) H₂O, H₂SO₄ → butan-2-ol. 2) PCC → butanone.">Check</button></div>
+  <a class="chemu13go" href="chemu12.html#p17">Not yet? Chemistry U12 ›</a></div>
+ <div class="prob"><h4>I can read IR and NMR.</h4>
+  <div class="part">What would show your butanone is free of butan-2-ol? <button class="reveal" data-a="No broad O–H in the IR, C=O at 1715, and NMR with only s (2.14), q (2.45), t (1.06).">Check</button></div>
+  <a class="chemu13go" href="#p9">Not yet? Page 9 ›</a> <a class="chemu13go" href="#p15">Or page 15 ›</a></div>
+</section>
+
+<!-- 24 -->
+<section class="pg" data-t="Your chemistry road">
+ <h2 class="sec">Your chemistry road</h2>
+ <div class="cm"><svg class="fig" viewBox="0 0 360 250" id="chemu13_road"></svg>
+  <div class="say j" data-mood="think"><div>I started with ice and steam. Now I read spectra?</div></div>
+  <div class="say d" data-mood="happy"><div>One idea at a time. Atoms, then how they move, then how to see them.</div></div></div>
+ <div class="sum"><h4>Foundations</h4><p class="chemu13p">Matter, atoms, bonds, the mole, reactions, solutions, carbon.</p><a class="chemu13go" href="chemf1.html">Start of the road: Chemistry F1, Matter ›</a></div>
+ <div class="sum"><h4>Chemistry 12</h4><p class="chemu13p">Rates, equilibrium, solubility, acids and bases, redox, cells.</p><a class="chemu13go" href="chem1.html">Chemistry 1, Reaction rates ›</a></div>
+ <div class="sum"><h4>University</h4><p class="chemu13p">Quantum numbers, shapes, gases, thermodynamics, kinetics, organic mechanisms, spectra.</p><a class="chemu13go" href="chemu1.html">Chemistry U1, Atoms and quantum numbers ›</a></div>
+ <div class="cm clear"><span class="sfx">ROAD CLEAR!</span>
+  <p><b>This was the last chemistry chapter.</b> Next time a label is smudged, you know how to ask the molecule.</p>
+  <svg class="fig" viewBox="0 0 360 100" id="chemu13_end"></svg></div>
+ <p id="chemu13_nav"><a class="chemu13go" href="#p1">Back to the cover ›</a><a class="chemu13go" href="chemu12.html">Back: Chemistry U12, Functional group reactions ›</a><a class="chemu13go" href="chemu11.html">Chemistry U11, Reaction mechanisms ›</a><a class="chemu13go" href="chemu10.html">Chemistry U10, Structure and isomers ›</a><a class="chemu13go" href="chemf8.html">Chemistry F8, Organic basics ›</a><a class="chemu13go" href="../science/index.html#chem">Chemistry chapter list ›</a></p>
+</section>
+</div>
+
+<nav id="bar"><button id="prev">‹</button><button id="cbtn">Contents</button><span id="pno"></span><button class="nx" id="next">Next ›</button></nav>
+<div id="toc"><div><h3>Contents</h3><div id="tocl"></div></div></div>
+<script src="book.js"></script>
+<script src="toon.js"></script>
+<script>
+toonFeedback.right=['j','happy'];
+const chemu13_K='#1d2433',chemu13_R='#d23c4a',chemu13_B='#2f7de1',chemu13_T='#0e7c75',chemu13_D='#5b6576';
+const chemu13_t=(x,y,t,c=chemu13_K,s=12,a='middle')=>label(x,y,t,{c,a,s});
+const chemu13_r=(x,y,w,h,f,o='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}" ${o}/>`;
+const chemu13_b=(x,y,w,h,f)=>chemu13_r(x,y,w,h,f,`rx="8" stroke="${chemu13_K}" stroke-width="2"`);
+const chemu13_bg=(h,c='#f4f6f9')=>chemu13_r(0,0,360,h,c,'rx="10"');
+const chemu13_c=(x,y,r,f)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" stroke="${chemu13_K}" stroke-width="1.6"/>`;
+const chemu13_line=(x1,y1,x2,y2,c=chemu13_K,w=2)=>stroke(`M${x1.toFixed(1)} ${y1.toFixed(1)}L${x2.toFixed(1)} ${y2.toFixed(1)}`,c,w);
+
+/* molecules: atoms [x,y,label] ('' = hidden carbon); bonds [i,j,order,'w'|'d']. 'HO','H₃C' end on the atom; 'CH₃' starts on it. */
+function chemu13_mol(a,b){
+ let s='';
+ b.forEach(([i,j,o=1,st=''])=>{const A=a[i],B=a[j],L=Math.hypot(B[0]-A[0],B[1]-A[1]),ux=(B[0]-A[0])/L,uy=(B[1]-A[1])/L,nx=-uy,ny=ux,p=A[2]?10:0,q=B[2]?10:0,
+   x1=A[0]+ux*p,y1=A[1]+uy*p,x2=B[0]-ux*q,y2=B[1]-uy*q;
+  if(st==='w')s+=`<path d="M${x1} ${y1}L${x2+nx*5} ${y2+ny*5}L${x2-nx*5} ${y2-ny*5}Z" fill="${chemu13_K}"/>`;
+  else if(st==='d')for(let k=1;k<=6;k++){const f=k/6,h=.8+4.6*f,x=x1+(x2-x1)*f,y=y1+(y2-y1)*f;s+=chemu13_line(x+nx*h,y+ny*h,x-nx*h,y-ny*h,chemu13_K,1.8)}
+  else (o===2?[-2.8,2.8]:[0]).forEach(k=>s+=chemu13_line(x1+nx*k,y1+ny*k,x2+nx*k,y2+ny*k,chemu13_K,2.2))});
+ a.forEach(([x,y,t])=>{if(!t)return;const col=/^(O|HO)/.test(t)?chemu13_R:/Br|Cl/.test(t)?chemu13_T:chemu13_K,end=t==='HO'||t==='H₃C',start=!end&&t.length>1&&t!=='Br';
+  s+=chemu13_t(end?x+6:start?x-6:x,y+5,t,col,14,end?'end':start?'start':'middle')});
+ return s}
+const chemu13_lp=(x,y,d,r=15)=>{const a=d*Math.PI/180,cx=x+r*Math.cos(a),cy=y-r*Math.sin(a),px=Math.sin(a)*3.4,py=Math.cos(a)*3.4;
+ return [1,-1].map(k=>`<circle cx="${(cx+px*k).toFixed(1)}" cy="${(cy+py*k).toFixed(1)}" r="2.1" fill="${chemu13_K}"/>`).join('')};
+const chemu13_curl=(x1,y1,cx,cy,x2,y2)=>{const a=Math.atan2(y2-cy,x2-cx),p=d=>`${(x2-8*Math.cos(a+d)).toFixed(1)} ${(y2-8*Math.sin(a+d)).toFixed(1)}`;
+ return stroke(`M${x1} ${y1}Q${cx} ${cy} ${x2} ${y2}M${p(.5)}L${x2} ${y2}L${p(-.5)}`,chemu13_R,2.2)};
+
+/* IR sketch: peaks [wavenumber, depth in %T, half width, label, label x shift] */
+function chemu13_ir(peaks,H=170,name=''){
+ const X=w=>34+(4000-w)/3500*312,Y=t=>18+(100-t)*(H-56)/100,yb=H-38;
+ let s=chemu13_bg(H,'#fff')+chemu13_line(34,14,34,yb,chemu13_D,1.5)+chemu13_line(34,yb,348,yb,chemu13_D,1.5),d='';
+ for(let w=4000;w>=500;w-=8){let t=94;peaks.forEach(([c,dp,hw])=>t-=dp*Math.exp(-Math.pow((w-c)/hw,2)));d+=(d?'L':'M')+X(w).toFixed(1)+' '+Y(Math.max(t,4)).toFixed(1)}
+ s+=stroke(d,chemu13_B,2);
+ [4000,3000,2000,1500,1000,500].forEach(w=>s+=chemu13_line(X(w),yb,X(w),yb+4,chemu13_D,1.2)+chemu13_t(X(w),yb+16,w,chemu13_D,10));
+ [100,50,0].forEach(t=>s+=chemu13_t(30,Y(t)+4,t,chemu13_D,10,'end'));
+ peaks.forEach(([c,dp,,l,dx=0,dy=0])=>{if(l)s+=chemu13_t(X(c)+dx,Math.min(Y(94-dp)+13,yb-5)+dy,l,chemu13_R,11)});
+ return s+chemu13_t(190,H-6,'wavenumber (cm⁻¹)',chemu13_D,10)+chemu13_t(8,12,'%T',chemu13_D,10,'start')+(name?chemu13_t(346,12,name,chemu13_T,12,'end'):'')}
+
+/* NMR sketch: sig [ppm, number of H, number of lines, label, label x shift]; axis from max (left) to 0 */
+const chemu13_PAS=n=>{let r=[1];for(let i=0;i<n;i++)r=[...r,0].map((v,k)=>v+(r[k-1]||0));return r};
+const chemu13_PAT=['','singlet','doublet','triplet','quartet','quintet','sextet','septet'];
+function chemu13_nmr(sig,max=5,H=160,name=''){
+ const X=p=>24+(max-p)/max*316,yb=H-34;
+ let s=chemu13_bg(H,'#fff')+chemu13_line(14,yb,348,yb,chemu13_D,1.5);
+ for(let p=0;p<=max;p+=max>6?2:1)s+=chemu13_line(X(p),yb,X(p),yb+4,chemu13_D,1.2)+chemu13_t(X(p),yb+15,p,chemu13_D,10);
+ sig.forEach(([p,nH,n,l,dx=0])=>{const r=chemu13_PAS(n-1),m=Math.max(...r),h=26+nH*11;
+  r.forEach((v,k)=>{const x=X(p)+(k-(n-1)/2)*5;s+=chemu13_line(x,yb,x,yb-Math.min(h,yb-44)*v/m,chemu13_B,2)});
+  const top=yb-Math.min(h,yb-44);s+=chemu13_t(X(p)+dx,top-18,l,chemu13_K,11)+chemu13_t(X(p)+dx,top-5,nH+'H',chemu13_R,11)});
+ return s+chemu13_t(186,H-5,'δ (ppm)',chemu13_D,10)+chemu13_t(X(0),yb-6,'TMS',chemu13_D,9)+chemu13_line(X(0),yb,X(0),yb-3,chemu13_D,2)+(name?chemu13_t(12,16,name,chemu13_T,12,'start'):'')}
+
+/* bottle */
+const chemu13_bottle=(x,y,f,t)=>chemu13_r(x+13,y,20,12,chemu13_D)+chemu13_b(x,y+12,46,58,f)+chemu13_r(x+6,y+30,34,22,'#fff',`stroke="${chemu13_K}"`)+chemu13_t(x+23,y+46,t,chemu13_K,13);
+
+/* 1 cover */
+S('chemu13_cover',`${chemu13_bg(180,'#eaf6ff')}${chemu13_b(20,16,200,100,'#fff')}${stroke('M30 34H62C70 34 68 92 82 92S94 34 102 34H134C140 34 138 104 146 104S152 34 160 34H176C180 34 178 70 184 70S190 34 196 34H210',chemu13_B,2.6)}${chemu13_t(120,128,'light + magnet = a fingerprint',chemu13_T,13)}${chemu13_mol([[250,70,''],[274,54,''],[298,70,''],[274,24,'O']],[[0,1],[1,2],[1,3,2]])}${toonAt('j','wow',238,104,.85)}${toonAt('d','point',292,104,.85)}${toonAt('d','happy',24,126,.62)}`);
+
+/* 3 lab and light */
+S('chemu13_lab',`${chemu13_bg(140,'#e9eef5')}${chemu13_r(14,14,86,62,'#bfd8ee',`stroke="${chemu13_K}" stroke-width="2"`)}${[26,44,62,80].map(x=>chemu13_line(x,24,x-8,42,'#4a90c8')+chemu13_line(x+8,48,x,66,'#4a90c8')).join('')}${chemu13_r(0,112,360,12,'#b98a5a')}${chemu13_bottle(120,42,'#e8f6ff','?')}${chemu13_bottle(182,42,'#e8f6ff','?')}${chemu13_b(250,58,92,54,'#fff')}${chemu13_t(296,82,'IR',chemu13_R,18)}${chemu13_t(296,102,'spectrometer',chemu13_D,10)}${chemu13_t(175,136,'clear liquids, wet labels',chemu13_D,11)}`);
+S('chemu13_em',`${chemu13_bg(100,'#fff')}${[['radio','#cfd6e2'],['micro','#dfe6f0'],['infrared','#f7b0a0'],['visible','#ffe27a'],['UV','#cdb6f2'],['X-ray','#e5e5e5']].map(([n,f],i)=>chemu13_r(8+i*58,28,56,30,f,`stroke="${chemu13_K}"`)+chemu13_t(36+i*58,47,n,chemu13_K,11)).join('')}${arrow(12,76,346,76,chemu13_T)}${chemu13_t(180,94,'frequency and energy rise',chemu13_T,11)}${chemu13_t(152,20,'we use this',chemu13_R,11)}`);
+
+/* 4 spring and bars */
+const chemu13_coil=(x1,x2,y,n=8)=>{let d=`M${x1} ${y}`;const w=(x2-x1)/(2*n);for(let i=1;i<2*n;i++)d+=`L${(x1+w*i).toFixed(1)} ${y+(i%2?-10:10)}`;return stroke(d+`L${x2} ${y}`,chemu13_K,2)};
+S('chemu13_spring',`${chemu13_bg(150,'#fff')}${chemu13_coil(92,240,66)}${chemu13_c(70,66,24,'#aab4c4')}${chemu13_c(268,66,28,'#f29a9a')}${chemu13_t(70,71,'C',chemu13_K,15)}${chemu13_t(268,71,'O',chemu13_K,15)}${arrow(52,108,24,108,chemu13_R)}${arrow(286,108,316,108,chemu13_R)}${arrow(84,108,112,108,chemu13_B)}${arrow(254,108,226,108,chemu13_B)}${chemu13_t(168,30,'bond stiffness k',chemu13_T,13)}${chemu13_t(168,138,'stretch out, squeeze in',chemu13_D,11)}`);
+S('chemu13_bars',`${chemu13_bg(190,'#fff')}${[['C–H (490)',3002],['C≡C (1560)',2101],['C=O (1190)',1716],['C=C (960)',1648],['C–C (450)',1128]].map(([n,w],i)=>chemu13_t(8,31+i*32,n,chemu13_K,11,'start')+chemu13_r(90,18+i*32,w/13,18,i?'#8fc0f5':'#f7b0a0',`stroke="${chemu13_K}"`)+chemu13_t(96+w/13,31+i*32,w,chemu13_D,11,'start')).join('')}${chemu13_t(352,184,'cm⁻¹ (k in N/m)',chemu13_D,10,'end')}`);
+
+/* 5, 6 spectra */
+const chemu13_ETOH=[[3350,68,160,'O–H',-4],[2950,52,55,'C–H',26],[1400,30,40],[1050,78,45,'C–O']];
+S('chemu13_axes',chemu13_ir(chemu13_ETOH,180,'ethanol')+chemu13_line(260,28,260,130,chemu13_D,1)+chemu13_t(327,66,'finger-',chemu13_D,10)+chemu13_t(327,78,'print',chemu13_D,10)+chemu13_t(172,56,'← diagnostic',chemu13_D,10));
+S('chemu13_s_one',chemu13_ir(chemu13_ETOH,170,'ethanol'));
+S('chemu13_s_ket',chemu13_ir([[3000,18,50,'C–H'],[1715,82,35,'C=O',-22],[1360,52,28],[1220,52,30]],170,'propanone'));
+S('chemu13_s_acid',chemu13_ir([[3000,55,380,'O–H (wide)',-34],[1710,84,38,'C=O',-26],[1290,58,45,'C–O',10]],170,'ethanoic acid'));
+
+/* 7 CO2 and reaction */
+{const co2=(y,d,t,v,f)=>chemu13_mol([[60,y,'O'],[104,y,'C'],[148,y,'O']],[[0,1,2],[1,2,2]])+d.map(([x1,y1,x2,y2])=>arrow(x1,y1,x2,y2,chemu13_R,2)).join('')+chemu13_t(192,y-2,t,chemu13_K,12,'start')+chemu13_t(192,y+16,v,f,12,'start');
+ S('chemu13_co2',`${chemu13_bg(230,'#fff')}${co2(40,[[46,40,22,40],[162,40,186,40]],'even stretch','no peak ✗',chemu13_R)}
+ ${co2(108,[[48,88,24,88],[100,88,124,88],[160,88,136,88]],'uneven stretch','2349 cm⁻¹ ✓',chemu13_T)}
+ ${co2(186,[[60,174,60,154],[104,200,104,220],[148,174,148,154]],'bend','667 cm⁻¹ ✓',chemu13_T)}`)}
+S('chemu13_watch',`${chemu13_bg(100,'#fff')}${chemu13_mol([[24,60,''],[50,44,''],[76,60,'OH']],[[0,1],[1,2]])}${arrow(118,52,212,52,chemu13_K,2)}${chemu13_t(165,42,'oxidise',chemu13_D,11)}${chemu13_mol([[238,62,''],[266,46,''],[266,18,'O'],[294,62,'OH']],[[0,1],[1,2,2],[1,3]])}${chemu13_t(56,90,'no C=O',chemu13_D,11)}${chemu13_t(270,90,'C=O near 1710',chemu13_T,11)}`);
+
+/* 9 Jun's ester */
+S('chemu13_wrong1',chemu13_ir([[2980,22,55],[1740,82,32,'C=O?',-28],[1240,76,42],[1050,52,35,'C–O']],150));
+
+/* 10 MRI and spins */
+S('chemu13_mri',`${chemu13_bg(140,'#e3f6f4')}${chemu13_r(0,118,360,22,'#c9d3df')}<circle cx="250" cy="68" r="56" fill="#fff" stroke="${chemu13_K}" stroke-width="2.5"/><circle cx="250" cy="68" r="28" fill="#5b6576" stroke="${chemu13_K}" stroke-width="2"/>${chemu13_b(130,82,126,14,'#8fc0f5')}${chemu13_r(150,96,8,22,chemu13_D)}${chemu13_c(232,74,8,'#ffd9b8')}${chemu13_b(150,70,74,12,'#f7b0a0')}${toonAt('j','wow',20,46,1)}`);
+{const sp=(x,y,up)=>chemu13_c(x,y,11,up?'#8fc0f5':'#f29a9a')+arrow(x,up?y+9:y-9,x,up?y-13:y+13,chemu13_K,2);
+ S('chemu13_split_e',`${chemu13_bg(170,'#fff')}${arrow(24,150,24,22,chemu13_T)}${chemu13_t(30,18,'energy',chemu13_T,11,'start')}
+ ${chemu13_line(70,130,250,130)}${chemu13_line(70,44,250,44)}${[100,135,170,205].map(x=>sp(x,116,true)).join('')}${[118,188].map(x=>sp(x,30,false)).join('')}${chemu13_t(258,134,'with field',chemu13_D,11,'start')}${chemu13_t(258,48,'against',chemu13_D,11,'start')}${arrow(152,124,152,52,chemu13_R)}${chemu13_t(160,88,'radio wave flips it',chemu13_R,11,'start')}${chemu13_t(160,160,'(not to scale)',chemu13_D,10)}`)}
+
+/* 11 shift ladder */
+{const X=p=>14+(12-p)*27.5;
+ S('chemu13_scale',`${chemu13_bg(220,'#fff')}${[[10,12,20,'COOH','#f7b0a0'],[9,10,46,'CHO','#ffd59a'],[6.5,8,72,'aromatic','#cdb6f2'],[4.5,6.5,98,'alkene C=C–H','#ffe27a'],[3.3,4.5,124,'O–C–H','#a9e3c4'],[2,2.5,150,'next to C=O','#8fc0f5'],[.8,1.6,172,'alkyl','#dfe6f0']].map(([a,b,y,t,f])=>chemu13_r(X(b),y,(b-a)*27.5,18,f,`stroke="${chemu13_K}"`)+(a<3?chemu13_t(X(b)-5,y+13,t,chemu13_K,11,'end'):chemu13_t(X(a)+5,y+13,t,chemu13_K,11,'start'))).join('')}
+ ${chemu13_line(14,194,346,194,chemu13_D,1.5)}${[12,10,8,6,4,2,0].map(p=>chemu13_line(X(p),194,X(p),198,chemu13_D)+chemu13_t(X(p),210,p,chemu13_D,10)).join('')}${chemu13_t(346,15,'δ, ppm',chemu13_D,11,'end')}`)}
+
+/* 12 equivalent H and integration */
+S('chemu13_equiv',`${chemu13_bg(230)}${chemu13_mol([[40,54,'H₃C'],[78,32,''],[116,54,'CH₃'],[78,4+4,'']],[[0,1],[1,2]])}
+ ${chemu13_t(230,34,'propane: CH₃ CH₂ CH₃',chemu13_K,12)}${chemu13_t(230,52,'2 signals (6H, 2H)',chemu13_T,12)}
+ ${chemu13_mol([[30,108,''],[58,92,''],[86,108,''],[114,92,'OH']],[[0,1],[1,2],[2,3]])}${chemu13_t(230,98,'propan-1-ol',chemu13_K,12)}${chemu13_t(230,116,'4 signals (3, 2, 2, 1)',chemu13_T,12)}
+ ${chemu13_mol([[40,188,''],[78,166,''],[116,188,''],[78,136,'OH']],[[0,1],[1,2],[1,3]])}${chemu13_t(230,160,'propan-2-ol',chemu13_K,12)}${chemu13_t(230,178,'3 signals (6, 1, 1)',chemu13_T,12)}
+ ${chemu13_t(180,216,'mirror-image positions count as one kind',chemu13_D,11)}`);
+S('chemu13_integ',chemu13_nmr([[3.67,3,1,'O–CH₃'],[2.05,3,1,'CO–CH₃']],5,160,'methyl ethanoate'));
+
+/* 13 tree and ethanol */
+{const br=(x,y,dx,dy)=>chemu13_line(x,y,x-dx,y+dy,chemu13_D,1.5)+chemu13_line(x,y,x+dx,y+dy,chemu13_D,1.5),st=(x,y,h)=>chemu13_line(x,y,x,y-h,chemu13_B,4);
+ S('chemu13_tree',`${chemu13_bg(250,'#fff')}${chemu13_t(90,20,'1 neighbour',chemu13_K,12)}${st(90,64,32)}${br(90,68,24,30)}${st(66,136,32)}${st(114,136,32)}${chemu13_t(90,156,'↑      ↓',chemu13_D,12)}${chemu13_t(90,178,'doublet 1 : 1',chemu13_T,12)}
+ ${chemu13_t(270,20,'2 neighbours',chemu13_K,12)}${st(270,64,32)}${br(270,68,24,26)}${br(246,96,24,26)}${br(294,96,24,26)}${st(222,162,20)}${st(270,162,40)}${st(318,162,20)}${chemu13_t(222,180,'↑↑',chemu13_D,13)}${chemu13_t(270,180,'↑↓ ↓↑',chemu13_D,13)}${chemu13_t(318,180,'↓↓',chemu13_D,13)}${chemu13_t(270,204,'triplet 1 : 2 : 1',chemu13_T,12)}
+ ${chemu13_t(180,236,'two mixed cases land on the same spot',chemu13_D,11)}`)}
+S('chemu13_eth',chemu13_nmr([[3.7,2,4,'CH₂ (q)'],[2.6,1,1,'OH (s)'],[1.2,3,3,'CH₃ (t)']],5,170,'ethanol'));
+
+/* 14 13C and routine */
+{const X=p=>24+(220-p)/220*316;
+ S('chemu13_c13',`${chemu13_bg(120,'#fff')}${chemu13_line(14,86,348,86,chemu13_D,1.5)}${[200,150,100,50,0].map(p=>chemu13_line(X(p),86,X(p),90,chemu13_D)+chemu13_t(X(p),102,p,chemu13_D,10)).join('')}${chemu13_line(X(207),86,X(207),50,chemu13_B,3)}${chemu13_line(X(31),86,X(31),28,chemu13_B,3)}${chemu13_t(X(207)+4,42,'C=O (207)',chemu13_K,11)}${chemu13_t(X(31),20,'2 × CH₃ (31)',chemu13_K,11)}${chemu13_t(186,116,'δ (ppm), ¹³C',chemu13_D,10)}`)}
+S('chemu13_flow',chemu13_bg(280)+['1. Formula → DBE','2. IR → which groups?','3. NMR signals → kinds of H','4. Shifts and areas → pieces','5. Splitting → who is next to whom','6. Draw it, then check every clue'].map((t,i)=>chemu13_b(40,8+i*46,280,32,i===5?'#fff6d9':'#fff')+chemu13_t(180,29+i*46,t,chemu13_K,13)+(i<5?arrow(180,41+i*46,180,53+i*46,chemu13_T):'')).join(''));
+
+/* 15, 17 */
+S('chemu13_ex4',chemu13_nmr([[2.45,2,4,'CH₂',-4],[2.14,3,1,'COCH₃',26],[1.06,3,3,'CH₃']],4,160,'butanone'));
+S('chemu13_tog',chemu13_nmr([[3.67,3,1,'s, 3.67'],[2.32,2,4,'q, 2.32'],[1.14,3,3,'t, 1.14']],5,160));
+S('chemu13_wrong2',`${chemu13_bg(110,'#fff')}${toonAt('j','proud',10,16,1)}${[1,3,3,1].map((v,i)=>chemu13_line(150+i*14,84,150+i*14,84-v*18,chemu13_B,4)).join('')}${chemu13_t(171,102,'quartet, area 2H',chemu13_K,11)}${chemu13_t(284,50,'“4 H here” ✗',chemu13_R,13)}`);
+S('chemu13_twins',`${chemu13_bg(130,'#fff')}${chemu13_mol([[20,66,''],[46,50,''],[46,22,'O'],[72,66,'O'],[98,50,''],[124,66,'']],[[0,1],[1,2,2],[1,3],[3,4],[4,5]])}${chemu13_mol([[206,50,''],[232,66,''],[258,50,''],[258,22,'O'],[284,66,'O'],[310,50,'']],[[0,1],[1,2],[2,3,2],[2,4],[4,5]])}${chemu13_t(76,102,'ethyl ethanoate',chemu13_K,12)}${chemu13_t(76,120,'O–CH₂: quartet 4.12',chemu13_T,11)}${chemu13_t(264,102,'methyl propanoate',chemu13_K,12)}${chemu13_t(264,120,'O–CH₃: singlet 3.67',chemu13_T,11)}`);
+
+/* 18 world */
+S('chemu13_world',`${chemu13_bg(150,'#eaf6ff')}<path d="M0 112q90-26 180 0t180 0V150H0z" fill="#7fbf4d"/>${chemu13_c(36,30,17,'#ffd93c')}${[90,130,170].map(x=>stroke(`M${x} 104q-8-12 0-22t0-22t0-18`,chemu13_R,2.4)).join('')}${arrow(170,44,170,34,chemu13_R)}${chemu13_t(96,30,'IR goes up',chemu13_R,12,'start')}${[[232,44],[292,64],[262,26]].map(([x,y])=>chemu13_mol([[x-24,y,'O'],[x,y,'C'],[x+24,y,'O']],[[0,1,2],[1,2,2]])).join('')}${chemu13_t(262,100,'CO₂ catches some',chemu13_K,12)}`);
+
+/* 19 tools */
+{const M13=[1,2,12,16],k=document.getElementById('chemu13_k'),a=document.getElementById('chemu13_a'),b=document.getElementById('chemu13_b');
+ const up=()=>{const K=+k.value,A=M13[a.value],B=M13[b.value],mu=A*B/(A+B),wn=Math.sqrt(K/(mu*1.6605e-27))/(2*Math.PI*2.998e10),X=w=>20+(8000-w)/8000*320;
+  const rad=m=>10+Math.sqrt(m)*4;
+  document.getElementById('chemu13_ok').textContent=K+' N/m';document.getElementById('chemu13_oa').textContent=A+' u';document.getElementById('chemu13_ob').textContent=B+' u';
+  document.getElementById('chemu13_mu').textContent=mu.toFixed(2)+' u';document.getElementById('chemu13_wn').textContent=Math.round(wn/10)*10+' cm⁻¹';
+  S('chemu13_sim1',`${chemu13_bg(170,'#fff')}${chemu13_coil(90+rad(A),270-rad(B),46,Math.round(4+K/200))}${chemu13_c(90,46,rad(A),'#aab4c4')}${chemu13_c(270,46,rad(B),'#f29a9a')}${chemu13_t(90,51,A,chemu13_K,12)}${chemu13_t(270,51,B,chemu13_K,12)}${chemu13_line(20,128,340,128,chemu13_D,1.5)}${[8000,6000,4000,3000,2000,1000,0].map(w=>chemu13_line(X(w),128,X(w),133,chemu13_D)+chemu13_t(X(w),146,w,chemu13_D,10)).join('')}<path d="M${X(wn)} 126l-7-18h14z" fill="${chemu13_R}"/>${chemu13_t(Math.max(40,Math.min(320,X(wn))),100,Math.round(wn/10)*10,chemu13_R,13)}${chemu13_t(180,163,'wavenumber (cm⁻¹)',chemu13_D,10)}`)};
+ k.oninput=a.oninput=b.oninput=up;up()}
+{const n=document.getElementById('chemu13_n'),d=document.getElementById('chemu13_d'),f=document.getElementById('chemu13_f');
+ const up=()=>{const N=+n.value,D=+d.value,F=+f.value,r=chemu13_PAS(N),m=Math.max(...r),x0=20+(12-D)/12*320;
+  document.getElementById('chemu13_on').textContent=N;document.getElementById('chemu13_od').textContent=D.toFixed(1)+' ppm';document.getElementById('chemu13_of').textContent=F+' MHz';
+  document.getElementById('chemu13_pt').textContent=chemu13_PAT[N+1];document.getElementById('chemu13_hz').textContent=Math.round(D*F)+' Hz';
+  S('chemu13_sim2',`${chemu13_bg(160,'#fff')}${chemu13_t(12,18,'zoom: '+r.join(' : '),chemu13_T,13,'start')}${r.map((v,i)=>chemu13_line(180+(i-N/2)*22,88,180+(i-N/2)*22,88-56*v/m,chemu13_B,4)).join('')}${chemu13_line(20,88,340,88,chemu13_D,1)}${chemu13_line(20,132,340,132,chemu13_D,1.5)}${[12,10,8,6,4,2,0].map(p=>chemu13_line(20+(12-p)/12*320,132,20+(12-p)/12*320,136,chemu13_D)+chemu13_t(20+(12-p)/12*320,149,p,chemu13_D,10)).join('')}<path d="M${x0} 130l-6-16h12z" fill="${chemu13_R}"/>${chemu13_t(180,108,'position on the ppm scale',chemu13_D,10)}`)};
+ n.oninput=d.oninput=f.oninput=up;up()}
+
+/* 20 summary */
+S('chemu13_sum',chemu13_bg(110,'#fff6d9')+[[10,'IR','which bonds'],[126,'NMR','which H, where'],[242,'Together','the structure']].map(([x,t,u])=>chemu13_b(x,26,108,58,'#fff')+chemu13_t(x+54,52,t,chemu13_T,15)+chemu13_t(x+54,72,u,chemu13_D,11)).join('')+chemu13_t(180,102,'clues add up',chemu13_D,11));
+
+/* 23 milestone */
+S('chemu13_mile',`${chemu13_bg(136,'#fff6d9')}${stroke('M46 100L120 76L192 56L250 34',chemu13_T,3)}${[[46,100,'arrows'],[120,76,'synthesis'],[192,56,'spectra']].map(([x,y,t])=>chemu13_c(x,y,9,'#fff')+chemu13_t(x,y+24,t,chemu13_D,11)).join('')}<path d="M250 34V6l30 9-30 9" fill="${chemu13_R}" stroke="${chemu13_K}" stroke-width="2"/>${toonAt('j','cheer',286,46,.85)}`);
+S('chemu13_sn2',`${chemu13_bg(160,'#fff')}
+ ${chemu13_mol([[30,72,'HO'],[108,72,'C'],[156,72,'Br'],[86,36,'H₃C'],[76,100,'H'],[104,120,'H']],[[1,2],[1,3],[1,4,1,'w'],[1,5,1,'d']])}
+ ${chemu13_lp(30,72,0,14)}${chemu13_lp(30,72,90,13)}${chemu13_lp(30,72,270,13)}${chemu13_t(12,56,'−',chemu13_R,18)}
+ ${chemu13_curl(48,69,70,52,96,69)}${chemu13_curl(134,70,144,42,156,60)}
+ ${arrow(180,72,208,72,chemu13_K,2)}
+ ${chemu13_mol([[232,72,'HO'],[268,72,'C'],[292,36,'CH₃'],[302,100,'H'],[270,120,'H']],[[0,1],[1,2],[1,3,1,'w'],[1,4,1,'d']])}
+ ${chemu13_t(334,76,'+ Br⁻',chemu13_T,13)}${chemu13_t(90,150,'C–Br carbon attacked',chemu13_D,11)}${chemu13_t(270,150,'ethanol, inverted',chemu13_D,11)}`);
+
+/* 24 road */
+S('chemu13_road',`${chemu13_bg(250,'#eaf6ff')}${stroke('M40 228C300 222 320 170 190 148S40 96 170 70S300 50 300 24','#9aa4b5',22)}${stroke('M40 228C300 222 320 170 190 148S40 96 170 70S300 50 300 24','#fff',2,'stroke-dasharray="8 8"')}
+ ${[[60,227,'F1: matter',122,212],[190,148,'Chemistry 12',270,138],[110,92,'U1: quantum',62,72],[298,30,'U13: spectra',236,22]].map(([x,y,t,tx,ty])=>chemu13_c(x,y,9,'#ffd93c')+label(tx,ty,t,{c:chemu13_K,s:13,halo:true})).join('')}${toonAt('j','cheer',288,176,.85)}${toonAt('d','happy',8,128,.85)}`);
+S('chemu13_end',`${toonAt('j','proud',100,8,1.05)}${toonAt('d','cheer',180,8,1.05)}`);
+</script>
+</body>
+</html>
