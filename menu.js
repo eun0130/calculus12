@@ -20,6 +20,13 @@ body>#app{height:100%!important}
 #gm-bar.gm-lesson #gm-crumb{flex:0 0 52px;text-align:left;font-size:11px;line-height:1.25}
 #gm-bar.gm-lesson #gm-crumb span{display:block;overflow:hidden;text-overflow:ellipsis}
 #gm-bar.gm-lesson~#app>#top{position:fixed;top:env(safe-area-inset-top,0px);height:44px;left:max(112px,calc(50% - 264px));right:max(0px,calc(50% - 280px));padding:0 8px 0 0;gap:6px;z-index:9}
+/* the step button never wraps letter by letter: one line, cut with … ; side buttons keep their size */
+#gm-bar.gm-lesson~#app>#top>#sec{min-width:0;overflow:hidden}
+#gm-bar.gm-lesson~#app>#top>#sec .lbl{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#gm-bar.gm-lesson~#app>#top>#lvl,#gm-bar.gm-lesson~#app>#top>#bk{flex:none}
+#gm-bar.gm-lesson~#app>#top>#bk{width:44px}
+/* narrow screens (small phone or zoomed text): drop the week/day words so the lesson row has room */
+@media(max-width:359px){#gm-bar.gm-lesson #gm-crumb{display:none}#gm-bar.gm-lesson~#app>#top{left:52px}}
 #gm-sheet{position:fixed;inset:0;width:min(560px,100%);max-width:100%;height:100%;max-height:100%;margin:0 auto;border:0;background:var(--gm-bg);color:var(--gm-ink);font-size:15px;line-height:1.35;text-align:left;overflow:hidden}
 #gm-sheet[open]{display:flex;flex-direction:column}
 #gm-sheet::backdrop{background:#0009}
