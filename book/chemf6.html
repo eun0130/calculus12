@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Chemistry F6: Stoichiometry</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=STIX+Two+Text:ital,wght@0,500;1,500&family=Bangers&display=swap">
+<link rel="stylesheet" href="book.css">
+<style>
+/* this chapter only (shared look: book.css) */
+.ex h4 .m,.ex h4 .m span{color:inherit;font-weight:inherit;margin:0}
+.parts .part>span{flex:1 1 100%}
+.chemf6go{display:block;margin-top:6px;font-size:13px;font-weight:700;color:var(--teal2)}
+.mapc em{margin-left:auto;color:var(--dim);font-style:normal;white-space:nowrap}
+.board p{margin-top:6px}
+</style>
+</head>
+<body>
+<div id="book">
+
+<!-- 1 -->
+<section class="pg" data-t="Cover">
+ <div class="cm cover">
+  <span class="six">F6</span>
+  <span class="ep">CHEMISTRY · FOUNDATIONS F6</span>
+  <h1>Stoichiometry</h1>
+  <p style="color:#1d2433;font-weight:700">How much product a recipe makes</p>
+  <svg class="fig" viewBox="0 0 360 180" id="chemf6_cover"></svg>
+ </div>
+ <div class="quote">A rocket, a cake and your own lungs all obey the same rule: mix the right amounts, or something is left over.<small>Stoichiometry (stoy-kee-OM-uh-tree) is the maths of chemical recipes.</small></div>
+ <div class="cast">
+  <div><svg viewBox="0 0 80 80" data-who="j" data-mood="happy"></svg><span><b>Jun</b><br>Likes cooking. Does not like measuring.</span></div>
+  <div><svg viewBox="0 0 80 80" data-who="d" data-mood="point"></svg><span><b>Professor Delta</b><br>A cat shaped like Δ, the sign for “change”.</span></div>
+ </div>
+ <div class="mapc">
+  <div><b>?</b>Do you remember?<em>p. 2</em></div>
+  <div><b>01</b>Mole ratios<em>p. 4</em></div>
+  <div><b>02</b>Limiting reactant<em>p. 10</em></div>
+  <div><b>03</b>Percent yield<em>p. 15</em></div>
+  <div><b style="color:var(--coral)">✦</b>Explore: BC and space<em>p. 21</em></div>
+  <div><b style="color:var(--blue)">⚙</b>Tech tool: the reaction box<em>p. 22</em></div>
+  <div><b style="color:var(--violet)">✔</b>Review and boss battle<em>p. 23</em></div>
+ </div>
+ <div class="hint">Swipe left or tap Next to turn the page →</div>
+</section>
+
+<!-- 2 -->
+<section class="pg" data-t="Do you remember?">
+ <div class="cm">
+  <span class="nar">Before we start</span>
+  <div class="say d" data-mood="happy"><div>Five quick ones. A wrong answer is useful: it tells you where to read.</div></div>
+ </div>
+ <div class="prob"><h4>1 &nbsp;One sandwich needs 2 slices of bread. You have 10 slices. How many sandwiches?</h4>
+  <div class="mc">
+   <button data-w="20 is 10 × 2. Twenty sandwiches would need 40 slices. Check: 1 sandwich uses 2 slices. Rule: groups = amount ÷ amount per group.">20</button>
+   <button data-r="#10 ÷ 2 = 5# sandwiches.">5</button>
+   <button data-w="8 is 10 − 2, which makes just one sandwich and counts what is left. 5 × 2 = 10. Rule: groups = amount ÷ amount per group.">8</button>
+  </div>
+  <a class="chemf6go" href="#p4">Missed it? Read 01, page 4 ›</a>
+ </div>
+ <div class="prob"><h4>2 &nbsp;Which is balanced?</h4>
+  <div class="mc">
+   <button data-w="Left: 2 H and 2 N. Right: 1 N and 3 H. The atoms do not match. Rule: each element has the same count on both sides.">N₂ + H₂ → NH₃</button>
+   <button data-w="Left: 2 N, 2 H. Right: 2 N, 6 H. Hydrogen is short by 4. Rule: each element has the same count on both sides.">N₂ + H₂ → 2NH₃</button>
+   <button data-r="Both sides have 2 N and 6 H.">N₂ + 3H₂ → 2NH₃</button>
+  </div>
+  <a class="chemf6go" href="chemf5.html#p7">Missed it? Read F5 Balancing, page 7 ›</a>
+ </div>
+ <div class="prob"><h4>3 &nbsp;How many moles are in 36.04 g of water (M = 18.02 g/mol)?</h4>
+  <div class="mc">
+   <button data-r="#36.04 ÷ 18.02 = 2.000# mol.">2.000 mol</button>
+   <button data-w="649.4 is 36.04 × 18.02. But 1 mol is already 18.02 g, so 36.04 g is only 2 mol. Rule: n = m ÷ M.">649.4 mol</button>
+   <button data-w="0.5000 is 18.02 ÷ 36.04, upside down. 0.5 mol would weigh 9.01 g. Rule: n = m ÷ M.">0.5000 mol</button>
+  </div>
+  <a class="chemf6go" href="#p7">Missed it? Read 01, page 7 ›</a>
+ </div>
+ <div class="prob"><h4>4 &nbsp;A bike needs 2 wheels and 1 frame. You have 10 wheels and 4 frames. How many bikes?</h4>
+  <div class="mc">
+   <button data-w="5 comes from the wheels alone (10 ÷ 2). A fifth bike has no frame: you only have 4. Rule: the part that runs out first sets the number.">5</button>
+   <button data-r="Frames allow 4, wheels allow 5. The smaller number wins: 4.">4</button>
+   <button data-w="14 adds wheels and frames. Each bike uses 3 parts, so 14 parts cannot make 14 bikes. Rule: the part that runs out first sets the number.">14</button>
+  </div>
+  <a class="chemf6go" href="#p10">Missed it? Read 02, page 10 ›</a>
+ </div>
+ <div class="prob"><h4>5 &nbsp;You got 18 marks out of 20. What percent?</h4>
+  <div class="mc">
+   <button data-w="18 is the number of marks, not the percent. Out of 100 it is 18 × 5 = 90. Rule: percent = part ÷ whole × 100.">18%</button>
+   <button data-w="111 is 20 ÷ 18 × 100, upside down. You cannot get more than all 20 marks. Rule: percent = part ÷ whole × 100.">111%</button>
+   <button data-r="#\frac{18}{20} × 100 = 90#%.">90%</button>
+  </div>
+  <a class="chemf6go" href="#p15">Missed it? Read 03, page 15 ›</a>
+ </div>
+</section>
+
+<!-- 3 -->
+<section class="pg" data-t="Get ready">
+ <div class="cm"><span class="nar">Warm-up</span>
+  <div class="say j" data-mood="think"><div>Stoi-chi-o-metry. Is that a spell?</div></div>
+  <div class="say d" data-mood="laugh"><div>Greek for “measuring the elements”. First, six checks.</div></div></div>
+ <div class="ready"><div class="from"><a href="chemf3.html">Foundations 3: Bonding and naming</a></div>
+  <h4>1 &nbsp;What is the formula of magnesium oxide?</h4>
+  <div class="part"><button class="reveal" data-a="MgO: Mg²⁺ and O²⁻, one of each.">Show answer</button></div></div>
+ <div class="ready"><div class="from"><a href="chemf4.html">Foundations 4: The mole</a></div>
+  <h4>2 &nbsp;Molar mass of CO₂?</h4>
+  <div class="part"><button class="reveal" data-a="#12.01 + 2 × 16.00 = 44.01# g/mol.">Show answer</button></div></div>
+ <div class="ready"><div class="from"><a href="chemf4.html">Foundations 4: The mole</a></div>
+  <h4>3 &nbsp;Mass of 0.500 mol of O₂?</h4>
+  <div class="part"><button class="reveal" data-a="#0.500 × 32.00 = 16.0# g.">Show answer</button></div></div>
+ <div class="ready"><div class="from"><a href="chemf5.html">Foundations 5: Chemical reactions</a></div>
+  <h4>4 &nbsp;Balance: H₂ + O₂ → H₂O</h4>
+  <div class="part"><button class="reveal" data-a="2H₂ + O₂ → 2H₂O. Four H and two O on each side.">Show answer</button></div></div>
+ <div class="ready"><div class="from">Grade 9 · Ratios</div>
+  <h4>5 &nbsp;Flour and eggs are in the ratio 3 : 2. You use 9 cups of flour. Eggs?</h4>
+  <div class="part"><button class="reveal" data-a="#9 × \frac{2}{3} = 6# eggs.">Show answer</button></div></div>
+ <div class="ready"><div class="from">Grade 9 · Science</div>
+  <h4>6 &nbsp;Can a chemical reaction destroy atoms?</h4>
+  <div class="part"><button class="reveal" data-a="No. It only rearranges them, so the total mass stays the same.">Show answer</button></div></div>
+</section>
+
+<!-- 4 -->
+<section class="pg" data-t="01 Recipes" data-ep="1">
+ <div class="strip"><div class="n">01</div><div><small>Episode 1 <span class="stars" data-ep="1"></span></small><h1>Mole ratios</h1></div></div>
+ <div class="goal"><b>Learning<br>goal</b><div>Use a balanced equation to find how many moles, and grams, react or form.</div></div>
+ <p class="lead">Factories, engines and labs all need to know how much to put in and how much will come out.</p>
+ <div class="cm">
+  <span class="nar">Story (made up): sandwich stand at the SkyTrain station</span>
+  <svg class="fig" viewBox="0 0 360 150" id="chemf6_sand"></svg>
+  <div class="say j" data-mood="happy"><div>Recipe: <b>2 bread + 1 cheese → 1 sandwich</b>.</div></div>
+  <div class="say d" data-mood="point"><div>Good. Now someone orders 30 sandwiches.</div></div>
+  <div class="say j" data-mood="proud"><div>Easy: 60 bread, 30 cheese. The recipe just scales up.</div></div>
+ </div>
+ <div class="think"><div class="tag">Think first</div>
+  <div class="q"><b>1</b><div>You used 14 slices of bread. How many sandwiches? <button class="reveal" data-a="#14 ÷ 2 = 7#.">Answer</button></div></div>
+  <div class="q"><b>2</b><div>Chemists write 2H₂ + O₂ → 2H₂O. Which part is like “2 bread”? <button class="reveal" data-a="The 2 in front of H₂. It says how many hydrogen molecules the recipe uses.">Answer</button></div></div>
+ </div>
+</section>
+
+<!-- 5 -->
+<section class="pg" data-t="01 Reading an equation" data-ep="1">
+ <p style="font-size:15px">The big numbers in front of the formulas are <b>coefficients</b>. They count molecules. No number means 1.</p>
+ <div class="cm"><svg class="fig" viewBox="0 0 360 170" id="chemf6_water"></svg><div class="cap">4 H and 2 O before, 4 H and 2 O after</div></div>
+ <p style="font-size:15px">Multiply every coefficient by <m>6.022 × 10^{23}</m> and the recipe still holds. So the coefficients also count <b>moles</b>.</p>
+ <table class="tbl"><tr><th></th><th>2H₂</th><th>O₂</th><th>2H₂O</th></tr>
+  <tr><td>molecules</td><td>2</td><td>1</td><td>2</td></tr>
+  <tr><td>moles</td><td>2 mol</td><td>1 mol</td><td>2 mol</td></tr>
+  <tr><td>mass</td><td>4.03 g</td><td>32.00 g</td><td>36.03 g</td></tr></table>
+ <p style="font-size:14px">Mass: <m>4.032 + 32.00 = 36.03</m> g in and out. Mass is kept; moles need not be (3 mol became 2 mol).</p>
+ <div class="board"><h4>Mole ratio</h4>
+  <p>The ratio of two coefficients in a <b>balanced</b> equation.</p>
+  <span class="m eq">n_B = n_A × \frac{\t{coefficient of B}}{\t{coefficient of A}}</span>
+  <p><small>A = what you know, B = what you want, n in mol.</small></p></div>
+ <div class="side tip"><b>Balance first</b><span>An unbalanced equation gives wrong ratios. And never change the small subscripts to balance.</span></div>
+</section>
+
+<!-- 6 -->
+<section class="pg" data-t="01 How we know" data-ep="1">
+ <h2 class="sec">How we know: weigh it</h2>
+ <p style="font-size:15px">Burn magnesium ribbon in a crucible (a small heat-proof pot, lid slightly open so air gets in). Weigh the metal before and the white powder after: <b>2Mg + O₂ → 2MgO</b>.</p>
+ <div class="cm"><svg class="fig" viewBox="0 0 360 150" id="chemf6_burn"></svg><div class="cap">The powder is heavier: oxygen from the air joined in</div></div>
+ <div class="cm"><span class="nar">Four trials (made-up, idealised numbers)</span>
+  <svg class="fig" viewBox="0 0 360 230" id="chemf6_graph"></svg>
+  <div class="cap">A straight line through zero: the ratio never changes</div></div>
+ <p style="font-size:15px">The slope is <m>6.63 ÷ 4.00 = 1.66</m>. The equation predicts it: 1 mol Mg (24.31 g) gives 1 mol MgO (40.31 g), and <m>40.31 ÷ 24.31 = 1.658</m>.</p>
+ <div class="side"><b>History</b><span>In the late 1700s Antoine Lavoisier showed by careful weighing that mass is kept in reactions. Joseph Proust then found that a compound always holds its elements in the same mass ratio.</span></div>
+</section>
+
+<!-- 7 -->
+<section class="pg" data-t="01 The road map" data-ep="1">
+ <h2 class="sec">Grams to grams</h2>
+ <p style="font-size:15px">A balance reads grams, but the equation speaks in moles. So go <b>in</b> to moles, cross with the ratio, and come <b>out</b> to grams.</p>
+ <div class="cm"><svg class="fig" viewBox="0 0 360 190" id="chemf6_road"></svg><div class="cap">The only bridge between two substances is the mole ratio</div></div>
+ <div class="box"><h4>Four moves</h4><div style="font-size:15px">1. Balance the equation.<br>2. Grams of A → moles of A: divide by <m>M_A</m>.<br>3. Moles of A → moles of B: use the mole ratio.<br>4. Moles of B → grams of B: multiply by <m>M_B</m>.</div></div>
+ <div class="cm"><span class="nar">Why not use grams directly?</span>
+  <div class="say j" data-mood="confused"><div>The equation says 2 and 1. Why not 2 g and 1 g?</div></div>
+  <div class="say d" data-mood="point"><div>Because it counts particles. One O₂ molecule is about 16 times heavier than one H₂.</div></div></div>
+</section>
+
+<!-- 8 -->
+<section class="pg" data-t="01 Examples" data-ep="1">
+ <div class="ex"><h4><span>Example 1</span>2H₂ + O₂ → 2H₂O. How much O₂ reacts with 5.00 mol of H₂, and how much water forms?</h4><div class="sol">
+  O₂: <m>5.00 × \frac{1}{2} = 2.50</m> mol<span class="why">Want over know: 1 O₂ for every 2 H₂.</span>
+  H₂O: <m>5.00 × \frac{2}{2} = 5.00</m> mol<span class="why">2 water for every 2 H₂.</span>
+  <div class="ans">2.50 mol O₂; 5.00 mol H₂O</div></div></div>
+ <div class="ex"><h4><span>Example 2</span>N₂ + 3H₂ → 2NH₃. How much H₂ is needed to make 4.00 mol of NH₃?</h4><div class="sol">
+  <m>n = 4.00 × \frac{3}{2} = 6.00</m> mol H₂<span class="why">We start from a product. The ratio works backward too.</span>
+  <div class="ans">6.00 mol H₂</div></div></div>
+ <div class="ex"><h4><span>Example 3</span>C₃H₈ + 5O₂ → 3CO₂ + 4H₂O. A camp stove burns 22.0 g of propane. Mass of CO₂?</h4><div class="sol">
+  <m>n = \frac{22.0}{44.09} = 0.4990</m> mol C₃H₈<span class="why">Grams in. Keep an extra digit.</span>
+  <m>0.4990 × \frac{3}{1} = 1.497</m> mol CO₂<span class="why">Cross with the ratio.</span>
+  <m>1.497 × 44.01 = 65.88</m> g<span class="why">Grams out.</span>
+  <div class="ans">65.9 g of CO₂</div></div></div>
+ <div class="cm"><svg class="fig" viewBox="0 0 360 120" id="chemf6_chain"></svg><div class="cap">Example 3 as a chain</div></div>
+</section>
+
+<!-- 9 -->
+<section class="pg" data-t="01 Practice" data-ep="1">
+ <div class="prob"><div class="goalmini">You can go from one substance to another.</div><h4>Problem set 1</h4>
+  <div class="parts">
+   <div class="part">(1) CH₄ + 2O₂ → CO₂ + 2H₂O. Moles of O₂ to burn 3.00 mol CH₄? <button class="reveal" data-a="#3.00 × \frac{2}{1} = 6.00# mol.">Answer</button></div>
+   <div class="part">(2) Same equation: moles of water from 0.750 mol CH₄? <button class="reveal" data-a="#0.750 × \frac{2}{1} = 1.50# mol.">Answer</button></div>
+   <div class="part">(3) 2Al + 3Cl₂ → 2AlCl₃. Moles of Cl₂ for 4.00 mol Al? <button class="reveal" data-a="#4.00 × \frac{3}{2} = 6.00# mol.">Answer</button></div>
+   <div class="part">(4) Mass of CO₂ from 8.02 g of CH₄? <button class="reveal" data-a="#8.02 ÷ 16.04 = 0.500# mol CH₄, so 0.500 mol CO₂, #0.500 × 44.01 = 22.0# g.">Answer</button></div>
+   <div class="part">(5) 2Mg + O₂ → 2MgO. Mass of O₂ for 4.86 g of Mg? <button class="reveal" data-a="#4.86 ÷ 24.31 = 0.1999# mol Mg; half as much O₂, 0.09996 mol; #× 32.00 = 3.20# g.">Answer</button></div>
+   <div class="part">(6) CaCO₃ → CaO + CO₂. Mass of CaO from 50.0 g of CaCO₃? <button class="reveal" data-a="#50.0 ÷ 100.09 = 0.4996# mol, ratio 1 : 1, #0.4996 × 56.08 = 28.0# g.">Answer</button></div>
+  </div></div>
+ <div class="cm"><span class="nar">Jun's shortcut</span>
+  <div class="say j" data-mood="proud"><div>2H₂ + O₂: so 4.00 g of hydrogen needs 2.00 g of oxygen.</div></div>
+  <div class="say d shout" data-mood="wow"><div><span class="sfx s">Halt!</span> Coefficients count <b>moles</b>, never grams.</div></div></div>
+ <div class="warn"><h4>Common mistake: ratio on grams</h4>
+  <p class="no">4.00 g H₂ × ½ = 2.00 g O₂</p>
+  <p class="yes">4.00 g H₂ = 1.98 mol → 0.992 mol O₂ = 31.7 g</p></div>
+ <div class="further"><div class="tag">Think further</div>
+  <p>In CaCO₃ → CaO + CO₂, 50.0 g gave 28.0 g of CaO. Without moles, what mass of CO₂ left?</p>
+  <div class="part"><button class="reveal" data-a="Mass is kept: #50.0 − 28.0 = 22.0# g.">Show idea</button></div></div>
+</section>
+
+<!-- 10 -->
+<section class="pg" data-t="02 Running out" data-ep="2">
+ <div class="strip"><div class="n">02</div><div><small>Episode 2 <span class="stars" data-ep="2"></span></small><h1>Limiting reactant</h1></div></div>
+ <div class="goal"><b>Learning<br>goal</b><div>Find which reactant runs out first, how much product forms and what is left over.</div></div>
+ <div class="cm">
+  <span class="nar">Story (made-up numbers): back at the sandwich stand</span>
+  <svg class="fig" viewBox="0 0 360 170" id="chemf6_short"></svg>
+  <div class="say j" data-mood="cheer"><div>10 slices of bread and 3 of cheese. I will sell 5 sandwiches!</div></div>
+  <div class="say d" data-mood="point"><div>With how much cheese?</div></div>
+  <div class="say j" data-mood="sad"><div>…Three sandwiches. And 4 slices of bread just sit there.</div></div>
+ </div>
+ <div class="think"><div class="tag">Think first</div>
+  <div class="q"><b>1</b><div>Which ran out, bread or cheese? <button class="reveal" data-a="Cheese. It set the number of sandwiches.">Answer</button></div></div>
+  <div class="q"><b>2</b><div>There were more slices of bread than of cheese, so is “the smaller pile” always the one that runs out? <button class="reveal" data-a="No. It depends on the recipe too. With 5 bread and 3 cheese the bread runs out: it makes only 2 sandwiches.">Answer</button></div></div>
+ </div>
+</section>
+
+<!-- 11 -->
+<section class="pg" data-t="02 The idea" data-ep="2">
+ <div class="board"><h4>Definitions</h4>
+  <p>The <b>limiting reactant</b> is used up first. It decides how much product can form.</p>
+  <p>A reactant that is left over is <b>in excess</b>.</p></div>
+ <div class="cm"><svg class="fig" viewBox="0 0 360 250" id="chemf6_box"></svg><div class="cap">6 H₂ and 2 O₂: oxygen runs out, 2 H₂ are left</div></div>
+ <p style="font-size:15px">Count the atoms in the picture. Before: <m>12</m> H and <m>4</m> O. After: <m>4</m> water molecules hold <m>8</m> H and <m>4</m> O, and the 2 spare H₂ hold <m>4</m> H. Nothing is lost.</p>
+ <div class="see"><b>Real life</b><div style="font-size:14.5px">A candle under a glass goes out while wax remains: the oxygen inside can no longer keep it burning.</div></div>
+</section>
+
+<!-- 12 -->
+<section class="pg" data-t="02 The test" data-ep="2">
+ <h2 class="sec">How to find it</h2>
+ <div class="box"><h4>Divide by the coefficient</h4><div style="font-size:15px">For each reactant, find <m>\frac{\t{moles you have}}{\t{coefficient}}</m>. The <b>smallest</b> result is the limiting reactant.</div></div>
+ <p style="font-size:15px"><b>Why it works:</b> the result is how many times the whole recipe can run. With 6 mol H₂ the recipe 2H₂ + O₂ can run <m>6 ÷ 2 = 3</m> times. With 2 mol O₂ it can run <m>2 ÷ 1 = 2</m> times. It stops at 2.</p>
+ <div class="cm"><svg class="fig" viewBox="0 0 360 150" id="chemf6_rounds"></svg><div class="cap">The reaction stops at the lower bar</div></div>
+ <p style="font-size:15px">A <b>change table</b> keeps the books (all in mol):</p>
+ <table class="tbl"><tr><th></th><th>2H₂</th><th>O₂</th><th>2H₂O</th></tr>
+  <tr><td>before</td><td>6.00</td><td>2.00</td><td>0</td></tr>
+  <tr><td>change</td><td>−4.00</td><td>−2.00</td><td>+4.00</td></tr>
+  <tr><td>after</td><td>2.00</td><td>0</td><td>4.00</td></tr></table>
+ <p style="font-size:14px">The change row always follows the coefficients. Grade 12 equilibrium uses this same table.</p>
+</section>
+
+<!-- 13 -->
+<section class="pg" data-t="02 Examples" data-ep="2">
+ <div class="ex"><h4><span>Example 1</span>2H₂ + O₂ → 2H₂O with 6.00 mol H₂ and 2.00 mol O₂.</h4><div class="sol">
+  H₂: <m>6.00 ÷ 2 = 3.00</m><br>O₂: <m>2.00 ÷ 1 = 2.00</m><span class="why">Smaller: O₂ is limiting.</span>
+  water <m>= 2.00 × 2 = 4.00</m> mol<span class="why">Always start from the limiting one.</span>
+  H₂ left <m>= 6.00 − 4.00 = 2.00</m> mol
+  <div class="ans">4.00 mol water, 2.00 mol H₂ left</div></div></div>
+ <div class="ex"><h4><span>Example 2</span>N₂ + 3H₂ → 2NH₃ with 2.00 mol N₂ and 3.00 mol H₂.</h4><div class="sol">
+  N₂: <m>2.00 ÷ 1 = 2.00</m><br>H₂: <m>3.00 ÷ 3 = 1.00</m><span class="why">H₂ is limiting, though there are more moles of it.</span>
+  NH₃ <m>= 1.00 × 2 = 2.00</m> mol<br>N₂ left <m>= 2.00 − 1.00 = 1.00</m> mol
+  <div class="ans">2.00 mol NH₃, 1.00 mol N₂ left</div></div></div>
+ <div class="ex"><h4><span>Example 3</span>2Mg + O₂ → 2MgO with 10.0 g Mg and 10.0 g O₂. Mass of MgO?</h4><div class="sol">
+  Mg: <m>10.0 ÷ 24.31 = 0.4114</m> mol<br>O₂: <m>10.0 ÷ 32.00 = 0.3125</m> mol<span class="why">Both to moles first.</span>
+  <m>0.4114 ÷ 2 = 0.206</m> and <m>0.3125 ÷ 1 = 0.313</m><span class="why">Mg is limiting.</span>
+  MgO <m>= 0.4114 × 40.31 = 16.58</m> g<span class="why">Ratio 2 : 2, so equal moles.</span>
+  O₂ left <m>= 10.0 − 0.2057 × 32.00 = 3.42</m> g
+  <div class="ans">16.6 g MgO (3.42 g O₂ left)</div></div></div>
+</section>
+
+<!-- 14 -->
+<section class="pg" data-t="02 Practice" data-ep="2">
+ <div class="prob"><h4>Problem set 2</h4>
+  <div class="parts">
+   <div class="part">(1) 4Fe + 3O₂ → 2Fe₂O₃ with 8.00 mol Fe and 3.00 mol O₂. Limiting reactant and moles of Fe₂O₃? <button class="reveal" data-a="Fe: #8.00 ÷ 4 = 2.00#. O₂: #3.00 ÷ 3 = 1.00#. O₂ limits. Fe₂O₃: #1.00 × 2 = 2.00# mol.">Answer</button></div>
+   <div class="part">(2) In (1), how much Fe is left? <button class="reveal" data-a="Used #1.00 × 4 = 4.00# mol, so #8.00 − 4.00 = 4.00# mol left.">Answer</button></div>
+   <div class="part">(3) CH₄ + 2O₂ → CO₂ + 2H₂O with 2.00 mol CH₄ and 3.00 mol O₂. CO₂ made and CH₄ left? <button class="reveal" data-a="CH₄: 2.00. O₂: #3.00 ÷ 2 = 1.50#. O₂ limits: 1.50 mol CO₂, 0.50 mol CH₄ left.">Answer</button></div>
+   <div class="part">(4) 4.03 g H₂ and 16.00 g O₂ make how much water? <button class="reveal" data-a="H₂ 2.00 mol gives #2.00 ÷ 2 = 1.00#; O₂ 0.500 mol gives 0.500. O₂ limits: 1.00 mol water, 18.0 g.">Answer</button></div>
+   <div class="part">(5) 2Al + 3Cl₂ → 2AlCl₃ with 3.00 mol of each. Moles of AlCl₃? <button class="reveal" data-a="Al: #3.00 ÷ 2 = 1.50#. Cl₂: #3.00 ÷ 3 = 1.00#. Cl₂ limits: #1.00 × 2 = 2.00# mol.">Answer</button></div>
+  </div></div>
+ <div class="cm"><span class="nar">Jun's guess</span>
+  <div class="say j" data-mood="proud"><div>3 mol H₂ and 2 mol O₂. Less oxygen, so oxygen is limiting.</div></div>
+  <div class="say d" data-mood="facepalm"><div>Divide by the coefficients. Then compare.</div></div></div>
+ <div class="warn"><h4>Common mistake: “smaller amount = limiting”</h4>
+  <p class="no">2 mol O₂ &lt; 3 mol H₂, so O₂ limits.</p>
+  <p class="yes">H₂: <m>3 ÷ 2 = 1.5</m>; O₂: <m>2 ÷ 1 = 2</m>. H₂ limits.</p></div>
+ <div class="further"><div class="tag">Think further</div><p>Why might a factory add one reactant in excess on purpose?</p>
+  <div class="part"><button class="reveal" data-a="To make sure the expensive reactant is all used up. The cheap one, often oxygen from air, is the one left over.">Show idea</button></div></div>
+</section>
+
+<!-- 15 -->
+<section class="pg" data-t="03 Real results" data-ep="3">
+ <div class="strip"><div class="n">03</div><div><small>Episode 3 <span class="stars" data-ep="3"></span></small><h1>Percent yield</h1></div></div>
+ <div class="goal"><b>Learning<br>goal</b><div>Compare what you really got with the most you could have got.</div></div>
+ <div class="cm">
+  <span class="nar">Story (made-up numbers): movie night in Kamloops</span>
+  <svg class="fig" viewBox="0 0 360 150" id="chemf6_pop"></svg>
+  <div class="say j" data-mood="confused"><div>I put in 100 kernels and got 92 popcorn. Did 8 vanish?</div></div>
+  <div class="say d" data-mood="happy"><div>No. They are still in the pot, unpopped or burnt. The recipe promised 100. You got 92.</div></div>
+ </div>
+ <div class="think"><div class="tag">Think first</div>
+  <div class="q"><b>1</b><div>What percent of the best possible result is that? <button class="reveal" data-a="#\frac{92}{100} × 100 = 92#%.">Answer</button></div></div>
+  <div class="q"><b>2</b><div>Name one way a chemist could lose product between the flask and the balance. <button class="reveal" data-a="It sticks to glass or filter paper, spills, escapes as a gas, or the reaction does not finish.">Answer</button></div></div>
+ </div>
+</section>
+
+<!-- 16 -->
+<section class="pg" data-t="03 The idea" data-ep="3">
+ <div class="board"><h4>Three words</h4>
+  <p><b>Theoretical yield:</b> the mass of product calculated from the limiting reactant.</p>
+  <p><b>Actual yield:</b> the mass you measure.</p>
+  <span class="m eq">\t{percent yield} = \frac{\t{actual}}{\t{theoretical}} × 100</span></div>
+ <div class="cm"><svg class="fig" viewBox="0 0 360 220" id="chemf6_loss"></svg><div class="cap">Where product goes missing</div></div>
+ <p style="font-size:15px"><b>Why it cannot really pass 100%:</b> the atoms of the limiting reactant set a ceiling. If a result reads above 100%, the sample holds something extra, often water or an impurity.</p>
+ <div class="side tip"><b>Same units</b><span>Actual and theoretical must both be grams, or both moles.</span></div>
+</section>
+
+<!-- 17 -->
+<section class="pg" data-t="03 How we know" data-ep="3">
+ <h2 class="sec">In the lab: heating baking soda</h2>
+ <p style="font-size:15px"><b>2NaHCO₃ → Na₂CO₃ + H₂O + CO₂</b>. The water and CO₂ leave as gases. The white solid left behind is Na₂CO₃.</p>
+ <div class="cm"><svg class="fig" viewBox="0 0 360 160" id="chemf6_soda"></svg><div class="cap">Made-up results: 4.20 g in, 2.52 g of solid out</div></div>
+ <div class="ex"><h4><span>Lab</span>Find the percent yield.</h4><div class="sol">
+  <m>n = \frac{4.20}{84.01} = 0.04999</m> mol NaHCO₃
+  <m>0.04999 × \frac{1}{2} = 0.02500</m> mol Na₂CO₃<span class="why">2 baking soda give 1 sodium carbonate.</span>
+  theoretical <m>= 0.02500 × 105.99 = 2.649</m> g
+  <m>\frac{2.52}{2.649} × 100 = 95.1</m>
+  <div class="ans">95.1% yield</div></div></div>
+ <div class="cm"><svg class="fig" viewBox="0 0 360 120" id="chemf6_bars"></svg></div>
+ <p style="font-size:15px">To check that the reaction is finished, chemists heat and weigh again until the mass stops changing.</p>
+</section>
+
+<!-- 18 -->
+<section class="pg" data-t="03 Examples" data-ep="3">
+ <div class="ex"><h4><span>Example 1</span>Theoretical yield 50.0 g, actual 42.0 g.</h4><div class="sol">
+  <m>\frac{42.0}{50.0} × 100 = 84.0</m>
+  <div class="ans">84.0%</div></div></div>
+ <div class="ex"><h4><span>Example 2</span>4.86 g of Mg burns and 7.50 g of MgO is collected. Percent yield?</h4><div class="sol">
+  <m>n = \frac{4.86}{24.31} = 0.1999</m> mol Mg<span class="why">Theoretical yield first.</span>
+  theoretical <m>= 0.1999 × 40.31 = 8.059</m> g<span class="why">Ratio 2 : 2. Extra oxygen from the air.</span>
+  <m>\frac{7.50}{8.059} × 100 = 93.1</m>
+  <div class="ans">93.1%</div></div></div>
+ <div class="ex"><h4><span>Example 3</span>N₂ + 3H₂ → 2NH₃. 28.02 g of N₂ with extra H₂, at 30.0% yield. Actual mass of NH₃?</h4><div class="sol">
+  <m>28.02 ÷ 28.02 = 1.000</m> mol N₂, so 2.000 mol NH₃
+  theoretical <m>= 2.000 × 17.03 = 34.06</m> g
+  actual <m>= 0.300 × 34.06 = 10.22</m> g<span class="why">Percent as a decimal, times theoretical.</span>
+  <div class="ans">10.2 g</div></div></div>
+ <div class="see"><b>See</b><div style="font-size:14.5px">A low yield is normal for ammonia in one pass, because the reaction also runs backward. Grade 12 equilibrium explains this.</div></div>
+</section>
+
+<!-- 19 -->
+<section class="pg" data-t="03 Practice" data-ep="3">
+ <div class="prob"><h4>Problem set 3</h4>
+  <div class="parts">
+   <div class="part">(1) Actual 18.0 g, theoretical 24.0 g. Percent yield? <button class="reveal" data-a="#18.0 ÷ 24.0 × 100 = 75.0#%.">Answer</button></div>
+   <div class="part">(2) Theoretical 12.0 g, yield 85.0%. Actual? <button class="reveal" data-a="#0.850 × 12.0 = 10.2# g.">Answer</button></div>
+   <div class="part">(3) You collected 9.00 g at a 60.0% yield. Theoretical? <button class="reveal" data-a="#9.00 ÷ 0.600 = 15.0# g.">Answer</button></div>
+   <div class="part">(4) 25.0 g of CaCO₃ heated gives 12.6 g of CaO. Percent yield? <button class="reveal" data-a="Theoretical: #25.0 ÷ 100.09 × 56.08 = 14.007# g. #12.6 ÷ 14.007 × 100 = 90.0#%.">Answer</button></div>
+   <div class="part">(5) A student reports 108% yield. Give one likely reason. <button class="reveal" data-a="The product was still wet, or had leftover reactant or other impurity mixed in.">Answer</button></div>
+  </div></div>
+ <div class="cm"><span class="nar">Jun's lab report</span>
+  <div class="say j" data-mood="wow"><div>4.86 g of Mg gave 7.50 g of MgO. <m>7.50 ÷ 4.86</m> = 154% yield! A record!</div></div>
+  <div class="say d" data-mood="point"><div>You divided product by <b>reactant</b>. Divide by the theoretical <b>product</b>.</div></div></div>
+ <div class="warn"><h4>Common mistake: wrong bottom number</h4>
+  <p class="no"><m>\frac{7.50}{4.86} × 100 = 154</m></p>
+  <p class="yes"><m>\frac{7.50}{8.06} × 100 = 93.1</m></p></div>
+ <div class="further"><div class="tag">Think further</div><p>A medicine is made in two steps, each with 80.0% yield. What is the overall yield?</p>
+  <div class="part"><button class="reveal" data-a="#0.800 × 0.800 = 0.640#, so 64.0%. Long chains of steps lose a lot.">Show idea</button></div></div>
+</section>
+
+<!-- 20 -->
+<section class="pg" data-t="Together">
+ <h2 class="sec">Do one together</h2>
+ <div class="cm"><span class="nar">All three ideas at once (made-up result)</span>
+  <p style="font-size:14.5px"><b>2Al + 3Cl₂ → 2AlCl₃</b>. A lab has 4.00 mol Al and 3.00 mol Cl₂, and collects 240 g of AlCl₃ (M = 133.33 g/mol).</p>
+  <div class="say j" data-mood="think"><div>Al: <m>4.00 ÷ 2 = 2.00</m>. Now chlorine…</div></div></div>
+ <div class="together"><div class="tag">Together</div>
+  <p>Tap a tile, then a box.</p>
+  <p style="margin-top:8px"><b>1</b> Cl₂ moles ÷ coefficient: <span class="blank" data-k="1.00"></span></p>
+  <p><b>2</b> Limiting reactant: <span class="blank" data-k="Cl₂"></span></p>
+  <p><b>3</b> Moles of AlCl₃: <span class="blank" data-k="2.00 mol"></span></p>
+  <p><b>4</b> Theoretical yield: <span class="blank" data-k="267 g"></span></p>
+  <p><b>5</b> Percent yield: <span class="blank" data-k="90.0%"></span></p>
+  <div class="picks"><button>267 g</button><button>Al</button><button>1.00</button><button>111%</button><button>Cl₂</button><button>533 g</button><button>90.0%</button><button>2.00 mol</button><button>4.00 mol</button></div>
+  <p class="done">Solved: chlorine ran out, and 240 g is 90.0% of the 267 g possible.</p></div>
+ <div class="cm"><svg class="fig" viewBox="0 0 360 120" id="chemf6_tog"></svg></div>
+ <div class="side tip"><b>Safety</b><span>Chlorine gas is poisonous. Real labs use it only in a fume hood with trained adults.</span></div>
+</section>
+
+<!-- 21 -->
+<section class="pg explore" data-t="Explore: BC and space">
+ <div class="strip"><div class="n">✦</div><div><small>Explore &amp; connect</small><h1>Recipes in BC and in space</h1></div></div>
+ <div class="cm"><span class="nar">Northeast BC: cleaning sour natural gas</span>
+  <svg class="fig" viewBox="0 0 360 130" id="chemf6_sulfur"></svg>
+  <p style="font-size:14.5px">Some natural gas in northeast BC is “sour”: it holds poisonous H₂S. Many gas plants turn it into solid sulphur with the Claus process (overall, simplified): <b>2H₂S + O₂ → 2S + 2H₂O</b>. BC rules set how much of the sulphur a plant must recover.</p>
+  <p style="font-size:14.5px">From 1.00 tonne of H₂S (made-up amount): <m>\frac{1.00 × 10^{6}}{34.09} = 2.933 × 10^{4}</m> mol. Same moles of S, times 32.07 g/mol: at most <b>941 kg</b> of sulphur.</p></div>
+ <div class="cm"><span class="nar">Apollo 13, 1970</span>
+  <svg class="fig" viewBox="0 0 360 130" id="chemf6_apollo"></svg>
+  <p style="font-size:14.5px">The crew’s air was cleaned by lithium hydroxide: <b>2LiOH + CO₂ → Li₂CO₃ + H₂O</b>. After an oxygen tank exploded, the crew lived in the lunar module, and its own round canisters could not clean the air of three people for long. The spare canisters from the command module were square. Engineers on the ground designed an adapter, the “mailbox”, from duct tape, plastic bags and cardboard, and the crew built it on board.</p></div>
+ <div class="further"><div class="tag">Try it</div><p>Say one person breathes out 1.00 kg of CO₂ a day (rounded). What mass of LiOH (23.95 g/mol) does that need?</p>
+  <div class="part"><button class="reveal" data-a="#1000 ÷ 44.01 = 22.72# mol CO₂; twice that, 45.44 mol LiOH; #× 23.95 = 1088# g, about 1.09 kg.">Show idea</button></div></div>
+</section>
+
+<!-- 22 -->
+<section class="pg tool" data-t="Tech tool: the reaction box">
+ <div class="strip"><div class="n">⚙</div><div><small>Tech tool</small><h1>The reaction box</h1></div></div>
+ <div class="cm"><svg class="fig" viewBox="0 0 360 360" id="chemf6_sim"></svg>
+  <div class="cap">Each drawn molecule stands for 1 mol. Molecules are drawn flat.</div>
+  <label>Reaction: <b id="chemf6_vr"></b><input type="range" id="chemf6_rx" min="0" max="2" value="0"></label>
+  <label><span id="chemf6_na"></span>: <b id="chemf6_va"></b><input type="range" id="chemf6_sa" min="0" max="12" step="2" value="6"></label>
+  <label><span id="chemf6_nb"></span>: <b id="chemf6_vb"></b><input type="range" id="chemf6_sb" min="0" max="8" step="1" value="2"></label>
+  <label>Percent yield: <b id="chemf6_vy"></b><input type="range" id="chemf6_sy" min="10" max="100" step="5" value="100"></label>
+  <div class="read"><div>Limiting<b id="chemf6_r1"></b></div><div>Left over<b id="chemf6_r2"></b></div><div>Theoretical<b id="chemf6_r3"></b></div><div>Actual<b id="chemf6_r4"></b></div></div>
+  <p style="font-size:14px;font-weight:700" id="chemf6_msg"></p></div>
+ <div class="think"><div class="tag">Try these</div>
+  <div class="q"><b>1</b><div>Water: set 6 H₂ and 3 O₂. What is left? <button class="reveal" data-a="Nothing. That is the exact recipe ratio, 2 : 1.">Answer</button></div></div>
+  <div class="q"><b>2</b><div>Now raise O₂ to 8. Does the water increase? <button class="reveal" data-a="No. H₂ is limiting, so extra O₂ just waits.">Answer</button></div></div>
+  <div class="q"><b>3</b><div>Lower the yield to 50%. What changes? <button class="reveal" data-a="Only the actual yield, which halves. The box shows the ideal, complete reaction.">Answer</button></div></div></div>
+</section>
+
+<!-- 23 -->
+<section class="pg review" data-t="Review: summary">
+ <div class="strip"><div class="n">✔</div><div><small>Chapter review</small><h1>The whole chapter</h1></div></div>
+ <div class="board"><h4>Stoichiometry</h4>
+  <p>Coefficients of a balanced equation give <b>mole</b> ratios.</p>
+  <p>Limiting reactant: smallest (moles ÷ coefficient).</p></div>
+ <div class="sum"><h4>Formulas</h4><p style="font-size:15px"><span class="hl"><m>n = \frac{m}{M}</m></span></p>
+  <p style="font-size:15px"><span class="hl"><m>n_B = n_A × \frac{\t{coef. B}}{\t{coef. A}}</m></span></p>
+  <p style="font-size:15px"><span class="hl"><m>\t{% yield} = \frac{\t{actual}}{\t{theoretical}} × 100</m></span></p></div>
+ <div class="cm"><svg class="fig" viewBox="0 0 360 200" id="chemf6_map"></svg></div>
+ <table class="tbl"><tr><th>question</th><th>start from</th></tr>
+  <tr><td>how much product?</td><td>limiting reactant</td></tr>
+  <tr><td>how much left over?</td><td>had − used</td></tr>
+  <tr><td>percent yield?</td><td>theoretical yield</td></tr></table>
+</section>
+
+<!-- 24 -->
+<section class="pg review" data-t="Review: 1–7">
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>1 &nbsp;In N₂ + 3H₂ → 2NH₃, the ratio H₂ : NH₃ is…</h4>
+  <div class="mc">
+   <button data-w="1 : 2 is N₂ to NH₃. For H₂ read the 3: 6 mol H₂ make 4 mol NH₃. Rule: use the coefficients of the two substances asked about.">1 : 2</button>
+   <button data-r="3 H₂ for every 2 NH₃.">3 : 2</button>
+   <button data-w="2 : 3 is NH₃ to H₂. 3 mol H₂ give 2 mol NH₃, not the reverse. Rule: keep the order of the names in the ratio.">2 : 3</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>2 &nbsp;2H₂ + O₂ → 2H₂O. Moles of water from 3.50 mol O₂ (extra H₂)?</h4>
+  <div class="part"><button class="reveal" data-a="#3.50 × \frac{2}{1} = 7.00# mol.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>3 &nbsp;The limiting reactant is the one that…</h4>
+  <div class="mc">
+   <button data-w="4 g of H₂ is less mass than 16 g of O₂, yet the O₂ runs out: 2.0 ÷ 2 = 1.0 against 0.50. Rule: compare moles ÷ coefficient.">has the smaller mass</button>
+   <button data-r="It runs out first and so caps the product.">is used up first</button>
+   <button data-w="In 2H₂ + O₂, oxygen has the smaller coefficient, yet with 1 mol H₂ and 5 mol O₂ the hydrogen runs out. Rule: compare moles ÷ coefficient.">has the smaller coefficient</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>4 &nbsp;Actual 33.0 g, theoretical 44.0 g. Percent yield?</h4>
+  <div class="part"><button class="reveal" data-a="#33.0 ÷ 44.0 × 100 = 75.0#%.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>5 &nbsp;C₃H₈ + 5O₂ → 3CO₂ + 4H₂O. Mass of CO₂ from 1.00 mol of propane?</h4>
+  <div class="mc">
+   <button data-w="44.0 g is 1 mol of CO₂. Each propane has 3 C, so 3 mol CO₂ form. Rule: apply the mole ratio before changing to grams.">44.0 g</button>
+   <button data-w="14.7 g is 44.01 ÷ 3, the ratio upside down. 3 mol CO₂ must be more than 1 mol. Rule: want over know, 3 : 1.">14.7 g</button>
+   <button data-r="3 mol CO₂: #3.00 × 44.01 = 132# g.">132 g</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>6 &nbsp;CH₄ + 2O₂ → CO₂ + 2H₂O. Mass of water from 8.02 g of CH₄?</h4>
+  <div class="part"><button class="reveal" data-a="#8.02 ÷ 16.04 = 0.500# mol CH₄; 1.00 mol water; 18.0 g.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>7 &nbsp;2H₂ + O₂ → 2H₂O with 5.00 mol of each. Water made?</h4>
+  <div class="mc">
+   <button data-w="10.0 mol starts from O₂, which needs 10 mol H₂. You have 5.00. Rule: H₂ gives 5 ÷ 2 = 2.5, the smaller, so it limits.">10.0 mol</button>
+   <button data-r="H₂: #5.00 ÷ 2 = 2.50#; O₂: 5.00. H₂ limits, so 5.00 mol water.">5.00 mol</button>
+   <button data-w="2.50 is how many times the recipe runs, not the water. Each run makes 2 mol: 2.50 × 2 = 5.00. Rule: multiply runs by the product's coefficient.">2.50 mol</button>
+  </div></div>
+</section>
+
+<!-- 25 -->
+<section class="pg review boss" data-t="Review: 8–14 boss battle">
+ <div class="strip"><div class="n">☠</div><div><small>Problems 8–14</small><h1>Boss battle!</h1></div></div>
+ <div class="hp">BOSS HP <i></i></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>8 &nbsp;Fe₂O₃ + 3CO → 2Fe + 3CO₂. Mass of iron from 79.85 g of Fe₂O₃ (159.70 g/mol)?</h4>
+  <div class="part"><button class="reveal" data-a="#79.85 ÷ 159.70 = 0.5000# mol; 1.000 mol Fe; 55.85 g.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>9 &nbsp;2Mg + O₂ → 2MgO with 4.00 mol of each. What is left over?</h4>
+  <div class="mc">
+   <button data-w="Mg is the one used up: 4.00 ÷ 2 = 2 against 4.00 for O₂. Rule: the limiting reactant has nothing left.">2.00 mol Mg</button>
+   <button data-r="4.00 mol Mg uses 2.00 mol O₂, so 2.00 mol O₂ remain.">2.00 mol O₂</button>
+   <button data-w="Equal moles are not the recipe ratio. 4 mol Mg needs only 2 mol O₂. Rule: the exact ratio here is 2 : 1.">nothing</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>10 &nbsp;8.40 g of NaHCO₃ is heated and leaves 5.00 g of Na₂CO₃. Percent yield?</h4>
+  <div class="part"><button class="reveal" data-a="#8.40 ÷ 84.01 = 0.09999# mol; half is 0.04999 mol Na₂CO₃; #× 105.99 = 5.299# g. #5.00 ÷ 5.299 × 100 = 94.4#%.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>11 &nbsp;Three steps, each with 50% yield. Overall yield?</h4>
+  <div class="mc">
+   <button data-w="50% is one step only. From 8 g: 4 g, then 2 g, then 1 g, and 1 of 8 is 12.5%. Rule: multiply the step yields.">50%</button>
+   <button data-w="150% adds the steps; yield cannot grow. 0.5 × 0.5 × 0.5 = 0.125. Rule: multiply the step yields.">150%</button>
+   <button data-r="#0.50 × 0.50 × 0.50 = 0.125#, so 12.5%.">12.5%</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>12 &nbsp;Zn + 2HCl → ZnCl₂ + H₂ with 6.54 g Zn and 5.47 g HCl. Mass of H₂ and mass of Zn left?</h4>
+  <div class="part"><button class="reveal" data-a="Zn: #6.54 ÷ 65.38 = 0.1000# mol. HCl: #5.47 ÷ 36.46 = 0.1500# mol, #÷ 2 = 0.0750#, so HCl limits. H₂: #0.0750 × 2.016 = 0.151# g. Zn used: #0.0750 × 65.38 = 4.90# g, so #6.54 − 4.90 = 1.64# g left.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>13 &nbsp;C₆H₁₂O₆ → 2C₂H₅OH + 2CO₂. 90.08 g of glucose (180.16 g/mol) at 50.0% yield gives what mass of ethanol (46.07 g/mol)?</h4>
+  <div class="mc">
+   <button data-w="46.1 g is the theoretical yield, 1.000 mol × 46.07. Only half is really made. Rule: actual = theoretical × yield.">46.1 g</button>
+   <button data-r="0.5000 mol glucose gives 1.000 mol ethanol, 46.07 g; half is 23.0 g.">23.0 g</button>
+   <button data-w="11.5 g misses the 2 in 2C₂H₅OH: 0.500 × 46.07 × 0.5. One glucose makes two ethanol. Rule: apply the mole ratio.">11.5 g</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>14 &nbsp;You need 20.0 g of water from 2H₂ + O₂ at 80.0% yield. What mass of H₂ must you start with?</h4>
+  <div class="part"><button class="reveal" data-a="Theoretical: #20.0 ÷ 0.800 = 25.0# g water, #25.0 ÷ 18.02 = 1.387# mol. Same moles of H₂: #1.387 × 2.016 = 2.80# g.">Show solution</button></div></div>
+ <div class="cm clear"><span class="sfx">Chapter clear!</span>
+  <div class="say j" data-mood="cheer"><div>Moles in, ratio across, grams out!</div></div></div>
+</section>
+
+<!-- 26 -->
+<section class="pg" data-t="Where you will use this">
+ <h2 class="sec">Where you will use this</h2>
+ <div class="cm"><svg class="fig" viewBox="0 0 360 150" id="chemf6_next"></svg></div>
+ <div class="sum"><h4>Next in Foundations: solutions, organic basics</h4><p style="font-size:15px">Moles per litre feed straight into mole ratios.</p></div>
+ <div class="sum"><h4>Grade 12: Reaction rates</h4><p style="font-size:15px">Coefficients link how fast each substance changes.</p></div>
+ <div class="sum"><h4>Grade 12: Equilibrium constant; Solubility</h4><p style="font-size:15px">ICE tables are the change table from page 12.</p></div>
+ <div class="sum"><h4>Grade 12: Titration; Electrochemistry</h4><p style="font-size:15px">Mole ratios find unknown concentrations and balance electrons.</p></div>
+ <div class="cm"><div class="say d" data-mood="happy"><div>Every recipe in chemistry, you can now scale.</div></div>
+  <div class="say j" data-mood="proud"><div>And I will buy more cheese.</div></div></div>
+ <p><a class="chemf6go" href="../science/index.html#chem">Back to the chemistry chapter list ›</a></p>
+</section>
+</div>
+
+<nav id="bar"><button id="prev">‹</button><button id="cbtn">Contents</button><span id="pno"></span><button class="nx" id="next">Next ›</button></nav>
+<div id="toc"><div><h3>Contents</h3><div id="tocl"></div></div></div>
+<script src="book.js"></script>
+<script src="toon.js"></script>
+<script>
+toonFeedback.right=['j','happy'];
+const chemf6_K='#1d2433',chemf6_R='#d23c4a',chemf6_B='#2f7de1',chemf6_T='#0e7c75',chemf6_D='#5b6576';
+const chemf6_t=(x,y,t,c=chemf6_K,s=12,a='middle')=>label(x,y,t,{c,a,s});
+const chemf6_r=(x,y,w,h,f,o='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}" ${o}/>`;
+const chemf6_b=(x,y,w,h,f)=>chemf6_r(x,y,w,h,f,`rx="6" stroke="${chemf6_K}" stroke-width="2"`);
+const chemf6_c=(x,y,r,f,o=`stroke="${chemf6_K}" stroke-width="1.4"`)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" ${o}/>`;
+const chemf6_bg=(h,c='#f4f6f9')=>chemf6_r(0,0,360,h,c,'rx="10"');
+/* molecules, centred on (x,y): H white, O red, N blue, C dark grey */
+const chemf6_atom=(x,y,s,r)=>chemf6_c(x,y,r,{H:'#fff',O:'#ef5f6b',N:'#4d8fe6',C:'#5b6576'}[s])+chemf6_t(x,+(y+r*.4).toFixed(1),s,s==='H'?chemf6_K:'#fff',+(r*1.15).toFixed(1));
+const chemf6_mol={
+ H2:(x,y)=>chemf6_atom(x-6,y,'H',7)+chemf6_atom(x+6,y,'H',7),
+ O2:(x,y)=>chemf6_atom(x-8,y,'O',9)+chemf6_atom(x+8,y,'O',9),
+ N2:(x,y)=>chemf6_atom(x-8,y,'N',9)+chemf6_atom(x+8,y,'N',9),
+ H2O:(x,y)=>chemf6_atom(x-12,y+7,'H',7)+chemf6_atom(x+12,y+7,'H',7)+chemf6_atom(x,y-2,'O',9.5),
+ NH3:(x,y)=>chemf6_atom(x-13,y-1,'H',6.5)+chemf6_atom(x+13,y-1,'H',6.5)+chemf6_atom(x,y+10,'H',6.5)+chemf6_atom(x,y-3,'N',9),
+ CH4:(x,y)=>[[-12,0],[12,0],[0,-12],[0,12]].map(([a,b])=>chemf6_atom(x+a,y+b,'H',6)).join('')+chemf6_atom(x,y,'C',8.5),
+ CO2:(x,y)=>chemf6_atom(x-16,y,'O',8.5)+chemf6_atom(x+16,y,'O',8.5)+chemf6_atom(x,y,'C',8.5)};
+/* sandwich pieces */
+const chemf6_bread=(x,y)=>`<path d="M${x} ${y+7}q-2-9 13-9t13 9q0 3-2 3v14h-22v-14q-2 0-2-3z" fill="#f2cf8d" stroke="${chemf6_K}" stroke-width="1.6"/>`;
+const chemf6_cheese=(x,y)=>chemf6_r(x,y+2,24,20,'#ffd93c',`stroke="${chemf6_K}" stroke-width="1.6"`)+chemf6_c(x+8,y+9,2.5,'#e8b410','')+chemf6_c(x+17,y+16,3,'#e8b410','');
+const chemf6_sw=(x,y)=>chemf6_r(x,y,44,9,'#f2cf8d',`rx="4" stroke="${chemf6_K}" stroke-width="1.6"`)+chemf6_r(x+2,y+9,40,6,'#ffd93c',`stroke="${chemf6_K}" stroke-width="1.4"`)+chemf6_r(x,y+15,44,9,'#f2cf8d',`rx="4" stroke="${chemf6_K}" stroke-width="1.6"`);
+/* flask */
+const chemf6_flask=(x,y,f)=>`<path d="M${x-9} ${y}h18v18l18 34q3 8-6 8h-42q-9 0-6-8l18-34z" fill="#fff" stroke="${chemf6_K}" stroke-width="2.2"/><path d="M${x-18} ${y+36}h36l9 16q2 5-4 5h-46q-6 0-4-5z" fill="${f}"/>`;
+
+S('chemf6_cover',`${chemf6_bg(180,'#eaf6ff')}${chemf6_mol.H2(108,70)}${chemf6_mol.H2(108,104)}${chemf6_t(140,93,'+',chemf6_K,18)}${chemf6_mol.O2(172,87)}${arrow(198,87,224,87,chemf6_K,3)}${chemf6_mol.H2O(254,72)}${chemf6_mol.H2O(254,106)}${chemf6_t(180,34,'2H₂ + O₂ → 2H₂O',chemf6_R,21)}${toonAt('j','wow',10,92,1)}${toonAt('d','point',274,92,1)}${chemf6_t(180,150,'the right amounts',chemf6_D,12)}`);
+
+S('chemf6_sand',`${chemf6_bg(150,'#fff6d9')}${chemf6_bread(40,44)}${chemf6_bread(74,44)}${chemf6_t(122,62,'+',chemf6_K,20)}${chemf6_cheese(146,44)}${arrow(190,56,226,56,chemf6_K,3)}${chemf6_sw(250,44)}${chemf6_t(70,92,'2 bread')}${chemf6_t(158,92,'1 cheese')}${chemf6_t(272,92,'1 sandwich')}${chemf6_t(180,22,'the recipe',chemf6_R,13)}${chemf6_t(180,124,'× 30: 60 bread + 30 cheese → 30 sandwiches',chemf6_T,12)}`);
+
+S('chemf6_water',`${chemf6_bg(170)}${chemf6_mol.H2(50,56)}${chemf6_mol.H2(50,92)}${chemf6_t(96,79,'+',chemf6_K,18)}${chemf6_mol.O2(140,74)}${arrow(180,74,220,74,chemf6_K,3)}${chemf6_mol.H2O(272,52)}${chemf6_mol.H2O(272,94)}${chemf6_t(50,132,'2 H₂')}${chemf6_t(140,132,'1 O₂')}${chemf6_t(272,132,'2 H₂O')}${chemf6_t(180,24,'2H₂ + O₂ → 2H₂O',chemf6_R,15)}${chemf6_t(180,158,'atoms: 4 H, 2 O  →  4 H, 2 O',chemf6_T,12)}`);
+
+/* crucible on a balance, before and after */
+{const cru=(x,y)=>`<path d="M${x-26} ${y}h52l-8 30q-2 6-10 6h-16q-8 0-10-6z" fill="#fff" stroke="${chemf6_K}" stroke-width="2.2"/>`,
+ pan=(x,t)=>chemf6_b(x-52,104,104,26,'#dfe4ec')+chemf6_b(x-34,108,68,18,chemf6_K)+chemf6_t(x,121,t,'#8ff0c0',12);
+ S('chemf6_burn',`${chemf6_bg(150)}${cru(86,67)}${stroke('M70 90q8-12 16 0t16 0',chemf6_D,4)}${pan(86,'2.43 g')}${cru(274,67)}<path d="M252 92q22-18 44 0l-5 9h-34z" fill="#fff" stroke="${chemf6_D}" stroke-width="1.8"/>${pan(274,'4.03 g')}${arrow(158,84,202,84,chemf6_R,3)}${chemf6_t(180,72,'burn',chemf6_R,13)}${chemf6_t(86,30,'magnesium')}${chemf6_t(274,30,'magnesium oxide')}${chemf6_t(180,145,'(mass of contents; pot not counted)',chemf6_D,10)}`)}
+
+{const X=m=>60+m*60,Y=v=>186-v*22;
+ S('chemf6_graph',`${chemf6_bg(230)}${[0,1,2,3,4,5,6,7].map(v=>stroke(`M60 ${Y(v)}H320`,'#dfe4ec',1)+stroke(`M56 ${Y(v)}h8`)+chemf6_t(50,Y(v)+4,v,chemf6_K,10,'end')).join('')}${[0,1,2,3,4].map(m=>stroke(`M${X(m)} 186v6`)+chemf6_t(X(m),204,m.toFixed(2),chemf6_K,10)).join('')}${stroke('M60 24V186H328',chemf6_K,2)}${stroke(`M${X(0)} ${Y(0)}L${X(4)} ${Y(6.63)}`,chemf6_T,3)}${[[1,1.66],[2,3.32],[3,4.97],[4,6.63]].map(([m,v])=>chemf6_c(X(m),Y(v),4.5,chemf6_R,'')+chemf6_t(X(m)-7,Y(v)-7,v.toFixed(2),chemf6_R,11,'end')).join('')}${chemf6_t(12,16,'mass of MgO (g)',chemf6_K,11,'start')}${chemf6_t(190,222,'mass of Mg (g)',chemf6_K,11)}`)}
+
+S('chemf6_road',`${chemf6_bg(190)}${[[14,24,'grams of A','#fdecee'],[14,124,'moles of A','#fff6d9'],[234,124,'moles of B','#fff6d9'],[234,24,'grams of B','#e8f1fd']].map(([x,y,a,f])=>chemf6_b(x,y,112,42,f)+chemf6_t(x+56,y+26,a,chemf6_K,13)).join('')}${arrow(70,70,70,118,chemf6_T,3)}${chemf6_t(78,98,'÷ M of A',chemf6_T,12,'start')}${arrow(130,145,230,145,chemf6_R,3.5)}${chemf6_t(180,134,'mole ratio',chemf6_R,13)}${chemf6_t(180,165,'coef. B ÷ coef. A',chemf6_D,10)}${arrow(290,118,290,70,chemf6_T,3)}${chemf6_t(282,98,'× M of B',chemf6_T,12,'end')}${arrow(130,45,230,45,'#9aa3b2',2)}${chemf6_t(180,52,'✗',chemf6_R,22)}${chemf6_t(180,28,'no shortcut',chemf6_D,11)}`);
+
+const chemf6_ch=(id,boxes,ops,foot)=>S(id,`${chemf6_bg(120)}${boxes.map(([a,b],i)=>chemf6_b(6+i*90,48,76,52,['#fdecee','#fff6d9','#fff6d9','#e8f1fd'][i])+chemf6_t(44+i*90,70,a,chemf6_K,13)+chemf6_t(44+i*90,88,b,chemf6_D,10)+(i<3?arrow(84+i*90,74,94+i*90,74,chemf6_K,2):'')).join('')}${ops.map((s,i)=>chemf6_t(89+i*90,34,s,chemf6_T,12)).join('')}${chemf6_t(180,115,foot,chemf6_D,11)}`);
+chemf6_ch('chemf6_chain',[['22.0 g','C₃H₈'],['0.4990','mol C₃H₈'],['1.497','mol CO₂'],['65.9 g','CO₂']],['÷ 44.09','× 3/1','× 44.01'],'grams → moles → ratio → grams');
+
+S('chemf6_short',`${chemf6_bg(170,'#fff6d9')}${chemf6_t(50,20,'10 bread')}${Array.from({length:10},(_,i)=>chemf6_bread(12+(i%3)*29,30+(i/3|0)*31)).join('')}${chemf6_t(130,20,'3 cheese')}${[0,1,2].map(i=>chemf6_cheese(118,30+i*31)).join('')}${arrow(160,70,192,70,chemf6_K,3)}${chemf6_t(232,20,'3 sandwiches')}${[0,1,2].map(i=>chemf6_sw(210,32+i*31)).join('')}${chemf6_t(316,20,'left: 4')}${[0,1,2,3].map(i=>chemf6_bread(290+(i%2)*29,32+(i/2|0)*31)).join('')}${chemf6_t(180,162,'cheese ran out first',chemf6_R,13)}`);
+
+S('chemf6_box',`${chemf6_bg(250)}${chemf6_b(10,26,340,88,'#fff')}${chemf6_t(180,18,'before: 6 H₂ + 2 O₂')}${Array.from({length:6},(_,i)=>chemf6_mol.H2(48+(i%3)*56,50+(i/3|0)*40)).join('')}${chemf6_mol.O2(256,50)}${chemf6_mol.O2(256,90)}${arrow(180,118,180,140,chemf6_K,3)}${chemf6_b(10,160,340,80,'#fff')}${chemf6_t(180,153,'after: 4 H₂O + 2 H₂ left')}${[0,1,2,3].map(i=>chemf6_mol.H2O(48+i*50,196)).join('')}${stroke('M242 170V230','#9aa3b2',1.5,'stroke-dasharray="4 4"')}${chemf6_mol.H2(280,196)}${chemf6_mol.H2(322,196)}${chemf6_t(301,228,'left over',chemf6_R,11)}`);
+
+S('chemf6_rounds',`${chemf6_bg(150)}${[0,1,2,3].map(v=>stroke(`M80 ${34}V106`,'none',0)+stroke(`M${80+v*75} 26V108`,'#dfe4ec',1)+chemf6_t(80+v*75,122,v,chemf6_K,11)).join('')}${chemf6_r(80,38,225,22,'#cfe0f7',`stroke="${chemf6_K}" stroke-width="1.8"`)}${chemf6_r(80,76,150,22,'#ef9aa1',`stroke="${chemf6_K}" stroke-width="1.8"`)}${chemf6_t(72,53,'H₂: 3',chemf6_K,12,'end')}${chemf6_t(72,91,'O₂: 2',chemf6_R,12,'end')}${stroke('M230 24V110',chemf6_R,2.5,'stroke-dasharray="5 4"')}${chemf6_t(230,18,'stop',chemf6_R,12)}${chemf6_t(180,142,'times the recipe can run',chemf6_D,11)}`);
+
+S('chemf6_pop',`${chemf6_bg(150,'#eaf6ff')}<path d="M70 62h110l-10 56q-2 8-10 8H90q-8 0-10-8z" fill="#c9d2df" stroke="${chemf6_K}" stroke-width="2.5"/>${stroke('M180 72h34',chemf6_K,6)}${Array.from({length:18},(_,i)=>{const x=88+(i%6)*15+(i/6|0)*3,y=58-(i/6|0)*13+(i%2)*5;return chemf6_c(x,y,8,'#fffbe8')+chemf6_c(x+6,y-4,5,'#fffbe8')}).join('')}${[0,1,2,3].map(i=>chemf6_c(104+i*18,116,3.5,'#b8860b')).join('')}${chemf6_t(280,50,'in: 100 kernels',chemf6_K,12)}${chemf6_t(280,76,'popped: 92',chemf6_T,13)}${chemf6_t(280,102,'not popped: 8',chemf6_R,12)}${chemf6_t(125,144,'(not all drawn)',chemf6_D,10)}`);
+
+/* losses: theoretical at the top, actual at the bottom */
+S('chemf6_loss',`${chemf6_bg(220)}${chemf6_b(40,10,150,34,'#e8f1fd')}${chemf6_t(115,32,'theoretical yield',chemf6_K,13)}${arrow(115,46,115,174,chemf6_T,9)}${[['not finished',62],['side reactions',100],['left on glass or paper',138]].map(([s,y])=>arrow(120,y,188,y+14,chemf6_R,2.5)+chemf6_t(194,y+18,s,chemf6_R,12,'start')).join('')}${chemf6_b(40,178,150,34,'#e3f6f4')}${chemf6_t(115,200,'actual yield',chemf6_K,13)}`);
+
+S('chemf6_soda',`${chemf6_bg(160)}<path d="M54 40l26-10 62 78q4 10-6 14t-18-4z" fill="#eaf6ff" stroke="${chemf6_K}" stroke-width="2.5"/><path d="M110 98l16-10 16 20q4 10-6 14t-18-4z" fill="#fff" stroke="${chemf6_D}" stroke-width="1.6"/><path d="M122 154q-16-8-4-28q2 10 8 10q-2-12 8-18q0 10 8 18q8 14-6 18z" fill="#ff9f43" stroke="${chemf6_K}" stroke-width="1.6"/>${arrow(62,30,40,14,chemf6_B,3)}${chemf6_t(98,16,'H₂O and CO₂ gas leave',chemf6_B,11,'start')}${chemf6_b(194,52,154,74,'#fff')}${chemf6_t(271,74,'in: 4.20 g NaHCO₃',chemf6_K,12)}${chemf6_t(271,94,'out: 2.52 g solid',chemf6_T,12)}${chemf6_t(271,114,'(mostly Na₂CO₃)',chemf6_D,10)}`);
+
+S('chemf6_bars',`${chemf6_bg(120)}${chemf6_r(100,22,212,26,'#cfe0f7',`stroke="${chemf6_K}" stroke-width="1.8"`)}${chemf6_r(100,66,201.6,26,'#8ed8cf',`stroke="${chemf6_K}" stroke-width="1.8"`)}${chemf6_t(92,39,'theoretical',chemf6_K,12,'end')}${chemf6_t(92,83,'actual',chemf6_K,12,'end')}${chemf6_t(206,39,'2.649 g',chemf6_K,12)}${chemf6_t(201,83,'2.52 g = 95.1%',chemf6_K,12)}${chemf6_t(180,112,'bar lengths to scale',chemf6_D,10)}`);
+
+S('chemf6_tog',`${chemf6_bg(120,'#eaf6ff')}${chemf6_flask(60,26,'#dfe4ec')}${chemf6_t(60,104,'4.00 mol Al',chemf6_K,11)}${chemf6_t(122,62,'+',chemf6_K,18)}${chemf6_flask(184,26,'#d9ef8b')}${chemf6_t(184,104,'3.00 mol Cl₂',chemf6_K,11)}${arrow(226,56,256,56,chemf6_K,3)}${chemf6_flask(302,26,'#fff3c4')}${chemf6_t(302,104,'240 g AlCl₃',chemf6_K,11)}`);
+
+S('chemf6_sulfur',`${chemf6_bg(130,'#eaf6ff')}${chemf6_b(10,46,84,44,'#dfe4ec')}${chemf6_t(52,66,'gas with',chemf6_K,11)}${chemf6_t(52,82,'H₂S',chemf6_R,13)}${arrow(98,68,124,68,chemf6_K,3)}${chemf6_b(128,34,86,68,'#cfe0f7')}${chemf6_t(171,66,'plant',chemf6_K,12)}${chemf6_t(171,84,'+ O₂',chemf6_R,12)}${arrow(218,68,246,68,chemf6_K,3)}<path d="M250 96l48-58 48 58z" fill="#ffd93c" stroke="${chemf6_K}" stroke-width="2"/>${chemf6_t(298,82,'S',chemf6_K,18)}${chemf6_t(298,116,'solid sulphur',chemf6_D,11)}${chemf6_t(171,120,'also H₂O',chemf6_D,11)}`);
+
+S('chemf6_apollo',`${chemf6_bg(130,'#232b45')}${chemf6_b(34,30,66,66,'#dfe4ec')}${chemf6_t(67,68,'LiOH',chemf6_K,14)}${chemf6_t(67,116,'square canister','#fff',11)}${chemf6_t(180,72,'✗',chemf6_R,30)}${chemf6_t(180,96,'does not fit','#fff',11)}${chemf6_c(290,63,34,'#6b7690',`stroke="#fff" stroke-width="3"`)}${chemf6_c(290,63,22,'#232b45','')}${chemf6_t(290,116,'round opening','#fff',11)}${[[140,20],[230,34],[345,18],[14,110],[125,112]].map(([x,y])=>chemf6_c(x,y,1.6,'#fff','')).join('')}`);
+
+S('chemf6_map',`${chemf6_bg(200)}${[['grams','what you weigh'],['moles','÷ M'],['limiting reactant','smallest moles ÷ coefficient'],['theoretical yield','mole ratio, then × M'],['percent yield','actual ÷ theoretical × 100']].map(([a,b],i)=>chemf6_b(20,8+i*39,140,28,['#fdecee','#fff6d9','#fff6d9','#e8f1fd','#e3f6f4'][i])+chemf6_t(90,27+i*39,a)+chemf6_t(172,27+i*39,b,chemf6_D,11,'start')+(i<4?arrow(90,36+i*39,90,47+i*39,chemf6_K,2):'')).join('')}`);
+
+S('chemf6_next',`${chemf6_bg(150)}${chemf6_flask(66,40,'#8cc4ea')}${chemf6_t(66,128,'solutions')}${chemf6_b(124,48,112,56,'#fff6d9')}${chemf6_t(180,72,'ICE table',chemf6_K,13)}${chemf6_t(180,92,'before · change · after',chemf6_D,9)}${chemf6_t(180,128,'equilibrium')}<path d="M288 26h16v70h-16z" fill="#fff" stroke="${chemf6_K}" stroke-width="2"/>${chemf6_r(289,56,14,39,'#f2a6c0')}${stroke('M296 96v12',chemf6_K,3)}${chemf6_t(296,128,'titration')}`);
+
+/* the reaction box: amounts step in whole "recipe" sizes, so the limiting reactant is used up exactly */
+{const L=[{eq:'2H₂ + O₂ → 2H₂O',A:['H2','H₂',2,12],B:['O2','O₂',1,8],P:[['H2O','H₂O',2,18.02]]},
+  {eq:'N₂ + 3H₂ → 2NH₃',A:['N2','N₂',1,4],B:['H2','H₂',3,12],P:[['NH3','NH₃',2,17.03]]},
+  {eq:'CH₄ + 2O₂ → CO₂ + 2H₂O',A:['CH4','CH₄',1,4],B:['O2','O₂',2,8],P:[['CO2','CO₂',1,44.01],['H2O','H₂O',2,18.02]]}];
+ const grid=(list,top)=>list.map((k,i)=>chemf6_mol[k](40+(i%6)*56,top+(i/6|0)*34)).join('');
+ const set=(el,[,,c,max],v)=>{el.max=max;el.step=c;el.value=v};
+ window.chemf6_sim=()=>{const R=L[+chemf6_rx.value],[ak,an,ac]=R.A,[bk,bn,bc]=R.B,a=+chemf6_sa.value,b=+chemf6_sb.value,y=+chemf6_sy.value;
+  const x=Math.min(a/ac,b/bc),la=a-ac*x,lb=b-bc*x;
+  const before=[...Array(a).fill(ak),...Array(b).fill(bk)],prod=R.P.flatMap(([k,,c])=>Array(c*x).fill(k)),after=[...prod,...Array(la).fill(ak),...Array(lb).fill(bk)];
+  S('chemf6_sim',chemf6_bg(360)+chemf6_t(180,18,R.eq,chemf6_R,14)+chemf6_b(6,28,348,150,'#fff')+chemf6_t(14,44,'before',chemf6_D,11,'start')+grid(before,66)+chemf6_b(6,194,348,160,'#f3fffd')+chemf6_t(14,210,'after (100% reaction)',chemf6_D,11,'start')+grid(after,232)+arrow(180,179,180,193,chemf6_K,3));
+  chemf6_vr.textContent=R.eq;chemf6_na.textContent=an;chemf6_nb.textContent=bn;chemf6_va.textContent=a+' mol';chemf6_vb.textContent=b+' mol';chemf6_vy.textContent=y+'%';
+  const ra=a/ac,rb=b/bc,lim=!a&&!b?'—':ra<rb?an:rb<ra?bn:'neither';
+  chemf6_r1.textContent=lim;chemf6_r2.textContent=la?la+' mol '+an:lb?lb+' mol '+bn:'nothing';
+  const g=f=>R.P.map(([,n,c,M])=>(c*x*M*f).toFixed(1)+' g '+n).join(', ');
+  chemf6_r3.textContent=g(1);chemf6_r4.textContent=g(y/100);
+  chemf6_msg.textContent=an+': '+a+' ÷ '+ac+' = '+ra+'. '+bn+': '+b+' ÷ '+bc+' = '+rb+'. The recipe runs '+x+(x===1?' time.':' times.')};
+ chemf6_rx.oninput=()=>{const R=L[+chemf6_rx.value];set(chemf6_sa,R.A,[6,2,2][+chemf6_rx.value]);set(chemf6_sb,R.B,[2,3,6][+chemf6_rx.value]);chemf6_sim()};
+ [chemf6_sa,chemf6_sb,chemf6_sy].forEach(e=>e.oninput=chemf6_sim);chemf6_sim()}
+</script>
+</body>
+</html>

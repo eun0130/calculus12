@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Chemistry F5: Chemical reactions</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=STIX+Two+Text:ital,wght@0,500;1,500&family=Bangers&display=swap">
+<link rel="stylesheet" href="book.css">
+<style>
+/* this chapter only (shared look: book.css) */
+.ex h4 .m,.ex h4 .m span{color:inherit;font-weight:inherit;margin:0}
+.parts .part>span{flex:1 1 100%}
+.chemf5go{display:block;margin-top:6px;font-size:13px;font-weight:700;color:var(--teal2)}
+.mapc em{margin-left:auto;color:var(--dim);font-style:normal;white-space:nowrap}
+.board p{margin-top:6px}
+.sol .eqn{margin-top:6px}
+.read b{white-space:nowrap}
+</style>
+</head>
+<body>
+<div id="book">
+
+<!-- 1 -->
+<section class="pg" data-t="Cover">
+<div class="cm cover">
+  <span class="six">F5</span>
+  <span class="ep">CHEMISTRY · FOUNDATIONS F5</span>
+  <h1>Chemical reactions</h1>
+  <p style="color:#1d2433;font-weight:700">Atoms rearrange; mass stays</p>
+  <svg class="fig" viewBox="0 0 360 180" id="chemf5_cover"></svg>
+ </div>
+ <div class="quote">You burn a log and only a little ash is left. Where did the rest of the log go?<small>Not one atom disappeared.</small></div>
+ <div class="cast">
+  <div><svg viewBox="0 0 80 80" data-who="j" data-mood="happy"></svg><span><b>Jun</b><br>Sure that burning makes things vanish.</span></div>
+  <div><svg viewBox="0 0 80 80" data-who="d" data-mood="point"></svg><span><b>Professor Delta</b><br>A cat shaped like Δ. Counts every atom.</span></div>
+ </div>
+ <div class="mapc">
+  <div><b>?</b>Do you remember?<em>p. 2</em></div>
+  <div><b>01</b>Balancing equations<em>p. 4</em></div>
+  <div><b>02</b>Reaction types<em>p. 10</em></div>
+  <div><b>03</b>Predicting products<em>p. 15</em></div>
+  <div><b style="color:var(--coral)">✦</b>Explore: reactions around BC<em>p. 21</em></div>
+  <div><b style="color:var(--blue)">⚙</b>Tech tool: the atom counter<em>p. 22</em></div>
+  <div><b style="color:var(--violet)">✔</b>Review and boss battle<em>p. 23</em></div>
+ </div>
+ <div class="hint">Swipe left or tap Next to turn the page →</div>
+</section>
+
+<!-- 2 -->
+<section class="pg" data-t="Do you remember?">
+<div class="cm"><span class="nar">Before we start</span><div class="say d" data-mood="happy"><div>Five quick ones. A wrong answer tells you where to read.</div></div></div><div class="prob"><h4>1 &nbsp;How many atoms are in 2 H₂O (two water molecules)?</h4><div class="mc"><button data-w="3 counts one molecule only: 2 H + 1 O. The big 2 in front means two molecules: 2 × 3 = 6. Rule: a number in front multiplies the whole formula.">3</button><button data-r="2 molecules × 3 atoms each = 6 atoms: 4 H and 2 O.">6</button><button data-w="You added 2 + 3 = 5. Two molecules are two copies: 3 + 3 = 6. Rule: a number in front multiplies the whole formula.">5</button></div><a class="chemf5go" href="#p5">Missed it? Read 01, page 5 ›</a></div><div class="prob"><h4>2 &nbsp;How many O atoms are in one Al₂(SO₄)₃?</h4><div class="mc"><button data-w="4 reads only the inside of the bracket. There are 3 SO₄ groups: 3 × 4 = 12. Rule: the number after a bracket multiplies everything inside.">4</button><button data-w="You added 4 + 3 = 7. Three groups of 4 oxygens is 4 + 4 + 4 = 12. Rule: multiply the subscript by the bracket number.">7</button><button data-r="3 groups × 4 oxygen atoms = 12.">12</button></div><a class="chemf5go" href="#p7">Missed it? Read 01, page 7 ›</a></div><div class="prob"><h4>3 &nbsp;4 g of hydrogen reacts completely with 32 g of oxygen. Water is the only product. What mass of water?</h4><div class="mc"><button data-r="Atoms are only rearranged, so the mass stays: 4 + 32 = 36 g.">36 g</button><button data-w="You subtracted: 32 − 4 = 28. Both gases end up inside the water: 4 + 32 = 36 g. Rule: mass of reactants = mass of products.">28 g</button><button data-w="18 g is the mass of one mole of water. This much gas makes two moles: 2 × 18 = 36 g. Rule: mass of reactants = mass of products.">18 g</button></div><a class="chemf5go" href="#p6">Missed it? Read 01, page 6 ›</a></div><div class="prob"><h4>4 &nbsp;Which gas from the air does a candle need in order to burn?</h4><div class="mc"><button data-w="Air is about 78% nitrogen, but a flame goes out in pure nitrogen. Oxygen, about 21%, is used up. Rule: combustion is a reaction with O₂.">nitrogen</button><button data-r="Burning is a reaction with O₂.">oxygen</button><button data-w="Carbon dioxide is made by the flame, not used: wax + O₂ → CO₂ + H₂O. Rule: combustion uses O₂ and makes oxides.">carbon dioxide</button></div><a class="chemf5go" href="#p11">Missed it? Read 02, page 11 ›</a></div><div class="prob"><h4>5 &nbsp;Mg²⁺ and Cl⁻ join. What is the formula?</h4><div class="mc"><button data-w="MgCl has total charge (+2) + (−1) = +1. A compound must be neutral: two Cl⁻ are needed. Rule: the charges in a formula add to zero.">MgCl</button><button data-w="Mg₂Cl has charge 2 × (+2) + (−1) = +3. You swapped which ion needs two copies. Rule: the charges in a formula add to zero.">Mg₂Cl</button><button data-r="(+2) + 2 × (−1) = 0.">MgCl₂</button></div><a class="chemf5go" href="#p16">Missed it? Read 03, page 16 ›</a></div>
+</section>
+
+<!-- 3 -->
+<section class="pg" data-t="Get ready">
+<div class="cm"><span class="nar">Warm-up</span><div class="say j" data-mood="think"><div>A chemical reaction. Is that the fizzing, smoking stuff?</div></div><div class="say d" data-mood="laugh"><div>Sometimes. Often it is quiet, like rust. First, six checks.</div></div></div><div class="ready"><div class="from"><a href="chemf1.html">Foundations 1: Matter</a></div><h4>1 &nbsp;Ice melting and wood burning: which one is a chemical change?</h4><div class="part"><button class="reveal" data-a="Wood burning: new substances form. Melting ice is still H₂O, a physical change.">Show answer</button></div></div><div class="ready"><div class="from"><a href="chemf2.html">Foundations 2: Atoms</a></div><h4>2 &nbsp;What charge does a magnesium atom get when it becomes an ion?</h4><div class="part"><button class="reveal" data-a="2+. It loses its 2 outer electrons: Mg²⁺.">Show answer</button></div></div><div class="ready"><div class="from"><a href="chemf3.html">Foundations 3: Bonding and naming</a></div><h4>3 &nbsp;Formula of aluminium oxide (Al³⁺ and O²⁻)?</h4><div class="part"><button class="reveal" data-a="Al₂O₃: 2 × (+3) + 3 × (−2) = 0.">Show answer</button></div></div><div class="ready"><div class="from"><a href="chemf3.html">Foundations 3: Bonding and naming</a></div><h4>4 &nbsp;Name Ca(NO₃)₂.</h4><div class="part"><button class="reveal" data-a="Calcium nitrate. NO₃⁻ is the nitrate ion.">Show answer</button></div></div><div class="ready"><div class="from"><a href="chemf4.html">Foundations 4: The mole</a></div><h4>5 &nbsp;How many molecules are in 2 mol of oxygen gas?</h4><div class="part"><button class="reveal" data-a="2 × 6.022 × 10²³ = 1.20 × 10²⁴ molecules of O₂.">Show answer</button></div></div><div class="ready"><div class="from"><a href="chemf4.html">Foundations 4: The mole</a></div><h4>6 &nbsp;Molar mass of water?</h4><div class="part"><button class="reveal" data-a="2 × 1.008 + 16.00 = 18.02 g/mol.">Show answer</button></div></div>
+</section>
+
+<!-- 4 -->
+<section class="pg" data-t="01 Where did the fuel go?" data-ep="1">
+<div class="strip"><div class="n">01</div><div><small>Episode 1 <span class="stars" data-ep="1"></span></small><h1>Balancing equations</h1></div></div><div class="goal"><b>Learning<br>goal</b><div>Read a chemical equation, and balance it so every atom is counted.</div></div><p class="lead">An equation is the recipe of a reaction. A wrong count gives a wrong amount of everything.</p><div class="cm"><span class="nar">Story (made-up setting): camping at Cultus Lake</span><svg class="fig" viewBox="0 0 360 165" id="chemf5_camp"></svg><div class="say j" data-mood="sad"><div>The stove canister was full. Now it is light. The propane is gone forever!</div></div><div class="say d" data-mood="point"><div>Gone from the can, not gone from the world. It left as two gases you cannot see.</div></div></div><div class="think"><div class="tag">Think first</div><div class="q"><b>1</b><div>A sealed jar holds a candle stub and air. The candle burns until it goes out. Does the jar get lighter? <button class="reveal" data-a="No. Nothing can get in or out, so the total mass stays the same.">Answer</button></div></div><div class="q"><b>2</b><div>Then why does a campfire leave so little ash? <button class="reveal" data-a="Most of the atoms leave as gases: carbon dioxide and water vapour.">Answer</button></div></div></div>
+</section>
+
+<!-- 5 -->
+<section class="pg" data-t="01 Reading an equation" data-ep="1">
+<div class="board"><h4>Law of conservation of mass</h4>
+  <p>In a chemical reaction, <b>atoms are not made or destroyed</b>. They are only rearranged. So the total mass of the products equals the total mass of the reactants.</p></div>
+ <p style="font-size:15px"><b>Reactants</b> are what you start with. <b>Products</b> are what you get. The arrow means “turns into”.</p>
+ <div class="cm"><svg class="fig" viewBox="0 0 360 178" id="chemf5_anat"></svg><div class="cap">The parts of an equation</div></div>
+ <table class="tbl"><tr><th>part</th><th>means</th></tr>
+  <tr><td>coefficient (big front number)</td><td>how many molecules (or moles)</td></tr>
+  <tr><td>subscript (small number)</td><td>how many atoms in one molecule</td></tr>
+  <tr><td>(s) (l) (g)</td><td>solid, liquid, gas</td></tr>
+  <tr><td>(aq)</td><td>aqueous: dissolved in water</td></tr></table>
+ <div class="see"><b>Say it</b><div style="font-size:14.5px">2 H₂(g) + O₂(g) → 2 H₂O(g): two molecules of hydrogen gas and one of oxygen gas turn into two molecules of water vapour.</div></div>
+ <div class="side tip"><b>No 1</b><span>A coefficient of 1 is not written. O₂ alone means one O₂.</span></div>
+</section>
+
+<!-- 6 -->
+<section class="pg" data-t="01 How we know" data-ep="1">
+<h2 class="sec">How we know: weigh a closed bottle</h2>
+ <p style="font-size:15px">Put vinegar in a sturdy plastic bottle. Hang a tiny tube of baking soda inside, cap it tightly, weigh it, then tip it so they mix.</p>
+ <div class="cm"><span class="nar">Made-up readings</span><svg class="fig" viewBox="0 0 360 190" id="chemf5_bottle"></svg><div class="cap">Capped: same mass. Cap opened: gas escapes, reading drops.</div></div>
+ <p style="font-size:15px">The fizz is a new gas, CO₂:</p>
+ <div class="box"><div style="font-size:14.5px">NaHCO₃(s) + CH₃COOH(aq) → NaCH₃COO(aq) + H₂O(l) + CO₂(g)</div></div>
+ <p style="font-size:15px">Capped, the reading stays at <b>152.40 g</b>. Open the cap and it falls to <b>151.52 g</b>: <m>152.40 − 151.52 = 0.88</m> g of gas left the bottle. Nothing was destroyed.</p>
+ <div class="side"><b>History</b><span>In the 1770s and 1780s Antoine Lavoisier weighed reactions in closed vessels and showed that the total mass does not change.</span></div>
+ <div class="side tip"><b>Safety</b><span>Small amounts, goggles, plastic only (never glass), and point the cap away when you open it.</span></div>
+</section>
+
+<!-- 7 -->
+<section class="pg" data-t="01 How to balance" data-ep="1">
+<h2 class="sec">Balancing: count the atoms</h2>
+ <p style="font-size:15px">Hydrogen burns to make water. Write the formulas first, then count.</p>
+ <div class="cm"><span class="nar">Not balanced</span><svg class="fig" viewBox="0 0 360 100" id="chemf5_unbal"></svg><div class="cap">H₂ + O₂ → H₂O: one O atom is missing on the right</div></div>
+ <div class="cm"><span class="nar">Balanced</span><svg class="fig" viewBox="0 0 360 150" id="chemf5_bal"></svg><div class="cap">2 H₂ + O₂ → 2 H₂O: 4 H and 2 O on both sides</div></div>
+ <div class="board"><h4>Method</h4>
+  <p>1. Write correct formulas. <b>Never change a subscript</b> after this.</p>
+  <p>2. Change only <b>coefficients</b>.</p>
+  <p>3. Start with an element that appears in just one formula on each side. Leave lone elements (like O₂) for last.</p>
+  <p>4. Use the smallest whole numbers, then count every element again.</p></div>
+ <div class="side tip"><b>Group</b><span>If SO₄, NO₃ or PO₄ stays whole on both sides, count it as one unit.</span></div>
+ <div class="side"><b>Brackets</b><span>A number after a bracket multiplies everything inside: Al₂(SO₄)₃ has 2 Al, 3 S and 3 × 4 = 12 O.</span></div>
+</section>
+
+<!-- 8 -->
+<section class="pg" data-t="01 Examples" data-ep="1">
+<div class="ex"><h4><span>Example 1</span>Methane (natural gas) burns: CH₄ + O₂ → CO₂ + H₂O</h4><div class="sol">
+<div class="eqn">C: 1 and 1. Already equal.</div><span class="why">Start with C: it is in one formula on each side.</span><div class="eqn">H: 4 on the left, so put 2 H₂O.</div><span class="why">2 × 2 = 4 H.</span><div class="eqn">O on the right: 2 + 2 = 4, so put 2 O₂.</div><span class="why">Leave the lone element O₂ for last.</span><div class="eqn">Check: C 1 = 1, H 4 = 4, O 4 = 4.</div><span class="why">Every element must match.</span>
+<div class="ans">CH₄ + 2 O₂ → CO₂ + 2 H₂O</div></div></div><div class="cm"><svg class="fig" viewBox="0 0 360 120" id="chemf5_ch4"></svg><div class="cap">Same atoms, new partners (molecules drawn flat)</div></div><div class="ex"><h4><span>Example 2</span>Iron forms iron(III) oxide: Fe + O₂ → Fe₂O₃</h4><div class="sol">
+<div class="eqn">O: 2 on the left, 3 on the right. Use 6.</div><span class="why">6 is the smallest number both 2 and 3 go into.</span><div class="eqn">3 O₂ and 2 Fe₂O₃ give 6 O each.</div><span class="why">3 × 2 = 6 and 2 × 3 = 6.</span><div class="eqn">Fe: 2 × 2 = 4 on the right, so put 4 Fe.</div><span class="why">Lone Fe is easy to fix last.</span>
+<div class="ans">4 Fe + 3 O₂ → 2 Fe₂O₃</div></div></div><div class="ex"><h4><span>Example 3</span>Al + HCl → AlCl₃ + H₂</h4><div class="sol">
+<div class="eqn">Cl: 1 and 3. H: 1 and 2.</div><span class="why">H comes in pairs on the right, so HCl must be an even number.</span><div class="eqn">Try 6 HCl: then 2 AlCl₃ and 3 H₂.</div><span class="why">6 Cl = 2 × 3, and 6 H = 3 × 2.</span><div class="eqn">Al: 2 on the right, so 2 Al.</div><span class="why">Check: Al 2, H 6, Cl 6 on both sides.</span>
+<div class="ans">2 Al + 6 HCl → 2 AlCl₃ + 3 H₂</div></div></div>
+</section>
+
+<!-- 9 -->
+<section class="pg" data-t="01 Practice" data-ep="1">
+<div class="prob"><div class="goalmini">You can balance an equation.</div><h4>Problem set 1: balance</h4><div class="parts"><div class="part">(1) N₂ + H₂ → NH₃ <button class="reveal" data-a="N₂ + 3 H₂ → 2 NH₃. N: 2 = 2, H: 6 = 6.">Answer</button></div><div class="part">(2) Na + Cl₂ → NaCl <button class="reveal" data-a="2 Na + Cl₂ → 2 NaCl. Na: 2 = 2, Cl: 2 = 2.">Answer</button></div><div class="part">(3) KClO₃ → KCl + O₂ <button class="reveal" data-a="2 KClO₃ → 2 KCl + 3 O₂. O: 6 = 6.">Answer</button></div><div class="part">(4) C₃H₈ + O₂ → CO₂ + H₂O <button class="reveal" data-a="C₃H₈ + 5 O₂ → 3 CO₂ + 4 H₂O. O: 10 = 6 + 4.">Answer</button></div><div class="part">(5) Ca(OH)₂ + H₃PO₄ → Ca₃(PO₄)₂ + H₂O <button class="reveal" data-a="3 Ca(OH)₂ + 2 H₃PO₄ → Ca₃(PO₄)₂ + 6 H₂O. Ca 3, P 2, O 14, H 12 on both sides.">Answer</button></div><div class="part">(6) Burning 4.86 g of Mg gives 8.06 g of MgO. What mass of oxygen joined it? <button class="reveal" data-a="8.06 − 4.86 = 3.20 g of O₂.">Answer</button></div></div></div><div class="cm"><span class="nar">Jun’s fix</span><div class="say j" data-mood="proud"><div>H₂ + O₂ → H₂O₂. Balanced in one move!</div></div><div class="say d shout" data-mood="wow"><div><span class="sfx s">Stop!</span> H₂O₂ is hydrogen peroxide. You changed the substance, not the count.</div></div></div><div class="warn"><h4>Common mistake: changing a subscript</h4><p class="no">H₂ + O₂ → H₂O₂</p><p class="yes">2 H₂ + O₂ → 2 H₂O</p></div><div class="further"><div class="tag">Think further</div><p>Balance ethane burning: C₂H₆ + O₂ → CO₂ + H₂O. You will meet a half.</p><div class="part"><button class="reveal" data-a="With 1 C₂H₆ you need 3½ O₂. Double everything: 2 C₂H₆ + 7 O₂ → 4 CO₂ + 6 H₂O.">Show idea</button></div></div>
+</section>
+
+<!-- 10 -->
+<section class="pg" data-t="02 Five kinds of change" data-ep="2">
+<div class="strip"><div class="n">02</div><div><small>Episode 2 <span class="stars" data-ep="2"></span></small><h1>Reaction types</h1></div></div><div class="goal"><b>Learning<br>goal</b><div>Recognise the five common reaction types from their pattern.</div></div><p class="lead">There are millions of reactions, but most of the ones in Chemistry 11 follow five patterns.</p><div class="cm"><span class="nar">Story (made-up setting): the school lab</span><svg class="fig" viewBox="0 0 360 165" id="chemf5_lab"></svg><div class="say j" data-mood="confused"><div>A flame, a fizz, a red coating, a yellow cloud. Do I memorise every one?</div></div><div class="say d" data-mood="happy"><div>No. Look at who is holding hands before and after.</div></div></div><div class="think"><div class="tag">Think first</div><div class="q"><b>1</b><div>Two dancers, A and B, start alone and end as a pair. What happened? <button class="reveal" data-a="They joined: A + B → AB. Chemists call this synthesis.">Answer</button></div></div><div class="q"><b>2</b><div>A is alone, B and C are a pair. A takes C and leaves B alone. Write it with letters. <button class="reveal" data-a="A + BC → AC + B. This is single replacement.">Answer</button></div></div></div>
+</section>
+
+<!-- 11 -->
+<section class="pg" data-t="02 The five types" data-ep="2">
+<div class="board"><h4>Five reaction types</h4>
+  <p><b>Synthesis:</b> two or more substances make one. A + B → AB</p>
+  <p><b>Decomposition:</b> one substance breaks into two or more. AB → A + B</p>
+  <p><b>Single replacement:</b> an element swaps into a compound. A + BC → AC + B</p>
+  <p><b>Double replacement:</b> two compounds swap partners. AB + CD → AD + CB</p>
+  <p><b>Combustion:</b> a fuel reacts with O₂, giving heat and light. For a hydrocarbon (only C and H), complete combustion gives CO₂ + H₂O.</p></div>
+ <div class="cm"><svg class="fig" viewBox="0 0 360 250" id="chemf5_types"></svg><div class="cap">Each shape is an atom or group of atoms (a pattern, not real shapes)</div></div>
+ <div class="side tip"><b>Overlap</b><span>Some reactions fit two names. 2 Mg + O₂ → 2 MgO is a synthesis and also a combustion.</span></div>
+</section>
+
+<!-- 12 -->
+<section class="pg" data-t="02 How to tell" data-ep="2">
+<h2 class="sec">How to tell them apart</h2>
+ <table class="tbl"><tr><th>look for</th><th>type</th></tr>
+  <tr><td>only one product</td><td>synthesis</td></tr>
+  <tr><td>only one reactant</td><td>decomposition</td></tr>
+  <tr><td>element + compound on both sides</td><td>single replacement</td></tr>
+  <tr><td>compound + compound, partners swapped</td><td>double replacement</td></tr>
+  <tr><td>fuel + O₂, oxides out, heat</td><td>combustion</td></tr></table>
+ <h2 class="sec">Why a single replacement happens</h2>
+ <p style="font-size:15px">Put zinc metal in blue copper(II) sulfate solution. Red-brown copper coats the zinc and the blue fades.</p>
+ <div class="cm"><svg class="fig" viewBox="0 0 360 170" id="chemf5_zinc"></svg><div class="cap">Zinc gives 2 electrons to a copper ion</div></div>
+ <div class="box"><div style="font-size:14.5px">Zn(s) + CuSO₄(aq) → ZnSO₄(aq) + Cu(s)<br>Zinc holds its outer electrons less tightly than copper does, so zinc ends up as the ion.</div></div>
+ <div class="side"><b>Special case</b><span>Neutralization is a double replacement: acid + base → salt + water. Example: HCl + NaOH → NaCl + H₂O.</span></div>
+</section>
+
+<!-- 13 -->
+<section class="pg" data-t="02 Examples" data-ep="2">
+<div class="ex"><h4><span>Example 1</span>Classify and balance: H₂O₂ → H₂O + O₂ (peroxide slowly breaking down)</h4><div class="sol">
+<div class="eqn">One reactant, two products.</div><span class="why">That pattern is decomposition.</span><div class="eqn">O: 2 on the left, 1 + 2 = 3 on the right. Try 2 H₂O₂.</div><span class="why">Then 4 H and 4 O.</span><div class="eqn">2 H₂O takes 4 H and 2 O; one O₂ takes the other 2 O.</div><span class="why">Both H and O match.</span>
+<div class="ans">Decomposition: 2 H₂O₂ → 2 H₂O + O₂</div></div></div><div class="ex"><h4><span>Example 2</span>Classify and balance: Cu + AgNO₃ → Cu(NO₃)₂ + Ag</h4><div class="sol">
+<div class="eqn">Element + compound → compound + element.</div><span class="why">Copper takes silver’s place: single replacement.</span><div class="eqn">NO₃: 2 on the right, so 2 AgNO₃.</div><span class="why">Count the whole nitrate group as one unit.</span><div class="eqn">Ag: 2 on the left, so 2 Ag.</div><span class="why">Then Cu 1 = 1.</span>
+<div class="ans">Single replacement: Cu + 2 AgNO₃ → Cu(NO₃)₂ + 2 Ag</div></div></div><div class="ex"><h4><span>Example 3</span>Classify and balance: H₂SO₄ + NaOH → Na₂SO₄ + H₂O</h4><div class="sol">
+<div class="eqn">Acid + base → salt + water.</div><span class="why">Partners swap: double replacement (neutralization).</span><div class="eqn">Na: 2 on the right, so 2 NaOH.</div><span class="why">SO₄ stays whole: 1 = 1.</span><div class="eqn">H: 2 + 2 = 4 on the left, so 2 H₂O.</div><span class="why">O: 4 + 2 = 6 and 4 + 2 = 6.</span>
+<div class="ans">Double replacement: H₂SO₄ + 2 NaOH → Na₂SO₄ + 2 H₂O</div></div></div>
+</section>
+
+<!-- 14 -->
+<section class="pg" data-t="02 Practice" data-ep="2">
+<div class="prob"><div class="goalmini">You can name the pattern.</div><h4>Problem set 2: name the type, then balance</h4><div class="parts"><div class="part">(1) H₂O → H₂ + O₂ (with electricity) <button class="reveal" data-a="Decomposition: 2 H₂O → 2 H₂ + O₂.">Answer</button></div><div class="part">(2) CaO + H₂O → Ca(OH)₂ <button class="reveal" data-a="Synthesis. Already balanced.">Answer</button></div><div class="part">(3) CaCO₃ → CaO + CO₂ (strong heating) <button class="reveal" data-a="Decomposition. Already balanced.">Answer</button></div><div class="part">(4) Pb(NO₃)₂ + KI → PbI₂ + KNO₃ <button class="reveal" data-a="Double replacement: Pb(NO₃)₂ + 2 KI → PbI₂ + 2 KNO₃.">Answer</button></div><div class="part">(5) C₂H₅OH + O₂ → CO₂ + H₂O <button class="reveal" data-a="Combustion: C₂H₅OH + 3 O₂ → 2 CO₂ + 3 H₂O. O: 1 + 6 = 4 + 3.">Answer</button></div><div class="part">(6) Mg + HCl → MgCl₂ + H₂ <button class="reveal" data-a="Single replacement: Mg + 2 HCl → MgCl₂ + H₂.">Answer</button></div></div></div><div class="cm"><span class="nar">Jun’s label</span><div class="say j" data-mood="proud"><div>Mg + 2 HCl → MgCl₂ + H₂. Two things in, two things out: double replacement!</div></div><div class="say d" data-mood="facepalm"><div>Count the loners. Mg goes in alone, H₂ comes out alone. One swap, not two.</div></div></div><div class="warn"><h4>Common mistake: single or double?</h4><p class="no">Two reactants and two products means double replacement.</p><p class="yes">Element + compound is single replacement. Compound + compound is double.</p></div><div class="further"><div class="tag">Think further</div><p>A gas stove with too little air gives carbon monoxide instead of carbon dioxide. Balance CH₄ + O₂ → CO + H₂O.</p><div class="part"><button class="reveal" data-a="2 CH₄ + 3 O₂ → 2 CO + 4 H₂O. O: 6 = 2 + 4. CO is a poisonous gas with no smell: this is incomplete combustion.">Show idea</button></div></div>
+</section>
+
+<!-- 15 -->
+<section class="pg" data-t="03 What will come out?" data-ep="3">
+<div class="strip"><div class="n">03</div><div><small>Episode 3 <span class="stars" data-ep="3"></span></small><h1>Predicting products</h1></div></div><div class="goal"><b>Learning<br>goal</b><div>Given only the reactants, work out the products, or say that nothing happens.</div></div><p class="lead">Chemists want to know what will form before they mix anything. It is also how you avoid nasty surprises.</p><div class="cm"><span class="nar">Story (made-up setting): two clear beakers</span><svg class="fig" viewBox="0 0 360 160" id="chemf5_beakers"></svg><div class="say j" data-mood="think"><div>Silver nitrate and potassium chloride solutions. Both look like plain water. Mixing them does nothing, right?</div></div><div class="say d" data-mood="point"><div>Predict first, pour second. Swap the partners on paper.</div></div></div><div class="cm"><span class="nar">The plan</span><svg class="fig" viewBox="0 0 360 250" id="chemf5_flow"></svg></div><div class="think"><div class="tag">Think first</div><div class="q"><b>1</b><div>In AgNO₃ + KCl, which new pairs are possible? <button class="reveal" data-a="Ag⁺ with Cl⁻ (AgCl) and K⁺ with NO₃⁻ (KNO₃).">Answer</button></div></div></div>
+</section>
+
+<!-- 16 -->
+<section class="pg" data-t="03 Formulas and the activity series" data-ep="3">
+<div class="box"><h4>Write each product correctly first</h4><div style="font-size:15px">1. An ionic compound is neutral: the charges add to zero. Al³⁺ and Cl⁻ give AlCl₃.<br>2. A lone element uses its natural form. Seven are <b>diatomic</b>: H₂, N₂, O₂, F₂, Cl₂, Br₂, I₂. Metals are single atoms: Cu, Zn.<br>3. Balance last, with coefficients only.</div></div>
+ <div class="board"><h4>Single replacement: who wins?</h4>
+  <p>A metal replaces a metal (or hydrogen) <b>below it</b> in the activity series. A halogen replaces a halogen below it: F₂, then Cl₂, Br₂, I₂. Otherwise: <b>no reaction</b>.</p></div>
+ <div class="cm"><svg class="fig" viewBox="0 0 360 300" id="chemf5_series"></svg><div class="cap">A short activity series, most active at the top</div></div>
+ <div class="side tip"><b>Iron</b><span>Some metals have more than one charge (Fe²⁺ or Fe³⁺). In these replacements with acids or copper salts, iron forms Fe²⁺.</span></div>
+ <div class="side"><b>In water</b><span>K, Na and Ca are so active that in a water solution they react with the water itself.</span></div>
+</section>
+
+<!-- 17 -->
+<section class="pg" data-t="03 Precipitates" data-ep="3">
+<h2 class="sec">Double replacement: will a solid form?</h2>
+ <p style="font-size:15px">A <b>precipitate</b> is a solid that drops out when two solutions mix. To predict it, swap partners, then check which new pair does not dissolve.</p>
+ <table class="tbl"><tr><th>ion</th><th>usually</th><th>except with</th></tr>
+  <tr><td>Na⁺, K⁺, NH₄⁺, NO₃⁻</td><td>dissolves</td><td>(none here)</td></tr>
+  <tr><td>Cl⁻, Br⁻, I⁻</td><td>dissolves</td><td>Ag⁺, Pb²⁺</td></tr>
+  <tr><td>SO₄²⁻</td><td>dissolves</td><td>Ba²⁺, Pb²⁺, Ca²⁺</td></tr>
+  <tr><td>CO₃²⁻, PO₄³⁻, OH⁻</td><td>solid</td><td>Na⁺, K⁺, NH₄⁺ (and Ba²⁺ for OH⁻)</td></tr></table>
+ <p style="font-size:13px;color:var(--dim)">A short version. Calcium sulfate and calcium hydroxide dissolve a little. Chemistry 12 gives a fuller table.</p>
+ <div class="cm"><svg class="fig" viewBox="0 0 360 205" id="chemf5_ppt"></svg><div class="cap">Silver chloride sinks; K⁺ and NO₃⁻ stay dissolved</div></div>
+ <div class="box"><div style="font-size:14.5px">AgNO₃(aq) + KCl(aq) → AgCl(s) + KNO₃(aq)</div></div>
+ <div class="side"><b>No change</b><span>If both new pairs dissolve and no water or gas forms, the ions just stay mixed: no reaction.</span></div>
+</section>
+
+<!-- 18 -->
+<section class="pg" data-t="03 Examples" data-ep="3">
+<div class="ex"><h4><span>Example 1</span>Aluminium + oxygen → ?</h4><div class="sol">
+<div class="eqn">Two elements: synthesis.</div><span class="why">They can only join.</span><div class="eqn">Al³⁺ and O²⁻ give Al₂O₃.</div><span class="why">2 × (+3) + 3 × (−2) = 0.</span><div class="eqn">Balance: 4 Al + 3 O₂ → 2 Al₂O₃.</div><span class="why">O₂ is diatomic. O: 6 = 6, Al: 4 = 4.</span>
+<div class="ans">4 Al + 3 O₂ → 2 Al₂O₃</div></div></div><div class="ex"><h4><span>Example 2</span>Copper + zinc sulfate solution → ?</h4><div class="sol">
+<div class="eqn">Element + compound: single replacement, if copper can win.</div><span class="why">Check the activity series.</span><div class="eqn">Cu is below Zn.</div><span class="why">A lower metal cannot push out a higher one.</span>
+<div class="ans">No reaction</div></div></div><div class="ex"><h4><span>Example 3</span>Butane lighter: C₄H₁₀ + O₂ → ?</h4><div class="sol">
+<div class="eqn">Hydrocarbon + O₂: CO₂ + H₂O.</div><span class="why">Complete combustion.</span><div class="eqn">1 C₄H₁₀ gives 4 CO₂ and 5 H₂O.</div><span class="why">4 C and 10 H.</span><div class="eqn">O needed: 8 + 5 = 13, that is 6½ O₂.</div><span class="why">Double everything to remove the half.</span>
+<div class="ans">2 C₄H₁₀ + 13 O₂ → 8 CO₂ + 10 H₂O</div></div></div><div class="ex"><h4><span>Example 4</span>Sodium carbonate + calcium chloride solutions → ?</h4><div class="sol">
+<div class="eqn">Swap partners: CaCO₃ and NaCl.</div><span class="why">Ca²⁺ with CO₃²⁻ is 1 : 1; Na⁺ with Cl⁻ is 1 : 1.</span><div class="eqn">CaCO₃ does not dissolve. NaCl does.</div><span class="why">Use the table.</span><div class="eqn">Na: 2 on the left, so 2 NaCl.</div><span class="why">Then Cl 2 = 2.</span>
+<div class="ans">Na₂CO₃(aq) + CaCl₂(aq) → CaCO₃(s) + 2 NaCl(aq)</div></div></div>
+</section>
+
+<!-- 19 -->
+<section class="pg" data-t="03 Practice" data-ep="3">
+<div class="prob"><div class="goalmini">You can predict and balance.</div><h4>Problem set 3: predict, then balance</h4><div class="parts"><div class="part">(1) K + Br₂ → <button class="reveal" data-a="Synthesis: 2 K + Br₂ → 2 KBr.">Answer</button></div><div class="part">(2) Zn + CuCl₂ → <button class="reveal" data-a="Zn is above Cu: Zn + CuCl₂ → ZnCl₂ + Cu.">Answer</button></div><div class="part">(3) Ag + HCl → <button class="reveal" data-a="No reaction. Silver is below hydrogen.">Answer</button></div><div class="part">(4) Cl₂ + NaBr → <button class="reveal" data-a="Chlorine is above bromine: Cl₂ + 2 NaBr → 2 NaCl + Br₂.">Answer</button></div><div class="part">(5) H₂SO₄ + KOH → <button class="reveal" data-a="Neutralization: H₂SO₄ + 2 KOH → K₂SO₄ + 2 H₂O.">Answer</button></div><div class="part">(6) Na₂SO₄(aq) + KCl(aq) → <button class="reveal" data-a="No reaction: NaCl and K₂SO₄ both dissolve.">Answer</button></div></div></div><div class="cm"><span class="nar">Jun’s guess</span><div class="say j" data-mood="cheer"><div>Al + Cl₂ → AlCl₂. I just stuck them together!</div></div><div class="say d" data-mood="confused"><div>Check the charges: Al³⁺ needs three Cl⁻. The Cl₂ does not decide the formula.</div></div></div><div class="warn"><h4>Common mistake: copying the subscript</h4><p class="no">2 Al + 2 Cl₂ → 2 AlCl₂</p><p class="yes">2 Al + 3 Cl₂ → 2 AlCl₃</p></div><div class="further"><div class="tag">Think further</div><p>Sodium reacts with water. It is single replacement if you write water as H–OH. Predict and balance.</p><div class="part"><button class="reveal" data-a="Na takes the place of one H: 2 Na + 2 H₂O → 2 NaOH + H₂. It is violent; only a teacher does this, with a tiny piece and a shield.">Show idea</button></div></div>
+</section>
+
+<!-- 20 -->
+<section class="pg" data-t="Together">
+<h2 class="sec">Do one together</h2><div class="cm"><span class="nar">Aluminium foil in blue copper(II) chloride solution</span><svg class="fig" viewBox="0 0 360 130" id="chemf5_foil"></svg><div class="say j" data-mood="think"><div>Al + CuCl₂ → ? Help me.</div></div><div class="say d" data-mood="point"><div>Type first, products second, numbers last.</div></div></div><div class="together"><div class="tag">Together</div>
+  <p>Tap a tile, then a box.</p>
+  <p style="margin-top:8px"><b>1</b> Type: <span class="blank" data-k="single replacement"></span></p>
+  <p><b>2</b> New compound: <span class="blank" data-k="AlCl₃"></span></p>
+  <p><b>3</b> Element set free: <span class="blank" data-k="Cu"></span></p>
+  <p><b>4</b> Balanced: <span class="blank" data-k="2"></span> Al + <span class="blank" data-k="3"></span> CuCl₂ → <span class="blank" data-k="2"></span> AlCl₃ + <span class="blank" data-k="3"></span> Cu</p>
+  <div class="picks"><button>3</button><button>Cu</button><button>AlCl₂</button><button>2</button><button>single replacement</button><button>2</button><button>Cu₂</button><button>AlCl₃</button><button>double replacement</button><button>3</button></div>
+  <p class="done">Solved: 6 Cl on each side, 2 Al and 3 Cu.</p></div>
+ <div class="see"><b>Why 2 and 3</b><div style="font-size:14.5px">Cl comes in 2s on the left and 3s on the right. The smallest meeting point is 6 = 3 × 2 = 2 × 3.</div></div>
+</section>
+
+<!-- 21 -->
+<section class="pg explore" data-t="Explore: reactions around BC">
+<div class="strip"><div class="n">✦</div><div><small>Explore &amp; connect</small><h1>Reactions around BC</h1></div></div><div class="cm"><span class="nar">A winter morning (made-up scene)</span><svg class="fig" viewBox="0 0 360 165" id="chemf5_house"></svg><p style="font-size:14.5px">A natural gas furnace burns mostly methane. The white cloud at the vent is water from the flame, condensing in cold air:</p><p style="font-size:14.5px"><b>CH₄ + 2 O₂ → CO₂ + 2 H₂O</b></p><p style="font-size:14.5px">Poor air supply makes carbon monoxide, which is why homes with fuel-burning appliances use CO alarms.</p></div><div class="cm"><span class="nar">Salt air on a ferry rail</span><p style="font-size:14.5px">Rusting is a slow reaction of iron with oxygen and water. Simplified: <b>4 Fe + 3 O₂ → 2 Fe₂O₃</b>. Salt water speeds it up, so ships are painted.</p></div><div class="cm"><span class="nar">A rainforest</span><p style="font-size:14.5px">Photosynthesis stores the Sun’s energy: <b>6 CO₂ + 6 H₂O → C₆H₁₂O₆ + 6 O₂</b>. It takes many steps and fits none of the five simple types.</p></div><div class="cm"><span class="nar">Seashells</span><p style="font-size:14.5px">Shells are mostly CaCO₃. The overall change can be written <b>Ca²⁺(aq) + CO₃²⁻(aq) → CaCO₃(s)</b>. Ions on one side, a solid on the other: the charges still add up to zero.</p></div><div class="further"><div class="tag">Think further</div><p>A tree gains mass as it grows. Where do most of its carbon atoms come from?</p><div class="part"><button class="reveal" data-a="From CO₂ in the air, not from the soil.">Show idea</button></div></div>
+</section>
+
+<!-- 22 -->
+<section class="pg tool" data-t="Tech tool: the atom counter">
+<div class="strip"><div class="n">⚙</div><div><small>Tech tool</small><h1>The atom counter</h1></div></div><div class="cm"><svg class="fig" viewBox="0 0 360 235" id="chemf5_sim"></svg><div class="cap">Move the coefficients until both sides match (molecules drawn flat)</div><label>Reaction: <b id="chemf5_vr"></b><input type="range" id="chemf5_r" min="0" max="2" value="0"></label><label id="chemf5_l0"><span id="chemf5_n0"></span> coefficient: <b id="chemf5_v0"></b><input type="range" id="chemf5_c0" min="1" max="4" value="1"></label><label id="chemf5_l1"><span id="chemf5_n1"></span> coefficient: <b id="chemf5_v1"></b><input type="range" id="chemf5_c1" min="1" max="4" value="1"></label><label id="chemf5_l2"><span id="chemf5_n2"></span> coefficient: <b id="chemf5_v2"></b><input type="range" id="chemf5_c2" min="1" max="4" value="1"></label><label id="chemf5_l3"><span id="chemf5_n3"></span> coefficient: <b id="chemf5_v3"></b><input type="range" id="chemf5_c3" min="1" max="4" value="1"></label><div class="read" id="chemf5_read"></div><p style="font-size:14px;font-weight:700" id="chemf5_msg"></p></div><div class="think"><div class="tag">Try these</div><div class="q"><b>1</b><div>Balance the hydrogen reaction. Which numbers? <button class="reveal" data-a="2, 1, 2.">Answer</button></div></div><div class="q"><b>2</b><div>Balance methane. <button class="reveal" data-a="1, 2, 1, 2.">Answer</button></div></div><div class="q"><b>3</b><div>Is 4, 2, 4 balanced for hydrogen? Is it the answer we write? <button class="reveal" data-a="The atoms match, but we write the smallest whole numbers: 2, 1, 2.">Answer</button></div></div></div>
+</section>
+
+<!-- 23 -->
+<section class="pg review" data-t="Review: summary">
+<div class="strip"><div class="n">✔</div><div><small>Chapter review</small><h1>The whole chapter</h1></div></div><div class="board"><h4>Conservation of mass</h4><p>Atoms are only rearranged. Balance with <b>coefficients</b>, never subscripts.</p></div><div class="sum"><h4>Five types</h4><p style="font-size:15px"><span class="hl">A + B → AB</span> synthesis<br><span class="hl">AB → A + B</span> decomposition<br><span class="hl">A + BC → AC + B</span> single<br><span class="hl">AB + CD → AD + CB</span> double<br><span class="hl">fuel + O₂ → oxides</span> combustion</p></div><div class="sum"><h4>Predicting</h4><p style="font-size:15px">Name the type. Write neutral formulas and diatomic elements. Single: check the activity series. Double: look for a solid, water or gas. Then balance.</p></div><svg class="fig" viewBox="0 0 360 140" id="chemf5_map"></svg>
+</section>
+
+<!-- 24 -->
+<section class="pg review" data-t="Review: 1–7">
+<div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>1 &nbsp;To balance an equation you may change…</h4><div class="mc"><button data-w="A new subscript is a new substance: H₂O is water, H₂O₂ is peroxide. Rule: formulas stay fixed; change coefficients.">subscripts</button><button data-r="Coefficients change how many molecules, not what they are.">coefficients</button><button data-w="Turning O into S would create S atoms from nothing: 2 O atoms in must be 2 O atoms out. Rule: atoms are only rearranged.">element symbols</button></div></div><div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>2 &nbsp;Balance: Mg + O₂ → MgO</h4><div class="part"><button class="reveal" data-a="2 Mg + O₂ → 2 MgO. Mg 2 = 2, O 2 = 2.">Show solution</button></div></div><div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>3 &nbsp;2 HgO → 2 Hg + O₂ (strong heating) is…</h4><div class="mc"><button data-w="Synthesis ends in one product. Here 1 reactant gives 2 products. Rule: one reactant splitting is decomposition.">synthesis</button><button data-w="Single replacement needs an element and a compound as reactants; there is only 1 reactant. Rule: one reactant splitting is decomposition.">single replacement</button><button data-r="One compound breaks into two elements.">decomposition</button></div></div><div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>4 &nbsp;10.0 g of CaCO₃ is heated and 5.6 g of CaO remains. What mass of CO₂ left?</h4><div class="part"><button class="reveal" data-a="10.0 − 5.6 = 4.4 g of CO₂.">Show solution</button></div></div><div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>5 &nbsp;Balanced: C₃H₈ + ? O₂ → 3 CO₂ + 4 H₂O</h4><div class="mc"><button data-r="O on the right: 3 × 2 + 4 = 10, so 5 O₂.">5</button><button data-w="10 is the number of O atoms, and O₂ gives 2 each: 10 O₂ would be 20 O. Rule: atoms = coefficient × subscript.">10</button><button data-w="7 counts molecules 3 + 4. The O atoms are 3 × 2 + 4 × 1 = 10, so 5 O₂. Rule: count atoms, not molecules.">7</button></div></div><div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>6 &nbsp;Balance: Fe₂O₃ + CO → Fe + CO₂</h4><div class="part"><button class="reveal" data-a="Fe₂O₃ + 3 CO → 2 Fe + 3 CO₂. Fe 2 = 2, C 3 = 3, O 6 = 6.">Show solution</button></div></div><div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>7 &nbsp;Which pair gives a precipitate?</h4><div class="mc"><button data-w="Swapping gives Na₂SO₄ and KCl, and both dissolve: 0 solids. Rule: Na⁺ and K⁺ compounds dissolve.">NaCl + K₂SO₄</button><button data-r="BaSO₄ is a solid: BaCl₂ + Na₂SO₄ → BaSO₄ + 2 NaCl.">BaCl₂ + Na₂SO₄</button><button data-w="This makes NaCl, which dissolves, and water: a reaction, but 0 solids. Rule: a precipitate needs an insoluble pair.">HCl + NaOH</button></div></div>
+</section>
+
+<!-- 25 -->
+<section class="pg review boss" data-t="Review: 8–14 boss battle">
+<div class="strip"><div class="n">☠</div><div><small>Problems 8–14</small><h1>Boss battle!</h1></div></div><div class="hp">BOSS HP <i></i></div><div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>8 &nbsp;Predict and balance: Al + HCl →</h4><div class="part"><button class="reveal" data-a="2 Al + 6 HCl → 2 AlCl₃ + 3 H₂.">Show solution</button></div></div><div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>9 &nbsp;Which one does <b>not</b> react?</h4><div class="mc"><button data-w="Copper is above silver, so it reacts: Cu + 2 AgNO₃ → Cu(NO₃)₂ + 2 Ag. Rule: a metal replaces one below it.">Cu + AgNO₃</button><button data-r="Silver is below copper, so it cannot push copper out.">Ag + CuSO₄</button><button data-w="Iron is above copper, so it reacts: Fe + CuSO₄ → FeSO₄ + Cu. Rule: a metal replaces one below it.">Fe + CuSO₄</button></div></div><div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>10 &nbsp;Balance: C₈H₁₈ (octane, in gasoline) + O₂ → CO₂ + H₂O</h4><div class="part"><button class="reveal" data-a="2 C₈H₁₈ + 25 O₂ → 16 CO₂ + 18 H₂O. O: 50 = 32 + 18.">Show solution</button></div></div><div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>11 &nbsp;Predict: Pb(NO₃)₂(aq) + KI(aq) →</h4><div class="mc"><button data-w="PbI has charge (+2) + (−1) = +1. Lead here is Pb²⁺, so two I⁻: PbI₂. Rule: the charges in a formula add to zero.">PbI(s) + KNO₃</button><button data-w="K⁺ is 1+, so the formula is KNO₃, and it dissolves. PbI₂ is the yellow solid. Rule: write neutral formulas, then check solubility.">PbI₂(aq) + K(NO₃)₂(s)</button><button data-r="Yellow PbI₂ is insoluble, KNO₃ dissolves.">PbI₂(s) + 2 KNO₃(aq)</button></div></div><div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>12 &nbsp;Predict and balance: Ca(OH)₂ + HNO₃ →</h4><div class="part"><button class="reveal" data-a="Neutralization: Ca(OH)₂ + 2 HNO₃ → Ca(NO₃)₂ + 2 H₂O. O: 2 + 6 = 6 + 2.">Show solution</button></div></div><div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>13 &nbsp;In 2 H₂ + O₂ → 2 H₂O, which is the same on both sides?</h4><div class="mc"><button data-w="Left: 2 + 1 = 3 molecules. Right: 2. Rule: atoms and mass are conserved, molecules need not be.">number of molecules</button><button data-r="6 atoms on each side: 4 H and 2 O.">number of atoms</button><button data-w="3 mol of gas turn into 2 mol of water. Rule: atoms and mass are conserved, moles of molecules need not be.">number of moles of substances</button></div></div><div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>14 &nbsp;Solid NH₄NO₃, heated gently, gives N₂O and water. Balance it and name the type.</h4><div class="part"><button class="reveal" data-a="NH₄NO₃ → N₂O + 2 H₂O. N 2 = 2, H 4 = 4, O 3 = 1 + 2. Decomposition. (Never try it: it can explode.)">Show solution</button></div></div><div class="cm clear"><span class="sfx">Chapter clear!</span><div class="say j" data-mood="cheer"><div>Nothing vanished. I counted every atom!</div></div></div>
+</section>
+
+<!-- 26 -->
+<section class="pg" data-t="Where you will use this">
+<h2 class="sec">Where you will use this</h2><div class="cm"><svg class="fig" viewBox="0 0 360 150" id="chemf5_next"></svg></div><div class="sum"><h4>Next in Foundations: stoichiometry and solutions</h4><p style="font-size:15px">Coefficients become mole ratios.</p><a class="chemf5go" href="chemf6.html">Go on to F6: Stoichiometry ›</a></div><div class="sum"><h4>Grade 12: Reaction rates; Collision theory; Mechanisms</h4><p style="font-size:15px">How fast and by what steps the atoms rearrange.</p></div><div class="sum"><h4>Grade 12: Dynamic equilibrium; Solubility</h4><p style="font-size:15px">Reactions that go both ways, and how little of a “solid” dissolves.</p></div><div class="sum"><h4>Grade 12: Acids and bases; Oxidation and reduction</h4><p style="font-size:15px">Neutralization, and the electron swaps behind single replacement.</p></div><div class="cm"><div class="say d" data-mood="happy"><div>Count atoms in, count atoms out.</div></div><div class="say j" data-mood="proud"><div>And the propane? It is out there as CO₂ and water.</div></div></div><p><a class="chemf5go" href="../science/index.html#chem">Back to the chemistry chapter list ›</a></p>
+</section>
+</div>
+
+<nav id="bar"><button id="prev">‹</button><button id="cbtn">Contents</button><span id="pno"></span><button class="nx" id="next">Next ›</button></nav>
+<div id="toc"><div><h3>Contents</h3><div id="tocl"></div></div></div>
+<script src="book.js"></script>
+<script src="toon.js"></script>
+<script>
+toonFeedback.right=['j','happy'];
+const chemf5_K='#1d2433',chemf5_R='#d23c4a',chemf5_B='#2f7de1',chemf5_T='#0e7c75',chemf5_D='#5b6576';
+const chemf5_t=(x,y,t,c=chemf5_K,s=12,a='middle')=>label(x,y,t,{c,a,s});
+const chemf5_r=(x,y,w,h,f,o='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}" ${o}/>`;
+const chemf5_b=(x,y,w,h,f)=>chemf5_r(x,y,w,h,f,`rx="6" stroke="${chemf5_K}" stroke-width="2"`);
+const chemf5_c=(x,y,r,f,o=`stroke="${chemf5_K}" stroke-width="1.6"`)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" ${o}/>`;
+const chemf5_bg=(h,c='#f4f6f9')=>chemf5_r(0,0,360,h,c,'rx="10"');
+const chemf5_p=(d,f,w=2)=>`<path d="${d}" fill="${f}" stroke="${chemf5_K}" stroke-width="${w}" stroke-linejoin="round"/>`;
+/* atoms: H white, O red, C dark grey, N blue */
+const chemf5_atom=(x,y,s,r)=>chemf5_c(x,y,r,{H:'#fff',O:'#ef5f6b',C:'#5b6576',N:'#2f7de1'}[s])+chemf5_t(x,y+r*.45,s,s==='H'?chemf5_K:'#fff',Math.min(13,r+2));
+/* molecules centred on (x,y); CH4 and NH3 drawn flat */
+function chemf5_mol(f,x,y,k=1){
+ const A=(dx,dy,s,r)=>chemf5_atom(+(x+dx*k).toFixed(1),+(y+dy*k).toFixed(1),s,r*k);
+ const L=(dx,dy)=>stroke(`M${x} ${y}L${x+dx*k} ${y+dy*k}`,chemf5_K,2.5*k);
+ if(f==='H2')return A(-7,0,'H',9)+A(7,0,'H',9);
+ if(f==='O2')return A(-9,0,'O',11)+A(9,0,'O',11);
+ if(f==='N2')return A(-9,0,'N',11)+A(9,0,'N',11);
+ if(f==='H2O')return L(-14,11)+L(14,11)+A(-14,11,'H',8)+A(14,11,'H',8)+A(0,0,'O',11);
+ if(f==='CO2')return [-2.5,2.5].map(o=>stroke(`M${x-22*k} ${y+o*k}H${x+22*k}`,chemf5_K,1.6*k)).join('')+A(-22,0,'O',10)+A(22,0,'O',10)+A(0,0,'C',10);
+ if(f==='CH4')return [[0,-18],[18,0],[0,18],[-18,0]].map(([a,b])=>L(a,b)+A(a,b,'H',7.5)).join('')+A(0,0,'C',10);
+ if(f==='NH3')return [[-18,6],[0,18],[18,6]].map(([a,b])=>L(a,b)+A(a,b,'H',7.5)).join('')+A(0,0,'N',10.5);
+}
+const chemf5_flame=(x,y,k=1)=>chemf5_p(`M${x} ${y-34*k}C${x+22*k} ${y-12*k} ${x+18*k} ${y} ${x} ${y}C${x-18*k} ${y} ${x-22*k} ${y-12*k} ${x} ${y-34*k}Z`,'#ff9f43')+chemf5_p(`M${x} ${y-18*k}C${x+9*k} ${y-6*k} ${x+8*k} ${y} ${x} ${y}C${x-8*k} ${y} ${x-9*k} ${y-6*k} ${x} ${y-18*k}Z`,'#ffd93c',1);
+const chemf5_beaker=(x,y,w,h,liq)=>chemf5_r(x+2,y+h*.35,w-4,h*.65-2,liq)+stroke(`M${x-4} ${y}Q${x} ${y} ${x} ${y+6}V${y+h-6}q0 6 6 6h${w-12}q6 0 6-6V${y+6}q0-6 4-6`,chemf5_K,2.5);
+const chemf5_scale=(x,y,w,txt)=>chemf5_r(x+w/2-4,y,8,6,chemf5_D)+chemf5_b(x,y+6,w,28,'#dfe4ec')+chemf5_b(x+w/2-34,y+11,68,18,'#1d2433')+chemf5_t(x+w/2,y+24,txt,'#8ff0c0',12);
+
+S('chemf5_cover',`${chemf5_bg(180,'#eaf6ff')}${chemf5_flame(180,150,2)}${chemf5_r(130,150,100,10,'#8a5a3b','rx="4"')}${chemf5_mol('CO2',140,46)}${chemf5_mol('H2O',226,44)}${chemf5_mol('H2O',196,22)}${chemf5_t(180,174,'fuel + O₂ → CO₂ + H₂O',chemf5_T,13)}${toonAt('j','wow',10,82,1.1)}${toonAt('d','point',262,82,1.1)}`);
+
+S('chemf5_camp',`${chemf5_bg(165,'#eaf6ff')}<path d="M0 90L60 30L110 76L170 26L240 90L300 44L360 84V120H0Z" fill="#9cc7b4"/>${chemf5_r(0,120,360,45,'#d9c7a0')}${chemf5_b(152,104,56,40,'#2f7de1')}${chemf5_r(166,96,28,8,chemf5_D)}${chemf5_flame(180,96,1)}${chemf5_t(180,129,'propane','#fff',11)}${chemf5_t(180,158,'canister gets lighter',chemf5_K,11)}${chemf5_t(236,62,'CO₂ ↑',chemf5_D,13)}${chemf5_t(122,50,'H₂O ↑',chemf5_B,13)}${toonAt('j','sad',18,78,.95)}${toonAt('d','point',282,78,.95)}`);
+
+/* parts of an equation */
+S('chemf5_anat',`${chemf5_bg(178)}${chemf5_t(56,72,'2 H₂(g)',chemf5_K,19)}${chemf5_t(116,72,'+',chemf5_K,19)}${chemf5_t(166,72,'O₂(g)',chemf5_K,19)}${arrow(208,66,240,66,chemf5_K,3)}${chemf5_t(304,72,'2 H₂O(g)',chemf5_K,19)}
+${chemf5_t(44,20,'coefficient',chemf5_R,12)}${arrow(32,27,30,52,chemf5_R,2)}${chemf5_t(58,110,'subscript',chemf5_B,12)}${arrow(56,97,56,83,chemf5_B,2)}${chemf5_t(224,28,'arrow',chemf5_T,12)}${arrow(224,34,224,54,chemf5_T,2)}
+${stroke('M22 122v8h168v-8',chemf5_D,2)}${chemf5_t(106,148,'reactants',chemf5_D,13)}${stroke('M258 122v8h92v-8',chemf5_D,2)}${chemf5_t(304,148,'products',chemf5_D,13)}${chemf5_t(180,170,'(g) = gas',chemf5_D,11)}`);
+
+/* closed and open bottle */
+{const b=(x,cap,txt,note)=>chemf5_p(`M${x-14} 40v16q-20 6-20 26v50q0 6 6 6h56q6 0 6-6V82q0-20-20-26V40z`,'#f8fcff')+chemf5_r(x-32,112,64,24,'#f6e7a8')+[[x-16,108],[x-4,98],[x+12,106],[x+4,86]].map(([a,c])=>chemf5_c(a,c,4,'#fff')).join('')+(cap?chemf5_b(x-16,30,32,11,'#d23c4a'):arrow(x,38,x,12,chemf5_R,2.5)+chemf5_t(x+30,24,'CO₂',chemf5_R,12))+chemf5_scale(x-62,139,124,txt)+chemf5_t(x,186,note,chemf5_K,11);
+ S('chemf5_bottle',chemf5_bg(190)+b(92,true,'152.40 g','mixed, cap on')+b(268,false,'151.52 g','cap opened'))}
+
+/* unbalanced and balanced water: atom counts must match the captions */
+S('chemf5_unbal',`${chemf5_bg(100)}${chemf5_mol('H2',48,44,1.2)}${chemf5_t(98,49,'+',chemf5_K,18)}${chemf5_mol('O2',148,44,1.2)}${arrow(192,44,226,44,chemf5_K,3)}${chemf5_mol('H2O',292,38,1.2)}${chemf5_t(98,88,'2 H, 2 O',chemf5_D,12)}${chemf5_t(292,88,'2 H, 1 O',chemf5_R,12)}`);
+S('chemf5_bal',`${chemf5_bg(150)}${chemf5_mol('H2',48,40,1.2)}${chemf5_mol('H2',48,92,1.2)}${chemf5_t(98,70,'+',chemf5_K,18)}${chemf5_mol('O2',148,66,1.2)}${arrow(192,66,226,66,chemf5_K,3)}${chemf5_mol('H2O',292,32,1.2)}${chemf5_mol('H2O',292,86,1.2)}${chemf5_t(98,138,'4 H, 2 O',chemf5_T,13)}${chemf5_t(292,138,'4 H, 2 O',chemf5_T,13)}`);
+
+S('chemf5_ch4',`${chemf5_bg(120)}${chemf5_mol('CH4',34,58)}${chemf5_t(68,63,'+',chemf5_K,16)}${chemf5_mol('O2',98,36)}${chemf5_mol('O2',98,82)}${arrow(128,58,160,58,chemf5_K,3)}${chemf5_mol('CO2',206,58)}${chemf5_t(254,63,'+',chemf5_K,16)}${chemf5_mol('H2O',300,30)}${chemf5_mol('H2O',300,76)}${chemf5_t(180,113,'1 C, 4 H, 4 O  →  1 C, 4 H, 4 O',chemf5_T,12)}`);
+
+S('chemf5_lab',`${chemf5_bg(165,'#eaf6ff')}${chemf5_r(0,128,360,37,'#d9c7a0')}${chemf5_flame(36,108,1)}${chemf5_b(30,108,12,20,'#aab3c2')}${chemf5_beaker(74,70,52,58,'#d8efe9')}${[[88,112],[100,100],[112,116],[96,88]].map(([x,y])=>chemf5_c(x,y,4,'#fff')).join('')}${chemf5_beaker(142,70,52,58,'#9fd0f5')}${chemf5_b(160,58,14,62,'#c4724a')}${chemf5_beaker(210,70,52,58,'#e8f1fd')}${[[222,106],[236,114],[248,104],[232,96],[244,118]].map(([x,y])=>chemf5_c(x,y,6,'#ffd93c','')).join('')}${['flame','fizz','coating','cloud'].map((s,i)=>chemf5_t([36,100,168,236][i],146,s,chemf5_K,11)).join('')}${toonAt('j','confused',282,64,.95)}`);
+
+/* five patterns */
+{const s=(k,x,y)=>k==='A'?chemf5_c(x,y,10,'#ef5f6b')+chemf5_t(x,y+4,'A','#fff',11):k==='B'?chemf5_c(x,y,10,'#2f7de1')+chemf5_t(x,y+4,'B','#fff',11):k==='C'?chemf5_c(x,y,10,'#16a39a')+chemf5_t(x,y+4,'C','#fff',11):k==='D'?chemf5_c(x,y,10,'#ffc93c')+chemf5_t(x,y+4,'D',chemf5_K,11):'';
+ const g=(str,x,y)=>[...str].map((k,i)=>s(k,x+i*19,y)).join('');
+ const row=(y,name,L,R)=>{let out=chemf5_t(8,y+4,name,chemf5_K,12,'start'),x=112;L.forEach((m,i)=>{if(i)out+=chemf5_t(x-2,y+5,'+',chemf5_K,14),x+=14;out+=g(m,x,y);x+=m.length*19+4});out+=arrow(214,y,234,y,chemf5_K,2.5);x=250;R.forEach((m,i)=>{if(i)out+=chemf5_t(x-2,y+5,'+',chemf5_K,14),x+=14;out+=g(m,x,y);x+=m.length*19+4});return out};
+ S('chemf5_types',chemf5_bg(250)+row(28,'synthesis',['A','B'],['AB'])+row(70,'decomposition',['AB'],['A','B'])+row(112,'single',['A','BC'],['AC','B'])+row(154,'double',['AB','CD'],['AD','CB'])
+ +chemf5_t(8,204,'combustion',chemf5_K,12,'start')+chemf5_t(208,204,'fuel + O₂ → oxides + heat',chemf5_K,13)+chemf5_flame(342,214,.8)+chemf5_t(180,238,'same circles on both sides of every arrow',chemf5_D,11))}
+
+/* zinc + copper(II) ion */
+S('chemf5_zinc',`${chemf5_bg(170)}${chemf5_b(24,30,70,120,'#cfd6e0')}${chemf5_t(59,164,'zinc metal',chemf5_D,11)}${[52,90,128].map(y=>chemf5_c(74,y,13,'#aab3c2')+chemf5_t(74,y+4,'Zn',chemf5_K,11)).join('')}${chemf5_c(186,90,17,'#8cc4ea')}${chemf5_t(186,94,'Cu²⁺',chemf5_K,11)}${arrow(92,90,162,90,chemf5_B,3)}${chemf5_t(127,80,'2 e⁻',chemf5_B,13)}${arrow(212,90,244,90,chemf5_K,2.5)}${chemf5_c(274,62,17,'#e8f1fd')}${chemf5_t(274,66,'Zn²⁺',chemf5_K,11)}${chemf5_c(274,120,17,'#d98a5b')}${chemf5_t(274,124,'Cu',chemf5_K,12)}${chemf5_t(322,66,'dissolves',chemf5_D,10)}${chemf5_t(322,124,'solid',chemf5_D,10)}${chemf5_t(186,20,'in the blue solution',chemf5_D,11)}`);
+
+S('chemf5_beakers',`${chemf5_bg(160,'#eaf6ff')}${chemf5_beaker(100,40,64,80,'#dbeefc')}${chemf5_beaker(198,40,64,80,'#dbeefc')}${chemf5_t(132,138,'AgNO₃(aq)')}${chemf5_t(230,138,'KCl(aq)')}${chemf5_t(181,88,'?',chemf5_R,26)}${toonAt('j','think',10,66,1)}${toonAt('d','point',284,66,1)}`);
+
+/* flow: predicting products */
+{const box=(y,t,f,w=240)=>chemf5_b(180-w/2,y,w,34,f)+chemf5_t(180,y+22,t,chemf5_K,12);
+ S('chemf5_flow',chemf5_bg(250)+box(8,'1. Which type is it?','#fff6d9')+arrow(180,43,180,60)+box(62,'2. Can it happen? (series, solubility)','#e8f1fd',270)+arrow(180,97,180,114)+box(116,'3. Write neutral formulas','#e3f6f4')+arrow(180,151,180,168)+box(170,'4. Balance with coefficients','#fdecee')+arrow(180,205,180,220)+chemf5_t(180,240,'check every element',chemf5_T,13))}
+
+/* activity series */
+{const L=[['K',''],['Na',''],['Ca',''],['Mg',''],['Al',''],['Zn',''],['Fe',''],['Sn',''],['Pb',''],['H','(in acids)'],['Cu',''],['Ag',''],['Au','']];
+ S('chemf5_series',chemf5_bg(300)+L.map(([a,n],i)=>chemf5_b(150,8+i*22,60,19,a==='H'?'#fff':i<9?'#fde3c8':'#e3f6f4')+chemf5_t(180,22+i*22,a,chemf5_K,12)+(n?chemf5_t(218,22+i*22,n,chemf5_D,11,'start'):'')).join('')+arrow(112,280,112,20,chemf5_R,3)+chemf5_t(100,150,'more active',chemf5_R,12,'end')+chemf5_t(290,22,'top: loses electrons',chemf5_D,11)+chemf5_t(290,38,'most easily',chemf5_D,11)+chemf5_t(290,268,'Cu, Ag, Au do not',chemf5_D,11)+chemf5_t(290,284,'push H out of acid',chemf5_D,11))}
+
+/* precipitate: 3 of each ion before and after */
+{const ion=(x,y,t,f)=>chemf5_c(x,y,12,f)+chemf5_t(x,y+4,t,chemf5_K,9);
+ const Ag=(x,y)=>ion(x,y,'Ag⁺','#dfe4ec'),Cl=(x,y)=>ion(x,y,'Cl⁻','#c8efc4'),Na=(x,y)=>ion(x,y,'K⁺','#e9ddff'),N=(x,y)=>ion(x,y,'NO₃⁻','#fde3c8');
+ S('chemf5_ppt',chemf5_bg(205)+chemf5_beaker(8,30,90,140,'#dbeefc')+chemf5_beaker(110,30,90,140,'#dbeefc')+chemf5_beaker(246,30,106,140,'#dbeefc')
+ +Ag(28,100)+Ag(70,122)+Ag(40,150)+N(70,94)+N(30,126)+N(74,152)
+ +Na(130,100)+Na(172,122)+Na(142,150)+Cl(172,94)+Cl(132,126)+Cl(176,152)
+ +Na(266,96)+Na(330,106)+Na(290,122)+N(298,94)+N(264,122)+N(332,132)
+ +[264,299,334].map(x=>chemf5_c(x-8,156,8.5,'#dfe4ec')+chemf5_t(x-8,159,'Ag',chemf5_K,8)+chemf5_c(x+8,156,8.5,'#c8efc4')+chemf5_t(x+8,159,'Cl',chemf5_K,8)).join('')
+ +arrow(207,110,236,110,chemf5_K,3)+chemf5_t(53,188,'AgNO₃')+chemf5_t(155,188,'KCl')+chemf5_t(299,188,'AgCl(s) sinks')+chemf5_t(104,110,'+',chemf5_K,18)+chemf5_t(180,18,'ions, 3 of each kind shown',chemf5_D,11))}
+
+S('chemf5_foil',`${chemf5_bg(130,'#eaf6ff')}${chemf5_beaker(70,22,80,90,'#8fd3d6')}${chemf5_p('M96 14l26 6-6 26 10 22-16 22-18-18 8-24-10-16z','#dfe4ec')}${arrow(166,66,204,66)}${chemf5_beaker(220,22,80,90,'#eef6f8')}${chemf5_p('M240 98q14-16 24-4q12-10 20 4q8 12-10 12h-26q-16-2-8-12z','#c4724a')}${chemf5_t(110,126,'foil + blue solution',chemf5_D,11)}${chemf5_t(260,126,'red-brown solid',chemf5_D,11)}`);
+
+S('chemf5_house',`${chemf5_bg(165,'#dbe7f5')}${chemf5_r(0,130,360,35,'#e4eadf')}${chemf5_b(60,70,120,62,'#f6d9a8')}${chemf5_p('M50 72L120 30L190 72Z','#b5564a')}${chemf5_b(80,88,26,24,'#8cc4ea')}${chemf5_b(134,94,24,38,'#8a5a3b')}${chemf5_b(180,100,26,8,'#aab3c2')}${[[220,96,10],[238,82,14],[262,68,19]].map(([x,y,r])=>chemf5_c(x,y,r,'#fff','')).join('')}${chemf5_t(268,32,'water droplets',chemf5_D,11)}${chemf5_t(268,46,'+ invisible CO₂',chemf5_D,11)}${chemf5_t(180,155,'furnace vent on a cold day',chemf5_K,11)}`);
+
+S('chemf5_map',`${chemf5_bg(140)}${[['reactants','#fdecee',8],['type','#fff6d9',98],['formulas','#e3f6f4',188],['balance','#e8f1fd',278]].map(([t,f,x],i)=>chemf5_b(x,52,74,40,f)+chemf5_t(x+37,77,t)+(i<3?arrow(x+75,72,x+89,72):'')).join('')}${chemf5_t(180,28,'predicting in four moves',chemf5_T,13)}${chemf5_t(180,122,'atoms in = atoms out',chemf5_R,14)}`);
+
+S('chemf5_next',`${chemf5_bg(150)}${chemf5_scale(16,62,100,'36.0 g')}${chemf5_t(66,128,'stoichiometry')}${chemf5_beaker(154,46,52,60,'#8cc4ea')}${chemf5_t(180,128,'solutions')}${chemf5_b(256,50,88,52,'#fff6d9')}${chemf5_t(300,73,'⇌',chemf5_K,20)}${chemf5_t(300,92,'both ways',chemf5_D,10)}${chemf5_t(300,128,'equilibrium')}${chemf5_t(180,26,'balanced equations come along',chemf5_T,13)}`);
+
+/* atom counter */
+{const R=[{n:'hydrogen + oxygen',L:['H2','O2'],P:['H2O']},{n:'methane burns',L:['CH4','O2'],P:['CO2','H2O']},{n:'making ammonia',L:['N2','H2'],P:['NH3']}];
+ const F={H2:['H₂',{H:2}],O2:['O₂',{O:2}],H2O:['H₂O',{H:2,O:1}],CH4:['CH₄',{C:1,H:4}],CO2:['CO₂',{C:1,O:2}],N2:['N₂',{N:2}],NH3:['NH₃',{N:1,H:3}]};
+ const C=[0,1,2,3].map(i=>document.getElementById('chemf5_c'+i)),el=id=>document.getElementById(id);
+ window.chemf5_sim=()=>{const r=R[+el('chemf5_r').value],all=[...r.L,...r.P],coef=all.map((_,i)=>+C[i].value);
+  const X=r.P.length===2?[36,112,248,324]:[48,128,284];
+  let svg=chemf5_bg(235)+arrow(166,108,194,108,chemf5_K,3);
+  all.forEach((f,i)=>{svg+=chemf5_t(X[i],18,coef[i]+' '+F[f][0],chemf5_K,13);for(let k=0;k<coef[i];k++)svg+=chemf5_mol(f,X[i],50+k*50-(f==='NH3'?5:0),f==='CH4'?.8:.95)});
+  S('chemf5_sim',svg);
+  const tot=(list,o)=>list.reduce((s,f,i)=>{for(const [a,n] of Object.entries(F[f][1]))s[a]=(s[a]||0)+n*coef[o+i];return s},{});
+  const a=tot(r.L,0),b=tot(r.P,r.L.length),ok=Object.keys(a).every(k=>a[k]===b[k]);
+  let g=coef.reduce((x,y)=>{while(y)[x,y]=[y,x%y];return x});
+  el('chemf5_read').innerHTML=Object.keys(a).map(k=>`<div>${k} atoms<b style="color:${a[k]===b[k]?chemf5_T:chemf5_R}">${a[k]} → ${b[k]}</b></div>`).join('');
+  el('chemf5_vr').textContent=r.n;
+  for(let i=0;i<4;i++){el('chemf5_l'+i).style.display=i<all.length?'':'none';if(i<all.length){el('chemf5_n'+i).textContent=F[all[i]][0];el('chemf5_v'+i).textContent=coef[i]}}
+  el('chemf5_msg').textContent=!ok?'Not balanced yet: fix the red counts.':g>1?'Atoms match, but divide every coefficient by '+g+'.':'Balanced!';};
+ el('chemf5_r').oninput=()=>{C.forEach(c=>c.value=1);chemf5_sim()};C.forEach(c=>c.oninput=chemf5_sim);chemf5_sim()}
+</script>
+</body>
+</html>
