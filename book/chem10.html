@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Chemistry 12, Chapter 10: Oxidation and reduction</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=STIX+Two+Text:ital,wght@0,500;1,500&family=Bangers&display=swap">
+<link rel="stylesheet" href="book.css">
+<style>
+/* this chapter only (shared look: book.css) */
+.chem10eq{display:block;text-align:center;font-weight:800;font-size:15.5px;margin:6px 0;line-height:1.6}
+.board .chem10eq{color:#fff;font-size:15.5px}
+.board p{margin-top:6px}
+.tbl td{font-size:13.5px}
+.mapc em{white-space:nowrap}
+.sm{font-size:14.5px}
+</style>
+</head>
+<body>
+<div id="book">
+
+<!-- 1 -->
+<section class="pg" data-t="Cover">
+ <div class="cm cover">
+  <span class="six">10</span>
+  <span class="ep">CHEMISTRY 12 · CHAPTER 10</span>
+  <h1>Oxidation and<br>reduction</h1>
+  <p style="color:#1d2433;font-weight:700">Rust, bleach and photosynthesis</p>
+  <svg class="fig" viewBox="0 0 360 170" id="c10cover"></svg>
+ </div>
+ <div class="quote">A shiny bike chain turns orange after one wet Vancouver winter. Nothing was painted on it. So where did the orange stuff come from?<small>You will answer this on page 8.</small></div>
+ <div class="cast">
+  <div><svg viewBox="0 0 80 80" data-who="j" data-mood="happy"></svg><span><b>Jun</b><br>Grade 12. Thinks “oxidation” just means “oxygen”.</span></div>
+  <div><svg viewBox="0 0 80 80" data-who="d" data-mood="point"></svg><span><b>Professor Delta</b><br>A cat shaped like Δ, the sign for “change”.</span></div>
+ </div>
+ <div class="mapc">
+  <div><b>01</b>Oxidation numbers<em style="margin-left:auto;color:var(--dim);font-style:normal">p. 3</em></div>
+  <div><b>02</b>Half-reactions<em style="margin-left:auto;color:var(--dim);font-style:normal">p. 9</em></div>
+  <div><b>03</b>Balancing redox<em style="margin-left:auto;color:var(--dim);font-style:normal">p. 14</em></div>
+  <div><b style="color:var(--teal)">✎</b>Together: one whole equation<em style="margin-left:auto;color:var(--dim);font-style:normal">p. 20</em></div>
+  <div><b style="color:var(--coral)">✦</b>Explore: a mine and a leaf<em style="margin-left:auto;color:var(--dim);font-style:normal">p. 21</em></div>
+  <div><b style="color:var(--blue)">⚙</b>Tech tool: will it react?<em style="margin-left:auto;color:var(--dim);font-style:normal">p. 22</em></div>
+  <div><b style="color:var(--violet)">✔</b>Review and boss battle<em style="margin-left:auto;color:var(--dim);font-style:normal">p. 23</em></div>
+ </div>
+ <div class="hint">Swipe left or tap Next to turn the page →</div>
+</section>
+
+<!-- 2 -->
+<section class="pg" data-t="Get ready">
+ <div class="cm">
+  <span class="nar">Monday, chemistry lab</span>
+  <div class="say j" data-mood="happy"><div>Last chapters were about protons moving. What moves now?</div></div>
+  <div class="say d" data-mood="point"><div><b>Electrons.</b> Six warm-ups first. Tap to check.</div></div>
+ </div>
+ <div class="ready"><div class="from">Foundations · <a href="chemf3.html#p6">Charges from the table</a></div><h4>1 &nbsp;What ions do Mg, Al and Cl usually form?</h4><div class="part"><button class="reveal" data-a="Mg²⁺, Al³⁺ and Cl⁻. Metals lose electrons; chlorine gains one.">Show answer</button></div></div>
+ <div class="ready"><div class="from">Foundations · <a href="chemf3.html#p10">The covalent bond</a></div><h4>2 &nbsp;In a covalent bond, what do the two atoms do with a pair of electrons?</h4><div class="part"><button class="reveal" data-a="They share it. The share is not always equal: oxygen pulls harder than hydrogen.">Show answer</button></div></div>
+ <div class="ready"><div class="from">Foundations · <a href="chemf5.html#p7">Balancing equations</a></div><h4>3 &nbsp;Balance: Al + O₂ → Al₂O₃</h4><div class="part"><button class="reveal" data-a="4Al + 3O₂ → 2Al₂O₃. Check: 4 Al and 6 O on each side.">Show answer</button></div></div>
+ <div class="ready"><div class="from">Foundations · <a href="chemf5.html#p16">Activity series</a></div><h4>4 &nbsp;A zinc strip sits in copper(II) sulfate. What happens?</h4><div class="part"><button class="reveal" data-a="Zinc is more active than copper, so zinc dissolves and copper metal appears.">Show answer</button></div></div>
+ <div class="ready"><div class="from">Chapter 6 · <a href="chem6.html#p6">Net ionic equations</a></div><h4>5 &nbsp;What is a spectator ion?</h4><div class="part"><button class="reveal" data-a="An ion that is the same before and after. It is left out of the net ionic equation.">Show answer</button></div></div>
+ <div class="ready"><div class="from">Chapter 7 · <a href="chem7.html#p4">Proton givers and takers</a></div><h4>6 &nbsp;An acid gives away H⁺. What does a base do?</h4><div class="part"><button class="reveal" data-a="It accepts H⁺. Keep this give-and-take picture: today the thing passed is an electron.">Show answer</button></div></div>
+</section>
+
+<!-- 3 -->
+<section class="pg" data-t="01 Oxidation numbers" data-ep="1">
+ <div class="strip"><div class="n">01</div><div><small>Episode 1 <span class="stars" data-ep="1"></span></small><h1>Oxidation numbers</h1></div></div>
+ <div class="goal"><b>Learning<br>goal</b><div>Give every atom an oxidation number, and use it to spot a redox reaction.</div></div>
+ <p class="lead">Rusting, burning, breathing, bleaching and batteries are one family of reactions. In all of them, electrons change owners.</p>
+ <div class="cm">
+  <span class="nar">A rainy morning in East Vancouver (a made-up bike)</span>
+  <svg class="fig" viewBox="0 0 360 170" id="c10bike"></svg>
+  <div class="say j" data-mood="sad"><div>My chain is orange! The rain painted it.</div></div>
+  <div class="say d" data-mood="point"><div>Rain has no paint. The iron itself changed, helped by water and the oxygen in air.</div></div>
+  <div class="say j" data-mood="think"><div>So the iron is still in there, just… different?</div></div>
+  <div class="say d" data-mood="happy"><div>Yes. Each iron atom gave some electrons away. We need a way to keep count.</div></div>
+ </div>
+ <div class="think">
+  <div class="tag">Think first</div>
+  <div class="q"><b>1</b><div>A neutral Fe atom becomes an Fe³⁺ ion. Did it gain or lose electrons, and how many? <button class="reveal" data-a="It lost 3 electrons. Losing negative charge leaves a positive ion.">Answer</button></div></div>
+  <div class="q"><b>2</b><div>Those electrons cannot just vanish. Where can they go? <button class="reveal" data-a="To another atom. Here, to oxygen.">Answer</button></div></div>
+ </div>
+</section>
+
+<!-- 4 -->
+<section class="pg" data-t="01 Oxidation and reduction" data-ep="1">
+ <p>Burn a magnesium ribbon and it shines white. Each Mg atom hands <b>two electrons</b> to an oxygen atom.</p>
+ <div class="cm">
+  <svg class="fig" viewBox="0 0 360 160" id="c10mg"></svg>
+  <div class="cap">2Mg + O₂ → 2MgO, one Mg and one O shown</div>
+ </div>
+ <div class="board"><h4>Redox</h4>
+  <p><b>Oxidation</b> = <b>loss</b> of electrons.<br><b>Reduction</b> = <b>gain</b> of electrons.</p>
+  <span class="chem10eq">Mg → Mg²⁺ + 2e⁻ &nbsp;(oxidation)<br>O + 2e⁻ → O²⁻ &nbsp;(reduction)</span>
+  <p>They always happen together, so we say <b>redox</b>. Memory aid: <b>OIL RIG</b> = Oxidation Is Loss, Reduction Is Gain (of electrons).</p>
+ </div>
+ <div class="cm">
+  <div class="say j" data-mood="confused"><div>“Reduction” but it <b>gains</b> something? That sounds backwards.</div></div>
+  <div class="say d" data-mood="point"><div>The <b>charge number</b> is reduced. Cu²⁺ gains 2e⁻ and goes from +2 down to 0.</div></div>
+ </div>
+ <div class="side"><b>History</b><span>“Oxidation” first meant joining with oxygen. Today it means losing electrons, with or without oxygen.</span></div>
+</section>
+
+<!-- 5 -->
+<section class="pg" data-t="01 The rules" data-ep="1">
+ <p>In CO₂ nothing is a full ion, because the atoms share electrons. So chemists keep count with a bookkeeping number.</p>
+ <div class="box"><h4>Oxidation number</h4><div>
+  <p class="sm">The charge an atom <b>would have</b> if every shared pair went completely to the atom that pulls harder. It is written sign first: +2, −1.</p>
+ </div></div>
+ <table class="tbl">
+  <tr><th>Use the first rule that fits</th><th>Number</th></tr>
+  <tr><td>1. An element on its own (Fe, O₂, Cl₂)</td><td><b>0</b></td></tr>
+  <tr><td>2. A one-atom ion (Fe³⁺, S²⁻)</td><td><b>its charge</b></td></tr>
+  <tr><td>3. F in a compound</td><td><b>−1</b></td></tr>
+  <tr><td>4. Group 1 metal; group 2 metal</td><td><b>+1; +2</b></td></tr>
+  <tr><td>5. H (but −1 in metal hydrides, NaH)</td><td><b>+1</b></td></tr>
+  <tr><td>6. O (but −1 in peroxides, H₂O₂)</td><td><b>−2</b></td></tr>
+  <tr><td>7. Cl, Br, I with no O or F around</td><td><b>−1</b></td></tr>
+ </table>
+ <div class="board"><h4>The sum rule</h4>
+  <p>The oxidation numbers add up to <b>0</b> in a compound, and to the <b>charge</b> in an ion.</p>
+ </div>
+ <div class="cm">
+  <svg class="fig" viewBox="0 0 360 150" id="c10line"></svg>
+  <div class="cap">One element, many numbers: nitrogen. Up the line is oxidation, down is reduction</div>
+ </div>
+</section>
+
+<!-- 6 -->
+<section class="pg" data-t="01 How we know" data-ep="1">
+ <h2 class="sec">How we know electrons move</h2>
+ <p class="sm">Put a zinc strip in blue copper(II) sulfate and wait.</p>
+ <div class="cm">
+  <svg class="fig" viewBox="0 0 360 190" id="c10znexp"></svg>
+  <div class="cap">The blue fades, brown copper coats the zinc, and the strip gets thinner</div>
+ </div>
+ <p class="sm">The blue colour is Cu²⁺, so Cu²⁺ is leaving the water. Brown copper metal is neutral, so each Cu²⁺ must have picked up 2 electrons. The only supplier is zinc, which goes into the water as Zn²⁺.</p>
+ <span class="chem10eq">Zn(s) + Cu²⁺(aq) → Zn²⁺(aq) + Cu(s)</span>
+ <p class="sm">SO₄²⁻ is a spectator. In <a href="chem11.html#p4">chapter 11</a> the two metals are put in separate beakers, joined by a wire, and the electrons can be measured as a current.</p>
+ <h2 class="sec">Why the rules work</h2>
+ <div class="cm">
+  <svg class="fig" viewBox="0 0 360 170" id="c10water"></svg>
+  <div class="cap">Water. Oxygen pulls harder, so on paper it gets both pairs</div>
+ </div>
+ <p class="sm">A neutral O atom has 6 outer electrons. Given both shared pairs it counts 8: two extra, so −2. Each H has lost its one electron: +1. Sum: −2 + 1 + 1 = 0, because no electron is made or lost.</p>
+</section>
+
+<!-- 7 -->
+<section class="pg" data-t="01 Examples 1–3" data-ep="1">
+ <div class="ex"><h4><span>Example 1</span>Find the oxidation number of Mn in MnO₄⁻</h4>
+  <div class="sol"><b>Solution</b><br>Each O is −2: four give −8.<span class="why">Rule 6.</span>
+  Let Mn be x: x + (−8) = −1<span class="why">The sum equals the ion's charge.</span>
+  <div class="ans">Mn is +7</div></div></div>
+ <div class="ex"><h4><span>Example 2</span>Find S in H₂SO₄ and Cr in Cr₂O₇²⁻</h4>
+  <div class="sol"><b>Solution</b><br>H₂SO₄: 2(+1) + x + 4(−2) = 0, so x = +6.<span class="why">Neutral compound: sum 0.</span>
+  Cr₂O₇²⁻: 2x + 7(−2) = −2, so 2x = +12.<span class="why">Two Cr atoms share the total.</span>
+  <div class="ans">S is +6; each Cr is +6</div></div></div>
+ <div class="ex"><h4><span>Example 3</span>Who is oxidized in CH₄ + 2O₂ → CO₂ + 2H₂O?</h4>
+  <div class="sol"><b>Solution</b><br>C: −4 in CH₄, +4 in CO₂.<span class="why">Went up 8: carbon is oxidized.</span>
+  O: 0 in O₂, −2 in CO₂ and H₂O.<span class="why">Went down: oxygen is reduced.</span>
+  H stays +1.<br>Check: 1 C loses 8; 4 O gain 2 each = 8.<span class="why">Electrons lost = electrons gained.</span>
+  <div class="ans">C is oxidized, O is reduced: burning gas is redox</div></div></div>
+</section>
+
+<!-- 8 -->
+<section class="pg" data-t="01 Practice and mistakes" data-ep="1">
+ <div class="prob"><h4>Problem set 1</h4>
+  <div class="parts">
+   <div class="part">(1) N in NH₃ and in NO₃⁻ <button class="reveal" data-a="NH₃: x + 3(+1) = 0, so −3. NO₃⁻: x + 3(−2) = −1, so +5.">Answer</button></div>
+   <div class="part">(2) S in SO₃²⁻ <button class="reveal" data-a="x + 3(−2) = −2, so +4.">Answer</button></div>
+   <div class="part">(3) O in H₂O₂ and H in NaH <button class="reveal" data-a="O is −1 (peroxide). H is −1 (metal hydride; Na is +1).">Answer</button></div>
+   <div class="part">(4) In 2Na + Cl₂ → 2NaCl, what is oxidized? <button class="reveal" data-a="Na is oxidized: 0 → +1. Chlorine is reduced: 0 → −1.">Answer</button></div>
+   <div class="part">(5) Is HCl + NaOH → NaCl + H₂O redox? <button class="reveal" data-a="No. H stays +1, O −2, Na +1, Cl −1. Nothing changes: it is a proton transfer.">Answer</button></div>
+  </div>
+ </div>
+ <div class="cm">
+  <div class="say j" data-mood="happy"><div>Cr₂O₇²⁻: two Cr make +12, so Cr is +12!</div></div>
+  <div class="say d shout" data-mood="wow"><div><span class="sfx">Share it!</span> The number is per atom.</div></div>
+ </div>
+ <div class="warn"><h4>Common mistake: the total instead of per atom</h4>
+  <p class="sm"><span class="no">Cr in Cr₂O₇²⁻ is +12.</span><br>+12 belongs to two atoms together. Each Cr is <b>+6</b>.</p>
+ </div>
+ <div class="further"><div class="tag">Think further</div>
+  <p>The cover question: what is the orange stuff, and what happened to the iron? (Rust is mostly hydrated Fe₂O₃.)</p>
+  <div class="part"><button class="reveal" data-a="It is made from the chain's own iron plus oxygen and water. Fe went from 0 to +3 (oxidized); O in O₂ went from 0 to −2 (reduced). Chapter 11 (page 18) shows how to protect the chain.">Show idea</button></div>
+ </div>
+</section>
+
+<!-- 9 -->
+<section class="pg" data-t="02 Half-reactions" data-ep="2">
+ <div class="strip"><div class="n">02</div><div><small>Episode 2 <span class="stars" data-ep="2"></span></small><h1>Half-reactions</h1></div></div>
+ <div class="goal"><b>Learning<br>goal</b><div>Split a redox reaction into two half-reactions, name the agents, and predict whether it happens.</div></div>
+ <div class="cm">
+  <span class="nar">Science club demo, a copper wire in a clear liquid</span>
+  <svg class="fig" viewBox="0 0 360 170" id="c10tree"></svg>
+  <div class="say j" data-mood="wow"><div>The wire is growing silver fur! And the water is turning blue!</div></div>
+  <div class="say d" data-mood="point"><div>Two things at once. Copper gives electrons, silver ions catch them. Let us write each story alone.</div></div>
+ </div>
+ <div class="think">
+  <div class="tag">Think first</div>
+  <div class="q"><b>1</b><div>Blue water means Cu²⁺. How many electrons did each Cu atom give? <button class="reveal" data-a="Two: Cu → Cu²⁺ + 2e⁻.">Answer</button></div></div>
+  <div class="q"><b>2</b><div>Each Ag⁺ takes only one. How many Ag⁺ can one Cu atom serve? <button class="reveal" data-a="Two.">Answer</button></div></div>
+ </div>
+</section>
+
+<!-- 10 -->
+<section class="pg" data-t="02 Agents and adding halves" data-ep="2">
+ <p>A <b>half-reaction</b> shows only the oxidation or only the reduction, with the electrons written in.</p>
+ <div class="cm">
+  <svg class="fig" viewBox="0 0 360 190" id="c10agents"></svg>
+  <div class="cap">Electrons go from copper to the two silver ions</div>
+ </div>
+ <div class="board"><h4>Adding the halves</h4>
+  <span class="chem10eq">Cu → Cu²⁺ + 2e⁻<br>2Ag⁺ + 2e⁻ → 2Ag<br>Cu + 2Ag⁺ → Cu²⁺ + 2Ag</span>
+  <p>Multiply until both halves have the <b>same number of electrons</b>. Then add. Electrons cancel.</p>
+  <p><small>Check charge too: left 2(+1) = +2, right +2.</small></p>
+ </div>
+ <div class="box"><h4>The two agents</h4><div>
+  <p class="sm">The <b>oxidizing agent</b> takes electrons, so it is itself <b>reduced</b> (Ag⁺).<br>The <b>reducing agent</b> gives electrons, so it is itself <b>oxidized</b> (Cu).</p>
+ </div></div>
+ <div class="side tip"><b>Think</b><span>A travel agent does not travel; it makes <i>you</i> travel. An oxidizing agent makes the <i>other</i> one get oxidized.</span></div>
+</section>
+
+<!-- 11 -->
+<section class="pg" data-t="02 Who takes from whom?" data-ep="2">
+ <h2 class="sec">How we know: strips and solutions</h2>
+ <p class="sm">Dip each metal in each solution and watch for a new solid.</p>
+ <table class="tbl">
+  <tr><th>metal ↓ &nbsp; ion →</th><th>Zn²⁺</th><th>Cu²⁺</th><th>Ag⁺</th></tr>
+  <tr><td><b>Zn</b></td><td>–</td><td>reacts</td><td>reacts</td></tr>
+  <tr><td><b>Cu</b></td><td>no</td><td>–</td><td>reacts</td></tr>
+  <tr><td><b>Ag</b></td><td>no</td><td>no</td><td>–</td></tr>
+ </table>
+ <p class="sm">So Ag⁺ is the best electron taker (strongest oxidizing agent) and Zn the best giver (strongest reducing agent). Many such tests give a ranked list.</p>
+ <div class="cm">
+  <svg class="fig" viewBox="0 0 360 390" id="c10ladder"></svg>
+  <div class="cap">A short table of reduction half-reactions (from your data booklet's longer one)</div>
+ </div>
+ <div class="board"><h4>The table rule</h4>
+  <p>A reaction happens by itself (is <b>spontaneous</b>) when the <b>oxidizing agent</b> (left side) sits <b>higher</b> than the <b>reducing agent</b> (right side).</p>
+  <p><small>The table says <i>whether</i>, not how fast.</small></p>
+ </div>
+</section>
+
+<!-- 12 -->
+<section class="pg" data-t="02 Examples 4–6" data-ep="2">
+ <div class="ex"><h4><span>Example 4</span>Split Mg + 2H⁺ → Mg²⁺ + H₂ and name the agents</h4>
+  <div class="sol"><b>Solution</b><br><b>Mg → Mg²⁺ + 2e⁻</b><span class="why">Mg loses electrons: oxidation. Mg is the reducing agent.</span>
+  <b>2H⁺ + 2e⁻ → H₂</b><span class="why">H⁺ gains: reduction. H⁺ is the oxidizing agent.</span>
+  <div class="ans">reducing agent Mg, oxidizing agent H⁺</div></div></div>
+ <div class="ex"><h4><span>Example 5</span>Build the equation for Al with Cu²⁺</h4>
+  <div class="sol"><b>Solution</b><br>Al → Al³⁺ + 3e⁻ &nbsp;(× 2)<br>Cu²⁺ + 2e⁻ → Cu &nbsp;(× 3)<span class="why">The smallest number both 3 and 2 go into is 6.</span>
+  <b>2Al + 3Cu²⁺ → 2Al³⁺ + 3Cu</b><span class="why">Charge: 3(+2) = +6 and 2(+3) = +6.</span>
+  <div class="ans">2Al + 3Cu²⁺ → 2Al³⁺ + 3Cu</div></div></div>
+ <div class="ex"><h4><span>Example 6</span>Will a zinc spoon react in Ag⁺ solution? Will copper react in Zn²⁺?</h4>
+  <div class="sol"><b>Solution</b><br>Ag⁺ (taker) is high, Zn (giver) is low in the table.<span class="why">Taker above giver: yes.</span>
+  <b>Zn + 2Ag⁺ → Zn²⁺ + 2Ag</b><br>Zn²⁺ is <b>below</b> Cu.<span class="why">Taker under giver: no reaction.</span>
+  <div class="ans">zinc: yes; copper in Zn²⁺: no</div></div></div>
+</section>
+
+<!-- 13 -->
+<section class="pg" data-t="02 Practice and mistakes" data-ep="2">
+ <div class="prob"><h4>Problem set 2 <small>(table on page 11)</small></h4>
+  <div class="parts">
+   <div class="part">(1) Write both halves of Fe + Cu²⁺ → Fe²⁺ + Cu <button class="reveal" data-a="Oxidation: Fe → Fe²⁺ + 2e⁻. Reduction: Cu²⁺ + 2e⁻ → Cu.">Answer</button></div>
+   <div class="part">(2) In Cl₂ + 2I⁻ → 2Cl⁻ + I₂, name the oxidizing agent <button class="reveal" data-a="Cl₂: it takes electrons from I⁻ and is reduced to Cl⁻.">Answer</button></div>
+   <div class="part">(3) Balance Al + Ag⁺ → Al³⁺ + Ag <button class="reveal" data-a="Al + 3Ag⁺ → Al³⁺ + 3Ag. Charge +3 on both sides.">Answer</button></div>
+   <div class="part">(4) Does Pb react with Cu²⁺? Does Cu react with Fe²⁺? <button class="reveal" data-a="Pb: yes (Cu²⁺ is above Pb). Cu with Fe²⁺: no (Fe²⁺ is below Cu).">Answer</button></div>
+   <div class="part">(5) Strongest reducing agent: Zn, Cu or Mg? <button class="reveal" data-a="Mg, the lowest of the three on the right side.">Answer</button></div>
+  </div>
+ </div>
+ <div class="cm">
+  <div class="say j" data-mood="proud"><div>Al + Cu²⁺ → Al³⁺ + Cu. One of each. Balanced!</div></div>
+  <div class="say d shout" data-mood="sad"><div><span class="sfx">Zap!</span> Count the charge.</div></div>
+ </div>
+ <div class="warn"><h4>Common mistake: atoms balanced, charge not</h4>
+  <p class="sm"><span class="no">Al + Cu²⁺ → Al³⁺ + Cu</span><br>Charge is +2 on the left and +3 on the right: Al gives 3 electrons but Cu²⁺ takes only 2. Correct: 2Al + 3Cu²⁺ → 2Al³⁺ + 3Cu.</p>
+ </div>
+ <div class="further"><div class="tag">Think further</div>
+  <p>Acid–base (<a href="chem7.html#p9">chapter 7</a>) has a ranked table too. What is the matching idea here?</p>
+  <div class="part"><button class="reveal" data-a="A strong acid has a weak conjugate base. Here a strong oxidizing agent (Ag⁺) turns into a weak reducing agent (Ag), and a strong reducing agent (Mg) into a weak oxidizing agent (Mg²⁺).">Show idea</button></div>
+ </div>
+</section>
+
+<!-- 14 -->
+<section class="pg" data-t="03 Balancing redox" data-ep="3">
+ <div class="strip"><div class="n">03</div><div><small>Episode 3 <span class="stars" data-ep="3"></span></small><h1>Balancing redox</h1></div></div>
+ <div class="goal"><b>Learning<br>goal</b><div>Balance redox equations in acid and in base, and use one to find a concentration.</div></div>
+ <div class="cm">
+  <span class="nar">The lab bench: one purple flask, one burette</span>
+  <svg class="fig" viewBox="0 0 360 160" id="c10purple"></svg>
+  <div class="say j" data-mood="wow"><div>The purple just disappeared! MnO₄⁻ + Fe²⁺ → Mn²⁺ + Fe³⁺. I will balance it by guessing.</div></div>
+  <div class="say d" data-mood="think"><div>Guess all afternoon if you like. Where do the four oxygen atoms go?</div></div>
+  <div class="say j" data-mood="confused"><div>…Nowhere. There is no O on the right.</div></div>
+ </div>
+ <div class="think">
+  <div class="tag">Think first</div>
+  <div class="q"><b>1</b><div>The reaction is in acidic water. Which particles are around to catch oxygen atoms? <button class="reveal" data-a="H⁺ (and water itself). O leaves as H₂O.">Answer</button></div></div>
+  <div class="q"><b>2</b><div>Mn goes from +7 to +2. How many electrons does it gain? <button class="reveal" data-a="Five. Each Fe²⁺ gives only one, so five Fe²⁺ are needed.">Answer</button></div></div>
+ </div>
+</section>
+
+<!-- 15 -->
+<section class="pg" data-t="03 The half-reaction method" data-ep="3">
+ <div class="board"><h4>Half-reaction method (acid)</h4>
+  <p>❶ Split into two halves.<br>❷ Balance atoms other than O and H.<br>❸ Balance O with <b>H₂O</b>.<br>❹ Balance H with <b>H⁺</b>.<br>❺ Balance charge with <b>e⁻</b>.<br>❻ Multiply so the electrons match.<br>❼ Add, cancel, and <b>check atoms and charge</b>.</p>
+ </div>
+ <div class="ex"><h4><span>Worked</span>MnO₄⁻ + Fe²⁺ → Mn²⁺ + Fe³⁺ (acid)</h4>
+  <div class="sol"><b>Manganese half</b><br>MnO₄⁻ → Mn²⁺<br>MnO₄⁻ → Mn²⁺ + 4H₂O<span class="why">❸ four O.</span>
+  MnO₄⁻ + 8H⁺ → Mn²⁺ + 4H₂O<span class="why">❹ eight H.</span>
+  <b>MnO₄⁻ + 8H⁺ + 5e⁻ → Mn²⁺ + 4H₂O</b><span class="why">❺ left −1 + 8 = +7, right +2: add 5e⁻ to the left.</span>
+  <b>Iron half</b><br><b>Fe²⁺ → Fe³⁺ + e⁻</b><br><b>Join</b><span class="why">❻ iron half × 5.</span>
+  <div class="ans">MnO₄⁻ + 8H⁺ + 5Fe²⁺ → Mn²⁺ + 4H₂O + 5Fe³⁺</div>
+  <span class="why">❼ Mn 1, O 4, H 8, Fe 5 on each side. Charge: −1 + 8 + 10 = +17 and +2 + 15 = +17.</span></div></div>
+ <div class="cm">
+  <svg class="fig" viewBox="0 0 360 150" id="c10five"></svg>
+  <div class="cap">Why five: each Fe²⁺ can hand over only one electron</div>
+ </div>
+</section>
+
+<!-- 16 -->
+<section class="pg" data-t="03 Base, and another method" data-ep="3">
+ <p class="sm"><b>Why the method is allowed:</b> water, H⁺ and OH⁻ are really there in the solution, and electrons are only passed on. So atoms, charge and electrons must all balance.</p>
+ <div class="box"><h4>In basic solution</h4><div>
+  <p class="sm">Balance as if in acid. Then add one <b>OH⁻</b> to <b>both sides</b> for every H⁺. H⁺ + OH⁻ becomes H₂O. Cancel extra water.</p>
+ </div></div>
+ <div class="ex"><h4><span>Example 7</span>Cl₂ → Cl⁻ + ClO⁻ in base (how household bleach is made)</h4>
+  <div class="sol"><b>Solution</b><br>Cl₂ + 2e⁻ → 2Cl⁻<br>Cl₂ + 2H₂O → 2ClO⁻ + 4H⁺ + 2e⁻<br>Add: 2Cl₂ + 2H₂O → 2Cl⁻ + 2ClO⁻ + 4H⁺<br>Add 4OH⁻ to both sides, cancel 2H₂O, halve:<br>
+  <div class="ans">Cl₂ + 2OH⁻ → Cl⁻ + ClO⁻ + H₂O</div>
+  <span class="why">Chlorine is both oxidized (0 → +1) and reduced (0 → −1). This is called disproportionation. Charge −2 each side.</span></div></div>
+ <h2 class="sec">Oxidation number method</h2>
+ <p class="sm">Count how far the numbers move, then make “up” equal “down”.</p>
+ <div class="cm">
+  <svg class="fig" viewBox="0 0 360 160" id="c10onm"></svg>
+  <div class="cap">Iron(III) oxide and carbon monoxide, as in a blast furnace</div>
+ </div>
+</section>
+
+<!-- 17 -->
+<section class="pg" data-t="03 Examples 8–9" data-ep="3">
+ <div class="ex"><h4><span>Example 8</span>Cu + NO₃⁻ → Cu²⁺ + NO (acid)</h4>
+  <div class="sol"><b>Solution</b><br>Cu → Cu²⁺ + 2e⁻ &nbsp;(× 3)<br>NO₃⁻ + 4H⁺ + 3e⁻ → NO + 2H₂O &nbsp;(× 2)<span class="why">2 H₂O for the two extra O; charge −1 + 4 − 3 = 0.</span>
+  <div class="ans">3Cu + 2NO₃⁻ + 8H⁺ → 3Cu²⁺ + 2NO + 4H₂O</div>
+  <span class="why">O: 6 = 2 + 4. H: 8 = 8. Charge: −2 + 8 = +6 = 3(+2).</span></div></div>
+ <div class="ex"><h4><span>Example 9</span>MnO₄⁻ + SO₃²⁻ → MnO₂ + SO₄²⁻ (base)</h4>
+  <div class="sol"><b>Solution</b><br>MnO₄⁻ + 4H⁺ + 3e⁻ → MnO₂ + 2H₂O &nbsp;(× 2)<br>SO₃²⁻ + H₂O → SO₄²⁻ + 2H⁺ + 2e⁻ &nbsp;(× 3)<br>Add and cancel:<br>2MnO₄⁻ + 3SO₃²⁻ + 2H⁺ → 2MnO₂ + 3SO₄²⁻ + H₂O<br>Add 2OH⁻ to both sides; cancel 1 H₂O.<span class="why">Left: 2H₂O. Right: H₂O + 2OH⁻.</span>
+  <div class="ans">2MnO₄⁻ + 3SO₃²⁻ + H₂O → 2MnO₂ + 3SO₄²⁻ + 2OH⁻</div>
+  <span class="why">O: 8 + 9 + 1 = 18 = 4 + 12 + 2. Charge: −8 = −8.</span></div></div>
+</section>
+
+<!-- 18 -->
+<section class="pg" data-t="03 Redox titration" data-ep="3">
+ <p class="sm">A redox reaction can measure an unknown concentration, like an acid–base titration (<a href="chem9.html">chapter 9</a>). Purple MnO₄⁻ is its own indicator: the first pink that stays means all the Fe²⁺ is used.</p>
+ <div class="cm">
+  <svg class="fig" viewBox="0 0 360 230" id="c10tit"></svg>
+  <div class="cap">Made-up lab data for Example 10</div>
+ </div>
+ <div class="ex"><h4><span>Example 10</span>25.00 mL of Fe²⁺ solution needs 18.60 mL of 0.0200 M KMnO₄ (acid). Find [Fe²⁺]</h4>
+  <div class="sol"><b>Solution</b><br>n(MnO₄⁻) = 0.0200 × 0.01860 = 3.72 × 10⁻⁴ mol<span class="why">n = c × V, in litres.</span>
+  n(Fe²⁺) = 5 × 3.72 × 10⁻⁴ = 1.86 × 10⁻³ mol<span class="why">Ratio from page 15: 5 to 1.</span>
+  [Fe²⁺] = 1.86 × 10⁻³ ÷ 0.02500 = 0.0744 M
+  <div class="ans">[Fe²⁺] = 0.0744 M</div></div></div>
+ <div class="side tip"><b>Why acid?</b><span>MnO₄⁻ needs 8H⁺. Without enough acid you get brown MnO₂ instead, and the 5 to 1 ratio is wrong.</span></div>
+</section>
+
+<!-- 19 -->
+<section class="pg" data-t="03 Practice and mistakes" data-ep="3">
+ <div class="prob"><h4>Problem set 3</h4>
+  <div class="parts">
+   <div class="part">(1) Balance the half: H₂O₂ → O₂ (acid) <button class="reveal" data-a="H₂O₂ → O₂ + 2H⁺ + 2e⁻.">Answer</button></div>
+   <div class="part">(2) Balance the half: NO₃⁻ → NH₄⁺ (acid) <button class="reveal" data-a="NO₃⁻ + 10H⁺ + 8e⁻ → NH₄⁺ + 3H₂O. Charge +1 both sides.">Answer</button></div>
+   <div class="part">(3) Balance: Sn²⁺ + Fe³⁺ → Sn⁴⁺ + Fe²⁺ <button class="reveal" data-a="Sn²⁺ + 2Fe³⁺ → Sn⁴⁺ + 2Fe²⁺. Charge +8 both sides.">Answer</button></div>
+   <div class="part">(4) Balance: MnO₄⁻ + H₂O₂ → Mn²⁺ + O₂ (acid) <button class="reveal" data-a="2MnO₄⁻ + 5H₂O₂ + 6H⁺ → 2Mn²⁺ + 5O₂ + 8H₂O. Charge +4 both sides.">Answer</button></div>
+   <div class="part">(5) 10.00 mL of H₂O₂ needs 24.00 mL of 0.0150 M MnO₄⁻. Find [H₂O₂] (use part 4). <button class="reveal" data-a="n(MnO₄⁻) = 3.60 × 10⁻⁴ mol. × 5/2 = 9.00 × 10⁻⁴ mol H₂O₂. ÷ 0.01000 L = 0.0900 M.">Answer</button></div>
+  </div>
+ </div>
+ <div class="cm">
+  <div class="say j" data-mood="happy"><div>In a basic solution I just leave the H⁺ in. It balances!</div></div>
+  <div class="say d shout" data-mood="wow"><div><span class="sfx">Fizz!</span> Base has hardly any H⁺.</div></div>
+ </div>
+ <div class="warn"><h4>Common mistake: H⁺ left in a basic equation</h4>
+  <p class="sm"><span class="no">H⁺ in the final answer, in base.</span><br>Add OH⁻ to both sides, one per H⁺, and turn each H⁺ + OH⁻ into H₂O.</p>
+ </div>
+ <div class="further"><div class="tag">Think further</div>
+  <p>Why should the electrons never appear in the final equation?</p>
+  <div class="part"><button class="reveal" data-a="Every electron given by one particle is taken by another. A leftover e⁻ would mean electrons were piling up in the water, so a half was not multiplied correctly.">Show idea</button></div>
+ </div>
+</section>
+
+<!-- 20 -->
+<section class="pg" data-t="Together">
+ <div class="strip"><div class="n">✎</div><div><small>Put it all together</small><h1>One whole equation</h1></div></div>
+ <div class="cm">
+  <div class="say d" data-mood="happy"><div>Purple MnO₄⁻ meets colourless I⁻ in acid. Brown I₂ appears. Balance it with me.</div></div>
+  <svg class="fig" viewBox="0 0 360 130" id="c10mix"></svg>
+ </div>
+ <div class="together">
+  <div class="tag">Together</div>
+  <p>Tap a tile, then a box.</p>
+  <p style="margin-top:8px"><b>1</b> Mn goes from <span class="blank" data-k="+7"></span> to +2.</p>
+  <p><b>2</b> MnO₄⁻ + 8H⁺ + <span class="blank" data-k="5e⁻"></span> → Mn²⁺ + 4H₂O</p>
+  <p><b>3</b> 2I⁻ → I₂ + <span class="blank" data-k="2e⁻"></span></p>
+  <p><b>4</b> Match at <span class="blank" data-k="10"></span> electrons: first half × 2, second × 5.</p>
+  <p><b>5</b> 2MnO₄⁻ + <span class="blank" data-k="16H⁺"></span> + 10I⁻ → 2Mn²⁺ + 8H₂O + 5I₂</p>
+  <div class="picks"><button>16H⁺</button><button>2e⁻</button><button>8H⁺</button><button>+7</button><button>10</button><button>5e⁻</button><button>+4</button></div>
+  <p class="done">All correct. Charge: −2 + 16 − 10 = +4, and 2(+2) = +4.</p>
+ </div>
+ <div class="side"><b>Order</b><span>Split → atoms → O → H → electrons → multiply → add → check.</span></div>
+</section>
+
+<!-- 21 -->
+<section class="pg explore" data-t="Explore: a mine and a leaf">
+ <div class="strip"><div class="n">✦</div><div><small>Explore &amp; connect</small><h1>A mine and a leaf</h1></div></div>
+ <p class="sm">Britannia Mine, on Howe Sound beside the road to Whistler, produced copper until 1974. Its rock holds <b>pyrite</b>, FeS₂. When air and rain reach broken pyrite, a redox reaction starts that makes acid:</p>
+ <span class="chem10eq">2FeS₂ + 7O₂ + 2H₂O → 2Fe²⁺ + 4SO₄²⁻ + 4H⁺</span>
+ <div class="cm">
+  <svg class="fig" viewBox="0 0 360 150" id="c10mine"></svg>
+ </div>
+ <p class="sm">The acid carries dissolved metals. A treatment plant now adds lime before the water reaches the sea (<a href="chem6.html#p22">chapter 6</a>).</p>
+ <div class="think"><div class="tag">Think</div>
+  <div class="q"><b>1</b><div>In FeS₂, Fe is +2. What is each S, before and after? <button class="reveal" data-a="Before: −1 (2 + 2x = 0). After, in SO₄²⁻: +6. Sulfur is oxidized.">Answer</button></div></div>
+  <div class="q"><b>2</b><div>Check the electrons in the equation. <button class="reveal" data-a="4 S atoms lose 7 each = 28. 14 O atoms from O₂ gain 2 each = 28.">Answer</button></div></div>
+ </div>
+ <h2 class="sec">A leaf runs it backwards</h2>
+ <span class="chem10eq">6CO₂ + 6H₂O → C₆H₁₂O₆ + 6O₂</span>
+ <p class="sm">Carbon goes +4 → 0 (reduced). Oxygen in water goes −2 → 0 (oxidized). Light supplies the energy. Your cells run the reverse, and get that energy back.</p>
+ <div class="side tip"><b>Bleach</b><span>ClO⁻ is an oxidizing agent. It takes electrons from coloured molecules, and the changed molecules often no longer show colour. Never mix bleach with acids or other cleaners: toxic gas can form.</span></div>
+</section>
+
+<!-- 22 -->
+<section class="pg tool" data-t="Tech tool: will it react?">
+ <div class="strip"><div class="n">⚙</div><div><small>Tech tool</small><h1>Will it react?</h1></div></div>
+ <p style="font-size:15px">Choose a metal strip and an ion solution. Watch whether electrons move up the ladder, from giver to taker.</p>
+ <label>metal strip: <span id="c10mv"></span></label><input type="range" id="c10m" min="0" max="6" step="1" value="2">
+ <label>ion in solution: <span id="c10iv"></span></label><input type="range" id="c10i" min="0" max="6" step="1" value="5">
+ <svg class="fig" viewBox="0 0 360 250" id="c10tool"></svg>
+ <div class="read">
+  <div>reaction?<b id="c10yn"></b></div>
+  <div>electrons passed<b id="c10ne"></b></div>
+  <div style="grid-column:1/-1">net ionic equation<b id="c10net" style="font-size:16px"></b></div>
+  <div>reducing agent<b id="c10ra"></b></div>
+  <div>oxidizing agent<b id="c10oa"></b></div>
+ </div>
+ <div class="think"><div class="tag">Try</div>
+  <div class="q"><b>1</b><div>Which metal reacts with the most ions? <button class="reveal" data-a="Mg: it is the lowest giver, so all six other ions sit above it.">Answer</button></div></div>
+  <div class="q"><b>2</b><div>Al with Cu²⁺: why 6 electrons? <button class="reveal" data-a="Al gives 3 and Cu²⁺ takes 2. The smallest number both fit into is 6: 2Al + 3Cu²⁺.">Answer</button></div></div>
+ </div>
+ <p class="sm">Real aluminium has a thin oxide coat, so it may react slowly: the table says whether, not how fast.</p>
+</section>
+
+<!-- 23 -->
+<section class="pg review" data-t="Review: summary and Basic">
+ <div class="strip"><div class="n">✔</div><div><small>Chapter 10 · Oxidation and reduction</small><h1>Review</h1></div></div>
+ <div class="board"><h4>Delta's summary</h4>
+  <p>❶ Oxidation = loss of e⁻ (number goes up). Reduction = gain (number goes down).</p>
+  <p>❷ Oxidation numbers add to the charge.</p>
+  <p>❸ The oxidizing agent is reduced; the reducing agent is oxidized.</p>
+  <p>❹ Spontaneous: oxidizing agent above reducing agent in the table.</p>
+  <p>❺ Balance: atoms, O with H₂O, H with H⁺, charge with e⁻; add OH⁻ for base.</p>
+ </div>
+ <div class="sum"><h4>Three words to keep</h4><p class="sm"><span class="hl">OIL RIG</span>, <span class="hl">electrons lost = gained</span>, <span class="hl">check the charge</span>.</p></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>01 &nbsp;The oxidation number of S in SO₄²⁻ is…</h4>
+  <div class="mc">
+   <button data-w="Forgot the ion's charge: x − 8 = 0 gives +8. Here the sum is −2: x − 8 = −2. Rule: the numbers add to the charge.">+8</button>
+   <button data-r="x + 4(−2) = −2, so x = +6.">+6</button>
+   <button data-w="That is the charge of the whole ion, −2, not of sulfur. Check: −2 + 4(−2) = −10, not −2. Rule: solve for the unknown atom.">−2</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>02 &nbsp;Which is a redox reaction?</h4>
+  <div class="mc">
+   <button data-w="Ag is +1 and Cl −1 before and after: a precipitation, 0 electrons moved. Rule: redox needs a number to change.">Ag⁺ + Cl⁻ → AgCl</button>
+   <button data-r="Fe goes 0 → +2 and H goes +1 → 0.">Fe + 2H⁺ → Fe²⁺ + H₂</button>
+   <button data-w="H stays +1 and O stays −2: a neutralization. Rule: passing a proton is not passing an electron.">H⁺ + OH⁻ → H₂O</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>03 &nbsp;In Zn + Cu²⁺ → Zn²⁺ + Cu, what is oxidized?</h4>
+  <div class="mc">
+   <button data-r="Zn goes 0 → +2: it loses 2 electrons.">Zn</button>
+   <button data-w="Cu²⁺ goes +2 → 0: it gains 2e⁻, so it is reduced. Rule: oxidation is loss of electrons.">Cu²⁺</button>
+   <button data-w="Zn²⁺ is the product of oxidation, not the thing oxidized: it starts as Zn (0). Rule: name the reactant that loses e⁻.">Zn²⁺</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>04 &nbsp;Write both half-reactions for Mg + Cl₂ → MgCl₂.</h4>
+  <div class="part"><button class="reveal" data-a="Oxidation: Mg → Mg²⁺ + 2e⁻. Reduction: Cl₂ + 2e⁻ → 2Cl⁻.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>05 &nbsp;Name the oxidizing and reducing agents in 2Fe³⁺ + 2I⁻ → 2Fe²⁺ + I₂.</h4>
+  <div class="part"><button class="reveal" data-a="Fe³⁺ takes electrons (+3 → +2): oxidizing agent. I⁻ gives them (−1 → 0): reducing agent.">Show solution</button></div></div>
+</section>
+
+<!-- 24 -->
+<section class="pg review" data-t="Review: Standard 06–09">
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>06 &nbsp;Which mixture reacts by itself? (table, page 11)</h4>
+  <div class="mc">
+   <button data-w="Zn²⁺ is below Cu, so 0 electrons move: Cu cannot reduce it. Rule: the oxidizing agent must be higher than the reducing agent.">Cu + Zn²⁺</button>
+   <button data-w="Fe²⁺ is below Ag, so Ag (the giver) cannot reduce it: no solid forms. Rule: taker above giver.">Ag + Fe²⁺</button>
+   <button data-r="Cu²⁺ is above Fe, so Fe + Cu²⁺ → Fe²⁺ + Cu.">Fe + Cu²⁺</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>07 &nbsp;Balance in acid: Cr₂O₇²⁻ + I⁻ → Cr³⁺ + I₂</h4>
+  <div class="part"><button class="reveal" data-a="Cr₂O₇²⁻ + 14H⁺ + 6e⁻ → 2Cr³⁺ + 7H₂O, and 2I⁻ → I₂ + 2e⁻ (× 3). Sum: Cr₂O₇²⁻ + 14H⁺ + 6I⁻ → 2Cr³⁺ + 7H₂O + 3I₂. Charge +6 both sides.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>08 &nbsp;MnO₄⁻ + C₂O₄²⁻ → Mn²⁺ + CO₂ (acid). In the balanced equation with 2MnO₄⁻, the number of H⁺ is…</h4>
+  <div class="mc">
+   <button data-w="That is for one MnO₄⁻. With 2MnO₄⁻ there are 8 O to remove, needing 16 H⁺. Rule: multiply the whole half-reaction.">8</button>
+   <button data-r="2MnO₄⁻ + 16H⁺ + 5C₂O₄²⁻ → 2Mn²⁺ + 8H₂O + 10CO₂. Charge +4 both sides.">16</button>
+   <button data-w="10 is the number of electrons (also of CO₂). H⁺ is 16: 8 H₂O hold 16 H. Rule: balance H with H⁺, charge with e⁻.">10</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>09 &nbsp;20.00 mL of Fe²⁺ solution needs 15.00 mL of 0.0100 M K₂Cr₂O₇ (acid). Find [Fe²⁺].</h4>
+  <div class="part"><button class="reveal" data-a="Cr₂O₇²⁻ + 14H⁺ + 6Fe²⁺ → 2Cr³⁺ + 7H₂O + 6Fe³⁺. n = 0.0100 × 0.01500 = 1.50 × 10⁻⁴ mol; × 6 = 9.00 × 10⁻⁴ mol Fe²⁺; ÷ 0.02000 L = 0.0450 M.">Show solution</button></div></div>
+</section>
+
+<!-- 25 -->
+<section class="pg review boss" data-t="Boss battle and chapter clear">
+ <div class="strip"><div class="n">☠</div><div><small>Challenge 10–13</small><h1>Boss battle!</h1></div></div>
+ <div class="cm">
+  <svg class="fig" viewBox="0 0 360 140" id="c10boss"></svg>
+  <div class="say d" data-mood="point"><div>Meet the Rust Dragon. It eats electrons. Count every one.</div></div>
+ </div>
+ <div class="hp">BOSS HP <i></i></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>10 &nbsp;How many electrons are passed in 3Cu + 2NO₃⁻ + 8H⁺ → 3Cu²⁺ + 2NO + 4H₂O?</h4>
+  <div class="mc">
+   <button data-w="That is for one Cu atom: 2e⁻. There are 3 Cu: 3 × 2 = 6. Rule: count over the whole equation.">2</button>
+   <button data-r="3 Cu lose 2 each = 6; 2 N gain 3 each (+5 → +2) = 6.">6</button>
+   <button data-w="Added lost and gained: 6 + 6 = 12. They are the same 6 electrons. Rule: electrons lost = electrons gained.">12</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>11 &nbsp;Drain cleaner: balance in base Al + H₂O → Al(OH)₄⁻ + H₂</h4>
+  <div class="part"><button class="reveal" data-a="Al + 4OH⁻ → Al(OH)₄⁻ + 3e⁻ (× 2) and 2H₂O + 2e⁻ → H₂ + 2OH⁻ (× 3). Sum: 2Al + 2OH⁻ + 6H₂O → 2Al(OH)₄⁻ + 3H₂. O 8 = 8, H 14 = 14, charge −2 = −2.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>12 &nbsp;In Cl₂ + 2OH⁻ → Cl⁻ + ClO⁻ + H₂O, chlorine is…</h4>
+  <div class="mc">
+   <button data-w="Only half the story: one Cl goes 0 → +1, but the other goes 0 → −1. Rule: check every product that holds the element.">only oxidized</button>
+   <button data-w="One Cl goes 0 → −1 (reduced), but the other goes 0 → +1 in ClO⁻. Rule: check every product that holds the element.">only reduced</button>
+   <button data-r="One Cl atom goes to −1 and one to +1: disproportionation.">both oxidized and reduced</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>13 &nbsp;An old breath tester turns orange Cr₂O₇²⁻ green. Balance in acid: Cr₂O₇²⁻ + C₂H₅OH → Cr³⁺ + CH₃COOH</h4>
+  <div class="part"><button class="reveal" data-a="Cr₂O₇²⁻ + 14H⁺ + 6e⁻ → 2Cr³⁺ + 7H₂O (× 2). C₂H₅OH + H₂O → CH₃COOH + 4H⁺ + 4e⁻ (× 3). Sum: 2Cr₂O₇²⁻ + 3C₂H₅OH + 16H⁺ → 4Cr³⁺ + 3CH₃COOH + 11H₂O. O 17 = 17, H 34 = 34, charge +12 = +12.">Show solution</button></div></div>
+ <div class="cm clear">
+  <span class="sfx">Chapter clear!</span>
+  <div class="say j" data-mood="proud"><div>Nobody loses an electron alone. Someone always <b>catches</b> it.</div></div>
+  <div class="say d" data-mood="point"><div>Next, <a href="chem11.html">chapter 11</a>: make those electrons walk through a wire. That is a battery.</div></div>
+ </div>
+</section>
+
+</div>
+
+<nav id="bar"><button id="prev">‹</button><button id="cbtn">Contents</button><span id="pno"></span><button class="nx" id="next">Next ›</button></nav>
+<div id="toc"><div><h3>Contents</h3><div id="tocl"></div></div></div>
+<script src="book.js"></script>
+<script src="toon.js"></script>
+<script>
+toonFeedback.right=['j','happy'];
+
+/* ---- pictures ---- */
+const chem10_I='#1d2433',chem10_T='#16a39a',chem10_C='#ef5f6b',chem10_B='#2f7de1',chem10_V='#7a5cd6';
+const chem10_t=(x,y,s,o={})=>label(x,y,s,{s:o.s,w:o.w||700,c:o.c,a:o.a,halo:o.halo});
+const chem10_r=(x,y,w,h,f,rx=8)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${f}" stroke="${chem10_I}" stroke-width="2"/>`;
+const chem10_bg=(h,f='#f4f6f9')=>`<rect width="360" height="${h}" rx="12" fill="${f}"/>`;
+const chem10_dot=(x,y,r,f)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" stroke="${chem10_I}" stroke-width="1.5"/>`;
+/* open beaker with liquid */
+const chem10_bk=(x,y,w,h,f)=>`<path d="M${x+2} ${y+h*.25}H${x+w-2}V${y+h-8}q0 6-6 6H${x+8}q-6 0-6-6z" fill="${f}"/>`+stroke(`M${x-4} ${y}q4 0 4 6V${y+h-8}q0 8 8 8H${x+w-8}q8 0 8-8V${y}`,chem10_I,2.5);
+/* a particle: circle with its symbol */
+const chem10_p=(x,y,r,f,s,c=chem10_I,fs=12)=>chem10_dot(x,y,r,f)+chem10_t(x,y+fs*.36,s,{s:fs,c});
+/* curved electron arrow from (x1,y1) to (x2,y2) bending through control point */
+const chem10_ea=(x1,y1,cx,cy,x2,y2,c=chem10_V)=>{const a=Math.atan2(y2-cy,x2-cx),p=d=>`${(x2-9*Math.cos(a+d)).toFixed(1)} ${(y2-9*Math.sin(a+d)).toFixed(1)}`;return stroke(`M${x1} ${y1}Q${cx} ${cy} ${x2} ${y2}M${p(.5)}L${x2} ${y2}L${p(-.5)}`,c,2.5)};
+
+{let s=chem10_r(8,14,344,146,'#fff6d9',12);
+ s+=toonAt('d','point',16,78,1)+toonAt('j','wow',266,78,1);
+ s+=chem10_p(116,84,30,'#c9ced8','Zn',chem10_I,18)+chem10_p(244,84,30,'#f0b27a','Cu²⁺',chem10_I,16);
+ s+=chem10_ea(134,56,180,18,226,56)+chem10_p(180,37,11,'#ffd84d','e⁻')+chem10_t(180,70,'pass it on!',{s:11,w:900,c:chem10_V});
+ s+=chem10_t(116,134,'gives',{s:13})+chem10_t(244,134,'takes',{s:13});S('c10cover',s)}
+
+{let s=chem10_bg(170,'#dbe7f3');
+ for(let i=0;i<22;i++)s+=stroke(`M${14+i*16} ${10+(i%3)*9}l-5 14`,'#4f95d6',2);
+ const wh=x=>`<circle cx="${x}" cy="112" r="38" fill="none" stroke="${chem10_I}" stroke-width="5"/>`;
+ s+=wh(84)+wh(226)+stroke('M84 112L126 66h70l30 46M126 66l24 46H84M150 112l46-46M118 54h20M190 46h18l-12 20','#2f7de1',4);
+ s+=stroke('M84 100h66M84 124h66','#c8651b',6,'stroke-dasharray="5 3"')+chem10_dot(150,112,13,'#c8651b')+chem10_dot(84,112,8,'#c8651b');
+ s+=toonAt('j','sad',284,92,.85)+chem10_t(128,165,'orange chain: iron has been oxidized',{s:12});S('c10bike',s)}
+
+{let s=chem10_bg(160);
+ s+=chem10_p(60,70,24,'#c9ced8','Mg',chem10_I,16)+chem10_p(150,70,24,'#ffb3b9','O',chem10_I,16);
+ s+=chem10_ea(76,50,104,18,134,50)+chem10_t(105,24,'2e⁻',{s:14,c:chem10_V,halo:true});
+ s+=arrow(184,70,210,70,chem10_I,3)+chem10_p(252,70,20,'#c9ced8','Mg²⁺',chem10_I,13)+chem10_p(314,70,28,'#ffb3b9','O²⁻',chem10_I,15);
+ s+=chem10_t(60,116,'loses 2e⁻',{s:12,c:'#c0303c'})+chem10_t(60,133,'oxidized',{s:12,c:'#c0303c'})+chem10_t(150,116,'gains 2e⁻',{s:12,c:chem10_B})+chem10_t(150,133,'reduced',{s:12,c:chem10_B})+chem10_t(283,124,'ionic solid MgO',{s:12});S('c10mg',s)}
+
+{let s=chem10_bg(150);const X=n=>28+(n+3)*38;
+ s+=stroke(`M16 78H348`,'#5b6576',2);
+ for(let n=-3;n<=5;n++)s+=stroke(`M${X(n)} 72v12`,chem10_I,2)+chem10_t(X(n),100,n>0?'+'+n:n<0?'−'+(-n):'0',{s:13});
+ [[-3,'NH₃'],[0,'N₂'],[2,'NO'],[4,'NO₂'],[5,'NO₃⁻']].forEach(([n,f],i)=>s+=chem10_dot(X(n),78,7,chem10_V)+chem10_t(X(n),i===3?38:58,f,{s:13}));
+ s+=arrow(110,122,330,122,chem10_C,3)+chem10_t(220,140,'oxidation (loses e⁻)',{s:12,c:'#c0303c'})+arrow(250,18,40,18,chem10_B,3)+chem10_t(142,13,'reduction (gains e⁻)',{s:12,c:chem10_B});S('c10line',s)}
+
+{let s=chem10_bg(190);
+ const set=(x,liq,cu,name)=>{let q=chem10_bk(x,46,120,110,liq)+chem10_r(x+48,20,cu?20:24,112,'#c9ced8',2);
+  if(cu){q+=`<path d="M${x+44} 76q8-5 14 1t14-1v52q-6 9-14 4t-14 2z" fill="#b0602c" stroke="${chem10_I}" stroke-width="1.5"/>`}
+  return q+chem10_t(x+60,176,name,{s:12})};
+ s+=set(32,'#7cc0f0',false,'start: blue Cu²⁺')+set(208,'#dcebf7',true,'later: Cu on Zn');
+ s+=arrow(162,100,198,100,chem10_I,3)+chem10_t(108,16,'Zn strip',{s:12,a:'start'})+chem10_t(180,88,'time',{s:11});S('c10znexp',s)}
+
+{let s=chem10_bg(170);
+ s+=chem10_p(180,66,28,'#ffb3b9','O',chem10_I,18)+chem10_p(94,116,18,'#fff','H',chem10_I,14)+chem10_p(266,116,18,'#fff','H',chem10_I,14);
+ const pair=(x,y)=>chem10_dot(x-4,y-3,3.5,chem10_V)+chem10_dot(x+4,y+3,3.5,chem10_V);
+ s+=stroke('M112 106L154 82M248 106L206 82','#b9c0cd',2)+pair(139,91)+pair(221,91);
+ s+=arrow(126,82,146,69,chem10_C,2.5)+arrow(234,82,214,69,chem10_C,2.5);
+ s+=chem10_t(180,26,'O: −2',{s:14,c:'#c0303c'})+chem10_t(94,152,'H: +1',{s:14,c:chem10_B})+chem10_t(266,152,'H: +1',{s:14,c:chem10_B})+chem10_t(180,152,'shared pairs',{s:11,c:chem10_V});S('c10water',s)}
+
+{let s=chem10_bg(170,'#fff6d9')+chem10_bk(120,36,120,120,'#bfe0f5');
+ s+=stroke('M180 8v112','#b0602c',7);
+ [[180,70],[180,88],[180,106],[180,120]].forEach(([x,y],i)=>{for(const d of [-1,1])s+=stroke(`M${x+d*3} ${y}l${d*14} -7l${d*4} -8M${x+d*14} ${y-5}l${d*10} 4`,'#8b93a3',2.5)});
+ s+=toonAt('j','wow',26,92,.9)+toonAt('d','point',266,92,.9)+chem10_t(188,16,'Cu wire',{a:'start',s:12})+chem10_t(304,54,'silver',{s:13})+chem10_t(304,70,'crystals',{s:13})+stroke('M278 62L206 82','#5b6576',1.2);S('c10tree',s)}
+
+{let s=chem10_bg(190);
+ s+=chem10_p(64,92,30,'#f0b27a','Cu',chem10_I,17)+chem10_p(262,52,24,'#e3e7ee','Ag⁺',chem10_I,14)+chem10_p(262,132,24,'#e3e7ee','Ag⁺',chem10_I,14);
+ s+=chem10_ea(92,78,160,30,236,48)+chem10_ea(92,106,160,154,236,136);
+ s+=chem10_p(166,49,11,'#ffd84d','e⁻')+chem10_p(166,136,11,'#ffd84d','e⁻');
+ s+=chem10_t(64,142,'reducing agent',{s:12,c:'#c0303c'})+chem10_t(64,158,'oxidized',{s:12,c:'#c0303c'})+chem10_t(268,88,'oxidizing agent',{s:12,c:chem10_B})+chem10_t(268,103,'reduced',{s:12,c:chem10_B})+chem10_t(180,182,'one Cu pays for two Ag⁺',{s:12});S('c10agents',s)}
+
+{let s=chem10_bg(390);
+ const rows=[['Cl₂ + 2e⁻','2Cl⁻'],['Ag⁺ + e⁻','Ag'],['Fe³⁺ + e⁻','Fe²⁺'],['I₂ + 2e⁻','2I⁻'],['Cu²⁺ + 2e⁻','Cu'],['2H⁺ + 2e⁻','H₂'],['Pb²⁺ + 2e⁻','Pb'],['Fe²⁺ + 2e⁻','Fe'],['Zn²⁺ + 2e⁻','Zn'],['Al³⁺ + 3e⁻','Al'],['Mg²⁺ + 2e⁻','Mg']];
+ s+=chem10_t(112,22,'oxidizing agent',{s:12,c:chem10_B})+chem10_t(264,22,'reducing agent',{s:12,c:'#c0303c'});
+ rows.forEach(([a,b],i)=>{const y=32+i*30;s+=`<rect x="34" y="${y}" width="292" height="27" rx="7" fill="${i%2?'#fff':'#e6eaf3'}"/>`+chem10_t(178,y+19,a,{a:'end',s:14})+chem10_t(202,y+19,'→',{s:14})+chem10_t(228,y+19,b,{a:'start',s:14})});
+ const v=(x,y,n,c)=>chem10_t(x,y,n,{s:12,c}).replace('<text ',`<text transform="rotate(-90 ${x} ${y})" `);
+ s+=arrow(24,354,24,40,chem10_B,3)+v(15,196,'stronger oxidizing agent',chem10_B)+arrow(336,40,336,354,chem10_C,3)+v(352,196,'stronger reducing agent','#c0303c');
+ s+=chem10_t(180,379,'top left takes from bottom right',{s:12});S('c10ladder',s)}
+
+{let s=chem10_bg(160);
+ s+=chem10_r(160,6,10,66,'#fff',2)+`<rect x="162" y="22" width="6" height="48" fill="#7a2f8f"/>`+stroke('M165 72v14',chem10_I,2)+chem10_dot(165,94,3,'#7a2f8f');
+ s+=stroke('M150 96h30l-4 20 22 34q3 8-7 8h-52q-10 0-7-8l22-34z',chem10_I,2.5)+`<path d="M145 134h40l11 18q2 4-3 4h-56q-5 0-3-4z" fill="#f4e3c4"/>`;
+ s+=toonAt('j','wow',34,76,.9)+toonAt('d','think',272,76,.9)+chem10_t(180,24,'purple MnO₄⁻',{a:'start',s:12,c:'#7a2f8f'})+chem10_t(206,142,'Fe²⁺, acid',{a:'start',s:12});S('c10purple',s)}
+
+{let s=chem10_bg(150);
+ s+=chem10_p(280,70,30,'#d7a6e3','Mn',chem10_I,17);
+ [14,44,74,104,134].forEach((y,i)=>{s+=chem10_p(52,y,13,'#ffd9a0','Fe²⁺',chem10_I,10)+chem10_ea(68,y,150,y,248,52+i*9)+chem10_p(140,y+(52+i*9-y)*.2,8,'#ffd84d','e⁻',chem10_I,9)});
+ s+=chem10_t(280,116,'+7 → +2',{s:13})+chem10_t(280,134,'gains 5e⁻',{s:12,c:chem10_B});S('c10five',s)}
+
+{let s=chem10_bg(160);
+ s+=chem10_t(180,82,'Fe₂O₃ + 3CO → 2Fe + 3CO₂',{s:18,w:900});
+ s+=chem10_ea(72,62,146,14,228,62,chem10_B)+chem10_t(150,30,'Fe: +3 → 0',{s:13,c:chem10_B});
+ s+=chem10_ea(152,96,230,142,306,96,chem10_C)+chem10_t(228,136,'C: +2 → +4',{s:13,c:'#c0303c'});
+ s+=chem10_t(86,126,'down: 2 × 3 = 6',{s:12,c:chem10_B})+chem10_t(228,155,'up: 3 × 2 = 6',{s:12,c:'#c0303c'});S('c10onm',s)}
+
+{let s=chem10_bg(230);
+ s+=stroke('M52 14v200h64M52 40h42',chem10_I,3)+chem10_r(92,12,16,128,'#fff',3)+`<rect x="94" y="44" width="12" height="94" fill="#7a2f8f"/>`+stroke('M100 140v16',chem10_I,2.5)+chem10_dot(100,166,3,'#7a2f8f');
+ s+=stroke('M88 172h24l-3 12 18 26q2 6-6 6H79q-8 0-6-6l18-26z',chem10_I,2.5)+`<path d="M84 200h32l7 10q1 4-3 4H80q-4 0-3-4z" fill="#f6c6d4"/>`;
+ s+=stroke('M112 70L144 60','#5b6576',1.2)+chem10_t(148,56,'burette: 0.0200 M KMnO₄',{a:'start',s:12})+chem10_t(148,74,'used: 18.60 mL',{a:'start',s:12,c:'#7a2f8f'});
+ s+=stroke('M124 202L144 196','#5b6576',1.2)+chem10_t(148,190,'flask: 25.00 mL Fe²⁺ + acid',{a:'start',s:12})+chem10_t(148,208,'stop at first lasting pink',{a:'start',s:12,c:'#c0303c'});S('c10tit',s)}
+
+{let s=chem10_bg(130)+chem10_bk(40,22,70,90,'#b879c9')+chem10_bk(146,22,70,90,'#e8f1fd')+chem10_bk(282,22,70,90,'#c98a3e');
+ s+=chem10_t(128,74,'+',{s:22})+arrow(230,70,268,70,chem10_I,3)+chem10_t(75,126,'MnO₄⁻',{s:12})+chem10_t(181,126,'I⁻, acid',{s:12})+chem10_t(317,126,'I₂ forms',{s:12})+chem10_t(249,56,'redox',{s:11});S('c10mix',s)}
+
+{let s=chem10_bg(150,'#cfe8fb')+`<path d="M0 118L60 30l44 50 34-30 72 68z" fill="#8d97a8" stroke="${chem10_I}" stroke-width="2"/><path d="M0 118h360v32H0z" fill="#4f95d6"/>`;
+ s+=`<path d="M62 118V96q16-20 32 0v22z" fill="${chem10_I}"/>`+chem10_t(146,107,'pyrite',{s:12,c:'#fff'})+chem10_dot(112,102,5,'#e8c547')+chem10_dot(124,90,4,'#e8c547');
+ s+=chem10_t(196,24,'rain + O₂',{s:13})+arrow(170,30,100,78,chem10_B,2.5)+arrow(96,116,206,116,'#c8651b',3)+chem10_t(160,138,'acid + metals',{s:12,c:'#fff'});
+ s+=chem10_r(212,80,82,48,'#fff')+chem10_t(253,100,'treatment',{s:12})+chem10_t(253,117,'add lime',{s:12,c:'#0e7c75'})+arrow(298,108,338,108,'#fff',3)+chem10_t(318,138,'to sea',{s:12,c:'#fff'});S('c10mine',s)}
+
+{let s=chem10_bg(140,'#2b1d38');
+ s+=toonAt('d','point',14,56)+toonAt('j','wow',268,62,1);
+ s+=`<path d="M112 120q8-46 44-50l-4-30 20 18 16-18-2 30q40 2 44 30l18 4-22 14q-24 16-60 10z" fill="#c8651b" stroke="#fff" stroke-width="2"/>`;
+ s+=chem10_dot(166,72,6,'#fff')+chem10_dot(167,73,2.5,chem10_I)+chem10_dot(196,72,6,'#fff')+chem10_dot(197,73,2.5,chem10_I)+stroke('M168 98q20 14 40 0','#fff',3);
+ s+=chem10_t(180,24,'THE RUST DRAGON',{s:15,w:900,c:'#ffe48a'})+chem10_p(252,66,13,'#ffd84d','e⁻',chem10_I,13);S('c10boss',s)}
+
+/* ---- tech tool: metal strip + ion solution ---- */
+{const $=id=>document.getElementById(id);
+ /* index 0 = best electron giver (Mg) ... 6 = weakest (Ag); [metal, ion, charge, ion colour, metal colour] */
+ const L=[['Mg','Mg²⁺',2,'#eaf2fb','#c9ced8'],['Al','Al³⁺',3,'#eaf2fb','#d6dbe3'],['Zn','Zn²⁺',2,'#eaf2fb','#b9c0cd'],['Fe','Fe²⁺',2,'#d5ecd2','#8b93a3'],['Pb','Pb²⁺',2,'#eaf2fb','#6f7787'],['Cu','Cu²⁺',2,'#7cc0f0','#d88a4a'],['Ag','Ag⁺',1,'#eaf2fb','#eef0f4']];
+ const n=k=>k===1?'':k, gcd=(a,b)=>b?gcd(b,a%b):a;
+ const calc=()=>{const m=+$('c10m').value,i=+$('c10i').value,M=L[m],I=L[i],go=i>m,e=M[2]*I[2]/gcd(M[2],I[2]),a=e/M[2],b=e/I[2];
+  $('c10mv').textContent=M[0];$('c10iv').textContent=I[1];
+  $('c10yn').textContent=go?'yes':'no';$('c10ne').textContent=go?e:0;
+  $('c10net').textContent=go?`${n(a)}${M[0]} + ${n(b)}${I[1]} → ${n(a)}${M[1]} + ${n(b)}${I[0]}`:m===i?'same element: no net change':'no reaction';
+  $('c10ra').textContent=go?M[0]:'none';$('c10oa').textContent=go?I[1]:'none';
+  let s=chem10_bg(250);
+  /* beaker */
+  s+=chem10_bk(22,56,130,150,I[3])+chem10_r(72,24,30,150,M[4],3)+chem10_t(87,18,M[0]+' strip',{s:12});
+  if(go)s+=`<path d="M68 108q9-6 18 1t20-1v58q-8 9-18 4t-20 2z" fill="${I[4]}" stroke="${chem10_I}" stroke-width="1.5"/>`+chem10_t(87,222,I[0]+' coats the strip',{s:12});
+  else s+=chem10_t(87,222,'nothing new forms',{s:12});
+  s+=chem10_t(45,194,I[1],{s:13})+chem10_t(130,194,I[1],{s:13});
+  if(go)s+=chem10_t(128,100,M[1],{s:13,c:'#c0303c',halo:true});
+  /* ladder of electron takers: weakest giver on top */
+  s+=chem10_t(264,18,'table (page 11)',{s:11});
+  for(let k=0;k<7;k++){const y=28+(6-k)*28,f=k===m&&k===i?'#e6defa':k===m?'#fdd9dc':k===i?'#d3e5fb':'#fff';
+   s+=chem10_r(196,y,138,23,f,6)+chem10_t(246,y+16,L[k][1],{a:'end',s:12})+chem10_t(265,y+16,'|',{s:12,c:'#b9c0cd'})+chem10_t(284,y+16,L[k][0],{a:'start',s:12})}
+  const ym=28+(6-m)*28+11,yi=28+(6-i)*28+11;
+  if(go)s+=chem10_ea(334,ym,362,(ym+yi)/2,336,yi)+chem10_t(180,244,'electrons: '+M[0]+' → '+I[1],{s:13,c:chem10_V});
+  else s+=chem10_t(180,244,m===i?'metal and its own ion':'taker is below the giver',{s:13,c:'#c0303c'});
+  S('c10tool',s)};
+ $('c10m').oninput=$('c10i').oninput=calc;calc()}
+</script>
+</body>
+</html>
