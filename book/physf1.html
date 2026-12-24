@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Physics F1: Measurement</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=STIX+Two+Text:ital,wght@0,500;1,500&family=Bangers&display=swap">
+<link rel="stylesheet" href="book.css">
+<style>
+/* this chapter only (shared look: book.css) */
+.ex h4 .m,.ex h4 .m span{color:inherit;font-weight:inherit;margin:0}
+.parts .part>span{flex:1 1 100%}
+.physf1go{display:block;margin-top:6px;font-size:13px;font-weight:700;color:var(--teal2)}
+</style>
+</head>
+<body>
+<div id="book">
+
+<!-- 1 -->
+<section class="pg" data-t="Cover">
+ <div class="cm cover">
+  <span class="six">F1</span>
+  <span class="ep">PHYSICS · FOUNDATIONS F1</span>
+  <h1>Measurement</h1>
+  <p style="color:#1d2433;font-weight:700">Numbers, units, and how sure you are</p>
+  <svg class="fig" viewBox="0 0 360 190" id="cover"></svg>
+ </div>
+ <div class="quote">“The bus is 5 away.” Five what? Minutes? Kilometres? Stops?<small>A number without a unit is only half an answer.</small></div>
+ <div class="cast">
+  <div><svg viewBox="0 0 80 80" data-who="j" data-mood="happy"></svg><span><b>Jun</b><br>Likes big numbers. Often drops the units.</span></div>
+  <div><svg viewBox="0 0 80 80" data-who="d" data-mood="point"></svg><span><b>Professor Delta</b><br>A cat shaped like Δ, the sign for “change”.</span></div>
+ </div>
+ <div class="mapc">
+  <div><b>?</b>Do you remember?<em style="margin-left:auto;color:var(--dim);font-style:normal">p. 2</em></div>
+  <div><b>01</b>SI units and prefixes<em style="margin-left:auto;color:var(--dim);font-style:normal">p. 4</em></div>
+  <div><b>02</b>Scientific notation<em style="margin-left:auto;color:var(--dim);font-style:normal">p. 8</em></div>
+  <div><b>03</b>Significant figures<em style="margin-left:auto;color:var(--dim);font-style:normal">p. 12</em></div>
+  <div><b>04</b>Converting units<em style="margin-left:auto;color:var(--dim);font-style:normal">p. 16</em></div>
+  <div><b style="color:var(--coral)">✦</b>Explore: hands, knots, Mars<em style="margin-left:auto;color:var(--dim);font-style:normal">p. 20</em></div>
+  <div><b style="color:var(--blue)">⚙</b>Tech tool: the size slider<em style="margin-left:auto;color:var(--dim);font-style:normal">p. 21</em></div>
+  <div><b style="color:var(--violet)">✔</b>Review and boss battle<em style="margin-left:auto;color:var(--dim);font-style:normal">p. 22</em></div>
+ </div>
+ <div class="hint">Swipe left or tap Next to turn the page →</div>
+</section>
+
+<!-- 2 -->
+<section class="pg" data-t="Do you remember?">
+ <div class="cm">
+  <span class="nar">Before we start</span>
+  <div class="say d" data-mood="happy"><div>Five quick ones. A wrong answer is useful: it tells you exactly where to read.</div></div>
+ </div>
+ <div class="prob"><h4>1 &nbsp;Which one is an SI <b>base</b> unit?</h4>
+  <div class="mc">
+   <button data-w="The newton is built from others: 1 N = 1 kg·m/s². So it uses three base units. Rule: a unit made by multiplying or dividing others is a derived unit.">newton (N)</button>
+   <button data-r="The kilogram is one of the seven base units, even though its name has the prefix “kilo”.">kilogram (kg)</button>
+   <button data-w="The gram looks simpler, but the SI base unit of mass is the kilogram: 1 g = 0.001 kg. Rule: for mass, the base unit is kg.">gram (g)</button>
+  </div>
+  <a class="physf1go" href="#p5">Missed it? Read 01, page 5 ›</a>
+ </div>
+ <div class="prob"><h4>2 &nbsp;4.0 km is the same as…</h4>
+  <div class="mc">
+   <button data-w="You used 100. Kilo means 1000, so 4.0 km is 4000 m. With 100 you get 400 m, only one lap of a running track. Rule: kilo = 1000.">400 m</button>
+   <button data-w="You divided: 4.0 ÷ 1000 = 0.0040. A metre is smaller than a km, so you need MORE of them. Rule: smaller unit, bigger number.">0.0040 m</button>
+   <button data-r="Kilo means 1000: #4.0 × 1000 = 4000# m.">4000 m</button>
+  </div>
+  <a class="physf1go" href="#p6">Missed it? Read 01, page 6 ›</a>
+ </div>
+ <div class="prob"><h4>3 &nbsp;Write 52 000 in scientific notation.</h4>
+  <div class="mc">
+   <button data-r="#5.2 × 10^4 = 5.2 × 10 000 = 52 000#. The front number is between 1 and 10.">5.2 × 10⁴</button>
+   <button data-w="The value is right, but 52 is not between 1 and 10. Scientific notation wants 5.2, so the power goes up by one: 10⁴. Rule: one non-zero digit before the point.">52 × 10³</button>
+   <button data-w="You counted the zeros (3) and not the places the point moves (4). 5.2 × 1000 = 5200, ten times too small. Rule: count the places moved.">5.2 × 10³</button>
+  </div>
+  <a class="physf1go" href="#p9">Missed it? Read 02, page 9 ›</a>
+ </div>
+ <div class="prob"><h4>4 &nbsp;How many significant figures are in 0.0340 m?</h4>
+  <div class="mc">
+   <button data-w="You counted all five digits. The leading zeros only place the point: 0.0340 m = 34.0 mm, which has 3. Rule: leading zeros never count.">5</button>
+   <button data-r="3, 4 and the last 0 count. Leading zeros do not.">3</button>
+   <button data-w="You dropped the last zero. It was written on purpose: it says the value is 0.0340, not 0.0339 or 0.0341. Rule: trailing zeros after the point count.">2</button>
+  </div>
+  <a class="physf1go" href="#p13">Missed it? Read 03, page 13 ›</a>
+ </div>
+ <div class="prob"><h4>5 &nbsp;36 km/h is how many m/s?</h4>
+  <div class="mc">
+   <button data-w="You multiplied by 3.6: 36 × 3.6 = 130. Then you would cover 130 m every second, about 470 km/h. Rule: km/h to m/s, divide by 3.6.">130 m/s</button>
+   <button data-w="You changed km to m but not hours to seconds: 36 × 1000 = 36 000 m per HOUR. Divide by 3600 too: 10 m/s. Rule: convert every unit.">36 000 m/s</button>
+   <button data-r="#36 × \frac{1000}{3600} = 10# m/s.">10 m/s</button>
+  </div>
+  <a class="physf1go" href="#p16">Missed it? Read 04, page 16 ›</a>
+ </div>
+</section>
+
+<!-- 3 -->
+<section class="pg" data-t="Get ready">
+ <div class="cm"><span class="nar">Warm-up</span>
+  <div class="say j" data-mood="think"><div>Measuring is easy. I have a ruler!</div></div>
+  <div class="say d" data-mood="happy"><div>Good. First, six checks from earlier grades. Think, then tap.</div></div></div>
+ <div class="ready"><div class="from">Earlier grades · Place value</div>
+  <h4>1 &nbsp;What is 3.45 × 100?</h4>
+  <div class="part"><button class="reveal" data-a="345. Times 100 moves every digit two places bigger.">Show answer</button></div></div>
+ <div class="ready"><div class="from">Earlier grades · Place value</div>
+  <h4>2 &nbsp;What is 72 ÷ 1000?</h4>
+  <div class="part"><button class="reveal" data-a="0.072. Three places smaller.">Show answer</button></div></div>
+ <div class="ready"><div class="from">Grade 9 · Powers</div>
+  <h4>3 &nbsp;What are <m>10^3</m> and <m>10^0</m>?</h4>
+  <div class="part"><button class="reveal" data-a="#10^3 = 1000# and #10^0 = 1#.">Show answer</button></div></div>
+ <div class="ready"><div class="from">Grade 9 · Powers</div>
+  <h4>4 &nbsp;What is <m>10^{−2}</m>?</h4>
+  <div class="part"><button class="reveal" data-a="#\frac{1}{100} = 0.01#. A negative power means “one over”.">Show answer</button></div></div>
+ <div class="ready"><div class="from">Grade 9 · Exponent laws</div>
+  <h4>5 &nbsp;Simplify <m>10^5 × 10^2</m>.</h4>
+  <div class="part"><button class="reveal" data-a="#10^7#. Same base: add the exponents.">Show answer</button></div></div>
+ <div class="ready"><div class="from">Earlier grades · Rounding</div>
+  <h4>6 &nbsp;Round 7.38 to one decimal place.</h4>
+  <div class="part"><button class="reveal" data-a="7.4. The next digit, 8, is 5 or more, so round up.">Show answer</button></div></div>
+ <div class="side tip"><b>Tip</b><span>Keep a scientific calculator nearby.</span></div>
+</section>
+
+<!-- 4 -->
+<section class="pg" data-t="01 A number needs a unit" data-ep="1">
+ <div class="strip"><div class="n">01</div><div><small>Episode 1 <span class="stars" data-ep="1"></span></small><h1>SI units and prefixes</h1></div></div>
+ <div class="goal"><b>Learning<br>goal</b><div>Use the SI units and their prefixes, and always write the unit.</div></div>
+ <p class="lead">Physics measures things, then finds patterns in the numbers. So everyone must agree on what “one” means.</p>
+ <div class="cm">
+  <span class="nar">Tsawwassen ferry terminal</span>
+  <svg class="fig" viewBox="0 0 360 170" id="ferry"></svg>
+  <div class="say j" data-mood="happy"><div>The sign says the trip to Swartz Bay is “44”. Forty-four minutes. Snack time!</div></div>
+  <div class="say d shout" data-mood="wow"><div><span class="sfx s">Splash!</span> It is about 44 <b>kilometres</b>. The crossing takes about 95 <b>minutes</b>.</div></div>
+  <div class="say j" data-mood="confused"><div>Same number, totally different day.</div></div>
+ </div>
+ <div class="think"><div class="tag">Think first</div>
+  <div class="q"><b>1</b><div>A recipe says “add 2 flour”. What is missing? <button class="reveal" data-a="The unit: 2 cups? 2 spoons? 2 kilograms? Without it you cannot cook.">Answer</button></div></div>
+  <div class="q"><b>2</b><div>Why not measure in your own foot lengths? <button class="reveal" data-a="Feet differ. Your friend gets a different number for the same room. A shared unit gives everyone the same number.">Answer</button></div></div>
+ </div>
+ <div class="side"><b>Key idea</b><span>A measurement = a <b>number</b> × a <b>unit</b>. “44 km” means 44 lots of one kilometre.</span></div>
+</section>
+
+<!-- 5 -->
+<section class="pg" data-t="01 Base and derived units" data-ep="1">
+ <p style="font-size:15px">Scientists use one shared system, called <b>SI</b> (from French, <i>Système international</i>). It starts with seven <b>base units</b>. Physics 12 mostly needs these four.</p>
+ <div class="board"><h4>SI base units</h4>
+  <table class="tbl" style="color:var(--ink);background:#fff"><tr><th>quantity</th><th>unit</th><th>symbol</th></tr>
+   <tr><td>length</td><td>metre</td><td>m</td></tr><tr><td>mass</td><td>kilogram</td><td>kg</td></tr>
+   <tr><td>time</td><td>second</td><td>s</td></tr><tr><td>electric current</td><td>ampere</td><td>A</td></tr></table>
+  <small>The other three: kelvin (temperature), mole (amount of substance), candela (light).</small></div>
+ <p style="font-size:15px">A <b>derived unit</b> is made by multiplying or dividing base units.</p>
+ <svg class="fig" viewBox="0 0 360 180" id="derived"></svg>
+ <table class="tbl"><tr><th>quantity</th><th>derived unit</th><th>made of</th></tr>
+  <tr><td>speed</td><td>metre per second</td><td>m/s</td></tr><tr><td>acceleration</td><td>metre per second squared</td><td>m/s²</td></tr>
+  <tr><td>force</td><td>newton (N)</td><td>kg·m/s²</td></tr><tr><td>energy</td><td>joule (J)</td><td>kg·m²/s²</td></tr></table>
+ <div class="see"><b>See</b><div style="font-size:14.5px">How we know “one second”: since 1967 it has been set by counting 9 192 631 770 vibrations of the microwave radiation given off by caesium-133 atoms. “One metre” (since 1983) is the distance light travels in 1/299 792 458 of a second. Anyone with the right lab can rebuild them. The kilogram is fixed (since 2019) by a constant of nature, not by a lump of metal.</div></div>
+ <div class="ex"><h4><span>Example 1</span>A 1200 kg car speeds up at 2.0 m/s². Show that mass × acceleration comes out in newtons.</h4><div class="sol">
+  1200 kg × 2.0 m/s² = 2400 kg·m/s²<span class="why">Multiply the numbers, and multiply the units too.</span>
+  <div class="ans">2400 N</div></div></div>
+</section>
+
+<!-- 6 -->
+<section class="pg" data-t="01 Prefixes" data-ep="1">
+ <h2 class="sec">Prefixes: short names for tens</h2>
+ <p style="font-size:15px">Writing 0.000 000 008 m is painful. A <b>prefix</b> is a letter in front of a unit that means “times a power of ten”.</p>
+ <table class="tbl"><tr><th>prefix</th><th>symbol</th><th>means</th></tr>
+  <tr><td>giga</td><td>G</td><td><m>10^9</m></td></tr><tr><td>mega</td><td>M</td><td><m>10^6</m></td></tr><tr><td>kilo</td><td>k</td><td><m>10^3</m></td></tr>
+  <tr><td>centi</td><td>c</td><td><m>10^{−2}</m></td></tr><tr><td>milli</td><td>m</td><td><m>10^{−3}</m></td></tr><tr><td>micro</td><td>µ</td><td><m>10^{−6}</m></td></tr><tr><td>nano</td><td>n</td><td><m>10^{−9}</m></td></tr></table>
+ <div class="cm"><span class="nar">The prefix ladder (for metres)</span><svg class="fig" viewBox="0 0 360 150" id="ladder"></svg></div>
+ <div class="box"><h4>How to use a prefix</h4><div style="font-size:15px"><b>Swap the letter for its power of ten.</b><br>4.0 km = <m>4.0 × 10^3</m> m. &nbsp;25 ms = <m>25 × 10^{−3}</m> s.</div></div>
+ <div class="ex"><h4><span>Example 2</span>Change 3.5 km to m, and 250 mg to g.</h4><div class="sol">
+  <m>3.5 × 1000 = 3500</m> m<span class="why">k means 1000.</span>
+  <m>250 × 0.001 = 0.250</m> g<span class="why">m means one thousandth.</span>
+  <div class="ans">3500 m and 0.250 g</div></div></div>
+ <div class="ex"><h4><span>Example 3</span>A camera flash lasts 4.7 µs. Write it in seconds.</h4><div class="sol">
+  4.7 µs = <m>4.7 × 10^{−6}</m> s<span class="why">µ means one millionth.</span>
+  = 0.000 004 7 s
+  <div class="ans"><m>4.7 × 10^{−6}</m> s</div></div></div>
+</section>
+
+<!-- 7 -->
+<section class="pg" data-t="01 Practice" data-ep="1">
+ <div class="prob"><div class="goalmini">You can read and use units and prefixes.</div><h4>Problem set 1</h4>
+  <div class="parts">
+   <div class="part">(1) 7.2 cm in metres? <button class="reveal" data-a="#7.2 × 0.01 = 0.072# m.">Answer</button></div>
+   <div class="part">(2) 1.5 MW in watts? <button class="reveal" data-a="#1.5 × 10^6# W = 1 500 000 W.">Answer</button></div>
+   <div class="part">(3) 6500 g in kilograms? <button class="reveal" data-a="#6500 ÷ 1000 = 6.5# kg.">Answer</button></div>
+   <div class="part">(4) 0.008 s in milliseconds? <button class="reveal" data-a="#0.008 × 1000 = 8# ms.">Answer</button></div>
+   <div class="part">(5) Which base units make m/s? <button class="reveal" data-a="The metre and the second.">Answer</button></div>
+   <div class="part">(6) Which is longer: 1 Mm or 1 mm? <button class="reveal" data-a="1 Mm, by a factor of #10^9#. Capital M is mega, small m is milli.">Answer</button></div>
+  </div></div>
+ <div class="cm"><span class="nar">Jun orders medicine for the cat</span>
+  <div class="say j" data-mood="happy"><div>The label says 5 mg. I wrote 5 Mg. Capitals look cooler!</div></div>
+  <div class="say d shout" data-mood="sad"><div>5 Mg is 5 000 000 g. That is five <b>tonnes</b> of medicine for one cat.</div></div></div>
+ <div class="warn"><h4>Common mistake: capital letters</h4>
+  <p class="no">5 Mg for 5 milligrams.</p>
+  <p class="yes">m = milli (<m>10^{−3}</m>), M = mega (<m>10^6</m>). 5 mg = 0.005 g.</p></div>
+ <div class="further"><div class="tag">Think further</div>
+  <p>Why is the kilogram the base unit, and not the gram?</p>
+  <div class="part"><button class="reveal" data-a="A gram is very small for daily trade, and the official standard was a 1 kg block. The name kept its prefix. So add prefixes to “gram”: mg, g, kg.">Show idea</button></div></div>
+</section>
+
+<!-- 8 -->
+<section class="pg" data-t="02 Giant and tiny numbers" data-ep="2">
+ <div class="strip"><div class="n">02</div><div><small>Episode 2 <span class="stars" data-ep="2"></span></small><h1>Scientific notation</h1></div></div>
+ <div class="goal"><b>Learning<br>goal</b><div>Write very large and very small numbers as a short number times a power of ten, and calculate with them.</div></div>
+ <div class="cm">
+  <span class="nar">Fraser River, a big salmon year</span>
+  <svg class="fig" viewBox="0 0 360 170" id="salmon"></svg>
+  <div class="say j" data-mood="wow"><div>About 30 000 000 sockeye? I keep losing count of the zeros!</div></div>
+  <div class="say d" data-mood="happy"><div>Don't count zeros twice. Say it once: <m>3 × 10^7</m>.</div></div>
+ </div>
+ <div class="think"><div class="tag">Think first</div>
+  <div class="q"><b>1</b><div>Which is bigger, <m>9 × 10^4</m> or <m>2 × 10^5</m>? <button class="reveal" data-a="#2 × 10^5 = 200 000# beats #9 × 10^4 = 90 000#. Compare the powers first.">Answer</button></div></div>
+  <div class="q"><b>2</b><div>A red blood cell is about 0.000 008 m wide. Can you read that fast? <button class="reveal" data-a="Hard. As #8 × 10^{−6}# m, or 8 µm, it takes one glance.">Answer</button></div></div>
+ </div>
+</section>
+
+<!-- 9 -->
+<section class="pg" data-t="02 The rule" data-ep="2">
+ <div class="board"><h4>Scientific notation</h4>
+  <span class="m eq">a × 10^n</span>
+  <b>a</b> is at least 1 and less than 10. <b>n</b> is a whole number: positive for big numbers, negative for small ones.</div>
+ <h2 class="sec">Why it works</h2>
+ <p style="font-size:15px">Multiplying by 10 moves the decimal point one place right. Dividing by 10 moves it one place left. So we may move the point, as long as the power of ten puts the value back.</p>
+ <svg class="fig" viewBox="0 0 360 180" id="hop"></svg>
+ <div class="side"><b>Sign check</b><span>Number 10 or bigger: <b>n</b> is positive. Number less than 1: <b>n</b> is negative.</span></div>
+ <div class="ex"><h4><span>Example 1</span>Write 45 600 and 0.000 072 in scientific notation.</h4><div class="sol">
+  <m>45 600 = 4.56 × 10^4</m><span class="why">The point moves 4 places left.</span>
+  <m>0.000 072 = 7.2 × 10^{−5}</m><span class="why">The point moves 5 places right. Small number, negative power.</span></div></div>
+ <div class="ex"><h4><span>Example 2</span>Light travels about <m>3.00 × 10^8</m> m/s. The Sun is <m>1.50 × 10^{11}</m> m away. How long does sunlight take?</h4><div class="sol">
+  <m>t = \frac{1.50 × 10^{11}}{3.00 × 10^8}</m><span class="why">Time = distance ÷ speed.</span>
+  <m>= 0.500 × 10^3 = 5.00 × 10^2</m> s<span class="why">Divide the front numbers; subtract the powers.</span>
+  <div class="ans">500 s, about 8 minutes</div></div></div>
+</section>
+
+<!-- 10 -->
+<section class="pg" data-t="02 Calculating" data-ep="2">
+ <h2 class="sec">Calculating with powers of ten</h2>
+ <table class="tbl"><tr><th>job</th><th>front numbers</th><th>powers</th></tr>
+  <tr><td>multiply</td><td>multiply</td><td>add</td></tr><tr><td>divide</td><td>divide</td><td>subtract</td></tr><tr><td>add or subtract</td><td colspan="2">first make the powers the same</td></tr></table>
+ <p style="font-size:15px">These come from exponent laws: <m>10^5 × 10^2 = 10^7</m>, since five tens then two more tens make seven tens.</p>
+ <div class="ex"><h4><span>Example 3</span>Find <m>(3.0 × 10^8)(2.0 × 10^{−3})</m>.</h4><div class="sol">
+  <m>3.0 × 2.0 = 6.0</m><span class="why">Front numbers.</span>
+  <m>10^8 × 10^{−3} = 10^5</m><span class="why">8 + (−3) = 5.</span>
+  <div class="ans"><m>6.0 × 10^5</m></div></div></div>
+ <div class="ex"><h4><span>Example 4</span>Add <m>3.2 × 10^4</m> and <m>5 × 10^3</m>.</h4><div class="sol">
+  <m>5 × 10^3 = 0.5 × 10^4</m><span class="why">Make both powers 4.</span>
+  <m>(3.2 + 0.5) × 10^4 = 3.7 × 10^4</m>
+  <div class="ans"><m>3.7 × 10^4</m></div></div></div>
+ <div class="cm"><span class="nar">On your calculator</span>
+  <svg class="fig" viewBox="0 0 360 150" id="calc"></svg>
+  <div class="say d" data-mood="point"><div>The <b>EE</b> (or <b>EXP</b>) key means “× 10 to the power”. For <m>3.0 × 10^8</m>, type 3.0, EE, 8.</div></div></div>
+ <div class="see"><b>See</b><div style="font-size:14.5px"><b>The Big One:</b> the last huge Cascadia earthquake off our coast was in January 1700, about 326 years before 2026. One year is about <m>3.16 × 10^7</m> s. So that is <m>326 × 3.16 × 10^7 ≈ 1.03 × 10^{10}</m> seconds ago.</div></div>
+</section>
+
+<!-- 11 -->
+<section class="pg" data-t="02 Practice" data-ep="2">
+ <div class="prob"><h4>Problem set 2</h4>
+  <div class="parts">
+   <div class="part">(1) Write 9 300 000 in scientific notation. <button class="reveal" data-a="#9.3 × 10^6#.">Answer</button></div>
+   <div class="part">(2) Write 0.0041 in scientific notation. <button class="reveal" data-a="#4.1 × 10^{−3}#.">Answer</button></div>
+   <div class="part">(3) Write <m>6.02 × 10^3</m> as an ordinary number. <button class="reveal" data-a="6020.">Answer</button></div>
+   <div class="part">(4) <m>(4 × 10^6)(2 × 10^3)</m> <button class="reveal" data-a="#8 × 10^9#.">Answer</button></div>
+   <div class="part">(5) <m>\frac{8.4 × 10^6}{2.0 × 10^2}</m> <button class="reveal" data-a="#4.2 × 10^4#.">Answer</button></div>
+   <div class="part">(6) <m>(5 × 10^4)(6 × 10^2)</m> in proper form <button class="reveal" data-a="#30 × 10^6 = 3 × 10^7#. Fix the front number so it is below 10.">Answer</button></div>
+  </div></div>
+ <div class="cm"><span class="nar">Jun's calculator</span>
+  <div class="say j" data-mood="proud"><div>For <m>3 × 10^8</m> I type 3, ×, 10, EE, 8.</div></div>
+  <div class="say d" data-mood="facepalm"><div>EE already means “× 10 to the”. You typed <m>3 × 10 × 10^8</m>. Ten times too big!</div></div></div>
+ <div class="warn"><h4>Common mistake: 10 twice</h4>
+  <p class="no">3 × 10 EE 8 → <m>3 × 10^9</m></p>
+  <p class="yes">3 EE 8 → <m>3 × 10^8</m></p></div>
+ <div class="further"><div class="tag">Think further</div><p>About how many seconds are in your 17 years? Give one digit and a power of ten.</p>
+  <div class="part"><button class="reveal" data-a="#17 × 3.16 × 10^7 = 5.4 × 10^8#, so about #5 × 10^8# s.">Show idea</button></div></div>
+</section>
+
+<!-- 12 -->
+<section class="pg" data-t="03 How sure are you?" data-ep="3">
+ <div class="strip"><div class="n">03</div><div><small>Episode 3 <span class="stars" data-ep="3"></span></small><h1>Significant figures</h1></div></div>
+ <div class="goal"><b>Learning<br>goal</b><div>Show how precise a number is, and round answers so they do not claim too much.</div></div>
+ <div class="cm"><span class="nar">Waxing room at Whistler</span>
+  <svg class="fig" viewBox="0 0 360 150" id="ruler"></svg>
+  <div class="say j" data-mood="proud"><div>This ski wax block is exactly 4.3728 cm long.</div></div>
+  <div class="say d" data-mood="point"><div>Your ruler has marks every 0.1 cm. Where did the “28” come from?</div></div></div>
+ <div class="think"><div class="tag">Think first</div>
+  <div class="q"><b>1</b><div>Look at the ruler. What would you write? <button class="reveal" data-a="About 4.37 cm. The 4.3 is read from the marks. The 7 is a careful guess between two marks.">Answer</button></div></div>
+  <div class="q"><b>2</b><div>Are 5 cm and 5.00 cm the same measurement? <button class="reveal" data-a="Same value, different care. 5.00 cm says it was checked to hundredths. 5 cm only says “about 5”.">Answer</button></div></div></div>
+ <div class="side tip"><b>Rule of reading</b><span>Write every digit you can read from the marks, plus <b>one</b> estimated digit.</span></div>
+</section>
+
+<!-- 13 -->
+<section class="pg" data-t="03 Which digits count" data-ep="3">
+ <p style="font-size:15px">No measurement is perfect. Its possible error is the <b>uncertainty</b>. A reading of 4.37 cm with a ruler might be written <b>4.37 ± 0.05 cm</b>: the true length is probably between 4.32 and 4.42 cm.</p>
+ <div class="board"><h4>Significant figures</h4>
+  The digits that carry real measured information: all the sure digits and the first estimated one.</div>
+ <div class="box"><h4>Which digits count?</h4><div style="font-size:15px">
+  <div class="q"><b>1</b><div>Non-zero digits count: 27.4 has 3.</div></div>
+  <div class="q"><b>2</b><div>Zeros between them count: 3005 has 4.</div></div>
+  <div class="q"><b>3</b><div>Leading zeros never count: 0.0062 has 2.</div></div>
+  <div class="q"><b>4</b><div>Zeros at the end, after a point, count: 2.50 has 3.</div></div>
+  <div class="q"><b>5</b><div>Zeros at the end of a whole number are unclear: 1500 may have 2, 3 or 4. Write <m>1.50 × 10^3</m> to say 3.</div></div></div></div>
+ <div class="side"><b>Exact</b><span>Counted things (23 students) and definitions (1 km = 1000 m) are exact. They never limit your answer.</span></div>
+ <div class="ex"><h4><span>Example 1</span>How many significant figures: 0.040 50 km?</h4><div class="sol">
+  Skip the two leading zeros<span class="why">They only place the point.</span>
+  Count 4, 0, 5, 0<span class="why">Middle zero and final zero both count.</span>
+  <div class="ans">4</div></div></div>
+</section>
+
+<!-- 14 -->
+<section class="pg" data-t="03 Rounding answers" data-ep="3">
+ <h2 class="sec">Why round at all?</h2>
+ <p style="font-size:15px">A paper is 4.3 cm by 2.1 cm, each ± 0.05 cm. The calculator says 9.03 cm². But the true sides could be a bit smaller or bigger.</p>
+ <svg class="fig" viewBox="0 0 360 170" id="bounds"></svg>
+ <p style="font-size:15px">The area may be anywhere from 8.71 to 9.35 cm². Even the first decimal is shaky. So we write <b>9.0 cm²</b>.</p>
+ <div class="board"><h4>Two rounding rules</h4>
+  <b>× and ÷</b>: keep as many <b>significant figures</b> as the least precise number.<br>
+  <b>+ and −</b>: keep as many <b>decimal places</b> as the least precise number.
+  <small><br>Keep extra digits while working. Round only at the end.</small></div>
+ <div class="ex"><h4><span>Example 2</span>Area of a 4.37 cm by 2.1 cm strip.</h4><div class="sol">
+  <m>4.37 × 2.1 = 9.177</m><span class="why">2.1 has only 2 significant figures.</span>
+  <div class="ans">9.2 cm²</div></div></div>
+ <div class="ex"><h4><span>Example 3</span>Add 12.5 g, 0.38 g and 103 g.</h4><div class="sol">
+  <m>12.5 + 0.38 + 103 = 115.88</m><span class="why">103 has no decimal places.</span>
+  <div class="ans">116 g</div></div></div>
+ <div class="ex"><h4><span>Example 4</span>A sprinter runs 100.0 m in 9.58 s. Average speed?</h4><div class="sol">
+  <m>v = \frac{100.0}{9.58} = 10.438...</m><span class="why">9.58 has 3 significant figures (100.0 has 4).</span>
+  <div class="ans">10.4 m/s</div></div></div>
+</section>
+
+<!-- 15 -->
+<section class="pg" data-t="03 Practice" data-ep="3">
+ <div class="prob"><h4>Problem set 3</h4>
+  <div class="parts">
+   <div class="part">(1) Significant figures in 8.050 s? <button class="reveal" data-a="4.">Answer</button></div>
+   <div class="part">(2) Significant figures in 0.000 20 A? <button class="reveal" data-a="2: the 2 and the final 0.">Answer</button></div>
+   <div class="part">(3) Round 0.045 67 to 2 significant figures. <button class="reveal" data-a="0.046.">Answer</button></div>
+   <div class="part">(4) <m>6.0 × 7.25</m> <button class="reveal" data-a="43.5 has too many digits. 6.0 has 2, so 44.">Answer</button></div>
+   <div class="part">(5) <m>25.66 − 1.2</m> <button class="reveal" data-a="24.46 → 24.5, one decimal place like 1.2.">Answer</button></div>
+   <div class="part">(6) Write 2500 m with exactly 2 significant figures. <button class="reveal" data-a="#2.5 × 10^3# m.">Answer</button></div>
+  </div></div>
+ <div class="cm"><span class="nar">Jun's lab report</span>
+  <div class="say j" data-mood="proud"><div>Speed = 10.43841336 m/s. So precise!</div></div>
+  <div class="say d" data-mood="laugh"><div>Your stopwatch read 9.58 s. It never saw those last digits.</div></div></div>
+ <div class="warn"><h4>Common mistake: copying the calculator</h4>
+  <p class="no">10.43841336 m/s</p>
+  <p class="yes">10.4 m/s (3 significant figures)</p></div>
+ <div class="further"><div class="tag">Think further</div><p>Why do we not round after every step?</p>
+  <div class="part"><button class="reveal" data-a="Small rounding errors pile up. Example: 1.24 + 1.24 = 2.48 → 2.5. Rounding each first gives 1.2 + 1.2 = 2.4.">Show idea</button></div></div>
+</section>
+
+<!-- 16 -->
+<section class="pg" data-t="04 Changing units" data-ep="4">
+ <div class="strip"><div class="n">04</div><div><small>Episode 4 <span class="stars" data-ep="4"></span></small><h1>Converting units</h1></div></div>
+ <div class="goal"><b>Learning<br>goal</b><div>Change units by multiplying by fractions that equal 1.</div></div>
+ <div class="cm"><span class="nar">SkyTrain, Expo Line</span>
+  <svg class="fig" viewBox="0 0 360 150" id="sky"></svg>
+  <div class="say j" data-mood="think"><div>Top speed about 80 km/h. My physics problem wants m/s. Do I just… change the letters?</div></div>
+  <div class="say d" data-mood="point"><div>Change the letters <b>and</b> the number. Multiply by 1, in a clever form.</div></div></div>
+ <div class="board"><h4>Conversion factor</h4>
+  Since 1 km = 1000 m, the fraction below equals 1. Multiplying by 1 changes nothing real.
+  <span class="m eq">\frac{1000 \t{ m}}{1 \t{ km}} = 1</span>
+  Put the unit you want to <b>remove</b> on the opposite side of the fraction line, so it cancels.</div>
+ <svg class="fig" viewBox="0 0 360 160" id="chain"></svg>
+ <div class="ex"><h4><span>Example 1</span>Change 80 km/h to m/s.</h4><div class="sol">
+  <m>80 × \frac{1000}{1} × \frac{1}{3600}</m><span class="why">km → m, then h → s. 1 h = 3600 s.</span>
+  <m>= \frac{80 000}{3600} = 22.2...</m><span class="why">km and h cancel; m/s is left.</span>
+  <div class="ans">22 m/s</div></div></div>
+</section>
+
+<!-- 17 -->
+<section class="pg" data-t="04 Shortcuts and squares" data-ep="4">
+ <h2 class="sec">The 3.6 shortcut</h2>
+ <p style="font-size:15px">Since <m>\frac{3600}{1000} = 3.6</m>: km/h ÷ 3.6 = m/s, and m/s × 3.6 = km/h. The graph is a straight line.</p>
+ <svg class="fig" viewBox="0 0 360 210" id="graph"></svg>
+ <h2 class="sec">Squared and cubed units</h2>
+ <p style="font-size:15px">For areas, the factor is <b>squared</b> too. A 1 m square is 100 cm by 100 cm.</p>
+ <svg class="fig" viewBox="0 0 360 180" id="square"></svg>
+ <div class="ex"><h4><span>Example 2</span>A window is 2.0 m². Change to cm².</h4><div class="sol">
+  <m>2.0 × 100^2 = 2.0 × 10 000</m><span class="why">Use the factor twice.</span>
+  <div class="ans"><m>2.0 × 10^4</m> cm²</div></div></div>
+ <div class="ex"><h4><span>Example 3</span>Water has density 1.00 g/cm³. Change to kg/m³.</h4><div class="sol">
+  <m>1.00 × \frac{1}{1000} × 100^3</m><span class="why">g → kg divides by 1000. 1 m³ holds <m>10^6</m> cm³.</span>
+  <div class="ans"><m>1.00 × 10^3</m> kg/m³</div></div></div>
+ <div class="ex"><h4><span>Example 4</span>Jun is 68 inches tall. 1 in = 2.54 cm exactly. Height in m?</h4><div class="sol">
+  <m>68 × 2.54 = 172.72</m> cm<span class="why">inches cancel.</span>
+  <m>172.72 ÷ 100 = 1.7272</m> m<span class="why">68 has 2 significant figures.</span>
+  <div class="ans">1.7 m</div></div></div>
+</section>
+
+<!-- 18 -->
+<section class="pg" data-t="04 Practice" data-ep="4">
+ <div class="prob"><h4>Problem set 4</h4>
+  <div class="parts">
+   <div class="part">(1) 54 km/h in m/s? <button class="reveal" data-a="#54 ÷ 3.6 = 15# m/s.">Answer</button></div>
+   <div class="part">(2) 25 m/s in km/h? <button class="reveal" data-a="#25 × 3.6 = 90# km/h.">Answer</button></div>
+   <div class="part">(3) 2.5 h in seconds? <button class="reveal" data-a="#2.5 × 3600 = 9000# s.">Answer</button></div>
+   <div class="part">(4) 3.0 m² in cm²? <button class="reveal" data-a="#3.0 × 10^4# cm².">Answer</button></div>
+   <div class="part">(5) A bear weighs 300 lb. 1 kg = 2.20 lb. Mass in kg? <button class="reveal" data-a="#300 ÷ 2.20 = 136#, about 140 kg.">Answer</button></div>
+   <div class="part">(6) A ferry goes 44 km in 95 min. Speed in m/s? <button class="reveal" data-a="#\frac{44 000}{95 × 60} = 7.7# m/s.">Answer</button></div>
+  </div></div>
+ <div class="cm"><span class="nar">Jun paints a wall</span>
+  <div class="say j" data-mood="happy"><div>1 m is 100 cm, so 1 m² is 100 cm². One tiny can of paint!</div></div>
+  <div class="say d shout" data-mood="wow"><div>1 m² is <b>10 000</b> cm². Bring 100 times more paint.</div></div></div>
+ <div class="warn"><h4>Common mistake: forgetting to square</h4>
+  <p class="no">1 m² = 100 cm²</p>
+  <p class="yes">1 m² = 100 cm × 100 cm = 10 000 cm²</p></div>
+ <div class="further"><div class="tag">Think further</div><p>Your answer says a student runs at 40 m/s. How can units catch the error?</p>
+  <div class="part"><button class="reveal" data-a="Change it: 40 × 3.6 = 144 km/h, highway speed. No runner does that. Always ask if the size makes sense.">Show idea</button></div></div>
+</section>
+
+<!-- 19 -->
+<section class="pg" data-t="Together">
+ <h2 class="sec">Do one together</h2>
+ <div class="cm"><span class="nar">Sea-to-Sky Highway</span>
+  <div class="say j" data-mood="happy"><div>The sign says 90 km/h. How far do I go each second?</div></div>
+  <div class="say d" data-mood="point"><div>We build the chain, step by step.</div></div></div>
+ <div class="together"><div class="tag">Together</div>
+  <p>Tap a tile, then a box.</p>
+  <p style="margin-top:8px"><b>1</b> 1 km = <span class="blank" data-k="1000 m"></span></p>
+  <p><b>2</b> 1 h = <span class="blank" data-k="3600 s"></span></p>
+  <p><b>3</b> 90 km = <span class="blank" data-k="90 000 m"></span></p>
+  <p><b>4</b> 90 000 m ÷ 3600 s = <span class="blank" data-k="25 m/s"></span></p>
+  <p><b>5</b> In scientific notation: <span class="blank" data-k="2.5 × 10¹ m/s"></span></p>
+  <div class="picks"><button>3600 s</button><button>25 m/s</button><button>60 s</button><button>1000 m</button><button>2.5 × 10¹ m/s</button><button>324 m/s</button><button>90 000 m</button></div>
+  <p class="done">Each second you travel 25 m, about the length of a swimming pool.</p></div>
+ <svg class="fig" viewBox="0 0 360 120" id="road"></svg>
+ <div class="side tip"><b>Habit</b><span>Write units in <b>every</b> line. If they come out wrong, the method is wrong.</span></div>
+</section>
+
+<!-- 20 -->
+<section class="pg explore" data-t="Explore: hands, knots, Mars">
+ <div class="strip"><div class="n">✦</div><div><small>Explore &amp; connect</small><h1>Hands, knots and Mars</h1></div></div>
+ <div class="cm"><span class="nar">Measuring with the body</span>
+  <svg class="fig" viewBox="0 0 360 160" id="body"></svg>
+  <p style="font-size:14.5px">People in many cultures, including Indigenous canoe builders of the Pacific Northwest, have used body measures such as the hand, the finger width and the arm span. A body measure is always with you. Practices differ from Nation to Nation, so local knowledge keepers are the ones to ask. SI units solve another problem: strangers far apart getting the same number.</p></div>
+ <div class="cm"><span class="nar">On BC's waters</span>
+  <p style="font-size:14.5px">Ships and planes often use the <b>nautical mile</b> (exactly 1852 m) and the <b>knot</b> (1 nautical mile per hour). A boat at 20 knots goes <m>20 × 1.852 ≈ 37</m> km/h.</p></div>
+ <div class="cm"><span class="nar">A true story, 1999</span>
+  <svg class="fig" viewBox="0 0 360 150" id="mars"></svg>
+  <p style="font-size:14.5px">NASA lost the Mars Climate Orbiter. One team's software gave thrust data in pound-force seconds. The other read them as newton seconds. 1 pound-force is about 4.45 N, so the effect was misjudged by that factor. The craft came too close to Mars and was lost.</p></div>
+ <div class="further"><div class="tag">Try it</div><p>Measure your desk with hand spans, then ask a friend. Why do the numbers differ?</p>
+  <div class="part"><button class="reveal" data-a="The units (hands) differ in size. A bigger hand gives a smaller number. In cm, you would agree.">Show idea</button></div></div>
+</section>
+
+<!-- 21 -->
+<section class="pg tool" data-t="Tech tool: the size slider">
+ <div class="strip"><div class="n">⚙</div><div><small>Tech tool</small><h1>The size slider</h1></div></div>
+ <div class="cm"><svg class="fig" viewBox="0 0 360 190" id="sim"></svg>
+  <label>Front number a: <b id="physf1va"></b><input type="range" id="physf1a" min="10" max="99" value="80"></label>
+  <label>Power of ten n: <b id="physf1vn"></b><input type="range" id="physf1n" min="-9" max="9" value="-6"></label>
+  <div class="read"><div>Scientific<b id="physf1r1"></b></div><div>With a prefix<b id="physf1r2"></b></div></div>
+  <div class="read" style="grid-template-columns:1fr;margin-top:6px"><div>Ordinary number<b id="physf1r3"></b></div></div>
+  <p style="font-size:14px;font-weight:700" id="physf1msg"></p></div>
+ <div class="think"><div class="tag">Try these</div>
+  <div class="q"><b>1</b><div>Make 4.7 µm. What are a and n? <button class="reveal" data-a="a = 4.7, n = −6.">Answer</button></div></div>
+  <div class="q"><b>2</b><div>Keep a = 2.0 and raise n by 3. What happens to the prefix? <button class="reveal" data-a="The number stays the same and the prefix moves one step: nm → µm → mm.">Answer</button></div></div></div>
+</section>
+
+<!-- 22 -->
+<section class="pg review" data-t="Review: summary">
+ <div class="strip"><div class="n">✔</div><div><small>Chapter review</small><h1>The whole chapter</h1></div></div>
+ <div class="board"><h4>Four tools</h4>
+  <b>1.</b> Measurement = number × unit. Base: m, kg, s, A.<br><b>2.</b> <m>a × 10^n</m>, with a from 1 up to 10.<br><b>3.</b> × ÷: fewest significant figures. + −: fewest decimal places.<br><b>4.</b> Convert with fractions equal to 1.</div>
+ <div class="sum"><h4>Prefixes</h4><p style="font-size:15px">G <m>10^9</m>, M <m>10^6</m>, k <m>10^3</m><br>c <m>10^{−2}</m>, m <m>10^{−3}</m>, µ <m>10^{−6}</m>, n <m>10^{−9}</m></p></div>
+ <div class="sum"><h4>Speed</h4><p style="font-size:15px"><span class="hl">km/h ÷ 3.6 = m/s</span></p></div>
+ <svg class="fig" viewBox="0 0 360 120" id="flow"></svg>
+</section>
+
+<!-- 23 -->
+<section class="pg review" data-t="Review: 1–6">
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>1 &nbsp;Which is 6.5 mm?</h4>
+  <div class="mc">
+   <button data-w="You used centi: 6.5 cm = 0.065 m. Milli is ten times smaller: 0.0065 m. Rule: m = 10⁻³, c = 10⁻².">0.065 m</button>
+   <button data-r="#6.5 × 10^{−3} = 0.0065# m.">0.0065 m</button>
+   <button data-w="You multiplied by 1000: 6500 m is 6.5 km, a long walk, not a thumbnail. Rule: milli makes the unit smaller, so divide by 1000.">6500 m</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>2 &nbsp;Write 0.000 56 kg in scientific notation, then in grams.</h4>
+  <div class="part"><button class="reveal" data-a="#5.6 × 10^{−4}# kg. Times 1000: 0.56 g.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>3 &nbsp;Significant figures in 100.20?</h4>
+  <div class="mc">
+   <button data-w="You counted only the 1 and the 2. The zeros between them hold real places, and the last zero says hundredths were measured. With 2 figures the number would be 1.0 × 10², which throws away the .20. Rule: middle zeros and final zeros after the point count.">2</button>
+   <button data-w="You dropped the last zero: 100.2 has 4, but 100.20 says hundredths were measured. Rule: a final zero after the point counts.">4</button>
+   <button data-r="1, 0, 0, 2, 0: all five count.">5</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>4 &nbsp;Change 108 km/h to m/s.</h4>
+  <div class="part"><button class="reveal" data-a="#108 ÷ 3.6 = 30.0# m/s.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>5 &nbsp;A box is 2.5 m by 1.35 m. Its floor area, rounded properly?</h4>
+  <div class="mc">
+   <button data-w="3.375 is the calculator value, 4 figures. 2.5 has only 2. Rule: × keeps the fewest significant figures.">3.375 m²</button>
+   <button data-r="#2.5 × 1.35 = 3.375#, and 2 significant figures gives 3.4 m².">3.4 m²</button>
+   <button data-w="You added: 2.5 + 1.35 = 3.85 → 3.9. Area is length × width: 2.5 × 1.35 = 3.4. A 1 m by 1 m square has area 1 m², not 2. Rule: area multiplies.">3.9 m²</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>6 &nbsp;Find <m>\frac{6.0 × 10^{−3}}{1.5 × 10^2}</m>.</h4>
+  <div class="part"><button class="reveal" data-a="#6.0 ÷ 1.5 = 4.0#, and #−3 − 2 = −5#. So #4.0 × 10^{−5}#.">Show solution</button></div></div>
+</section>
+
+<!-- 24 -->
+<section class="pg review boss" data-t="Review: 7–13 boss battle">
+ <div class="strip"><div class="n">☠</div><div><small>Problems 7–13</small><h1>Boss battle!</h1></div></div>
+ <div class="hp">BOSS HP <i></i></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>7 &nbsp;Which is largest?</h4>
+  <div class="mc">
+   <button data-w="4.0 × 10⁵ µm = 4.0 × 10⁵ × 10⁻⁶ m = 0.40 m. The big number hides a tiny unit. Rule: change all to metres first.">4.0 × 10⁵ µm</button>
+   <button data-r="3.0 km = 3000 m, far more than 0.40 m and 25 m.">3.0 km</button>
+   <button data-w="2500 cm = 25 m, less than 3000 m. Comparing 2500 with 3.0 ignores the units. Rule: change all to the same unit first.">2500 cm</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>8 &nbsp;A heart beats 72 times a minute. About how many times in one year (365 days)? Use scientific notation, 2 figures.</h4>
+  <div class="part"><button class="reveal" data-a="#72 × 60 × 24 × 365 = 37 843 200#, so #3.8 × 10^7# beats.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>9 &nbsp;Add 15.26 m, 3.1 m and 0.449 m.</h4>
+  <div class="mc">
+   <button data-w="That is every calculator digit. 3.1 is only known to tenths, so hundredths and thousandths mean nothing. Rule: + keeps the fewest decimal places.">18.809 m</button>
+   <button data-r="Sum 18.809, rounded to one decimal place like 3.1: 18.8 m.">18.8 m</button>
+   <button data-w="You used 2 significant figures, the rule for × and ÷. This is addition: 3.1 has one decimal place, so 18.8. Rule: + uses decimal places.">19 m</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>10 &nbsp;A pool holds 2500 m³ of water. 1 m³ = 1000 L. A hose gives 0.50 L/s. How many days to fill it?</h4>
+  <div class="part"><button class="reveal" data-a="#2500 × 1000 = 2.5 × 10^6# L. #÷ 0.50 = 5.0 × 10^6# s. #÷ 86 400 = 58# days.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>11 &nbsp;1.0 km² equals…</h4>
+  <div class="mc">
+   <button data-w="You did not square: 1000 m² is only a 25 m by 40 m yard. 1 km² is 1000 m by 1000 m. Rule: square the factor for areas.">1.0 × 10³ m²</button>
+   <button data-r="#1000 × 1000 = 1.0 × 10^6# m².">1.0 × 10⁶ m²</button>
+   <button data-w="You cubed the factor: 10⁹ is right for km³ to m³. An area has two sides: 1000 × 1000 = 10⁶. Rule: area squares, volume cubes.">1.0 × 10⁹ m²</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>12 &nbsp;Force is kg·m/s². Energy is force × distance. What base units make a joule?</h4>
+  <div class="part"><button class="reveal" data-a="(kg·m/s²) × m = kg·m²/s².">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>13 &nbsp;A car goes 250 m in 8.0 s in a 90 km/h zone. Speeding?</h4>
+  <div class="mc">
+   <button data-w="You compared 31 (m/s) with 90 (km/h). Different units! 31.25 × 3.6 = 113 km/h. Rule: compare in the same unit.">No, 31 is under 90</button>
+   <button data-r="#250 ÷ 8.0 = 31.25# m/s, and #× 3.6 = 113# km/h: about 110 km/h.">Yes, about 110 km/h</button>
+   <button data-w="You divided by 3.6: 31.25 ÷ 3.6 = 8.7. That would be slow city traffic. m/s to km/h multiplies by 3.6. Rule: the km/h number is the bigger one.">No, about 8.7 km/h</button>
+  </div></div>
+ <div class="cm clear"><span class="sfx">Chapter clear!</span>
+  <div class="say j" data-mood="cheer"><div>Number, unit, power of ten, honest digits. I'm ready to measure the universe!</div></div></div>
+</section>
+
+<!-- 25 -->
+<section class="pg" data-t="Where you will use this">
+ <h2 class="sec">Where you will use this</h2>
+ <div class="cm"><svg class="fig" viewBox="0 0 360 150" id="next3"></svg></div>
+ <div class="sum"><h4>Grade 12: Graphs, the physicist's tool</h4><p style="font-size:15px">Every slope has units, and you report it with the right significant figures.</p></div>
+ <div class="sum"><h4>Grade 12: Special relativity</h4><p style="font-size:15px">The speed of light, <m>3.00 × 10^8</m> m/s, and tiny time differences need scientific notation.</p></div>
+ <div class="sum"><h4>Grade 12: Gravitation and orbits; Electric force and field</h4><p style="font-size:15px">Masses like <m>6 × 10^{24}</m> kg and charges like a few µC: prefixes and powers of ten everywhere.</p></div>
+ <div class="cm"><div class="say d" data-mood="happy"><div>Every later answer is a number <b>with a unit</b>. Come back here any time.</div></div>
+  <div class="say j" data-mood="proud"><div>Deal. No more naked numbers.</div></div></div>
+</section>
+</div>
+
+<nav id="bar"><button id="prev">‹</button><button id="cbtn">Contents</button><span id="pno"></span><button class="nx" id="next">Next ›</button></nav>
+<div id="toc"><div><h3>Contents</h3><div id="tocl"></div></div></div>
+<script src="book.js"></script>
+<script src="toon.js"></script>
+<script>
+/* choice feedback: Jun happy when right */
+toonFeedback.right=['j','happy'];
+
+/* picture helpers */
+const physf1_K='#1d2433',physf1_F='#d23c4a',physf1_P='#2f7de1',physf1_N='#0e7c75',physf1_T='#c77700',physf1_G='#7a5cd6';
+const physf1_t=(x,y,t,c,a,s)=>label(x,y,t,{c,a,s});
+const physf1_r=(x,y,w,h,f,o='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}" ${o}/>`;
+const physf1_b=(x,y,w,h,f)=>physf1_r(x,y,w,h,f,`rx="6" stroke="${physf1_K}" stroke-width="2"`);
+const physf1_bg=(h,c='#f4f6f9')=>physf1_r(0,0,360,h,c,'rx="10"');
+
+/* cover */
+S('cover',`${physf1_bg(190,'#eaf6ff')}${physf1_b(18,140,324,34,'#ffc93c')}
+${Array.from({length:31},(_,i)=>stroke(`M${30+i*10} 140v${i%5?7:13}`,physf1_K,i%5?1.5:2.5)).join('')}${[0,1,2,3,4,5,6].map(i=>physf1_t(30+i*50,169,i)).join('')}
+${toonAt('j','wow',14,56,1.15)}${toonAt('d','point',256,52,1.15)}
+<text x="180" y="44" text-anchor="middle" font-family="Bangers,Impact,sans-serif" font-size="30" fill="${physf1_K}">HOW BIG? HOW SURE?</text>${physf1_t(180,96,'44 … what?',physf1_F,'middle',20)}${physf1_t(180,118,'km? min?',physf1_P,'middle',14)}`);
+
+/* ferry */
+S('ferry',`${physf1_bg(170,'#eaf6ff')}${physf1_r(0,112,360,58,'#8cc4ea')}
+<path d="M70 100h190l-22 34H92z" fill="#fff" stroke="${physf1_K}" stroke-width="2.5" stroke-linejoin="round"/>${physf1_b(104,72,122,28,'#e8f1fd')}${physf1_b(142,52,46,20,'#ef5f6b')}
+${[112,134,156,178,200].map(x=>physf1_r(x,80,14,11,'#2f7de1')).join('')}${physf1_t(165,122,'BC FERRY')}
+${physf1_b(268,30,80,40,'#fff')}${stroke('M308 70v44',physf1_K,4)}${physf1_t(308,48,'Swartz Bay')}${physf1_t(308,65,'44',physf1_F,'middle',17)}
+${physf1_t(20,28,'Tsawwassen',physf1_K,'start')}${physf1_t(180,160,'about 44 km · about 95 min')}`);
+
+/* derived units as building blocks */
+{const bx=(x,y,t,c,w=56)=>physf1_b(x,y,w,30,c)+physf1_t(x+w/2,y+20,t,physf1_K,'middle',14);
+ S('derived',`${physf1_bg(180)}${physf1_t(12,20,'base blocks',physf1_N,'start')}${bx(20,30,'kg','#fff6d9')}${bx(152,30,'m','#e8f1fd')}${bx(284,30,'s','#f0ebff')}
+ ${arrow(180,62,68,118,physf1_P,2)}${arrow(312,62,104,118,physf1_G,2)}${arrow(48,62,228,118,physf1_T,2)}${arrow(184,62,268,118,physf1_P,2)}${arrow(304,62,300,118,physf1_G,2)}
+ ${bx(32,122,'speed m/s','#e3f6f4',112)}${bx(184,122,'force kg·m/s²','#fdecee',152)}${physf1_t(180,172,'derived units: built from base units')}`)}
+
+/* prefix ladder */
+{const P=[[-9,'n'],[-6,'µ'],[-3,'m'],[0,'1'],[3,'k'],[6,'M'],[9,'G']],X=e=>30+(e+9)*300/18;
+ S('ladder',`${stroke('M20 80H340',physf1_K,3)}${P.map(([e,s])=>stroke(`M${X(e)} 72v16`,physf1_K,2.5)+physf1_t(X(e),62,s==='1'?'m':s+'m',physf1_P,'middle',14)+physf1_t(X(e),108,e===0?'1':`10<tspan dy="-5" font-size="9">${e<0?'−'+(-e):e}</tspan>`)).join('')}
+ ${arrow(170,28,40,28,physf1_F)}${arrow(190,28,320,28,physf1_N)}${physf1_t(100,20,'smaller',physf1_F)}${physf1_t(260,20,'bigger',physf1_N)}${physf1_t(180,138,'each step here is × 1000')}`)}
+
+/* salmon */
+{const fish=(x,y,k)=>`<g transform="translate(${x} ${y}) scale(${k})"><path d="M-22 0q14-16 36 0q-22 16-36 0zM14 0l14-11v22z" fill="#ef5f6b" stroke="${physf1_K}" stroke-width="1.6" stroke-linejoin="round"/><circle cx="-12" cy="-2" r="2" fill="${physf1_K}"/></g>`;
+ S('salmon',`${physf1_bg(170,'#eaf6ff')}${physf1_r(0,40,360,96,'#8cc4ea')}${[[40,70,1],[100,108,.8],[150,66,.9],[205,100,1.1],[265,72,.8],[320,110,.9],[60,118,.6],[250,124,.6],[316,58,.6]].map(a=>fish(...a)).join('')}
+ ${physf1_t(180,24,'sockeye salmon swimming upriver')}${physf1_b(70,138,220,26,'#fff')}${physf1_t(180,156,'30 000 000 = 3 × 10⁷',physf1_F,'middle',14)}`)}
+
+/* decimal hops */
+{const num=(y,str,px,gap)=>[...str].map((c,i)=>physf1_t(px+i*gap,y,c,physf1_K,'middle',24)).join('');
+ const hops=(x0,y,n,gap,c)=>Array.from({length:n},(_,i)=>stroke(`M${x0+i*gap} ${y}q${gap/2} 14 ${gap} 0`,c,2)).join('');
+ S('hop',`${physf1_bg(180)}${num(46,'45600',110,28)}${hops(124,54,4,28,physf1_F)}<circle cx="236" cy="46" r="3.5" fill="${physf1_K}"/><circle cx="124" cy="46" r="3.5" fill="${physf1_F}"/>${physf1_t(180,84,'4 hops left → 4.56 × 10⁴',physf1_F,'middle',14)}
+ ${num(122,'0000072',70,28)}<circle cx="84" cy="122" r="3.5" fill="${physf1_K}"/>${hops(84,130,5,28,physf1_P)}<circle cx="224" cy="122" r="3.5" fill="${physf1_P}"/>${physf1_t(180,164,'5 hops right → 7.2 × 10⁻⁵',physf1_P,'middle',14)}`)}
+
+/* calculator keys */
+{const k=(x,t,c)=>physf1_b(x,76,56,42,c)+physf1_t(x+28,103,t,physf1_K,'middle',17);
+ S('calc',`${physf1_bg(150)}${physf1_b(70,14,220,46,'#dff0e2')}${physf1_t(278,45,'3.0E8',physf1_K,'end',24)}${k(86,'3.0','#fff')}${k(152,'EE','#ffc93c')}${k(218,'8','#fff')}${physf1_t(180,140,'“E8” on screen means × 10⁸',physf1_N)}`)}
+
+/* ruler: 1 cm = 100 px, shows 3.8 to 4.8 */
+{const X=v=>30+(v-3.8)*300;
+ S('ruler',`${physf1_bg(150)}${physf1_b(-10,34,X(4.37)+10,40,'#7cc4ff')}${physf1_t(X(4.05),59,'wax block')}${physf1_b(-10,82,380,44,'#ffe48a')}
+ ${Array.from({length:11},(_,i)=>{const v=3.8+i/10;return stroke(`M${X(v)} 82v${i%5===2?18:11}`,physf1_K,1.8)+physf1_t(X(v),117,v.toFixed(1),physf1_K,'middle',10)}).join('')}
+ ${stroke(`M${X(4.37)} 20V100`,physf1_F,2)}${physf1_t(X(4.37)-6,22,'edge: between 4.3 and 4.4',physf1_F,'end')}${physf1_t(180,143,'close-up of the ruler, in cm')}`)}
+
+/* area bounds: 1 cm = 50 px */
+S('bounds',`${physf1_bg(170)}${physf1_r(60,20,217.5,107.5,'#fdecee',`stroke="${physf1_F}" stroke-width="2" stroke-dasharray="5 4"`)}${physf1_r(60,20,212.5,102.5,'#e3f6f4',`stroke="${physf1_N}" stroke-width="2"`)}
+${physf1_t(166,66,'smallest 4.25 × 2.05',physf1_N)}${physf1_t(166,86,'= 8.71 cm²',physf1_N,'middle',14)}${physf1_t(166,155,'largest 4.35 × 2.15 = 9.35',physf1_F)}
+${physf1_t(285,70,'sides',physf1_K,'start')}${physf1_t(285,86,'± 0.05',physf1_K,'start')}`);
+
+/* SkyTrain */
+S('sky',`${physf1_bg(150,'#e8f1fd')}${stroke('M0 108H360',physf1_K,4)}${[40,180,320].map(x=>physf1_r(x-6,110,12,40,'#9aa3b2')).join('')}
+${physf1_b(60,56,190,48,'#fff')}${physf1_r(60,88,190,12,'#2f7de1')}${[72,108,144,180,216].map(x=>physf1_b(x,64,24,18,'#8cc4ea')).join('')}${arrow(262,80,326,80,physf1_F,4)}${physf1_t(296,68,'80 km/h',physf1_F,'middle',14)}${physf1_t(155,36,'how many metres each second?')}`);
+
+/* conversion chain */
+{const fr=(x,a,b,c)=>physf1_b(x,34,92,70,c)+physf1_t(x+46,60,a,physf1_K,'middle',14)+stroke(`M${x+10} 69H${x+82}`,physf1_K,2)+physf1_t(x+46,91,b,physf1_K,'middle',14);
+ S('chain',`${physf1_bg(160)}${fr(10,'80 km','1 h','#fff6d9')}${physf1_t(112,75,'×','',undefined,18)}${fr(132,'1000 m','1 km','#e8f1fd')}${physf1_t(234,75,'×','',undefined,18)}${fr(254,'1 h','3600 s','#f0ebff')}
+ ${stroke('M38 54l36 8M186 84l36 8M38 84l34 8M282 54l34 8',physf1_F,2.5)}${physf1_t(180,126,'red strokes: km cancels km, h cancels h',physf1_F)}${physf1_t(180,148,'left over: m/s → 22 m/s',physf1_N,'middle',14)}`)}
+
+/* m/s against km/h */
+{const X=v=>52+v*2.4,Y=v=>170-v*4.4;
+ S('graph',`${physf1_bg(210)}${stroke('M52 18V170H344',physf1_K,2)}${[36,72,108].map(v=>stroke(`M${X(v)} 166v8`)+physf1_t(X(v),188,v)).join('')}${[10,20,30].map(v=>stroke(`M48 ${Y(v)}h8`)+physf1_t(42,Y(v)+4,v,physf1_K,'end')).join('')}
+ ${stroke(`M${X(0)} ${Y(0)}L${X(120)} ${Y(120/3.6)}`,physf1_P,3)}${[36,72,108].map(v=>`<circle cx="${X(v)}" cy="${Y(v/3.6)}" r="5" fill="#ef5f6b" stroke="${physf1_K}"/>`+physf1_t(X(v)-8,Y(v/3.6)-7,`(${v}, ${v/3.6})`,physf1_F,'end')).join('')}
+ ${physf1_t(64,20,'speed (m/s)',physf1_K,'start')}${physf1_t(200,204,'speed (km/h)')}`)}
+
+/* one square metre */
+S('square',`${physf1_bg(180)}${physf1_b(40,20,120,120,'#e8f1fd')}${Array.from({length:9},(_,i)=>stroke(`M${52+i*12} 20v120M40 ${32+i*12}h120`,'#9cc7e8',1)).join('')}${physf1_t(100,158,'100 cm')}${label(28,80,'100 cm',{x:'transform="rotate(-90 28 80)"'})}
+${physf1_r(40,128,12,12,'#ef5f6b')}${physf1_t(190,50,'1 m²',physf1_P,'start',20)}${physf1_t(190,78,'= 100 × 100 cm²',physf1_K,'start',14)}${physf1_t(190,102,'= 10 000 cm²',physf1_F,'start',16)}${physf1_t(190,134,'grid: 10 × 10 cells,',physf1_K,'start')}${physf1_t(190,150,'each 10 cm × 10 cm',physf1_K,'start')}`);
+
+/* road */
+S('road',`${physf1_bg(120)}${physf1_r(0,62,360,30,'#5b6576')}${stroke('M10 77H350','#fff',2,'stroke-dasharray="14 10"')}
+${physf1_b(40,46,56,28,'#ef5f6b')}${physf1_b(260,46,56,28,'#fdecee')}${arrow(104,34,252,34,physf1_F,3)}${physf1_t(178,24,'25 m in 1 s',physf1_F,'middle',14)}${physf1_t(68,110,'now')}${physf1_t(288,110,'1 second later')}`);
+
+/* body measures */
+S('body',`${physf1_bg(160)}<circle cx="120" cy="36" r="14" fill="#ffd9b8" stroke="${physf1_K}" stroke-width="2"/>${stroke('M120 50V104M120 104l-18 36M120 104l18 36',physf1_P,7)}${stroke('M36 66H204','#c98d62',8)}
+${arrow(120,92,36,92,physf1_F,2)}${arrow(120,92,204,92,physf1_F,2)}${physf1_t(78,108,'arm span',physf1_F)}
+<path d="M262 118V84l-12-18q4-7 10-1l8 12V40q4-8 10 0v30-38q5-8 11 0v38-34q5-8 11 0v36-24q5-7 10 0v44q0 26-24 26z" fill="#ffd9b8" stroke="${physf1_K}" stroke-width="2" stroke-linejoin="round"/>${physf1_t(285,140,'hand width')}`);
+
+/* Mars orbiter */
+S('mars',`${physf1_bg(150,'#23283a')}<circle cx="300" cy="96" r="44" fill="#d9663d" stroke="#fff" stroke-width="2"/>${stroke('M20 30Q180 20 268 64','#9cc7e8',2,'stroke-dasharray="6 5"')}${stroke('M20 30Q170 60 258 100',physf1_F,2.5,'stroke-dasharray="6 5"')}
+${physf1_b(70,30,26,18,'#ffc93c')}${physf1_r(44,34,24,10,'#2f7de1')}${physf1_r(98,34,24,10,'#2f7de1')}
+${physf1_t(190,22,'planned path','#9cc7e8')}${physf1_t(120,92,'real path: too low','#ff9aa4')}${physf1_t(20,135,'1 lbf·s ≈ 4.45 N·s','#fff','start')}${physf1_t(300,101,'Mars','#fff')}`);
+
+/* flow */
+S('flow',`${[['measure',6],['unit',96],['10ⁿ',186],['round',276]].map(([t,x],i)=>physf1_b(x,35,74,46,['#fff6d9','#e8f1fd','#f0ebff','#e3f6f4'][i])+physf1_t(x+37,63,t,physf1_K,'middle',14)+(i<3?arrow(x+75,58,x+89,58,physf1_K,2):'')).join('')}${physf1_t(180,108,'the path of every good answer',physf1_N)}`);
+
+/* Grade 12 preview */
+S('next3',`${physf1_bg(150)}${stroke('M20 30V106H108',physf1_K,2)}${stroke('M20 106L100 40',physf1_P,3)}${physf1_t(62,132,'graphs')}
+${toonAt('d','wow',146,34,.9)}${physf1_t(182,132,'relativity')}<ellipse cx="300" cy="72" rx="46" ry="32" fill="none" stroke="#9aa3b2" stroke-width="2" stroke-dasharray="5 5"/><circle cx="300" cy="72" r="17" fill="#2f7de1" stroke="${physf1_K}" stroke-width="2"/><circle cx="346" cy="72" r="7" fill="#ffc93c" stroke="${physf1_K}" stroke-width="2"/>${physf1_t(300,132,'gravity')}`);
+
+/* size slider */
+{const OBJ=['the width of a DNA strand is about 2 nm','a very small virus','a large virus, about 100 nm','a red blood cell, about 8 µm','a human hair is about 80 µm wide','a grain of salt, about 0.3 mm','an ant, a few millimetres','a hockey puck, 7.6 cm across','a salmon, about 60 cm','a person, about 1.7 m','a city bus, about 12 m','a big BC ferry, about 160 m','Lions Gate Bridge, about 1.8 km','across the city of Vancouver, about 10 km','Vancouver to Whistler, about 120 km','Vancouver to Winnipeg in a straight line, about 1900 km','the width of the Earth, about 13 000 km','the Earth to Moon distance, about 380 000 km','the width of the Sun, about 1.4 million km'];
+ const PRE={'-9':'n','-6':'µ','-3':'m','0':'','3':'k','6':'M','9':'G'};
+ const sup=n=>[...String(n)].map(c=>({'-':'⁻',0:'⁰',1:'¹',2:'²',3:'³',4:'⁴',5:'⁵',6:'⁶',7:'⁷',8:'⁸',9:'⁹'})[c]).join('');
+ const group=s=>{const [i,d]=s.split('.');return i.replace(/\B(?=(\d{3})+$)/g,' ')+(d?'.'+d.replace(/(\d{3})(?=\d)/g,'$1 '):'')};
+ window.physf1_sim=()=>{const a=physf1a.value/10,n=+physf1n.value,e=Math.floor(n/3)*3,v=n===e?a.toFixed(1):String(Math.round(a*10**(n-e))),sci=a.toFixed(1)+' × 10'+sup(n),pre=v+' '+PRE[e]+'m';
+  const ord=group(n>=1?String(Math.round(a*10**n)):(a*10**n).toFixed(1-n))+' m';
+  const X=k=>24+(k+9)*312/19,px=X(n+Math.log10(a));
+  S('sim',`${physf1_bg(190,'#eaf6ff')}${physf1_t(180,34,pre,physf1_P,'middle',26)}${physf1_t(180,62,sci+' m',physf1_K,'middle',15)}${stroke('M24 128H336',physf1_K,3)}
+  ${[-9,-6,-3,0,3,6,9].map(k=>stroke(`M${X(k)} 120v16`,physf1_K,2)+physf1_t(X(k),154,`10<tspan dy="-5" font-size="9">${k<0?'−'+(-k):k}</tspan>`)).join('')}<path d="M${px} 118l-9-22h18z" fill="#ef5f6b" stroke="${physf1_K}" stroke-width="2"/>${physf1_t(180,178,'metres, on a powers-of-ten line')}`);
+  physf1va.textContent=a.toFixed(1);physf1vn.textContent=String(n).replace('-','−');physf1r1.textContent=sci+' m';physf1r2.textContent=pre;physf1r3.textContent=ord;physf1msg.textContent='Same power of ten as: '+OBJ[n+9]+'.'};
+ [physf1a,physf1n].forEach(x=>x.oninput=physf1_sim);physf1_sim()}
+</script>
+</body>
+</html>

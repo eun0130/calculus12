@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Physics F7: Waves</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=STIX+Two+Text:ital,wght@0,500;1,500&family=Bangers&display=swap">
+<link rel="stylesheet" href="book.css">
+<style>
+/* this chapter only (shared look: book.css) */
+.ex h4 .m,.ex h4 .m span{color:inherit;font-weight:inherit;margin:0}
+.parts .part>span{flex:1 1 100%}
+.physf7go{display:block;margin-top:6px;font-size:13px;font-weight:700;color:var(--teal2)}
+</style>
+</head>
+<body>
+<div id="book">
+
+<!-- 1 -->
+<section class="pg" data-t="Cover">
+ <div class="cm cover">
+  <span class="six">F7</span>
+  <span class="ep">PHYSICS · FOUNDATIONS F7</span>
+  <h1>Waves</h1>
+  <p style="color:#1d2433;font-weight:700">Sound, light and earthquakes on the move</p>
+  <svg class="fig" viewBox="0 0 360 190" id="cover"></svg>
+ </div>
+ <div class="quote">A BC Ferry passes far away. A minute later your kayak starts rocking. Did that water travel all the way from the ferry?<small>You will answer this on page 4.</small></div>
+ <div class="cast">
+  <div><svg viewBox="0 0 80 80" data-who="j" data-mood="happy"></svg><span><b>Jun</b><br>Likes loud music and ferry rides. Thinks waves carry water.</span></div>
+  <div><svg viewBox="0 0 80 80" data-who="d" data-mood="point"></svg><span><b>Professor Delta</b><br>A cat shaped like Δ, the sign for “change”.</span></div>
+ </div>
+ <div class="mapc">
+  <div><b>?</b>Do you remember?<em style="margin-left:auto;color:var(--dim);font-style:normal">p. 2</em></div>
+  <div><b>01</b>Wave words<em style="margin-left:auto;color:var(--dim);font-style:normal">p. 4</em></div>
+  <div><b>02</b>Wave speed<em style="margin-left:auto;color:var(--dim);font-style:normal">p. 9</em></div>
+  <div><b>03</b>Sound and light basics<em style="margin-left:auto;color:var(--dim);font-style:normal">p. 14</em></div>
+  <div><b style="color:var(--coral)">✦</b>Explore: orcas and drums<em style="margin-left:auto;color:var(--dim);font-style:normal">p. 19</em></div>
+  <div><b style="color:var(--blue)">⚙</b>Tech tool: make a wave<em style="margin-left:auto;color:var(--dim);font-style:normal">p. 20</em></div>
+  <div><b style="color:var(--violet)">✔</b>Review and boss battle<em style="margin-left:auto;color:var(--dim);font-style:normal">p. 21</em></div>
+ </div>
+ <div class="hint">Swipe left or tap Next to turn the page →</div>
+</section>
+
+<!-- 2 -->
+<section class="pg" data-t="Do you remember?">
+ <div class="cm"><span class="nar">Before we start</span>
+  <div class="say d" data-mood="happy"><div>Five quick ones. A wrong answer is useful: it tells you exactly where to read.</div></div></div>
+ <div class="prob"><h4>1 &nbsp;What does a wave carry from place to place?</h4>
+  <div class="mc">
+   <button data-w="You pictured water moving along with the wave. A floating cork moves 0 m forward as waves pass: it bobs and returns. Rule: a wave moves energy, not the material.">Water, or whatever it is in</button>
+   <button data-r="Energy. The material only moves back and forth about its resting place.">Energy</button>
+   <button data-w="The material stays put on average. After one full cycle a bit of rope is exactly where it began: net movement 0 m. Rule: energy travels, matter does not.">Small pieces of matter</button>
+  </div>
+  <a class="physf7go" href="#p4">Missed it? Read 01, page 4 ›</a></div>
+ <div class="prob"><h4>2 &nbsp;A buoy bobs up and down 4 times in 8 s. Its frequency is…</h4>
+  <div class="mc">
+   <button data-w="You divided time by cycles: #8 ÷ 4 = 2.0# s. That is the period, the time for one bob. Rule: frequency is cycles per second.">2.0 Hz</button>
+   <button data-r="#f = \frac{4}{8} = 0.50# Hz.">0.50 Hz</button>
+   <button data-w="You multiplied: #4 × 8 = 32#. In 1 s there is not even one bob, only half. Rule: divide cycles by seconds.">32 Hz</button>
+  </div>
+  <a class="physf7go" href="#p6">Missed it? Read 01, page 6 ›</a></div>
+ <div class="prob"><h4>3 &nbsp;A wave has frequency 3.0 Hz and wavelength 2.0 m. Its speed is…</h4>
+  <div class="mc">
+   <button data-w="You divided: #3.0 ÷ 2.0 = 1.5#. But 3 waves of 2 m each pass in 1 s, which is 6 m. Rule: #v = fλ#.">1.5 m/s</button>
+   <button data-r="#v = fλ = 3.0 × 2.0 = 6.0# m/s.">6.0 m/s</button>
+   <button data-w="You added: #3.0 + 2.0 = 5.0#. Hz and m cannot be added. Three 2 m waves per second make 6 m/s. Rule: multiply f by λ.">5.0 m/s</button>
+  </div>
+  <a class="physf7go" href="#p10">Missed it? Read 02, page 10 ›</a></div>
+ <div class="prob"><h4>4 &nbsp;Which one cannot travel through empty space?</h4>
+  <div class="mc">
+   <button data-w="Sunlight crosses about 150 million km of nearly empty space to reach you. Rule: light needs no material.">Light</button>
+   <button data-w="Radio is a kind of light. Spacecraft send it billions of km through empty space. Rule: all electromagnetic waves cross a vacuum.">Radio waves</button>
+   <button data-r="Sound is particles pushing particles. With no particles, there is nothing to push.">Sound</button>
+  </div>
+  <a class="physf7go" href="#p14">Missed it? Read 03, page 14 ›</a></div>
+ <div class="prob"><h4>5 &nbsp;You make a sound higher in pitch. What did you change?</h4>
+  <div class="mc">
+   <button data-w="Bigger amplitude makes it louder, not higher. A 440 Hz note stays 440 Hz at any volume. Rule: pitch is frequency.">Amplitude</button>
+   <button data-r="Higher pitch means higher frequency: more vibrations each second.">Frequency</button>
+   <button data-w="In the same air, sound stays near 343 m/s for high and low notes, or a band would sound out of step from the back row. Rule: the medium sets the speed.">Speed</button>
+  </div>
+  <a class="physf7go" href="#p14">Missed it? Read 03, page 14 ›</a></div>
+</section>
+
+<!-- 3 -->
+<section class="pg" data-t="Get ready">
+ <div class="cm"><span class="nar">Warm-up</span>
+  <div class="say j" data-mood="think"><div>Waves have numbers? I thought they just went “splash”.</div></div>
+  <div class="say d" data-mood="happy"><div>Six checks from earlier chapters. Think, then tap.</div></div></div>
+ <div class="ready"><div class="from">Chapter F1 · Measurement</div><h4>1 &nbsp;Write 300 000 000 in scientific notation.</h4>
+  <div class="part"><button class="reveal" data-a="#3.00 × 10^8#. The decimal point moves 8 places.">Show answer</button></div></div>
+ <div class="ready"><div class="from">Chapter F1 · Measurement</div><h4>2 &nbsp;How many metres are 500 nm and 6.0 km?</h4>
+  <div class="part"><button class="reveal" data-a="500 nm #= 5.00 × 10^{−7}# m (nano means #10^{−9}#). 6.0 km = 6000 m.">Show answer</button></div></div>
+ <div class="ready"><div class="from">Chapter F1 · Measurement</div><h4>3 &nbsp;What does 100 MHz mean in Hz?</h4>
+  <div class="part"><button class="reveal" data-a="Mega means a million: #100 × 10^6 = 1.00 × 10^8# Hz.">Show answer</button></div></div>
+ <div class="ready"><div class="from">Chapter F3 · Motion in a line</div><h4>4 &nbsp;A SeaBus goes 3.2 km in 12 minutes. Average speed in m/s?</h4>
+  <div class="part"><button class="reveal" data-a="#\frac{3200}{720} = 4.4# m/s.">Show answer</button></div></div>
+ <div class="ready"><div class="from">Chapter F3 · Motion in a line</div><h4>5 &nbsp;How long to travel 170 m at 8.5 m/s?</h4>
+  <div class="part"><button class="reveal" data-a="#t = \frac{d}{v} = \frac{170}{8.5} = 20# s.">Show answer</button></div></div>
+ <div class="ready"><div class="from">Chapter F6 · Work, energy and power</div><h4>6 &nbsp;Name the unit of energy and of power.</h4>
+  <div class="part"><button class="reveal" data-a="Energy: joule (J). Power: watt (W), which is one joule per second.">Show answer</button></div></div>
+</section>
+
+<!-- 4 -->
+<section class="pg" data-t="01 The kayak that rocks" data-ep="1">
+ <div class="strip"><div class="n">01</div><div><small>Episode 1 <span class="stars" data-ep="1"></span></small><h1>Wave words</h1></div></div>
+ <div class="goal"><b>Learning<br>goal</b><div>Say what a wave is, tell the two kinds apart, and use the names of its parts.</div></div>
+ <p class="lead">Waves bring you music, sunlight, phone signals and earthquake shaking. Learn a few words and you can describe all of them.</p>
+ <div class="cm"><span class="nar">Kayaking in Active Pass</span>
+  <svg class="fig" viewBox="0 0 360 180" id="ferry"></svg>
+  <div class="say j" data-mood="wow"><div>The ferry is way over there, and its water just hit me!</div></div>
+  <div class="say d shout" data-mood="point"><div><span class="sfx s">Not its water!</span> The water under you was here all along. Only the <b>up-and-down motion</b> travelled to you.</div></div>
+  <div class="say j" data-mood="confused"><div>So what did the ferry send me?</div></div>
+  <div class="say d" data-mood="happy"><div>Energy. Enough to lift a kayak.</div></div></div>
+ <div class="think"><div class="tag">Think first</div>
+  <div class="q"><b>1</b><div>At Rogers Arena the crowd does “the wave”. Do the people move around the rink? <button class="reveal" data-a="No. Each person stands up and sits down in the same seat. Only the pattern goes around.">Answer</button></div></div>
+  <div class="q"><b>2</b><div>A leaf floats on a pond. Ripples pass. Where is the leaf afterwards? <button class="reveal" data-a="About where it started. It bobbed, but the ripples did not carry it away (if there is no wind or current).">Answer</button></div></div></div>
+ <div class="board"><h4>Wave</h4>A <b>wave</b> is a disturbance that travels and carries <b>energy</b> from place to place without carrying matter with it.
+  <small><br>The material it travels through is the <b>medium</b> (water, air, rope, rock).</small></div>
+</section>
+
+<!-- 5 -->
+<section class="pg" data-t="01 Two kinds of wave" data-ep="1">
+ <h2 class="sec">Two ways to wiggle</h2>
+ <div class="cm"><span class="nar">A long spring toy on the floor</span>
+  <svg class="fig" viewBox="0 0 360 250" id="kinds"></svg>
+  <div class="say j" data-mood="happy"><div>Side to side makes a snake shape. Push and pull makes bunches!</div></div></div>
+ <div class="box"><h4>Two kinds</h4><div style="font-size:15px">
+  <b>Transverse</b>: the medium moves <b>at right angles</b> to the way the wave goes. Examples: a rope, a guitar string.<br>
+  <b>Longitudinal</b>: the medium moves <b>back and forth along</b> the way the wave goes. Example: sound. Squeezed parts are <b>compressions</b>; stretched parts are <b>rarefactions</b>.</div></div>
+ <p style="font-size:15px"><b>How we know:</b> tie a ribbon to one coil of the spring and film it. The wave reaches the far end, but the ribbon only moves a little and comes back. Sideways in one test, to and fro in the other.</p>
+ <div class="side tip"><b>Note</b><span>Water waves are a mix: a bit of water near the surface moves in a small loop. Waves that need a medium are <b>mechanical</b> waves. Light is different: it needs none (page 16).</span></div>
+</section>
+
+<!-- 6 -->
+<section class="pg" data-t="01 Measuring a wave" data-ep="1">
+ <h2 class="sec">The parts of a wave</h2>
+ <p style="font-size:15px">Take a photo of a wavy rope. This is a <b>snapshot</b>: height against position.</p>
+ <svg class="fig" viewBox="0 0 360 210" id="parts"></svg>
+ <div class="box"><h4>Four words for the shape</h4><div style="font-size:15px">
+  <b>Crest</b>: highest point. <b>Trough</b>: lowest point.<br>
+  <b>Amplitude</b> <m>A</m> (m): from the resting line to a crest. Bigger amplitude, more energy.<br>
+  <b>Wavelength</b> <m>λ</m> (m), said “lambda”: length of one full cycle, for example crest to next crest.</div></div>
+ <p style="font-size:15px">Now watch <b>one</b> spot on the rope as time passes: height against time.</p>
+ <svg class="fig" viewBox="0 0 360 170" id="history"></svg>
+ <div class="board"><h4>Period and frequency</h4>
+  <b>Period</b> <m>T</m> (s): time for one full cycle.<br><b>Frequency</b> <m>f</m> (Hz): cycles each second. 1 Hz = 1 per second.
+  <span class="m eq">f = \frac{1}{T} \t{ and } T = \frac{1}{f}</span>
+  <small>Why: if one cycle takes 0.25 s, then 1 s holds <m>1 ÷ 0.25 = 4</m> cycles.</small></div>
+</section>
+
+<!-- 7 -->
+<section class="pg" data-t="01 Examples" data-ep="1">
+ <div class="ex"><h4><span>Example 1</span>A duck near Granville Island bobs 5 times in 10 s. Find f and T.</h4><div class="sol">
+  <m>f = \frac{5}{10} = 0.50</m> Hz<span class="why">Cycles divided by seconds.</span>
+  <m>T = \frac{1}{f} = \frac{1}{0.50} = 2.0</m> s<span class="why">One bob takes two seconds.</span>
+  <div class="ans">0.50 Hz, 2.0 s</div></div></div>
+ <div class="ex"><h4><span>Example 2</span>A guitar's A string vibrates at 110 Hz. Find the period.</h4><div class="sol">
+  <m>T = \frac{1}{110} = 0.0091</m> s<span class="why">About 9 thousandths of a second.</span>
+  <div class="ans">9.1 ms</div></div></div>
+ <div class="ex"><h4><span>Example 3</span>Read the rope in the picture. Find A and λ.</h4><div class="sol">
+  <svg class="fig" viewBox="0 0 360 180" id="read"></svg>
+  <m>A = \frac{0.30}{2} = 0.15</m> m<span class="why">0.30 m is crest to trough, which is twice the amplitude.</span>
+  <m>λ = \frac{3.0}{2} = 1.5</m> m<span class="why">First crest to third crest is two wavelengths.</span>
+  <div class="ans">A = 0.15 m, λ = 1.5 m</div></div></div>
+ <div class="see"><b>See</b><div style="font-size:14.5px">One full cycle of a bit of rope: up <m>A</m>, down <m>A</m>, down <m>A</m>, up <m>A</m>. It travels <m>4A</m> and ends where it began.</div></div>
+</section>
+
+<!-- 8 -->
+<section class="pg" data-t="01 Practice" data-ep="1">
+ <div class="prob"><div class="goalmini">You can name and measure a wave.</div><h4>Problem set 1</h4>
+  <div class="parts">
+   <div class="part">(1) A string makes 30 vibrations in 6.0 s. Find f. <button class="reveal" data-a="#f = \frac{30}{6.0} = 5.0# Hz.">Answer</button></div>
+   <div class="part">(2) A wave has period 0.25 s. Find f. <button class="reveal" data-a="#f = \frac{1}{0.25} = 4.0# Hz.">Answer</button></div>
+   <div class="part">(3) A crest is 0.60 m (along the rope) from the next trough. Find λ. <button class="reveal" data-a="Crest to trough is half a cycle, so #λ = 2 × 0.60 = 1.2# m.">Answer</button></div>
+   <div class="part">(4) A swell's highest water is 1.4 m above its lowest. Amplitude? <button class="reveal" data-a="#A = \frac{1.4}{2} = 0.70# m.">Answer</button></div>
+   <div class="part">(5) Sound in air: transverse or longitudinal? <button class="reveal" data-a="Longitudinal. Air moves to and fro along the direction the sound travels.">Answer</button></div>
+   <div class="part">(6) A cork has A = 5.0 cm. How far does it travel in one period? <button class="reveal" data-a="#4A = 20# cm, and it ends where it started.">Answer</button></div>
+  </div></div>
+ <div class="cm"><span class="nar">Jun's homework</span>
+  <div class="say j" data-mood="happy"><div>“On the time graph the crests are 2 s apart, so the wavelength is 2 s.”</div></div>
+  <div class="say d" data-mood="sad"><div>A length in seconds? Read the axis first.</div></div></div>
+ <div class="warn"><h4>Common mistake: period read as wavelength</h4>
+  <p class="no">Crest spacing on a time graph = λ.</p>
+  <p class="yes">Position axis (m): crest spacing is <m>λ</m>. Time axis (s): crest spacing is <m>T</m>.</p></div>
+ <div class="further"><div class="tag">Think further</div><p>Why can a wave knock down a sand castle if it brings no water from far away?</p>
+  <div class="part"><button class="reveal" data-a="It brings energy. That energy makes the water already at the beach rush up and push the sand.">Show idea</button></div></div>
+</section>
+
+<!-- 9 -->
+<section class="pg" data-t="02 Catch the swell" data-ep="2">
+ <div class="strip"><div class="n">02</div><div><small>Episode 2 <span class="stars" data-ep="2"></span></small><h1>Wave speed</h1></div></div>
+ <div class="goal"><b>Learning<br>goal</b><div>Use <m>v = fλ</m> and say what decides how fast a wave goes.</div></div>
+ <div class="cm"><span class="nar">Cox Bay, Tofino</span>
+  <svg class="fig" viewBox="0 0 360 180" id="swell"></svg>
+  <div class="say j" data-mood="think"><div>Crests are 40 m apart, and one arrives every 5 s. How fast are they coming?</div></div>
+  <div class="say d" data-mood="point"><div>You just gave me <m>λ</m> and <m>T</m>. That is all we need.</div></div></div>
+ <div class="think"><div class="tag">Think first</div>
+  <div class="q"><b>1</b><div>In 5 s, how far does one crest move here? <button class="reveal" data-a="40 m: the next crest arrives exactly where this one was.">Answer</button></div></div>
+  <div class="q"><b>2</b><div>So what is the speed? <button class="reveal" data-a="#\frac{40}{5.0} = 8.0# m/s.">Answer</button></div></div></div>
+ <div class="side"><b>Key idea</b><span>The speed of a wave is the speed of the <b>pattern</b> (a crest), not of the bits of water.</span></div>
+</section>
+
+<!-- 10 -->
+<section class="pg" data-t="02 The wave equation v = fλ" data-ep="2">
+ <h2 class="sec">Why v = fλ is true</h2>
+ <svg class="fig" viewBox="0 0 360 220" id="period"></svg>
+ <p style="font-size:15px">Wait one period <m>T</m>. The whole pattern slides forward by exactly one wavelength <m>λ</m>. Speed is distance over time:</p>
+ <div class="al"><span><m>v</m></span><span><m>= \frac{λ}{T}</m></span><span></span><span><m>= λ × \frac{1}{T}</m></span><span></span><span><m>= fλ</m></span></div>
+ <div class="board"><h4>The wave equation</h4><span class="m eq">v = fλ</span><m>v</m> in m/s, <m>f</m> in Hz, <m>λ</m> in m.<small><br>Check with numbers: 5 waves each second, each 2 m long, stretch 10 m. So 10 m/s.</small></div>
+ <h2 class="sec">How we know: shake a long spring</h2>
+ <div class="cap">Same spring, same stretch (model data for learning).</div>
+ <table class="tbl"><tr><th>f (Hz)</th><th>λ (m)</th><th>f × λ (m/s)</th></tr>
+  <tr><td>2.0</td><td>3.0</td><td>6.0</td></tr><tr><td>3.0</td><td>2.0</td><td>6.0</td></tr><tr><td>4.0</td><td>1.5</td><td>6.0</td></tr><tr><td>6.0</td><td>1.0</td><td>6.0</td></tr></table>
+ <svg class="fig" viewBox="0 0 360 200" id="graphL"></svg>
+ <p style="font-size:15px">Shake faster: the waves get <b>shorter</b>, and the speed stays the same.</p>
+</section>
+
+<!-- 11 -->
+<section class="pg" data-t="02 What sets the speed" data-ep="2">
+ <h2 class="sec">The medium sets the speed</h2>
+ <p style="font-size:15px">Your hand chooses <m>f</m>. The <b>medium</b> chooses <m>v</m>. Then <m>λ = v ÷ f</m> follows. A tighter string carries waves faster.</p>
+ <table class="tbl"><tr><th>wave</th><th>about</th></tr>
+  <tr><td>sound in air (20 °C)</td><td>343 m/s</td></tr><tr><td>sound in water</td><td>1480 m/s</td></tr><tr><td>sound in steel</td><td>5000 m/s</td></tr>
+  <tr><td>quake P wave (longitudinal), crust</td><td>6.0 km/s</td></tr><tr><td>quake S wave (transverse), crust</td><td>3.5 km/s</td></tr><tr><td>light in empty space</td><td><m>3.00 × 10^8</m> m/s</td></tr></table>
+ <div class="ex"><h4><span>Example 1</span>The Tofino swell: λ = 40 m, T = 5.0 s.</h4><div class="sol">
+  <m>f = \frac{1}{5.0} = 0.20</m> Hz<br>
+  <m>v = fλ = 0.20 × 40 = 8.0</m> m/s<span class="why">About a fast run.</span>
+  <div class="ans">8.0 m/s</div></div></div>
+ <div class="ex"><h4><span>Example 2</span>A 440 Hz note in air at 20 °C. Find λ.</h4><div class="sol">
+  <m>λ = \frac{v}{f} = \frac{343}{440} = 0.78</m> m<span class="why">Rearrange v = fλ.</span>
+  <div class="ans">0.78 m</div></div></div>
+ <div class="ex"><h4><span>Example 3</span>The Big One drill: a quake starts 210 km from your school. When do P and S waves arrive?</h4><div class="sol">
+  <svg class="fig" viewBox="0 0 360 170" id="quake"></svg>
+  P: <m>t = \frac{210}{6.0} = 35</m> s<span class="why">Time = distance over speed.</span>
+  S: <m>t = \frac{210}{3.5} = 60</m> s<br>
+  Gap: <m>60 − 35 = 25</m> s<span class="why">The fast, usually weaker P wave is a warning. Drop, cover, hold on.</span>
+  <div class="ans">35 s and 60 s</div></div></div>
+</section>
+
+<!-- 12 -->
+<section class="pg" data-t="02 Together" data-ep="2">
+ <div class="cm"><span class="nar">Skipping rope in the gym</span>
+  <svg class="fig" viewBox="0 0 360 130" id="rope"></svg>
+  <div class="say d" data-mood="happy"><div>Jun shakes the end 10 times in 5.0 s. A crest travels 12 m in 3.0 s. Your turn.</div></div></div>
+ <div class="together"><div class="tag">Together</div>
+  <p>Tap a tile, then a box.</p>
+  <p style="margin-top:8px"><b>1</b> Frequency: <span class="blank" data-k="2.0 Hz"></span></p>
+  <p><b>2</b> Period: <span class="blank" data-k="0.50 s"></span></p>
+  <p><b>3</b> Wave speed: <span class="blank" data-k="4.0 m/s"></span></p>
+  <p><b>4</b> Wavelength: <span class="blank" data-k="2.0 m"></span></p>
+  <div class="picks"><button>4.0 m/s</button><button>2.0 m</button><button>0.50 s</button><button>8.0 m</button><button>2.0 Hz</button><button>36 m/s</button></div>
+  <p class="done">Count for f, flip for T, distance over time for v, then λ = v ÷ f.</p></div>
+ <div class="side tip"><b>Tip</b><span>Write the three numbers <m>v</m>, <m>f</m>, <m>λ</m> in a list. Two known means the third is one step away.</span></div>
+</section>
+
+<!-- 13 -->
+<section class="pg" data-t="02 Practice" data-ep="2">
+ <div class="prob"><h4>Problem set 2</h4>
+  <div class="parts">
+   <div class="part">(1) <m>f = 2.0</m> Hz, <m>λ = 3.0</m> m. Speed? <button class="reveal" data-a="#v = 2.0 × 3.0 = 6.0# m/s.">Answer</button></div>
+   <div class="part">(2) <m>v = 12</m> m/s, <m>f = 4.0</m> Hz. Wavelength? <button class="reveal" data-a="#λ = \frac{12}{4.0} = 3.0# m.">Answer</button></div>
+   <div class="part">(3) A sound in air has λ = 0.50 m. Frequency? <button class="reveal" data-a="#f = \frac{343}{0.50} = 686# Hz, about 690 Hz.">Answer</button></div>
+   <div class="part">(4) A crest travels 240 m in 30 s; λ = 40 m. Find v and f. <button class="reveal" data-a="#v = \frac{240}{30} = 8.0# m/s. #f = \frac{8.0}{40} = 0.20# Hz.">Answer</button></div>
+   <div class="part">(5) A quake is 420 km away. P–S gap? <button class="reveal" data-a="#\frac{420}{3.5} − \frac{420}{6.0} = 120 − 70 = 50# s.">Answer</button></div>
+  </div></div>
+ <div class="cm"><div class="say j" data-mood="proud"><div>I'll shake the rope twice as fast, so the wave arrives in half the time!</div></div>
+  <div class="say d shout" data-mood="wow"><div><span class="sfx s">Nope!</span> Same rope, same speed. You only made the waves shorter.</div></div></div>
+ <div class="warn"><h4>Common mistake: faster shaking, faster wave</h4>
+  <p class="no">Double <m>f</m>, so double <m>v</m>.</p>
+  <p class="yes">Same medium: <m>v</m> stays, so double <m>f</m> means half <m>λ</m>.</p></div>
+ <div class="further"><div class="tag">Think further</div><p>A wave goes from a thin rope into a thick rope, where it is slower. What happens to f and λ?</p>
+  <div class="part"><button class="reveal" data-a="f stays the same: each arriving crest makes one new crest. Since #λ = \frac{v}{f}#, the wavelength gets shorter.">Show idea</button></div></div>
+</section>
+
+<!-- 14 -->
+<section class="pg" data-t="03 Sound" data-ep="3">
+ <div class="strip"><div class="n">03</div><div><small>Episode 3 <span class="stars" data-ep="3"></span></small><h1>Sound and light basics</h1></div></div>
+ <div class="goal"><b>Learning<br>goal</b><div>Explain sound and light as waves, and use their speeds.</div></div>
+ <div class="cm"><span class="nar">Science lab: a ringing bell in a glass jar</span>
+  <svg class="fig" viewBox="0 0 360 180" id="jar"></svg>
+  <div class="say j" data-mood="confused"><div>The pump is taking the air out… the ringing is fading! But I still see the bell.</div></div>
+  <div class="say d" data-mood="point"><div>So sound needs a medium, and light does not.</div></div></div>
+ <p style="font-size:15px">A vibrating object pushes the air next to it, which pushes the next bit of air. These squeezes travel as a <b>longitudinal</b> wave. Your eardrum shakes with them.</p>
+ <div class="box"><h4>What you hear</h4><div style="font-size:15px">
+  <b>Pitch</b> (high or low) goes with <b>frequency</b>.<br><b>Loudness</b> goes with <b>amplitude</b>.<br>People hear about 20 Hz to 20 000 Hz. Higher than that is <b>ultrasound</b>.</div></div>
+ <svg class="fig" viewBox="0 0 360 170" id="notes"></svg>
+</section>
+
+<!-- 15 -->
+<section class="pg" data-t="03 Echoes" data-ep="3">
+ <h2 class="sec">Echoes: sound bounces</h2>
+ <div class="cm"><span class="nar">Howe Sound</span>
+  <svg class="fig" viewBox="0 0 360 170" id="echo"></svg>
+  <div class="say j" data-mood="happy"><div>HELLOOO! … helloo! The cliff answered.</div></div></div>
+ <div class="ex"><h4><span>Example 1</span>The echo comes back after 1.2 s. How far is the cliff?</h4><div class="sol">
+  Total path: <m>343 × 1.2 = 412</m> m<span class="why">Distance = speed × time.</span>
+  One way: <m>412 ÷ 2 = 206</m> m<span class="why">The sound went there and back.</span>
+  <div class="ans">about 210 m</div></div></div>
+ <div class="ex"><h4><span>Example 2</span>Thunder arrives 9.0 s after the flash. How far was the lightning?</h4><div class="sol">
+  <m>d = 343 × 9.0 = 3087</m> m<span class="why">Light arrives almost at once, so the whole 9 s is sound.</span>
+  <div class="ans">about 3.1 km (one way, no halving)</div></div></div>
+ <div class="ex"><h4><span>Example 3</span>A boat's sonar pulse returns from the sea floor after 0.080 s (sound in seawater: 1500 m/s). Depth?</h4><div class="sol">
+  <m>d = \frac{1500 × 0.080}{2} = 60</m> m<span class="why">Down and back, so halve.</span>
+  <div class="ans">60 m</div></div></div>
+</section>
+
+<!-- 16 -->
+<section class="pg" data-t="03 Light" data-ep="3">
+ <h2 class="sec">Light: a wave with no medium</h2>
+ <p style="font-size:15px">Light is an <b>electromagnetic wave</b>: electric and magnetic fields that vibrate at right angles to the direction of travel, so it is transverse. In empty space every such wave has the same speed.</p>
+ <div class="board"><h4>Speed of light</h4><span class="m eq">c = 3.00 × 10^8 \t{ m/s}</span><span class="m eq">c = fλ</span><small>About 870 000 times faster than sound in air.</small></div>
+ <svg class="fig" viewBox="0 0 360 200" id="spectrum"></svg>
+ <p style="font-size:15px">Your eyes see only wavelengths from about 400 nm (violet) to 700 nm (red). The rest is the same kind of wave with other sizes. <b>How we know:</b> a prism spreads sunlight into colours, and in 1800 William Herschel found that a thermometer placed just past the red end still warmed up: invisible infrared.</p>
+ <div class="ex"><h4><span>Example 1</span>The Sun is <m>1.50 × 10^{11}</m> m away. How long does its light take?</h4><div class="sol">
+  <m>t = \frac{1.50 × 10^{11}}{3.00 × 10^8} = 500</m> s<span class="why">About 8.3 minutes.</span>
+  <div class="ans">500 s</div></div></div>
+ <div class="ex"><h4><span>Example 2</span>CBC Radio One in Vancouver: 88.1 MHz. Wavelength?</h4><div class="sol">
+  <m>λ = \frac{c}{f} = \frac{3.00 × 10^8}{8.81 × 10^7} = 3.41</m> m<span class="why">About two people lying end to end.</span>
+  <div class="ans">3.41 m</div></div></div>
+ <div class="ex"><h4><span>Example 3</span>Green light has λ = 500 nm. Frequency?</h4><div class="sol">
+  <m>f = \frac{c}{λ} = \frac{3.00 × 10^8}{5.00 × 10^{−7}} = 6.00 × 10^{14}</m> Hz<span class="why">Change nm to m first.</span>
+  <div class="ans">6.00 × 10¹⁴ Hz</div></div></div>
+</section>
+
+<!-- 17 -->
+<section class="pg" data-t="03 Bounce and bend" data-ep="3">
+ <h2 class="sec">Reflection: the bounce</h2>
+ <svg class="fig" viewBox="0 0 360 180" id="mirror"></svg>
+ <p style="font-size:15px">The <b>normal</b> is a line at right angles to the surface. Angles are measured <b>from the normal</b>. <b>Law of reflection:</b> the angle going in equals the angle coming out. Sound echoes obey it too.</p>
+ <h2 class="sec">Refraction: the bend</h2>
+ <svg class="fig" viewBox="0 0 360 230" id="refract"></svg>
+ <p style="font-size:15px">Light is slower in water, about <m>2.25 × 10^8</m> m/s. A slanted beam bends <b>toward the normal</b> as it slows. That is why a straw in a glass looks broken.</p>
+ <div class="box"><h4>Crossing into a new medium</h4><div style="font-size:15px">Frequency stays the same. Speed changes, so wavelength changes with it.<br>Green light in water: <m>λ = \frac{2.25 × 10^8}{6.00 × 10^{14}}</m> = 375 nm (in air: 500 nm).</div></div>
+ <div class="side tip"><b>Why bend?</b><span>Picture a marching row hitting mud at a slant. The side that enters first slows first, so the row swings round.</span></div>
+</section>
+
+<!-- 18 -->
+<section class="pg" data-t="03 Practice" data-ep="3">
+ <div class="prob"><h4>Problem set 3</h4>
+  <div class="parts">
+   <div class="part">(1) An echo returns in 2.0 s. Distance to the wall? <button class="reveal" data-a="#\frac{343 × 2.0}{2} = 343# m, about 340 m.">Answer</button></div>
+   <div class="part">(2) Wavelength of a 256 Hz note in air? <button class="reveal" data-a="#λ = \frac{343}{256} = 1.34# m.">Answer</button></div>
+   <div class="part">(3) How long does light take to cross 3.00 km? <button class="reveal" data-a="#t = \frac{3000}{3.00 × 10^8} = 1.00 × 10^{−5}# s.">Answer</button></div>
+   <div class="part">(4) A ray hits a mirror 35° from the normal. Angle between the incoming and outgoing rays? <button class="reveal" data-a="Out is also 35°, so #35 + 35 = 70#°.">Answer</button></div>
+   <div class="part">(5) Which has the longer wavelength: red or violet light? <button class="reveal" data-a="Red, about 700 nm against 400 nm. So red has the lower frequency.">Answer</button></div>
+   <div class="part">(6) A 1000 Hz sound goes from air (343 m/s) into water (1480 m/s). New f and λ? <button class="reveal" data-a="f stays 1000 Hz. λ grows from 0.343 m to 1.48 m.">Answer</button></div>
+  </div></div>
+ <div class="cm"><div class="say j" data-mood="wow"><div>In the space movie, the exploding ship goes BOOM!</div></div>
+  <div class="say d" data-mood="happy"><div>Great movie. Bad physics. No air, no sound. You would only see it.</div></div></div>
+ <div class="warn"><h4>Common mistake: louder means higher</h4>
+  <p class="no">Turning up the volume raises the pitch.</p>
+  <p class="yes">Volume changes <b>amplitude</b>. Pitch is <b>frequency</b>.</p></div>
+ <div class="further"><div class="tag">Think further</div><p>At a fireworks show you see the burst before you hear it. You count 2.0 s. How far, and why not halve?</p>
+  <div class="part"><button class="reveal" data-a="#343 × 2.0 = 686# m, about 690 m. The sound travels one way only: from the burst to you.">Show idea</button></div></div>
+</section>
+
+<!-- 19 -->
+<section class="pg explore" data-t="Explore: orcas and drums">
+ <div class="strip"><div class="n">✦</div><div><small>Explore &amp; connect</small><h1>Orcas and drums</h1></div></div>
+ <div class="cm"><span class="nar">Salish Sea</span>
+  <svg class="fig" viewBox="0 0 360 180" id="orca"></svg>
+  <p style="font-size:14.5px">Southern Resident killer whales, an endangered group, hunt salmon, mostly Chinook. They send out clicks and listen for the echoes: <b>echolocation</b>. Boat engines add noise that can hide those echoes, so rules tell boats to keep well back. The killer whale is also an important family crest for many coastal First Nations, including the Haida.</p></div>
+ <div class="cm"><span class="nar">Hide drums</span>
+  <svg class="fig" viewBox="0 0 360 160" id="drum"></svg>
+  <p style="font-size:14.5px">Many First Peoples make and play hand drums with animal hide. A hide drum changes with the weather. Damp air loosens the hide and the pitch drops. Gentle, dry warmth tightens it again: waves cross a tighter hide faster, and the pitch rises. Drummers learn this by doing. The physics: the drum's size fixes λ, so a faster v gives a higher f = v ÷ λ.</p></div>
+ <div class="further"><div class="tag">Try it</div><p>An orca's click comes back from a salmon after 0.040 s (seawater 1500 m/s). How far is the salmon?</p>
+  <div class="part"><button class="reveal" data-a="#\frac{1500 × 0.040}{2} = 30# m.">Show answer</button></div></div>
+</section>
+
+<!-- 20 -->
+<section class="pg tool" data-t="Tech tool: make a wave">
+ <div class="strip"><div class="n">⚙</div><div><small>Tech tool</small><h1>Make a wave</h1></div></div>
+ <div class="cm"><svg class="fig" viewBox="0 0 360 200" id="sim"></svg>
+  <label>Frequency f: <b id="physf7vf"></b><input type="range" id="physf7f" min="0.5" max="4" step="0.5" value="1"></label>
+  <label>Wave speed v (the medium): <b id="physf7vv"></b><input type="range" id="physf7v" min="2" max="6" step="0.5" value="4"></label>
+  <label>Amplitude A: <b id="physf7va"></b><input type="range" id="physf7a" min="0.2" max="1" step="0.1" value="0.6"></label>
+  <label>Time t (slide to run the wave): <b id="physf7vt"></b><input type="range" id="physf7t" min="0" max="2" step="0.05" value="0"></label>
+  <div class="read"><div>Wavelength<b id="physf7rl"></b></div><div>Period<b id="physf7rp"></b></div><div>Duck height<b id="physf7rd"></b></div><div>Crest has moved<b id="physf7rm"></b></div></div></div>
+ <div class="think"><div class="tag">Try these</div>
+  <div class="q"><b>1</b><div>Slide t slowly. Which way does the duck go? <button class="reveal" data-a="Only up and down. The crests move right; the duck stays at 6 m.">Answer</button></div></div>
+  <div class="q"><b>2</b><div>Keep v = 4.0 and double f from 1.0 to 2.0. What happens to λ? <button class="reveal" data-a="It halves: from 4.0 m to 2.0 m.">Answer</button></div></div></div>
+ <div class="side"><b>Model</b><span>A smooth wave moving right that never loses energy. The duck moves only up and down.</span></div>
+</section>
+
+<!-- 21 -->
+<section class="pg review" data-t="Review: summary">
+ <div class="strip"><div class="n">✔</div><div><small>Chapter review</small><h1>The whole chapter</h1></div></div>
+ <div class="board"><h4>Waves</h4>A wave carries <b>energy</b>, not matter.
+  <span class="m eq">f = \frac{1}{T}</span><span class="m eq">v = fλ</span><span class="m eq">c = 3.00 × 10^8 \t{ m/s}</span></div>
+ <div class="sum"><h4>Words</h4><table class="tbl"><tr><th>word</th><th>meaning</th></tr>
+  <tr><td>amplitude A</td><td>rest line to crest</td></tr><tr><td>wavelength λ</td><td>length of one cycle</td></tr>
+  <tr><td>period T</td><td>time of one cycle</td></tr><tr><td>frequency f</td><td>cycles per second</td></tr>
+  <tr><td>transverse</td><td>wiggle across the travel</td></tr><tr><td>longitudinal</td><td>wiggle along the travel</td></tr></table></div>
+ <div class="sum"><h4>Sound and light</h4><table class="tbl"><tr><th></th><th>sound</th><th>light</th></tr>
+  <tr><td>kind</td><td>longitudinal</td><td>transverse, electromagnetic</td></tr><tr><td>medium</td><td>needed</td><td>not needed</td></tr><tr><td>speed</td><td>343 m/s (air)</td><td><m>3.00 × 10^8</m> m/s (vacuum)</td></tr></table></div>
+ <p style="font-size:15px"><span class="hl">The source sets f. The medium sets v. Then λ = v ÷ f.</span> Echo: halve the round trip.</p>
+ <svg class="fig" viewBox="0 0 360 120" id="flow"></svg>
+</section>
+
+<!-- 22 -->
+<section class="pg review" data-t="Review: 1–6">
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>1 &nbsp;In a longitudinal wave the medium moves…</h4>
+  <div class="mc">
+   <button data-w="That describes a transverse wave, like a rope shaken side to side at 90° to its travel. Sound air moves at 0° to the travel line. Rule: longitudinal means along.">at right angles to the wave's travel</button>
+   <button data-r="Back and forth along the direction of travel, making compressions and rarefactions.">back and forth along the travel</button>
+   <button data-w="Then a speaker's air would rush 343 m to you each second, like a gale. It does not; air only jiggles. Rule: waves carry energy, not matter.">forward with the wave, all the way</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>2 &nbsp;A buoy has f = 0.40 Hz. Find its period.</h4>
+  <div class="part"><button class="reveal" data-a="#T = \frac{1}{f} = \frac{1}{0.40} = 2.5# s.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>3 &nbsp;A wave goes from 0.20 m above rest to 0.20 m below. Its amplitude is…</h4>
+  <div class="mc">
+   <button data-w="That is crest to trough, #0.20 + 0.20 = 0.40# m, twice the amplitude. Rule: amplitude is measured from the rest line.">0.40 m</button>
+   <button data-r="Amplitude is rest line to crest: 0.20 m.">0.20 m</button>
+   <button data-w="You added the signed heights: #0.20 + (−0.20) = 0#. But the rope clearly moves 0.20 m from rest. Rule: amplitude is a size, rest to crest.">0 m</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>4 &nbsp;Water waves have f = 1.5 Hz and λ = 0.80 m. Find v, and the time to cross a 6.0 m pool.</h4>
+  <div class="part"><button class="reveal" data-a="#v = fλ = 1.5 × 0.80 = 1.2# m/s. #t = \frac{6.0}{1.2} = 5.0# s.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>5 &nbsp;You double the shaking frequency on the same spring. Then…</h4>
+  <div class="mc">
+   <button data-w="The spring did not change, so v did not. With 6.0 m/s, going from 2.0 to 4.0 Hz gives λ from 3.0 m to 1.5 m. Rule: the medium sets v.">speed doubles</button>
+   <button data-r="Speed is fixed by the spring, so #λ = \frac{v}{f}# becomes half.">wavelength halves</button>
+   <button data-w="Then #v = fλ# would become #4.0 × 3.0 = 12# m/s on the same 6.0 m/s spring. Rule: if v is fixed, f up means λ down.">wavelength stays the same</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>6 &nbsp;A SkyTrain horn sounds at 500 Hz. Find λ in air. Then: an echo from a wall returns in 0.60 s. How far is the wall?</h4>
+  <div class="part"><button class="reveal" data-a="#λ = \frac{343}{500} = 0.69# m. #d = \frac{343 × 0.60}{2} = 103# m, about 100 m.">Show solution</button></div></div>
+</section>
+
+<!-- 23 -->
+<section class="pg review boss" data-t="Review: 7–13 boss battle">
+ <div class="strip"><div class="n">☠</div><div><small>Problems 7–13</small><h1>Boss battle!</h1></div></div>
+ <div class="hp" data-hits="7">BOSS HP <i></i></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>7 &nbsp;Two astronauts float outside a station. Their radios fail. They shout. What happens?</h4>
+  <div class="mc">
+   <button data-w="Sound needs particles, and the space between their helmets has almost none. Check: in the bell jar the ring faded as the air was pumped out. Rule: no medium, no sound.">They hear each other faintly</button>
+   <button data-r="No air between them, so the sound cannot cross. Light can, so hand signals work.">Nothing is heard; signals by hand work</button>
+   <button data-w="You treated sound like light. Light crosses 100 m of vacuum in #3.3 × 10^{−7}# s; sound never does. Rule: only electromagnetic waves cross empty space.">The shout arrives after a delay</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>8 &nbsp;Thunder comes 6.0 s after the flash. Distance? How long did the light take?</h4>
+  <div class="part"><button class="reveal" data-a="#d = 343 × 6.0 = 2058# m, about 2.1 km. Light: #\frac{2058}{3.00 × 10^8} = 6.9 × 10^{−6}# s, so ignoring it was fine.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>9 &nbsp;Note X: 200 Hz, big amplitude. Note Y: 400 Hz, small amplitude. Same air. Which is true?</h4>
+  <div class="mc">
+   <button data-w="You mixed up the two. 400 Hz is more vibrations per second than 200 Hz, so Y is higher; X only has the bigger amplitude. Rule: pitch is frequency.">X is higher in pitch</button>
+   <button data-w="Both are in the same air, so both go 343 m/s. Y just has #λ = 0.86# m against 1.7 m for X. Rule: the medium sets speed.">Y travels faster</button>
+   <button data-r="Higher f means higher pitch (Y); bigger amplitude means louder (X).">Y is higher, X is louder</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>10 &nbsp;A seismometer records P waves, then S waves 40 s later. P: 6.0 km/s, S: 3.5 km/s. How far is the quake?</h4>
+  <div class="part"><button class="reveal" data-a="#\frac{d}{3.5} − \frac{d}{6.0} = 40#. So #d(0.2857 − 0.1667) = 40#, #d = 336# km, about 340 km.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>11 &nbsp;Red light passes from air into glass, where it is slower. What stays the same?</h4>
+  <div class="mc">
+   <button data-w="Speed drops, for example from #3.00# to #2.00 × 10^8# m/s. That is why it bends. Rule: the medium sets speed.">speed</button>
+   <button data-w="λ shrinks with the speed: 700 nm becomes #700 × \frac{2}{3} = 467# nm at #2.00 × 10^8# m/s. Rule: λ = v ÷ f.">wavelength</button>
+   <button data-r="Each crest that arrives sends one crest on, so the number per second cannot change.">frequency</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>12 &nbsp;A time graph of one buoy shows crests 4.0 s apart. A photo shows crests 25 m apart. Find the speed.</h4>
+  <div class="part"><button class="reveal" data-a="T = 4.0 s, λ = 25 m. #v = \frac{λ}{T} = \frac{25}{4.0} = 6.25# m/s, about 6.3 m/s.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>13 &nbsp;A phone sends a 2.0 GHz radio wave (giga = <m>10^9</m>). Its wavelength is…</h4>
+  <div class="mc">
+   <button data-w="You used the speed of sound: #343 ÷ (2.0 × 10^9) = 1.7 × 10^{−7}# m. Radio is electromagnetic. Rule: use c for radio and light."><m>1.7 × 10^{−7}</m> m</button>
+   <button data-r="#λ = \frac{c}{f} = \frac{3.00 × 10^8}{2.0 × 10^9} = 0.15# m.">0.15 m</button>
+   <button data-w="Upside down: #f ÷ c = 6.7#. Check: #fλ = 2.0 × 10^9 × 6.7# is far above c. Rule: λ = c ÷ f.">6.7 m</button>
+  </div></div>
+ <div class="cm clear"><span class="sfx">Chapter clear!</span>
+  <div class="say j" data-mood="cheer"><div>The ferry never sent me water. It sent me energy!</div></div></div>
+</section>
+
+<!-- 24 -->
+<section class="pg" data-t="Where you will use this">
+ <h2 class="sec">Where you will use this</h2>
+ <div class="cm"><svg class="fig" viewBox="0 0 360 150" id="preview"></svg></div>
+ <div class="sum"><h4>Grade 12: Special relativity</h4><p style="font-size:15px">It starts from one surprise about <m>c</m>: everyone measures the same speed of light.</p></div>
+ <div class="sum"><h4>Grade 12: Circular motion</h4><p style="font-size:15px">Period and frequency come back, now for things going round.</p></div>
+ <div class="sum"><h4>Grade 12: Electromagnetic induction</h4><p style="font-size:15px">Generators make current that swings like a wave, 60 times a second in BC homes (60 Hz).</p></div>
+ <div class="sum"><h4>University: Waves and sound, Optics</h4><p style="font-size:15px">Standing waves, the Doppler effect, lenses and interference all grow from this chapter.</p></div>
+ <div class="cm"><div class="say d" data-mood="happy"><div>If one word feels shaky, come back. Wave words are used everywhere.</div></div>
+  <div class="say j" data-mood="proud"><div>Energy moves, stuff stays. And v = fλ.</div></div></div>
+</section>
+</div>
+
+<nav id="bar"><button id="prev">‹</button><button id="cbtn">Contents</button><span id="pno"></span><button class="nx" id="next">Next ›</button></nav>
+<div id="toc"><div><h3>Contents</h3><div id="tocl"></div></div></div>
+<script src="book.js"></script>
+<script src="toon.js"></script>
+<script>
+toonFeedback.right=['j','happy'];
+
+/* picture helpers */
+const physf7_K='#1d2433',physf7_P='#2f7de1',physf7_R='#d23c4a',physf7_N='#0e7c75',physf7_T='#c77700',physf7_D='#5b6576';
+const physf7_t=(x,y,t,c,a,z)=>label(x,y,t,{c,a,s:z});
+const physf7_r=(x,y,w,h,f,o='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}" ${o}/>`;
+const physf7_c=(x,y,r,f,o='')=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" stroke="${physf7_K}" stroke-width="1.8" ${o}/>`;
+const physf7_bg=(h,c='#f4f6f9')=>physf7_r(0,0,360,h,c,'rx="10"');
+const physf7_dash='stroke-dasharray="5 4"';
+/* sine path from x0 to x1: rest line y, amplitude A px, wavelength L px, crest at x = c */
+function physf7_w(x0,x1,y,A,L,c=x0+L/4){let d='';const n=Math.ceil((x1-x0)/1.5);for(let i=0;i<=n;i++){const x=x0+(x1-x0)*i/n;d+=(i?'L':'M')+x.toFixed(1)+' '+(y-A*Math.cos(2*Math.PI*(x-c)/L)).toFixed(1)}return d}
+/* two-headed measure line */
+const physf7_m=(x1,y1,x2,y2,c)=>{const h=x1===x2?[[x1-5,y1,x1+5,y1],[x2-5,y2,x2+5,y2]]:[[x1,y1-5,x1,y1+5],[x2,y2-5,x2,y2+5]];return stroke(`M${x1} ${y1}L${x2} ${y2}`+h.map(q=>`M${q[0]} ${q[1]}L${q[2]} ${q[3]}`).join(''),c,2)};
+const physf7_duck=(x,y)=>`<ellipse cx="${x}" cy="${y-6}" rx="13" ry="8" fill="#ffc93c" stroke="${physf7_K}" stroke-width="1.8"/>${physf7_c(x+9,y-16,7,'#ffc93c')}<path d="M${x+15} ${y-17}l8 3-8 2z" fill="${physf7_T}"/>${physf7_c(x+11,y-18,1.2,physf7_K)}`;
+const physf7_kayak=(x,y)=>`<path d="M${x-38} ${y}q38 16 76 0q-38 -6 -76 0z" fill="#ef5f6b" stroke="${physf7_K}" stroke-width="2"/>`;
+
+/* cover */
+S('cover',`${physf7_bg(190,'#eaf6ff')}<path d="${physf7_w(0,360,140,16,90,45)}L360 190L0 190Z" fill="#8cc4ea" stroke="${physf7_K}" stroke-width="2"/>
+${physf7_kayak(180,153)}${toonAt('j','wow',150,92,.8)}${toonAt('d','point',270,52,1.05)}
+${[24,40,56].map(r=>stroke(`M${48+r*.7} ${90-r*.7}a${r} ${r} 0 0 1 0 ${r*1.4}`,physf7_P,3)).join('')}${toonAt('j','cheer',8,62,.85)}
+<text x="190" y="46" text-anchor="middle" font-family="Bangers,Impact,sans-serif" font-size="27" fill="${physf7_K}">WHAT IS MOVING?</text>`);
+
+/* ferry wake */
+S('ferry',`${physf7_bg(180,'#eaf6ff')}${physf7_r(0,112,360,68,'#8cc4ea')}
+<path d="M14 100h92l-12 20H22z" fill="#fff" stroke="${physf7_K}" stroke-width="2"/>${physf7_r(32,82,56,18,'#fff',`stroke="${physf7_K}" stroke-width="2"`)}${physf7_r(52,68,14,14,'#2f7de1')}${[40,54,68].map(x=>physf7_r(x,87,8,8,'#2f7de1')).join('')}
+${stroke(physf7_w(112,252,124,8,36),physf7_K,2.5)}${physf7_kayak(298,122)}${toonAt('j','wow',270,62,.75)}
+${arrow(135,100,235,100,physf7_R,4)}${physf7_t(185,90,'energy travels',physf7_R)}${physf7_t(180,154,'water only bobs up and down',physf7_K)}${physf7_t(60,135,'ferry')}${physf7_t(298,146,'you')}`);
+
+/* transverse and longitudinal */
+{let coil='';for(let i=0,x=30;i<46;i++){coil+=`M${x.toFixed(1)} 170v36`;x+=6.6-4.4*Math.cos(2*Math.PI*(x-90)/110)}
+S('kinds',`${physf7_bg(250)}${physf7_t(12,20,'Transverse',physf7_P,'start',14)}${stroke(physf7_w(30,330,75,28,110,90),physf7_P,4)}${arrow(150,32,240,32,physf7_K)}${physf7_t(246,36,'wave',physf7_K,'start')}
+${arrow(200,105,200,72,physf7_R)}${arrow(200,75,200,108,physf7_R)}${physf7_t(210,118,'coil moves up and down',physf7_R,'start',11)}
+${physf7_t(12,150,'Longitudinal',physf7_N,'start',14)}${stroke(coil,physf7_N,2)}${arrow(150,145,240,145,physf7_K)}${physf7_t(246,149,'wave',physf7_K,'start')}
+${arrow(150,220,210,220,physf7_R)}${arrow(208,220,148,220,physf7_R)}${physf7_t(180,240,'coil moves to and fro',physf7_R)}${physf7_t(90,222,'squeezed',physf7_N,'middle',11)}${physf7_t(312,222,'stretched',physf7_N,'middle',11)}`)}
+
+/* labelled snapshot: crest at 75, λ = 140 px */
+S('parts',`${physf7_bg(210)}${stroke('M15 110H345',physf7_D,1.5,physf7_dash)}${stroke(physf7_w(15,345,110,55,140,75),physf7_P,4)}
+${physf7_m(75,30,215,30,physf7_R)}${physf7_t(145,22,'wavelength λ',physf7_R)}${physf7_m(215,110,215,56,physf7_N)}${physf7_t(223,42,'amplitude A',physf7_N,'start')}
+${physf7_t(75,48,'crest')}${physf7_t(145,184,'trough')}${physf7_t(145,104,'rest line',physf7_D,'middle',11)}${physf7_t(180,204,'position along the rope (m) →',physf7_D,'middle',11)}`);
+
+/* one spot against time: T = 0.50 s, crests at 0, 0.5, 1.0 */
+{const X=t=>50+t*260;S('history',`${physf7_bg(170)}${stroke('M50 20V130M50 80H340',physf7_D,1.5)}${stroke(physf7_w(50,X(1.05),80,36,130,50),physf7_P,3.5)}
+${[0,.25,.5,.75,1].map(t=>stroke(`M${X(t)} 126v8`,physf7_D,1.5)+physf7_t(X(t),148,t.toFixed(2))).join('')}${stroke('M50 130H340',physf7_D,1.5)}
+${physf7_m(X(0),26,X(.5),26,physf7_R)}${physf7_t(X(.25),19,'period T = 0.50 s',physf7_R)}${physf7_t(44,48,'up',physf7_K,'end')}${physf7_t(44,84,'0',physf7_K,'end')}${physf7_t(195,164,'time (s)')}`)}
+
+/* example rope: λ = 1.5 m = 130 px, crests at 50, 180, 310 */
+S('read',`${physf7_bg(180)}${stroke('M20 100H340',physf7_D,1.5,physf7_dash)}${stroke(physf7_w(20,340,100,40,130,50),physf7_P,4)}
+${physf7_m(50,35,310,35,physf7_R)}${physf7_t(180,27,'3.0 m',physf7_R)}${physf7_m(245,60,245,140,physf7_N)}${stroke('M180 60H245',physf7_N,1.2,physf7_dash)}${physf7_t(253,156,'0.30 m',physf7_N,'start')}
+${[50,180,310].map(x=>physf7_c(x,60,4,physf7_R)).join('')}${physf7_t(180,170,'three crests marked',physf7_D,'middle',11)}`);
+
+/* swell */
+S('swell',`${physf7_bg(180,'#eaf6ff')}<path d="${physf7_w(0,300,112,18,120,50)}L320 140L360 140V180H0Z" fill="#8cc4ea" stroke="${physf7_K}" stroke-width="2"/><path d="M290 180L330 130L360 122V180Z" fill="#f3e3b5" stroke="${physf7_K}" stroke-width="2"/>
+${physf7_m(50,70,170,70,physf7_R)}${physf7_t(110,60,'40 m',physf7_R)}${arrow(190,70,260,70,physf7_N,4)}${physf7_t(225,58,'v = ?',physf7_N)}${toonAt('d','point',288,66,.8)}${physf7_t(130,166,'one crest every 5.0 s')}`);
+
+/* after one period */
+{const row=(y,c,col)=>stroke(`M20 ${y}H340`,physf7_D,1,physf7_dash)+stroke(physf7_w(20,340,y,25,120,c),col,3.5)+physf7_c(c,y-25,5,physf7_R);
+S('period',`${physf7_bg(220)}${physf7_t(12,20,'now (t = 0)',physf7_K,'start')}${row(60,80,physf7_P)}${physf7_t(12,118,'one period later (t = T)',physf7_K,'start')}${row(165,200,physf7_N)}
+${stroke('M80 35V104M80 126V190M200 35V190',physf7_R,1.2,physf7_dash)}${arrow(84,205,198,205,physf7_R)}${physf7_t(206,209,'crest moved λ',physf7_R,'start')}`)}
+
+/* λ against f at v = 6.0 m/s */
+{const X=f=>46+f*42,Y=l=>165-l*42;let d='';for(let f=1.8;f<=6.5;f+=.1)d+=(d?'L':'M')+X(f).toFixed(1)+' '+Y(6/f).toFixed(1);
+S('graphL',`${physf7_bg(200)}${stroke('M46 12V165H340',physf7_K,2)}${[1,2,3,4,5,6].map(f=>stroke(`M${X(f)} 161v8`)+physf7_t(X(f),182,f)).join('')}${[1,2,3].map(l=>stroke(`M42 ${Y(l)}h8`)+physf7_t(38,Y(l)+4,l,physf7_K,'end')).join('')}
+${stroke(d,physf7_P,3)}${[[2,3],[3,2],[4,1.5],[6,1]].map(([f,l])=>physf7_c(X(f),Y(l),4.5,'#ef5f6b')).join('')}${physf7_t(195,196,'frequency f (Hz)')}${physf7_t(56,18,'wavelength λ (m)',physf7_K,'start')}${physf7_t(318,60,'v = 6.0 m/s',physf7_P,'end')}`)}
+
+/* quake */
+S('quake',`${physf7_bg(170,'#eaf6ff')}${physf7_r(0,100,360,70,'#d9c3a0')}${stroke('M0 100H360',physf7_K,2)}
+${[12,24,36].map(r=>`<circle cx="50" cy="120" r="${r}" fill="none" stroke="${physf7_R}" stroke-width="2"/>`).join('')}${physf7_c(50,120,5,physf7_R)}
+${physf7_r(285,64,50,36,'#fff',`stroke="${physf7_K}" stroke-width="2"`)}<path d="M279 64l31-22 31 22z" fill="#ef5f6b" stroke="${physf7_K}" stroke-width="2"/>${physf7_t(310,88,'school',physf7_K,'middle',11)}
+${physf7_m(50,32,310,32,physf7_K)}${physf7_t(180,24,'210 km')}${arrow(100,118,240,118,physf7_P,3)}${physf7_t(170,113,'P: 6.0 km/s',physf7_P)}${arrow(100,144,190,144,physf7_T,3)}${physf7_t(198,148,'S: 3.5 km/s',physf7_T,'start')}${physf7_t(50,165,'quake',physf7_R)}`);
+
+/* rope in the gym */
+S('rope',`${physf7_bg(130)}${toonAt('j','happy',6,36,.85)}${stroke(physf7_w(70,340,80,22,90),'#a8743f',5)}${physf7_r(340,30,8,80,'#5b6576')}${arrow(180,35,260,35,physf7_R)}${physf7_t(220,26,'crest: 12 m in 3.0 s',physf7_R)}${physf7_t(200,122,'10 shakes in 5.0 s')}`);
+
+/* bell jar */
+S('jar',`${physf7_bg(180)}<path d="M110 150V70q0-55 70-55t70 55v80z" fill="#e8f1fd" stroke="${physf7_K}" stroke-width="2.5"/>${physf7_r(95,150,170,12,'#5b6576')}
+<path d="M155 112q0-40 25-40t25 40z" fill="#ffc93c" stroke="${physf7_K}" stroke-width="2"/>${physf7_c(180,118,6,physf7_K)}${stroke('M180 72V15','#5b6576',2)}${stroke('M265 156H310V120','#5b6576',8)}${physf7_t(310,110,'to pump')}
+${arrow(145,92,60,92,physf7_P,3)}${physf7_t(55,80,'light',physf7_P)}${physf7_t(55,110,'gets out',physf7_P)}${[20,32].map(r=>stroke(`M${260+r*.3} ${55-r*.6}a${r} ${r} 0 0 1 0 ${r*1.2}`,'#c5ccd8',2,physf7_dash)).join('')}${physf7_t(308,30,'sound fades',physf7_R)}${physf7_t(180,176,'air pumped out')}`);
+
+/* low and high, soft and loud */
+S('notes',`${physf7_bg(170)}${[[10,8,'low pitch, soft',12,110,40,physf7_P],[185,8,'high pitch, soft',12,45,40,physf7_N],[10,92,'low pitch, loud',23,110,128,physf7_P],[185,92,'high pitch, loud',23,45,128,physf7_N]].map(([x,y,t,A,L,cy,c])=>physf7_t(x+82,y+10,t,physf7_K,'middle',11.5)+stroke(`M${x} ${cy+4}h165`,'#c5ccd8',1)+stroke(physf7_w(x,x+165,cy+4,A,L),c,2.5)).join('')}`);
+
+/* echo */
+S('echo',`${physf7_bg(170,'#eaf6ff')}${physf7_r(0,130,360,40,'#8cc4ea')}<path d="M290 130L300 20L360 10V130Z" fill="#8b93a3" stroke="${physf7_K}" stroke-width="2"/><path d="M0 130h80l-8 12H0z" fill="#a8743f"/>${toonAt('j','cheer',14,66,.85)}
+${arrow(88,70,285,70,physf7_P,3)}${physf7_t(185,60,'out',physf7_P)}${arrow(285,100,88,100,physf7_R,3)}${physf7_t(185,118,'echo back',physf7_R)}${physf7_m(75,34,292,34,physf7_K)}${physf7_t(185,24,'one way = ?')}${physf7_t(185,158,'there and back: 1.2 s')}`);
+
+/* electromagnetic spectrum */
+{const names=[['radio','#f0ebff'],['micro','#e8f1fd'],['infrared','#fde3e3'],['see','#fff'],['ultraviolet','#e9ddff'],['X-ray','#dbe4ee'],['gamma','#cfd6e2']],w=[48,44,62,28,70,46,38];let x=12,s='';
+names.forEach(([n,c],i)=>{s+=physf7_r(x,45,w[i],40,c,`stroke="${physf7_K}" stroke-width="1.5"`);if(n!=='see')s+=physf7_t(x+w[i]/2,69,n,physf7_K,'middle',10.5);x+=w[i]});
+const v=12+48+44+62,col=['#d23c4a','#f08a24','#f4d000','#2e9e5b','#2f7de1','#7a5cd6'];col.forEach((c,i)=>s+=physf7_r(v+i*28/6,45,28/6+.3,40,c));
+S('spectrum',`${physf7_bg(200)}${s}${arrow(250,26,90,26,physf7_R,2)}${physf7_t(172,18,'longer wavelength',physf7_R)}${arrow(110,102,270,102,physf7_P,2)}${physf7_t(190,118,'higher frequency',physf7_P)}
+${stroke(`M${v} 86L60 132M${v+28} 86L300 132`,physf7_D,1.2,physf7_dash)}${col.map((c,i)=>physf7_r(60+i*40,132,40.5,26,c)).join('')}${physf7_t(60,174,'700 nm')}${physf7_t(300,174,'400 nm')}${physf7_t(180,174,'visible light')}${physf7_t(180,193,'red → violet',physf7_D,'middle',11)}`)}
+
+/* mirror: 40° from the normal */
+{const dx=130*Math.sin(Math.PI*40/180),dy=130*Math.cos(Math.PI*40/180);
+S('mirror',`${physf7_bg(180)}${physf7_r(30,140,300,10,'#9cc7e8',`stroke="${physf7_K}"`)}${stroke('M180 140V20',physf7_D,1.5,physf7_dash)}${arrow(180-dx,140-dy,180,140,physf7_P,3)}${arrow(180,140,180+dx,140-dy,physf7_R,3)}
+${stroke('M180 100a40 40 0 0 0 -25.7 9.4',physf7_P,2)}${stroke('M180 100a40 40 0 0 1 25.7 9.4',physf7_R,2)}${physf7_t(160,90,'40°',physf7_P)}${physf7_t(200,90,'40°',physf7_R)}${physf7_t(180,14,'normal',physf7_D)}${physf7_t(86,30,'in',physf7_P)}${physf7_t(274,30,'out',physf7_R)}${physf7_t(180,170,'mirror')}`)}
+
+/* refraction: 40° in air, 29° in water */
+{const a=Math.PI*40/180,b=Math.PI*29/180;
+S('refract',`${physf7_bg(230)}${physf7_r(0,115,360,115,'#cfe6f7')}${stroke('M0 115H360',physf7_K,2)}${stroke('M180 15V215',physf7_D,1.5,physf7_dash)}${arrow(180-110*Math.sin(a),115-110*Math.cos(a),180,115,physf7_P,3.5)}${arrow(180,115,180+100*Math.sin(b),115+100*Math.cos(b),physf7_R,3.5)}
+${stroke(`M${180+100*Math.sin(a)*.95} ${115+100*Math.cos(a)*.95}L180 115`,'#8b93a3',1.5,physf7_dash)}${physf7_t(164,68,'40°',physf7_P)}${physf7_t(194,180,'29°',physf7_R)}${physf7_t(270,45,'air: fast')}${physf7_t(80,190,'water: slower')}${physf7_t(268,188,'no bend',physf7_D,'start',11)}${physf7_t(180,11,'normal',physf7_D,'middle',11)}`)}
+
+/* orca */
+S('orca',`${physf7_bg(180,'#cfe6f7')}<path d="M20 92q30-44 90-30l14-26 10 30q30 8 34 26q-30 28-90 18l-30 20l6-28q-20-2-34-10z" fill="${physf7_K}"/><ellipse cx="135" cy="80" rx="10" ry="5" fill="#fff"/><path d="M70 100q40 16 84-4q-30 26-84 4z" fill="#fff"/>
+<path d="M300 92q18-18 38 0q-20 18-38 0l-12 10v-20z" fill="#ef8a76" stroke="${physf7_K}" stroke-width="2"/>
+${[14,26,38].map(r=>stroke(`M${175+r*.5} ${78-r*.7}a${r} ${r} 0 0 1 0 ${r*1.4}`,physf7_P,2.5)).join('')}${[14,26].map(r=>stroke(`M${272-r*.5} ${112-r*.6}a${r} ${r} 0 0 0 0 ${r*1.2}`,physf7_R,2.5)).join('')}
+${physf7_t(215,30,'click →',physf7_P)}${physf7_t(240,156,'← echo',physf7_R)}${physf7_t(320,130,'salmon')}${physf7_t(80,156,'orca')}`);
+
+/* drum */
+S('drum',`${physf7_bg(160)}${[[95,'damp hide: looser',60,physf7_P],[265,'dry, warm: tighter',30,physf7_R]].map(([x,t,L,c])=>physf7_c(x,50,38,'#e4c79a')+physf7_c(x,50,30,'#f3e3c3')+stroke(physf7_w(x-60,x+60,130,8,L),c,2.5)+physf7_t(x,154,t,c)).join('')}${physf7_t(180,56,'→',physf7_K,'middle',22)}${physf7_t(95,110,'lower pitch',physf7_P,'middle',11)}${physf7_t(265,110,'higher pitch',physf7_R,'middle',11)}`);
+
+/* flow */
+S('flow',`${[['source: f',6],['medium: v',126],['λ = v ÷ f',246]].map(([t,x],i)=>physf7_r(x,35,108,46,['#fff6d9','#e8f1fd','#e3f6f4'][i],`rx="6" stroke="${physf7_K}" stroke-width="2"`)+physf7_t(x+54,63,t,physf7_K,'middle',14)+(i<2?arrow(x+109,58,x+120,58,physf7_K,2):'')).join('')}${physf7_t(180,106,'the three-step wave check',physf7_N)}`);
+
+/* preview */
+S('preview',`${physf7_bg(150)}${stroke(physf7_w(10,110,65,22,45),physf7_P,3)}${physf7_t(60,130,'light: c')}<circle cx="180" cy="65" r="34" fill="none" stroke="#9aa3b2" stroke-width="2" ${physf7_dash}/>${physf7_c(214,65,9,'#ef5f6b')}${physf7_t(180,130,'period')}${stroke('M250 65H350',physf7_D,1.2)}${stroke(physf7_w(250,350,65,26,50),physf7_R,3)}${physf7_t(300,130,'60 Hz')}`);
+
+/* tool: 1 m = 26 px across, 55 px up */
+function physf7_sim(){const f=+physf7f.value,v=+physf7v.value,A=+physf7a.value,t=+physf7t.value,L=v/f,X=m=>24+m*26,y=100,
+ at=m=>A*Math.cos(2*Math.PI*(m-v*t)/L),h=Math.abs(at(6))<.005?0:at(6);
+ let s=physf7_bg(200,'#eaf6ff')+`<path d="${physf7_w(24,336,y,A*55,L*26,24+v*t*26)}L336 180H24Z" fill="#8cc4ea" stroke="${physf7_K}" stroke-width="2"/>`+stroke('M24 100H336',physf7_D,1,physf7_dash)+stroke(`M${X(6)} 30V180`,physf7_D,1,physf7_dash)+physf7_duck(X(6),y-h*55);
+ for(let m=0;m<=12;m+=2)s+=physf7_t(X(m),195,m+(m===12?' m':''),physf7_D,'middle',11);
+ S('sim',s+physf7_t(348,18,'v = '+v.toFixed(1)+' m/s →',physf7_R,'end')+physf7_t(12,18,'λ = '+L.toFixed(2)+' m',physf7_K,'start'));
+ physf7vf.textContent=f.toFixed(1)+' Hz';physf7vv.textContent=v.toFixed(1)+' m/s';physf7va.textContent=A.toFixed(1)+' m';physf7vt.textContent=t.toFixed(2)+' s';
+ physf7rl.textContent=L.toFixed(2)+' m';physf7rp.textContent=(1/f).toFixed(2)+' s';physf7rd.textContent=h.toFixed(2).replace('-','−')+' m';physf7rm.textContent=(v*t).toFixed(2)+' m'}
+[physf7f,physf7v,physf7a,physf7t].forEach(e=>e.oninput=physf7_sim);physf7_sim();
+</script>
+</body>
+</html>
