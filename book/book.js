@@ -98,6 +98,8 @@ tocl.innerHTML=P.map((p,i)=>`<button data-p="${i}"><span>${i+1}</span>${p.datase
 cbtn.onclick=()=>toc.classList.add('on');toc.onclick=e=>{const b=e.target.closest('[data-p]');if(b){toc.classList.remove('on');book.scrollTo({left:b.dataset.p*book.clientWidth})}else if(e.target===toc)toc.classList.remove('on')};
 /* #p3 = page 3; #d26 or #u12 = first page of that lesson day (data-day on the page) */
 const start=()=>{const h=location.hash.slice(1);let n=/^p\d+$/.test(h)?+h.slice(1)-1:P.findIndex(p=>(p.dataset.day||'').split(' ').includes(h));if(n<0)n=0;book.scrollTo({left:n*book.clientWidth});mark()};
+/* a problem part: keep its question text (with inline maths) as one block before the answer button */
+document.querySelectorAll('.part').forEach(e=>{const n=[...e.childNodes].filter(x=>x.nodeName!=='BUTTON'&&!(x.nodeType===3&&!x.textContent.trim()));if(n.length>1||n.some(x=>x.nodeType===3)){const s=document.createElement('span');s.className='pq';s.append(...n);e.prepend(s)}});
 addEventListener('load',start);addEventListener('hashchange',()=>{if(!/^p\d+$/.test(location.hash.slice(1)))start()});
 addEventListener('resize',()=>book.scrollTo({left:cur()*book.clientWidth}));
 

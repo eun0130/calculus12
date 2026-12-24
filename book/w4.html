@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Chapter 4: The derivative begins</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=STIX+Two+Text:ital,wght@0,500;1,500&family=Bangers&display=swap">
+<link rel="stylesheet" href="book.css">
+</head>
+<body>
+<div id="book">
+
+<!-- 1 cover -->
+<section class="pg" data-t="Cover">
+ <div class="cm cover">
+  <span class="six">4</span>
+  <span class="ep">CHAPTER 4</span>
+  <h1>The derivative<br>begins</h1>
+  <p style="color:#1d2433;font-weight:700">Far away, no gaps, and the speed right now</p>
+  <svg class="fig" viewBox="0 0 360 180" id="coverArt"></svg>
+ </div>
+ <div class="quote">A speed camera flashes: 62 km/h. No time passes in one flash. How can there be a speed at one single instant?<small>You will answer this on page 17.</small></div>
+ <div class="cast">
+  <div><svg viewBox="0 0 80 80" data-who="j" data-mood="happy"></svg><span><b>Jun</b><br>Grade 12. Fast on a bike, slow to trust zero.</span></div>
+  <div><svg viewBox="0 0 80 80" data-who="d" data-mood="proud"></svg><span><b>Professor Delta</b><br>A cat shaped like Δ, the sign for “change”.</span></div>
+ </div>
+ <div class="mapc">
+  <div><b>01</b>Far, far away: limits at infinity<em style="margin-left:auto;color:var(--dim);font-style:normal">p. 3</em></div>
+  <div><b>02</b>No gaps: continuity and the IVT<em style="margin-left:auto;color:var(--dim);font-style:normal">p. 9</em></div>
+  <div><b>03</b>From average to right now<em style="margin-left:auto;color:var(--dim);font-style:normal">p. 15</em></div>
+  <div><b>04</b>The derivative<em style="margin-left:auto;color:var(--dim);font-style:normal">p. 21</em></div>
+  <div><b style="color:var(--coral)">✦</b>Explore: the skydiver<em style="margin-left:auto;color:var(--dim);font-style:normal">p. 28</em></div>
+  <div><b style="color:var(--blue)">⚙</b>Tech tool: the sliding secant<em style="margin-left:auto;color:var(--dim);font-style:normal">p. 29</em></div>
+  <div><b style="color:var(--violet)">✔</b>Review and boss battle<em style="margin-left:auto;color:var(--dim);font-style:normal">p. 30</em></div>
+ </div>
+ <div class="hint">Swipe left or tap Next to turn the page →</div>
+</section>
+
+<!-- 2 get ready -->
+<section class="pg" data-t="Get ready">
+ <div class="cm">
+  <span class="nar">Monday, on the bus</span>
+  <div class="say j" data-mood="confused"><div>This week says “infinity” and “right now”. Both sound impossible.</div></div>
+  <div class="say d" data-mood="happy"><div>You already own the tools. Seven quick checks first. Tap to see each answer.</div></div>
+ </div>
+ <div class="ready"><div class="from">Chapter 1 · <a href="../lesson.html#d3">Factoring and fractions</a></div>
+  <h4>1 &nbsp;Simplify <m>\frac{x^2 − 4}{x − 2}</m> for <m>x ≠ 2</m>.</h4>
+  <div class="part"><button class="reveal" data-a="#\frac{(x − 2)(x + 2)}{x − 2} = x + 2#">Show answer</button></div></div>
+ <div class="ready"><div class="from">Chapter 1 · <a href="../lesson.html#d3">Factoring and fractions</a></div>
+  <h4>2 &nbsp;Expand <m>(x + h)^2</m>.</h4>
+  <div class="part"><button class="reveal" data-a="#x^2 + 2xh + h^2#. The middle term is easy to forget.">Show answer</button></div></div>
+ <div class="ready"><div class="from">Chapter 3 · <a href="../lesson.html#d12">Limits from tables and graphs</a></div>
+  <h4>3 &nbsp;What does <m>\lim_{x->2} (x + 3)</m> ask, and what is it?</h4>
+  <div class="part"><button class="reveal" data-a="Where #x + 3# is heading when #x# gets close to 2. It heads to 5.">Show answer</button></div></div>
+ <div class="ready"><div class="from">Chapter 3 · <a href="../lesson.html#d13">Limits by algebra</a></div>
+  <h4>4 &nbsp;Find <m>\lim_{x->3} \frac{x^2 − 9}{x − 3}</m>.</h4>
+  <div class="part"><button class="reveal" data-a="Cancel first: #x + 3#, so the limit is 6. Putting in 3 at once gives 0 ÷ 0.">Show answer</button></div></div>
+ <div class="ready"><div class="from">Chapter 3 · <a href="../lesson.html#d14">One-sided limits</a></div>
+  <h4>5 &nbsp;<m>f(x) = x</m> for <m>x &lt; 1</m> and <m>f(x) = 4</m> for <m>x ≥ 1</m>. Left and right limits at 1?</h4>
+  <div class="part"><button class="reveal" data-a="Left: 1. Right: 4. They differ, so there is no limit at 1.">Show answer</button></div></div>
+ <div class="ready"><div class="from">Chapter 1 · <a href="../lesson.html#d4">Negative and fraction powers</a></div>
+  <h4>6 &nbsp;How big is <m>\frac{1}{x^2}</m> when <m>x = 100</m>?</h4>
+  <div class="part"><button class="reveal" data-a="#\frac{1}{10000} = 0.0001#. Very small.">Show answer</button></div></div>
+ <div class="ready"><div class="from">Chapter 1 · <a href="../lesson.html#d1">Functions</a></div>
+  <h4>7 &nbsp;Slope of the line through <m>(1, 2)</m> and <m>(4, 11)</m>?</h4>
+  <div class="part"><button class="reveal" data-a="Rise over run: #\frac{11 − 2}{4 − 1} = \frac{9}{3} = 3#.">Show answer</button></div></div>
+ <div class="cm"><div class="say j" data-mood="proud"><div>Seven checks done. Bring on infinity!</div></div></div>
+</section>
+
+<!-- 3 episode 1 -->
+<section class="pg" data-t="01 Far, far away" data-day="d16" data-ep="1">
+ <div class="strip"><div class="n">01</div><div><small>Episode 1 <span class="stars" data-ep="1"></span></small><h1>Far, far away</h1></div></div>
+ <a class="les" href="../lesson.html#d16"><b>Lesson</b>Day 16: limits at infinity, with drills ›</a>
+ <div class="goal"><b>Learning<br>goal</b><div>Say what a function heads to when <m>x</m> gets huge, and name its asymptotes.</div></div>
+ <p class="lead">Scientists ask this all the time. Where does a cooling drink end up? What level does a medicine settle at? Engineers call it the “long run”.</p>
+ <div class="cm">
+  <span class="nar">In the kitchen</span>
+  <svg class="fig" viewBox="0 0 360 160" id="tea"></svg>
+  <div class="say j" data-mood="happy"><div>My tea was 80 degrees. Now it is 26. Wait long enough and it reaches 0, right?</div></div>
+  <div class="say d big" data-mood="laugh"><div><span class="sfx s">Brrr!</span> Only if your kitchen is a freezer. It heads to <b>room temperature</b>, 20 degrees.</div></div>
+  <div class="say j" data-mood="think"><div>So it gets closer and closer to 20, but I never see the very last moment.</div></div>
+  <div class="say d" data-mood="point"><div>That is a <b>limit at infinity</b>.</div></div>
+ </div>
+ <div class="think"><div class="tag">Think first</div>
+  <div class="q"><b>1</b><div>Share 1 pizza among 10, then 100, then 1000 people. What happens to one slice? <button class="reveal" data-a="0.1, then 0.01, then 0.001 of a pizza. It gets near 0, but is never 0.">Answer</button></div></div>
+  <div class="q"><b>2</b><div>Is there a number of people that makes a slice exactly 0? <button class="reveal" data-a="No. #\frac{1}{x}# is positive for every positive #x#. Zero is where it is heading, not a value it takes.">Answer</button></div></div>
+ </div>
+ <div class="side"><b>New word</b><span><m>∞</m> (infinity) is <b>not a number</b>. <m>x → ∞</m> just means “<m>x</m> keeps growing, past every number you name”.</span></div>
+</section>
+
+<!-- 4 definition -->
+<section class="pg" data-t="01 The exact meaning" data-ep="1">
+ <div class="box"><h4>Definition: limit at infinity</h4><div>
+  We write <span class="m eq">\lim_{x→∞} f(x) = L</span> when <m>f(x)</m> gets as close to the number <m>L</m> as we like, and stays that close, once <m>x</m> is large enough.
+  <span style="display:block;font-size:14px;color:var(--dim)"><m>L</m> must be one ordinary number. If the values grow without end, there is no <m>L</m>. We then write “<m>= ∞</m>” to say how it fails.</span>
+ </div></div>
+ <svg class="fig" viewBox="0 0 360 170" id="recip"></svg>
+ <div class="cap">The graph of <m>y = \frac{1}{x}</m>: it sinks toward the line <m>y = 0</m>.</div>
+ <table class="tbl tblx"><tr><th><i>x</i></th><th>10</th><th>100</th><th>1000</th></tr><tr><td><m>\frac{1}{x}</m></td><td>0.1</td><td>0.01</td><td>0.001</td></tr><tr><td><m>3 + \frac{1}{x}</m></td><td>3.1</td><td>3.01</td><td>3.001</td></tr></table>
+ <h2 class="sec">Why <m>3 + \frac{1}{x} → 3</m></h2>
+ <p style="font-size:15px">Play a game. You name how close to 3 you want to be. “Within 0.01.” Then I only need <m>x > 100</m>, because then <m>\frac{1}{x}</m> is smaller than 0.01. “Within 0.001.” I take <m>x > 1000</m>. I always win. That is why the limit is 3.</p>
+ <div class="box"><h4>Definition: horizontal asymptote</h4><div style="font-size:15px">If <m>\lim_{x→∞} f(x) = L</m> or <m>\lim_{x→−∞} f(x) = L</m>, the flat line <m>y = L</m> is a <b>horizontal asymptote</b>: a line the graph hugs far out.</div></div>
+ <div class="side tip"><b>Note</b><span>A graph may cross its horizontal asymptote near the middle. The line only tells you about the far ends.</span></div>
+</section>
+
+<!-- 5 why the strongest term -->
+<section class="pg" data-t="01 The strongest term wins" data-ep="1">
+ <h2 class="sec">Who is the strongest?</h2>
+ <svg class="fig" viewBox="0 0 360 150" id="race"></svg>
+ <table class="tbl tblx"><tr><th><i>x</i></th><th>3<i>x</i>²</th><th>5<i>x</i></th><th>5<i>x</i> as part of 3<i>x</i>²</th></tr>
+  <tr><td>10</td><td>300</td><td>50</td><td>17%</td></tr>
+  <tr><td>100</td><td>30000</td><td>500</td><td>1.7%</td></tr>
+  <tr><td>1000</td><td>3000000</td><td>5000</td><td>0.17%</td></tr></table>
+ <p style="font-size:15px">The <b>highest power</b> takes over. The other terms become crumbs.</p>
+ <div class="board"><h4>Divide by the highest power</h4>
+  <span class="m eq">\frac{6x^2}{3x^2 + 2} = \frac{6}{3 + \frac{2}{x^2}} → \frac{6}{3} = 2</span>
+  <small>Dividing top and bottom by the same nonzero number keeps a fraction equal. Every other piece turns into a number over a power of <m>x</m>, and that goes to 0.</small>
+ </div>
+ <div class="thm"><h4>Three cases (ratio of polynomials)</h4><div>
+  <table class="tbl tblx"><tr><th>highest power</th><th>example</th><th>limit</th></tr>
+   <tr><td>bigger below</td><td><m>\frac{x + 1}{x^2}</m></td><td>0</td></tr>
+   <tr><td>same</td><td><m>\frac{3x^2}{2x^2 + 5}</m></td><td><m>\frac{3}{2}</m></td></tr>
+   <tr><td>bigger on top</td><td><m>\frac{x^2}{x + 1}</m></td><td>grows</td></tr></table>
+  <span style="font-size:14px">Check at <m>x = 1000</m>: about 0.001, then 1.5, then about 999.</span></div></div>
+ <div class="box"><h4>Definition: vertical asymptote</h4><div style="font-size:15px">The line <m>x = a</m> is a <b>vertical asymptote</b> when <m>f(x)</m> grows without end (up or down) as <m>x</m> gets close to <m>a</m>. For a fraction: bottom 0 and top <b>not</b> 0 at <m>a</m>.</div></div>
+</section>
+
+<!-- 6 examples 1-4 -->
+<section class="pg" data-t="01 Examples 1–4" data-ep="1">
+ <div class="ex"><h4><span>Example 1</span><m>\lim_{x→∞} \frac{3x + 5}{2x − 1}</m> <em class="on">on-ramp</em></h4><div class="sol"><b>Solution</b>Divide every term by <m>x</m>.
+  <span class="m eq">\frac{3 + \frac{5}{x}}{2 − \frac{1}{x}}</span>
+  <span class="why"><m>\frac{5}{x} → 0</m> and <m>\frac{1}{x} → 0</m>. At <m>x = 1000</m>: <m>3005 ÷ 1999 ≈ 1.503</m>.</span>
+  <div class="ans"><m>\frac{3}{2}</m></div></div></div>
+ <div class="ex"><h4><span>Example 2</span><m>\lim_{x→∞} \frac{4x + 1}{x^2 + 3}</m></h4><div class="sol"><b>Solution</b>The highest power is <m>x^2</m>. Divide by it.
+  <span class="m eq">\frac{\frac{4}{x} + \frac{1}{x^2}}{1 + \frac{3}{x^2}} → \frac{0}{1}</span>
+  <span class="why">The top dies, the bottom stays near 1.</span><div class="ans">0</div></div></div>
+ <div class="ex"><h4><span>Example 3</span>A cup: <m>T = 20 + \frac{60}{t + 1}</m> degrees at <m>t</m> minutes. Where does <m>T</m> end up?</h4><div class="sol">
+  <svg class="fig" viewBox="0 0 360 150" id="cup"></svg>
+  <b>Solution</b><m>T(0) = 80</m>, <m>T(9) = 26</m>, <m>T(99) = 20.6</m>.
+  <span class="why">60 is shared by a bigger and bigger number, so that part goes to 0.</span>
+  <div class="ans"><m>\lim_{t→∞} T = 20</m></div></div></div>
+ <div class="ex"><h4><span>Example 4</span>Both asymptotes of <m>y = \frac{3x + 1}{x − 2}</m></h4><div class="sol">
+  <b>Solution</b>Vertical: bottom 0 at <m>x = 2</m>. The top is <m>7</m> there, not 0.
+  <span class="why">A number 7 over something tiny is huge.</span>
+  Horizontal: <m>\frac{3 + \frac{1}{x}}{1 − \frac{2}{x}} → 3</m>.
+  <div class="ans"><m>x = 2</m> and <m>y = 3</m></div>
+  <svg class="fig" viewBox="0 0 360 180" id="asym"></svg></div></div>
+</section>
+
+<!-- 7 roots and infinity minus infinity -->
+<section class="pg" data-t="01 Roots, signs, ∞ − ∞" data-ep="1">
+ <div class="cm"><span class="nar">A trap with a root</span>
+  <div class="say j" data-mood="happy"><div><m>\sqrt{x^2} = x</m>. Always. Easy.</div></div>
+  <div class="say d shout" data-mood="wow"><div><span class="sfx">Trap!</span> Try <m>x = −3</m>. <m>\sqrt{9} = 3</m>, not −3. So <m>\sqrt{x^2} = |x|</m>.</div></div>
+ </div>
+ <svg class="fig" viewBox="0 0 360 160" id="signs"></svg>
+ <div class="cap"><m>y = \frac{\sqrt{x^2 + 1}}{x}</m> has two horizontal asymptotes: <m>y = 1</m> and <m>y = −1</m>.</div>
+ <div class="ex"><h4><span>Example 5</span><m>\lim_{x→−∞} \frac{\sqrt{4x^2 + 1}}{x + 3}</m> <em class="tr">trap</em></h4><div class="sol"><b>Solution</b>
+  <m>\sqrt{4x^2 + 1} = |x| \sqrt{4 + \frac{1}{x^2}}</m>, and <m>|x| = −x</m> because <m>x</m> is negative.
+  <span class="m eq">\frac{−\sqrt{4 + \frac{1}{x^2}}}{1 + \frac{3}{x}} → \frac{−2}{1}</span>
+  <span class="why">Check at <m>x = −1000</m>: <m>2000.00025 ÷ (−997) ≈ −2.006</m>.</span>
+  <div class="ans">−2</div></div></div>
+ <div class="ex"><h4><span>Example 6</span><m>\lim_{x→∞} (\sqrt{x^2 + 3x} − x)</m> <em>Detailed</em></h4><div class="sol">
+  <b>Solution</b>This looks like <m>∞ − ∞</m>, which tells nothing. Multiply and divide by the <b>conjugate</b> (the same two terms with a plus). Since <m>(a − b)(a + b) = a^2 − b^2</m>, the root goes.
+  <span class="m eq">\frac{3x}{\sqrt{x^2 + 3x} + x} = \frac{3}{\sqrt{1 + \frac{3}{x}} + 1}</span>
+  <span class="why">At <m>x = 1000</m>: <m>1001.4989 − 1000 = 1.4989</m>.</span>
+  <div class="ans"><m>\frac{3}{2}</m></div></div></div>
+ <div class="side tip"><b>Next weeks</b><span><m>e^x</m> grows faster than any power. <m>e^{−x}</m> sinks to 0. <m>ln x</m> grows very slowly, but it still has no ceiling.</span></div>
+</section>
+
+<!-- 8 practice 1 -->
+<section class="pg" data-t="01 Practice and mistakes" data-ep="1">
+ <div class="prob"><div class="goalmini">You can find limits at infinity.</div><h4>Problem 1 &nbsp;Warm up <span class="stars" data-ep="1"></span></h4><div class="parts">
+  <div class="part">(1) <m>\lim_{x→∞} \frac{5x − 2}{x + 4}</m> <button class="reveal" data-a="#\frac{5 − 2/x}{1 + 4/x} → 5#">Answer</button></div>
+  <div class="part">(2) <m>\lim_{x→∞} \frac{x + 7}{x^2 − 3}</m> <button class="reveal" data-a="Bigger power below, so 0.">Answer</button></div>
+  <div class="part">(3) <m>\lim_{x→−∞} \frac{2x^2 + x}{4x^2 − 3}</m> <button class="reveal" data-a="Same powers: #\frac{2}{4} = \frac{1}{2}#.">Answer</button></div>
+  <div class="part">(4) <m>\lim_{x→∞} \frac{x^2}{x + 1}</m> <button class="reveal" data-a="Bigger power on top: it grows without end (∞). No number.">Answer</button></div>
+  <div class="part">(5) Asymptotes of <m>y = \frac{x + 1}{x − 3}</m> <button class="reveal" data-a="#x = 3# (top is 4 there) and #y = 1#.">Answer</button></div>
+ </div></div>
+ <div class="prob"><div class="goalmini">You can read and use asymptotes.</div><h4>Problem 2 &nbsp;Step it up</h4><div class="parts">
+  <div class="part">(1) Water level <m>h(t) = \frac{8t}{t + 3}</m> m. Where does it end up? <button class="reveal" data-a="#\frac{8}{1 + 3/t} → 8# m.">Answer</button></div>
+  <div class="part">(2) All asymptotes of <m>y = \frac{x^2}{x^2 − 4}</m> <button class="reveal" data-a="#x = 2#, #x = −2# (bottom 0, top 4) and #y = 1#.">Answer</button></div>
+  <div class="part">(3) Horizontal asymptote of <m>y = \frac{5x}{x^2 + 2}</m> <button class="reveal" data-a="#y = 0#: at #x = 100#, about 0.05.">Answer</button></div>
+  <div class="part">(4) <m>\frac{x^2 + 1}{x}</m> far out <button class="reveal" data-a="#x + \frac{1}{x}#: it hugs the slanted line #y = x#.">Answer</button></div>
+ </div></div>
+ <div class="together"><div class="tag">Together</div>
+  <p><m>\lim_{x→∞} \frac{2x^2 + 3x}{x^2 + 1}</m>. Tap a tile, then a box.</p>
+  <p style="margin-top:8px"><b>1</b> Divide the top by <m>x^2</m>: <span class="blank" data-k="2 + 3/x"></span></p>
+  <p><b>2</b> Divide the bottom by <m>x^2</m>: <span class="blank" data-k="1 + 1/x²"></span></p>
+  <p><b>3</b> Let <m>x → ∞</m>: <span class="blank" data-k="2"></span></p>
+  <div class="picks"><button>1 + 1/x²</button><button>2</button><button>2 + 3/x</button><button>2x + 3</button></div>
+  <p class="done">Both small pieces vanish. The limit is 2.</p></div>
+ <div class="warn"><h4>Common mistake: using the constants</h4>
+  <p class="no"><m>\frac{3x + 1}{x + 5} → \frac{1}{5}</m></p><p class="yes"><m>\frac{3x + 1}{x + 5} → 3</m></p>
+  <p style="font-size:14.5px">At <m>x = 1000</m>: <m>3001 ÷ 1005 ≈ 2.99</m>. <b>Rule:</b> far away, only the highest powers count.</p></div>
+ <div class="further"><div class="tag">Think further</div>
+  <p><m>sin x</m> never settles. So what is <m>\lim_{x→∞} \frac{sin x}{x}</m>?</p>
+  <svg class="fig" viewBox="0 0 360 140" id="squeeze"></svg>
+  <div class="part"><button class="reveal" data-a="#−1 ≤ sin x ≤ 1#, so the fraction is trapped between #−\frac{1}{x}# and #\frac{1}{x}#. Both go to 0, so it goes to 0. This trick is called the squeeze.">Show idea</button></div></div>
+</section>
+
+<!-- 9 episode 2 -->
+<section class="pg" data-t="02 No gaps" data-day="d17" data-ep="2">
+ <div class="strip"><div class="n">02</div><div><small>Episode 2 <span class="stars" data-ep="2"></span></small><h1>No gaps: continuity</h1></div></div>
+ <a class="les" href="../lesson.html#d17"><b>Lesson</b>Day 17: continuity and the IVT ›</a>
+ <div class="goal"><b>Learning<br>goal</b><div>Check if a graph breaks at a point, and use the IVT to show a solution exists.</div></div>
+ <p class="lead">Continuity is the “no teleporting” rule. It lets us promise that solutions exist, even when we cannot find them exactly.</p>
+ <div class="cm"><span class="nar">At the parking lot</span>
+  <svg class="fig" viewBox="0 0 360 170" id="parking"></svg>
+  <div class="say j" data-mood="wow"><div>One minute past an hour and the fee jumps from $3 to $6!</div></div>
+  <div class="say d" data-mood="point"><div>The temperature never does that. You can draw it <b>without lifting your pen</b>. The fee graph forces you to lift it.</div></div>
+ </div>
+ <div class="think"><div class="tag">Think first</div>
+  <div class="q"><b>1</b><div>At 8 am it is 5°. At noon it is 15°. Was it ever exactly 10°? <button class="reveal" data-a="Yes. Temperature cannot skip from below 10 to above 10.">Answer</button></div></div>
+  <div class="q"><b>2</b><div>The fee went from $3 to $6. Was it ever exactly $4.50? <button class="reveal" data-a="No. It jumped over every amount between 3 and 6.">Answer</button></div></div>
+ </div>
+ <div class="side"><b>Recall</b><span>A <b>limit</b> is where the outputs are heading, from both sides. It does not look at the point itself.</span></div>
+</section>
+
+<!-- 10 definition -->
+<section class="pg" data-t="02 Continuous at a point" data-ep="2">
+ <div class="box"><h4>Definition: continuous at a point</h4><div>
+  <m>f</m> is <b>continuous</b> at <m>x = a</m> when
+  <span class="m eq">\lim_{x→a} f(x) = f(a)</span>
+  <span style="font-size:14.5px">This one line hides three facts: ① <m>f(a)</m> exists. ② The limit exists (left and right agree). ③ The two numbers are equal.</span></div></div>
+ <h2 class="sec">Why all three?</h2>
+ <p style="font-size:15px">Drop any one and the pen must lift. No value: the pen has nowhere to land. No limit: the two sides point to different places. Not equal: the pen lands at the wrong height.</p>
+ <svg class="fig" viewBox="0 0 360 150" id="breaks"></svg>
+ <div class="cap">Three kinds of break: a <b>hole</b>, a <b>jump</b>, a <b>blow-up</b> (the values run off to infinity).</div>
+ <div class="see"><b>See</b><div style="font-size:14.5px">Is <m>g(x) = x^2 + 1</m> continuous at 3? Value: <m>g(3) = 10</m>. Nearby: <m>g(2.9) = 9.41</m>, <m>g(3.1) = 10.61</m>, closing in on 10. Equal. <b>Yes.</b></div></div>
+ <div class="box"><h4>Continuous functions you may use</h4><div style="font-size:15px">Polynomials, <m>sin x</m>, <m>cos x</m> and <m>e^x</m> are continuous everywhere. A fraction of polynomials is continuous where the bottom is not 0. <m>\sqrt{x}</m> and <m>ln x</m> are continuous on their <b>domains</b> (the inputs they accept). Sums, products and compositions of continuous functions are continuous too.</div></div>
+ <div class="side tip"><b>Note</b><span>For <m>f</m> continuous <b>on</b> <m>[a, b]</m>: continuous at every inside point, and at the two ends only from inside.</span></div>
+</section>
+
+<!-- 11 IVT -->
+<section class="pg" data-t="02 The Intermediate Value Theorem" data-ep="2">
+ <div class="thm"><h4>Theorem: Intermediate Value Theorem (IVT)</h4><div>
+  If <m>f</m> is <b>continuous</b> on <m>[a, b]</m> and <m>N</m> is <b>between</b> <m>f(a)</m> and <m>f(b)</m>, then <m>f(c) = N</m> for at least one <m>c</m> in <m>[a, b]</m>.</div></div>
+ <svg class="fig" viewBox="0 0 360 180" id="ivt"></svg>
+ <div class="cap">The height 10 lies between 5 and 15, so the unbroken curve must cross it.</div>
+ <div class="side"><b>Careful</b><span>“At least one”: not where, and not how many.</span></div>
+ <h2 class="sec">Why it is true: keep halving</h2>
+ <svg class="fig" viewBox="0 0 360 140" id="halving"></svg>
+ <p style="font-size:15px">Cut <m>[a, b]</m> in half. Keep the half where <m>f</m> starts below <m>N</m> and ends above it (or the other way round). Cut again, and again. The pieces shrink to one point <m>c</m>. Just left of <m>c</m> there are values below <m>N</m>, just right there are values above <m>N</m>. A continuous graph cannot jump, so <m>f(c) = N</m>.</p>
+ <div class="cm"><div class="say j" data-mood="think"><div>And if the graph has a jump?</div></div>
+  <div class="say d" data-mood="point"><div>Then the promise is gone. No continuity, no IVT.</div></div></div>
+</section>
+
+<!-- 12 examples 7-10 -->
+<section class="pg" data-t="02 Examples 7–10" data-ep="2">
+ <div class="ex"><h4><span>Example 7</span><m>f(x) = x + 1</m> for <m>x &lt; 2</m>, and <m>5</m> for <m>x ≥ 2</m>. Continuous at 2? <em class="on">on-ramp</em></h4><div class="sol"><b>Solution</b>
+  <m>f(2) = 5</m>. Left: <m>\lim_{x→2^−} f(x) = 3</m>. Right: <m>\lim_{x→2^+} f(x) = 5</m>.
+  <span class="why">The sides disagree, so the limit does not exist. Fact ② fails.</span><div class="ans">No: a jump</div></div></div>
+ <div class="ex"><h4><span>Example 8</span><m>f(x) = x + 3</m> for <m>x &lt; 2</m>, and <m>kx − 1</m> for <m>x ≥ 2</m>. Find <m>k</m> to join them.</h4><div class="sol"><b>Solution</b>
+  <svg class="fig" viewBox="0 0 360 140" id="join"></svg>
+  Left height: <m>2 + 3 = 5</m>. Right height: <m>2k − 1</m>.
+  <span class="why">Joined means the same height.</span><m>2k − 1 = 5</m>.<div class="ans"><m>k = 3</m></div></div></div>
+ <div class="ex"><h4><span>Example 9</span>Repair <m>f(x) = \frac{x^2 − 4}{x − 2}</m> at <m>x = 2</m>.</h4><div class="sol"><b>Solution</b>
+  <m>f(2) = \frac{0}{0}</m>: no value. But for <m>x ≠ 2</m>, <m>f(x) = x + 2</m>, so the limit is 4.
+  <span class="why">A hole can be filled with one value. A jump or blow-up cannot.</span><div class="ans">define <m>f(2) = 4</m></div></div></div>
+ <div class="ex"><h4><span>Example 10</span>Show that <m>x^3 + x − 3 = 0</m> has a root in <m>(1, 2)</m>.</h4><div class="sol"><b>Solution</b>
+  Let <m>f(x) = x^3 + x − 3</m>. It is a polynomial, so it is continuous on <m>[1, 2]</m>. <m>f(1) = −1</m> and <m>f(2) = 7</m>, so <m>−1 &lt; 0 &lt; 7</m>.
+  <span class="why">Name the function, give the reason, show the sign change, then name the theorem.</span>
+  By the IVT some <m>c</m> in <m>(1, 2)</m> has <m>f(c) = 0</m>.<div class="ans">a root exists</div></div></div>
+</section>
+
+<!-- 13 examples 11-12 -->
+<section class="pg" data-t="02 Bisection and two unknowns" data-ep="2">
+ <div class="ex"><h4><span>Example 11</span>Trap the root of <m>x^3 + x − 3 = 0</m> in a smaller interval. <em>Detailed</em></h4><div class="sol"><b>Solution</b>Cut in half each time, and keep the half with a sign change. This is <b>bisection</b>.
+  <table class="tbl tblx"><tr><th>interval</th><th>middle</th><th><i>f</i>(middle)</th><th>keep</th></tr>
+   <tr><td>[1, 2]</td><td>1.5</td><td>1.875</td><td>left</td></tr>
+   <tr><td>[1, 1.5]</td><td>1.25</td><td>0.203</td><td>left</td></tr>
+   <tr><td>[1, 1.25]</td><td>1.125</td><td>−0.451</td><td>right</td></tr></table>
+  <svg class="fig" viewBox="0 0 360 110" id="bisect"></svg>
+  <span class="why">A positive middle value means the sign change is on the left. A negative one means it is on the right.</span>
+  <div class="ans">root in <m>[1.125, 1.25]</m></div></div></div>
+ <div class="ex"><h4><span>Example 12</span>Two unknowns <em>Detailed</em></h4><div class="sol"><b>Solution</b>
+  <m>f(x) = ax + 1</m> for <m>x &lt; 1</m>, <m>3</m> for <m>1 ≤ x ≤ 2</m>, and <m>x^2 + b</m> for <m>x > 2</m>. Make it continuous everywhere.
+  <div class="al"><span>at 1:</span><span><m>a + 1 = 3</m></span><span>at 2:</span><span><m>3 = 4 + b</m></span></div>
+  <span class="why">Each join gives its own equation.</span><div class="ans"><m>a = 2</m>, <m>b = −1</m></div></div></div>
+ <svg class="fig" viewBox="0 0 360 150" id="twoFix"></svg>
+ <div class="cap">With <m>a = 2</m> and <m>b = −1</m> the three pieces meet.</div>
+</section>
+
+<!-- 14 practice 2 -->
+<section class="pg" data-t="02 Practice and mistakes" data-ep="2">
+ <div class="prob"><div class="goalmini">You can test a point for continuity.</div><h4>Problem 3 &nbsp;Break or no break? <span class="stars" data-ep="2"></span></h4><div class="parts">
+  <div class="part">(1) <m>f(x) = \frac{|x|}{x}</m> at 0 <button class="reveal" data-a="Left #−1#, right #1#: a jump. (And there is no #f(0)#.)">Answer</button></div>
+  <div class="part">(2) <m>\frac{1}{x^2}</m> at 0 <button class="reveal" data-a="A blow-up: at #x = 0.01# it is already 10000.">Answer</button></div>
+  <div class="part">(3) <m>\frac{x^2 − 9}{x − 3}</m> at 3 <button class="reveal" data-a="A hole: no value, but the limit is 6.">Answer</button></div>
+  <div class="part">(4) <m>3x − 1</m> for <m>x &lt; 2</m>, <m>x + k</m> for <m>x ≥ 2</m>. Find <m>k</m>. <button class="reveal" data-a="#5 = 2 + k#, so #k = 3#.">Answer</button></div>
+ </div></div>
+ <div class="prob"><div class="goalmini">You can use the IVT.</div><h4>Problem 4 &nbsp;Prove it exists</h4><div class="parts">
+  <div class="part">(1) <m>x^2 = 2</m> has a root in <m>(1, 2)</m>. Why? <button class="reveal" data-a="#f(x) = x^2 − 2# is continuous, #f(1) = −1 &lt; 0 &lt; 2 = f(2)#. IVT.">Answer</button></div>
+  <div class="part">(2) <m>cos x = x</m> in <m>(0, 1)</m> (radians) <button class="reveal" data-a="#f(x) = cos x − x#: #f(0) = 1#, #f(1) ≈ −0.46#. Sign change, continuous: IVT.">Answer</button></div>
+  <div class="part">(3) <m>x^2 = 5</m> is in <m>(2, 3)</m>. One bisection step? <button class="reveal" data-a="#2.5^2 − 5 = 1.25 > 0#, and #f(2) = −1#: the root is in #(2, 2.5)#.">Answer</button></div>
+  <div class="part">(4) A fee is $3 up to 1 hour, then $6. Does the IVT promise a $4.50 fee? <button class="reveal" data-a="No. The fee jumps at 1 hour, so it is not continuous and the IVT says nothing.">Answer</button></div>
+ </div></div>
+ <div class="together"><div class="tag">Together</div>
+  <p><m>2x + k</m> for <m>x &lt; 3</m>, and <m>x^2 − 1</m> for <m>x ≥ 3</m>. Join them.</p>
+  <p style="margin-top:8px"><b>1</b> Right height at 3: <span class="blank" data-k="8"></span></p>
+  <p><b>2</b> Left height at 3: <span class="blank" data-k="6 + k"></span></p>
+  <p><b>3</b> So <m>k =</m> <span class="blank" data-k="2"></span></p>
+  <div class="picks"><button>6 + k</button><button>2</button><button>8</button><button>9</button></div>
+  <p class="done">6 + 2 = 8. The pieces meet.</p></div>
+ <div class="cm"><span class="nar">Jun tries the IVT</span>
+  <div class="say j" data-mood="happy"><div><m>\frac{1}{x}</m> is −1 at <m>x = −1</m> and 1 at <m>x = 1</m>. So it is 0 somewhere!</div></div>
+  <div class="say d shout" data-mood="sad"><div><span class="sfx">Beep!</span> It has a blow-up at 0. It never equals 0.</div></div></div>
+ <div class="warn"><h4>Common mistake: IVT without continuity</h4>
+  <p class="no">sign change, so there is a root</p><p class="yes">continuous <b>and</b> sign change, so there is a root</p>
+  <p style="font-size:14.5px"><m>\frac{1}{x}</m> never equals 0. <b>Rule:</b> check continuity on the whole interval first.</p></div>
+ <div class="further"><div class="tag">Think further</div>
+  <p>A hiker climbs a mountain on Monday, 8 am to 4 pm. On Tuesday she walks down the same path, 8 am to 4 pm. Is there a time of day when she is at the same spot on both days?</p>
+  <div class="part"><button class="reveal" data-a="Yes. Measure how far along the path she is from the bottom. Let #d# = Monday distance − Tuesday distance. At 8 am #d &lt; 0#, at 4 pm #d > 0#. Walking is continuous, so #d = 0# at some time.">Show idea</button></div></div>
+</section>
+
+<!-- 15 episode 3 -->
+<section class="pg" data-t="03 From average to right now" data-day="d18" data-ep="3">
+ <div class="strip"><div class="n">03</div><div><small>Episode 3 <span class="stars" data-ep="3"></span></small><h1>From average to right now</h1></div></div>
+ <a class="les" href="../lesson.html#d18"><b>Lesson</b>Day 18: average and instant rates ›</a>
+ <div class="goal"><b>Learning<br>goal</b><div>Find an average rate with units, then shrink the stretch to get the rate at one instant.</div></div>
+ <p class="lead">Speed, growth, cooling, prices, AI training: all are rates of change. This idea is the heart of calculus.</p>
+ <div class="cm"><span class="nar">Road trip</span>
+  <svg class="fig" viewBox="0 0 360 150" id="road"></svg>
+  <div class="say j" data-mood="happy"><div>120 km in 2 hours. So my speed was 60 km/h.</div></div>
+  <div class="say d" data-mood="point"><div>That is your <b>average</b>. Look at the speedometer: it says 80 <b>right now</b>.</div></div>
+  <div class="say j" data-mood="confused"><div>Two different speeds, one car?</div></div>
+  <div class="say d" data-mood="proud"><div>Two different questions: over a stretch, or at one instant.</div></div></div>
+ <div class="think"><div class="tag">Think first</div>
+  <div class="q"><b>1</b><div>You drive 50 km in the first hour and 70 km in the second. Average speed for each hour and for both? <button class="reveal" data-a="50 km/h, then 70 km/h, and #120 ÷ 2 = 60# km/h for both.">Answer</button></div></div>
+  <div class="q"><b>2</b><div>To get the speed at 1 o’clock, what stretch of time would you measure? <button class="reveal" data-a="A very short one around 1 o’clock, like one second. The shorter, the better.">Answer</button></div></div></div>
+</section>
+
+<!-- 16 average rate -->
+<section class="pg" data-t="03 The average rate" data-ep="3">
+ <div class="box"><h4>Definition: average rate of change</h4><div>
+  The <b>average rate of change</b> of <m>f</m> from <m>x = a</m> to <m>x = b</m> is
+  <span class="m eq">\frac{f(b) − f(a)}{b − a}</span>
+  <span style="font-size:14px;color:var(--dim)">Change in output over change in input, both “final minus first”. Its unit is output unit per input unit.</span></div></div>
+ <h2 class="sec">Why divide?</h2>
+ <p style="font-size:15px">Dividing shares the total change equally. A bus is at 30 km after 2 hours and at 120 km after 5 hours. It gained 90 km in 3 hours. A steady 30 km/h gains exactly the same. So 30 km/h is the average.</p>
+ <svg class="fig" viewBox="0 0 360 190" id="secant"></svg>
+ <div class="cap">A <b>secant</b> is a straight line through two points of a curve. Its slope <i>is</i> the average rate. Here <m>\frac{9 − 1}{3 − 1} = 4</m>.</div>
+ <div class="see"><b>See</b><div>
+  <div class="row"><m>T(0) = 80</m>, <m>T(10) = 50</m><small><m>\frac{50 − 80}{10} = −3</m> °C per minute: cooling</small></div>
+  <div class="row"><m>s(t) = 5t^2</m>, <m>t</m> from 1 to 3<small><m>\frac{45 − 5}{2} = 20</m> m/s</small></div></div></div>
+ <div class="side tip"><b>Sign</b><span>Negative rate: the output goes down. Positive: it goes up.</span></div>
+</section>
+
+<!-- 17 instant -->
+<section class="pg" data-t="03 The rate at one instant" data-ep="3">
+ <h2 class="sec">Shrink the gap</h2>
+ <p style="font-size:15px">Take <m>f(x) = x^2</m>. Keep one point at <m>x = 1</m>. Put the second at <m>1 + h</m>, where <m>h</m> is the <b>gap</b>.</p>
+ <table class="tbl tblx"><tr><th><i>h</i></th><th>1</th><th>0.1</th><th>0.01</th><th>0.001</th></tr><tr><td>slope</td><td>3</td><td>2.1</td><td>2.01</td><td>2.001</td></tr></table>
+ <svg class="fig" viewBox="0 0 360 200" id="shrink"></svg>
+ <div class="cap">The secants turn and settle on one line, the <b>tangent line</b> (red): it touches the curve and goes the same way there.</div>
+ <div class="box"><h4>Definition: rate at one instant</h4><div>
+  The <b>instantaneous rate of change</b> at <m>x = a</m> is
+  <span class="m eq">\lim_{h→0} \frac{f(a + h) − f(a)}{h}</span>
+  <span style="font-size:14.5px">It is the slope of the tangent at <m>a</m>. The gap <m>h</m> gets close to 0 but is never 0.</span></div></div>
+ <h2 class="sec">Why not put <m>h = 0</m>?</h2>
+ <p style="font-size:15px">Then the top is <m>f(a) − f(a) = 0</m> and the bottom is 0. <m>\frac{0}{0}</m> says nothing. So we simplify first, then let <m>h</m> go to 0.</p>
+ <div class="cm"><span class="nar">The camera question</span>
+  <div class="say j" data-mood="wow"><div>So “62 km/h at this instant” is the number the average speeds head to, over shorter and shorter times!</div></div>
+  <div class="say d big" data-mood="cheer"><div><span class="sfx">Yes!</span> No time passes in the flash, but the trend is clear.</div></div></div>
+</section>
+
+<!-- 18 examples 13-16 -->
+<section class="pg" data-t="03 Examples 13–16" data-ep="3">
+ <div class="ex"><h4><span>Example 13</span>A stone falls <m>s(t) = 5t^2</m> m. Average speed from 1 to 3 s? <em class="on">on-ramp</em></h4><div class="sol"><b>Solution</b>
+  <svg class="fig" viewBox="0 0 360 150" id="stone"></svg>
+  <m>s(1) = 5</m>, <m>s(3) = 45</m>. <m>\frac{45 − 5}{3 − 1} = \frac{40}{2}</m>.<span class="why">Metres over seconds gives metres per second.</span><div class="ans">20 m/s</div></div></div>
+ <div class="ex"><h4><span>Example 14</span>Rate of <m>x^2</m> at <m>x = 1</m>, with a letter</h4><div class="sol"><b>Solution</b>
+  <m>\frac{(1 + h)^2 − 1}{h} = \frac{2h + h^2}{h} = 2 + h</m>.<span class="why">Expand, the 1s cancel, then cancel one <m>h</m> (allowed: <m>h ≠ 0</m>).</span><div class="ans"><m>h → 0</m> gives 2</div></div></div>
+ <div class="ex"><h4><span>Example 15</span>A cup is 80 °C at 0 min and 50 °C at 10 min.</h4><div class="sol"><b>Solution</b><m>\frac{50 − 80}{10 − 0} = −3</m>.<span class="why">The minus sign says it is cooling.</span><div class="ans">−3 °C per minute</div></div></div>
+ <div class="ex"><h4><span>Example 16</span>Estimate the rate at 12 min from a table <em>Detailed</em></h4><div class="sol">
+  <table class="tbl tblx"><tr><th><i>t</i> (min)</th><th>10</th><th>12</th><th>14</th></tr><tr><td><i>T</i> (°C)</td><td>80</td><td>70</td><td>64</td></tr></table>
+  <b>Solution</b>Left gap: <m>\frac{70 − 80}{2} = −5</m>. Right gap: <m>\frac{64 − 70}{2} = −3</m>. Two-sided: <m>\frac{64 − 80}{4} = −4</m>.
+  <span class="why">One side is too steep, one too flat. Using both outer points is the better guess.</span>
+  <div class="ans">about −4 °C per minute</div></div></div>
+</section>
+
+<!-- 19 words and velocity -->
+<section class="pg" data-t="03 Words, units, velocity" data-ep="3">
+ <div class="box"><h4>Say a rate in words</h4><div style="font-size:15px">“At input <m>a</m>, the output is changing by (number) (output units) per (input unit).” Not “it is 12 degrees”, but “at 3 hours it is rising 12 degrees <b>per hour</b>”.</div></div>
+ <h2 class="sec">Velocity has a sign</h2>
+ <svg class="fig" viewBox="0 0 360 180" id="velo"></svg>
+ <div class="cap">Position <m>s(t) = 4t − t^2</m> metres. Rising: moving forward. Falling: moving backward.</div>
+ <div class="side"><b>New words</b><span><b>Velocity</b> is the rate of position, with a sign. <b>Speed</b> is its size, never negative.</span></div>
+ <div class="ex"><h4><span>Example 17</span><m>s(t) = t^2 − 4t</m>. Velocity at <m>t = 1</m>? <em>standard</em></h4><div class="sol"><b>Solution</b><m>s(1) = −3</m>.
+  <div class="al"><span><m>s(1 + h)</m></span><span><m>= 1 + 2h + h^2 − 4 − 4h</m></span><span><m>s(1 + h) − s(1)</m></span><span><m>= −2h + h^2</m></span></div>
+  Divide by <m>h</m>: <m>−2 + h → −2</m>.<span class="why">Expand fully before you subtract.</span>
+  <div class="ans">−2 m/s (speed 2 m/s)</div></div></div>
+ <h2 class="sec">A corner has no rate</h2>
+ <p style="font-size:15px">For <m>|x|</m> at 0 the quotient is <m>\frac{|h|}{h}</m>: it is 1 for <m>h > 0</m> and −1 for <m>h &lt; 0</m>. The two sides disagree, so there is no rate at 0, although the graph has no break.</p>
+</section>
+
+<!-- 20 practice 3 -->
+<section class="pg" data-t="03 Practice and mistakes" data-ep="3">
+ <div class="prob"><div class="goalmini">You can find average rates with units.</div><h4>Problem 5 &nbsp;Over a stretch <span class="stars" data-ep="3"></span></h4><div class="parts">
+  <div class="part">(1) <m>x^2 + 1</m> from 1 to 4 <button class="reveal" data-a="#\frac{17 − 2}{3} = 5#">Answer</button></div>
+  <div class="part">(2) A tank has 30 L at 2 min and 12 L at 5 min. <button class="reveal" data-a="#\frac{12 − 30}{3} = −6# L per minute (emptying).">Answer</button></div>
+  <div class="part">(3) A plant is 12 cm in week 2, 30 cm in week 8. <button class="reveal" data-a="#\frac{18}{6} = 3# cm per week.">Answer</button></div>
+  <div class="part">(4) <m>s = t^2 + 2t</m> from 1 to 4 s (metres) <button class="reveal" data-a="#\frac{24 − 3}{3} = 7# m/s.">Answer</button></div>
+ </div></div>
+ <div class="prob"><div class="goalmini">You can find the rate at an instant.</div><h4>Problem 6 &nbsp;Right now</h4><div class="parts">
+  <div class="part">(1) <m>x^2</m> from 3 to 3.1, then guess the rate at 3. <button class="reveal" data-a="#\frac{9.61 − 9}{0.1} = 6.1#. The rate is 6.">Answer</button></div>
+  <div class="part">(2) <m>s = 3t^2</m> at <m>t = 2</m> <button class="reveal" data-a="#\frac{3(2 + h)^2 − 12}{h} = 12 + 3h → 12#">Answer</button></div>
+  <div class="part">(3) <m>s = 4t − t^2</m> at <m>t = 3</m> <button class="reveal" data-a="#\frac{s(3 + h) − s(3)}{h} = −2 − h → −2#. Moving backward.">Answer</button></div>
+  <div class="part">(4) What does <m>T′(3) = 12</m> mean (°C, hours)? Read <m>T′(3)</m> as “rate of <m>T</m> at 3”. <button class="reveal" data-a="At 3 hours the temperature is rising 12 °C per hour.">Answer</button></div>
+ </div></div>
+ <div class="cm"><div class="say j" data-mood="proud"><div>From 2 to 5 the function <m>x^2</m> rises 21. So its average rate is 21!</div></div>
+  <div class="say d" data-mood="facepalm"><div><span class="sfx s">Facepaw.</span> That is the rise. Share it over the 3 steps.</div></div></div>
+ <div class="warn"><h4>Common mistake: forgetting to divide</h4>
+  <p class="no"><m>25 − 4 = 21</m></p><p class="yes"><m>\frac{25 − 4}{5 − 2} = 7</m></p>
+  <p style="font-size:14.5px">7 per step for 3 steps gives 21. <b>Rule:</b> a rate is a change <b>divided by</b> a change.</p></div>
+ <div class="further"><div class="tag">Think further</div>
+  <p>You ride 60 km out at 30 km/h and 60 km back at 60 km/h. Is your average speed 45 km/h?</p>
+  <svg class="fig" viewBox="0 0 360 100" id="trip"></svg>
+  <div class="part"><button class="reveal" data-a="No. Out takes 2 h, back takes 1 h. #120 ÷ 3 = 40# km/h. You spend more time at the slow speed.">Show idea</button></div></div>
+</section>
+
+<!-- 21 episode 4 -->
+<section class="pg" data-t="04 The derivative" data-day="d19" data-ep="4">
+ <div class="strip"><div class="n">04</div><div><small>Episode 4 <span class="stars" data-ep="4"></span></small><h1>The derivative</h1></div></div>
+ <a class="les" href="../lesson.html#d19"><b>Lesson</b>Day 19: derivative from the definition ›</a>
+ <div class="goal"><b>Learning<br>goal</b><div>Find a formula for the slope at <b>every</b> point, using the definition.</div></div>
+ <p class="lead">One formula gives speed at any moment, slope at any point, and where something is biggest or smallest. That formula is the derivative.</p>
+ <div class="cm"><span class="nar">A very tired Jun</span>
+  <div class="say j" data-mood="sad"><div>I found the rate at 1. Now at 2. Then at 3. Then at 3.5… forever?</div></div>
+  <div class="say d big" data-mood="laugh"><div>Do it <b>once</b> with a letter <m>x</m>. Then you have every point at the same time.</div></div>
+  <svg class="fig" viewBox="0 0 360 170" id="slopes"></svg>
+  <div class="say j" data-mood="wow"><div>Slopes 0, 2, 4 at <m>x = 0, 1, 2</m>. It looks like <m>2x</m>!</div></div></div>
+ <div class="think"><div class="tag">Think first</div>
+  <div class="q"><b>1</b><div>For <m>x^2</m>, what slope do you expect at <m>x = 5</m>? <button class="reveal" data-a="#2 · 5 = 10#, if the pattern holds. We prove it on the next pages.">Answer</button></div></div>
+  <div class="q"><b>2</b><div>What is the slope of the line <m>y = 3x + 1</m> at <m>x = 7</m>? <button class="reveal" data-a="3. A line has the same slope everywhere.">Answer</button></div></div></div>
+</section>
+
+<!-- 22 definition -->
+<section class="pg" data-t="04 The definition" data-ep="4">
+ <div class="box"><h4>Definition: the derivative</h4><div>
+  The <b>derivative</b> of <m>f</m> is the function
+  <span class="m eq">f′(x) = \lim_{h→0} \frac{f(x + h) − f(x)}{h}</span>
+  <span style="font-size:14.5px">Read <m>f′</m> as “<m>f</m> prime”. Its output is the slope of the tangent at <m>x</m>. If the limit is a number, <m>f</m> is <b>differentiable</b> there. <b>Differentiate</b> means find <m>f′</m>.</span></div></div>
+ <svg class="fig" viewBox="0 0 360 260" id="pair"></svg>
+ <div class="cap">Top: <m>f(x) = x^2</m>. Bottom: its slope at each <m>x</m>, <m>f′(x) = 2x</m>.</div>
+ <div class="see"><b>See</b><div style="font-size:14.5px">At <m>x = −2</m>: <m>f′(−2) = −4</m>, the curve falls. Check with <m>h = 0.01</m>: <m>\frac{3.9601 − 4}{0.01} = −3.99</m>. Note that <m>f(−2) = 4</m> is the height, not the slope.</div></div>
+ <div class="board"><h4>A second form</h4>
+  <span class="m eq">f′(a) = \lim_{x→a} \frac{f(x) − f(a)}{x − a}</span>
+  <small>The gap is <m>x − a</m> instead of <m>h</m>. Same limit, with <m>x = a + h</m>.</small></div>
+ <div class="side"><b>Reading</b><span><m>f′ > 0</m>: rising. <m>f′ &lt; 0</m>: falling. <m>f′ = 0</m>: flat tangent.</span></div>
+</section>
+
+<!-- 23 recipe and why -->
+<section class="pg" data-t="04 Four lines, and why" data-ep="4">
+ <div class="board"><h4>The four-line recipe</h4>
+  <span class="m eq">\frac{f(x + h) − f(x)}{h}</span>
+  <small>① Write the quotient. ② Put <m>x + h</m> into <b>every</b> <m>x</m>, then subtract. ③ Take out <m>h</m> and cancel it. ④ Let <m>h → 0</m>.</small></div>
+ <svg class="fig" viewBox="0 0 360 140" id="steps"></svg>
+ <p style="font-size:15px">After the subtraction, every term without <m>h</m> must be gone. If one survives, check your algebra.</p>
+ <div class="thm"><h4>Theorem: differentiable means continuous</h4><div>If <m>f′(a)</m> exists, then <m>f</m> is continuous at <m>a</m>.</div></div>
+ <div class="proof"><h4>Why it is true</h4>
+  <ol><li>Write the change as <m>f(a + h) − f(a) = \frac{f(a + h) − f(a)}{h} · h</m>.</li>
+  <li>The quotient heads to the number <m>f′(a)</m>, and <m>h</m> heads to 0.</li>
+  <li>So the change heads to <m>f′(a) · 0 = 0</m>, which means <m>f(a + h) → f(a)</m>.</li></ol>
+  <p style="margin-top:6px">Numbers: <m>x^2</m> at 3, <m>h = 0.01</m>: change <m>0.0601 = 6.01 × 0.01</m>.</p><div class="qed">■</div></div>
+ <svg class="fig" viewBox="0 0 360 150" id="corner"></svg>
+ <div class="cap">The other way round is false: <m>|x|</m> is continuous at 0 but has a corner, so no derivative there.</div>
+</section>
+
+<!-- 24 examples 18-20 -->
+<section class="pg" data-t="04 Examples 18–20" data-ep="4">
+ <div class="ex"><h4><span>Example 18</span><m>f(x) = x^2</m> <em class="on">on-ramp</em></h4><div class="sol"><b>Solution</b>
+  <div class="al"><span><m>\frac{(x + h)^2 − x^2}{h}</m></span><span><m>= \frac{2xh + h^2}{h}</m></span><span></span><span><m>= 2x + h</m></span></div>
+  <span class="why">The <m>x^2</m> terms cancel; then <m>h</m> cancels. Let <m>h → 0</m>.</span><div class="ans"><m>f′(x) = 2x</m></div></div></div>
+ <div class="ex"><h4><span>Example 19</span><m>f(x) = 3x + 1</m></h4><div class="sol"><b>Solution</b>
+  <div class="al"><span><m>\frac{3(x + h) + 1 − (3x + 1)}{h}</m></span><span><m>= \frac{3h}{h} = 3</m></span></div>
+  <span class="why">The minus reaches the whole bracket.</span><div class="ans"><m>f′(x) = 3</m></div></div></div>
+ <div class="ex"><h4><span>Example 20</span><m>f(x) = \frac{1}{x}</m> <em>standard</em></h4><div class="sol"><b>Solution</b>Work on the top first, with a common bottom.
+  <span class="m eq">\frac{1}{x + h} − \frac{1}{x} = \frac{−h}{x(x + h)}</span>
+  Divide by <m>h</m>: <m>\frac{−1}{x(x + h)}</m>.<span class="why">Now <m>h → 0</m> gives <m>x · x</m> below. Always negative: the curve falls.</span><div class="ans"><m>f′(x) = −\frac{1}{x^2}</m></div></div></div>
+ <svg class="fig" viewBox="0 0 360 170" id="recipTan"></svg>
+ <div class="cap">At <m>x = 1</m> the tangent of <m>\frac{1}{x}</m> has slope −1.</div>
+</section>
+
+<!-- 25 examples 21-23 -->
+<section class="pg" data-t="04 Examples 21–23" data-ep="4">
+ <div class="ex"><h4><span>Example 21</span><m>f(x) = \sqrt{x}</m> <em class="tr">trap</em></h4><div class="sol"><b>Solution</b>You cannot split <m>\sqrt{x + h}</m>. Multiply top and bottom by the conjugate <m>\sqrt{x + h} + \sqrt{x}</m>.
+  <span class="m eq">\frac{h}{h(\sqrt{x + h} + \sqrt{x})}</span>
+  <span class="why">The top became <m>(x + h) − x = h</m>. Cancel it, then <m>h → 0</m>.</span><div class="ans"><m>f′(x) = \frac{1}{2\sqrt{x}}</m></div></div></div>
+ <svg class="fig" viewBox="0 0 360 160" id="rootTan"></svg>
+ <div class="cap">At <m>x = 4</m> the slope is <m>\frac{1}{4}</m>.</div>
+ <div class="ex"><h4><span>Example 22</span><m>f(x) = x^3</m> <em>Detailed</em></h4><div class="sol"><b>Solution</b><m>(x + h)^3 = x^3 + 3x^2 h + 3xh^2 + h^3</m>.
+  Subtract <m>x^3</m> and divide by <m>h</m>: <m>3x^2 + 3xh + h^2</m>.<span class="why">Both <m>h</m> terms vanish. Chapter 5 turns this pattern into a shortcut.</span><div class="ans"><m>f′(x) = 3x^2</m></div></div></div>
+ <div class="ex"><h4><span>Example 23</span>A limit in disguise: <m>\lim_{h→0} \frac{\sqrt{4 + h} − 2}{h}</m> <em>Detailed</em></h4><div class="sol"><b>Solution</b>Match <m>\frac{f(a + h) − f(a)}{h}</m> with <m>f(x) = \sqrt{x}</m>, <m>a = 4</m>. It is <m>f′(4)</m>.
+  <span class="why">Check with <m>h = 0.01</m>: <m>0.002498 ÷ 0.01 ≈ 0.2498</m>.</span><div class="ans"><m>\frac{1}{4}</m></div></div></div>
+</section>
+
+<!-- 26 practice 4 -->
+<section class="pg" data-t="04 Practice" data-ep="4">
+ <div class="prob"><div class="goalmini">You can use the definition.</div><h4>Problem 7 &nbsp;Find <m>f′(x)</m> <span class="stars" data-ep="4"></span></h4><div class="parts">
+  <div class="part">(1) <m>x^2 + 5</m> <button class="reveal" data-a="#\frac{2xh + h^2}{h} → 2x#. The 5 cancels.">Answer</button></div>
+  <div class="part">(2) <m>5x − 7</m> <button class="reveal" data-a="#\frac{5h}{h} = 5#">Answer</button></div>
+  <div class="part">(3) <m>x^2 + 3x</m> <button class="reveal" data-a="#\frac{2xh + h^2 + 3h}{h} → 2x + 3#">Answer</button></div>
+  <div class="part">(4) <m>x^2 − 4x</m>, and where is the slope 0? <button class="reveal" data-a="#f′(x) = 2x − 4#, zero at #x = 2#: the bottom of the curve.">Answer</button></div>
+  <div class="part">(5) <m>\frac{3}{x}</m> <button class="reveal" data-a="#\frac{−3h}{x(x + h)h} → −\frac{3}{x^2}#">Answer</button></div>
+  <div class="part">(6) <m>\frac{1}{x + 1}</m> <button class="reveal" data-a="#\frac{−1}{(x + h + 1)(x + 1)} → −\frac{1}{(x + 1)^2}#">Answer</button></div>
+ </div></div>
+ <div class="prob"><div class="goalmini">You can use a derivative.</div><h4>Problem 8 &nbsp;Put it to work</h4><div class="parts">
+  <div class="part">(1) <m>f′(x) = 2x − 6</m> for <m>x^2 − 6x</m>. Slope at 5? <button class="reveal" data-a="#2(5) − 6 = 4#: rising.">Answer</button></div>
+  <div class="part">(2) <m>\lim_{h→0} \frac{(3 + h)^2 − 9}{h}</m> <button class="reveal" data-a="It is #f′(3)# for #x^2#: 6.">Answer</button></div>
+  <div class="part">(3) <m>\lim_{x→2} \frac{x^3 − 8}{x − 2}</m> <button class="reveal" data-a="#f′(2)# for #x^3#: #3 · 4 = 12#.">Answer</button></div>
+  <div class="part">(4) Tangent line to <m>y = x^2</m> at <m>x = 3</m> <button class="reveal" data-a="Point #(3, 9)#, slope 6: #y − 9 = 6(x − 3)#, so #y = 6x − 9#.">Answer</button></div>
+  <div class="part">(5) Where does <m>x^2 + x</m> have slope 7? <button class="reveal" data-a="#2x + 1 = 7#, so #x = 3#.">Answer</button></div>
+ </div></div>
+ <div class="cm"><div class="say d" data-mood="proud"><div>Eleven done? One team-up, one classic mistake, then the sky.</div></div></div>
+</section>
+
+<!-- 27 together and mistake -->
+<section class="pg" data-t="04 Together and mistakes" data-ep="4">
+ <div class="together"><div class="tag">Together</div>
+  <p>Differentiate <m>x^2 + x</m> from the definition.</p>
+  <p style="margin-top:8px"><b>1</b> <m>f(x + h) − f(x) =</m> <span class="blank" data-k="2xh + h² + h"></span></p>
+  <p><b>2</b> Divide by <m>h</m>: <span class="blank" data-k="2x + h + 1"></span></p>
+  <p><b>3</b> <m>h → 0</m>: <m>f′(x) =</m> <span class="blank" data-k="2x + 1"></span></p>
+  <div class="picks"><button>2x + 1</button><button>2xh + h² + h</button><button>2x</button><button>2x + h + 1</button></div>
+  <p class="done">Only the h disappears. The + 1 stays.</p></div>
+ <div class="cm"><span class="nar">Jun's shortcut</span>
+  <div class="say j" data-mood="happy"><div><m>f(x + h) = f(x) + h</m>. So the quotient is <m>\frac{h}{h} = 1</m> for everything!</div></div>
+  <div class="say d shout" data-mood="sad"><div><span class="sfx">Beep!</span> Then every graph would have slope 1.</div></div></div>
+ <div class="warn"><h4>Common mistake: <i>x</i> + <i>h</i> goes outside</h4>
+  <p class="no"><m>f(x + h) = x^2 + h</m></p><p class="yes"><m>f(x + h) = (x + h)^2 = x^2 + 2xh + h^2</m></p>
+  <p style="font-size:14.5px">At <m>x = 3</m>, <m>h = 0.1</m>: wrong quotient <m>1</m>, right quotient <m>6.1</m>. <b>Rule:</b> <m>x + h</m> goes into every <m>x</m> of the rule.</p></div>
+ <div class="further"><div class="tag">Think further</div>
+  <p><m>|x|</m> has a corner at 0. Does <m>f(x) = x|x|</m> have a derivative at 0?</p>
+  <svg class="fig" viewBox="0 0 360 140" id="xabs"></svg>
+  <div class="part"><button class="reveal" data-a="Yes. The quotient is #\frac{h|h|}{h} = |h|#, which goes to 0 from both sides. So #f′(0) = 0#: smooth and flat.">Show idea</button></div></div>
+</section>
+
+<!-- 28 explore -->
+<section class="pg explore" data-t="Explore: the skydiver">
+ <div class="strip"><div class="n">✦</div><div><small>Explore &amp; connect · Physics</small><h1>The skydiver</h1></div></div>
+ <div class="cm"><span class="nar">A made-up jump</span>
+  <svg class="fig" viewBox="0 0 360 180" id="diver"></svg>
+  <div class="say j" data-mood="wow"><div>Do you keep speeding up all the way down?</div></div>
+  <div class="say d" data-mood="point"><div>Air pushes back. One simple model: <m>v(t) = \frac{50t}{t + 2}</m> metres per second.</div></div></div>
+ <div class="board"><h4>Use the whole chapter</h4>
+  <small>1. Far out: <m>v = \frac{50}{1 + \frac{2}{t}} → 50</m> m/s. This is the <b>terminal speed</b>, the top speed.</small><br>
+  <small>2. Average from 0 to 2 s: <m>\frac{25 − 0}{2} = 12.5</m> (m/s each second).</small><br>
+  <small>3. At <m>t = 2</m>: <m>v(2 + h) − 25 = \frac{25h}{4 + h}</m>. Divide by <m>h</m>, let <m>h → 0</m>: <m>\frac{25}{4} = 6.25</m>.</small><br>
+  <small>The rate of speed is called <b>acceleration</b>.</small></div>
+ <svg class="fig" viewBox="0 0 360 170" id="vgraph"></svg>
+ <div class="further"><div class="tag">Explore</div><p><m>v(5) ≈ 35.7</m> and <m>v(10) ≈ 41.7</m>. Must the diver pass exactly 40 m/s between? When?</p>
+  <div class="part"><button class="reveal" data-a="Yes: #v# is continuous for #t ≥ 0# and 40 is between, so the IVT applies. Solve #50t = 40t + 80#: #t = 8# s.">Show idea</button></div></div>
+</section>
+
+<!-- 29 tech tool -->
+<section class="pg tool" data-t="Tech tool: the sliding secant">
+ <div class="strip"><div class="n">⚙</div><div><small>Tech tool</small><h1>The sliding secant</h1></div></div>
+ <p style="font-size:15px">The curve is <m>y = x^2</m>. Choose the point <m>a</m>, then slide the gap <m>h</m> toward 0. Watch the blue secant land on the dashed red tangent.</p>
+ <svg class="fig" viewBox="0 0 360 240" id="tool"></svg>
+ <label>point <m>a</m> = <span id="w4av">1</span></label><input type="range" id="w4a" min="-2" max="2" step="0.5" value="1">
+ <label>gap <m>h</m> = <span id="w4hv">1.5</span></label><input type="range" id="w4h" min="-2" max="2" step="0.1" value="1.5">
+ <div class="read"><div>secant slope<b id="w4s"></b></div><div>tangent slope 2a<b id="w4t"></b></div><div>difference<b id="w4d"></b></div><div>second point x<b id="w4x"></b></div></div>
+ <div class="think"><div class="tag">Try this</div>
+  <div class="q"><b>1</b><div>What is the difference between the two slopes, compared with <m>h</m>? <button class="reveal" data-a="It equals #h#: the secant slope is #2a + h#.">Answer</button></div></div>
+  <div class="q"><b>2</b><div>Set <m>h = 0</m>. What happens? <button class="reveal" data-a="There is only one point, and the slope is #\frac{0}{0}#: no value. That is why we use a limit.">Answer</button></div></div></div>
+</section>
+
+<!-- 30 review summary -->
+<section class="pg review" data-t="Review: summary" data-day="d20">
+ <div class="strip"><div class="n">✔</div><div><small>Chapter 4 review</small><h1>The week on one page</h1></div></div>
+ <a class="les" href="../lesson.html#d20"><b>Lesson</b>Day 20: weekly test ›</a>
+ <svg class="fig" viewBox="0 0 360 120" id="sumMap"></svg>
+ <div class="sum"><h4>01 Limits at infinity</h4><p>Divide by the highest power. <span class="hl">Same power: ratio of leading numbers</span>. Bigger below: 0. Bigger on top: no number. Careful: <m>\sqrt{x^2} = |x|</m>.</p></div>
+ <div class="sum"><h4>02 Continuity and the IVT</h4><p><span class="hl"><m>\lim_{x→a} f(x) = f(a)</m></span>. Breaks: hole, jump, blow-up. Continuous and <m>N</m> between the ends gives <span class="hl"><m>f(c) = N</m></span>.</p></div>
+ <div class="sum"><h4>03 Rates</h4><p>Average: <span class="hl"><m>\frac{f(b) − f(a)}{b − a}</m></span>, a secant slope. At one instant: shrink the gap, a tangent slope.</p></div>
+ <div class="sum"><h4>04 Derivative</h4><p><span class="hl"><m>f′(x) = \lim_{h→0} \frac{f(x + h) − f(x)}{h}</m></span>. Write, expand, cancel <m>h</m>, let <m>h → 0</m>.</p></div>
+ <div class="side"><b>Facts</b><span><m>x^2 → 2x</m> · <m>x^3 → 3x^2</m> · <m>\frac{1}{x} → −\frac{1}{x^2}</m> · <m>\sqrt{x} → \frac{1}{2\sqrt{x}}</m></span></div>
+</section>
+
+<!-- 31 basic -->
+<section class="pg review" data-t="Review: Basic 01–10">
+ <div class="strip"><div class="n">A</div><div><small>Questions 01–10</small><h1>Basic</h1></div></div>
+ <div class="prob"><h4>01 &nbsp;<m>\lim_{x→∞} \frac{7x^2 + 1}{2x^2 − x}</m></h4><div class="mc">
+  <button data-w="You ignored the 2 below. At #x = 10#: #701 ÷ 190 ≈ 3.7#, not 7. Rule: equal powers give top number over bottom number.">7</button>
+  <button data-r="Same power #x^2#: #7 ÷ 2#.">7/2</button>
+  <button data-w="0 needs a bigger power below. At #x = 10# the value is about 3.7. Rule: equal powers give a nonzero ratio.">0</button></div></div>
+ <div class="prob"><h4>02 &nbsp;Horizontal asymptote of <m>y = \frac{5x}{x^2 + 2}</m></h4><div class="part"><button class="reveal" data-a="#\frac{5/x}{1 + 2/x^2} → 0#, so #y = 0#.">Show solution</button></div></div>
+ <div class="prob"><h4>03 &nbsp;Vertical asymptote of <m>y = \frac{5}{x + 4}</m></h4><div class="mc">
+  <button data-w="Sign slip: at #x = 4# the bottom is 8, so nothing breaks. Rule: solve bottom = 0.">x = 4</button>
+  <button data-w="#y = 0# is the flat line far out: #5 ÷ 1004 ≈ 0.005#. Rule: a vertical line is written x = a number.">y = 0</button>
+  <button data-r="#x + 4 = 0# at #x = −4#, and the top 5 is not 0.">x = −4</button></div></div>
+ <div class="prob"><h4>04 &nbsp;Is <m>g(x) = x^2 + 1</m> continuous at 3? Give the three checks.</h4><div class="part"><button class="reveal" data-a="#g(3) = 10# exists; the limit is 10; they are equal. Yes.">Show solution</button></div></div>
+ <div class="prob"><h4>05 &nbsp;<m>2x + k</m> for <m>x &lt; 3</m>, <m>x^2 − 1</m> for <m>x ≥ 3</m>. Which <m>k</m> joins them?</h4><div class="mc">
+  <button data-w="8 is the right height, not #k#. With #k = 8# the left height is 14. Rule: set #6 + k = 8# and solve.">8</button>
+  <button data-r="#2 · 3 + k = 3^2 − 1#, so #6 + k = 8#.">2</button>
+  <button data-w="6 is just #2 · 3#. With #k = 6# the left height is 12, not 8. Rule: left height = right height.">6</button></div></div>
+ <div class="prob"><h4>06 &nbsp;Average rate of <m>x^2</m> from 2 to 5</h4><div class="part"><button class="reveal" data-a="#\frac{25 − 4}{3} = 7#">Show solution</button></div></div>
+ <div class="prob"><h4>07 &nbsp;100 dollars at month 1, 70 dollars at month 4. Average rate?</h4><div class="mc">
+  <button data-r="#\frac{70 − 100}{4 − 1} = −10# dollars per month.">−10 per month</button>
+  <button data-w="−30 is the change only. It took 3 months: #−30 ÷ 3 = −10#. Rule: divide by the change in input.">−30 per month</button>
+  <button data-w="The sign is lost: the money fell from 100 to 70. Rule: final minus first, and keep the sign.">10 per month</button></div></div>
+ <div class="prob"><h4>08 &nbsp;<m>\lim_{x→∞} \frac{6x^2 − x}{3x^2 + 2}</m></h4><div class="part"><button class="reveal" data-a="#\frac{6 − 1/x}{3 + 2/x^2} → 2#">Show solution</button></div></div>
+ <div class="prob"><h4>09 &nbsp;After cancelling, the quotient for <m>x^2 + x</m> is <m>2x + h + 1</m>. So <m>f′(x)</m> is</h4><div class="mc">
+  <button data-w="You dropped the 1. At #x = 3# the slope is 7, not 6 (#f# goes 12 to 12.71). Rule: only the #h# goes to 0.">2x</button>
+  <button data-w="#h# is still there. At #h = 0.001#, #x = 1# it is 3.001, heading to 3. Rule: after cancelling, let #h → 0#.">2x + h + 1</button>
+  <button data-r="#h → 0# leaves #2x + 1#.">2x + 1</button></div></div>
+ <div class="prob"><h4>10 &nbsp;Name the break of <m>\frac{|x|}{x}</m> at 0.</h4><div class="part"><button class="reveal" data-a="A jump: left side #−1#, right side #1#.">Show solution</button></div></div>
+</section>
+
+<!-- 32 standard 11-15 -->
+<section class="pg review" data-t="Review: Standard 11–15">
+ <div class="strip"><div class="n">B</div><div><small>Questions 11–15</small><h1>Standard</h1></div></div>
+ <div class="prob"><h4>11 &nbsp;<m>\lim_{x→−∞} \frac{4x − 3}{2x + 9}</m></h4><div class="mc">
+  <button data-w="You thought x → −∞ makes the answer negative. But top and bottom are both negative: at #x = −1000#, #(−4003) ÷ (−1991) ≈ 2.01#. Rule: equal powers give the same ratio on both sides.">−2</button>
+  <button data-r="Divide by #x#: #4 ÷ 2 = 2#.">2</button>
+  <button data-w="You used the constants: #−3 ÷ 9#. At #x = −1000# the value is about 2.01. Rule: far out, only the highest powers count.">−1/3</button></div></div>
+ <div class="prob"><h4>12 &nbsp;<m>\lim_{x→−∞} \frac{\sqrt{9x^2 + 2}}{x − 1}</m></h4><div class="part"><button class="reveal" data-a="#\sqrt{9x^2 + 2} = −x\sqrt{9 + 2/x^2}# for #x &lt; 0#. So it is #\frac{−\sqrt{9 + 2/x^2}}{1 − 1/x} → −3#.">Show solution</button></div></div>
+ <div class="prob"><h4>13 &nbsp;<m>f</m> is continuous, <m>f(−2) = 4</m>, <m>f(0) = −1</m>. What must be true?</h4><div class="mc">
+  <button data-w="6 is outside the range from −1 to 4, so it is not promised. Rule: the IVT gives only values between the ends.">f = 6 somewhere in [−2, 0]</button>
+  <button data-w="The IVT does not say where. A straight line through the ends has #f(−1) = 1.5#. Rule: it promises some c, not a chosen one.">f(−1) = 0</button>
+  <button data-r="#−1 &lt; 0 &lt; 4# and #f# is continuous.">f = 0 somewhere in [−2, 0]</button></div></div>
+ <div class="prob"><h4>14 &nbsp;Differentiate <m>x^2 − 4x</m> from the definition. Where is the tangent flat?</h4><div class="part"><button class="reveal" data-a="#\frac{2xh + h^2 − 4h}{h} → 2x − 4#. Flat when #x = 2#.">Show solution</button></div></div>
+ <div class="prob"><h4>15 &nbsp;<m>s = t^2 + 2t</m> metres. Average speed from 1 to 4 s?</h4><div class="mc">
+  <button data-w="21 m is the distance covered. It took 3 s: #21 ÷ 3 = 7#. Rule: speed = change in distance ÷ change in time.">21 m/s</button>
+  <button data-r="#\frac{24 − 3}{4 − 1} = 7#.">7 m/s</button>
+  <button data-w="You did #24 ÷ 4#, starting at 0. The trip starts at #t = 1#, where #s = 3#. Rule: subtract both start values.">6 m/s</button></div></div>
+</section>
+
+<!-- 33 standard 16-20 -->
+<section class="pg review" data-t="Review: Standard 16–20">
+ <div class="strip"><div class="n">B</div><div><small>Questions 16–20</small><h1>Standard, part 2</h1></div></div>
+ <div class="prob"><h4>16 &nbsp;Show <m>x^3 − x − 1 = 0</m> has a root in <m>(1, 2)</m>.</h4><div class="part"><button class="reveal" data-a="#f(x) = x^3 − x − 1# is a polynomial, so continuous. #f(1) = −1 &lt; 0 &lt; 5 = f(2)#. By the IVT, #f(c) = 0# for some #c# in #(1, 2)#.">Show solution</button></div></div>
+ <div class="prob"><h4>17 &nbsp;<m>\lim_{h→0} \frac{(5 + h)^2 − 25}{h}</m></h4><div class="mc">
+  <button data-w="25 is #f(5)#, the height. The quotient is #10 + h#. Rule: this limit is the slope #f′(5)#.">25</button>
+  <button data-r="#\frac{10h + h^2}{h} = 10 + h → 10#.">10</button>
+  <button data-w="Putting #h = 0# at once gives #\frac{0}{0}#, not 0. With #h = 0.1# it is 10.1. Rule: simplify first, then let h go to 0.">0</button></div></div>
+ <div class="prob"><h4>18 &nbsp;<m>s = t^2 − 4t</m>. Velocity at <m>t = 3</m>?</h4><div class="part"><button class="reveal" data-a="#s(3 + h) − s(3) = 2h + h^2#. Divide: #2 + h → 2# m/s.">Show solution</button></div></div>
+ <div class="prob"><h4>19 &nbsp;Tangent line to <m>y = x^2</m> at <m>x = −1</m></h4><div class="mc">
+  <button data-w="Sign slip in the point: at #x = −1#, #−2(−1) + 1 = 3#, but the point has height 1. Rule: the line must pass through (a, f(a)).">y = −2x + 1</button>
+  <button data-w="The slope is #2(−1) = −2#, not 2. This line rises, but the curve falls at #x = −1#. Rule: slope = f′(a), with the sign.">y = 2x + 3</button>
+  <button data-r="Point #(−1, 1)#, slope #−2#: #y − 1 = −2(x + 1)#.">y = −2x − 1</button></div></div>
+ <div class="prob"><h4>20 &nbsp;<m>\lim_{x→∞} (\sqrt{x^2 + 5x} − x)</m></h4><div class="part"><button class="reveal" data-a="Conjugate: #\frac{5x}{\sqrt{x^2 + 5x} + x} = \frac{5}{\sqrt{1 + 5/x} + 1} → \frac{5}{2}#">Show solution</button></div></div>
+</section>
+
+<!-- 34 boss -->
+<section class="pg review boss" data-t="Boss battle and chapter clear">
+ <div class="strip"><div class="n">☠</div><div><small>Challenge 21–25</small><h1>Boss battle!</h1></div></div>
+ <div class="cm">
+  <svg class="fig" viewBox="0 0 360 150" id="bossArt"></svg>
+  <div class="hp">BOSS HP <i></i></div>
+  <div class="say d" data-mood="point"><div>The Gap Monster lives in every hole and jump! Each problem you crack takes one fifth of its HP.</div></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>21 &nbsp;<m>x^2</m> for <m>x ≤ 1</m>, <m>ax + b</m> for <m>1 &lt; x &lt; 3</m>, <m>10 − x</m> for <m>x ≥ 3</m>. Make it continuous.</h4><div class="part"><button class="reveal" data-a="At 1: #a + b = 1#. At 3: #3a + b = 7#. Subtract: #2a = 6#, so #a = 3#, #b = −2#.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>22 &nbsp;<m>\lim_{x→∞} \frac{ax^2 + 1}{2x^2 − x} = 3</m>. Find <m>a</m>.</h4><div class="mc">
+  <button data-w="You set #a# equal to the limit. But #a = 3# gives the limit #\frac{3}{2}#, not 3. Rule: the limit is the ratio a ÷ 2 of the leading numbers.">3</button>
+  <button data-r="#\frac{a}{2} = 3#, so #a = 6#.">6</button>
+  <button data-w="#3 ÷ 2 = 1.5# divides the wrong way: then the limit is #1.5 ÷ 2 = 0.75#. Rule: solve a ÷ 2 = 3.">3/2</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>23 &nbsp;Differentiate <m>\sqrt{x + 1}</m> from the definition. Slope at <m>x = 3</m>?</h4><div class="part"><button class="reveal" data-a="Conjugate: #\frac{h}{h(\sqrt{x + h + 1} + \sqrt{x + 1})} → \frac{1}{2\sqrt{x + 1}}#. At 3: #\frac{1}{4}#.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>24 &nbsp;<m>f(x) = x^2 + bx</m> and <m>f′(2) = 1</m>. Find <m>b</m>.</h4><div class="mc">
+  <button data-w="You solved #f(2) = 1#: #4 + 2b = 1#. But the slope is #f′(2) = 4 + b#. Rule: a slope condition uses f′, not f.">−3/2</button>
+  <button data-w="#b = 1# gives #f′(2) = 4 + 1 = 5#, not 1. Rule: write f′(x) = 2x + b first, then put in 2.">1</button>
+  <button data-r="#f′(x) = 2x + b#, so #4 + b = 1#.">−3</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>25 &nbsp;Is there a number that is exactly 1 more than its cube?</h4><div class="part"><button class="reveal" data-a="We need #x = x^3 + 1#. Let #f(x) = x^3 − x + 1#: continuous, #f(−2) = −5#, #f(−1) = 1#. By the IVT, yes, between −2 and −1.">Show solution</button></div></div>
+ <div class="cm clear">
+  <span class="sfx">Chapter clear!</span>
+  <svg class="fig" viewBox="0 0 360 122" id="clearArt"></svg>
+  <p style="font-weight:700">Stars this chapter: <span class="startotal">0</span></p>
+  <div class="say j" data-mood="proud"><div>Infinity: strongest term. No gaps: IVT. Right now: shrink the gap!</div></div>
+  <div class="say d" data-mood="laugh"><div>Next, Chapter 5: the power rule. It does in one line what took you four.</div></div></div>
+</section>
+
+</div>
+
+<nav id="bar"><button id="prev">‹</button><button id="cbtn">Contents</button><span id="pno"></span><button class="nx" id="next">Next ›</button></nav>
+<div id="toc"><div><h3>Contents</h3><div id="tocl"></div></div></div>
+<script src="book.js"></script>
+<script src="toon.js"></script>
+<script>
+/* pictures for chapter 4 */
+const w4_RED='#ef5f6b',w4_BLUE='#2f7de1',w4_TEAL='#0e7c75',w4_DIM='#5b6576';
+/* axes only, for graphs with several pieces */
+function w4_axes(x0,x1,y0,y1,H){const X=x=>20+(x-x0)/(x1-x0)*320,Y=y=>H-16-(y-y0)/(y1-y0)*(H-32);
+ return {X,Y,H,x0,x1,y0,y1,svg:`<rect width="360" height="${H}" rx="14" fill="#f4f6f9"/><path d="M20 ${Y(0)}H340M${X(0)} 10V${H-10}" stroke="#9aa3b2" stroke-width="1.2"/>`}}
+/* one piece of a curve from a to b, broken where it leaves the window */
+function w4_curve(p,fn,a,b,c=w4_BLUE,w=3,dash=''){let d='',pen=false;for(let k=0;k<=300;k++){const x=a+(b-a)*k/300,y=fn(x);if(!(y>=p.y0&&y<=p.y1)){pen=false;continue}d+=(pen?'L':'M')+p.X(x).toFixed(1)+' '+p.Y(y).toFixed(1);pen=true}
+ return `<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" ${dash?`stroke-dasharray="${dash}"`:''}/>`}
+const w4_hole=(p,x,y,c=w4_BLUE)=>`<circle cx="${p.X(x)}" cy="${p.Y(y)}" r="5" fill="#fff" stroke="${c}" stroke-width="2.5"/>`;
+const w4_text=(x,y,t,c=INK,a='middle',s=12)=>label(x,y,t,{c,a,s,halo:true});
+const w4_box=(x,y,w,h,fill,t,s=13)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="9" fill="${fill}" stroke="#1d2433" stroke-width="2"/>`+label(x+w/2,y+h/2+4.5,t,{s});
+const w4_star=(x,y,s)=>`<path transform="translate(${x} ${y}) scale(${s})" d="M0-12l3.5 7.5 8 1-6 5.5 1.5 8-7-4-7 4 1.5-8-6-5.5 8-1z" fill="#ffc93c" stroke="#1d2433" stroke-width="1.2"/>`;
+
+/* keep each question in one text flow beside its answer button (.part is a flex row) */
+
+/* cover: a road toward the horizon */
+S('coverArt',`<rect width="360" height="180" rx="10" fill="#bfe6ff"/><rect y="92" width="360" height="88" fill="#9fdc8f"/><path d="M150 92L40 180H300L190 92z" fill="#5b6576"/><path d="M170 94v8M170 112v14M170 138v22" stroke="#ffe48a" stroke-width="4"/>
+ <circle cx="292" cy="38" r="20" fill="#ffc93c" stroke="#1d2433" stroke-width="2"/><g stroke="#1d2433" stroke-width="2"><path d="M54 120V70"/><circle cx="54" cy="52" r="24" fill="#fff"/><circle cx="54" cy="52" r="18" fill="none" stroke="#ef5f6b" stroke-width="5"/></g>${label(54,58,'62',{s:17})}
+ ${toonAt('d','point',262,96,1)}${toonAt('j','wow',196,104,.8)}<text x="100" y="30" font-family="Bangers,Impact,sans-serif" font-size="24" fill="#1d2433">ALL THE WAY TO ∞!</text>`);
+
+/* tea cooling */
+S('tea',`<rect width="360" height="160" rx="10" fill="#fff7e0"/>${[[50,'80°',3],[180,'26°',1],[300,'→ 20°',0]].map(([x,t,n],k)=>`<g transform="translate(${x} 0)">${[0,1,2].slice(0,n).map(i=>`<path d="M${-14+i*14} 56q-8-10 0-20t0-20" fill="none" stroke="#9aa3b2" stroke-width="3" stroke-linecap="round"/>`).join('')}<path d="M-28 64h56l-6 52q-2 10-22 10t-22-10z" fill="#fff" stroke="#1d2433" stroke-width="2.5"/><path d="M28 74q22 4 0 30" fill="none" stroke="#1d2433" stroke-width="3"/><rect x="-24" y="70" width="48" height="12" fill="#c98a4b"/>${label(0,108,t,{s:14})}${label(0,148,['now','9 min later','far later'][k],{c:w4_DIM,s:11.5})}</g>`).join('')}${arrow(96,95,130,95)}${arrow(222,95,256,95)}`);
+
+/* 1/x */
+{const p=w4_axes(0,12,-.2,1.4,170);S('recip',p.svg+w4_curve(p,x=>1/x,.7,12)+[1,2,5,10].map(x=>plotDot(p,x,1/x)).join('')+w4_text(p.X(1)+8,p.Y(1)-2,'(1, 1)',INK,'start')+w4_text(p.X(2)+8,p.Y(.5)-4,'(2, ½)',INK,'start')+w4_text(p.X(10),p.Y(.1)-10,'(10, 0.1)')+w4_text(p.X(8),p.Y(.9),'y = 1/x',w4_BLUE))}
+
+/* strongest term: bars */
+S('race',`<rect width="360" height="150" rx="10" fill="#f4f6f9"/>${label(12,22,'at x = 1000',{a:'start'})}
+ ${label(12,54,'3x²',{a:'start',s:14})}<rect x="52" y="40" width="290" height="22" rx="4" fill="#ef5f6b" stroke="#1d2433" stroke-width="2"/>${label(197,56,'3000000',{c:'#fff'})}
+ ${label(12,94,'5x',{a:'start',s:14})}<rect x="52" y="80" width="2" height="22" fill="#2f7de1" stroke="#1d2433" stroke-width="1"/>${label(62,96,'5000 (a sliver)',{a:'start',c:w4_DIM})}
+ ${label(180,134,'Only the biggest bar decides the answer',{c:w4_TEAL})}`);
+
+/* cooling graph */
+{const p=w4_axes(0,30,0,90,150);S('cup',p.svg+w4_curve(p,t=>20+60/(t+1),0,30,w4_RED)+w4_curve(p,()=>20,0,30,w4_BLUE,2,'6 4')+plotDot(p,0,80)+plotDot(p,9,26)+w4_text(p.X(0)+10,p.Y(80)+4,'(0, 80)',INK,'start')+w4_text(p.X(9),p.Y(26)-12,'(9, 26)')+w4_text(p.X(24),p.Y(20)-8,'y = 20',w4_BLUE))}
+
+/* both asymptotes */
+{const p=w4_axes(-6,10,-8,14,180),f=x=>(3*x+1)/(x-2);S('asym',p.svg+w4_curve(p,f,-6,1.98,w4_RED)+w4_curve(p,f,2.02,10,w4_RED)+w4_curve(p,()=>3,-6,10,w4_BLUE,2,'6 4')+`<path d="M${p.X(2)} 10V170" stroke="#16a39a" stroke-width="2" stroke-dasharray="6 4"/>`+w4_text(p.X(-4),p.Y(3)-8,'y = 3',w4_BLUE)+w4_text(p.X(2)-6,22,'x = 2',w4_TEAL,'end'))}
+
+/* two asymptotes from a root */
+{const p=w4_axes(-8,8,-2.4,2.4,160),f=x=>Math.sqrt(x*x+1)/x;S('signs',p.svg+w4_curve(p,f,-8,-.1,w4_RED)+w4_curve(p,f,.1,8,w4_RED)+w4_curve(p,()=>1,-8,8,w4_BLUE,1.5,'6 4')+w4_curve(p,()=>-1,-8,8,w4_BLUE,1.5,'6 4')+w4_text(p.X(-5),p.Y(1)-8,'y = 1',w4_BLUE)+w4_text(p.X(5),p.Y(-1)+18,'y = −1',w4_BLUE)+w4_text(p.X(6),p.Y(1)-10,'x > 0: → 1',w4_RED)+w4_text(p.X(-5),p.Y(-1)+18,'x < 0: → −1',w4_RED))}
+
+/* squeeze */
+{const p=w4_axes(0,30,-.45,.6,140);S('squeeze',p.svg+w4_curve(p,x=>1/x,1.7,30,w4_DIM,1.5,'5 3')+w4_curve(p,x=>-1/x,2.2,30,w4_DIM,1.5,'5 3')+w4_curve(p,x=>Math.sin(x)/x,1.7,30,w4_RED,2.5)+w4_text(p.X(8),p.Y(.3),'1/x',w4_DIM)+w4_text(p.X(9),p.Y(-.3),'−1/x',w4_DIM)+w4_text(p.X(22),p.Y(.3),'sin x / x',w4_RED))}
+
+/* temperature versus fee */
+{const half=(ox,title,body)=>`<g transform="translate(${ox} 0)"><rect x="6" y="6" width="168" height="158" rx="10" fill="#f4f6f9" stroke="#1d2433" stroke-width="1.5"/><path d="M22 140H164M22 140V34" stroke="#9aa3b2" stroke-width="1.5"/>${label(90,26,title,{})}${body}${label(92,156,'time',{c:w4_DIM,s:11})}</g>`;
+ S('parking',half(0,'temperature',`<path d="M26 120C60 116 80 50 106 56S140 90 160 66" fill="none" stroke="#ef5f6b" stroke-width="3"/>`)+
+ half(180,'parking fee ($)',`<path d="M24 112H92M94 68H162" stroke="#2f7de1" stroke-width="4"/><circle cx="92" cy="112" r="5" fill="#2f7de1"/><circle cx="92" cy="68" r="5" fill="#fff" stroke="#2f7de1" stroke-width="2.5"/>${label(56,104,'$3',{})}${label(130,60,'$6',{})}${label(118,96,'JUMP!',{c:w4_RED,s:14})}`))}
+
+/* three breaks */
+{const panel=(ox,t,body)=>`<g transform="translate(${ox} 0)"><rect x="4" y="6" width="112" height="138" rx="10" fill="#f4f6f9" stroke="#1d2433" stroke-width="1.5"/>${body}${label(60,134,t,{s:13})}</g>`;
+ S('breaks',panel(0,'hole',`<path d="M18 96L102 30" stroke="#2f7de1" stroke-width="3"/><circle cx="60" cy="63" r="6" fill="#fff" stroke="#2f7de1" stroke-width="2.5"/>`)+
+ panel(120,'jump',`<path d="M16 100L60 76M60 46L104 24" stroke="#2f7de1" stroke-width="3"/><circle cx="60" cy="76" r="5" fill="#fff" stroke="#2f7de1" stroke-width="2.5"/><circle cx="60" cy="46" r="5" fill="#2f7de1"/>`)+
+ panel(240,'blow-up',`<path d="M14 100Q48 94 53 20M106 100Q72 94 67 20" fill="none" stroke="#2f7de1" stroke-width="3"/><path d="M60 14V114" stroke="#ef5f6b" stroke-width="2" stroke-dasharray="5 4"/>`))}
+
+/* IVT */
+{const p=w4_axes(-.4,4.6,-2,18,180),f=t=>5+10*Math.pow(t/4,1.5),c=4*Math.pow(.5,2/3);
+ S('ivt',p.svg+w4_curve(p,()=>10,0,4.4,INK,1.5,'6 4')+w4_curve(p,f,0,4,w4_RED)+plotDot(p,0,5)+plotDot(p,4,15)+plotDot(p,c,10,'#ffc93c')+plotSeg(p,c,10,c,0,w4_DIM,1.5,'3 3')+w4_text(p.X(c),p.Y(0)+14,'c')+w4_text(p.X(0)+8,p.Y(5)+18,'f(a) = 5',INK,'start')+w4_text(p.X(4),p.Y(15)-10,'f(b) = 15')+w4_text(p.X(.2),p.Y(10)-6,'N = 10',INK,'start'))}
+
+/* halving */
+S('halving',`<rect width="360" height="140" rx="10" fill="#fff7e0"/>${[[20,340,'1'],[20,180,'2'],[100,180,'3'],[100,140,'4']].map(([a,b,k],i)=>`<path d="M20 ${24+i*30}H340" stroke="#d8dee8" stroke-width="6"/><path d="M${a} ${24+i*30}H${b}" stroke="#16a39a" stroke-width="6"/><circle cx="${a}" cy="${24+i*30}" r="5" fill="#2f7de1"/><circle cx="${b}" cy="${24+i*30}" r="5" fill="#ef5f6b"/>${label(a,16+i*30,'−',{c:w4_BLUE,s:14})}${label(b,16+i*30,'+',{c:w4_RED,s:14})}`).join('')}<path d="M122 14V126" stroke="#1d2433" stroke-width="1.5" stroke-dasharray="4 3"/>${label(122,136,'c',{s:13})}${label(300,136,'− below N, + above N',{c:w4_DIM,s:11,a:'middle'})}`);
+
+/* joined pieces */
+{const p=w4_axes(-1,4,-1,12,140);S('join',p.svg+w4_curve(p,x=>x+3,-1,2,w4_BLUE)+w4_curve(p,x=>3*x-1,2,4,w4_RED)+plotDot(p,2,5)+w4_text(p.X(2)+10,p.Y(5)+14,'(2, 5)',INK,'start')+w4_text(p.X(.4),p.Y(5.6),'x + 3',w4_BLUE)+w4_text(p.X(2.8),p.Y(10),'3x − 1',w4_RED,'end'))}
+
+/* bisection number line */
+{const X=x=>30+(x-1)*300;S('bisect',`<rect width="360" height="110" rx="10" fill="#f4f6f9"/>${[[1,2],[1,1.5],[1,1.25],[1.125,1.25]].map(([a,b],i)=>`<path d="M${X(a)} ${18+i*22}H${X(b)}" stroke="${i===3?w4_RED:'#16a39a'}" stroke-width="7" stroke-linecap="round"/>`).join('')}${label(X(2)-4,44,'start: [1, 2]',{a:'end',c:w4_DIM,s:11})}${label(X(1.25)+12,88,'[1.125, 1.25]',{a:'start',c:w4_RED,s:12})}${[1,1.25,1.5,2].map(v=>label(X(v),104,String(v),{s:11})).join('')}`)}
+
+/* two unknowns */
+{const p=w4_axes(-.5,3.2,-1,7,150);S('twoFix',p.svg+w4_curve(p,x=>2*x+1,-.5,1,w4_BLUE)+w4_curve(p,()=>3,1,2,'#16a39a')+w4_curve(p,x=>x*x-1,2,3.2,w4_RED)+plotDot(p,1,3)+plotDot(p,2,3)+w4_text(p.X(1),p.Y(3)-10,'(1, 3)')+w4_text(p.X(2),p.Y(3)+20,'(2, 3)')+w4_text(p.X(.2),p.Y(.3),'2x + 1',w4_BLUE,'start')+w4_text(p.X(2.55),p.Y(6),'x² − 1',w4_RED,'end'))}
+
+/* road trip */
+S('road',`<rect width="360" height="150" rx="10" fill="#e8f1fd"/><rect y="104" width="360" height="30" fill="#5b6576"/><path d="M10 119H350" stroke="#ffe48a" stroke-width="3" stroke-dasharray="16 12"/>
+ <g transform="translate(70 72)"><path d="M0 34h86v-14l-14-4-14-16H24L12 18 0 22z" fill="#ef5f6b" stroke="#1d2433" stroke-width="2.5" stroke-linejoin="round"/><path d="M28 6h13v11H20zM47 6h9l10 11H47z" fill="#fff" stroke="#1d2433" stroke-width="1.5"/><circle cx="20" cy="36" r="10" fill="#1d2433"/><circle cx="68" cy="36" r="10" fill="#1d2433"/></g>
+ <g transform="translate(266 58)"><circle r="42" fill="#fff" stroke="#1d2433" stroke-width="3"/><path d="M-30 14A33 33 0 1 1 30 14" fill="none" stroke="#9aa3b2" stroke-width="5"/><path d="M0 0L20-18" stroke="#ef5f6b" stroke-width="4" stroke-linecap="round"/><circle r="5" fill="#1d2433"/>${label(0,26,'80 km/h',{s:13})}</g>${label(112,34,'120 km in 2 h',{s:13})}${label(112,52,'average 60 km/h',{c:w4_TEAL})}`);
+
+/* secant of x^2 from 1 to 3 */
+{const p=w4_axes(-.5,4,-2,12,190);S('secant',p.svg+w4_curve(p,x=>x*x,-.5,3.46,w4_RED)+w4_curve(p,x=>4*x-3,.3,3.6,w4_BLUE,2.5)+plotSeg(p,1,1,3,1,w4_DIM,1.5,'4 3')+plotSeg(p,3,1,3,9,w4_DIM,1.5,'4 3')+plotDot(p,1,1)+plotDot(p,3,9)+w4_text(p.X(1)-8,p.Y(1)-6,'(1, 1)',INK,'end')+w4_text(p.X(3)-8,p.Y(9)-4,'(3, 9)',INK,'end')+w4_text(p.X(2),p.Y(1)+16,'run 2',w4_DIM)+w4_text(p.X(3)+6,p.Y(5),'rise 8',w4_DIM,'start')+w4_text(p.X(2.1),p.Y(9.5),'secant',w4_BLUE,'end'))}
+
+/* shrinking secants */
+{const p=w4_axes(0,3.2,-1,10,210),line=(m,c,w,d)=>w4_curve(p,x=>1+m*(x-1),0,3.2,c,w,d);
+ S('shrink',p.svg+w4_curve(p,x=>x*x,0,3.1,INK,2.5)+line(4,'#9aa3b2',1.5)+line(3,'#2f7de1',2)+line(2.5,'#16a39a',2)+line(2,w4_RED,3,'7 4')+plotDot(p,1,1)+[[3,'#9aa3b2'],[2,'#2f7de1'],[1.5,'#16a39a']].map(([x,c])=>plotDot(p,x,x*x,c)).join('')+w4_text(p.X(1)+8,p.Y(1)+16,'(1, 1)',INK,'start')+w4_text(p.X(.1),22,'h = 2: slope 4',w4_DIM,'start')+w4_text(p.X(.1),38,'h = 1: slope 3',w4_BLUE,'start')+w4_text(p.X(.1),54,'h = 0.5: slope 2.5',w4_TEAL,'start')+w4_text(p.X(.1),70,'tangent: slope 2',w4_RED,'start'))}
+
+/* falling stone */
+S('stone',`<rect width="360" height="150" rx="10" fill="#e8f1fd"/><path d="M0 0h70v150H0z" fill="#c9a27a" stroke="#1d2433" stroke-width="2"/><path d="M98 14V134" stroke="#5b6576" stroke-width="1.5" stroke-dasharray="4 4"/>
+ ${[[0,14,'t = 0: 0 m'],[1,27,'t = 1: 5 m'],[3,130,'t = 3: 45 m']].map(([t,y,s])=>`<circle cx="98" cy="${y}" r="9" fill="#9aa3b2" stroke="#1d2433" stroke-width="2"/>${label(114,y+4,s,{a:'start'})}`).join('')}${arrow(250,30,250,128,w4_RED,3)}${label(262,76,'40 m in 2 s',{a:'start',c:w4_RED})}`);
+
+/* velocity sign */
+{const p=w4_axes(-.3,4.6,-2,6,180);S('velo',p.svg+w4_curve(p,t=>4*t-t*t,0,2,'#16a39a',3.5)+w4_curve(p,t=>4*t-t*t,2,4.4,w4_RED,3.5)+plotDot(p,2,4,'#ffc93c')+plotDot(p,1,3)+plotDot(p,3,3)+w4_text(p.X(2),p.Y(4)-12,'turns around: velocity 0')+w4_text(p.X(.9),p.Y(3)-4,'(1, 3)',INK,'end')+w4_text(p.X(3.1),p.Y(3)-4,'(3, 3)',INK,'start')+w4_text(p.X(1.25),p.Y(.6),'forward, v > 0',w4_TEAL)+w4_text(p.X(3),p.Y(.6),'backward, v < 0',w4_RED))}
+
+/* round trip */
+S('trip',`<rect width="360" height="100" rx="10" fill="#fff"/>${w4_box(10,36,50,28,'#e8f1fd','home',12)}${w4_box(300,36,50,28,'#fff6d9','park',12)}${arrow(66,40,294,40,'#2f7de1')}${arrow(294,60,66,60,'#ef5f6b')}${label(180,30,'out: 60 km at 30 km/h (2 h)',{c:w4_BLUE})}${label(180,82,'back: 60 km at 60 km/h (1 h)',{c:w4_RED})}`);
+
+/* slopes of x^2 at three points */
+{const p=w4_axes(-1,3.4,-1.5,8,170),tan=x=>w4_curve(p,t=>x*x+2*x*(t-x),x-.6,x+.6,w4_RED,3);
+ S('slopes',p.svg+w4_curve(p,x=>x*x,-1,2.8,INK,2.5)+tan(0)+tan(1)+tan(2)+[0,1,2].map(x=>plotDot(p,x,x*x)).join('')+w4_text(p.X(0),p.Y(0)-12,'slope 0')+w4_text(p.X(1)+14,p.Y(1)+8,'slope 2',INK,'start')+w4_text(p.X(2)+16,p.Y(4)+6,'slope 4',INK,'start'))}
+
+/* f above, f' below */
+{const a=w4_axes(-3,3,-1,9,130),b=w4_axes(-3,3,-6.5,6.5,130);
+ S('pair',a.svg+w4_curve(a,x=>x*x,-3,3,w4_RED)+[-2,0,1].map(x=>w4_curve(a,t=>x*x+2*x*(t-x),x-.6,x+.6,INK,2)+plotDot(a,x,x*x)).join('')+w4_text(a.X(2.4),a.Y(2),'f(x) = x²',w4_RED)+
+ `<g transform="translate(0 130)">${b.svg}${w4_curve(b,x=>2*x,-3,3,w4_BLUE)}${[-2,0,1].map(x=>plotDot(b,x,2*x)).join('')}${w4_text(b.X(-2)+10,b.Y(-4)+14,'(−2, −4)',INK,'start')}${w4_text(b.X(0)+10,b.Y(0)+16,'(0, 0)',INK,'start')}${w4_text(b.X(1)+10,b.Y(2)+8,'(1, 2)',INK,'start')}${w4_text(b.X(-2),b.Y(4),'f′(x) = 2x',w4_BLUE)}</g>`)}
+
+/* four steps as stairs */
+S('steps',`<rect width="360" height="140" rx="10" fill="#f4f6f9"/>${[['1 write','#ffe48a'],['2 expand','#e8f1fd'],['3 cancel h','#f0ebff'],['4 h → 0','#e3f6f4']].map(([t,c],k)=>w4_box(8+k*87,92-k*24,82,36+k*24,c,t,12)).join('')}${toonAt('j','cheer',282,0,.45)}`);
+
+/* corner of |x| */
+{const p=w4_axes(-3,3,-.8,3.4,150);S('corner',p.svg+w4_curve(p,x=>Math.abs(x),-3,3,w4_RED)+plotDot(p,0,0)+w4_text(p.X(-1.9),p.Y(2.7),'slope −1',w4_BLUE)+w4_text(p.X(1.9),p.Y(2.7),'slope +1',w4_BLUE)+w4_text(p.X(0),p.Y(1.4),'two answers at 0'))}
+
+/* tangent of 1/x and sqrt x */
+{const p=w4_axes(-.3,4,-.5,3.2,170);S('recipTan',p.svg+w4_curve(p,x=>1/x,.3,4,w4_BLUE)+w4_curve(p,x=>2-x,0,2.4,w4_RED,2.5)+plotDot(p,1,1)+w4_text(p.X(1)+10,p.Y(1)-6,'(1, 1)',INK,'start')+w4_text(p.X(.5),p.Y(2.7),'y = 1/x',w4_BLUE,'start')+w4_text(p.X(2),p.Y(.1)-6,'slope −1',w4_RED,'end'))}
+{const p=w4_axes(-.5,9,-.3,3.8,160);S('rootTan',p.svg+w4_curve(p,x=>Math.sqrt(x),0,9,w4_BLUE)+w4_curve(p,x=>x/4+1,0,8.6,w4_RED,2.5)+plotDot(p,4,2)+w4_text(p.X(4),p.Y(2)-14,'(4, 2)')+w4_text(p.X(7),p.Y(2.1),'y = √x',w4_BLUE)+w4_text(p.X(.6),p.Y(2),'slope ¼',w4_RED,'start'))}
+
+/* x|x| */
+{const p=w4_axes(-2,2,-4,4,140);S('xabs',p.svg+w4_curve(p,x=>x*Math.abs(x),-2,2,w4_BLUE)+plotDot(p,0,0)+w4_text(p.X(1),p.Y(2.6),'y = x|x|',w4_BLUE,'end'))}
+
+/* skydiver */
+S('diver',`<rect width="360" height="180" rx="10" fill="#bfe6ff"/>${[[50,40],[300,130],[250,30]].map(([x,y])=>`<g fill="#fff"><ellipse cx="${x}" cy="${y}" rx="34" ry="11"/><ellipse cx="${x+8}" cy="${y-7}" rx="17" ry="11"/></g>`).join('')}
+ <g transform="translate(150 86) rotate(-12)"><g stroke="#1d2433" stroke-width="9" stroke-linecap="round"><path d="M-10 0L-44-26M10 0L44-26M-6 22L-30 52M6 22L30 52"/></g><rect x="-17" y="-8" width="34" height="40" rx="14" fill="#ef5f6b" stroke="#1d2433" stroke-width="2.5"/>${toonAt('j','wow',-27,-52,.68)}</g>
+ ${arrow(228,70,228,130,'#1d2433',3)}${label(236,104,'gravity',{a:'start'})}${arrow(74,140,74,96,w4_TEAL,3)}${label(66,122,'air',{a:'end',c:w4_TEAL})}<text x="180" y="170" font-family="Bangers,Impact,sans-serif" font-size="22" fill="#1d2433" text-anchor="middle">WHOOOOSH!</text>`);
+{const p=w4_axes(-1,22,-6,60,170),v=t=>50*t/(t+2);S('vgraph',p.svg+w4_curve(p,()=>50,0,22,w4_BLUE,2,'6 4')+w4_curve(p,v,0,22,w4_RED)+w4_curve(p,t=>25+6.25*(t-2),0,4.6,INK,2)+plotDot(p,2,25)+plotDot(p,8,40,'#ffc93c')+w4_text(p.X(2)+10,p.Y(25)+14,'(2, 25) slope 6.25',INK,'start')+w4_text(p.X(8),p.Y(40)+18,'(8, 40)')+w4_text(p.X(18),p.Y(50)-8,'terminal speed 50',w4_BLUE))}
+
+/* summary map */
+S('sumMap',`<rect width="360" height="120" rx="10" fill="#f4f6f9"/>${[['16','far','∞','#ffe48a'],['17','no gaps','IVT','#e8f1fd'],['18','right now','h → 0','#f0ebff'],['19','slope','f′','#fdecee']].map(([d,t,s,c],k)=>`<g transform="translate(${10+k*88} 18)"><rect width="74" height="80" rx="12" fill="${c}" stroke="#1d2433" stroke-width="2"/>${label(37,22,'Day '+d,{c:w4_DIM})}<text x="37" y="50" text-anchor="middle" font-family="STIX Two Text,serif" font-size="20" font-style="italic">${s}</text>${label(37,70,t,{s:11.5})}</g>`).join('')}${[0,1,2].map(k=>arrow(85+k*88,58,97+k*88,58)).join('')}`);
+
+/* boss: the Gap Monster */
+S('bossArt',`<rect width="360" height="150" rx="10" fill="#3a1d2b"/>${[[30,20],[330,30],[190,14],[160,130]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="1.8" fill="#ffe48a"/>`).join('')}
+ <g transform="translate(262 78)"><path d="M-62 58q-14-118 62-118t62 118l-20-12-20 12-22-12-22 12-20-12z" fill="#7a2335" stroke="#ef5f6b" stroke-width="3"/><circle cx="-18" cy="-18" r="11" fill="#ffe48a"/><circle cx="18" cy="-18" r="11" fill="#ffe48a"/><circle cx="-15" cy="-16" r="4.5" fill="#1d2433"/><circle cx="21" cy="-16" r="4.5" fill="#1d2433"/><circle cy="18" r="17" fill="#fff" stroke="#1d2433" stroke-width="3"/>${label(0,23,'0/0',{s:13})}</g>
+ ${toonAt('j','wow',14,64,.95)}${toonAt('d','point',84,62,1)}<text x="16" y="34" font-family="Bangers,Impact,sans-serif" font-size="24" fill="#ffe48a" letter-spacing="1">THE GAP MONSTER</text>`);
+S('clearArt',`${toonAt('j','cheer',84,14,1.3)}${toonAt('d','cheer',176,14,1.3)}${[[40,30,1],[320,40,1.2],[300,110,.8],[30,110,.9],[180,14,.7]].map(a=>w4_star(...a)).join('')}`);
+
+/* tech tool: secant of y = x² */
+{const n=v=>String(Math.round(v*100)/100).replace('-','−');
+ const draw=()=>{const a=+w4a.value,h=+w4h.value,p=w4_axes(-4,4,-3,12,240),b=a+h,line=(m,c,w,d)=>w4_curve(p,x=>a*a+m*(x-a),-4,4,c,w,d),zero=Math.abs(h)<.05;
+  S('tool',p.svg+w4_curve(p,x=>x*x,-4,4,INK,2.5)+(zero?'':line(2*a+h,w4_BLUE,3))+line(2*a,w4_RED,2,'7 4')+(zero?'':plotDot(p,b,b*b,w4_BLUE))+plotDot(p,a,a*a)+[-2,2].map(x=>w4_text(p.X(x),p.Y(0)+15,n(x),w4_DIM)).join('')+w4_text(p.X(0)-6,p.Y(4)+4,'4',w4_DIM,'end'));
+  w4av.textContent=n(a);w4hv.textContent=n(h);w4s.textContent=zero?'0 ÷ 0':n(2*a+h);w4t.textContent=n(2*a);w4d.textContent=zero?'no value':n(h);w4x.textContent=n(b)};
+ w4a.oninput=draw;w4h.oninput=draw;draw()}
+</script>
+</body>
+</html>

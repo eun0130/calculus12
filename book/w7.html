@@ -1,0 +1,899 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Chapter 7: Derivatives of ln, log and e</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=STIX+Two+Text:ital,wght@0,500;1,500&family=Bangers&display=swap">
+<link rel="stylesheet" href="book.css">
+</head>
+<body>
+<div id="book">
+
+<!-- 1 cover -->
+<section class="pg" data-t="Cover">
+ <div class="cm cover">
+  <span class="six">7</span>
+  <span class="ep">CHAPTER 7</span>
+  <h1>The curve that<br>copies itself</h1>
+  <p style="color:#1d2433;font-weight:700">Slopes of <m>e^x</m>, <m>ln x</m>, <m>log x</m> and more</p>
+  <svg class="fig" viewBox="0 0 360 200" id="coverArt"></svg>
+ </div>
+ <div class="quote">The more money you have in the bank, the faster it grows. Which curve grows exactly like that?<small>You will answer this on page 29.</small></div>
+ <div class="cast">
+  <div><svg viewBox="0 0 80 80" data-who="j" data-mood="happy"></svg><span><b>Jun</b><br>Grade 12. Knows the chain rule now. Still afraid of “ln”.</span></div>
+  <div><svg viewBox="0 0 80 80" data-who="d" data-mood="proud"></svg><span><b>Professor Delta</b><br>A cat shaped like Δ, the sign for “change”.</span></div>
+ </div>
+ <div class="mapc">
+  <div><b>01</b>e to the x ★<em style="margin-left:auto;color:var(--dim);font-style:normal">p. 3</em></div>
+  <div><b>02</b>ln x and log x ★<em style="margin-left:auto;color:var(--dim);font-style:normal">p. 10</em></div>
+  <div><b>03</b>Trig and inverse trig<em style="margin-left:auto;color:var(--dim);font-style:normal">p. 17</em></div>
+  <div><b>04</b>Implicit, logs, second slope ★<em style="margin-left:auto;color:var(--dim);font-style:normal">p. 22</em></div>
+  <div><b style="color:var(--coral)">✦</b>Explore: cocoa and money<em style="margin-left:auto;color:var(--dim);font-style:normal">p. 29</em></div>
+  <div><b style="color:var(--blue)">⚙</b>Tech tool: find e<em style="margin-left:auto;color:var(--dim);font-style:normal">p. 30</em></div>
+  <div><b style="color:var(--violet)">✔</b>Review and boss battle<em style="margin-left:auto;color:var(--dim);font-style:normal">p. 31</em></div>
+ </div>
+ <div class="hint">Swipe left or tap Next to turn the page →</div>
+</section>
+
+<!-- 2 get ready -->
+<section class="pg" data-t="Get ready">
+ <div class="cm">
+  <span class="nar">Monday morning</span>
+  <div class="say j" data-mood="confused"><div>This week: <m>e^{3x}</m>, <m>ln x</m>, <m>log_2 x</m>… The power rule does not work on any of them!</div></div>
+  <div class="say d" data-mood="happy"><div>New curves, same chain rule. First, eight quick warm-ups. Tap to check.</div></div>
+ </div>
+ <div class="ready"><div class="from">Chapter 5 · <a href="../lesson.html#d21">Power rule</a></div>
+  <h4>1 &nbsp;Find <m>\frac{d}{dx} x^4</m>.</h4>
+  <div class="part"><button class="reveal" data-a="#4x^3#: the 4 comes down, the power drops by one.">Show answer</button></div></div>
+ <div class="ready"><div class="from">Chapter 2 · <a href="../lesson.html#d8">The number e and ln</a></div>
+  <h4>2 &nbsp;What are <m>ln e^3</m> and <m>e^{ln 5}</m>?</h4>
+  <div class="part"><button class="reveal" data-a="#3# and #5#. ln and #e# to the power undo each other.">Show answer</button></div></div>
+ <div class="ready"><div class="from">Chapter 2 · <a href="../lesson.html#d8">The number e and ln</a></div>
+  <h4>3 &nbsp;About how big is <m>e</m>? What is <m>e^0</m>?</h4>
+  <div class="part"><button class="reveal" data-a="#e ≈ 2.718# and #e^0 = 1#.">Show answer</button></div></div>
+ <div class="ready"><div class="from">Chapter 2 · <a href="../lesson.html#d9">Log laws</a></div>
+  <h4>4 &nbsp;Split <m>ln(2x)</m> and <m>ln(x^3)</m> with log laws.</h4>
+  <div class="part"><button class="reveal" data-a="#ln 2 + ln x#, and #3 ln x# (for #x > 0#).">Show answer</button></div></div>
+ <div class="ready"><div class="from">Chapter 6 · <a href="../lesson.html#d27">Chain rule</a></div>
+  <h4>5 &nbsp;Find <m>\frac{d}{dx}(3x + 1)^4</m>.</h4>
+  <div class="part"><button class="reveal" data-a="#4(3x + 1)^3 · 3 = 12(3x + 1)^3#: outside slope times inside slope.">Show answer</button></div></div>
+ <div class="ready"><div class="from">Chapter 5 · <a href="../lesson.html#d24">Product rule</a></div>
+  <h4>6 &nbsp;Find <m>\frac{d}{dx}[x^2(x − 1)]</m>.</h4>
+  <div class="part"><button class="reveal" data-a="#2x(x − 1) + x^2 · 1 = 3x^2 − 2x#">Show answer</button></div></div>
+ <div class="ready"><div class="from">Chapter 5 · <a href="../lesson.html#d24">Quotient rule</a></div>
+  <h4>7 &nbsp;Find <m>\frac{d}{dx} \frac{x}{x + 2}</m>.</h4>
+  <div class="part"><button class="reveal" data-a="#\frac{1 · (x + 2) − x · 1}{(x + 2)^2} = \frac{2}{(x + 2)^2}#">Show answer</button></div></div>
+ <div class="ready"><div class="from">Chapter 3 · <a href="../lesson.html#d11">Unit circle</a></div>
+  <h4>8 &nbsp;In radians: <m>sin \frac{π}{2}</m> and <m>cos π</m>?</h4>
+  <div class="part"><button class="reveal" data-a="#1# and #−1#.">Show answer</button></div></div>
+ <div class="cm"><div class="say j" data-mood="proud"><div>Warm-up done. Bring on the new curves.</div></div></div>
+</section>
+
+<!-- 3 episode 1 -->
+<section class="pg" data-t="01 e to the x" data-day="d31" data-ep="1">
+ <div class="strip"><div class="n">01</div><div><small>Episode 1 ★ weak spot <span class="stars" data-ep="1"></span></small><h1>e to the x</h1></div></div>
+ <a class="les" href="../lesson.html#d31"><b>Lesson</b>Day 31: e to the x, and e to the inside ›</a>
+ <div class="goal"><b>Learning<br>goal</b><div>Say why the slope of <m>e^x</m> is <m>e^x</m>, and differentiate <m>e^{\t{inside}}</m> and <m>a^x</m>.</div></div>
+ <p class="lead">Savings, germs and hot drinks all change at a speed that depends on how much there is right now. The curve <m>e^x</m> is the cleanest example.</p>
+ <div class="cm">
+  <span class="nar">The germ lab</span>
+  <svg class="fig" viewBox="0 0 360 160" id="germs"></svg>
+  <div class="say j" data-mood="wow"><div>More germs make more new germs. The growth gets faster and faster!</div></div>
+  <div class="say d" data-mood="point"><div>A function with the <b>x in the power</b> is called an <b>exponential function</b>. Today we find its slope.</div></div>
+ </div>
+ <div class="think">
+  <div class="tag">Think first</div>
+  <svg class="fig" viewBox="0 0 360 180" id="eThink"></svg>
+  <div class="q"><b>1</b><div><m>e^0 = 1</m> and <m>e^{0.001} = 1.0010005</m>. About what is the slope at <m>x = 0</m>? <button class="reveal" data-a="#(1.0010005 − 1) ÷ 0.001 = 1.0005#, so about 1. Same as the height there!">Answer</button></div></div>
+  <div class="q"><b>2</b><div>Is <m>e^x</m> like <m>x^2</m>? Which part moves in each? <button class="reveal" data-a="In #x^2# the base moves and the power stays. In #e^x# the base stays and the power moves. So the power rule does not apply.">Answer</button></div></div>
+ </div>
+</section>
+
+<!-- 4 why slope = height -->
+<section class="pg" data-t="01 Why the slope equals the height" data-ep="1">
+ <div class="box"><h4>Definition: the number e</h4><div>
+  <m>e</m> is the base for which the curve <m>e^x</m> has slope exactly 1 at <m>x = 0</m>:
+  <span class="m eq">\lim_{h->0} \frac{e^h − 1}{h} = 1</span>
+  <span style="font-size:14px;color:var(--dim)">Its value is <m>e ≈ 2.71828</m>. The <b>limit</b> is the number the fraction heads to as the tiny step <m>h</m> shrinks to 0.</span>
+ </div></div>
+ <svg class="fig" viewBox="0 0 360 190" id="bases"></svg>
+ <div class="cap">Three bases through <m>(0, 1)</m>. At 0 the slope of <m>2^x</m> is 0.69 (too flat), of <m>3^x</m> is 1.10 (too steep), of <m>e^x</m> is exactly 1.</div>
+ <div class="thm"><h4>Theorem</h4><div><span class="m eq">(e^x)′ = e^x</span>The slope of <m>e^x</m> at any point equals its height there.</div></div>
+ <h2 class="sec">Why it is true</h2>
+ <div class="al" style="font-size:15px">
+  <span></span><span><m>\frac{e^{x + h} − e^x}{h}</m> (rise over run)</span>
+  <span>=</span><span><m>\frac{e^x e^h − e^x}{h}</m></span>
+  <span>=</span><span><m>e^x · \frac{e^h − 1}{h}</m></span>
+ </div>
+ <p style="font-size:15px">The exponent law gives <m>e^{x + h} = e^x e^h</m>, so <m>e^x</m> comes out. The last fraction heads to 1.</p>
+ <table class="tbl tblx"><tr><th><i>h</i></th><td>1</td><td>0.1</td><td>0.01</td><td>0.001</td></tr>
+  <tr><th><m>\frac{e^h − 1}{h}</m></th><td>1.7183</td><td>1.0517</td><td>1.0050</td><td>1.0005</td></tr></table>
+ <div class="cm"><div class="say j" data-mood="wow"><div>So the curve is its own slope. It copies itself!</div></div></div>
+ <div class="side tip"><b>Trick</b><span><b>e is a copycat.</b> Differentiate <m>e^x</m> and you get <m>e^x</m> again.</span></div>
+</section>
+
+<!-- 5 e to the inside, a^x -->
+<section class="pg" data-t="01 e to the inside, and a to the x" data-ep="1">
+ <div class="board"><h4>Rule: e to an inside</h4>
+  <span class="m eq">(e^u)′ = e^u · u′</span>
+  <small><m>u</m> is the inside (any function of <m>x</m> that has a slope). <b>Copy it, then times the inside slope.</b></small>
+ </div>
+ <p style="font-size:15px"><b>Why:</b> this is the chain rule of Chapter 6. The outside is <m>e^u</m>, and its slope is <m>e^u</m> again.</p>
+ <svg class="fig" viewBox="0 0 360 130" id="eGears"></svg>
+ <div class="see"><b>See</b><div style="font-size:14.5px">Numbers for <m>y = e^{3x}</m> at <m>x = 0</m>:
+  <table class="tbl"><tr><th></th><th><m>x</m></th><th><m>u = 3x</m></th><th><m>y = e^u</m></th></tr>
+  <tr><td>before</td><td>0</td><td>0</td><td>1</td></tr>
+  <tr><td>after</td><td>0.01</td><td>0.03</td><td>1.03045</td></tr></table>
+  Rise ÷ run <m>= 0.03045 ÷ 0.01 = 3.05</m>. The rule says <m>3e^0 = 3</m>. Close!
+ </div></div>
+ <div class="box"><h4>Other bases: a to the x</h4><div style="font-size:15px">
+  For a base <m>a > 0</m>:
+  <span class="m eq">(a^x)′ = a^x ln a</span>
+  <b>Why:</b> <m>a = e^{ln a}</m>, so <m>a^x = e^{x ln a}</m>. The inside is <m>x ln a</m>, with slope <m>ln a</m> (a plain number).
+  <br>Check: <m>ln e = 1</m>, so <m>(e^x)′ = e^x</m> fits too.
+ </div></div>
+ <div class="side"><b>Recall</b><span><m>e^{ln a} = a</m>. This “swap to base e” move works for every base.</span></div>
+</section>
+
+<!-- 6 examples -->
+<section class="pg" data-t="01 Examples 1–4" data-ep="1">
+ <div class="ex"><h4><span>Example 1</span>Differentiate <m>y = e^{3x}</m> <em class="on">on-ramp</em></h4><div class="sol">
+  <b>Solution</b>Inside <m>u = 3x</m>, <m>u′ = 3</m>.
+  <div class="al"><span><m>y′</m></span><span><m>= e^{3x} · 3 = 3e^{3x}</m></span></div>
+  <span class="why">Copy the e part. The power stays exactly as it was. Times the inside slope.</span>
+  <div class="ans"><m>3e^{3x}</m></div></div></div>
+ <div class="ex"><h4><span>Example 2</span>Slope of <m>y = e^{x^2}</m> at <m>x = 1</m> <em>standard</em></h4><div class="sol">
+  <b>Solution</b>Inside <m>u = x^2</m>, <m>u′ = 2x</m>.
+  <div class="al"><span><m>y′</m></span><span><m>= e^{x^2} · 2x</m></span><span><m>y′(1)</m></span><span><m>= e · 2 ≈ 5.44</m></span></div>
+  <span class="why">Put the number in only after differentiating.</span>
+  <div class="ans"><m>2e ≈ 5.44</m></div></div></div>
+ <div class="ex"><h4><span>Example 3</span>Differentiate <m>y = 5e^{−x/2}</m> <em class="tr">trap</em></h4><div class="sol">
+  <b>Solution</b>Inside <m>u = −\frac{x}{2}</m>, <m>u′ = −\frac{1}{2}</m>. The 5 waits in front.
+  <div class="al"><span><m>y′</m></span><span><m>= 5 · e^{−x/2} · (−\frac{1}{2}) = −\frac{5}{2}e^{−x/2}</m></span></div>
+  <span class="why">The trap: the minus lives in the power, but it must also come out in front. A falling curve has a negative slope.</span>
+  <div class="ans"><m>−\frac{5}{2}e^{−x/2}</m></div></div></div>
+ <svg class="fig" viewBox="0 0 360 150" id="decay"></svg>
+ <div class="cap"><m>y = 5e^{−x/2}</m> falls. At <m>x = 0</m> the height is 5 and the slope is −2.5.</div>
+ <div class="ex"><h4><span>Example 4</span>Where is <m>y = x e^x</m> flat? <em>product</em></h4><div class="sol">
+  <b>Solution</b>Last step: times. Product rule.
+  <div class="al"><span><m>y′</m></span><span><m>= 1 · e^x + x · e^x = e^x(1 + x)</m></span></div>
+  <span class="why"><m>e^x</m> is never 0. So <m>y′ = 0</m> only when <m>1 + x = 0</m>.</span>
+  <div class="ans"><m>x = −1</m></div></div></div>
+</section>
+
+<!-- 7 extra examples -->
+<section class="pg" data-t="01 Extra examples 5–7" data-ep="1">
+ <div class="ex"><h4><span>Example 5</span>Differentiate <m>y = 2^x</m> and <m>y = 10^{3x}</m> <em>other bases</em></h4><div class="sol">
+  <b>Solution</b><div class="al"><span><m>(2^x)′</m></span><span><m>= 2^x ln 2 ≈ 0.69 · 2^x</m></span><span><m>(10^{3x})′</m></span><span><m>= 10^{3x} · ln 10 · 3</m></span></div>
+  <span class="why">Base <m>a</m> adds a factor <m>ln a</m>. The inside <m>3x</m> adds another factor 3.</span>
+  <div class="ans"><m>3 ln 10 · 10^{3x}</m></div></div></div>
+ <div class="ex"><h4><span>Example 6</span>Tangent line to <m>y = e^{2x}</m> at <m>x = 0</m> <em>standard</em></h4><div class="sol">
+  <b>Solution</b>A <b>tangent line</b> touches the curve and has the same slope there.<br>Point: <m>e^0 = 1</m>, so <m>(0, 1)</m>.
+  <div class="al"><span>slope:</span><span><m>y′ = 2e^{2x} = 2</m> at <m>x = 0</m></span><span>line:</span><span><m>y − 1 = 2(x − 0)</m></span></div>
+  <span class="why">Point plus slope gives the line.</span>
+  <div class="ans"><m>y = 2x + 1</m></div></div></div>
+ <svg class="fig" viewBox="0 0 360 160" id="eTan"></svg>
+ <div class="ex"><h4><span>Example 7</span>Differentiate <m>y = (1 + e^{2x})^3</m> <em>Detailed</em></h4><div class="sol">
+  <b>Solution</b>Outermost: the cube. Inside it sits <m>1 + e^{2x}</m>, and inside that sits <m>2x</m>.
+  <div class="al"><span><m>y′</m></span><span><m>= 3(1 + e^{2x})^2 · (0 + 2e^{2x})</m></span><span></span><span><m>= 6e^{2x}(1 + e^{2x})^2</m></span></div>
+  <span class="why">Three layers, so the factors are: cube slope, e copy, and 2. At <m>x = 0</m>: <m>6 · 1 · 4 = 24</m>.</span>
+  <div class="ans"><m>6e^{2x}(1 + e^{2x})^2</m></div></div></div>
+</section>
+
+<!-- 8 practice -->
+<section class="pg" data-t="01 Practice" data-ep="1">
+ <div class="prob"><div class="goalmini">You can differentiate simple e functions.</div>
+  <h4>Problem 1 &nbsp;Copy and tag <span class="stars" data-ep="1"></span></h4>
+  <div class="parts">
+   <div class="part">(1) <m>e^{5x}</m> <button class="reveal" data-a="#5e^{5x}#">Answer</button></div>
+   <div class="part">(2) <m>e^{−x}</m> <button class="reveal" data-a="#−e^{−x}#: the inside slope is #−1#.">Answer</button></div>
+   <div class="part">(3) <m>4e^x</m> <button class="reveal" data-a="#4e^x#: the 4 just waits.">Answer</button></div>
+   <div class="part">(4) <m>e^{2x + 7}</m> <button class="reveal" data-a="#2e^{2x + 7}#">Answer</button></div>
+   <div class="part">(5) Slope of <m>e^x</m> at <m>x = ln 6</m> <button class="reveal" data-a="#e^{ln 6} = 6#. Slope equals height.">Answer</button></div>
+   <div class="part">(6) <m>y = e^3</m> <button class="reveal" data-a="#0#. There is no x: #e^3# is just a number, about 20.09.">Answer</button></div>
+  </div>
+ </div>
+ <div class="prob"><div class="goalmini">You can mix e with the other rules.</div>
+  <h4>Problem 2 &nbsp;Step it up</h4>
+  <div class="parts">
+   <div class="part">(1) <m>e^{x^3}</m> <button class="reveal" data-a="#3x^2 e^{x^3}#">Answer</button></div>
+   <div class="part">(2) <m>x^2 e^x</m> <button class="reveal" data-a="#2x e^x + x^2 e^x = x e^x(x + 2)#">Answer</button></div>
+   <div class="part">(3) <m>e^{\sqrt{x}}</m> <button class="reveal" data-a="#e^{\sqrt{x}} · \frac{1}{2\sqrt{x}}#, for #x > 0#.">Answer</button></div>
+   <div class="part">(4) <m>3^x</m> <button class="reveal" data-a="#3^x ln 3#">Answer</button></div>
+   <div class="part">(5) <m>\frac{e^x}{x}</m> <button class="reveal" data-a="#\frac{e^x · x − e^x · 1}{x^2} = \frac{e^x(x − 1)}{x^2}#, for #x != 0#.">Answer</button></div>
+   <div class="part">(6) Flat point of <m>x e^{−x}</m> <button class="reveal" data-a="#y′ = e^{−x} − x e^{−x} = e^{−x}(1 − x)#, so #x = 1#.">Answer</button></div>
+   <div class="part">(7) Which tangent to <m>e^x</m> passes through <m>(0, 0)</m>? <button class="reveal" data-a="Touch at #a#: #y − e^a = e^a(x − a)#. Put in #(0, 0)#: #−e^a = −a e^a#, so #a = 1#. Line #y = e x#.">Answer</button></div>
+  </div>
+ </div>
+</section>
+
+<!-- 9 together and mistakes -->
+<section class="pg" data-t="01 Together and mistakes" data-ep="1">
+ <div class="together">
+  <div class="tag">Together</div>
+  <p>Slope of <m>y = 5e^{2x}</m> at <m>x = 0</m>. Tap a tile, then a box.</p>
+  <p style="margin-top:8px"><b>1</b> Inside slope <m>(2x)′ =</m> <span class="blank" data-k="2"></span></p>
+  <p><b>2</b> The copy at 0: <m>e^0 =</m> <span class="blank" data-k="1"></span></p>
+  <p><b>3</b> Multiply with the 5: slope <m>= 5 ·</m> <span class="blank" data-k="1"></span> <m>·</m> <span class="blank" data-k="2"></span> <m>=</m> <span class="blank" data-k="10"></span></p>
+  <div class="picks"><button>2</button><button>1</button><button>0</button><button>10</button><button>1</button><button>2</button><button>5</button></div>
+  <p class="done">y′ = 10e^(2x), and at 0 it is 10.</p>
+ </div>
+ <div class="cm">
+  <span class="nar">Quiz day</span>
+  <div class="say j" data-mood="happy"><div><m>(e^x)′ = x e^{x − 1}</m>. Power rule. Easy!</div></div>
+  <div class="say d shout" data-mood="sad"><div><span class="sfx">Beep!</span> The power is <i>moving</i>. Power rule is banned here.</div></div>
+ </div>
+ <div class="warn"><h4>Common mistake 1: power rule on e</h4>
+  <p class="no"><m>(e^x)′ = x e^{x − 1}</m></p>
+  <p class="yes"><m>(e^x)′ = e^x</m></p>
+  <p style="font-size:14.5px">At <m>x = 0</m> the wrong one gives 0, but the curve rises there with slope 1. <b>Rule:</b> x in the power means copy, not “bring down”.</p></div>
+ <div class="warn"><h4>Common mistake 2: the inside is forgotten</h4>
+  <p class="no"><m>(e^{3x})′ = e^{3x}</m></p>
+  <p class="yes"><m>(e^{3x})′ = 3e^{3x}</m></p>
+  <p style="font-size:14.5px">At <m>x = 0</m>: 1 versus 3. The table on page 5 showed 3.05. <b>Rule:</b> copy, then times the inside slope.</p></div>
+ <div class="warn"><h4>Common mistake 3: every base acts like e</h4>
+  <p class="no"><m>(2^x)′ = 2^x</m></p>
+  <p class="yes"><m>(2^x)′ = 2^x ln 2</m></p>
+  <p style="font-size:14.5px">At <m>x = 0</m> the true slope is <m>ln 2 ≈ 0.69</m>, not 1. <b>Rule:</b> only base e gets a free ride.</p></div>
+ <div class="further"><div class="tag">Think further</div>
+  <p>Which is the same as <m>(e^x)^2</m>? Differentiate it two ways.</p>
+  <div class="part"><button class="reveal" data-a="#(e^x)^2 = e^{2x}#, slope #2e^{2x}#. Or chain with outside #u^2#: #2e^x · e^x = 2e^{2x}#. Same.">Show idea</button></div></div>
+</section>
+
+<!-- 10 episode 2 -->
+<section class="pg" data-t="02 ln x and log x" data-day="d32" data-ep="2">
+ <div class="strip"><div class="n">02</div><div><small>Episode 2 ★ weak spot <span class="stars" data-ep="2"></span></small><h1>ln x and log x</h1></div></div>
+ <a class="les" href="../lesson.html#d32"><b>Lesson</b>Day 32: ln x and log x ›</a>
+ <div class="goal"><b>Learning<br>goal</b><div>Show that the slope of <m>ln x</m> is <m>\frac{1}{x}</m>, and differentiate <m>ln(\t{inside})</m> and <m>log_a x</m>.</div></div>
+ <p class="lead">Sound levels, earthquake sizes and the time for money to double are all logs. The loss that trains an AI is a log too.</p>
+ <div class="cm">
+  <span class="nar">The volume knob</span>
+  <svg class="fig" viewBox="0 0 360 140" id="sound"></svg>
+  <div class="say j" data-mood="think"><div>10 times more sound power only adds <b>one step</b> on the scale? And 10 times again adds one more?</div></div>
+  <div class="say d" data-mood="point"><div>That is a log: it climbs fast at first, then more and more slowly. <b>ln x</b> means “what power of e gives x?”</div></div>
+ </div>
+ <div class="think">
+  <div class="tag">Think first</div>
+  <div class="q"><b>1</b><div><m>ln 2 = 0.69315</m> and <m>ln 2.01 = 0.69813</m>. About what is the slope at <m>x = 2</m>? <button class="reveal" data-a="#(0.69813 − 0.69315) ÷ 0.01 = 0.498#, about #\frac{1}{2}#.">Answer</button></div></div>
+  <div class="q"><b>2</b><div>Can you take <m>ln(−3)</m> or <m>ln 0</m>? <button class="reveal" data-a="No. A power of #e# is always positive, so #ln x# needs #x > 0#.">Answer</button></div></div>
+ </div>
+</section>
+
+<!-- 11 why 1/x -->
+<section class="pg" data-t="02 Why the slope is 1 over x" data-ep="2">
+ <div class="box"><h4>Definition: natural log</h4><div>
+  For <m>x > 0</m>, <m>ln x</m> is the number <m>y</m> with <m>e^y = x</m>.
+  <span style="font-size:14px;color:var(--dim)">So <m>e^{ln x} = x</m>, <m>ln 1 = 0</m> and <m>ln e = 1</m>.</span></div></div>
+ <div class="thm"><h4>Theorem</h4><div>For <m>x > 0</m>: <span class="m eq">(ln x)′ = \frac{1}{x}</span></div></div>
+ <h2 class="sec">Why: the mirror picture</h2>
+ <svg class="fig" viewBox="0 0 360 260" id="mirror"></svg>
+ <div class="cap"><m>ln x</m> is <m>e^x</m> flipped in the line <m>y = x</m>. Up and across swap.</div>
+ <p style="font-size:15px">On <m>e^x</m> at the point <m>(1, e)</m> the slope is <m>e</m>. Flip it: the point is <m>(e, 1)</m> and the slope turns upside down, <m>\frac{1}{e}</m>. The same works everywhere: the point <m>(ln x, x)</m> on <m>e^x</m> has slope equal to its height, <m>x</m>. Its mirror point <m>(x, ln x)</m> has slope <m>\frac{1}{x}</m>.</p>
+ <div class="proof"><h4>Proof with the chain rule</h4>
+  <ol><li>Start with <m>e^{ln x} = x</m>.</li>
+   <li>Differentiate both sides: <m>e^{ln x} · (ln x)′ = 1</m>.</li>
+   <li><m>e^{ln x}</m> is <m>x</m>, so <m>x · (ln x)′ = 1</m>.</li></ol>
+  <div class="qed"><m>(ln x)′ = \frac{1}{x}</m> ■</div></div>
+ <div class="side tip"><b>Trick</b><span><b>ln flips x:</b> the slope of <m>ln x</m> is “one over x”.</span></div>
+</section>
+
+<!-- 12 ln(inside), log laws, log_a -->
+<section class="pg" data-t="02 ln of an inside, and log base a" data-ep="2">
+ <div class="board"><h4>Rule: ln of an inside</h4>
+  <span class="m eq">(ln u)′ = \frac{u′}{u}</span>
+  <small>Needs <m>u > 0</m>. Say: <b>“slope of the inside, over the inside.”</b></small></div>
+ <svg class="fig" viewBox="0 0 360 120" id="stack"></svg>
+ <p style="font-size:15px"><b>Why:</b> chain rule. The outside <m>ln u</m> has slope <m>\frac{1}{u}</m>, and we multiply by <m>u′</m>.</p>
+ <div class="box"><h4>Log laws first</h4><div style="font-size:15px">
+  For <m>A, B > 0</m>:
+  <table class="tbl"><tr><th>before</th><th>after (easier)</th></tr>
+   <tr><td><m>ln(AB)</m></td><td><m>ln A + ln B</m></td></tr>
+   <tr><td><m>ln \frac{A}{B}</m></td><td><m>ln A − ln B</m></td></tr>
+   <tr><td><m>ln(A^n)</m></td><td><m>n ln A</m></td></tr></table>
+  Split first, then differentiate. It saves work.</div></div>
+ <div class="box"><h4>Other bases: log base a</h4><div style="font-size:15px">
+  <span class="m eq">(log_a x)′ = \frac{1}{x ln a}</span>
+  <b>Why:</b> <m>y = log_a x</m> means <m>a^y = x</m>. Take ln: <m>y ln a = ln x</m>, so <m>y = \frac{ln x}{ln a}</m>. Here <m>ln a</m> is just a number under the line. (<m>a > 0</m>, <m>a != 1</m>, <m>x > 0</m>.)</div></div>
+ <div class="see"><b>See</b><div><div class="row"><m>log_{10} x</m> at <m>x = 5</m><small>slope <m>\frac{1}{5 ln 10} ≈ 0.087</m></small></div>
+  <div class="row"><m>ln(7x)</m><small><m>= ln 7 + ln x</m>, so the slope is just <m>\frac{1}{x}</m></small></div></div></div>
+</section>
+
+<!-- 13 examples -->
+<section class="pg" data-t="02 Examples 8–11" data-ep="2">
+ <div class="ex"><h4><span>Example 8</span>Differentiate <m>y = ln(3x + 1)</m> <em class="on">on-ramp</em></h4><div class="sol">
+  <b>Solution</b>Inside <m>u = 3x + 1</m>, <m>u′ = 3</m>.
+  <div class="al"><span><m>y′</m></span><span><m>= \frac{3}{3x + 1}</m></span></div>
+  <span class="why">Inside slope on top, inside on the bottom. Domain: <m>x > −\frac{1}{3}</m>.</span>
+  <div class="ans"><m>\frac{3}{3x + 1}</m></div></div></div>
+ <div class="ex"><h4><span>Example 9</span>Slope of <m>y = ln(x^2 + 1)</m> at <m>x = 1</m> <em>standard</em></h4><div class="sol">
+  <b>Solution</b><div class="al"><span><m>y′</m></span><span><m>= \frac{2x}{x^2 + 1}</m></span><span><m>y′(1)</m></span><span><m>= \frac{2}{2} = 1</m></span></div>
+  <span class="why"><m>x^2 + 1</m> is always positive, so this works for every <m>x</m>.</span>
+  <div class="ans"><m>1</m></div></div></div>
+ <div class="ex"><h4><span>Example 10</span>Differentiate <m>y = ln(5x)</m> two ways <em class="tr">trap</em></h4><div class="sol">
+  <b>Way 1, chain:</b> <m>y′ = \frac{5}{5x} = \frac{1}{x}</m>.<br>
+  <b>Way 2, law:</b> <m>y = ln 5 + ln x</m>, so <m>y′ = 0 + \frac{1}{x}</m>.
+  <span class="why">The answer is <b>not</b> <m>\frac{1}{5x}</m>. <m>ln 5</m> is a number: it only lifts the curve.</span>
+  <div class="ans"><m>\frac{1}{x}</m></div></div></div>
+ <svg class="fig" viewBox="0 0 360 150" id="shift"></svg>
+ <div class="cap"><m>ln(5x)</m> is <m>ln x</m> lifted up. Same <m>x</m>, same slope.</div>
+ <div class="ex"><h4><span>Example 11</span>Differentiate <m>y = ln(x^3\sqrt{x + 1})</m> <em>laws first</em></h4><div class="sol">
+  <b>Solution</b>Split: <m>y = 3 ln x + \frac{1}{2} ln(x + 1)</m>, for <m>x > 0</m>.
+  <div class="al"><span><m>y′</m></span><span><m>= \frac{3}{x} + \frac{1}{2(x + 1)}</m></span></div>
+  <span class="why">No product rule and no root rule needed. At <m>x = 1</m>: <m>3 + \frac{1}{4} = 3.25</m>.</span>
+  <div class="ans"><m>\frac{3}{x} + \frac{1}{2(x + 1)}</m></div></div></div>
+</section>
+
+<!-- 14 extra examples -->
+<section class="pg" data-t="02 Extra examples 12–15" data-ep="2">
+ <div class="ex"><h4><span>Example 12</span>Differentiate <m>y = x ln x</m> and find where it is flat <em>product</em></h4><div class="sol">
+  <b>Solution</b><div class="al"><span><m>y′</m></span><span><m>= 1 · ln x + x · \frac{1}{x} = ln x + 1</m></span></div>
+  <span class="why">Flat: <m>ln x = −1</m>, so <m>x = e^{−1} = \frac{1}{e} ≈ 0.37</m>.</span>
+  <div class="ans"><m>ln x + 1</m>, flat at <m>x = \frac{1}{e}</m></div></div></div>
+ <svg class="fig" viewBox="0 0 360 160" id="xlnx"></svg>
+ <div class="ex"><h4><span>Example 13</span>Differentiate <m>y = (ln x)^3</m> <em class="tr">trap</em></h4><div class="sol">
+  <b>Solution</b>Outside is the cube, inside is <m>ln x</m>.
+  <div class="al"><span><m>y′</m></span><span><m>= 3(ln x)^2 · \frac{1}{x}</m></span></div>
+  <span class="why">Do not mix it up with <m>ln(x^3) = 3 ln x</m>, whose slope is <m>\frac{3}{x}</m>.</span>
+  <div class="ans"><m>\frac{3(ln x)^2}{x}</m></div></div></div>
+ <div class="ex"><h4><span>Example 14</span>Slope of <m>y = log_2(x^2 + 4)</m> at <m>x = 2</m> <em>Detailed</em></h4><div class="sol">
+  <b>Solution</b><div class="al"><span><m>y′</m></span><span><m>= \frac{2x}{(x^2 + 4) ln 2}</m></span><span><m>y′(2)</m></span><span><m>= \frac{4}{8 ln 2} = \frac{1}{2 ln 2} ≈ 0.72</m></span></div>
+  <span class="why">Base 2 puts <m>ln 2</m> in the bottom.</span>
+  <div class="ans"><m>\frac{1}{2 ln 2}</m></div></div></div>
+ <div class="ex"><h4><span>Example 15</span>Flat point of <m>y = \frac{ln x}{x}</m> <em>quotient</em></h4><div class="sol">
+  <b>Solution</b><div class="al"><span><m>y′</m></span><span><m>= \frac{\frac{1}{x} · x − ln x · 1}{x^2} = \frac{1 − ln x}{x^2}</m></span></div>
+  <span class="why">Flat: <m>ln x = 1</m>, so <m>x = e</m>. The top point is <m>(e, \frac{1}{e})</m>.</span>
+  <div class="ans"><m>x = e</m></div></div></div>
+</section>
+
+<!-- 15 practice -->
+<section class="pg" data-t="02 Practice" data-ep="2">
+ <div class="prob"><div class="goalmini">You can differentiate simple logs.</div>
+  <h4>Problem 3 &nbsp;One over <span class="stars" data-ep="2"></span></h4>
+  <div class="parts">
+   <div class="part">(1) <m>ln(7x)</m> <button class="reveal" data-a="#\frac{7}{7x} = \frac{1}{x}#">Answer</button></div>
+   <div class="part">(2) <m>ln(x + 4)</m> <button class="reveal" data-a="#\frac{1}{x + 4}#">Answer</button></div>
+   <div class="part">(3) <m>ln(x^5)</m> <button class="reveal" data-a="#5 ln x# gives #\frac{5}{x}#">Answer</button></div>
+   <div class="part">(4) <m>ln 9</m> <button class="reveal" data-a="#0#. It is a number.">Answer</button></div>
+   <div class="part">(5) <m>4 ln x</m> <button class="reveal" data-a="#\frac{4}{x}#">Answer</button></div>
+   <div class="part">(6) Slope of <m>ln x</m> at <m>x = 10</m> <button class="reveal" data-a="#\frac{1}{10} = 0.1#">Answer</button></div>
+  </div>
+ </div>
+ <div class="prob"><div class="goalmini">You can use insides, laws and other bases.</div>
+  <h4>Problem 4 &nbsp;Mix it</h4>
+  <div class="parts">
+   <div class="part">(1) <m>ln(2x − 5)</m> <button class="reveal" data-a="#\frac{2}{2x − 5}#, for #x > \frac{5}{2}#.">Answer</button></div>
+   <div class="part">(2) <m>ln(1 − x)</m> <button class="reveal" data-a="#\frac{−1}{1 − x}#, for #x < 1#. Keep the minus.">Answer</button></div>
+   <div class="part">(3) <m>log_{10} x</m> <button class="reveal" data-a="#\frac{1}{x ln 10}#">Answer</button></div>
+   <div class="part">(4) <m>ln\sqrt{x}</m> <button class="reveal" data-a="#\frac{1}{2} ln x# gives #\frac{1}{2x}#">Answer</button></div>
+   <div class="part">(5) <m>ln \frac{x + 1}{x − 1}</m>, <m>x > 1</m> <button class="reveal" data-a="#\frac{1}{x + 1} − \frac{1}{x − 1} = −\frac{2}{x^2 − 1}#">Answer</button></div>
+   <div class="part">(6) <m>x^2 ln x</m> <button class="reveal" data-a="#2x ln x + x^2 · \frac{1}{x} = 2x ln x + x#">Answer</button></div>
+  </div>
+ </div>
+</section>
+
+<!-- 16 together and mistakes -->
+<section class="pg" data-t="02 Together and mistakes" data-ep="2">
+ <div class="together">
+  <div class="tag">Together</div>
+  <p>Differentiate <m>y = ln(x^2 + 3)</m>, then find the slope at <m>x = 1</m>.</p>
+  <p style="margin-top:8px"><b>1</b> Inside slope: <span class="blank" data-k="2x"></span></p>
+  <p><b>2</b> Inside: <span class="blank" data-k="x² + 3"></span></p>
+  <p><b>3</b> At <m>x = 1</m>: top <span class="blank" data-k="2"></span>, bottom <span class="blank" data-k="4"></span>, slope <span class="blank" data-k="1/2"></span></p>
+  <div class="picks"><button>x² + 3</button><button>2x</button><button>4</button><button>1/2</button><button>2</button><button>1/4</button></div>
+  <p class="done">y′ = 2x / (x² + 3), which is 1/2 at x = 1.</p>
+ </div>
+ <div class="cm">
+  <div class="say j" data-mood="happy"><div><m>\frac{d}{dx} ln(x^2 + 3) = \frac{1}{x^2 + 3}</m>. Done!</div></div>
+  <div class="say d big" data-mood="facepalm"><div>Where did the inside slope go? <m>2x</m> fell off the top.</div></div>
+ </div>
+ <div class="warn"><h4>Common mistake 1: no inside slope on top</h4>
+  <p class="no"><m>(ln(3x + 1))′ = \frac{1}{3x + 1}</m></p>
+  <p class="yes"><m>\frac{3}{3x + 1}</m></p>
+  <p style="font-size:14.5px">At <m>x = 0</m> a tiny step gives 3, not 1. <b>Rule:</b> inside slope over inside.</p></div>
+ <div class="warn"><h4>Common mistake 2: splitting a sum</h4>
+  <p class="no"><m>ln(x + 1) = ln x + ln 1</m></p>
+  <p class="yes"><m>(ln(x + 1))′ = \frac{1}{x + 1}</m></p>
+  <p style="font-size:14.5px">At <m>x = 1</m>: <m>ln 2 ≈ 0.69</m> but <m>ln 1 + ln 1 = 0</m>. <b>Rule:</b> log laws split × and ÷, never + and −.</p></div>
+ <div class="warn"><h4>Common mistake 3: a number has a slope</h4>
+  <p class="no"><m>(ln 5)′ = \frac{1}{5}</m></p>
+  <p class="yes"><m>(ln 5)′ = 0</m></p>
+  <p style="font-size:14.5px">The graph of <m>y = ln 5 ≈ 1.61</m> is a flat line. <b>Rule:</b> no x, no slope.</p></div>
+ <div class="cm"><div class="say d" data-mood="proud"><div>Memory card: <b>“e copies. ln flips. Both times the inside’s slope.”</b></div></div></div>
+ <div class="further"><div class="tag">Think further</div>
+  <p>For negative <m>x</m>, <m>ln x</m> does not exist, but <m>ln |x|</m> does. What is its slope at <m>x = −4</m>?</p>
+  <div class="part"><button class="reveal" data-a="For #x < 0#, #|x| = −x#, so the slope is #\frac{−1}{−x} = \frac{1}{x}#. At #−4# it is #−\frac{1}{4}#.">Show idea</button></div></div>
+</section>
+
+<!-- 17 episode 3 -->
+<section class="pg" data-t="03 Trig and inverse trig" data-day="d33" data-ep="3">
+ <div class="strip"><div class="n">03</div><div><small>Episode 3 <span class="stars" data-ep="3"></span></small><h1>Trig and inverse trig</h1></div></div>
+ <a class="les" href="../lesson.html#d33"><b>Lesson</b>Day 33: trig and inverse trig ›</a>
+ <div class="goal"><b>Learning<br>goal</b><div>Differentiate sin, cos, tan, sec, arcsin and arctan, with the chain rule.</div></div>
+ <p class="lead">Sound, tides and swings repeat. To say how fast a wave rises right now, you need the slope of sine. All angles are in <b>radians</b> (a half turn is <m>π</m>).</p>
+ <div class="cm">
+  <span class="nar">On the swing</span>
+  <svg class="fig" viewBox="0 0 360 150" id="swing"></svg>
+  <div class="say j" data-mood="happy"><div>Fastest in the middle, stopped at the top!</div></div>
+  <div class="say d" data-mood="point"><div>Exactly. The speed is a wave too, shifted by a quarter turn.</div></div>
+ </div>
+ <div class="think">
+  <div class="tag">Think first</div>
+  <svg class="fig" viewBox="0 0 360 150" id="sinThink"></svg>
+  <div class="q"><b>1</b><div>What is the slope of <m>sin x</m> at the top, <m>x = \frac{π}{2}</m>? <button class="reveal" data-a="#0#: the tangent is flat at the top.">Answer</button></div></div>
+  <div class="q"><b>2</b><div>Is the slope at <m>x = π</m> positive or negative? <button class="reveal" data-a="Negative: the wave is going down, at its steepest. The slope is #−1#.">Answer</button></div></div>
+ </div>
+</section>
+
+<!-- 18 sin, cos, tan and why -->
+<section class="pg" data-t="03 The rules and why" data-ep="3">
+ <div class="board"><h4>Rules (radians)</h4>
+  <span class="m eq">(sin x)′ = cos x</span>
+  <span class="m eq">(cos x)′ = −sin x</span>
+  <span class="m eq">(tan x)′ = \frac{1}{cos^2 x}</span>
+  <small>The last needs <m>cos x != 0</m>. <b>Trick:</b> the “co” function (cos) gets the minus.</small></div>
+ <svg class="fig" viewBox="0 0 360 230" id="waves"></svg>
+ <div class="cap">The slope of the red wave, read point by point, draws the blue wave.</div>
+ <h2 class="sec">Why sine gives cosine</h2>
+ <p style="font-size:15px">Use the angle-sum identity from Pre-calculus, <m>sin(x + h) = sin x cos h + cos x sin h</m>. Then rise over run is</p>
+ <span class="m eq">sin x · \frac{cos h − 1}{h} + cos x · \frac{sin h}{h}</span>
+ <table class="tbl tblx"><tr><th><i>h</i></th><td>0.1</td><td>0.01</td></tr>
+  <tr><th><m>\frac{sin h}{h}</m></th><td>0.998</td><td>0.99998</td></tr>
+  <tr><th><m>\frac{cos h − 1}{h}</m></th><td>−0.050</td><td>−0.005</td></tr></table>
+ <p style="font-size:15px">As <m>h -> 0</m> this gives <m>sin x · 0 + cos x · 1 = cos x</m>.</p>
+ <div class="see"><b>See</b><div style="font-size:14.5px"><b>cos:</b> <m>cos x = sin(\frac{π}{2} − x)</m>. Chain rule: <m>cos(\frac{π}{2} − x) · (−1) = −sin x</m>.<br><b>tan:</b> quotient rule on <m>\frac{sin x}{cos x}</m>: <m>\frac{cos^2 x + sin^2 x}{cos^2 x} = \frac{1}{cos^2 x}</m>.<br><b>sec:</b> <m>sec x = \frac{1}{cos x}</m>. Quotient rule: <m>\frac{0 · cos x − 1 · (−sin x)}{cos^2 x} = \frac{sin x}{cos^2 x}</m>, which is <m>sec x tan x</m>.</div></div>
+</section>
+
+<!-- 19 chain and inverse trig -->
+<section class="pg" data-t="03 Chain and inverse trig" data-ep="3">
+ <div class="box"><h4>With an inside</h4><div>
+  <div class="al"><span><m>(sin u)′</m></span><span><m>= cos u · u′</m></span><span><m>(cos u)′</m></span><span><m>= −sin u · u′</m></span><span><m>(tan u)′</m></span><span><m>= \frac{u′}{cos^2 u}</m></span></div></div></div>
+ <div class="thm"><h4>Inverse trig</h4><div>
+  <b>arcsin x</b> is the angle whose sine is <m>x</m>. <b>arctan x</b> is the angle whose tangent is <m>x</m>.
+  <span class="m eq">(arcsin x)′ = \frac{1}{\sqrt{1 − x^2}}</span>
+  <span class="m eq">(arctan x)′ = \frac{1}{1 + x^2}</span>
+  <span style="font-size:14px;color:var(--dim)">The first needs <m>−1 &lt; x &lt; 1</m>.</span></div></div>
+ <h2 class="sec">Why arctan</h2>
+ <svg class="fig" viewBox="0 0 360 150" id="triang"></svg>
+ <p style="font-size:15px">Let <m>y = arctan x</m>, so <m>tan y = x</m>. Here <m>y</m> depends on <m>x</m>, so <m>y</m> is an inside. Differentiate both sides with the chain rule: <m>\frac{y′}{cos^2 y} = 1</m>, so <m>y′ = cos^2 y</m>. In the triangle <m>cos y = \frac{1}{\sqrt{1 + x^2}}</m>. So <m>y′ = \frac{1}{1 + x^2}</m>.</p>
+ <div class="side"><b>Note</b><span>“Differentiate both sides, with <m>y</m> as an inside” is called <b>implicit differentiation</b>. You will learn it fully in Episode 4 (page 23).</span></div>
+ <div class="see"><b>See</b><div style="font-size:14.5px"><b>arcsin</b> the same way: <m>sin y = x</m> gives <m>cos y · y′ = 1</m>. The angle <m>y</m> is between <m>−\frac{π}{2}</m> and <m>\frac{π}{2}</m>, so <m>cos y ≥ 0</m> and <m>cos y = \sqrt{1 − x^2}</m>.<br>Check: <m>arctan 1.01 − arctan 1 ≈ 0.004975</m>; ÷ 0.01 gives 0.4975. Rule: <m>\frac{1}{2}</m>.</div></div>
+</section>
+
+<!-- 20 examples -->
+<section class="pg" data-t="03 Examples 16–19" data-ep="3">
+ <div class="ex"><h4><span>Example 16</span>Differentiate <m>y = sin(3x)</m> and <m>y = cos(x^2)</m> <em class="on">on-ramp</em></h4><div class="sol">
+  <b>Solution</b><div class="al"><span><m>(sin 3x)′</m></span><span><m>= cos(3x) · 3</m></span><span><m>(cos x^2)′</m></span><span><m>= −sin(x^2) · 2x</m></span></div>
+  <span class="why">Keep the inside whole inside the new trig word.</span>
+  <div class="ans"><m>3 cos 3x</m> and <m>−2x sin(x^2)</m></div></div></div>
+ <div class="ex"><h4><span>Example 17</span><m>sin^2 x</m> against <m>sin(x^2)</m> <em class="tr">trap</em></h4><div class="sol">
+  <b>Solution</b><m>sin^2 x</m> means <m>(sin x)^2</m>: the square is outside.
+  <div class="al"><span><m>(sin^2 x)′</m></span><span><m>= 2 sin x · cos x</m></span><span><m>(sin x^2)′</m></span><span><m>= cos(x^2) · 2x</m></span></div>
+  <span class="why">Ask: what is done last? Squaring, or taking sine?</span></div></div>
+ <div class="ex"><h4><span>Example 18</span>Tangent line to <m>y = tan x</m> at <m>x = \frac{π}{4}</m> <em>standard</em></h4><div class="sol">
+  <b>Solution</b>Point <m>(\frac{π}{4}, 1)</m>. Slope <m>\frac{1}{cos^2(π/4)} = \frac{1}{1/2} = 2</m>.
+  <div class="ans"><m>y − 1 = 2(x − \frac{π}{4})</m></div></div></div>
+ <div class="ex"><h4><span>Example 19</span>Slope of <m>y = arctan 2x</m> at <m>x = \frac{1}{2}</m> <em>Detailed</em></h4><div class="sol">
+  <b>Solution</b><m>u = 2x</m>, so <m>y′ = \frac{2}{1 + 4x^2}</m>.
+  <div class="al"><span><m>y′(\frac{1}{2})</m></span><span><m>= \frac{2}{1 + 1} = 1</m></span></div>
+  <span class="why">The inside is squared too: <m>(2x)^2 = 4x^2</m>, not <m>2x^2</m>.</span>
+  <div class="ans"><m>1</m></div></div></div>
+</section>
+
+<!-- 21 practice -->
+<section class="pg" data-t="03 Practice and mistake" data-ep="3">
+ <div class="prob"><div class="goalmini">You can use the trig rules.</div>
+  <h4>Problem 5 &nbsp;Waves <span class="stars" data-ep="3"></span></h4>
+  <div class="parts">
+   <div class="part">(1) <m>sin 5x</m> <button class="reveal" data-a="#5 cos 5x#">Answer</button></div>
+   <div class="part">(2) <m>cos 2x</m> <button class="reveal" data-a="#−2 sin 2x#">Answer</button></div>
+   <div class="part">(3) <m>tan 4x</m> <button class="reveal" data-a="#\frac{4}{cos^2 4x}#">Answer</button></div>
+   <div class="part">(4) Slope of <m>cos x</m> at <m>x = \frac{π}{2}</m> <button class="reveal" data-a="#−sin \frac{π}{2} = −1#">Answer</button></div>
+   <div class="part">(5) <m>arcsin \frac{x}{2}</m> <button class="reveal" data-a="#\frac{1/2}{\sqrt{1 − x^2/4}} = \frac{1}{\sqrt{4 − x^2}}#, for #−2 < x < 2#.">Answer</button></div>
+  </div>
+ </div>
+ <div class="prob"><div class="goalmini">You can mix trig with other rules.</div>
+  <h4>Problem 6 &nbsp;Mix it</h4>
+  <div class="parts">
+   <div class="part">(1) <m>cos^3 x</m> <button class="reveal" data-a="#3 cos^2 x · (−sin x) = −3 cos^2 x sin x#">Answer</button></div>
+   <div class="part">(2) <m>e^{sin x}</m> <button class="reveal" data-a="#e^{sin x} cos x#">Answer</button></div>
+   <div class="part">(3) <m>ln(cos x)</m> <button class="reveal" data-a="#\frac{−sin x}{cos x} = −tan x#, where #cos x > 0#.">Answer</button></div>
+   <div class="part">(4) <m>x^2 sin x</m> <button class="reveal" data-a="#2x sin x + x^2 cos x#">Answer</button></div>
+   <div class="part">(5) <m>arctan(x^2)</m> <button class="reveal" data-a="#\frac{2x}{1 + x^4}#">Answer</button></div>
+   <div class="part">(6) <m>sec 2x</m> <button class="reveal" data-a="#sec 2x tan 2x · 2 = 2 sec 2x tan 2x#">Answer</button></div>
+  </div>
+ </div>
+ <div class="warn"><h4>Common mistake: the lost minus</h4>
+  <p class="no"><m>(cos x)′ = sin x</m></p>
+  <p class="yes"><m>(cos x)′ = −sin x</m></p>
+  <p style="font-size:14.5px">Just after 0, cos goes <b>down</b>, so its slope must be negative. <b>Rule:</b> “co” functions get the minus.</p></div>
+ <div class="further"><div class="tag">Think further</div>
+  <p>Differentiate <m>sin x</m> four times in a row. What do you get?</p>
+  <div class="part"><button class="reveal" data-a="#cos x#, #−sin x#, #−cos x#, #sin x#. Back to the start after four steps.">Show idea</button></div></div>
+</section>
+
+<!-- 22 episode 4 -->
+<section class="pg" data-t="04 Implicit, log and second slopes" data-day="d34" data-ep="4">
+ <div class="strip"><div class="n">04</div><div><small>Episode 4 ★ weak spot <span class="stars" data-ep="4"></span></small><h1>Three power tools</h1></div></div>
+ <a class="les" href="../lesson.html#d34"><b>Lesson</b>Day 34: implicit, log differentiation, second derivative ›</a>
+ <div class="goal"><b>Learning<br>goal</b><div>Find slopes on curves like circles, differentiate <m>x^x</m>, and find a second derivative.</div></div>
+ <p class="lead">Orbits are ellipses, not “<m>y =</m>” formulas. A car's push-back feeling is a slope of a slope. These tools handle both.</p>
+ <div class="cm">
+  <span class="nar">At the Ferris wheel</span>
+  <svg class="fig" viewBox="0 0 360 170" id="ferris"></svg>
+  <div class="say j" data-mood="confused"><div>A circle gives two y values for one x. Which function do I differentiate?</div></div>
+  <div class="say d" data-mood="point"><div>Neither one. Differentiate the <b>whole equation</b>, and remember that <m>y</m> moves too.</div></div>
+ </div>
+ <div class="think">
+  <div class="tag">Think first</div>
+  <div class="q"><b>1</b><div>On <m>x^2 + y^2 = 25</m> at <m>(3, 4)</m>: as <m>x</m> grows, does <m>y</m> go up or down? <button class="reveal" data-a="Down. On the top right of a circle, going right goes down.">Answer</button></div></div>
+  <div class="q"><b>2</b><div>Which rule fits <m>x^x</m>: power rule or <m>a^x</m> rule? <button class="reveal" data-a="Neither: the base and the power both move. We need a new trick.">Answer</button></div></div>
+ </div>
+</section>
+
+<!-- 23 implicit -->
+<section class="pg" data-t="04 Implicit differentiation" data-ep="4">
+ <div class="box"><h4>Definition: implicit differentiation</h4><div>
+  An equation such as <m>x^2 + y^2 = 25</m> ties <m>x</m> and <m>y</m> together without <m>y</m> alone on one side: <m>y</m> is given <b>implicitly</b> (hidden inside).
+  <br>To find <m>y′</m>: differentiate <b>both sides</b> with respect to <m>x</m>, treating <m>y</m> as a function of <m>x</m>.</div></div>
+ <h2 class="sec">Why <m>y^2</m> gives <m>2y · y′</m></h2>
+ <p style="font-size:15px"><m>y</m> changes when <m>x</m> changes, so <m>y</m> is an <b>inside</b>. Outside <m>(\t{box})^2</m>, inside <m>y</m>: chain rule.</p>
+ <div class="see"><b>See</b><div style="font-size:14.5px">Test with a line you know, <m>y = 3x</m>. Then <m>y^2 = 9x^2</m> has slope <m>18x</m>.
+  <div class="row"><m>2y = 6x</m><small>wrong</small></div>
+  <div class="row"><m>2y · y′ = 2(3x)(3) = 18x</m><small>right</small></div></div></div>
+ <div class="board"><h4>Recipe</h4>
+  <small>① Differentiate both sides. Every <m>y</m> term gets a tag <m>y′</m>.</small><br>
+  <small>② Move the <m>y′</m> terms to one side.</small><br>
+  <small>③ Factor out <m>y′</m>.</small><br>
+  <small>④ Divide.</small></div>
+ <div class="side tip"><b>Trick</b><span><b>“Touch y, tag y′.”</b></span></div>
+ <svg class="fig" viewBox="0 0 360 200" id="circle"></svg>
+ <div class="cap">The tangent at <m>(3, 4)</m> has slope <m>−\frac{3}{4}</m>.</div>
+</section>
+
+<!-- 24 implicit examples -->
+<section class="pg" data-t="04 Examples 20–22" data-ep="4">
+ <div class="ex"><h4><span>Example 20</span>Tangent to <m>x^2 + y^2 = 25</m> at <m>(3, 4)</m> <em class="on">on-ramp</em></h4><div class="sol">
+  <b>Solution</b><div class="al"><span></span><span><m>2x + 2y · y′ = 0</m></span><span></span><span><m>y′ = −\frac{x}{y} = −\frac{3}{4}</m></span></div>
+  <span class="why">The right side 25 is a number, so its slope is 0.</span>
+  <div class="ans"><m>y − 4 = −\frac{3}{4}(x − 3)</m></div></div></div>
+ <div class="ex"><h4><span>Example 21</span><m>xy + y^2 = 6</m> at <m>(1, 2)</m> <em class="tr">trap</em></h4><div class="sol">
+  <b>Solution</b><m>xy</m> is a product of two moving things.
+  <div class="al"><span></span><span><m>y + x y′ + 2y y′ = 0</m></span><span></span><span><m>y′ = −\frac{y}{x + 2y} = −\frac{2}{5}</m></span></div>
+  <span class="why">Check the point first: <m>1 · 2 + 4 = 6</m>. ✓</span>
+  <div class="ans"><m>−\frac{2}{5}</m></div></div></div>
+ <div class="ex"><h4><span>Example 22</span>The leaf curve <m>x^3 + y^3 = 6xy</m> at <m>(3, 3)</m> <em>Detailed</em></h4><div class="sol">
+  <b>Solution</b><div class="al"><span></span><span><m>3x^2 + 3y^2 y′ = 6y + 6x y′</m></span><span></span><span><m>y′(3y^2 − 6x) = 6y − 3x^2</m></span><span></span><span><m>y′ = \frac{18 − 27}{27 − 18} = −1</m></span></div>
+  <span class="why">Numbers go in after the <m>y′</m> terms are collected (or right after differentiating).</span>
+  <div class="ans"><m>−1</m></div></div></div>
+ <svg class="fig" viewBox="0 0 360 200" id="leaf"></svg>
+</section>
+
+<!-- 25 log differentiation -->
+<section class="pg" data-t="04 Log differentiation" data-ep="4">
+ <div class="box"><h4>Log differentiation</h4><div>
+  For <m>y > 0</m>: take <m>ln</m> of both sides first, then differentiate implicitly.
+  <span class="m eq">(ln y)′ = \frac{y′}{y}</span>
+  <span style="font-size:14px;color:var(--dim)">Use it when the power has <m>x</m> in it and the base does too, or for a long product.</span></div></div>
+ <p style="font-size:15px"><b>Why it works:</b> <m>ln(a^b) = b ln a</m> pulls the power down to ground level, where the product rule can work.</p>
+ <svg class="fig" viewBox="0 0 360 120" id="ladder"></svg>
+ <div class="ex"><h4><span>Example 23</span>Differentiate <m>y = x^x</m>, <m>x > 0</m> <em>standard</em></h4><div class="sol">
+  <b>Solution</b><div class="al"><span></span><span><m>ln y = x ln x</m></span><span></span><span><m>\frac{y′}{y} = ln x + 1</m></span><span></span><span><m>y′ = x^x(ln x + 1)</m></span></div>
+  <span class="why">Last step: multiply by <m>y</m>, then write <m>y</m> back. At <m>x = 2</m>: <m>4 · 1.693 ≈ 6.77</m>.</span>
+  <div class="ans"><m>x^x(ln x + 1)</m></div></div></div>
+ <div class="ex"><h4><span>Example 24</span>Slope of <m>y = (x + 1)^2(x + 2)^3</m> at <m>x = 0</m> <em>long product</em></h4><div class="sol">
+  <b>Solution</b><div class="al"><span></span><span><m>ln y = 2 ln(x + 1) + 3 ln(x + 2)</m></span><span></span><span><m>\frac{y′}{y} = \frac{2}{x + 1} + \frac{3}{x + 2}</m></span></div>
+  <span class="why">At 0: <m>y = 1 · 8 = 8</m> and the sum is <m>2 + 1.5 = 3.5</m>. So <m>y′ = 8 · 3.5 = 28</m>.</span>
+  <div class="ans"><m>28</m></div></div></div>
+ <div class="further"><div class="tag">Think further</div>
+  <p>Chapter 5 used <m>(x^n)′ = n x^{n − 1}</m> for any real <m>n</m> without a full proof. Prove it for <m>x > 0</m> with logs.</p>
+  <div class="part"><button class="reveal" data-a="#y = x^n#, so #ln y = n ln x#. Then #\frac{y′}{y} = \frac{n}{x}#, and #y′ = \frac{n x^n}{x} = n x^{n − 1}#.">Show idea</button></div></div>
+</section>
+
+<!-- 26 second derivative -->
+<section class="pg" data-t="04 The second derivative" data-ep="4">
+ <div class="box"><h4>Definition: second derivative</h4><div>
+  <m>f″(x)</m> is the derivative of <m>f′(x)</m>: how fast the slope itself changes. If <m>s</m> is position, <m>s′</m> is <b>velocity</b> (speed with direction) and <m>s″</m> is <b>acceleration</b>.</div></div>
+ <svg class="fig" viewBox="0 0 360 150" id="bend"></svg>
+ <p style="font-size:15px">If <m>f″ > 0</m> the slope is growing: the curve bends like a cup. If <m>f″ &lt; 0</m> it bends like a cap. Why: <m>f″</m> is the rate of <m>f′</m>, and a positive rate means “growing”.</p>
+ <div class="ex"><h4><span>Example 25</span>A car has <m>s(t) = t^3 + 2t</m> metres. At <m>t = 2</m> s? <em>standard</em></h4><div class="sol">
+  <b>Solution</b><div class="al"><span><m>v = s′</m></span><span><m>= 3t^2 + 2 = 14</m> m/s</span><span><m>a = s″</m></span><span><m>= 6t = 12</m> m/s²</span></div>
+  <div class="ans">14 m/s and 12 m/s²</div></div></div>
+ <div class="ex"><h4><span>Example 26</span>Second derivatives of <m>e^{2x}</m>, <m>ln x</m>, <m>sin 3x</m> <em>quick</em></h4><div class="sol">
+  <div class="al"><span><m>e^{2x}</m>:</span><span><m>2e^{2x}</m>, then <m>4e^{2x}</m></span><span><m>ln x</m>:</span><span><m>x^{−1}</m>, then <m>−\frac{1}{x^2}</m></span><span><m>sin 3x</m>:</span><span><m>3 cos 3x</m>, then <m>−9 sin 3x</m></span></div></div></div>
+ <div class="ex"><h4><span>Example 27</span><m>y″</m> on the circle <m>x^2 + y^2 = 25</m> <em>Detailed</em></h4><div class="sol">
+  <b>Solution</b><m>y′ = −\frac{x}{y}</m>. Quotient rule, with a tag on <m>y</m>:
+  <div class="al"><span><m>y″</m></span><span><m>= −\frac{y − x y′}{y^2}</m></span><span></span><span><m>= −\frac{y^2 + x^2}{y^3} = −\frac{25}{y^3}</m></span></div>
+  <span class="why">Put <m>y′ = −\frac{x}{y}</m> back in, then use the circle equation. At <m>(3, 4)</m>: <m>−\frac{25}{64}</m>.</span></div></div>
+</section>
+
+<!-- 27 practice -->
+<section class="pg" data-t="04 Practice" data-ep="4">
+ <div class="prob"><div class="goalmini">You can find slopes on curves.</div>
+  <h4>Problem 7 &nbsp;Tag y <span class="stars" data-ep="4"></span></h4>
+  <div class="parts">
+   <div class="part">(1) <m>x^2 − y^2 = 7</m> at <m>(4, 3)</m> <button class="reveal" data-a="#2x − 2y y′ = 0#, so #y′ = \frac{x}{y} = \frac{4}{3}#.">Answer</button></div>
+   <div class="part">(2) <m>y^2 = 4x</m> at <m>(1, 2)</m> <button class="reveal" data-a="#2y y′ = 4#, so #y′ = \frac{2}{y} = 1#.">Answer</button></div>
+   <div class="part">(3) <m>xy = 12</m> at <m>(3, 4)</m> <button class="reveal" data-a="#y + x y′ = 0#, so #y′ = −\frac{y}{x} = −\frac{4}{3}#.">Answer</button></div>
+   <div class="part">(4) <m>e^y = x</m>, find <m>y′</m> <button class="reveal" data-a="#e^y y′ = 1#, so #y′ = \frac{1}{e^y} = \frac{1}{x}#. The ln rule again!">Answer</button></div>
+   <div class="part">(5) Where is <m>x^2 + y^2 = 25</m> flat? <button class="reveal" data-a="#y′ = −\frac{x}{y} = 0# needs #x = 0#: points #(0, 5)# and #(0, −5)#.">Answer</button></div>
+  </div>
+ </div>
+ <div class="prob"><div class="goalmini">You can use log and second derivatives.</div>
+  <h4>Problem 8 &nbsp;Go deeper</h4>
+  <div class="parts">
+   <div class="part">(1) Slope of <m>x^x</m> at <m>x = 1</m> <button class="reveal" data-a="#1^1(ln 1 + 1) = 1#">Answer</button></div>
+   <div class="part">(2) <m>x^{2x}</m> <button class="reveal" data-a="#ln y = 2x ln x#, so #y′ = x^{2x}(2 ln x + 2)#.">Answer</button></div>
+   <div class="part">(3) <m>y″</m> of <m>x^4</m> <button class="reveal" data-a="#4x^3#, then #12x^2#.">Answer</button></div>
+   <div class="part">(4) <m>y″</m> of <m>x e^x</m> <button class="reveal" data-a="#(x + 1)e^x#, then #(x + 2)e^x#.">Answer</button></div>
+   <div class="part">(5) <m>y″</m> of <m>ln(3x)</m> <button class="reveal" data-a="#\frac{1}{x}#, then #−\frac{1}{x^2}#.">Answer</button></div>
+   <div class="part">(6) Slope of <m>\frac{x^3}{(x + 1)^2}</m> at <m>x = 1</m>, by logs <button class="reveal" data-a="#ln y = 3 ln x − 2 ln(x + 1)#, so #\frac{y′}{y} = \frac{3}{x} − \frac{2}{x + 1} = 3 − 1 = 2#. #y(1) = \frac{1}{4}#, so #y′ = \frac{1}{2}#.">Answer</button></div>
+  </div>
+ </div>
+</section>
+
+<!-- 28 together, mistakes -->
+<section class="pg" data-t="04 Together and mistakes" data-ep="4">
+ <div class="together">
+  <div class="tag">Together</div>
+  <p>Slope of <m>x^2 + y^2 = 100</m> at <m>(6, 8)</m>.</p>
+  <p style="margin-top:8px"><b>1</b> <m>2x +</m> <span class="blank" data-k="2y y′"></span> <m>= 0</m></p>
+  <p><b>2</b> <m>y′ =</m> <span class="blank" data-k="−x/y"></span></p>
+  <p><b>3</b> At <m>(6, 8)</m>: <m>y′ =</m> <span class="blank" data-k="−3/4"></span></p>
+  <div class="picks"><button>−x/y</button><button>2y</button><button>−3/4</button><button>2y y′</button><button>x/y</button><button>−4/3</button></div>
+  <p class="done">Down 3 for every 4 across.</p>
+ </div>
+ <div class="cm">
+  <div class="say j" data-mood="happy"><div><m>(x^x)′ = x · x^{x − 1}</m>. Power rule!</div></div>
+  <div class="say d shout" data-mood="sad"><div><span class="sfx">Beep!</span> The power moves. Take ln first.</div></div>
+ </div>
+ <div class="warn"><h4>Common mistake 1: the missing tag</h4>
+  <p class="no"><m>2x + 2y = 0</m></p>
+  <p class="yes"><m>2x + 2y · y′ = 0</m></p>
+  <p style="font-size:14.5px">Without <m>y′</m> there is nothing to solve for. <b>Rule:</b> touch y, tag y′.</p></div>
+ <div class="warn"><h4>Common mistake 2: xy treated as one thing</h4>
+  <p class="no"><m>(xy)′ = y′</m></p>
+  <p class="yes"><m>(xy)′ = y + x y′</m></p>
+  <p style="font-size:14.5px">With <m>y = x</m>: <m>xy = x^2</m> has slope <m>2x</m>, and <m>y + x y′ = 2x</m>. <b>Rule:</b> xy is a product.</p></div>
+ <div class="warn"><h4>Common mistake 3: forgetting to multiply by y</h4>
+  <p class="no"><m>(x^x)′ = ln x + 1</m></p>
+  <p class="yes"><m>x^x(ln x + 1)</m></p>
+  <p style="font-size:14.5px">At <m>x = 2</m>: 1.69 versus 6.77. <b>Rule:</b> <m>\frac{y′}{y}</m> is not <m>y′</m> yet.</p></div>
+ <div class="further"><div class="tag">Think further</div>
+  <p>Where does the circle <m>x^2 + y^2 = 25</m> have a straight-up tangent?</p>
+  <div class="part"><button class="reveal" data-a="Where #y = 0#: #(5, 0)# and #(−5, 0)#. The slope #−\frac{x}{y}# has no value there.">Show idea</button></div></div>
+</section>
+
+<!-- 29 explore -->
+<section class="pg explore" data-t="Explore: cocoa and money">
+ <div class="strip"><div class="n">✦</div><div><small>Explore &amp; connect · Science and money</small><h1>Cooling cocoa</h1></div></div>
+ <div class="cm">
+  <span class="nar">Snow day</span>
+  <svg class="fig" viewBox="0 0 360 150" id="cocoa"></svg>
+  <div class="say j" data-mood="think"><div>My cocoa cools fast at first, then slowly. Why?</div></div>
+  <div class="say d" data-mood="point"><div>A simple model (made-up numbers): <m>T = 20 + 60e^{−0.1t}</m> degrees after <m>t</m> minutes. The room is 20°.</div></div>
+ </div>
+ <svg class="fig" viewBox="0 0 360 170" id="cool"></svg>
+ <div class="board"><h4>Read the slope</h4>
+  <span class="m eq">T′ = −6e^{−0.1t}</span>
+  <small>At <m>t = 0</m>: −6 degrees each minute. At <m>t = 10</m>: <m>−\frac{6}{e} ≈ −2.2</m>.</small><br>
+  <small>Also <m>T′ = −0.1(T − 20)</m>: the hotter than the room, the faster it cools.</small></div>
+ <h2 class="sec">The cover question</h2>
+ <p style="font-size:15px">Money at 5% growing all the time: <m>A = 1000e^{0.05t}</m>. Then <m>A′ = 50e^{0.05t} = 0.05A</m>. The speed is a fixed share of the amount. That is the <b>e curve</b>.</p>
+ <div class="further"><div class="tag">Explore</div><p>How long until the money doubles?</p>
+  <div class="part"><button class="reveal" data-a="#1000e^{0.05t} = 2000#, so #e^{0.05t} = 2# and #t = \frac{ln 2}{0.05} ≈ 13.9# years. ln undoes e.">Show idea</button></div></div>
+</section>
+
+<!-- 30 tech tool -->
+<section class="pg tool" data-t="Tech tool: find e">
+ <div class="strip"><div class="n">⚙</div><div><small>Tech tool</small><h1>Hunt for the number e</h1></div></div>
+ <p style="font-size:15px">Change the base <m>b</m> until the slope equals the height everywhere (slope ÷ height = 1).</p>
+ <svg class="fig" viewBox="0 0 360 220" id="tool"></svg>
+ <label>base <m>b</m> = <span id="w7bv">2</span></label><input type="range" id="w7b" min="1.5" max="4" step="0.01" value="2">
+ <label>point <m>x</m> = <span id="w7xv">1</span></label><input type="range" id="w7x" min="-1" max="1.5" step="0.1" value="1">
+ <div class="read">
+  <div>height <m>b^x</m><b id="w7h">2</b></div>
+  <div>slope (two close points)<b id="w7s">1.386</b></div>
+  <div>slope ÷ height<b id="w7r">0.693</b></div>
+  <div><m>ln b</m><b id="w7l">0.693</b></div>
+ </div>
+ <div class="cm"><div class="say j" data-mood="wow"><div>The ratio does not care about x! It only depends on the base.</div></div>
+ <div class="say d" data-mood="proud"><div>And it is <m>ln b</m>. The ratio is 1 near <m>b = 2.72</m>. You found e.</div></div></div>
+</section>
+
+<!-- 31 review summary -->
+<section class="pg review" data-t="Review: summary" data-day="d35">
+ <div class="strip"><div class="n">✔</div><div><small>Chapter 7 · e, ln and log</small><h1>Review</h1></div></div>
+ <a class="les" href="../lesson.html#d35"><b>Lesson</b>Day 35: weekly test ›</a>
+ <div class="sum"><h4>The whole week on one page</h4>
+  <table class="tbl tblx"><tr><th>function</th><th>derivative</th></tr>
+   <tr><td><m>e^u</m></td><td><span class="hl"><m>e^u · u′</m></span></td></tr>
+   <tr><td><m>a^x</m></td><td><m>a^x ln a</m></td></tr>
+   <tr><td><m>ln u</m></td><td><span class="hl"><m>\frac{u′}{u}</m></span></td></tr>
+   <tr><td><m>log_a x</m></td><td><m>\frac{1}{x ln a}</m></td></tr>
+   <tr><td><m>sin u</m></td><td><m>cos u · u′</m></td></tr>
+   <tr><td><m>cos u</m></td><td><m>−sin u · u′</m></td></tr>
+   <tr><td><m>tan u</m></td><td><m>\frac{u′}{cos^2 u}</m></td></tr>
+   <tr><td><m>sec x</m></td><td><m>sec x tan x</m></td></tr>
+   <tr><td><m>arcsin x</m></td><td><m>\frac{1}{\sqrt{1 − x^2}}</m></td></tr>
+   <tr><td><m>arctan x</m></td><td><m>\frac{1}{1 + x^2}</m></td></tr></table></div>
+ <div class="board"><h4>Delta's memory card</h4>
+  <small>❶ <b>e copies</b>, ln flips, both times the inside slope.</small><br>
+  <small>❷ “co” gets the minus.</small><br>
+  <small>❸ <b>Touch y, tag y′.</b></small><br>
+  <small>❹ x in the power and the base: take ln first.</small><br>
+  <small>❺ <m>f″</m>: differentiate twice.</small></div>
+ <svg class="fig" viewBox="0 0 360 120" id="sumMap"></svg>
+ <div class="cm"><div class="say d" data-mood="point"><div>Next: 10 Basic, 10 Standard, then the <b>Boss</b>. Write answers on paper first.</div></div></div>
+</section>
+
+<!-- 32 basic -->
+<section class="pg review" data-t="Review: Basic 01–10">
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>01 &nbsp;<m>\frac{d}{dx} e^{4x}</m></h4>
+  <div class="mc">
+   <button data-w="Inside slope lost: #e^{4x}# gives 1 at #x = 0#, but a tiny step gives about 4. Rule: copy, then times the inside slope.">e⁴ˣ</button>
+   <button data-r="Copy #e^{4x}#, times inside slope 4: #4e^{4x}#.">4e⁴ˣ</button>
+   <button data-w="Power rule on e: at #x = 0# this gives 0, but the curve rises with slope 4. Rule: x in the power means copy, never bring it down.">4x·e⁴ˣ⁻¹</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>02 &nbsp;<m>\frac{d}{dx} e^{x^2}</m></h4>
+  <div class="part"><button class="reveal" data-a="Inside #x^2#, slope #2x#: #2x e^{x^2}#.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>03 &nbsp;<m>\frac{d}{dx} ln(6x)</m></h4>
+  <div class="mc">
+   <button data-w="Inside slope 6 is missing on top: #\frac{1}{6x}#. At #x = 1# it gives 0.17, a tiny step gives 1. Rule: inside slope over inside.">1/(6x)</button>
+   <button data-w="The 6 did not cancel: #\frac{6}{x}# gives 6 at #x = 1#. But #\frac{6}{6x} = \frac{1}{x}#, which is 1. Rule: the inside goes on the bottom, 6 and all.">6/x</button>
+   <button data-r="#\frac{6}{6x} = \frac{1}{x}#. Or: #ln 6 + ln x#.">1/x</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>04 &nbsp;<m>\frac{d}{dx} ln(x^2 + 5)</m></h4>
+  <div class="part"><button class="reveal" data-a="#\frac{2x}{x^2 + 5}#">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>05 &nbsp;<m>\frac{d}{dx} cos 4x</m></h4>
+  <div class="mc">
+   <button data-r="Outside #−sin#, inside slope 4: #−4 sin 4x#.">−4 sin 4x</button>
+   <button data-w="Minus lost: just after 0, #cos 4x# goes down, but #4 sin 4x# is positive (0.4 at #x = 0.025#). Rule: cos gets the minus.">4 sin 4x</button>
+   <button data-w="Inside slope 4 lost: #−sin 4x#. Near #x = π/8# it gives −1, the true slope is −4. Rule: times the inside slope.">−sin 4x</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>06 &nbsp;<m>\frac{d}{dx} 5^x</m></h4>
+  <div class="part"><button class="reveal" data-a="#5^x ln 5#. At #x = 0#: about 1.61.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>07 &nbsp;<m>\frac{d}{dx} log_3 x</m></h4>
+  <div class="mc">
+   <button data-w="That is the ln rule: #\frac{1}{x}# gives 1 at #x = 1#, but the true slope of #log_3 x# there is 0.91. Rule: base a needs #ln a# under the line.">1/x</button>
+   <button data-r="#log_3 x = \frac{ln x}{ln 3}#, so #\frac{1}{x ln 3}#.">1/(x ln 3)</button>
+   <button data-w="#ln 3# is on the wrong side: #\frac{ln 3}{x}# gives 1.10 at #x = 1#, true slope 0.91. Rule: divide by #ln a#, do not multiply.">(ln 3)/x</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>08 &nbsp;<m>\frac{d}{dx} (x e^x)</m></h4>
+  <div class="part"><button class="reveal" data-a="Product: #e^x + x e^x = (x + 1)e^x#.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>09 &nbsp;<m>y = x^5</m>. Find <m>y″</m>.</h4>
+  <div class="mc">
+   <button data-w="Only one step: #5x^4# is #y′#. Differentiate again: #5 · 4 = 20#, so #20x^3#. Rule: the second derivative means twice.">5x⁴</button>
+   <button data-w="You squared #y′#: #(5x^4)^2 = 25x^8#. At #x = 1# that is 25, but #y″(1) = 20#. Rule: #y″# is the derivative of #y′#, not its square.">25x⁸</button>
+   <button data-r="#y′ = 5x^4#, then #y″ = 20x^3#.">20x³</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>10 &nbsp;Slope of <m>arctan x</m> at <m>x = 1</m>?</h4>
+  <div class="part"><button class="reveal" data-a="#\frac{1}{1 + 1^2} = \frac{1}{2}#">Show solution</button></div></div>
+</section>
+
+<!-- 33 standard -->
+<section class="pg review" data-t="Review: Standard 11–15">
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>11 &nbsp;Slope of <m>y = e^{3x − 3}</m> at <m>x = 1</m></h4>
+  <div class="mc">
+   <button data-r="#3e^{3x − 3}#, and #e^0 = 1#, so 3.">3</button>
+   <button data-w="Inside slope lost: #e^0 = 1#. A step to 1.01 gives #e^{0.03}#, a rise of 0.0305, so about 3. Rule: times the inside slope.">1</button>
+   <button data-w="You used #e^0 = 0#, so #3 · 0 = 0#. But any number to the power 0 is 1: #3 · 1 = 3#. Rule: #e^0 = 1#.">0</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>12 &nbsp;Slope of <m>y = ln(x^2(x + 1)^3)</m> at <m>x = 1</m></h4>
+  <div class="part"><button class="reveal" data-a="Split: #2 ln x + 3 ln(x + 1)#. Slope #\frac{2}{x} + \frac{3}{x + 1}#, at 1: #2 + 1.5 = 3.5#.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>13 &nbsp;Tangent line to <m>y = ln x</m> at <m>x = e</m></h4>
+  <div class="mc">
+   <button data-w="Extra +1: at #x = e# it gives #1 + 1 = 2#, but the point is #(e, 1)#. #y − 1 = \frac{1}{e}(x − e)# simplifies to #\frac{x}{e}#. Rule: check the point on your line.">y = x/e + 1</button>
+   <button data-w="Slope 1 belongs to #x = 1#. At #x = e# the slope is #\frac{1}{e} ≈ 0.37#. Rule: put the given x into #y′#.">y = x − e + 1</button>
+   <button data-r="Point #(e, 1)#, slope #\frac{1}{e}#: #y − 1 = \frac{x − e}{e}#, so #y = \frac{x}{e}#.">y = x/e</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>14 &nbsp;<m>\frac{d}{dx} (e^x sin x)</m></h4>
+  <div class="part"><button class="reveal" data-a="Product: #e^x sin x + e^x cos x = e^x(sin x + cos x)#.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>15 &nbsp;<m>\frac{d}{dx} sin^3(2x)</m></h4>
+  <div class="mc">
+   <button data-w="Stopped at the cube: #3 sin^2 2x#. Two inner layers remain: #cos 2x# and 2. At #x = π/4# check the factor #cos 2x = 0#: the true slope is 0, yours is 3. Rule: one factor per layer.">3 sin²(2x)</button>
+   <button data-r="Cube, then sine, then #2x#: #3 sin^2 2x · cos 2x · 2 = 6 sin^2 2x cos 2x#.">6 sin²(2x) cos 2x</button>
+   <button data-w="Sine changed to cos inside the square: #6 cos^2 2x#. At #x = 0# it gives 6, but the slope there is 0. Rule: keep the inside of the cube, then multiply by its slope.">6 cos²(2x)</button></div></div>
+ <div class="cm"><div class="say j" data-mood="think"><div>Halfway through Standard. Deep breath…</div></div></div>
+</section>
+
+<!-- 34 standard -->
+<section class="pg review" data-t="Review: Standard 16–20">
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>16 &nbsp;Tangent to <m>x^2 + y^2 = 100</m> at <m>(6, 8)</m></h4>
+  <div class="part"><button class="reveal" data-a="#y′ = −\frac{x}{y} = −\frac{3}{4}#. Line #y − 8 = −\frac{3}{4}(x − 6)#, so #y = −0.75x + 12.5#.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>17 &nbsp;Slope of <m>x y^2 = 8</m> at <m>(2, 2)</m></h4>
+  <div class="mc">
+   <button data-w="Only #y^2# moved: #2x y y′ = 0# gives #y′ = 0#. The product also needs #1 · y^2 = 4#: #4 + 8y′ = 0#. Rule: xy² is a product.">0</button>
+   <button data-r="#y^2 + 2xy y′ = 0#, so #y′ = −\frac{y}{2x} = −\frac{1}{2}#.">−1/2</button>
+   <button data-w="The x was lost in #2xy y′#: #4 + 4y′ = 0# gives −1. With #x = 2#: #4 + 8y′ = 0#. Rule: in the product rule, keep the other factor.">−1</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>18 &nbsp;Slope of <m>y = x^x</m> at <m>x = e</m></h4>
+  <div class="part"><button class="reveal" data-a="#y′ = x^x(ln x + 1) = e^e · 2 ≈ 30.3#">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>19 &nbsp;A town has <m>P = 200e^{0.03t}</m> people after <m>t</m> years. Growth speed at <m>t = 0</m>?</h4>
+  <div class="mc">
+   <button data-w="That is #P(0) = 200#, the size, not the speed. #P′ = 6e^{0.03t}#, so 6. Rule: speed means derivative.">200 per year</button>
+   <button data-w="Only the inside slope 0.03. Times the 200 copy: #200 · 0.03 = 6#. Rule: keep the front number and the e copy.">0.03 per year</button>
+   <button data-r="#P′ = 200 · 0.03 e^{0.03t}#, at 0: 6 people per year.">6 per year</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>20 &nbsp;Find <m>y″</m> for <m>y = ln(x^2 + 1)</m>.</h4>
+  <div class="part"><button class="reveal" data-a="#y′ = \frac{2x}{x^2 + 1}#. Quotient rule: #\frac{2(x^2 + 1) − 2x · 2x}{(x^2 + 1)^2} = \frac{2 − 2x^2}{(x^2 + 1)^2}#.">Show solution</button></div></div>
+</section>
+
+<!-- 35 boss -->
+<section class="pg review boss" data-t="Boss battle and chapter clear">
+ <div class="strip"><div class="n">☠</div><div><small>Challenge 21–25</small><h1>Boss battle!</h1></div></div>
+ <div class="cm">
+  <svg class="fig" viewBox="0 0 360 150" id="bossArt"></svg>
+  <div class="hp">BOSS HP <i></i></div>
+  <div class="say d" data-mood="point"><div>The Log Dragon! Each problem you crack takes off one fifth of its HP.</div></div>
+ </div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>21 &nbsp;Slope of <m>y = ln(ln x)</m> at <m>x = e</m></h4>
+  <div class="mc">
+   <button data-w="Only the outside: #\frac{1}{ln e} = 1#. The inside #ln x# has slope #\frac{1}{e}#. So #1 · \frac{1}{e}#. Rule: inside slope over inside.">1</button>
+   <button data-r="#\frac{1/x}{ln x} = \frac{1}{x ln x}#, at #e#: #\frac{1}{e}#.">1/e</button>
+   <button data-w="Used #\frac{1}{x}# twice: #\frac{1}{e^2}#. The outer bottom is the inside #ln e = 1#, not #x#. So #\frac{1/e}{1}#. Rule: keep the whole inside under the line.">1/e²</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>22 &nbsp;For which <m>k</m> does <m>y = e^{kx}</m> make <m>y″ − 5y′ + 6y = 0</m>?</h4>
+  <div class="part"><button class="reveal" data-a="#y′ = k e^{kx}#, #y″ = k^2 e^{kx}#. So #(k^2 − 5k + 6)e^{kx} = 0#. #e^{kx}# is never 0: #(k − 2)(k − 3) = 0#, #k = 2# or #3#.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>23 &nbsp;Where is <m>y = x^2 e^{−x}</m> flat?</h4>
+  <div class="mc">
+   <button data-r="#y′ = 2x e^{−x} − x^2 e^{−x} = x(2 − x)e^{−x}#, so #x = 0# or #2#.">x = 0 and x = 2</button>
+   <button data-w="You divided by #x# and lost #x = 0#. There #y′ = 0 · 2 · 1 = 0# too. Rule: factor, never divide by x.">x = 2 only</button>
+   <button data-w="Inside slope −1 lost: #e^{−x}(2x + x^2)# gives 0, −2. But #y′(−2) = −8e^2#, not 0. Rule: #(e^{−x})′ = −e^{−x}#.">x = 0 and x = −2</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>24 &nbsp;Tangent line to <m>x^3 + y^3 = 9</m> at <m>(1, 2)</m></h4>
+  <div class="part"><button class="reveal" data-a="#3x^2 + 3y^2 y′ = 0#, so #y′ = −\frac{x^2}{y^2} = −\frac{1}{4}#. Line #y − 2 = −\frac{1}{4}(x − 1)#, so #y = −\frac{x}{4} + \frac{9}{4}#.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>25 &nbsp;Slope of <m>y = x^{ln x}</m> at <m>x = e</m></h4>
+  <div class="mc">
+   <button data-w="Power rule: #ln x · x^{ln x − 1} = 1 · e^0 = 1#. The power moves. Take ln: #ln y = (ln x)^2#, giving 2. Rule: take ln first.">1</button>
+   <button data-w="Forgot #\frac{1}{x}#: #y · 2 ln x = 2e#. The inside #ln x# has slope #\frac{1}{e}#, so #2e · \frac{1}{e} = 2#. Rule: chain all the way.">2e</button>
+   <button data-r="#\frac{y′}{y} = \frac{2 ln x}{x}#. At #e#: #y = e#, so #y′ = e · \frac{2}{e} = 2#.">2</button></div></div>
+ <div class="cm clear">
+  <span class="sfx">Chapter clear!</span>
+  <svg class="fig" viewBox="0 0 360 122" id="clearArt"></svg>
+  <p style="font-weight:700">Stars this chapter: <span class="startotal">0</span></p>
+  <div class="say j" data-mood="proud"><div>e copies, ln flips, and the inside always gets its turn!</div></div>
+  <div class="say d" data-mood="laugh"><div>Next, Chapter 8: what slopes say about the shape of graphs.</div></div>
+ </div>
+</section>
+
+</div>
+
+<nav id="bar"><button id="prev">‹</button><button id="cbtn">Contents</button><span id="pno"></span><button class="nx" id="next">Next ›</button></nav>
+<div id="toc"><div><h3>Contents</h3><div id="tocl"></div></div></div>
+<script src="book.js"></script>
+<script src="toon.js"></script>
+<script>
+/* pictures */
+const w7_bg=(h,c)=>`<rect width="360" height="${h}" rx="10" fill="${c}"/>`;
+const w7_t=(x,y,s,o='')=>`<text x="${x}" y="${y}" font-size="12" font-weight="800" ${o}>${s}</text>`;
+const w7_mid='text-anchor="middle"';
+const w7_curve=(p,f,a,b,c,dash='')=>{let d='';for(let i=0;i<=80;i++){const x=a+(b-a)*i/80;d+=(i?'L':'M')+p.X(x).toFixed(1)+' '+p.Y(f(x)).toFixed(1)}return `<path d="${d}" fill="none" stroke="${c}" stroke-width="2.6" ${dash?`stroke-dasharray="${dash}"`:''}/>`};
+{const p=plot('coverArt',Math.exp,-3,2.4,-1.2,6.5);
+ S('coverArt',`${w7_bg(200,'#fff')}<path d="M10 ${p.Y(0)}H350M${p.X(0)} 8V192" stroke="#cfd6e2"/>${w7_curve(p,Math.exp,-3,1.87,'#ef5f6b')}${w7_curve(p,Math.log,.31,2.4,'#2f7de1')}<path d="M${p.X(-1.2)} ${p.Y(-1.2)}L${p.X(2.4)} ${p.Y(2.4)}" stroke="#9aa3b2" stroke-dasharray="4 4"/>${w7_t(p.X(1.2),26,'eˣ','text-anchor="end" fill="#ef5f6b" font-size="20"')}${w7_t(330,p.Y(Math.log(2.4))+24,'ln x',w7_mid+' fill="#2f7de1" font-size="18"')}${toonAt('d','point',24,30,1.35)}${toonAt('j','wow',266,4,1)}`)}
+S('germs',`${w7_bg(160,'#eafaf8')}${[1,2,4,8].map((n,k)=>`<g transform="translate(${12+k*88} 14)"><circle cx="38" cy="58" r="40" fill="#fff" stroke="#1d2433" stroke-width="2"/>${[[38,58],[22,48],[54,44],[50,74],[26,74],[38,32],[14,62],[64,60]].slice(0,n).map(([x,y])=>`<g transform="translate(${x} ${y})"><ellipse rx="8" ry="6" fill="#7fd18b" stroke="#1d2433" stroke-width="1.3"/><circle cx="-2.5" cy="-1" r="1.2"/><circle cx="2.5" cy="-1" r="1.2"/></g>`).join('')}${w7_t(38,122,'hour '+k,w7_mid)}${w7_t(38,138,n+(n>1?' germs':' germ'),w7_mid+' fill="#0e7c75"')}</g>`).join('')}`);
+{const p=plot('eThink',Math.exp,-2,2,-.5,7.6);S('eThink',p.svg+plotSeg(p,-1,0,1.4,2.4)+plotDot(p,0,1)+plotDot(p,1,Math.E)+plotTicks(p,180,[[-1,'−1'],[1,'1']],[[1,'1'],[5,'5']])+label(p.X(1)+8,p.Y(Math.E)+6,'(1, e)','')+label(p.X(1.1),p.Y(6.8),'y = eˣ','text-anchor="end" fill="#2f7de1"')+label(p.X(-1.9),p.Y(2.2),'tangent at 0','fill="#ef5f6b" text-anchor=""'))}
+{const p=plot('bases',Math.exp,-1.6,1.6,-.4,4.6);S('bases',`${w7_bg(190,'#f4f6f9')}<path d="M10 ${p.Y(0)}H350M${p.X(0)} 6V184" stroke="#9aa3b2" stroke-width="1.5"/>${w7_curve(p,x=>2**x,-1.6,1.6,'#2f7de1')}${w7_curve(p,Math.exp,-1.6,1.5,'#ef5f6b')}${w7_curve(p,x=>3**x,-1.6,1.37,'#c48a00')}${plotDot(p,0,1)}${w7_t(p.X(1.3)-6,20,'3ˣ','fill="#c48a00" text-anchor="end" font-size="14"')}${w7_t(p.X(1.5)+6,32,'eˣ','fill="#ef5f6b" font-size="14"')}${w7_t(p.X(1.6)-4,p.Y(3.03)+20,'2ˣ','fill="#2f7de1" text-anchor="end" font-size="14"')}${w7_t(p.X(0)+8,p.Y(1)+16,'(0, 1)')}`)}
+S('eGears',`${w7_bg(130,'#fff6d9')}${AR}${[['x moves 0.01','#fff',8],['u = 3x moves 0.03','#e8f1fd',128],['y = eᵘ moves ≈ 0.03','#fdecee',248]].map(([t,c,x])=>`<rect x="${x}" y="40" width="104" height="42" rx="10" fill="${c}" stroke="#1d2433" stroke-width="2"/><text x="${x+52}" y="65" font-size="${t.length>15?9.5:11}" font-weight="800" ${w7_mid}>${t}</text>`).join('')}<g stroke="#1d2433" stroke-width="2" marker-end="url(#ar)"><path d="M113 61h11"/><path d="M233 61h11"/></g>${w7_t(120,28,'× 3',w7_mid+' fill="#ef5f6b" font-size="14"')}${w7_t(240,28,'× 1',w7_mid+' fill="#ef5f6b" font-size="14"')}${w7_t(180,112,'slope = 1 × 3 = 3',w7_mid+' fill="#0e7c75" font-size="14"')}`);
+{const f=x=>5*Math.exp(-x/2),p=plot('decay',f,-.6,6,-.8,6.4);S('decay',p.svg+plotSeg(p,-.5,6.25,1.5,1.25)+plotDot(p,0,5)+plotTicks(p,150,[[2,'2'],[4,'4']],[[5,'5']])+label(p.X(1.3),p.Y(4.6),'slope −2.5 at (0, 5)','fill="#ef5f6b" text-anchor=""'))}
+{const p=plot('eTan',x=>Math.exp(2*x),-1,1,-1.2,6);S('eTan',p.svg+plotSeg(p,-1,-1,1,3)+plotDot(p,0,1)+label(p.X(0)+8,p.Y(1)+18,'(0, 1)','')+label(p.X(.95),p.Y(1.2),'y = 2x + 1','fill="#ef5f6b" text-anchor="end"')+label(p.X(.5),p.Y(5),'y = e²ˣ','fill="#2f7de1" text-anchor="end"'))}
+S('sound',`${w7_bg(140,'#e8f1fd')}<path d="M20 46h18l24-20v70l-24-20H20z" fill="#7a5cd6" stroke="#1d2433" stroke-width="2"/><path d="M74 44q14 17 0 34M86 34q24 27 0 54" fill="none" stroke="#1d2433" stroke-width="2.5" stroke-linecap="round"/>${['1','10','100','1000'].map((t,k)=>`<rect x="${130+k*55}" y="${96-(k+1)*18}" width="38" height="${(k+1)*18}" fill="#ffc93c" stroke="#1d2433" stroke-width="2"/>${w7_t(149+k*55,112,'×'+t,w7_mid)}${w7_t(149+k*55,90-(k+1)*18,''+k,w7_mid+' fill="#0e7c75"')}`).join('')}${w7_t(232,131,'sound power → scale step (log₁₀)',w7_mid+' fill="#5b6576"')}`);
+{const X=x=>60+x*48,Y=y=>210-y*48;const c=(f,a,b,col)=>{let d='';for(let i=0;i<=60;i++){const x=a+(b-a)*i/60;d+=(i?'L':'M')+X(x).toFixed(1)+' '+Y(f(x)).toFixed(1)}return `<path d="${d}" fill="none" stroke="${col}" stroke-width="2.6"/>`};const e=Math.E;
+ S('mirror',`${w7_bg(260,'#f4f6f9')}<path d="M10 ${Y(0)}H350M${X(0)} 8V252" stroke="#9aa3b2"/><path d="M${X(-.8)} ${Y(-.8)}L${X(4)} ${Y(4)}" stroke="#9aa3b2" stroke-dasharray="5 4"/>${c(Math.exp,-1.2,1.43,'#ef5f6b')}${c(Math.log,.45,5.9,'#2f7de1')}<g stroke="#1d2433" stroke-width="2"><path d="M${X(.55)} ${Y(.55*e)}L${X(1.45)} ${Y(1.45*e)}"/><path d="M${X(1.4)} ${Y(1.4/e)}L${X(4.6)} ${Y(4.6/e)}"/></g><path d="M${X(1)} ${Y(e)}L${X(e)} ${Y(1)}" stroke="#7a5cd6" stroke-dasharray="3 3"/><circle cx="${X(1)}" cy="${Y(e)}" r="5" fill="#ef5f6b" stroke="#1d2433"/><circle cx="${X(e)}" cy="${Y(1)}" r="5" fill="#2f7de1" stroke="#1d2433"/>${w7_t(X(1)-10,Y(e)-4,'(1, e) slope e','text-anchor="end" fill="#c9414c"')}${w7_t(X(e)+2,Y(1)+22,'(e, 1) slope 1/e','fill="#2f7de1"')}${w7_t(X(1.5)+6,20,'y = eˣ','fill="#c9414c"')}${w7_t(336,Y(Math.log(5.7))-10,'y = ln x','text-anchor="end" fill="#2f7de1"')}${w7_t(X(3.4),Y(3.7),'y = x','fill="#5b6576"')}`)}
+S('stack',`${w7_bg(120,'#fff7e0')}<g font-family="STIX Two Text,serif" font-style="italic" font-size="26" ${w7_mid}><text x="100" y="42">u′</text><path d="M62 58h76" stroke="#1d2433" stroke-width="3"/><text x="100" y="92">u</text></g>${AR}<g stroke="#1d2433" stroke-width="2" marker-end="url(#ar)"><path d="M196 34h-40"/><path d="M196 84h-40"/></g>${w7_t(204,38,'slope of the inside','fill="#ef5f6b" font-size="13"')}${w7_t(204,88,'the inside itself','fill="#2f7de1" font-size="13"')}`);
+{const p=plot('shift',Math.log,.05,5,-2.2,3.8);S('shift',p.svg+w7_curve(p,x=>Math.log(5*x),.05,5,'#ef5f6b')+plotSeg(p,2,Math.log(2),2,Math.log(10),'#5b6576',1.5,'4 3')+plotDot(p,2,Math.log(2))+plotDot(p,2,Math.log(10))+label(p.X(2)+8,p.Y(1.5),'up by ln 5','text-anchor="" fill="#5b6576"')+label(p.X(4.9),p.Y(3.5),'ln 5x','text-anchor="end" fill="#ef5f6b"')+label(p.X(4.9),p.Y(.9),'ln x','text-anchor="end" fill="#2f7de1"'))}
+{const f=x=>x*Math.log(x),p=plot('xlnx',f,.01,2.2,-.7,1.9),a=1/Math.E;S('xlnx',p.svg+plotSeg(p,a-.3,-a,a+.3,-a,'#ef5f6b',3)+plotDot(p,a,-a)+plotDot(p,1,0)+label(p.X(a),p.Y(-a)+18,'(0.37, −0.37)',w7_mid)+label(p.X(1),p.Y(0)-9,'1',w7_mid)+label(p.X(1.3),p.Y(1.3),'y = x ln x','text-anchor="end" fill="#2f7de1"'))}
+S('swing',`${w7_bg(150,'#eafaf8')}<path d="M110 14h140M130 14l-20 126M230 14l20 126" stroke="#1d2433" stroke-width="3" fill="none"/><path d="M180 16L116 90M180 16V112M180 16L244 90" stroke="#5b6576" stroke-width="2" fill="none" stroke-dasharray="4 3"/><path d="M112 106Q180 140 248 106" stroke="#9aa3b2" fill="none" stroke-width="2"/>${[[116,90,'#cfd6e2'],[180,112,'#ef5f6b'],[244,90,'#cfd6e2']].map(([x,y,c])=>`<circle cx="${x}" cy="${y}" r="11" fill="${c}" stroke="#1d2433" stroke-width="2"/>`).join('')}${w7_t(52,80,'speed 0',w7_mid)}${w7_t(308,80,'speed 0',w7_mid)}${w7_t(180,143,'fastest',w7_mid+' fill="#c9414c"')}`);
+{const p=plot('sinThink',Math.sin,0,6.6,-1.5,1.5);S('sinThink',p.svg+plotSeg(p,.9,1,2.25,1,'#ef5f6b',3)+plotDot(p,Math.PI/2,1)+plotDot(p,Math.PI,0)+plotTicks(p,150,[[Math.PI/2,'π/2'],[Math.PI,'π'],[2*Math.PI,'2π']],[[1,'1'],[-1,'−1']])+label(p.X(4.4),p.Y(.6),'y = sin x','text-anchor="" fill="#2f7de1"'))}
+{const P2=Math.PI,X=x=>30+x*48,c=(f,y0,col)=>{let d='';for(let i=0;i<=90;i++){const x=2*P2*i/90;d+=(i?'L':'M')+X(x).toFixed(1)+' '+(y0-f(x)*38).toFixed(1)}return `<path d="${d}" fill="none" stroke="${col}" stroke-width="2.6"/>`};
+ S('waves',`${w7_bg(230,'#f4f6f9')}<path d="M20 62H340M20 170H340" stroke="#9aa3b2"/>${[0,P2/2,P2,3*P2/2,2*P2].map(x=>`<path d="M${X(x)} 14V216" stroke="#cfd6e2" stroke-dasharray="3 4"/>`).join('')}${c(Math.sin,62,'#ef5f6b')}${c(Math.cos,170,'#2f7de1')}<g stroke="#1d2433" stroke-width="2.5"><path d="M${X(0)-10} 70l20-16M${X(P2/2)-14} 24h28M${X(P2)-10} 54l20 16M${X(3*P2/2)-14} 100h28M${X(2*P2)-10} 70l20-16"/></g>${[[0,1],[P2/2,0],[P2,-1],[3*P2/2,0],[2*P2,1]].map(([x,v])=>`<circle cx="${X(x)}" cy="${170-v*38}" r="4" fill="#2f7de1"/>`).join('')}${w7_t(176,16,'sin x (height)','fill="#c9414c"')}${w7_t(66,124,'slope of sin = cos x','fill="#2f7de1"')}${['0','π/2','π','3π/2','2π'].map((t,k)=>w7_t(X(k*P2/2),226,t,w7_mid)).join('')}`)}
+S('triang',`${w7_bg(150,'#f0ebff')}<path d="M70 120H250V30Z" fill="#fff" stroke="#1d2433" stroke-width="2.5"/><path d="M236 120v-14h14" fill="none" stroke="#1d2433" stroke-width="1.5"/><path d="M106 120q0-9-4-16" fill="none" stroke="#ef5f6b" stroke-width="2"/>${w7_t(116,114,'y','fill="#ef5f6b" font-size="15"')}${w7_t(160,138,'1',w7_mid+' font-size="14"')}${w7_t(262,80,'x','font-size="14"')}${w7_t(146,66,'√(1 + x²)','text-anchor="end" font-size="14" fill="#2f7de1"')}${w7_t(300,128,'tan y = x',w7_mid+' fill="#0e7c75"')}`);
+S('ferris',`${w7_bg(170,'#e8f1fd')}<g transform="translate(180 84)"><circle r="68" fill="none" stroke="#1d2433" stroke-width="4"/>${[0,1,2,3,4,5,6,7].map(k=>{const a=k*Math.PI/4,x=(68*Math.cos(a)).toFixed(1),y=(68*Math.sin(a)).toFixed(1);return `<path d="M0 0L${x} ${y}" stroke="#9aa3b2" stroke-width="1.5"/><rect x="${x-8}" y="${y-5}" width="16" height="13" rx="3" fill="${['#ef5f6b','#ffc93c','#16a39a','#7a5cd6'][k%4]}" stroke="#1d2433"/>`}).join('')}<circle r="6" fill="#1d2433"/><path d="M0 0L-36 82M0 0L36 82" stroke="#1d2433" stroke-width="3"/></g>${w7_t(62,40,'one x,',w7_mid)}${w7_t(62,56,'two heights',w7_mid)}<path d="M228 8V160" stroke="#ef5f6b" stroke-width="2" stroke-dasharray="5 4"/>`);
+{const X=x=>180+x*16,Y=y=>100-y*16;S('circle',`${w7_bg(200,'#f4f6f9')}<path d="M20 100H340M180 6V194" stroke="#9aa3b2"/><circle cx="180" cy="100" r="80" fill="none" stroke="#2f7de1" stroke-width="2.8"/><path d="M180 100L${X(3)} ${Y(4)}" stroke="#5b6576" stroke-dasharray="4 3"/><path d="M${X(0)} ${Y(6.25)}L${X(7)} ${Y(1)}" stroke="#ef5f6b" stroke-width="2.6"/><circle cx="${X(3)}" cy="${Y(4)}" r="5" fill="#ffc93c" stroke="#1d2433"/>${w7_t(X(3)+10,Y(4)-4,'(3, 4)')}${w7_t(X(6.6),Y(2.2),'slope −3/4','fill="#c9414c"')}${w7_t(X(-5)-8,116,'−5','text-anchor="end"')}${w7_t(X(5)+6,116,'5')}${w7_t(76,30,'x² + y² = 25','fill="#2f7de1"')}`)}
+{const X=x=>80+x*46,Y=y=>165-y*40;let d='';for(let i=0;i<=200;i++){const t=Math.tan((i/200)*Math.PI/2*.999),x=6*t/(1+t**3),y=6*t*t/(1+t**3);d+=(i?'L':'M')+X(x).toFixed(1)+' '+Y(y).toFixed(1)}
+ S('leaf',`${w7_bg(200,'#eafaf8')}<path d="M20 ${Y(0)}H340M${X(0)} 6V194" stroke="#9aa3b2"/><path d="${d}" fill="none" stroke="#16a39a" stroke-width="3"/><path d="M${X(2)} ${Y(4)}L${X(4)} ${Y(2)}" stroke="#ef5f6b" stroke-width="2.6"/><circle cx="${X(3)}" cy="${Y(3)}" r="5" fill="#ffc93c" stroke="#1d2433"/>${w7_t(X(3)+10,Y(3)-6,'(3, 3), slope −1','fill="#c9414c"')}${w7_t(X(3.3),Y(1),'x³ + y³ = 6xy','fill="#0e7c75"')}`)}
+S('ladder',`${w7_bg(120,'#f0ebff')}${AR}<g font-family="STIX Two Text,serif" font-style="italic" font-size="24" ${w7_mid}><rect x="22" y="30" width="96" height="52" rx="10" fill="#fff" stroke="#1d2433" stroke-width="2"/><text x="70" y="66">x<tspan font-size="16" dy="-11">x</tspan></text><rect x="222" y="30" width="116" height="52" rx="10" fill="#fff" stroke="#1d2433" stroke-width="2"/><text x="280" y="64">x · ln x</text></g><path d="M124 56h90" stroke="#1d2433" stroke-width="2.5" marker-end="url(#ar)"/>${w7_t(169,46,'take ln',w7_mid+' fill="#ef5f6b" font-size="13"')}${w7_t(70,104,'power is up high',w7_mid+' fill="#5b6576"')}${w7_t(280,104,'now a product',w7_mid+' fill="#0e7c75"')}`);
+S('bend',`${w7_bg(150,'#fff6d9')}<path d="M40 40Q95 150 150 40" fill="none" stroke="#2f7de1" stroke-width="3.5"/><path d="M210 112Q265 0 320 112" fill="none" stroke="#ef5f6b" stroke-width="3.5"/><path d="M42 66l26 38M80 97h30M122 104l26-38M212 86l26-38M250 56h30M292 48l26 38" stroke="#1d2433" stroke-width="2"/>${w7_t(95,124,'f″ > 0: cup',w7_mid+' fill="#2f7de1"')}${w7_t(95,140,'slopes −, 0, +',w7_mid+' fill="#5b6576"')}${w7_t(265,124,'f″ < 0: cap',w7_mid+' fill="#c9414c"')}${w7_t(265,140,'slopes +, 0, −',w7_mid+' fill="#5b6576"')}`);
+S('cocoa',`${w7_bg(150,'#e8f1fd')}<g fill="#fff">${[[20,20],[60,44],[300,18],[336,60],[250,36],[44,110],[320,120],[180,14]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="3.5"/>`).join('')}</g><path d="M80 62h70v54q0 18-20 18h-30q-20 0-20-18z" fill="#ef5f6b" stroke="#1d2433" stroke-width="2.5"/><path d="M150 74q26 0 22 20t-24 18" fill="none" stroke="#1d2433" stroke-width="5"/><ellipse cx="115" cy="63" rx="35" ry="8" fill="#7a4a2c" stroke="#1d2433" stroke-width="2"/><path d="M98 50q-10-12 0-22t0-20M116 50q-10-12 0-22t0-20M134 50q-10-12 0-22t0-20" fill="none" stroke="#9aa3b2" stroke-width="3" stroke-linecap="round"/>${toonAt('j','happy',220,52,1.15)}${w7_t(115,104,'80°',w7_mid+' fill="#fff" font-size="16"')}`);
+{const f=t=>20+60*Math.exp(-.1*t),p=plot('cool',f,-3,30,0,92);S('cool',p.svg+plotSeg(p,0,20,30,20,'#5b6576',1.5,'5 4')+plotSeg(p,0,80,6,44)+plotSeg(p,5,f(10)+11.04,17,f(10)-15.45,'#c48a00',2.5)+plotDot(p,0,80)+plotDot(p,10,f(10))+plotTicks(p,170,[[10,'10'],[20,'20']],[[20,'20'],[80,'80']])+label(p.X(3),p.Y(76),'slope −6','text-anchor="" fill="#ef5f6b"')+label(p.X(11),p.Y(f(10))-8,'slope −2.2','text-anchor="" fill="#c48a00"')+label(p.X(29),p.Y(20)+16,'room 20°','text-anchor="end" fill="#5b6576"'))}
+S('sumMap',`${w7_bg(120,'#f4f6f9')}${AR}${[['31','e','eˣ','#fdecee'],['32','ln, log','ln x','#e8f1fd'],['33','waves','sin','#fff6d9'],['34','tools','y′','#f0ebff']].map(([d,t,s,c],k)=>`<g transform="translate(${10+k*88} 18)"><rect width="74" height="80" rx="12" fill="${c}" stroke="#1d2433" stroke-width="2"/><text x="37" y="22" ${w7_mid} font-size="12" font-weight="900" fill="#5b6576">Day ${d}</text><text x="37" y="50" ${w7_mid} font-family="STIX Two Text,serif" font-size="21" font-style="italic">${s}</text><text x="37" y="70" ${w7_mid} font-size="11.5" font-weight="800">${t}</text></g>`).join('')}<g stroke="#1d2433" stroke-width="2" marker-end="url(#ar)">${[0,1,2].map(k=>`<line x1="${85+k*88}" y1="58" x2="${97+k*88}" y2="58"/>`).join('')}</g>`);
+S('bossArt',`${w7_bg(150,'#3a1d2b')}<g fill="#ffe48a">${[[30,20],[330,30],[322,130],[60,128],[180,12]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="1.8"/>`).join('')}</g><g transform="translate(262 84)"><path d="M-30 10l-48-46 8 30-20 2 34 26zM30 10l48-46-8 30 20 2-34 26z" fill="#c9414c" stroke="#1d2433" stroke-width="2"/><ellipse rx="40" ry="44" fill="#16a39a" stroke="#1d2433" stroke-width="2.5"/><path d="M-26-34l-6-20 18 12M26-34l6-20-18 12" fill="#ffc93c" stroke="#1d2433" stroke-width="2"/><circle cx="-14" cy="-10" r="9" fill="#ffe48a"/><circle cx="14" cy="-10" r="9" fill="#ffe48a"/><circle cx="-12" cy="-8" r="3.5" fill="#1d2433"/><circle cx="16" cy="-8" r="3.5" fill="#1d2433"/><path d="M-20 14h40l-7 9-6-9-7 9-6-9-7 9z" fill="#fff" stroke="#1d2433" stroke-width="1.5"/><text y="40" ${w7_mid} font-family="STIX Two Text,serif" font-size="14" fill="#fff">ln</text></g>${toonAt('j','wow',12,66,.95)}${toonAt('d','point',84,62,1)}<text x="16" y="36" font-family="Bangers,Impact,sans-serif" font-size="24" fill="#ffe48a" letter-spacing="1">THE LOG DRAGON</text>`);
+S('clearArt',`${toonAt('j','cheer',84,14,1.3)}${toonAt('d','cheer',176,14,1.3)}<g fill="#ffc93c" stroke="#1d2433" stroke-width="1.2">${[[40,30,1],[320,40,1.2],[300,110,.8],[30,110,.9],[180,14,.7]].map(([x,y,s])=>`<path transform="translate(${x} ${y}) scale(${s})" d="M0-12l3.5 7.5 8 1-6 5.5 1.5 8-7-4-7 4 1.5-8-6-5.5 8-1z"/>`).join('')}</g>`);
+/* tech tool: slope of b^x compared with its height */
+{const n=v=>(Math.round(v*1e3)/1e3).toString().replace('-','−');
+ const draw=()=>{const b=+w7b.value,x=+w7x.value,f=t=>b**t,y=f(x),m=(f(x+1e-4)-f(x-1e-4))/2e-4,p=plot('tool',f,-1.5,2,-1,9);
+  S('tool',p.svg+plotSeg(p,x-.6,y-.6*m,x+.6,y+.6*m,'#ef5f6b',2.5)+plotDot(p,x,y)+label(12,22,`y = ${n(b)} to the x`,'text-anchor="" fill="#5b6576"'));
+  w7bv.textContent=n(b);w7xv.textContent=n(x);w7h.textContent=n(y);w7s.textContent=n(m);w7r.textContent=n(m/y);w7l.textContent=n(Math.log(b))};
+ w7b.oninput=draw;w7x.oninput=draw;draw()}
+</script>
+</body>
+</html>
