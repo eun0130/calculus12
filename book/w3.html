@@ -1,0 +1,1057 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Chapter 3: Limits</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=STIX+Two+Text:ital,wght@0,500;1,500&family=Bangers&display=swap">
+<link rel="stylesheet" href="book.css">
+</head>
+<body>
+<div id="book">
+
+<!-- 1 cover -->
+<section class="pg" data-t="Cover">
+ <div class="cm cover">
+  <span class="six">3</span>
+  <span class="ep">CHAPTER 3</span>
+  <h1>Limits</h1>
+  <p style="color:#1d2433;font-weight:700">Where are you heading?</p>
+  <svg class="fig" viewBox="0 0 360 180" id="coverArt"></svg>
+ </div>
+ <div class="quote">You drop your phone. How fast is it falling at <i>exactly</i> 2 seconds, when no time passes at all?<small>You will answer this on page 30.</small></div>
+ <div class="cast">
+  <div><svg viewBox="0 0 80 80" data-who="j" data-mood="happy"></svg><span><b>Jun</b><br>Grade 12. Quick to plug numbers in.</span></div>
+  <div><svg viewBox="0 0 80 80" data-who="d" data-mood="proud"></svg><span><b>Professor Delta</b><br>A cat shaped like Δ, the sign for “change”.</span></div>
+ </div>
+ <div class="mapc">
+  <div><b>01</b>The unit circle<em style="margin-left:auto;color:var(--dim);font-style:normal">p. 3</em></div>
+  <div><b>02</b>Limits from tables, graphs<em style="margin-left:auto;color:var(--dim);font-style:normal">p. 11</em></div>
+  <div><b>03</b>Limits by algebra<em style="margin-left:auto;color:var(--dim);font-style:normal">p. 17</em></div>
+  <div><b>04</b>One-sided limits<em style="margin-left:auto;color:var(--dim);font-style:normal">p. 24</em></div>
+  <div><b style="color:var(--coral)">✦</b>Explore: the falling phone<em style="margin-left:auto;color:var(--dim);font-style:normal">p. 30</em></div>
+  <div><b style="color:var(--blue)">⚙</b>Tech tool: creep closer<em style="margin-left:auto;color:var(--dim);font-style:normal">p. 31</em></div>
+  <div><b style="color:var(--violet)">✔</b>Review and boss battle<em style="margin-left:auto;color:var(--dim);font-style:normal">p. 32</em></div>
+ </div>
+ <div class="hint">Swipe left or tap Next to turn the page →</div>
+</section>
+
+<!-- 2 get ready -->
+<section class="pg" data-t="Get ready">
+ <div class="cm">
+  <span class="nar">Monday, before class</span>
+  <div class="say j" data-mood="confused"><div><b class="who">JUN</b>“Limits”. It sounds like something I am not allowed to do.</div></div>
+  <div class="say d" data-mood="laugh"><div><b class="who">PROF. DELTA</b>It means “where a number is heading”. First, eight quick warm-ups. Tap to check.</div></div>
+ </div>
+ <div class="ready">
+  <div class="from">Chapter 1 · <a href="../lesson.html#d1">Functions</a></div>
+  <h4>1 &nbsp;<m>f(x) = x^2 − 1</m>. Find <m>f(3)</m>.</h4>
+  <div class="part"><button class="reveal" data-a="#3^2 − 1 = 8#. Put 3 in wherever you see #x#.">Show answer</button></div>
+ </div>
+ <div class="ready">
+  <div class="from">Chapter 1 · <a href="../lesson.html#d2">f(g(x))</a></div>
+  <h4>2 &nbsp;<m>g(x) = x + 1</m>, <m>f(u) = u^2</m>. Find <m>f(g(2))</m>.</h4>
+  <div class="part"><button class="reveal" data-a="Inside first: #g(2) = 3#. Then #f(3) = 9#.">Show answer</button></div>
+ </div>
+ <div class="ready">
+  <div class="from">Chapter 1 · <a href="../lesson.html#d3">Factoring</a></div>
+  <h4>3 &nbsp;Factor <m>x^2 − 9</m>.</h4>
+  <div class="part"><button class="reveal" data-a="#(x − 3)(x + 3)#, a difference of two squares.">Show answer</button></div>
+ </div>
+ <div class="ready">
+  <div class="from">Chapter 1 · <a href="../lesson.html#d3">Factoring</a></div>
+  <h4>4 &nbsp;Factor <m>x^2 − 5x + 6</m>.</h4>
+  <div class="part"><button class="reveal" data-a="#(x − 2)(x − 3)#: #−2# and #−3# multiply to 6 and add to #−5#.">Show answer</button></div>
+ </div>
+ <div class="ready">
+  <div class="from">Chapter 1 · <a href="../lesson.html#d3">Fractions</a></div>
+  <h4>5 &nbsp;Write <m>\frac{1}{x} − \frac{1}{2}</m> as one fraction.</h4>
+  <div class="part"><button class="reveal" data-a="Common bottom #2x#: #\frac{2 − x}{2x}#.">Show answer</button></div>
+ </div>
+ <div class="ready">
+  <div class="from">Chapter 1 · <a href="../lesson.html#d4">Roots as powers</a></div>
+  <h4>6 &nbsp;Multiply <m>(\sqrt{x} − 2)(\sqrt{x} + 2)</m>.</h4>
+  <div class="part"><button class="reveal" data-a="#x − 4#. The middle terms #+2\sqrt{x}# and #−2\sqrt{x}# cancel.">Show answer</button></div>
+ </div>
+ <div class="ready">
+  <div class="from">Grade 11 geometry</div>
+  <h4>7 &nbsp;A right triangle has short sides 3 and 4. How long is the long side?</h4>
+  <div class="part"><button class="reveal" data-a="#3^2 + 4^2 = 25 = 5^2#, so 5. This is the Pythagorean theorem.">Show answer</button></div>
+ </div>
+ <div class="ready">
+  <div class="from">Grade 11 geometry</div>
+  <h4>8 &nbsp;How long is the edge of a circle with radius 1?</h4>
+  <div class="part"><button class="reveal" data-a="Circumference #= 2π × 1 = 2π ≈ 6.28#.">Show answer</button></div>
+ </div>
+ <div class="cm"><div class="say d" data-mood="point"><div>Good. Our first stop is a wheel. Turn the page.</div></div></div>
+</section>
+
+<!-- 3 episode 1 -->
+<section class="pg" data-t="01 The unit circle" data-day="d11" data-ep="1">
+ <div class="strip"><div class="n">01</div><div><small>Episode 1 <span class="stars" data-ep="1"></span></small><h1>Around the circle</h1></div></div>
+ <a class="les" href="../lesson.html#d11"><b>Lesson</b>Day 11: unit circle and inverse trig ›</a>
+ <div class="goal"><b>Learning<br>goal</b><div>Measure angles in radians, read cos and sin from the unit circle, and go backwards with arcsin.</div></div>
+ <p class="lead">Sound, tides, spinning wheels and game graphics all go round and round. Sine and cosine describe that. Later, their slopes need radians.</p>
+ <div class="cm">
+  <span class="nar">At the fair</span>
+  <svg class="fig" viewBox="0 0 360 200" id="ferris"></svg>
+  <div class="say j" data-mood="wow"><div>The wheel goes round, and my height goes up, down, up, down.</div></div>
+  <div class="say d" data-mood="point"><div>The centre is 12 m high and the radius is 10 m. How high are you? It depends on the <b>angle</b> you have turned.</div></div>
+ </div>
+ <div class="think">
+  <div class="tag">Think first</div>
+  <div class="q"><b>1</b><div>You are level with the centre. How high are you? <button class="reveal" data-a="12 m: exactly the height of the centre.">Answer</button></div></div>
+  <div class="q"><b>2</b><div>How high at the very top, and at the very bottom? <button class="reveal" data-a="Top #12 + 10 = 22# m. Bottom #12 − 10 = 2# m.">Answer</button></div></div>
+  <div class="q"><b>3</b><div>After a quarter turn from the level point, are you at the top or half-way to it? <button class="reveal" data-a="At the top. A quarter turn is 90°, straight up from the centre.">Answer</button></div></div>
+ </div>
+</section>
+
+<!-- 4 cos and sin -->
+<section class="pg" data-t="01 Cosine and sine" data-ep="1">
+ <div class="box"><h4>Definition: cos θ and sin θ</h4><div style="font-size:15px">
+  Draw the <b>unit circle</b>: centre <m>(0, 0)</m>, radius 1. (<b>Unit</b> means 1.) Start at <m>(1, 0)</m> and turn counter-clockwise through the angle <m>θ</m> (the Greek letter <b>theta</b>). If you stop at the point <m>(x, y)</m>, then
+  <span class="m eq">cos θ = x, \t{  } sin θ = y</span>
+  So <b>cos is the across number</b> and <b>sin is the up number</b>. Left or below counts as negative.
+ </div></div>
+ <svg class="fig" viewBox="0 0 360 250" id="unit"></svg>
+ <div class="cap">The point for <m>θ = 30°</m>: across <m>\frac{\sqrt{3}}{2} ≈ 0.87</m>, up <m>\frac{1}{2}</m>.</div>
+ <table class="tbl tblx"><tr><th>angle</th><th>point</th><th><i>cos</i></th><th><i>sin</i></th></tr>
+  <tr><td>0°</td><td>(1, 0)</td><td>1</td><td>0</td></tr>
+  <tr><td>90°</td><td>(0, 1)</td><td>0</td><td>1</td></tr>
+  <tr><td>180°</td><td>(−1, 0)</td><td>−1</td><td>0</td></tr>
+  <tr><td>270°</td><td>(0, −1)</td><td>0</td><td>−1</td></tr></table>
+ <h2 class="sec">Why does sin² + cos² = 1?</h2>
+ <p style="font-size:15px">The across side, the up side and the radius make a right triangle. The long side is the radius, 1. Pythagoras says:
+  <span class="m eq">cos^2 θ + sin^2 θ = 1</span>
+  <m>cos^2 θ</m> is short for <m>(cos θ)^2</m>. Check at 30°: <m>\frac{3}{4} + \frac{1}{4} = 1</m>.</p>
+ <div class="side"><b>Also</b><span><m>tan θ = \frac{sin θ}{cos θ}</m>. It is the slope of the radius line: up divided by across. It has no value when <m>cos θ = 0</m>.</span></div>
+</section>
+
+<!-- 5 radians -->
+<section class="pg" data-t="01 Radians" data-ep="1">
+ <div class="cm">
+  <span class="nar">Jun's pizza</span>
+  <svg class="fig" viewBox="0 0 360 180" id="radian"></svg>
+  <div class="say j" data-mood="think"><div>Why not just use degrees? 360 works fine.</div></div>
+  <div class="say d" data-mood="point"><div>360 is a human choice. A <b>radian</b> is measured with the circle itself: with a piece of string one radius long.</div></div>
+ </div>
+ <div class="box"><h4>Definition: radian</h4><div>On the unit circle, the size of an angle in <b>radians</b> is the length of the <b>arc</b> it cuts off. (An arc is a piece of the edge.) An arc of length 1 gives an angle of 1 radian.</div></div>
+ <h2 class="sec">Why 180° = π</h2>
+ <p style="font-size:15px">The whole edge of the unit circle is <m>2π</m> long. So a full turn is <m>2π</m> radians, and it is also 360°. Cut both in half:</p>
+ <span class="m eq">180° = π \t{ radians}</span>
+ <div class="board"><h4>Changing units</h4>
+  <span class="m eq">\t{degrees} × \frac{π}{180} = \t{radians}</span>
+  <span class="m eq">\t{radians} × \frac{180}{π} = \t{degrees}</span>
+  <small>One radian is <m>180 ÷ π ≈ 57.3°</m>. No unit written means radians.</small>
+ </div>
+ <div class="see"><b>See</b><div>
+  <div class="row"><m>60°</m><small><m>60 × \frac{π}{180} = \frac{π}{3} ≈ 1.05</m></small></div>
+  <div class="row"><m>\frac{3π}{2}</m><small><m>\frac{3π}{2} × \frac{180}{π} = 270°</m></small></div>
+  <div class="row"><m>45°, 90°</m><small><m>\frac{π}{4}, \frac{π}{2}</m></small></div>
+ </div></div>
+</section>
+
+<!-- 6 key angles -->
+<section class="pg" data-t="01 Key angles and signs" data-ep="1">
+ <h2 class="sec">Where the key values come from</h2>
+ <svg class="fig" viewBox="0 0 360 170" id="tris"></svg>
+ <p style="font-size:15px"><b>30° and 60°.</b> Take a triangle with all sides 1 (all angles 60°) and cut it down the middle. The short side is <m>\frac{1}{2}</m>. The height <m>h</m> satisfies <m>(\frac{1}{2})^2 + h^2 = 1</m>, so <m>h^2 = \frac{3}{4}</m> and <m>h = \frac{\sqrt{3}}{2}</m>.</p>
+ <p style="font-size:15px"><b>45°.</b> Both short sides are equal, call them <m>a</m>. Then <m>a^2 + a^2 = 1</m>, so <m>a = \frac{\sqrt{2}}{2}</m>.</p>
+ <table class="tbl tblx"><tr><th><i>θ</i></th><th><m>\frac{π}{6}</m> (30°)</th><th><m>\frac{π}{4}</m> (45°)</th><th><m>\frac{π}{3}</m> (60°)</th></tr>
+  <tr><td><i>cos</i></td><td><m>\frac{\sqrt{3}}{2}</m></td><td><m>\frac{\sqrt{2}}{2}</m></td><td><m>\frac{1}{2}</m></td></tr>
+  <tr><td><i>sin</i></td><td><m>\frac{1}{2}</m></td><td><m>\frac{\sqrt{2}}{2}</m></td><td><m>\frac{\sqrt{3}}{2}</m></td></tr></table>
+ <h2 class="sec">Other quarters: mirror images</h2>
+ <svg class="fig" viewBox="0 0 360 200" id="quad"></svg>
+ <div class="side tip"><b>Tip</b><span>A <b>quadrant</b> is one quarter of the plane, numbered I to IV. Find the small angle to the x-axis, take its value, then set the sign from the quadrant.</span></div>
+</section>
+
+<!-- 7 inverse trig -->
+<section class="pg" data-t="01 Going backwards: arcsin" data-ep="1">
+ <div class="cm">
+  <span class="nar">A new question</span>
+  <div class="say j" data-mood="think"><div>sin takes an angle and gives a height. What if I know the height and want the angle?</div></div>
+  <div class="say d big" data-mood="proud"><div>Then ask <b>arcsin</b>. It means “which angle has this sine?”</div></div>
+ </div>
+ <div class="box"><h4>Definition: inverse trig functions</h4><div style="font-size:15px">
+  <div class="row"><m>arcsin x</m> = the angle in <m>[−\frac{π}{2}, \frac{π}{2}]</m> whose sine is <m>x</m> (<m>−1 ≤ x ≤ 1</m>)</div>
+  <div class="row"><m>arccos x</m> = the angle in <m>[0, π]</m> whose cosine is <m>x</m> (<m>−1 ≤ x ≤ 1</m>)</div>
+  <div class="row"><m>arctan x</m> = the angle in <m>(−\frac{π}{2}, \frac{π}{2})</m> whose tangent is <m>x</m> (any <m>x</m>)</div>
+  <span style="font-size:13.5px;color:var(--dim)"><m>[a, b]</m> includes the ends. <m>(a, b)</m> leaves them out.</span>
+ </div></div>
+ <h2 class="sec">Why only one part of the circle?</h2>
+ <p style="font-size:15px">Many angles have the same sine: <m>sin 30° = sin 150° = sin 390° = \frac{1}{2}</m>. A function must give <b>one</b> answer. So we agree on a half turn where every height appears exactly once.</p>
+ <svg class="fig" viewBox="0 0 360 150" id="ranges"></svg>
+ <div class="warn"><h4>Read the name carefully</h4>
+  <p class="no"><m>arcsin x = \frac{1}{sin x}</m></p>
+  <p class="yes"><m>sin(arcsin x) = x</m></p>
+  <p style="font-size:14.5px">arcsin <b>undoes</b> sin. It is not “one over”. <b>Rule:</b> arcsin gives an angle.</p>
+ </div>
+</section>
+
+<!-- 8 examples 1-4 -->
+<section class="pg" data-t="01 Examples 1–4" data-ep="1">
+ <div class="ex"><h4><span>Example 1</span>Change <m>150°</m> to radians <em class="on">on-ramp</em></h4><div class="sol">
+  <b>Solution</b><div class="al"><span><m>150 × \frac{π}{180}</m></span><span><m>= \frac{150π}{180} = \frac{5π}{6}</m></span></div>
+  <span class="why">Divide top and bottom by 30. Check: 150 is <m>\frac{5}{6}</m> of 180, so the angle is <m>\frac{5}{6}</m> of <m>π</m>.</span>
+  <div class="ans"><m>\frac{5π}{6}</m></div>
+ </div></div>
+ <div class="ex"><h4><span>Example 2</span>Find <m>sin \frac{5π}{6}</m> and <m>cos \frac{5π}{6}</m> <em>standard</em></h4><div class="sol">
+  <b>Solution</b><m>\frac{5π}{6} = 150°</m>, in quadrant II. It is 30° short of a half turn.
+  <span class="why">Quadrant II is the mirror image of quadrant I: same height, opposite across.</span>
+  <div class="al"><span><m>sin 150°</m></span><span><m>= sin 30° = \frac{1}{2}</m></span><span><m>cos 150°</m></span><span><m>= −cos 30° = −\frac{\sqrt{3}}{2}</m></span></div>
+  <div class="ans"><m>\frac{1}{2}</m> and <m>−\frac{\sqrt{3}}{2}</m></div>
+ </div></div>
+ <div class="ex"><h4><span>Example 3</span>Find <m>arcsin(sin \frac{5π}{6})</m> <em class="tr">trap</em></h4><div class="sol">
+  <b>Solution</b>Inside first: <m>sin \frac{5π}{6} = \frac{1}{2}</m>.
+  <div class="al"><span><m>arcsin \frac{1}{2}</m></span><span><m>= \frac{π}{6}</m></span></div>
+  <span class="why">arcsin must answer between <m>−\frac{π}{2}</m> and <m>\frac{π}{2}</m>. <m>\frac{5π}{6}</m> is outside, so it cannot come back. <m>arcsin(sin x) = x</m> only inside that range.</span>
+  <div class="ans"><m>\frac{π}{6}</m>, not <m>\frac{5π}{6}</m></div>
+ </div></div>
+ <div class="ex"><h4><span>Example 4</span>Find <m>cos(arcsin \frac{3}{5})</m> <em>Detailed</em></h4><div class="sol">
+  <svg class="fig" viewBox="0 0 360 150" id="t345"></svg>
+  <b>Solution</b>Let <m>θ = arcsin \frac{3}{5}</m>. Then <m>sin θ = \frac{3}{5}</m>.
+  <div class="al"><span><m>cos^2 θ</m></span><span><m>= 1 − \frac{9}{25} = \frac{16}{25}</m></span><span><m>cos θ</m></span><span><m>= \frac{4}{5}</m></span></div>
+  <span class="why">We take the plus sign: arcsin gives angles on the right half of the circle, where cos is not negative.</span>
+  <div class="ans"><m>\frac{4}{5}</m></div>
+ </div></div>
+</section>
+
+<!-- 9 practice -->
+<section class="pg" data-t="01 Practice" data-ep="1">
+ <div class="prob"><div class="goalmini">You can switch units and read the circle.</div>
+  <h4>Problem 1 &nbsp;Circle warm-up <span class="stars" data-ep="1"></span></h4>
+  <div class="parts">
+   <div class="part">(1) <m>240°</m> in radians <button class="reveal" data-a="#240 × \frac{π}{180} = \frac{4π}{3}#">Answer</button></div>
+   <div class="part">(2) <m>\frac{7π}{4}</m> in degrees <button class="reveal" data-a="#\frac{7 × 180}{4} = 315°#">Answer</button></div>
+   <div class="part">(3) <m>cos π</m> <button class="reveal" data-a="The point is #(−1, 0)#, so #cos π = −1#.">Answer</button></div>
+   <div class="part">(4) <m>sin \frac{2π}{3}</m> <button class="reveal" data-a="120° mirrors 60°: #\frac{\sqrt{3}}{2}#.">Answer</button></div>
+   <div class="part">(5) <m>cos \frac{7π}{4}</m> <button class="reveal" data-a="315° is in quadrant IV, 45° below: #\frac{\sqrt{2}}{2}#.">Answer</button></div>
+  </div>
+ </div>
+ <div class="prob"><div class="goalmini">You can go backwards.</div>
+  <h4>Problem 2 &nbsp;Which angle?</h4>
+  <div class="parts">
+   <div class="part">(1) <m>arcsin 1</m> <button class="reveal" data-a="#\frac{π}{2}#: the top of the circle has height 1.">Answer</button></div>
+   <div class="part">(2) <m>arccos(−1)</m> <button class="reveal" data-a="#π#: the point #(−1, 0)#.">Answer</button></div>
+   <div class="part">(3) <m>arctan 1</m> <button class="reveal" data-a="#\frac{π}{4}#: across and up are equal at 45°.">Answer</button></div>
+   <div class="part">(4) <m>arcsin(−\frac{1}{2})</m> <button class="reveal" data-a="#−\frac{π}{6}#: below the x-axis we turn clockwise.">Answer</button></div>
+   <div class="part">(5) All <m>θ</m> in <m>[0, 2π)</m> with <m>cos θ = \frac{1}{2}</m> <button class="reveal" data-a="#\frac{π}{3}# and its mirror below the axis, #\frac{5π}{3}#. arccos gives only the first one.">Answer</button></div>
+  </div>
+ </div>
+</section>
+
+<!-- 10 together, mistake -->
+<section class="pg" data-t="01 Together and mistakes" data-ep="1">
+ <div class="together">
+  <div class="tag">Together</div>
+  <p>Find <m>cos \frac{4π}{3}</m>. Tap a tile, then a box.</p>
+  <p style="margin-top:8px"><b>1</b> In degrees it is <span class="blank" data-k="240°"></span></p>
+  <p><b>2</b> The quadrant is <span class="blank" data-k="III"></span></p>
+  <p><b>3</b> The small angle to the x-axis is <span class="blank" data-k="60°"></span></p>
+  <p><b>4</b> So <m>cos \frac{4π}{3} =</m> <span class="blank" data-k="−1/2"></span></p>
+  <div class="picks"><button>60°</button><button>1/2</button><button>240°</button><button>II</button><button>III</button><button>−1/2</button><button>270°</button></div>
+  <p class="done">Left of the centre, so the across number is negative: −1/2.</p>
+ </div>
+ <div class="cm">
+  <span class="nar">Pop quiz</span>
+  <div class="say j" data-mood="happy"><div><m>cos 60° = \frac{\sqrt{3}}{2}</m>. Done!</div></div>
+  <div class="say d shout" data-mood="sad"><div><span class="sfx">Meow-no!</span> At 60° you are high up, but not far across.</div></div>
+ </div>
+ <div class="warn"><h4>Common mistake: swapping 30° and 60°</h4>
+  <p class="no"><m>cos 60° = \frac{\sqrt{3}}{2}</m></p>
+  <p class="yes"><m>cos 60° = \frac{1}{2}</m></p>
+  <p style="font-size:14.5px">Picture it: a steep radius has a small across number. <b>Rule:</b> cos is across, sin is up.</p>
+ </div>
+ <div class="further"><div class="tag">Think further</div>
+  <p>On a circle with radius <m>r</m>, how long is the arc for the angle <m>θ</m> (radians)? How far do you travel on the Ferris wheel (<m>r = 10</m> m) in a turn of <m>\frac{π}{2}</m>?</p>
+  <div class="part"><button class="reveal" data-a="Every length is #r# times bigger than on the unit circle, so arc #= rθ#. Here #10 × \frac{π}{2} = 5π ≈ 15.7# m. This short formula only works in radians.">Show idea</button></div>
+ </div>
+</section>
+
+<!-- 11 episode 2 -->
+<section class="pg" data-t="02 Where is it heading?" data-day="d12" data-ep="2">
+ <div class="strip"><div class="n">02</div><div><small>Episode 2 <span class="stars" data-ep="2"></span></small><h1>Where is it heading?</h1></div></div>
+ <a class="les" href="../lesson.html#d12"><b>Lesson</b>Day 12: limits from tables and graphs ›</a>
+ <div class="goal"><b>Learning<br>goal</b><div>Say what a limit asks, read it from a table or a graph, and tell it apart from the value.</div></div>
+ <p class="lead">A limit is the tool behind every derivative and integral. It answers questions where plugging in a number fails.</p>
+ <div class="cm">
+  <span class="nar">On the bus</span>
+  <svg class="fig" viewBox="0 0 360 160" id="speedo"></svg>
+  <div class="say j" data-mood="think"><div>Speed is distance ÷ time. In one instant both are 0. So my speed is 0 ÷ 0?</div></div>
+  <div class="say d" data-mood="point"><div>0 ÷ 0 has no value. But take 1 s, then 0.1 s, then 0.01 s. See where the answers <b>head</b>.</div></div>
+ </div>
+ <div class="think">
+  <div class="tag">Think first</div>
+  <div class="q"><b>1</b><div>The bus covers 15.2 m in 1 s, 1.502 m in 0.1 s, 0.15002 m in 0.01 s. What are the three speeds? <button class="reveal" data-a="15.2, 15.02 and 15.002 m/s.">Answer</button></div></div>
+  <div class="q"><b>2</b><div>What number are they heading to? <button class="reveal" data-a="15 m/s. No single measurement gives 15, but they get as close as you like.">Answer</button></div></div>
+ </div>
+</section>
+
+<!-- 12 definition -->
+<section class="pg" data-t="02 What a limit is" data-ep="2">
+ <div class="box"><h4>Definition: limit</h4><div>
+  <span class="m eq">\lim_{x->a} f(x) = L</span>
+  means: <m>f(x)</m> gets as close as we like to the number <m>L</m> when <m>x</m> gets close enough to <m>a</m>, from <b>both sides</b>, with <m>x ≠ a</m>.
+  <div style="font-size:14px;color:var(--dim)">Read: “the limit of <m>f(x)</m> as <m>x</m> approaches <m>a</m> is <m>L</m>.” <b>Approach</b> means come closer and closer.</div>
+ </div></div>
+ <h2 class="sec">Why “x ≠ a”?</h2>
+ <p style="font-size:15px">Take <m>f(x) = \frac{x^2 − 4}{x − 2}</m>. At <m>x = 2</m> it is <m>0 ÷ 0</m>: nothing there. But the neighbours of 2 work fine:</p>
+ <table class="tbl tblx"><tr><th>left <i>x</i></th><th><i>f(x)</i></th><th>right <i>x</i></th><th><i>f(x)</i></th></tr>
+  <tr><td>1.9</td><td>3.9</td><td>2.1</td><td>4.1</td></tr>
+  <tr><td>1.99</td><td>3.99</td><td>2.01</td><td>4.01</td></tr>
+  <tr><td>1.999</td><td>3.999</td><td>2.001</td><td>4.001</td></tr></table>
+ <p style="font-size:15px">Both columns close in on 4, so <m>\lim_{x->2} f(x) = 4</m>. The point <m>x = 2</m> itself was never used.</p>
+ <svg class="fig" viewBox="0 0 360 100" id="numline"></svg>
+ <h2 class="sec">Why both sides?</h2>
+ <p style="font-size:15px">A limit is <b>one</b> number that all the neighbours head to. Let <m>g(x) = x + 1</m> below 2 and <m>x + 3</m> from 2 up. The left values head to 3, the right values to 5. There is no single target, so <b>there is no limit</b>, even though <m>g(2) = 5</m> exists.</p>
+ <div class="side tip"><b>Note</b><span>A table is strong evidence, not a proof. It only tries a few inputs.</span></div>
+</section>
+
+<!-- 13 graphs -->
+<section class="pg" data-t="02 Value, limit, or nothing" data-ep="2">
+ <h2 class="sec">On a graph: value or limit?</h2>
+ <svg class="fig" viewBox="0 0 360 130" id="three"></svg>
+ <div class="cap">Filled dot: a value. Open dot (ring): a missing point. In all three graphs the limit at 2 is 3.</div>
+ <div class="see"><b>See</b><div style="font-size:14.5px">
+  <div class="row"><b>A</b><small><m>f(2) = 3</m>, limit 3. Value and limit agree.</small></div>
+  <div class="row"><b>B</b><small><m>f(2) = 1</m>, limit 3. The value is somewhere else.</small></div>
+  <div class="row"><b>C</b><small><m>f(2)</m> does not exist, limit 3.</small></div>
+ </div></div>
+ <div class="cm"><div class="say j" data-mood="wow"><div>So to read a limit I slide my finger along the curve, and I ignore the dot at <m>x = a</m>.</div></div></div>
+ <h2 class="sec">Three ways to have no limit</h2>
+ <svg class="fig" viewBox="0 0 360 130" id="nolim"></svg>
+ <div class="see"><b>See</b><div style="font-size:14.5px">
+  <div class="row"><b>Jump</b><small>left and right head to different numbers.</small></div>
+  <div class="row"><b>Blow-up</b><small><m>\frac{1}{x^2}</m> near 0: 100, then 10000, and more. No number is the target. We write <m>→ ∞</m> (grows without end).</small></div>
+  <div class="row"><b>Swing</b><small><m>sin \frac{π}{x}</m> near 0 keeps swinging between −1 and 1.</small></div>
+ </div></div>
+</section>
+
+<!-- 14 examples 5-8 -->
+<section class="pg" data-t="02 Examples 5–8" data-ep="2">
+ <div class="ex"><h4><span>Example 5</span>Find <m>\lim_{x->2} (3x − 1)</m> with a table <em class="on">on-ramp</em></h4><div class="sol">
+  <b>Solution</b><table class="tbl tblx"><tr><th><i>x</i></th><td>1.9</td><td>1.99</td><td>2.01</td><td>2.1</td></tr><tr><th><i>f(x)</i></th><td>4.7</td><td>4.97</td><td>5.03</td><td>5.3</td></tr></table>
+  <span class="why">From the left the outputs climb to 5, from the right they come down to 5.</span>
+  <div class="ans"><m>5</m></div>
+ </div></div>
+ <div class="ex"><h4><span>Example 6</span>Find <m>\lim_{x->2} f(x)</m> and <m>f(2)</m> <em>standard</em></h4><div class="sol">
+  <svg class="fig" viewBox="0 0 360 150" id="ex6"></svg>
+  <b>Solution</b>Trace from the left: height 3. From the right: height 3.
+  <span class="why">The filled dot at height 1 is only the value. It is not where the neighbours head.</span>
+  <div class="ans">limit 3, <m>f(2) = 1</m></div>
+ </div></div>
+ <div class="ex"><h4><span>Example 7</span>Guess <m>\lim_{x->0} \frac{\sqrt{x + 1} − 1}{x}</m> <em>standard</em></h4><div class="sol">
+  <b>Solution</b>At 0 it is <m>0 ÷ 0</m>, so try neighbours.
+  <table class="tbl tblx"><tr><th><i>x</i></th><td>−0.01</td><td>0.01</td><td>0.1</td></tr><tr><th><i>f(x)</i></th><td>0.5013</td><td>0.4988</td><td>0.4881</td></tr></table>
+  <span class="why">Closer to 0 gives closer to 0.5. In episode 3 you will prove it with algebra.</span>
+  <div class="ans">about <m>0.5</m></div>
+ </div></div>
+ <div class="ex"><h4><span>Example 8</span>A table that lies: <m>\lim_{x->0} sin \frac{π}{x}</m> <em class="tr">trap</em></h4><div class="sol">
+  <b>Solution</b><table class="tbl tblx"><tr><th><i>x</i></th><td>1/2</td><td>1/3</td><td>1/4</td></tr><tr><th><i>f(x)</i></th><td>0</td><td>0</td><td>0</td></tr></table>
+  Looks like 0? Now try <m>x = \frac{2}{5}</m>: <m>sin \frac{5π}{2} = 1</m>. And <m>x = \frac{2}{9}</m> gives 1 again, <m>x = \frac{2}{7}</m> gives −1.
+  <span class="why">The outputs never settle, however close you get.</span>
+  <div class="ans">no limit</div>
+ </div></div>
+</section>
+
+<!-- 15 practice -->
+<section class="pg" data-t="02 Practice" data-ep="2">
+ <div class="prob"><div class="goalmini">You can read a table.</div>
+  <h4>Problem 3 &nbsp;Where is it heading? <span class="stars" data-ep="2"></span></h4>
+  <div class="parts">
+   <div class="part">(1) <m>\lim_{x->3} (2x + 1)</m> <button class="reveal" data-a="#x = 2.99# gives 6.98, #x = 3.01# gives 7.02. Limit 7.">Answer</button></div>
+   <div class="part">(2) <m>\lim_{x->1} (x^2 + 4)</m> <button class="reveal" data-a="#0.99# gives 4.9801, #1.01# gives 5.0201. Limit 5.">Answer</button></div>
+   <div class="part">(3) <m>\lim_{x->3} \frac{x^2 − 9}{x − 3}</m> <button class="reveal" data-a="#2.99# gives 5.99, #3.01# gives 6.01. Limit 6, though #f(3)# does not exist.">Answer</button></div>
+   <div class="part">(4) Left values: 7.9, 7.99. Right values: 8.1, 8.01. Limit? <button class="reveal" data-a="8, both sides.">Answer</button></div>
+   <div class="part">(5) Left values: 0.9, 0.99. Right values: 2.1, 2.01. Limit? <button class="reveal" data-a="None: one side heads to 1, the other to 2.">Answer</button></div>
+  </div>
+ </div>
+ <div class="prob"><div class="goalmini">You can read a graph.</div>
+  <h4>Problem 4 &nbsp;Use this graph of <m>f</m></h4>
+  <svg class="fig" viewBox="0 0 360 180" id="p4"></svg>
+  <div class="parts">
+   <div class="part">(1) <m>\lim_{x->1} f(x)</m> <button class="reveal" data-a="2: both pieces head to height 2.">Answer</button></div>
+   <div class="part">(2) <m>f(1)</m> <button class="reveal" data-a="4, the filled dot.">Answer</button></div>
+   <div class="part">(3) <m>\lim_{x->3} f(x)</m> <button class="reveal" data-a="No limit: the left heads to 4, the right to 1.">Answer</button></div>
+   <div class="part">(4) <m>f(3)</m> <button class="reveal" data-a="1, the filled dot on the right piece.">Answer</button></div>
+  </div>
+ </div>
+</section>
+
+<!-- 16 together, mistake -->
+<section class="pg" data-t="02 Together and mistakes" data-ep="2">
+ <div class="together">
+  <div class="tag">Together</div>
+  <p>Read <m>\lim_{x->4} \frac{x^2 − 16}{x − 4}</m> from nearby inputs. Tap a tile, then a box.</p>
+  <p style="margin-top:8px"><b>1</b> <m>x = 3.99</m> gives <span class="blank" data-k="7.99"></span></p>
+  <p><b>2</b> <m>x = 4.01</m> gives <span class="blank" data-k="8.01"></span></p>
+  <p><b>3</b> So the limit is <span class="blank" data-k="8"></span> and <m>f(4)</m> is <span class="blank" data-k="missing"></span></p>
+  <div class="picks"><button>8</button><button>0</button><button>8.01</button><button>7.99</button><button>missing</button></div>
+  <p class="done">The limit exists even where the function does not.</p>
+ </div>
+ <div class="cm">
+  <span class="nar">Homework time</span>
+  <div class="say j" data-mood="proud"><div>The limit is <m>f(a)</m>. Just plug in. Look: <m>f(2) = 1</m>, so the limit is 1.</div></div>
+  <div class="say d big" data-mood="facepalm"><div>On page 13, graph B: the curve heads to 3, and the dot sits at 1.</div></div>
+ </div>
+ <div class="warn"><h4>Common mistake: limit = value</h4>
+  <p class="no"><m>\lim_{x->a} f(x)</m> is always <m>f(a)</m></p>
+  <p class="yes">The limit is what the <b>neighbours</b> head to</p>
+  <p style="font-size:14.5px"><m>f(a)</m> may be different or missing. <b>Rule:</b> never let <m>x = a</m> decide a limit. (For smooth formulas the two agree; episode 3.)</p>
+ </div>
+ <div class="further"><div class="tag">Think further</div>
+  <p>The exact meaning, for <m>f(x) = 2x + 1</m> at <m>x = 3</m> (limit 7). Your friend says: “Stay within 0.1 of 7.” How close to 3 must <m>x</m> be?</p>
+  <div class="part"><button class="reveal" data-a="The gap is #|f(x) − 7| = 2|x − 3|#. For that to be under 0.1 you need #|x − 3| < 0.05#. For any tolerance, half of it works. That is how limits are proved.">Show idea</button></div>
+ </div>
+</section>
+
+<!-- 17 episode 3 -->
+<section class="pg" data-t="03 Limits by algebra" data-day="d13" data-ep="3">
+ <div class="strip"><div class="n">03</div><div><small>Episode 3 <span class="stars" data-ep="3"></span></small><h1>Limits by algebra</h1></div></div>
+ <a class="les" href="../lesson.html#d13"><b>Lesson</b>Day 13: factor, conjugate, simplify ›</a>
+ <div class="goal"><b>Learning<br>goal</b><div>Find limits exactly: plug in first, and when you get 0 ÷ 0, factor, use a conjugate or join fractions.</div></div>
+ <p class="lead">Tables are slow and can lie. Algebra gives the exact answer in a few lines. Every derivative starts as 0 ÷ 0, so you will use this all year.</p>
+ <div class="cm">
+  <span class="nar">A locked door</span>
+  <svg class="fig" viewBox="0 0 360 150" id="door"></svg>
+  <div class="say j" data-mood="sad"><div>I plugged in 3 and got <m>\frac{0}{0}</m>. So the answer is 0? Or 1?</div></div>
+  <div class="say d" data-mood="point"><div>Neither yet. <m>\frac{0}{0}</m> is a locked door: it says “work more”. Algebra is the key.</div></div>
+ </div>
+ <div class="think">
+  <div class="tag">Think first</div>
+  <div class="q"><b>1</b><div><m>\frac{x^2 − 9}{x − 3}</m> at <m>x = 3.1</m>? <button class="reveal" data-a="#0.61 ÷ 0.1 = 6.1#.">Answer</button></div></div>
+  <div class="q"><b>2</b><div>Factor the top. Which simpler formula gives the same numbers? <button class="reveal" data-a="#\frac{(x − 3)(x + 3)}{x − 3} = x + 3# for every #x ≠ 3#. At 3.1: 6.1.">Answer</button></div></div>
+ </div>
+</section>
+
+<!-- 18 the rule and why -->
+<section class="pg" data-t="03 Plug in first, then cancel" data-ep="3">
+ <div class="thm"><h4>Rule 1: plug in first</h4><div>
+  If <m>f</m> is built from polynomials, roots, sin and cos, and <m>x = a</m> gives a normal number (no 0 on a bottom, no root of a negative near <m>a</m>), then
+  <span class="m eq">\lim_{x->a} f(x) = f(a)</span>
+  <span style="font-size:14px;color:var(--dim)">A <b>polynomial</b> is a sum of powers such as <m>x^2 − 5x + 6</m>. Why: these graphs are unbroken, so the neighbours head to the point itself.</span>
+ </div></div>
+ <svg class="fig" viewBox="0 0 360 200" id="map"></svg>
+ <h2 class="sec">Why we may cancel</h2>
+ <p style="font-size:15px">In a limit <m>x</m> is never equal to <m>a</m>. So <m>x − a</m> is never 0, and dividing top and bottom by it is allowed. The two formulas agree everywhere except at <m>a</m>, and a limit does not look at <m>a</m>.</p>
+ <svg class="fig" viewBox="0 0 360 150" id="twin"></svg>
+ <div class="cap">Left: <m>\frac{x^2 − 9}{x − 3}</m>, a line with a hole. Right: <m>x + 3</m>. Both head to 6.</div>
+ <div class="box"><h4>Why the factor is always there</h4><div style="font-size:15px">If a polynomial gives 0 at <m>x = a</m>, then <m>x − a</m> is one of its factors (the <b>factor theorem</b>). A <b>factor</b> is a piece that is multiplied. So with <m>0 ÷ 0</m>, top and bottom <b>both</b> hold <m>x − a</m>.</div></div>
+</section>
+
+<!-- 19 conjugate -->
+<section class="pg" data-t="03 Roots and fractions" data-ep="3">
+ <h2 class="sec">Roots: use the conjugate</h2>
+ <div class="box"><h4>Definition: conjugate</h4><div>The <b>conjugate</b> of <m>\sqrt{x} − 2</m> is <m>\sqrt{x} + 2</m>: the same two terms with the middle sign flipped.
+  <span class="m eq">(a − b)(a + b) = a^2 − b^2</span></div></div>
+ <svg class="fig" viewBox="0 0 360 190" id="squares"></svg>
+ <p style="font-size:15px">Why it works: <m>(a − b)(a + b) = a^2 + ab − ab − b^2</m>. The middle parts cancel, so only squares are left. A square undoes a root: <m>(\sqrt{x})^2 = x</m>. Check at <m>x = 9</m>: <m>(3 − 2)(3 + 2) = 5 = 9 − 4</m>.</p>
+ <div class="side tip"><b>Fair play</b><span>Multiply the top <b>and</b> the bottom by the conjugate. That is multiplying by 1, so the value does not change.</span></div>
+ <h2 class="sec">Fractions inside: one bottom</h2>
+ <p style="font-size:15px">For <m>\frac{1/x − 1/2}{x − 2}</m>, first make the top one fraction: <m>\frac{2 − x}{2x}</m>. Note that <m>2 − x = −(x − 2)</m>. Now <m>x − 2</m> can cancel.</p>
+ <div class="board"><h4>Which key?</h4>
+  <small>❶ Polynomials: <b>factor</b>, cancel.</small><br>
+  <small>❷ A square root: multiply by the <b>conjugate</b>.</small><br>
+  <small>❸ Small fractions inside: <b>one common bottom</b>.</small><br>
+  <small>❹ A number ÷ 0 (top not 0): cancelling cannot help. No finite limit; check the two sides.</small>
+ </div>
+</section>
+
+<!-- 20 examples 9-13 -->
+<section class="pg" data-t="03 Examples 9–12" data-ep="3">
+ <div class="ex"><h4><span>Example 9</span><m>\lim_{x->1} \frac{x^2 − 3x + 2}{x − 1}</m> <em class="on">on-ramp</em></h4><div class="sol">
+  <b>Solution</b>Plug in: <m>\frac{0}{0}</m>. Two numbers that multiply to 2 and add to −3 are −1 and −2.
+  <div class="al"><span></span><span><m>\frac{(x − 1)(x − 2)}{x − 1} = x − 2</m></span><span>limit:</span><span><m>1 − 2 = −1</m></span></div>
+  <span class="why">Check at 1.01: <m>\frac{−0.0099}{0.01} = −0.99</m>.</span>
+  <div class="ans"><m>−1</m></div>
+ </div></div>
+ <div class="ex"><h4><span>Example 10</span><m>\lim_{x->1} \frac{\sqrt{x + 8} − 3}{x − 1}</m> <em>standard</em></h4><div class="sol">
+  <b>Solution</b>Plug in: <m>\frac{3 − 3}{0}</m>. Use the conjugate <m>\sqrt{x + 8} + 3</m>.
+  <div class="al"><span>top:</span><span><m>(x + 8) − 9 = x − 1</m></span><span></span><span><m>\frac{x − 1}{(x − 1)(\sqrt{x + 8} + 3)}</m></span><span>limit:</span><span><m>\frac{1}{3 + 3} = \frac{1}{6}</m></span></div>
+  <span class="why">Keep the bottom factored: the <m>x − 1</m> is waiting to cancel. At 1.01 the value is 0.1666.</span>
+  <div class="ans"><m>\frac{1}{6}</m></div>
+ </div></div>
+ <div class="ex"><h4><span>Example 11</span><m>\lim_{x->2} \frac{1/x − 1/2}{x − 2}</m> <em class="tr">trap</em></h4><div class="sol">
+  <b>Solution</b><div class="al"><span>top:</span><span><m>\frac{2 − x}{2x} = \frac{−(x − 2)}{2x}</m></span><span>divide:</span><span><m>\frac{−(x − 2)}{2x(x − 2)} = \frac{−1}{2x}</m></span></div>
+  <span class="why">The trap: <m>2 − x</m> is not <m>x − 2</m>. Keep the minus sign.</span>
+  <div class="ans"><m>−\frac{1}{4}</m></div>
+ </div></div>
+ <div class="ex"><h4><span>Example 12</span>Find <m>k</m> so that <m>\lim_{x->2} \frac{x^2 + kx − 6}{x − 2}</m> exists <em>Detailed</em></h4><div class="sol">
+  <b>Solution</b>The bottom goes to 0. For a finite limit the top must go to 0 too.
+  <div class="al"><span><m>4 + 2k − 6</m></span><span><m>= 0</m>, so <m>k = 1</m></span><span></span><span><m>\frac{(x − 2)(x + 3)}{x − 2} → 5</m></span></div>
+  <span class="why">If the top went to anything else, we would divide by almost 0 and the values would blow up.</span>
+  <div class="ans"><m>k = 1</m>, limit 5</div>
+ </div></div>
+</section>
+
+<!-- 21 sin x / x -->
+<section class="pg" data-t="03 Detailed: sin x ÷ x" data-ep="3">
+ <div class="cm thought">
+  <span class="nar">Detailed level</span>
+  <div class="say j" data-mood="think"><div><m>\frac{sin x}{x}</m> at 0 is <m>\frac{0}{0}</m>. I can't factor a sine!</div></div>
+  <div class="say d big" data-mood="proud"><div>Right. We trap it between two friends and squeeze.</div></div>
+ </div>
+ <div class="thm"><h4>A special limit (x in radians)</h4><div><span class="m eq">\lim_{x->0} \frac{sin x}{x} = 1</span></div></div>
+ <svg class="fig" viewBox="0 0 360 190" id="squeeze"></svg>
+ <div class="proof"><h4>Why (for a small angle x > 0)</h4>
+  <ol>
+   <li>Small triangle, pizza slice, big triangle: each one holds the one before.</li>
+   <li>Areas: <m>\frac{sin x}{2} &lt; \frac{x}{2} &lt; \frac{tan x}{2}</m>. (The slice is <m>\frac{x}{2π}</m> of the area <m>π</m>.)</li>
+   <li>So <m>sin x &lt; x &lt; tan x</m>. Divide by <m>sin x</m>, then flip: <m>cos x &lt; \frac{sin x}{x} &lt; 1</m>.</li>
+   <li>As <m>x → 0</m>, <m>cos x → 1</m>. The middle is squeezed to 1. Negative <m>x</m> gives the same ratio.</li>
+  </ol>
+  <div class="qed">Squeezed ■</div>
+ </div>
+ <div class="ex"><h4><span>Example 13</span><m>\lim_{x->0} \frac{sin 3x}{x}</m> <em>Detailed</em></h4><div class="sol">
+  <b>Solution</b><div class="al"><span><m>\frac{sin 3x}{x}</m></span><span><m>= 3 · \frac{sin 3x}{3x} → 3 · 1</m></span></div>
+  <span class="why">The inside of the sine and the bottom must match. <m>x = 0.01</m>: <m>sin 0.03 ÷ 0.01 = 2.9996</m>.</span>
+  <div class="ans"><m>3</m></div>
+ </div></div>
+</section>
+
+<!-- 22 practice -->
+<section class="pg" data-t="03 Practice" data-ep="3">
+ <div class="prob"><div class="goalmini">You can plug in and factor.</div>
+  <h4>Problem 5 &nbsp;Find the limit <span class="stars" data-ep="3"></span></h4>
+  <div class="parts">
+   <div class="part">(1) <m>\lim_{x->−1} \frac{x^2 + 3}{x − 1}</m> <button class="reveal" data-a="No 0 on the bottom: #\frac{4}{−2} = −2#.">Answer</button></div>
+   <div class="part">(2) <m>\lim_{x->2} \frac{x^2 − 4}{x − 2}</m> <button class="reveal" data-a="#x + 2 → 4#">Answer</button></div>
+   <div class="part">(3) <m>\lim_{x->3} \frac{x^2 − 5x + 6}{x − 3}</m> <button class="reveal" data-a="#\frac{(x − 2)(x − 3)}{x − 3} = x − 2 → 1#">Answer</button></div>
+   <div class="part">(4) <m>\lim_{x->0} \frac{x^2 + 4x}{x}</m> <button class="reveal" data-a="#x + 4 → 4#">Answer</button></div>
+   <div class="part">(5) <m>\lim_{x->2} \frac{x^3 − 8}{x − 2}</m> <button class="reveal" data-a="#x^3 − 8 = (x − 2)(x^2 + 2x + 4)#, so #4 + 4 + 4 = 12#.">Answer</button></div>
+  </div>
+ </div>
+ <div class="prob"><div class="goalmini">You can use the other keys.</div>
+  <h4>Problem 6 &nbsp;Roots, fractions, sine</h4>
+  <div class="parts">
+   <div class="part">(1) <m>\lim_{x->4} \frac{\sqrt{x} − 2}{x − 4}</m> <button class="reveal" data-a="#\frac{1}{\sqrt{x} + 2} → \frac{1}{4}#">Answer</button></div>
+   <div class="part">(2) <m>\lim_{x->0} \frac{\sqrt{x + 1} − 1}{x}</m> <button class="reveal" data-a="#\frac{1}{\sqrt{x + 1} + 1} → \frac{1}{2}#, as the table on page 14 said.">Answer</button></div>
+   <div class="part">(3) <m>\lim_{x->3} \frac{1/x − 1/3}{x − 3}</m> <button class="reveal" data-a="#\frac{−1}{3x} → −\frac{1}{9}#">Answer</button></div>
+   <div class="part">(4) <m>\lim_{x->0} \frac{sin 5x}{2x}</m> <button class="reveal" data-a="#\frac{5}{2} · \frac{sin 5x}{5x} → \frac{5}{2}#">Answer</button></div>
+  </div>
+ </div>
+</section>
+
+<!-- 23 together, mistake -->
+<section class="pg" data-t="03 Together and mistakes" data-ep="3">
+ <div class="together">
+  <div class="tag">Together</div>
+  <p>Find <m>\lim_{x->9} \frac{\sqrt{x} − 3}{x − 9}</m>. Tap a tile, then a box.</p>
+  <p style="margin-top:8px"><b>1</b> Plugging in gives <span class="blank" data-k="0/0"></span></p>
+  <p><b>2</b> The conjugate is <span class="blank" data-k="√x + 3"></span></p>
+  <p><b>3</b> The top becomes <span class="blank" data-k="x − 9"></span></p>
+  <p><b>4</b> Cancel and plug in: <span class="blank" data-k="1/6"></span></p>
+  <div class="picks"><button>√x − 3</button><button>x − 9</button><button>0/0</button><button>1/6</button><button>√x + 3</button><button>6</button></div>
+  <p class="done">1/(√9 + 3) = 1/6.</p>
+ </div>
+ <div class="cm">
+  <div class="say j" data-mood="happy"><div><m>\frac{0}{0}</m>. Zero over anything is zero. Limit 0!</div></div>
+  <div class="say d shout" data-mood="sad"><div><span class="sfx">Stop!</span> <m>\frac{x^2 − 9}{x − 3}</m> heads to 6. And <m>\frac{5x}{x}</m> heads to 5.</div></div>
+ </div>
+ <div class="warn"><h4>Common mistake: calling 0 ÷ 0 zero</h4>
+  <p class="no"><m>\frac{0}{0}</m> means the limit is 0 (or 1)</p>
+  <p class="yes"><m>\frac{0}{0}</m> means: simplify, then try again</p>
+  <p style="font-size:14.5px">It can end as any number, or no limit. <b>Rule:</b> 0 ÷ 0 is a question, not an answer.</p>
+ </div>
+ <div class="further"><div class="tag">Think further</div>
+  <p>What is <m>\lim_{x->0} \frac{sin x}{x}</m> if your calculator is in degrees? Try <m>x = 1</m>.</p>
+  <div class="part"><button class="reveal" data-a="#sin 1° ≈ 0.01745#, so the ratio heads to #\frac{π}{180} ≈ 0.01745#, not 1. The clean answer 1 needs radians. That is why calculus uses them.">Show idea</button></div>
+ </div>
+</section>
+
+<!-- 24 episode 4 -->
+<section class="pg" data-t="04 One side at a time" data-day="d14" data-ep="4">
+ <div class="strip"><div class="n">04</div><div><small>Episode 4 <span class="stars" data-ep="4"></span></small><h1>One side at a time</h1></div></div>
+ <a class="les" href="../lesson.html#d14"><b>Lesson</b>Day 14: one-sided limits and pieces ›</a>
+ <div class="goal"><b>Learning<br>goal</b><div>Find left and right limits, decide if the two-sided limit exists, and join the pieces of a function.</div></div>
+ <p class="lead">Prices, tax steps and computer “if” rules jump. To describe a jump you look from each side separately.</p>
+ <div class="cm">
+  <span class="nar">Parking lot: $3 for each started hour (made-up)</span>
+  <svg class="fig" viewBox="0 0 360 190" id="park"></svg>
+  <div class="say j" data-mood="wow"><div>At exactly 2 hours I pay $6. One second later, $9!</div></div>
+  <div class="say d" data-mood="point"><div>So near 2 hours there is no single price. Ask twice: what comes <b>before</b> 2, and what comes <b>after</b>?</div></div>
+ </div>
+ <div class="think">
+  <div class="tag">Think first</div>
+  <div class="q"><b>1</b><div>The price for 1.9, 1.99, 1.999 hours? <button class="reveal" data-a="$6 each time.">Answer</button></div></div>
+  <div class="q"><b>2</b><div>For 2.1, 2.01, 2.001 hours? <button class="reveal" data-a="$9 each time. The two sides head to different prices.">Answer</button></div></div>
+ </div>
+</section>
+
+<!-- 25 definitions -->
+<section class="pg" data-t="04 Left and right limits" data-ep="4">
+ <div class="box"><h4>Definition: one-sided limits</h4><div>
+  <b>Left-hand limit</b> <m>\lim_{x->a^{−}} f(x)</m>: where <m>f(x)</m> heads when <m>x</m> comes to <m>a</m> using only values <b>below</b> <m>a</m>.<br>
+  <b>Right-hand limit</b> <m>\lim_{x->a^{+}} f(x)</m>: the same, using only values <b>above</b> <m>a</m>.
+  <div style="font-size:14px;color:var(--dim)">The small − or + names the <b>side</b>. It is not the sign of <m>a</m> or of the answer.</div>
+ </div></div>
+ <svg class="fig" viewBox="0 0 360 200" id="sides"></svg>
+ <div class="cap">Here <m>f(x) = x + 2</m> for <m>x &lt; 3</m> and <m>10 − x</m> for <m>x ≥ 3</m>. Left limit 5, right limit 7, <m>f(3) = 7</m>.</div>
+ <h2 class="sec">Choosing the piece</h2>
+ <p style="font-size:15px">A <b>piecewise function</b> uses a different formula on different parts of the number line. For a one-sided limit, take the formula whose condition covers the side you come from.</p>
+ <div class="see"><b>See</b><div style="font-size:14.5px"><m>f(x) = 5 − x</m> if <m>x ≤ 4</m>, and <m>x − 1</m> if <m>x > 4</m>.
+  <div class="row"><m>\lim_{x->4^{−}}</m><small><m>5 − 4 = 1</m></small></div>
+  <div class="row"><m>\lim_{x->4^{+}}</m><small><m>4 − 1 = 3</m></small></div>
+  <div class="row"><m>f(4) = 1</m><small>the ≤ sign only chooses the value</small></div>
+ </div></div>
+</section>
+
+<!-- 26 theorem, abs -->
+<section class="pg" data-t="04 When does the limit exist?" data-ep="4">
+ <div class="thm"><h4>Theorem</h4><div>
+  <m>\lim_{x->a} f(x) = L</m> <b>exactly when</b>
+  <span class="m eq">\lim_{x->a^{−}} f(x) = L = \lim_{x->a^{+}} f(x)</span>
+ </div></div>
+ <p style="font-size:15px"><b>Why.</b> The inputs near <m>a</m> (but not <m>a</m>) are just the ones on the left plus the ones on the right. If all of them head to <m>L</m>, each side does. And if each side heads to <m>L</m>, all of them do. If the sides head to two different numbers, no single <m>L</m> can be close to both.</p>
+ <h2 class="sec">A classic: |x| ÷ x</h2>
+ <svg class="fig" viewBox="0 0 360 160" id="absg"></svg>
+ <p style="font-size:15px">The <b>absolute value</b> <m>|x|</m> is the distance from 0, never negative. It hides two rules: <m>|x| = x</m> if <m>x ≥ 0</m>, and <m>|x| = −x</m> if <m>x &lt; 0</m>. So</p>
+ <div class="al" style="font-size:15px"><span><m>x > 0</m>:</span><span><m>\frac{x}{x} = 1</m></span><span><m>x &lt; 0</m>:</span><span><m>\frac{−x}{x} = −1</m></span></div>
+ <p style="font-size:15px">Left −1, right 1: <b>no limit at 0</b>. Check: <m>x = −0.001</m> gives <m>\frac{0.001}{−0.001} = −1</m>.</p>
+ <div class="side tip"><b>Ends of a domain</b><span><m>\sqrt{x}</m> has no real values left of 0. We can only say <m>\lim_{x->0^{+}} \sqrt{x} = 0</m>.</span></div>
+</section>
+
+<!-- 27 examples 14-17 -->
+<section class="pg" data-t="04 Examples 14–17" data-ep="4">
+ <div class="ex"><h4><span>Example 14</span><m>f(x) = x + 1</m> if <m>x &lt; 2</m>, <m>6 − x</m> if <m>x ≥ 2</m>. Limit at 2? <em class="on">on-ramp</em></h4><div class="sol">
+  <b>Solution</b><div class="al"><span>left:</span><span><m>2 + 1 = 3</m></span><span>right:</span><span><m>6 − 2 = 4</m></span></div>
+  <span class="why"><m>f(2) = 4</m> agrees with the right side, but a value never decides.</span>
+  <div class="ans">no limit (<m>3 ≠ 4</m>)</div>
+ </div></div>
+ <div class="ex"><h4><span>Example 15</span>Find <m>k</m>: <m>2x + k</m> if <m>x &lt; 1</m>, <m>x^2 + 3</m> if <m>x ≥ 1</m> <em>standard</em></h4><div class="sol">
+  <svg class="fig" viewBox="0 0 360 160" id="joink"></svg>
+  <b>Solution</b>For a limit at 1 the sides must meet.
+  <div class="al"><span><m>2(1) + k</m></span><span><m>= 1^2 + 3</m></span><span><m>k</m></span><span><m>= 2</m></span></div>
+  <span class="why">Sliding <m>k</m> moves the left line up and down until the ends touch.</span>
+  <div class="ans"><m>k = 2</m></div>
+ </div></div>
+ <div class="ex"><h4><span>Example 16</span><m>\lim_{x->3} \frac{|x − 3|}{x − 3}</m> <em class="tr">trap</em></h4><div class="sol">
+  <b>Solution</b>Split where the inside is 0.
+  <div class="al"><span><m>x > 3</m>:</span><span><m>\frac{x − 3}{x − 3} = 1</m></span><span><m>x &lt; 3</m>:</span><span><m>\frac{−(x − 3)}{x − 3} = −1</m></span></div>
+  <span class="why">Do not just drop the bars. Left of 3 they flip the sign.</span>
+  <div class="ans">no limit</div>
+ </div></div>
+ <div class="ex"><h4><span>Example 17</span>Two joints: <m>x^2</m> if <m>x &lt; −1</m>, <m>ax + b</m> if <m>−1 ≤ x ≤ 2</m>, <m>x + 5</m> if <m>x > 2</m> <em>Detailed</em></h4><div class="sol">
+  <b>Solution</b>Make both limits exist.
+  <div class="al"><span>at −1:</span><span><m>1 = −a + b</m></span><span>at 2:</span><span><m>2a + b = 7</m></span><span>subtract:</span><span><m>3a = 6</m></span></div>
+  <span class="why">So <m>a = 2</m> and <m>b = 3</m>. Check: <m>−2 + 3 = 1</m> and <m>4 + 3 = 7</m>.</span>
+  <div class="ans"><m>a = 2</m>, <m>b = 3</m></div>
+ </div></div>
+</section>
+
+<!-- 28 practice -->
+<section class="pg" data-t="04 Practice" data-ep="4">
+ <div class="prob"><div class="goalmini">You can look from each side.</div>
+  <h4>Problem 7 &nbsp;<m>g(x) = x^2</m> if <m>x &lt; 2</m>, <m>3x − 1</m> if <m>x ≥ 2</m> <span class="stars" data-ep="4"></span></h4>
+  <div class="parts">
+   <div class="part">(1) Left limit at 2 <button class="reveal" data-a="#2^2 = 4#">Answer</button></div>
+   <div class="part">(2) Right limit at 2 <button class="reveal" data-a="#3 · 2 − 1 = 5#">Answer</button></div>
+   <div class="part">(3) <m>\lim_{x->2} g(x)</m> <button class="reveal" data-a="Does not exist: #4 ≠ 5#.">Answer</button></div>
+   <div class="part">(4) <m>g(2)</m> <button class="reveal" data-a="5, since #x ≥ 2# includes 2.">Answer</button></div>
+   <div class="part">(5) <m>\lim_{x->3} g(x)</m> <button class="reveal" data-a="Near 3 only #3x − 1# is used: 8.">Answer</button></div>
+  </div>
+ </div>
+ <div class="side"><b>Sign check</b><span>A number ÷ 0 (top not 0) blows up. The sign of the tiny bottom decides the direction. For <m>\frac{2}{x + 3}</m>: at <m>x = −2.99</m> the bottom is <m>0.01</m>, value <m>200</m>, so <m>\lim_{x->−3^{+}} = ∞</m>. At <m>−3.01</m> it is <m>−200</m>: <m>\lim_{x->−3^{−}} = −∞</m>. ∞ is not a number, so the limit does not exist.</span></div>
+ <div class="prob"><div class="goalmini">You can handle bars, joints and blow-ups.</div>
+  <h4>Problem 8 &nbsp;Harder</h4>
+  <div class="parts">
+   <div class="part">(1) <m>\lim_{x->−2^{+}} \frac{|x + 2|}{x + 2}</m> <button class="reveal" data-a="Right of #−2# the inside is positive: 1.">Answer</button></div>
+   <div class="part">(2) Find <m>k</m>: <m>kx</m> if <m>x &lt; 3</m>, <m>x + 9</m> if <m>x ≥ 3</m> <button class="reveal" data-a="#3k = 12#, so #k = 4#.">Answer</button></div>
+   <div class="part">(3) <m>\lim_{x->2^{+}} \frac{1}{x − 2}</m> <button class="reveal" data-a="At 2.01 it is 100, at 2.001 it is 1000: #→ ∞#.">Answer</button></div>
+   <div class="part">(4) <m>\lim_{x->2^{−}} \frac{1}{x − 2}</m> <button class="reveal" data-a="At 1.99 it is #−100#: #→ −∞#. The bottom is a tiny negative number.">Answer</button></div>
+  </div>
+ </div>
+</section>
+
+<!-- 29 together, mistake -->
+<section class="pg" data-t="04 Together and mistakes" data-ep="4">
+ <div class="together">
+  <div class="tag">Together</div>
+  <p>Find <m>k</m>: <m>x + k</m> if <m>x &lt; 4</m>, and <m>2x − 1</m> if <m>x ≥ 4</m>. Tap a tile, then a box.</p>
+  <p style="margin-top:8px"><b>1</b> Left limit at 4: <span class="blank" data-k="4 + k"></span></p>
+  <p><b>2</b> Right limit at 4: <span class="blank" data-k="7"></span></p>
+  <p><b>3</b> They must be equal, so <m>k =</m> <span class="blank" data-k="3"></span></p>
+  <div class="picks"><button>4k</button><button>7</button><button>3</button><button>8</button><button>4 + k</button><button>11</button></div>
+  <p class="done">4 + 3 = 7 = 2 · 4 − 1. The pieces join.</p>
+ </div>
+ <div class="cm">
+  <span class="nar">Jun splits the difference</span>
+  <div class="say j" data-mood="happy"><div>Left 3, right 4. So the limit is 3.5. Fair to both!</div></div>
+  <div class="say d big" data-mood="facepalm"><div>Limits are not negotiations. Do any values come near 3.5? None.</div></div>
+ </div>
+ <div class="warn"><h4>Common mistake: averaging the sides</h4>
+  <p class="no">left 3, right 4 → limit 3.5</p>
+  <p class="yes">left 3, right 4 → no limit</p>
+  <p style="font-size:14.5px"><b>Rule:</b> the two sides must be the <b>same</b> number. Never average them.</p>
+ </div>
+ <div class="further"><div class="tag">Think further</div>
+  <p>Look at <m>\frac{x^2 − 1}{|x − 1|}</m> at <m>x = 1</m>. It is <m>0 ÷ 0</m>. What happens on each side?</p>
+  <div class="part"><button class="reveal" data-a="Right: #\frac{(x − 1)(x + 1)}{x − 1} = x + 1 → 2#. Left: the bars give #−(x − 1)#, so #−(x + 1) → −2#. No limit. Factoring and one-sided thinking work together.">Show idea</button></div>
+ </div>
+</section>
+
+<!-- 30 explore -->
+<section class="pg explore" data-t="Explore: the falling phone">
+ <div class="strip"><div class="n">✦</div><div><small>Explore &amp; connect · Physics</small><h1>Speed at one instant</h1></div></div>
+ <div class="cm">
+  <span class="nar">Oops!</span>
+  <svg class="fig" viewBox="0 0 360 200" id="drop"></svg>
+  <div class="say j" data-mood="wow"><div>My phone! It falls <m>5t^2</m> metres in <m>t</m> seconds. How fast is it at <m>t = 2</m>?</div></div>
+  <div class="say d" data-mood="point"><div>(Air is ignored.) At 2 s it has fallen 20 m. Take the average speed from 2 to a nearby time <m>t</m>.</div></div>
+ </div>
+ <div class="board"><h4>Average speed</h4>
+  <span class="m eq">v = \frac{5t^2 − 20}{t − 2}</span>
+  <small>(metres fallen) ÷ (seconds passed). At <m>t = 2</m> it is <m>0 ÷ 0</m>. Time for Episode 3!</small>
+ </div>
+ <table class="tbl tblx"><tr><th><i>t</i></th><td>1.99</td><td>2.01</td><td>2.1</td><td>3</td></tr><tr><th><i>v</i> (m/s)</th><td>19.95</td><td>20.05</td><td>20.5</td><td>25</td></tr></table>
+ <div class="cm">
+  <div class="al" style="font-size:15px"><span><m>v</m></span><span><m>= \frac{5(t − 2)(t + 2)}{t − 2} = 5(t + 2)</m></span><span><m>\lim_{t->2} v</m></span><span><m>= 5 · 4 = 20</m></span></div>
+  <div class="say j" data-mood="proud"><div>20 metres per second at exactly 2 s. No time passed, and still I have a speed!</div></div>
+  <div class="say d" data-mood="proud"><div>That limit has a famous name: the <b>derivative</b>. You meet it in Chapter 4.</div></div>
+ </div>
+ <div class="further"><div class="tag">Explore</div><p>Find the speed at <m>t = 3</m> the same way.</p>
+ <div class="part"><button class="reveal" data-a="#\frac{5t^2 − 45}{t − 3} = 5(t + 3) → 30# m/s.">Show idea</button></div></div>
+</section>
+
+<!-- 31 tech tool -->
+<section class="pg tool" data-t="Tech tool: creep closer">
+ <div class="strip"><div class="n">⚙</div><div><small>Tech tool</small><h1>Creep closer</h1></div></div>
+ <p style="font-size:15px">Pick a graph. Then slide the gap smaller. The green dot comes from the left, the yellow dot from the right.</p>
+ <svg class="fig" viewBox="0 0 360 220" id="tool"></svg>
+ <label>graph <span id="w3gv"></span></label><input type="range" id="w3g" min="1" max="3" step="1" value="1">
+ <label>gap <span id="w3dv"></span></label><input type="range" id="w3d" min="0" max="30" step="1" value="0">
+ <div class="read">
+  <div>left input<b id="w3x1"></b></div>
+  <div>right input<b id="w3x2"></b></div>
+  <div>left output<b id="w3y1"></b></div>
+  <div>right output<b id="w3y2"></b></div>
+ </div>
+ <div class="cm"><div class="say j" data-mood="think"><div>Graph 1 closes in on 4. Graph 2 keeps a gap of 2. Graph 3 goes to 1, even with a hole.</div></div>
+ <div class="say d" data-mood="proud"><div>So: limit 4, no limit, limit 1. The dots never stand on the target input.</div></div></div>
+</section>
+
+<!-- 32 review summary -->
+<section class="pg review" data-t="Review: summary" data-day="d15">
+ <div class="strip"><div class="n">✔</div><div><small>Chapter 3 · Limits</small><h1>Review</h1></div></div>
+ <a class="les" href="../lesson.html#d15"><b>Lesson</b>Day 15: weekly test ›</a>
+ <div class="board"><h4>Delta's summary</h4>
+  <small>❶ Unit circle: <m>(cos θ, sin θ)</m>, and <m>180° = π</m>.</small><br>
+  <small>❷ <m>cos^2 θ + sin^2 θ = 1</m>. arcsin answers in <m>[−\frac{π}{2}, \frac{π}{2}]</m>.</small><br>
+  <small>❸ A limit is where the neighbours head, not the value.</small><br>
+  <small>❹ <m>0 ÷ 0</m>: factor, conjugate, or one bottom.</small><br>
+  <small>❺ <m>\lim_{x->0} \frac{sin x}{x} = 1</m> (radians).</small><br>
+  <small>❻ A limit exists only if left = right.</small>
+ </div>
+ <div class="sum"><h4>Day by day: the trap to dodge</h4>
+  <p style="font-size:14.5px"><b>11</b> <span class="hl">cos is across, sin is up</span>; arcsin(sin x) may not give x back.</p>
+  <p style="font-size:14.5px"><b>12</b> <span class="hl">limit is not value</span>; a table can lie.</p>
+  <p style="font-size:14.5px"><b>13</b> <span class="hl">0 ÷ 0 is a question</span>; multiply top and bottom alike.</p>
+  <p style="font-size:14.5px"><b>14</b> <span class="hl">never average</span> the two sides; split absolute values.</p>
+ </div>
+ <svg class="fig" viewBox="0 0 360 120" id="sumMap"></svg>
+ <div class="cm"><div class="say d" data-mood="point"><div>10 Basic, 10 Standard, then the <b>Boss</b>. Write answers on paper first, then tap.</div></div></div>
+</section>
+
+<!-- 33 basic -->
+<section class="pg review" data-t="Review: Basic 01–10">
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>01 &nbsp;Change <m>135°</m> to radians.</h4>
+  <div class="mc">
+   <button data-w="You divided by 90: #135 × \frac{π}{90} = \frac{3π}{2}#, which is 270°. A half turn is 180°, so use #\frac{π}{180}#. Rule: multiply degrees by π/180.">3π/2</button>
+   <button data-r="#135 × \frac{π}{180} = \frac{3π}{4}#: three quarters of a half turn.">3π/4</button>
+   <button data-w="#\frac{4π}{3}# is #240°#: you flipped the fraction. 135 is less than 180, so the angle is less than π: #\frac{135}{180} = \frac{3}{4}#. Rule: multiply degrees by π/180.">4π/3</button>
+  </div>
+ </div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>02 &nbsp;Find <m>cos \frac{2π}{3}</m> and <m>sin \frac{2π}{3}</m>.</h4>
+  <div class="part"><button class="reveal" data-a="120°, quadrant II, mirror of 60°: #cos = −\frac{1}{2}#, #sin = \frac{\sqrt{3}}{2}#.">Show solution</button></div>
+ </div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>03 &nbsp;Find <m>arcsin \frac{1}{2}</m>.</h4>
+  <div class="mc">
+   <button data-r="#sin \frac{π}{6} = \frac{1}{2}#, and #\frac{π}{6}# is inside #[−\frac{π}{2}, \frac{π}{2}]#.">π/6</button>
+   <button data-w="#\frac{π}{3}# has sine #\frac{\sqrt{3}}{2} ≈ 0.87#; its cosine is 1/2. You read the across number. Rule: arcsin asks for the angle with that height.">π/3</button>
+   <button data-w="#sin \frac{5π}{6} = \frac{1}{2}# is true, but #\frac{5π}{6} ≈ 2.6# is bigger than #\frac{π}{2} ≈ 1.6#. Rule: arcsin answers only from −π/2 to π/2.">5π/6</button>
+  </div>
+ </div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>04 &nbsp;Use a table for <m>\lim_{x->2} (4x + 1)</m>.</h4>
+  <div class="part"><button class="reveal" data-a="#1.99# gives 8.96, #2.01# gives 9.04. The limit is 9.">Show solution</button></div>
+ </div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>05 &nbsp;Find <m>\lim_{x->2} f(x)</m>.</h4>
+  <svg class="fig" viewBox="0 0 360 140" id="rev5"></svg>
+  <div class="cap">The graph of <m>f</m>.</div>
+  <div class="mc">
+   <button data-w="1 is #f(2)#, the filled dot. Near 2 the curve has heights like 2.95 and 3.05. Rule: a limit follows the neighbours, not the value.">1</button>
+   <button data-w="2 is the input you approach, not the output. At #x = 1.9# the height is 2.9, heading to 3. Rule: the limit is a height, read on the y-axis.">2</button>
+   <button data-r="From both sides the curve heads to height 3. The dot at 1 does not count.">3</button>
+  </div>
+ </div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>06 &nbsp;<m>\lim_{x->5} \frac{x^2 − 25}{x − 5}</m></h4>
+  <div class="mc">
+   <button data-w="You read #0 ÷ 0# as 0. At #x = 5.01# the value is #0.1001 ÷ 0.01 = 10.01#. Rule: 0 ÷ 0 means simplify first.">0</button>
+   <button data-r="#\frac{(x − 5)(x + 5)}{x − 5} = x + 5 → 10#.">10</button>
+   <button data-w="5 is where #x# goes, not the output. After cancelling you have #x + 5#, and #5 + 5 = 10#. Rule: put the point into the simplified formula.">5</button>
+  </div>
+ </div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>07 &nbsp;<m>\lim_{x->1} \frac{x^2 + 1}{x + 2}</m></h4>
+  <div class="part"><button class="reveal" data-a="No 0 on the bottom, so plug in: #\frac{2}{3}#.">Show solution</button></div>
+ </div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>08 &nbsp;<m>f = x + 1</m> if <m>x &lt; 2</m>, <m>7 − x</m> if <m>x ≥ 2</m>. <m>\lim_{x->2} f(x)</m>?</h4>
+  <div class="mc">
+   <button data-w="5 is only the right side, #7 − 2#. The left side gives #2 + 1 = 3#: at 1.99 the value is 2.99. Rule: both sides must reach the same number.">5</button>
+   <button data-w="4 is the average of 3 and 5. No value of #f# near 2 is close to 4: at 1.99 it is 2.99, at 2.01 it is 4.99. Rule: never average the sides.">4</button>
+   <button data-r="Left #2 + 1 = 3#, right #7 − 2 = 5#. They differ.">no limit</button>
+  </div>
+ </div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>09 &nbsp;Find both one-sided limits of <m>\frac{|x|}{x}</m> at 0.</h4>
+  <div class="part"><button class="reveal" data-a="Left: #\frac{−x}{x} = −1#. Right: #\frac{x}{x} = 1#. So the two-sided limit does not exist.">Show solution</button></div>
+ </div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>10 &nbsp;Find <m>arccos 0</m> and <m>arctan(−1)</m>.</h4>
+  <div class="part"><button class="reveal" data-a="#arccos 0 = \frac{π}{2}# (top of the circle). #arctan(−1) = −\frac{π}{4}# (up equals minus across, turning clockwise).">Show solution</button></div>
+ </div>
+</section>
+
+<!-- 34 standard 11-15 -->
+<section class="pg review" data-t="Review: Standard 11–15">
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>11 &nbsp;Find <m>cos(arcsin \frac{5}{13})</m>.</h4>
+  <div class="mc">
+   <button data-w="That is the sine again: #sin θ = \frac{5}{13}#. Cosine is the other side: #(\frac{5}{13})^2 + (\frac{12}{13})^2 = 1#. Rule: use sin² + cos² = 1.">5/13</button>
+   <button data-r="#cos^2 θ = 1 − \frac{25}{169} = \frac{144}{169}#, and cos is positive here: #\frac{12}{13}#.">12/13</button>
+   <button data-w="You did #1 − \frac{5}{13} = \frac{8}{13}# without squares. Check: #(\frac{5}{13})^2 + (\frac{8}{13})^2 = \frac{89}{169}#, not 1. Rule: the squares add to 1, then take the root.">8/13</button>
+  </div>
+ </div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>12 &nbsp;Find <m>arcsin(sin \frac{3π}{4})</m>.</h4>
+  <div class="part"><button class="reveal" data-a="#sin \frac{3π}{4} = \frac{\sqrt{2}}{2}#. The angle in #[−\frac{π}{2}, \frac{π}{2}]# with that sine is #\frac{π}{4}#.">Show solution</button></div>
+ </div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>13 &nbsp;<m>\lim_{x->0} \frac{\sqrt{x + 9} − 3}{x}</m></h4>
+  <div class="mc">
+   <button data-w="You read #0 ÷ 0# as 0. At #x = 0.01#: #(\sqrt{9.01} − 3) ÷ 0.01 ≈ 0.167#. Rule: multiply by the conjugate and cancel x.">0</button>
+   <button data-w="You got #\frac{1}{\sqrt{9}}#, forgetting the #+ 3# in the conjugate. The bottom is #\sqrt{x + 9} + 3 → 6#. Rule: the whole conjugate stays on the bottom.">1/3</button>
+   <button data-r="#\frac{x}{x(\sqrt{x + 9} + 3)} → \frac{1}{6}#.">1/6</button>
+  </div>
+ </div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>14 &nbsp;<m>\lim_{x->3} \frac{x^2 − x − 6}{x − 3}</m></h4>
+  <div class="part"><button class="reveal" data-a="#\frac{(x − 3)(x + 2)}{x − 3} = x + 2 → 5#.">Show solution</button></div>
+ </div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>15 &nbsp;<m>\lim_{x->0} \frac{sin 4x}{x}</m></h4>
+  <div class="mc">
+   <button data-w="The special limit needs matching parts. At #x = 0.01#: #sin 0.04 ÷ 0.01 ≈ 4.0#, not 1. Rule: write 4 · (sin 4x)/(4x).">1</button>
+   <button data-r="#4 · \frac{sin 4x}{4x} → 4 · 1 = 4#.">4</button>
+   <button data-w="You flipped the 4. At #x = 0.01# the value is about 4, not 0.25: the sine of #4x# grows 4 times as fast. Rule: multiply top and bottom by 4.">1/4</button>
+  </div>
+ </div>
+</section>
+
+<!-- 35 standard 16-20 -->
+<section class="pg review" data-t="Review: Standard 16–20">
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>16 &nbsp;Find <m>k</m> so the limit at 3 exists: <m>x^2 + k</m> if <m>x &lt; 3</m>, <m>4x</m> if <m>x ≥ 3</m>.</h4>
+  <div class="mc">
+   <button data-w="You set #k = 4 · 3 = 12#, forgetting the #3^2#. Then the left side is #9 + 12 = 21#, not 12. Rule: put 3 into both pieces and set them equal.">12</button>
+   <button data-r="#9 + k = 12#, so #k = 3#.">3</button>
+   <button data-w="Sign slip: #k = 9 − 12 = −3#. Then the left side is #9 − 3 = 6#, but the right side is 12. Rule: solve 9 + k = 12 and check both sides.">−3</button>
+  </div>
+ </div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>17 &nbsp;<m>\lim_{x->5} \frac{1/x − 1/5}{x − 5}</m></h4>
+  <div class="part"><button class="reveal" data-a="Top #= \frac{5 − x}{5x}#. Divide by #x − 5#: #\frac{−1}{5x} → −\frac{1}{25}#.">Show solution</button></div>
+ </div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>18 &nbsp;From the graph: left limit, right limit and value at 1.</h4>
+  <svg class="fig" viewBox="0 0 360 160" id="rev18"></svg>
+  <div class="part"><button class="reveal" data-a="Left 2, right 4, #f(1) = 4#. The two-sided limit does not exist.">Show solution</button></div>
+ </div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>19 &nbsp;<m>\lim_{x->1} \frac{x^3 − 1}{x − 1}</m></h4>
+  <div class="mc">
+   <button data-w="You used #x^3 − 1 = (x − 1)(x^2 + 1)#, giving 2. At #x = 2# that is 5, but #2^3 − 1 = 7#. Rule: a³ − b³ = (a − b)(a² + ab + b²).">2</button>
+   <button data-w="You read #0 ÷ 0# as 0. At #x = 1.01#: #0.030301 ÷ 0.01 ≈ 3.03#. Rule: factor x − 1 out of the top, then cancel.">0</button>
+   <button data-r="#x^2 + x + 1 → 3#.">3</button>
+  </div>
+ </div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>20 &nbsp;Solve <m>sin θ = \frac{1}{2}</m> for <m>0 ≤ θ &lt; 2π</m>.</h4>
+  <div class="part"><button class="reveal" data-a="#θ = \frac{π}{6}# and #θ = π − \frac{π}{6} = \frac{5π}{6}#. Same height on the left and right.">Show solution</button></div>
+ </div>
+ <div class="cm"><div class="say j" data-mood="proud"><div>Twenty done. I hear something growling on the next page…</div></div></div>
+</section>
+
+<!-- 36 boss -->
+<section class="pg review boss" data-t="Boss battle and chapter clear">
+ <div class="strip"><div class="n">☠</div><div><small>Challenge 21–25</small><h1>Boss battle!</h1></div></div>
+ <div class="cm">
+  <svg class="fig" viewBox="0 0 360 150" id="bossArt"></svg>
+  <div class="hp">BOSS HP <i></i></div>
+  <div class="say d" data-mood="point"><div>Zero-Zero, the two-headed hole! Each problem takes off one fifth of its HP.</div></div>
+ </div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>21 &nbsp;<m>\lim_{x->2} \frac{x^2 + ax + b}{x − 2} = 7</m>. Find <m>a, b</m>.</h4>
+  <div class="mc">
+   <button data-w="Here the top is #(x − 2)(x + 7)#, so the limit is #2 + 7 = 9#, not 7. You used 7 as the other factor number. Rule: the other factor at x = 2 must equal 7.">a = 5, b = −14</button>
+   <button data-r="Top #= (x − 2)(x + 5)#, since #2 + 5 = 7#. So #a = 3#, #b = −10#.">a = 3, b = −10</button>
+   <button data-w="Then the top at 2 is #4 + 14 + 0 = 18#, not 0, so the values blow up near 2. Rule: when the bottom goes to 0, the top must go to 0 too.">a = 7, b = 0</button>
+  </div>
+ </div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>22 &nbsp;Find both one-sided limits of <m>\frac{x^2 − 4}{|x − 2|}</m> at 2.</h4>
+  <div class="part"><button class="reveal" data-a="Right: #x + 2 → 4#. Left: #|x − 2| = −(x − 2)#, so #−(x + 2) → −4#. No two-sided limit.">Show solution</button></div>
+ </div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>23 &nbsp;Make all limits exist: <m>2x</m> if <m>x &lt; 1</m>, <m>ax + b</m> if <m>1 ≤ x ≤ 3</m>, <m>x^2</m> if <m>x > 3</m>.</h4>
+  <div class="part"><button class="reveal" data-a="#a + b = 2# and #3a + b = 9#. Subtract: #2a = 7#, so #a = 3.5# and #b = −1.5#. Check: #3 · 3.5 − 1.5 = 9#.">Show solution</button></div>
+ </div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>24 &nbsp;<m>\lim_{x->0} \frac{1 − cos^2 x}{x^2}</m></h4>
+  <div class="mc">
+   <button data-w="You read #0 ÷ 0# as 0. At #x = 0.01# the value is about 0.99997. Rule: change 1 − cos² x into sin² x first.">0</button>
+   <button data-w="You added the two limits, #1 + 1#. The expression is #\frac{sin x}{x} × \frac{sin x}{x}#, so #1 × 1 = 1#. Rule: factors multiply.">2</button>
+   <button data-r="#1 − cos^2 x = sin^2 x#, so it is #\frac{sin x}{x} · \frac{sin x}{x} → 1 · 1 = 1#.">1</button>
+  </div>
+ </div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>25 &nbsp;<m>g(x) = x + 1</m>. <m>f(u) = u − 1</m> if <m>u ≠ 2</m>, and <m>f(2) = 5</m>. Find <m>\lim_{x->1} f(g(x))</m>.</h4>
+  <div class="part"><button class="reveal" data-a="Inside: #g(x) → 2# but #g(x) ≠ 2# near 1. So #f# uses #u − 1 → 1#. The answer is 1, not #f(2) = 5#.">Show solution</button></div>
+ </div>
+ <div class="cm clear">
+  <span class="sfx">Chapter clear!</span>
+  <svg class="fig" viewBox="0 0 360 122" id="clearArt"></svg>
+  <p style="font-weight:700">Stars this chapter: <span class="startotal">0</span></p>
+  <div class="say j" data-mood="proud"><div>Look at the neighbours, from both sides. And 0 ÷ 0 means: keep going!</div></div>
+  <div class="say d" data-mood="laugh"><div>Next, Chapter 4: limits far away, unbroken graphs, and the derivative.</div></div>
+ </div>
+</section>
+
+</div>
+
+<nav id="bar"><button id="prev">‹</button><button id="cbtn">Contents</button><span id="pno"></span><button class="nx" id="next">Next ›</button></nav>
+<div id="toc"><div><h3>Contents</h3><div id="tocl"></div></div></div>
+<script src="book.js"></script>
+<script src="toon.js"></script>
+<script>
+/* pictures of chapter 3; helpers start with w3_ */
+/* axes without a curve, same mapping as plot(); w = [left px, width] for side-by-side panels */
+function w3_axes(H,x0,x1,y0,y1,w=[0,360]){const X=x=>w[0]+14+(x-x0)/(x1-x0)*(w[1]-28),Y=y=>H-16-(y-y0)/(y1-y0)*(H-32);
+ return {X,Y,svg:`<rect x="${w[0]}" width="${w[1]}" height="${H}" rx="12" fill="#f4f6f9"/><path d="M${w[0]+8} ${Y(0)}H${w[0]+w[1]-8}M${X(0)} 10V${H-10}" stroke="#9aa3b2" stroke-width="1.2" fill="none"/>`}}
+const w3_curve=(p,f,a,b,c='#2f7de1')=>{let d='';for(let k=0;k<=80;k++){const x=a+(b-a)*k/80;d+=(k?'L':'M')+p.X(x).toFixed(1)+' '+p.Y(f(x)).toFixed(1)}return `<path d="${d}" fill="none" stroke="${c}" stroke-width="3"/>`};
+const w3_open=(p,x,y)=>`<circle cx="${p.X(x)}" cy="${p.Y(y)}" r="5" fill="#fff" stroke="#2f7de1" stroke-width="2.5"/>`;
+const w3_full=(p,x,y)=>plotDot(p,x,y,'#2f7de1');
+const w3_t=(x,y,t,c=INK,s=12,a='middle')=>label(x,y,t,{c,s,a});
+/* circle point: centre (cx,cy), radius r, angle in degrees */
+const w3_pt=(cx,cy,r,d)=>[+(cx+r*Math.cos(d*Math.PI/180)).toFixed(1),+(cy-r*Math.sin(d*Math.PI/180)).toFixed(1)];
+
+/* cover: a road to a sign with a missing tile */
+S('coverArt',`<path d="M0 180L150 96H210L360 180Z" fill="#5b6576"/><path d="M180 100V180" stroke="#ffe48a" stroke-width="4" stroke-dasharray="8 8"/>
+<g stroke="#1d2433" stroke-width="2.5"><path d="M180 96V60" fill="none"/><rect x="132" y="24" width="96" height="40" rx="8" fill="#fff"/></g>${w3_t(180,50,'x → a',INK,20)}
+<circle cx="180" cy="100" r="8" fill="#fff" stroke="#ef5f6b" stroke-width="3"/>${toonAt('j','wow',30,88,1.1)}${toonAt('d','point',250,88,1.1)}${w3_t(70,40,'almost…',INK,15)}${w3_t(295,40,'almost!',INK,15)}`);
+
+/* ferris wheel */
+{const cx=116,cy=96,r=72;let s=bg(200,'#e8f1fd')+`<path d="M${cx} ${cy}L74 190M${cx} ${cy}L158 190M0 190H360" stroke="#1d2433" stroke-width="3"/><circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#1d2433" stroke-width="3"/>`;
+ for(let k=0;k<8;k++){const [x,y]=w3_pt(cx,cy,r,k*45);s+=stroke(`M${cx} ${cy}L${x} ${y}`,'#9aa3b2',1.5)+`<rect x="${x-8}" y="${y-6}" width="16" height="14" rx="4" fill="${k===1?'#ef5f6b':'#ffc93c'}" stroke="#1d2433" stroke-width="1.5"/>`}
+ const [a,b]=w3_pt(cx,cy,r,45);s+=stroke(`M${cx} ${cy}H${cx+r}`,'#16a39a',2.5,'stroke-dasharray="4 4"')+`<path d="M${cx+30} ${cy}A30 30 0 0 0 ${w3_pt(cx,cy,30,45).join(' ')}" fill="none" stroke="#ef5f6b" stroke-width="2.5"/>`+w3_t(cx+40,cy-10,'θ','#ef5f6b',15)+w3_t(a+22,b-8,'you','#c9414c')+
+ stroke(`M250 190V96H214`,'#5b6576',1.5,'stroke-dasharray="4 3"')+w3_t(256,148,'centre 12 m',INK,12,'start')+w3_t(215,50,'radius 10 m',INK,12,'start')+stroke('M212 50L150 64','#5b6576',1.2)+toonAt('j','wow',284,30,.8);
+ S('ferris',s)}
+
+/* unit circle */
+{const cx=150,cy=125,r=100,[x,y]=w3_pt(cx,cy,r,30);
+ S('unit',bg(250)+`<path d="M24 ${cy}H290M${cx} 8V244" stroke="#9aa3b2" stroke-width="1.2"/><circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#1d2433" stroke-width="2.5"/>`+
+ stroke(`M${cx} ${cy}L${x} ${y}`,INK,2.5)+stroke(`M${cx} ${cy}H${x}`,'#16a39a',4)+stroke(`M${x} ${cy}V${y}`,'#ef5f6b',4)+`<path d="M${cx+32} ${cy}A32 32 0 0 0 ${w3_pt(cx,cy,32,30).join(' ')}" fill="none" stroke="#7a5cd6" stroke-width="2.5"/>`+
+ w3_t(cx+42,cy-6,'θ','#7a5cd6',15)+w3_t(cx+44,cy+18,'cos θ','#0e7c75',14)+w3_t(x+8,cy-20,'sin θ','#c9414c',14,'start')+w3_t(cx+36,cy-36,'1',INK,14)+`<circle cx="${x}" cy="${y}" r="5.5" fill="#ffc93c" stroke="#1d2433" stroke-width="1.5"/>`+w3_t(x+6,y-10,'(cos θ, sin θ)',INK,12,'start')+
+ w3_t(cx+r+4,cy+16,'(1, 0)',INK,11,'start')+w3_t(cx+6,cy-r-6,'(0, 1)',INK,11,'start')+w3_t(cx-r-4,cy+16,'(−1, 0)',INK,11,'end')+w3_t(cx+6,cy+r+14,'(0, −1)',INK,11,'start')+toonAt('d','point',284,170,.9))}
+
+/* radian: a slice with radius and arc equal */
+{const cx=100,cy=130,r=100,[x,y]=w3_pt(cx,cy,r,57.3);
+ S('radian',bg(180,'#fff7e0')+`<circle cx="${cx}" cy="${cy}" r="0"/><path d="M${cx} ${cy}H${cx+r}A${r} ${r} 0 0 0 ${x} ${y}Z" fill="#ffe0a3" stroke="#1d2433" stroke-width="2.5"/><path d="M${cx+r} ${cy}A${r} ${r} 0 0 0 ${x} ${y}" fill="none" stroke="#ef5f6b" stroke-width="6"/>`+
+ [[160,112],[178,92],[138,84]].map(([a,b])=>`<circle cx="${a}" cy="${b}" r="7" fill="#ef5f6b" stroke="#1d2433"/>`).join('')+
+ w3_t(150,148,'radius 1',INK,13)+w3_t(x-26,y+34,'radius 1',INK,13,'end')+w3_t(204,70,'arc 1','#c9414c',14,'start')+w3_t(cx+18,cy-8,'1 rad',INK,12,'start')+w3_t(300,40,'≈ 57.3°',INK,18)+w3_t(300,64,'curved side',"#5b6576")+w3_t(300,80,'= straight side','#5b6576')+toonAt('j','think',262,92,.9))}
+
+/* the two special triangles */
+S('tris',bg(170,'#f0ebff')+`<path d="M20 140H160L90 19Z" fill="#fff" stroke="#1d2433" stroke-width="2.5"/><path d="M90 19V140H160Z" fill="#cfeee9" stroke="#1d2433" stroke-width="2.5"/>`+
+ w3_t(125,157,'1/2','#0e7c75',13)+w3_t(95,112,'√3/2','#c9414c',13,'start')+w3_t(134,72,'1',INK,14)+w3_t(139,135,'60°',INK,11)+w3_t(101,56,'30°',INK,11)+
+ `<path d="M210 140H320V30Z" fill="#fdecee" stroke="#1d2433" stroke-width="2.5"/><path d="M308 140V128H320" fill="none" stroke="#1d2433" stroke-width="1.5"/>`+w3_t(265,157,'√2/2','#0e7c75',13)+w3_t(326,90,'√2/2','#c9414c',13,'start')+w3_t(252,78,'1',INK,14)+w3_t(238,135,'45°',INK,11)+w3_t(308,56,'45°',INK,11));
+
+/* signs by quadrant */
+{const cx=180,cy=100,r=72;let s=bg(200)+`<path d="M60 ${cy}H300M${cx} 10V190" stroke="#9aa3b2" stroke-width="1.5"/><circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#1d2433" stroke-width="2"/>`;
+ [30,150,210,330].forEach((d,k)=>{const [x,y]=w3_pt(cx,cy,r,d);s+=stroke(`M${cx} ${cy}L${x} ${y}`,['#ef5f6b','#7a5cd6','#2f7de1','#c48a00'][k],2.5)+`<circle cx="${x}" cy="${y}" r="5" fill="#ffc93c" stroke="#1d2433"/>`+w3_t(x+(x>cx?10:-10),y+4,d+'°',INK,12,x>cx?'start':'end')});
+ [[300,24,'I','cos +','sin +'],[60,24,'II','cos −','sin +'],[60,160,'III','cos −','sin −'],[300,160,'IV','cos +','sin −']].forEach(([x,y,n,a,b])=>s+=w3_t(x,y,n,'#7a5cd6',17)+w3_t(x,y+16,a,'#0e7c75',13)+w3_t(x,y+30,b,'#c9414c',13));
+ S('quad',s)}
+
+/* ranges of the inverse functions */
+{let s=bg(150);[['arcsin',-90,90,'−π/2 … π/2'],['arccos',0,180,'0 … π'],['arctan',-90,90,'ends left out']].forEach(([n,a,b,t],k)=>{const cx=62+k*118,cy=66,r=38,P=w3_pt(cx,cy,r,a),Q=w3_pt(cx,cy,r,b);
+ s+=`<circle cx="${cx}" cy="${cy}" r="${r}" fill="#fff" stroke="#cfd6e2" stroke-width="2"/><path d="M${P.join(' ')}A${r} ${r} 0 0 0 ${Q.join(' ')}" fill="none" stroke="#ef5f6b" stroke-width="6"/>`+stroke(`M${cx-r-6} ${cy}H${cx+r+6}M${cx} ${cy-r-6}V${cy+r+6}`,'#9aa3b2',1)+
+ [P,Q].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="4.5" fill="${k===2?'#fff':'#ef5f6b'}" stroke="#1d2433" stroke-width="1.5"/>`).join('')+w3_t(cx,128,n,INK,14)+w3_t(cx,143,t,'#5b6576',11)});S('ranges',s)}
+
+/* 3-4-5 triangle */
+S('t345',bg(150,'#fff')+`<path d="M90 120H250V0" fill="none"/><path d="M90 126H250V6Z" fill="#e3f6f4" stroke="#1d2433" stroke-width="2.5"/><path d="M238 126V114H250" fill="none" stroke="#1d2433" stroke-width="1.5"/>`+w3_t(170,143,'4 (across)','#0e7c75',13)+w3_t(258,72,'3 (up)','#c9414c',13,'start')+w3_t(158,58,'5',INK,15)+w3_t(122,121,'θ',INK,16));
+
+/* speedometer */
+S('speedo',bg(160,'#e8f1fd')+`<rect x="30" y="50" width="180" height="70" rx="16" fill="#ffc93c" stroke="#1d2433" stroke-width="2.5"/>${[44,86,128,170].map(x=>`<rect x="${x}" y="60" width="32" height="26" rx="4" fill="#fff" stroke="#1d2433" stroke-width="1.5"/>`).join('')}<g fill="#1d2433"><circle cx="70" cy="122" r="14"/><circle cx="172" cy="122" r="14"/></g>`+stroke('M4 137H220','#1d2433',2.5)+stroke('M6 70H22M4 88H20M8 106H22','#5b6576',2)+
+ `<circle cx="290" cy="86" r="54" fill="#fff" stroke="#1d2433" stroke-width="3"/>`+[0,1,2,3,4,5,6].map(k=>{const a=w3_pt(290,86,46,210-k*40),b=w3_pt(290,86,52,210-k*40);return stroke(`M${a.join(' ')}L${b.join(' ')}`,INK,2)}).join('')+stroke(`M290 86L${w3_pt(290,86,40,100).join(' ')}`,'#ef5f6b',4)+w3_t(290,116,'? m/s',INK,15));
+
+/* number line creeping to 2 */
+{let s=bg(100,'#fff')+stroke('M14 56H346',INK,2);const X=v=>180+(v-2)*1400;[[1.9,'1.9'],[1.95,''],[1.99,'1.99'],[2.01,'2.01'],[2.05,''],[2.1,'2.1']].forEach(([v,l],k)=>{const x=X(v),left=v<2;s+=`<circle cx="${x}" cy="56" r="6" fill="${left?'#16a39a':'#ffc93c'}" stroke="#1d2433" stroke-width="1.5"/>`;if(l)s+=w3_t(x+(l==='1.99'?-6:l==='2.01'?6:0),78,l)});
+ s+=`<circle cx="180" cy="56" r="7" fill="#fff" stroke="#ef5f6b" stroke-width="3"/>`+w3_t(180,92,'2: never used','#c9414c')+arrow(52,30,150,30,'#16a39a')+arrow(308,30,210,30,'#c48a00')+w3_t(101,20,'from the left','#0e7c75')+w3_t(259,20,'from the right','#c48a00');S('numline',s)}
+
+/* three graphs, same limit */
+{let s='';['A','B','C'].forEach((n,k)=>{const p=w3_axes(130,-.4,4,-.6,5,[k*122,116]);s+=p.svg+w3_curve(p,x=>x+1,.2,3.6)+(k===0?w3_full(p,2,3):w3_open(p,2,3))+(k===1?w3_full(p,2,1):'')+plotTicks(p,130,[[2,'2']],[[3,'3']])+w3_t(k*122+96,22,n,'#7a5cd6',17)});S('three',s)}
+
+/* jump, blow-up, swing */
+{const a=w3_axes(130,-.3,4,-.5,5,[0,116]),b=w3_axes(130,-2,2,-.6,9,[122,116]),c=w3_axes(130,-1,1,-1.7,1.7,[244,116]);
+ S('nolim',a.svg+w3_curve(a,x=>1.5,.2,2)+w3_curve(a,x=>3.5,2,3.8)+w3_open(a,2,1.5)+w3_full(a,2,3.5)+w3_t(58,18,'jump')+
+ b.svg+w3_curve(b,x=>1/x/x,-1.8,-.35)+w3_curve(b,x=>1/x/x,.35,1.8)+w3_t(154,18,'blow-up')+
+ c.svg+[[-1,-.06],[.06,1]].map(([u,v])=>{let d='';for(let k=0;k<=500;k++){const x=u+(v-u)*k/500;d+=(k?'L':'M')+c.X(x).toFixed(1)+' '+c.Y(Math.sin(Math.PI/x)).toFixed(1)}return `<path d="${d}" fill="none" stroke="#2f7de1" stroke-width="1.6"/>`}).join('')+w3_t(276,14,'swing'))}
+
+/* example 6 */
+{const p=w3_axes(150,-.5,4.5,-.5,5),f=x=>3-.5*(x-2)*(x-2);S('ex6',p.svg+w3_curve(p,f,.2,3.8)+w3_open(p,2,3)+w3_full(p,2,1)+plotTicks(p,150,[[2,'2']],[[1,'1'],[3,'3']])+w3_t(p.X(2),p.Y(3)-12,'heads here','#c9414c')+w3_t(p.X(2)+10,p.Y(1)+4,'f(2) = 1',INK,12,'start'))}
+
+/* problem 4 */
+{const p=w3_axes(180,-.5,5,-.6,5);S('p4',p.svg+w3_curve(p,x=>x+1,0,3)+w3_curve(p,x=>1+.5*(x-3),3,4.8)+w3_open(p,1,2)+w3_full(p,1,4)+w3_open(p,3,4)+w3_full(p,3,1)+plotTicks(p,180,[[1,'1'],[2,'2'],[3,'3'],[4,'4']],[[1,'1'],[2,'2'],[3,'3'],[4,'4']]))}
+
+/* locked door */
+S('door',bg(150,'#fff7e0')+`<rect x="140" y="14" width="86" height="124" rx="6" fill="#a8743f" stroke="#1d2433" stroke-width="3"/><rect x="152" y="26" width="62" height="34" rx="6" fill="#fff" stroke="#1d2433" stroke-width="2"/>`+w3_t(183,50,'0 / 0',INK,18)+`<circle cx="210" cy="94" r="6" fill="#ffc93c" stroke="#1d2433" stroke-width="2"/>`+stroke('M20 138H340',INK,2.5)+toonAt('j','confused',40,58,1)+toonAt('d','point',250,58,1)+
+ `<g transform="translate(270 24)"><circle r="12" fill="none" stroke="#c48a00" stroke-width="6"/><path d="M10 6L38 26M28 19l-6 8M35 24l-6 8" stroke="#c48a00" stroke-width="5" fill="none"/></g>`+w3_t(326,66,'algebra','#c48a00'));
+
+/* decision map */
+{const box=(x,y,w,t,c,h=30)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="9" fill="${c}" stroke="#1d2433" stroke-width="2"/>`+w3_t(x+w/2,y+h/2+4.5,t,INK,12.5);
+ S('map',bg(200)+box(120,8,120,'plug in x = a','#ffe48a')+arrow(130,40,70,74)+arrow(180,40,180,74)+arrow(230,40,292,74)+box(10,78,108,'a number','#e3f6f4')+box(126,78,108,'0 ÷ 0','#fdecee')+box(242,78,108,'number ÷ 0','#f0ebff')+
+ arrow(64,110,64,140)+arrow(180,110,180,140)+arrow(296,110,296,140)+box(10,144,108,'done!','#fff')+box(126,144,108,'simplify','#fff')+box(242,144,108,'check sides','#fff')+stroke('M126 160Q104 190 112 130Q116 100 134 92','#ef5f6b',2,'stroke-dasharray="4 3"')+w3_t(180,192,'then try again','#c9414c'))}
+
+/* twin graphs */
+{let s='';[0,1].forEach(k=>{const p=w3_axes(150,-.6,5,-1,9,[k*184,176]);s+=p.svg+w3_curve(p,x=>x+3,0,4.8)+(k?w3_full(p,3,6):w3_open(p,3,6))+plotTicks(p,150,[[3,'3']],[[3,'3'],[6,'6']])});S('twin',s)}
+
+/* difference of squares */
+S('squares',bg(190,'#f0ebff')+`<path d="M24 30H124V90H24Z" fill="#cfeee9" stroke="#1d2433" stroke-width="2.5"/><path d="M24 90H84V130H24Z" fill="#ffe48a" stroke="#1d2433" stroke-width="2.5"/><rect x="84" y="90" width="40" height="40" fill="#fff" stroke="#1d2433" stroke-width="2" stroke-dasharray="4 3"/>`+w3_t(104,115,'b²')+w3_t(74,22,'a')+w3_t(14,84,'a')+w3_t(104,146,'b')+w3_t(132,114,'b',INK,12,'start')+w3_t(74,176,'a² − b²','#0e7c75',14)+arrow(146,76,178,76)+
+ `<rect x="190" y="45" width="100" height="60" fill="#cfeee9" stroke="#1d2433" stroke-width="2.5"/><rect x="290" y="45" width="40" height="60" fill="#ffe48a" stroke="#1d2433" stroke-width="2.5"/>`+w3_t(260,36,'a + b')+w3_t(344,80,'a − b',INK,11)+w3_t(260,128,'yellow piece turned','#5b6576',11)+w3_t(260,176,'(a + b)(a − b)','#0e7c75',14));
+
+/* squeeze: unit circle sector between two triangles */
+{const cx=60,cy=165,r=190,a=40,[x,y]=w3_pt(cx,cy,r,a),T=+(cy-r*Math.tan(a*Math.PI/180)).toFixed(1);
+ S('squeeze',bg(190,'#fff')+`<path d="M${cx} ${cy}H${cx+r}V${T}Z" fill="#fdecee" stroke="#ef5f6b" stroke-width="2"/><path d="M${cx} ${cy}H${cx+r}A${r} ${r} 0 0 0 ${x} ${y}Z" fill="#ffe48a" stroke="#c48a00" stroke-width="2"/><path d="M${cx} ${cy}H${cx+r}L${x} ${y}Z" fill="#cfeee9" stroke="#0e7c75" stroke-width="2"/>`+stroke(`M${x} ${y}V${cy}`,'#0e7c75',2,'stroke-dasharray="4 3"')+
+ w3_t(cx+44,cy-10,'x',INK,15)+w3_t(x-6,cy-40,'sin x','#0e7c75',13,'end')+w3_t(cx+r+8,(cy+T)/2,'tan x','#c9414c',13,'start')+w3_t(cx+95,cy+18,'radius 1')+w3_t(cx+r+6,cy-20,'slice',"#c48a00",12,'start')+w3_t(316,40,'green in yellow,',INK,11)+w3_t(316,56,'yellow in pink',INK,11)+toonAt('d','think',286,70,.8))}
+
+/* parking staircase */
+{const p=w3_axes(190,-.3,4.3,-1.5,14);let s=p.svg;[1,2,3,4].forEach(k=>s+=plotSeg(p,k-1,3*k,k,3*k,'#2f7de1',4)+w3_open(p,k-1,3*k)+w3_full(p,k,3*k));
+ S('park',s+plotTicks(p,190,[[1,'1'],[2,'2'],[3,'3'],[4,'4']],[[3,'$3'],[6,'$6'],[9,'$9'],[12,'$12']])+w3_t(p.X(4.1),p.Y(0)-8,'hours','#5b6576',11,'end')+arrow(p.X(1.3),p.Y(4.6),p.X(1.9),p.Y(5.6),'#16a39a')+arrow(p.X(2.7),p.Y(10.8),p.X(2.1),p.Y(9.8),'#c48a00'))}
+
+/* left and right */
+{const p=w3_axes(200,-.6,7,-1,9);S('sides',p.svg+w3_curve(p,x=>x+2,0,3)+w3_curve(p,x=>10-x,3,6.6)+w3_open(p,3,5)+w3_full(p,3,7)+plotTicks(p,200,[[3,'3']],[[5,'5'],[7,'7']])+stroke(`M${p.X(0)} ${p.Y(5)}H${p.X(3)}M${p.X(0)} ${p.Y(7)}H${p.X(3)}`,'#9aa3b2',1.2,'stroke-dasharray="4 3"')+
+ arrow(p.X(1.3),p.Y(2.4),p.X(2.4),p.Y(3.5),'#16a39a')+arrow(p.X(4.8),p.Y(4.2),p.X(3.7),p.Y(5.3),'#c48a00')+w3_t(p.X(1.9),p.Y(2),'from left','#0e7c75',12,'start')+w3_t(p.X(4.7),p.Y(3.3),'from right','#c48a00'))}
+
+/* |x| / x */
+{const p=w3_axes(160,-4,4,-2,2);S('absg',p.svg+w3_curve(p,x=>-1,-3.8,0)+w3_curve(p,x=>1,0,3.8)+w3_open(p,0,-1)+w3_open(p,0,1)+w3_t(p.X(0)-10,p.Y(1)+4,'1',INK,12,'end')+w3_t(p.X(0)+10,p.Y(-1)+4,'−1',INK,12,'start')+w3_t(p.X(2),p.Y(1)-10,'right: 1','#c48a00')+w3_t(p.X(-2),p.Y(-1)+20,'left: −1','#0e7c75'))}
+
+/* join with k = 2 */
+{const p=w3_axes(160,-1.2,2.6,-1,8);S('joink',p.svg+w3_curve(p,x=>2*x+2,-.8,1)+w3_curve(p,x=>x*x+3,1,2.1)+stroke(`M${p.X(-.8)} ${p.Y(-1.6+0)}L${p.X(1)} ${p.Y(2)}`,'#9aa3b2',2,'stroke-dasharray="5 4"')+w3_full(p,1,4)+plotTicks(p,160,[[1,'1']],[[4,'4']])+w3_t(p.X(1)+10,p.Y(4)+14,'join',INK,12,'start')+w3_t(p.X(-.5),p.Y(3),'2x + 2','#2f7de1',12,'end')+w3_t(p.X(1.6),p.Y(7),'x² + 3','#2f7de1',12,'end')+w3_t(p.X(1.15),p.Y(1.6),'k = 0: a gap','#5b6576',11,'start'))}
+
+/* falling phone */
+{const ph=(y,o)=>`<g opacity="${o}"><rect x="150" y="${y}" width="16" height="26" rx="3" fill="#1d2433"/><rect x="152" y="${y+3}" width="12" height="18" fill="#7cc4ff"/></g>`;
+ S('drop',bg(200,'#e8f1fd')+`<rect x="20" y="24" width="90" height="176" fill="#cfd6e2" stroke="#1d2433" stroke-width="2.5"/>${[36,76,116,156].map(y=>`<rect x="34" y="${y}" width="24" height="24" fill="#fff" stroke="#1d2433"/><rect x="72" y="${y}" width="24" height="24" fill="#fff" stroke="#1d2433"/>`).join('')}`+
+ toonAt('j','wow',82,0,.7)+ph(30,.35)+ph(62,.5)+ph(108,.7)+ph(164,1)+[['t = 0: 0 m',44],['t = 1: 5 m',76],['t = 1.5: about 11 m',122],['t = 2: 20 m',178]].map(([t,y])=>w3_t(180,y,t,INK,13,'start')).join('')+stroke('M0 196H360',INK,3))}
+
+/* summary map */
+S('sumMap',bg(120)+[['11','circle','(cos, sin)','#ffe48a'],['12','heading','x → a','#e8f1fd'],['13','algebra','0 ÷ 0','#f0ebff'],['14','sides','a⁻  a⁺','#fdecee']].map(([d,t,s,c],k)=>`<g transform="translate(${10+k*88} 18)"><rect width="74" height="80" rx="12" fill="${c}" stroke="#1d2433" stroke-width="2"/>${w3_t(37,22,'Day '+d,'#5b6576')}${w3_t(37,49,s,INK,14)}${w3_t(37,70,t,INK,11.5)}</g>`).join('')+[0,1,2].map(k=>arrow(85+k*88,58,97+k*88,58,INK,2)).join(''));
+
+/* review graphs */
+{const p=w3_axes(140,-.5,4.5,-.5,4.8),f=x=>x+1;S('rev5',p.svg+w3_curve(p,f,0,3.5)+w3_open(p,2,3)+w3_full(p,2,1)+plotTicks(p,140,[[2,'2']],[[1,'1'],[3,'3']]))}
+{const p=w3_axes(160,-1,3.5,-.5,5.5);S('rev18',p.svg+w3_curve(p,x=>x+1,-.5,1)+w3_curve(p,x=>5-x,1,3.2)+w3_open(p,1,2)+w3_full(p,1,4)+plotTicks(p,160,[[1,'1'],[2,'2']],[[2,'2'],[4,'4']]))}
+
+/* boss: a two-headed hole */
+S('bossArt',bg(150,'#3a1d2b')+`<g fill="#ffe48a">${[[30,20],[330,30],[320,128],[180,12]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="1.8"/>`).join('')}</g>`+[[224,72],[296,88]].map(([x,y])=>`<g transform="translate(${x} ${y})"><ellipse rx="36" ry="46" fill="#000" stroke="#ef5f6b" stroke-width="7"/><circle cx="-11" cy="-10" r="7" fill="#ffe48a"/><circle cx="11" cy="-10" r="7" fill="#ffe48a"/><circle cx="-9" cy="-9" r="3" fill="#1d2433"/><circle cx="13" cy="-9" r="3" fill="#1d2433"/><path d="M-20 14h40l-7 10-6-10-7 10-6-10-7 10z" fill="#fff"/></g>`).join('')+
+ toonAt('j','wow',14,64,.95)+toonAt('d','point',84,62,1)+`<text x="16" y="36" font-family="Bangers,Impact,sans-serif" font-size="24" fill="#ffe48a" letter-spacing="1">ZERO-ZERO</text>`);
+S('clearArt',`${toonAt('j','cheer',84,14,1.3)}${toonAt('d','cheer',176,14,1.3)}<g fill="#ffc93c" stroke="#1d2433" stroke-width="1.2">${[[40,30,1],[320,40,1.2],[300,110,.8],[30,110,.9],[180,14,.7]].map(([x,y,s])=>`<path transform="translate(${x} ${y}) scale(${s})" d="M0-12l3.5 7.5 8 1-6 5.5 1.5 8-7-4-7 4 1.5-8-6-5.5 8-1z"/>`).join('')}</g>`);
+
+/* tech tool: creep closer from both sides */
+{const G=[['(x² − 4) ÷ (x − 2), to 2',2,x=>x+2,x=>x+2,[0,4,0,7],4,4],['jump: x + 1, then x + 3, to 2',2,x=>x+1,x=>x+3,[0,4,0,7.5],3,5],['sin x ÷ x, to 0',0,x=>Math.sin(x)/x,x=>Math.sin(x)/x,[-3,3,0,1.4],1,1]];
+ const n=(v,k)=>(+v.toFixed(k)).toString().replace('-','−');
+ const draw=()=>{const [name,a,fl,fr,w,L,R]=G[w3g.value-1],d=Math.pow(10,-w3d.value/10),x1=a-d,x2=a+d,p=w3_axes(220,...w);
+  S('tool',p.svg+w3_curve(p,fl,w[0]+.001,a-.001)+w3_curve(p,fr,a+.001,w[1]-.001)+w3_open(p,a,L)+(R!==L?w3_full(p,a,R):'')+plotDot(p,x1,fl(x1),'#16a39a')+plotDot(p,x2,fr(x2),'#ffc93c')+plotTicks(p,220,a?[[a,String(a)]]:[],a?[[L,String(L)]].concat(R!==L?[[R,String(R)]]:[]):[[1,'1']]));
+  w3gv.textContent=w3g.value+': '+name;w3dv.textContent='= '+n(d,4);w3x1.textContent=n(x1,4);w3x2.textContent=n(x2,4);w3y1.textContent=n(fl(x1),5);w3y2.textContent=n(fr(x2),5)};
+ w3g.oninput=draw;w3d.oninput=draw;draw()}
+</script>
+</body>
+</html>
