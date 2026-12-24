@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>University Chapter 2: Derivatives, deeper</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=STIX+Two+Text:ital,wght@0,500;1,500&family=Bangers&display=swap">
+<link rel="stylesheet" href="book.css">
+</head>
+<body>
+<div id="book">
+
+<section class="pg" data-t="Cover">
+<div class="cm cover">
+ <span class="six">2</span>
+ <span class="ep">UNIVERSITY PREP · CHAPTER 2</span>
+ <h1>Derivatives,<br>deeper</h1>
+ <p style="color:#1d2433;font-weight:700">Long chains, ghost fractions and straight-line shortcuts</p>
+ <svg class="fig" viewBox="0 0 360 200" id="u2_cover"></svg>
+</div>
+<div class="quote">Your calculator says 0 ÷ 0 is ERROR. Calculus says: “it depends”. Depends on what?<small>You will answer this on page 10.</small></div>
+<div class="cast">
+ <div><svg viewBox="0 0 80 80" data-who="j" data-mood="happy"></svg><span><b>Jun</b><br>Ready for first year. Still nervous about brackets inside brackets.</span></div>
+ <div><svg viewBox="0 0 80 80" data-who="d" data-mood="proud"></svg><span><b>Professor Delta</b><br>A cat shaped like Δ, the sign for “change”.</span></div>
+</div>
+<div class="mapc">
+ <div><b>01</b>Long chains ★<em style="margin-left:auto;color:var(--dim);font-style:normal">p. 3</em></div>
+ <div><b>02</b>L'Hôpital's rule<em style="margin-left:auto;color:var(--dim);font-style:normal">p. 10</em></div>
+ <div><b>03</b>Log differentiation ★<em style="margin-left:auto;color:var(--dim);font-style:normal">p. 16</em></div>
+ <div><b>04</b>Linear approximation<em style="margin-left:auto;color:var(--dim);font-style:normal">p. 23</em></div>
+ <div><b style="color:var(--coral)">✦</b>Explore: the clock<em style="margin-left:auto;color:var(--dim);font-style:normal">p. 29</em></div>
+ <div><b style="color:var(--blue)">⚙</b>Tech tool: line vs curve<em style="margin-left:auto;color:var(--dim);font-style:normal">p. 30</em></div>
+ <div><b style="color:var(--violet)">✔</b>Review and boss battle<em style="margin-left:auto;color:var(--dim);font-style:normal">p. 31</em></div>
+</div>
+<div class="hint">Swipe left or tap Next to turn the page →</div>
+</section>
+
+<section class="pg" data-t="Get ready">
+<div class="cm">
+ <span class="nar">The summer before university</span>
+ <div class="say j" data-mood="confused"><div><b class="who">JUN</b>The first-year sample sheet has <m>e^{sin 3x}</m>, <m>x^x</m> and “0 over 0”. None of these were on my Grade 12 formula card.</div></div>
+ <div class="say d" data-mood="happy"><div><b class="who">PROF. DELTA</b>They all grow from things you already know. Warm up first: eight quick ones.</div></div>
+</div>
+<div class="ready">
+ <div class="from"><a href="w6.html">Calculus 12 · Chapter 6</a> · <a href="../lesson.html#d26">Chain rule</a></div>
+ <h4>1 &nbsp;Find <m>\frac{d}{dx}(3x + 1)^4</m>.</h4>
+ <div class="part"><button class="reveal" data-a="#4(3x + 1)^3 · 3 = 12(3x + 1)^3#: outside slope, times inside slope.">Show answer</button></div>
+</div>
+<div class="ready">
+ <div class="from"><a href="w7.html">Calculus 12 · Chapter 7</a> · <a href="../lesson.html#d31">e to the inside</a></div>
+ <h4>2 &nbsp;Find <m>\frac{d}{dx} e^{2x}</m>.</h4>
+ <div class="part"><button class="reveal" data-a="#2e^{2x}#. The rate of #e^u# is #e^u · u′#.">Show answer</button></div>
+</div>
+<div class="ready">
+ <div class="from"><a href="w7.html">Calculus 12 · Chapter 7</a> · <a href="../lesson.html#d32">ln and log</a></div>
+ <h4>3 &nbsp;Find <m>\frac{d}{dx} ln(x^2 + 1)</m>.</h4>
+ <div class="part"><button class="reveal" data-a="#\frac{2x}{x^2 + 1}#: the rate of the inside, over the inside.">Show answer</button></div>
+</div>
+<div class="ready">
+ <div class="from"><a href="w7.html">Calculus 12 · Chapter 7</a> · <a href="../lesson.html#d33">Trig derivatives</a></div>
+ <h4>4 &nbsp;Find the derivatives of <m>sin x</m> and <m>cos x</m>.</h4>
+ <div class="part"><button class="reveal" data-a="#(sin x)′ = cos x# and #(cos x)′ = −sin x#. Angles are in radians.">Show answer</button></div>
+</div>
+<div class="ready">
+ <div class="from"><a href="w2.html">Calculus 12 · Chapter 2</a> · <a href="../lesson.html#d9">Log laws</a></div>
+ <h4>5 &nbsp;Write <m>ln(x^3 · y)</m> as a sum.</h4>
+ <div class="part"><button class="reveal" data-a="#3 ln x + ln y#. A product becomes a sum, a power comes down.">Show answer</button></div>
+</div>
+<div class="ready">
+ <div class="from"><a href="w3.html">Calculus 12 · Chapter 3</a> · <a href="../lesson.html#d13">Limits by algebra</a></div>
+ <h4>6 &nbsp;Find <m>\lim_{x->2} \frac{x^2 − 4}{x − 2}</m> by factoring.</h4>
+ <div class="part"><button class="reveal" data-a="#\frac{(x − 2)(x + 2)}{x − 2} = x + 2#, which goes to #4#.">Show answer</button></div>
+</div>
+<div class="ready">
+ <div class="from"><a href="w5.html">Calculus 12 · Chapter 5</a> · <a href="../lesson.html#d23">Tangent lines</a></div>
+ <h4>7 &nbsp;Find the tangent line to <m>y = x^2</m> at <m>x = 3</m>.</h4>
+ <div class="part"><button class="reveal" data-a="Point #(3, 9)#, slope #6#: #y = 9 + 6(x − 3)#.">Show answer</button></div>
+</div>
+<div class="ready">
+ <div class="from"><a href="w5.html">Calculus 12 · Chapter 5</a> · <a href="../lesson.html#d24">Product rule</a></div>
+ <h4>8 &nbsp;Find <m>\frac{d}{dx}(x ln x)</m>.</h4>
+ <div class="part"><button class="reveal" data-a="#1 · ln x + x · \frac{1}{x} = ln x + 1#.">Show answer</button></div>
+</div>
+<div class="cm">
+ <div class="say j" data-mood="proud"><div><b class="who">JUN</b>8 out of 8. My tools still work!</div></div>
+ <div class="say d" data-mood="point"><div><b class="who">PROF. DELTA</b>Good. Now we use them at university speed.</div></div>
+</div>
+</section>
+
+<section class="pg" data-t="01 Long chains" data-day="u6" data-ep="1">
+<div class="strip"><div class="n">01</div><div><small>Episode 1 ★ weak spot <span class="stars" data-ep="1"></span></small><h1>Long chains: many layers</h1></div></div><a class="les" href="../lesson.html#u6"><b>Lesson</b>Day u6: chain rule in long chains ›</a><div class="goal"><b>Learning<br>goal</b><div>Name every layer of a long chain, write one factor for each, and multiply them.</div></div><p class="lead">Real formulas stack three or four steps. A fading sound wave, a loan that compounds, the training of an AI: each is one long chain. Miss one layer and the whole answer is wrong.</p><div class="cm">
+ <span class="nar">A parcel arrives</span>
+ <svg class="fig" viewBox="0 0 360 180" id="u2_parcel"></svg>
+ <div class="say j" data-mood="confused"><div><b class="who">JUN</b>I know “inside and outside”. But <m>e^{sin 3x}</m> has an inside… inside an inside?</div></div>
+ <div class="say d" data-mood="point"><div><b class="who">PROF. DELTA</b>Yes. Put in a number and watch what you do: <b>times 3</b>, then <b>sine</b>, then <b>e to that</b>. Three steps, three layers.</div></div>
+</div><div class="think">
+ <div class="tag">Think first</div>
+ <div class="q"><b>1</b><div>For <m>sin^3(2x)</m>, what do you do to <m>x</m> <b>first</b>? <button class="reveal" data-a="Double it: #2x#. That is the innermost layer.">Answer</button></div></div>
+ <div class="q"><b>2</b><div>What do you do <b>last</b>? <button class="reveal" data-a="Cube. #sin^3(2x)# means #(sin(2x))^3#, so the cube is the outermost layer.">Answer</button></div></div>
+ <div class="q"><b>3</b><div>A car goes 2 times as fast as a bike, the bike 3 times as fast as a walker. Car versus walker? <button class="reveal" data-a="#2 × 3 = 6# times. Rates in a chain multiply.">Answer</button></div></div>
+</div>
+</section>
+
+<section class="pg" data-t="01 Layers" data-ep="1">
+<div class="box"><h4>Definition: layers of a composite function</h4><div style="font-size:15px">
+ A <b>composite function</b> is built in steps: each step takes the result of the step before. Each step is a <b>layer</b>.<span class="m eq">y = f(g(h(x)))</span><m>h</m> touches <m>x</m> first: it is the <b>innermost</b> layer. <m>g</m> takes what <m>h</m> gives. <m>f</m> acts last: it is the <b>outermost</b> layer.
+</div></div><h2 class="sec">Name the steps: <m>u</m> and <m>v</m></h2><p style="font-size:15px">Give every result between two layers its own letter. Then each layer is small and easy. For <m>y = sin^3(2x)</m>:</p><svg class="fig" viewBox="0 0 360 130" id="u2_flow"></svg>
+<div class="cap">Read from left to right: the order you compute. Differentiate from right to left: outside first.</div><table class="tbl tblx"><tr><th>layer</th><th>step</th><th>its rate</th></tr>
+ <tr><td>outer</td><td><m>y = v^3</m></td><td><m>3v^2</m></td></tr>
+ <tr><td>middle</td><td><m>v = sin u</m></td><td><m>cos u</m></td></tr>
+ <tr><td>inner</td><td><m>u = 2x</m></td><td><m>2</m></td></tr></table><div class="see"><b>See</b><div style="font-size:14.5px"><div class="row"><m>e^{cos 5x}</m><small>times 5 → cosine → e to that: 3 layers</small></div><div class="row"><m>\sqrt{x^2 + 1}</m><small>square → add 1 → root: 3 steps, but “add 1” has rate 1</small></div><div class="row"><m>ln(cos(x^2))</m><small>square → cosine → ln: 3 layers</small></div></div></div><div class="side"><b>New word</b><span><b>Rate</b> of a layer: how much its result changes for each 1 its input changes. It is that layer’s derivative.</span></div>
+</section>
+
+<section class="pg" data-t="01 The long chain rule and why" data-ep="1">
+<div class="thm"><h4>Theorem: the chain rule with three layers</h4><div>
+ If <m>h</m> is differentiable at <m>x</m>, <m>g</m> at <m>h(x)</m>, and <m>f</m> at <m>g(h(x))</m>, then <m>f(g(h(x)))</m> is differentiable at <m>x</m>, and<span class="m eq">F′(x) = f′(g(h(x))) · g′(h(x)) · h′(x)</span>With <m>u = h(x)</m>, <m>v = g(u)</m>, <m>y = f(v)</m>:<span class="m eq">\frac{dy}{dx} = \frac{dy}{dv} · \frac{dv}{du} · \frac{du}{dx}</span>
+</div></div><h2 class="sec">Why: use the two-layer rule twice</h2><p style="font-size:15px">First look at <m>g(h(x))</m> as one inside. The rule you know gives <m>F′ = f′(v) · v′</m>. But <m>v = g(h(x))</m> is itself a chain, so <m>v′ = g′(u) · h′(x)</m>. Put that in. Four layers? Do it once more. Every layer adds exactly one factor.</p><div class="cm">
+ <div class="say d" data-mood="point"><div><b class="who">PROF. DELTA</b>Speeds multiply. If <m>u</m> moves 3 times as fast as <m>x</m>, <m>v</m> 2 times as fast as <m>u</m>, and <m>y</m> 14 times as fast as <m>v</m>, then <m>y</m> moves <m>14 × 2 × 3 = 84</m> times as fast as <m>x</m>.</div></div>
+ <svg class="fig" viewBox="0 0 360 150" id="u2_gears"></svg>
+</div><div class="see"><b>See</b><div style="font-size:14.5px"><m>y = (2(3x) + 1)^2</m> at <m>x = 1</m>, so <m>u = 3</m>, <m>v = 7</m>. Take a tiny step <m>Δx = 0.01</m>.
+ <table class="tbl"><tr><th></th><th>before</th><th>after</th><th>change</th></tr><tr><td><m>x</m></td><td>1</td><td>1.01</td><td>0.01</td></tr><tr><td><m>u = 3x</m></td><td>3</td><td>3.03</td><td>0.03</td></tr><tr><td><m>v = 2u + 1</m></td><td>7</td><td>7.06</td><td>0.06</td></tr><tr><td><m>y = v^2</m></td><td>49</td><td>49.8436</td><td>0.8436</td></tr></table>
+ <m>\frac{Δy}{Δx} = 84.36</m>. The rule says <m>2v · 2 · 3 = 14 · 2 · 3 = 84</m>. ✓</div></div><div class="side tip"><b>Note</b><span>Writing the fractions and “cancelling” <m>du</m> and <m>dv</m> is a good memory trick. It is not a proof, because <m>Δu</m> could be 0. The full proof with a patch for that case is in Calculus 12, <a href="w6.html">Chapter 6</a>.</span></div>
+</section>
+
+<section class="pg" data-t="01 Examples 1–3" data-ep="1">
+<div class="ex"><h4><span>Example 1</span>Differentiate <m>y = sin^3(2x)</m> <em class="on">on-ramp</em></h4><div class="sol">
+ <b>Solution</b> Layers: cube, sine, double. Outside first, and keep each inside as it is.<div class="al"><span><m>y′</m></span><span><m>= 3 sin^2(2x) · cos(2x) · 2</m></span><span></span><span><m>= 6 sin^2(2x) cos(2x)</m></span></div><span class="why">Cube → <m>3( )^2</m>. Sine → cosine of the same inside. <m>2x</m> → <m>2</m>.</span><span class="why">Check at <m>x = \frac{π}{12}</m>: <m>6 · \frac{1}{4} · 0.866 ≈ 1.30</m>.</span>
+ <div class="ans"><m>6 sin^2(2x) cos(2x)</m></div>
+</div></div><div class="ex"><h4><span>Example 2</span>Differentiate <m>y = e^{cos 5x}</m> <em>standard</em></h4><div class="sol">
+ <b>Solution</b> Layers: e to a box, cosine, times 5.<div class="al"><span><m>y′</m></span><span><m>= e^{cos 5x} · (−sin 5x) · 5</m></span></div><span class="why"><m>e^{box}</m> copies itself. The rate of <m>cos</m> is <m>−sin</m>. The rate of <m>5x</m> is 5.</span>
+ <div class="ans"><m>−5 sin 5x · e^{cos 5x}</m></div>
+</div></div><div class="ex"><h4><span>Example 3</span>Differentiate <m>y = \sqrt{1 + \sqrt{x}}</m> at <m>x = 9</m> <em>standard</em></h4><div class="sol">
+ <b>Solution</b> Inside value: <m>v = 1 + \sqrt{9} = 4</m>.<div class="al"><span>outer:</span><span><m>\frac{1}{2\sqrt{v}} = \frac{1}{4}</m></span><span>inner:</span><span><m>v′ = \frac{1}{2\sqrt{x}} = \frac{1}{6}</m></span><span><m>y′</m></span><span><m>= \frac{1}{4} · \frac{1}{6} = \frac{1}{24}</m></span></div><span class="why">The 1 has rate 0, so only the inner root counts in <m>v′</m>.</span>
+ <div class="ans"><m>\frac{1}{24}</m></div>
+</div></div><div class="cm">
+ <div class="say j" data-mood="proud"><div><b class="who">JUN</b>One box per layer. From the outside in. Nothing gets changed inside a box!</div></div>
+ <div class="say d" data-mood="cheer"><div><b class="who">PROF. DELTA</b>Print that on a shirt.</div></div>
+</div>
+</section>
+
+<section class="pg" data-t="01 Examples 4–6" data-ep="1">
+<div class="ex"><h4><span>Example 4</span>Differentiate <m>y = ln(cos(x^2))</m>, where <m>cos(x^2) > 0</m> <em>standard</em></h4><div class="sol">
+ <b>Solution</b> Layers: ln, cosine, square.<div class="al"><span><m>y′</m></span><span><m>= \frac{1}{cos(x^2)} · (−sin(x^2)) · 2x</m></span><span></span><span><m>= −2x tan(x^2)</m></span></div><span class="why">The rate of <m>ln(box)</m> is 1 over the box. <m>\frac{sin}{cos} = tan</m>.</span>
+ <div class="ans"><m>−2x tan(x^2)</m></div>
+</div></div><div class="ex"><h4><span>Example 5</span>Slope of <m>y = (1 + (2x − 1)^3)^2</m> at <m>x = 1</m> <em class="tr">trap</em></h4><div class="sol">
+ <b>Solution</b> Find the values inside first: <m>u = 2x − 1 = 1</m>, <m>v = 1 + u^3 = 2</m>.<div class="al"><span><m>y′</m></span><span><m>= 2v · 3u^2 · 2</m></span><span></span><span><m>= 4 · 3 · 2 = 24</m></span></div><span class="why">Three rates: square, cube, and the slope of <m>2x − 1</m>. Tiny step: <m>x = 1.001</m> gives <m>y ≈ 4.0241</m>, about 24 per 1. ✓</span>
+ <div class="ans"><m>24</m></div>
+</div></div><div class="ex"><h4><span>Example 6</span><m>F(x) = f(g(h(x)))</m> from a table. Find <m>F′(1)</m> <em>Detailed</em></h4><div class="sol">
+ <b>Solution</b>
+ <table class="tbl tblx"><tr><th>fact</th><th>value</th></tr><tr><td><m>h(1)</m>, <m>h′(1)</m></td><td class="hot">2, 3</td></tr><tr><td><m>g(2)</m>, <m>g′(2)</m></td><td class="hot">5, −1</td></tr><tr><td><m>f′(5)</m></td><td class="hot">4</td></tr><tr><td><m>f′(1)</m>, <m>g′(1)</m></td><td class="dec">7, 9</td></tr></table>
+ Follow the number: <m>1 → 2 → 5</m>.<div class="al"><span><m>F′(1)</m></span><span><m>= f′(5) · g′(2) · h′(1)</m></span><span></span><span><m>= 4 · (−1) · 3 = −12</m></span></div><span class="why">Each rate is read at the number that layer <b>receives</b>. The grey row is a decoy.</span>
+ <div class="ans"><m>−12</m></div>
+</div></div><svg class="fig" viewBox="0 0 360 96" id="u2_follow"></svg>
+<div class="cap">Follow the number through the layers, then collect one rate per arrow.</div>
+</section>
+
+<section class="pg" data-t="01 Practice" data-ep="1">
+<div class="prob"><div class="goalmini">You can count layers and write one factor each.</div>
+ <h4>Problem 1 &nbsp;Warm up <span class="stars" data-ep="1"></span></h4>
+ <div class="parts">
+  <div class="part">(1) Rates 3, then 2, then 14. Total rate? <button class="reveal" data-a="#3 × 2 × 14 = 84#.">Answer</button></div>
+  <div class="part">(2) How many layers in <m>e^{sin 3x}</m>? Name them from the inside. <button class="reveal" data-a="Three: times 3, then sine, then e to that.">Answer</button></div>
+  <div class="part">(3) <m>y = sin(5x)</m> <button class="reveal" data-a="#cos(5x) · 5 = 5 cos 5x#">Answer</button></div>
+  <div class="part">(4) <m>y = e^{x^2}</m> <button class="reveal" data-a="#e^{x^2} · 2x = 2x e^{x^2}#">Answer</button></div>
+  <div class="part">(5) <m>y = cos^4(5x)</m> <button class="reveal" data-a="#4 cos^3(5x) · (−sin 5x) · 5 = −20 cos^3(5x) sin(5x)#">Answer</button></div>
+ </div>
+</div><div class="prob"><div class="goalmini">You can go through three layers at speed.</div>
+ <h4>Problem 2 &nbsp;Three layers</h4>
+ <div class="parts">
+  <div class="part">(1) <m>y = \sqrt{cos 2x + 3}</m> <button class="reveal" data-a="#\frac{−2 sin 2x}{2\sqrt{cos 2x + 3}} = −\frac{sin 2x}{\sqrt{cos 2x + 3}}#">Answer</button></div>
+  <div class="part">(2) <m>y = ln(sin 2x)</m>, where <m>sin 2x > 0</m> <button class="reveal" data-a="#\frac{1}{sin 2x} · cos 2x · 2 = \frac{2 cos 2x}{sin 2x}#">Answer</button></div>
+  <div class="part">(3) <m>y = ((x + 1)^2 + 1)^2</m> at <m>x = 0</m> <button class="reveal" data-a="Box value #2#: #2 · 2 · 2(1) · 1 = 8#.">Answer</button></div>
+  <div class="part">(4) <m>y = sin(e^{2x})</m> at <m>x = 0</m> <button class="reveal" data-a="#cos(e^0) · e^0 · 2 = 2 cos 1 ≈ 1.08#">Answer</button></div>
+  <div class="part">(5) <m>y = e^{sin 3x}</m> at <m>x = 0</m> <button class="reveal" data-a="#e^0 · cos 0 · 3 = 3#">Answer</button></div>
+ </div>
+</div><div class="cm">
+ <div class="say d" data-mood="proud"><div><b class="who">PROF. DELTA</b>Ten done? Now the team-up, and the two classic slips.</div></div>
+</div>
+</section>
+
+<section class="pg" data-t="01 Together and mistakes" data-ep="1">
+<div class="together">
+ <div class="tag">Together</div>
+ <p>Differentiate <m>y = ln(sin(x^2))</m>. Tap a tile, then a box.</p>
+ <p style="margin-top:8px"><b>1</b> Outer rate (ln): <span class="blank" data-k="1/sin(x²)"></span></p>
+ <p style="margin-top:8px"><b>2</b> Middle rate (sine): <span class="blank" data-k="cos(x²)"></span></p>
+ <p style="margin-top:8px"><b>3</b> Inner rate (square): <span class="blank" data-k="2x"></span></p>
+ <p style="margin-top:8px"><b>4</b> Multiply: <m>y′ =</m> <span class="blank" data-k="2x cos(x²)/sin(x²)"></span></p>
+ <div class="picks"><button>cos(x²)</button><button>1/x²</button><button>2x cos(x²)/sin(x²)</button><button>2x</button><button>sin(2x)</button><button>1/sin(x²)</button></div>
+ <p class="done">One factor per layer: (1/sin(x²)) · cos(x²) · 2x.</p>
+</div><div class="cm">
+ <span class="nar">Quiz day</span>
+ <div class="say j" data-mood="happy"><div><b class="who">JUN</b><m>(e^{sin 3x})′ = e^{sin 3x} cos 3x</m>. Done in one breath!</div></div>
+ <div class="say d shout" data-mood="sad"><div><b class="who">PROF. DELTA</b><span class="sfx">Beep!</span> You stopped one layer early.</div></div>
+</div><div class="warn"><h4>Common mistake: the innermost rate goes missing</h4>
+ <p class="no"><m>e^{sin 3x} cos 3x</m></p>
+ <p class="yes"><m>e^{sin 3x} · cos 3x · 3</m></p>
+ <p style="font-size:14.5px">At <m>x = 0</m>: wrong gives 1, right gives 3, and a tiny step gives 3. <b>Rule:</b> keep going until you reach a bare <m>x</m>.</p>
+</div><div class="warn"><h4>Common mistake: changing the inside while differentiating the outside</h4>
+ <p class="no"><m>(sin^3 2x)′ = 3 cos^2(2x) · 2</m></p>
+ <p class="yes"><m>3 sin^2(2x) · cos(2x) · 2</m></p>
+ <p style="font-size:14.5px">At <m>x = 0</m>: the curve <m>sin^3 2x</m> is flat, slope 0. The wrong one says 6. <b>Rule:</b> each factor keeps its inside unchanged.</p>
+</div><div class="further"><div class="tag">Think further</div>
+ <p>Differentiate <m>y = ln(ln(ln x))</m>. For which <m>x</m> is it defined?</p>
+ <div class="part"><button class="reveal" data-a="#y′ = \frac{1}{ln(ln x)} · \frac{1}{ln x} · \frac{1}{x}#. We need #ln(ln x) > 0#, so #ln x > 1#, so #x > e#.">Show idea</button></div>
+</div>
+</section>
+
+<section class="pg" data-t="02 L'Hôpital: ghost fractions" data-day="u7" data-ep="2">
+<div class="strip"><div class="n">02</div><div><small>Episode 2 <span class="stars" data-ep="2"></span></small><h1>L'Hôpital's rule</h1></div></div><a class="les" href="../lesson.html#u7"><b>Lesson</b>Day u7: L’Hôpital’s rule ›</a><div class="goal"><b>Learning<br>goal</b><div>Spot a limit of the shape 0/0 or ∞/∞, and solve it by differentiating top and bottom.</div></div><p class="lead">Physics, statistics and every first-year course meet fractions where the top and bottom both vanish. Factoring cannot help with <m>\frac{sin x}{x}</m>. Derivatives can.</p><div class="cm">
+ <span class="nar">Midnight, a haunted calculator</span>
+ <svg class="fig" viewBox="0 0 360 150" id="u2_ghost"></svg>
+ <div class="say j" data-mood="wow"><div><b class="who">JUN</b><m>\frac{sin x}{x}</m> at <m>x = 0</m> gives <m>\frac{0}{0}</m>. A ghost!</div></div>
+ <div class="say d" data-mood="happy"><div><b class="who">PROF. DELTA</b><m>\frac{0}{0}</m> is not a number. It only says: “look closer”. The answer depends on <b>how fast</b> the top and the bottom go to 0.</div></div>
+</div><div class="think">
+ <div class="tag">Think first</div>
+ <div class="q"><b>1</b><div>Use a calculator in radians: <m>\frac{sin 0.1}{0.1}</m>? <button class="reveal" data-a="#\frac{0.0998334}{0.1} ≈ 0.998#">Answer</button></div></div>
+ <div class="q"><b>2</b><div>And <m>\frac{sin 0.01}{0.01}</m>? Where is it heading? <button class="reveal" data-a="About #0.99998#. It heads to #1#.">Answer</button></div></div>
+ <div class="q"><b>3</b><div><m>\frac{2x}{x}</m> and <m>\frac{5x}{x}</m> are both 0/0 at 0. Their limits? <button class="reveal" data-a="#2# and #5#. Same shape, different answers. It depends on the speeds.">Answer</button></div></div>
+</div><div class="side"><b>New word</b><span><b>Indeterminate form</b>: a shape like <m>\frac{0}{0}</m> or <m>\frac{∞}{∞}</m> that does not yet tell you the limit. “∞” means “grows without end”.</span></div>
+</section>
+
+<section class="pg" data-t="02 The rule and why" data-ep="2">
+<div class="thm"><h4>Theorem: L’Hôpital’s rule</h4><div>
+ Let <m>f</m> and <m>g</m> be differentiable near <m>a</m> (not needed at <m>a</m> itself), with <m>g′(x) ≠ 0</m> there. Suppose <m>f</m> and <m>g</m> <b>both → 0</b>, or <b>both → ±∞</b>. If <m>\lim \frac{f′}{g′}</m> exists (or is ±∞), then<span class="m eq">\lim_{x->a} \frac{f(x)}{g(x)} = \lim_{x->a} \frac{f′(x)}{g′(x)}</span>It also works for one-sided limits and for <m>x → ±∞</m>.
+</div></div><h2 class="sec">Why it is true (the 0/0 case)</h2><p style="font-size:15px">Take the easy case: <m>f(a) = g(a) = 0</m>, the slopes are continuous and <m>g′(a) ≠ 0</m>. Near <m>a</m> each curve is almost its tangent line:</p><div class="al"><span>top:</span><span><m>f(x) ≈ f′(a)(x − a)</m></span><span>bottom:</span><span><m>g(x) ≈ g′(a)(x − a)</m></span><span>divide:</span><span><m>\frac{f(x)}{g(x)} ≈ \frac{f′(a)}{g′(a)}</m></span></div><p style="font-size:15px">The small step <m>(x − a)</m> cancels. A ratio of two tiny heights is a ratio of two <b>slopes</b>. Without “≈”: since <m>f(a) = g(a) = 0</m>, divide top and bottom by <m>x − a</m>:</p><span class="m eq">\frac{f(x)}{g(x)} = \frac{(f(x) − f(a)) / (x − a)}{(g(x) − g(a)) / (x − a)} → \frac{f′(a)}{g′(a)}</span><p style="font-size:15px">Top and bottom are difference quotients, so they head to the two derivatives (quotient law, Chapter 1).</p><svg class="fig" viewBox="0 0 360 190" id="u2_slopes"></svg>
+<div class="cap"><m>sin 3x</m> (blue) hugs its tangent <m>3x</m> (grey dots). The bottom <m>x</m> is the red dashed line. Slopes 3 and 1.</div><div class="see"><b>See</b><div style="font-size:14.5px"><m>\frac{sin 3x}{x}</m> at <m>x = 0.01</m> is <m>\frac{0.0299955}{0.01} = 2.99955</m>. The slopes say <m>\frac{3}{1} = 3</m>. ✓</div></div><div class="side tip"><b>Note</b><span>The <m>\frac{∞}{∞}</m> case needs a longer proof (a two-function mean value theorem). Here we use it without proof; you will see the proof in first year. Also: <m>(sin x)′ = cos x</m> was itself built on <m>\frac{sin x}{x} → 1</m>, so the rule only <b>checks</b> that limit, it does not prove it.</span></div>
+</section>
+
+<section class="pg" data-t="02 Examples 7–10" data-ep="2">
+<div class="ex"><h4><span>Example 7</span><m>\lim_{x->2} \frac{x^2 − 4}{x − 2}</m> <em class="on">on-ramp</em></h4><div class="sol">
+ <b>Solution</b> Put 2 in: <m>\frac{0}{0}</m>. Differentiate top and bottom, each on its own.<div class="al"><span>new:</span><span><m>\frac{2x}{1} → 4</m></span></div><span class="why">Factoring gives <m>x + 2 → 4</m> too. The rule agrees with what you know.</span>
+ <div class="ans"><m>4</m></div>
+</div></div><div class="ex"><h4><span>Example 8</span><m>\lim_{x->0} \frac{1 − cos x}{x^2}</m> <em>standard</em></h4><div class="sol">
+ <b>Solution</b> Shape <m>\frac{0}{0}</m>.<div class="al"><span>once:</span><span><m>\frac{sin x}{2x}</m></span><span>still 0/0, again:</span><span><m>\frac{cos x}{2} → \frac{1}{2}</m></span></div><span class="why">Check the shape before <b>each</b> round. At <m>x = 0.1</m> the fraction is <m>0.4996</m>. ✓</span>
+ <div class="ans"><m>\frac{1}{2}</m></div>
+</div></div><div class="ex"><h4><span>Example 9</span><m>\lim_{x->1} \frac{ln x}{x − 1}</m> <em>standard</em></h4><div class="sol">
+ <b>Solution</b> <m>ln 1 = 0</m>, so <m>\frac{0}{0}</m>.<div class="al"><span>new:</span><span><m>\frac{1/x}{1} → 1</m></span></div><span class="why">This says <m>ln x ≈ x − 1</m> near 1. Remember it for Episode 4.</span>
+ <div class="ans"><m>1</m></div>
+</div></div><div class="ex"><h4><span>Example 10</span><m>\lim_{x->∞} \frac{x}{e^x}</m> <em>standard</em></h4><div class="sol">
+ <b>Solution</b> Shape <m>\frac{∞}{∞}</m>.<div class="al"><span>new:</span><span><m>\frac{1}{e^x} → 0</m></span></div><span class="why"><m>e^x</m> grows much faster than <m>x</m>. At <m>x = 10</m>: <m>\frac{10}{22026} ≈ 0.0005</m>.</span>
+ <div class="ans"><m>0</m></div>
+</div></div><svg class="fig" viewBox="0 0 360 170" id="u2_race"></svg>
+<div class="cap">The race to ∞: <m>e^x</m> leaves <m>x</m> far behind.</div>
+</section>
+
+<section class="pg" data-t="02 Other ghost shapes" data-ep="2">
+<h2 class="sec">Turn them into a fraction first</h2><p style="font-size:15px">The rule works <b>only on a fraction</b>. Three more shapes are also undecided. Each can be turned into a fraction:</p><table class="tbl"><tr><th>shape</th><th>move</th></tr><tr><td><m>0 · ∞</m></td><td><m>f · g = \frac{f}{1/g}</m></td></tr><tr><td><m>∞ − ∞</m></td><td>common bottom</td></tr><tr><td><m>1^∞</m>, <m>0^0</m></td><td>take <m>ln y</m>, undo with <m>e</m></td></tr></table><svg class="fig" viewBox="0 0 360 156" id="u2_shapes"></svg><div class="ex"><h4><span>Example 11</span><m>\lim_{x->0^+} x ln x</m> <em class="tr">trap</em></h4><div class="sol">
+ <b>Solution</b> Shape <m>0 · (−∞)</m>. Move <m>x</m> to the bottom as <m>\frac{1}{x}</m>.<div class="al"><span>rewrite:</span><span><m>\frac{ln x}{1/x}</m></span><span>rule:</span><span><m>\frac{1/x}{−1/x^2} = −x → 0</m></span></div><span class="why">At <m>x = 0.001</m>: <m>0.001 · (−6.9) = −0.0069</m>. Tiny. ✓</span>
+ <div class="ans"><m>0</m></div>
+</div></div><div class="ex"><h4><span>Example 12</span><m>\lim_{x->∞} (1 + \frac{3}{x})^x</m> <em>Detailed</em></h4><div class="sol">
+ <b>Solution</b> Shape <m>1^∞</m>. Call it <m>y</m> and take <m>ln</m>.<div class="al"><span><m>ln y</m></span><span><m>= \frac{ln(1 + 3/x)}{1/x}</m></span><span>rule:</span><span><m>\frac{3}{1 + 3/x} → 3</m></span></div><span class="why">The <m>−1/x^2</m> on top and bottom cancels. Since <m>ln y → 3</m>, <m>y → e^3</m>. At <m>x = 1000</m>: <m>19.996</m>.</span>
+ <div class="ans"><m>e^3 ≈ 20.09</m></div>
+</div></div><div class="cm">
+ <div class="say j" data-mood="wow"><div><b class="who">JUN</b>“1 to the infinity” is not 1?!</div></div>
+ <div class="say d" data-mood="point"><div><b class="who">PROF. DELTA</b>Not when the 1 is only <b>almost</b> 1. A tiny extra, repeated a thousand times, adds up.</div></div>
+</div>
+</section>
+
+<section class="pg" data-t="02 Practice" data-ep="2">
+<div class="prob"><div class="goalmini">You can decide whether the rule is allowed, then use it.</div>
+ <h4>Problem 3 &nbsp;First check the shape <span class="stars" data-ep="2"></span></h4>
+ <div class="parts">
+  <div class="part">(1) <m>\lim_{x->3} \frac{x^2 − 9}{x − 3}</m> <button class="reveal" data-a="#\frac{0}{0}#: #\frac{2x}{1} → 6#">Answer</button></div>
+  <div class="part">(2) <m>\lim_{x->0} \frac{e^x − 1}{x}</m> <button class="reveal" data-a="#\frac{0}{0}#: #\frac{e^x}{1} → 1#">Answer</button></div>
+  <div class="part">(3) <m>\lim_{x->0} \frac{sin 5x}{sin 2x}</m> <button class="reveal" data-a="#\frac{5 cos 5x}{2 cos 2x} → \frac{5}{2}#">Answer</button></div>
+  <div class="part">(4) <m>\lim_{x->∞} \frac{ln x}{x}</m> <button class="reveal" data-a="#\frac{∞}{∞}#: #\frac{1/x}{1} → 0#">Answer</button></div>
+  <div class="part">(5) <m>\lim_{x->∞} \frac{3x + 1}{2x}</m> <button class="reveal" data-a="#\frac{3}{2}#">Answer</button></div>
+  <div class="part">(6) <m>\lim_{x->4} \frac{x − 4}{x + 4}</m> <button class="reveal" data-a="Shape #\frac{0}{8}#: not undecided, so no rule. The limit is #0#.">Answer</button></div>
+ </div>
+</div><div class="prob"><div class="goalmini">You can repeat the rule and rewrite other shapes.</div>
+ <h4>Problem 4 &nbsp;Go deeper</h4>
+ <div class="parts">
+  <div class="part">(1) <m>\lim_{x->0} \frac{e^{2x} − 1}{x}</m> <button class="reveal" data-a="#\frac{2e^{2x}}{1} → 2#">Answer</button></div>
+  <div class="part">(2) <m>\lim_{x->2} \frac{x^3 − 8}{x − 2}</m> <button class="reveal" data-a="#\frac{3x^2}{1} → 12#">Answer</button></div>
+  <div class="part">(3) <m>\lim_{x->0} \frac{x − sin x}{x^3}</m> <button class="reveal" data-a="#\frac{1 − cos x}{3x^2}#, then #\frac{sin x}{6x}#, then #\frac{cos x}{6} → \frac{1}{6}#.">Answer</button></div>
+  <div class="part">(4) <m>\lim_{x->∞} \frac{x^2}{e^x}</m> <button class="reveal" data-a="#\frac{2x}{e^x}#, then #\frac{2}{e^x} → 0#.">Answer</button></div>
+  <div class="part">(5) <m>\lim_{x->0} (\frac{1}{x} − \frac{1}{sin x})</m> <button class="reveal" data-a="#\frac{sin x − x}{x sin x}#, then #\frac{cos x − 1}{sin x + x cos x}#, then #\frac{−sin x}{2 cos x − x sin x} → 0#.">Answer</button></div>
+ </div>
+</div>
+</section>
+
+<section class="pg" data-t="02 Traps and Together" data-ep="2">
+<div class="cm">
+ <span class="nar">Jun gets fancy</span>
+ <div class="say j" data-mood="happy"><div><b class="who">JUN</b>For <m>\frac{sin 3x}{x}</m> I use the <b>quotient rule</b> and then put in 0.</div></div>
+ <div class="say d big" data-mood="facepalm"><div><b class="who">PROF. DELTA</b>The rule is not the quotient rule. Top and bottom are differentiated <b>separately</b>.</div></div>
+</div><div class="warn"><h4>Common mistake: using the quotient rule</h4>
+ <p class="no"><m>\frac{3x cos 3x − sin 3x}{x^2} → 0</m></p>
+ <p class="yes"><m>\frac{3 cos 3x}{1} → 3</m></p>
+ <p style="font-size:14.5px">The fraction at <m>x = 0.01</m> is 2.9996. <b>Rule:</b> top′ over bottom′.</p>
+</div><div class="warn"><h4>Common mistake: not checking the shape</h4>
+ <p class="no"><m>\lim_{x->4} \frac{x − 4}{x + 4} = \frac{1}{1} = 1</m></p>
+ <p class="yes"><m>\frac{0}{8} = 0</m></p>
+ <p style="font-size:14.5px"><b>Rule:</b> put the number in first. Only <m>\frac{0}{0}</m> and <m>\frac{∞}{∞}</m> allow the rule.</p>
+</div><div class="together">
+ <div class="tag">Together</div>
+ <p>Find <m>\lim_{x->0} \frac{e^{3x} − 1}{sin x}</m>. Tap a tile, then a box.</p>
+ <p style="margin-top:8px"><b>1</b> Shape at 0: <span class="blank" data-k="0/0"></span></p>
+ <p style="margin-top:8px"><b>2</b> Top slope: <span class="blank" data-k="3e³ˣ"></span></p>
+ <p style="margin-top:8px"><b>3</b> Bottom slope: <span class="blank" data-k="cos x"></span></p>
+ <p style="margin-top:8px"><b>4</b> Limit: <span class="blank" data-k="3"></span></p>
+ <div class="picks"><button>cos x</button><button>1</button><button>3e³ˣ</button><button>0/0</button><button>e³ˣ</button><button>3</button><button>∞/∞</button></div>
+ <p class="done">3e^0 / cos 0 = 3.</p>
+</div><div class="box"><h4>When the rule says nothing</h4><div style="font-size:15px">
+ <m>\frac{x + sin x}{x} → 1</m> as <m>x → ∞</m> (divide by <m>x</m>). But <m>\frac{1 + cos x}{1}</m> keeps wobbling. If <m>\frac{f′}{g′}</m> has <b>no</b> limit, the rule tells you nothing. Try another way.
+</div></div><div class="further"><div class="tag">Think further</div>
+ <p>Who wins, <m>x^{100}</m> or <m>e^x</m>, as <m>x → ∞</m>? Find <m>\lim \frac{x^{100}}{e^x}</m>.</p>
+ <div class="part"><button class="reveal" data-a="Use the rule 100 times. The top drops to the number #100 · 99 · … · 1#, the bottom stays #e^x#. So the limit is #0#: #e^x# beats every power.">Show idea</button></div>
+</div>
+</section>
+
+<section class="pg" data-t="03 Log differentiation" data-day="u8" data-ep="3">
+<div class="strip"><div class="n">03</div><div><small>Episode 3 ★ weak spot <span class="stars" data-ep="3"></span></small><h1>Log differentiation</h1></div></div><a class="les" href="../lesson.html#u8"><b>Lesson</b>Day u8: log differentiation ›</a><div class="goal"><b>Learning<br>goal</b><div>Take ln of both sides to differentiate huge products, and powers with <m>x</m> in the base and in the exponent.</div></div><p class="lead">Growth rates, statistics and first-year exams are full of <m>x^x</m> and giant products. The power rule and the e rule both refuse them. Taking <m>ln</m> first unlocks them.</p><div class="cm">
+ <span class="nar">A two-headed monster</span>
+ <svg class="fig" viewBox="0 0 360 160" id="u2_twohead"></svg>
+ <div class="say j" data-mood="confused"><div><b class="who">JUN</b><m>y = x^x</m>. Power rule? <m>x · x^{x − 1}</m>. Or e rule? <m>x^x ln x</m>. Which one?</div></div>
+ <div class="say d" data-mood="point"><div><b class="who">PROF. DELTA</b><b>Neither.</b> The power rule needs a fixed number on top. The e rule needs a fixed base. Here both move. So we squash the tower with <m>ln</m>.</div></div>
+</div><div class="think">
+ <div class="tag">Think first</div>
+ <div class="q"><b>1</b><div>Write <m>ln(x^x)</m> without a power. <button class="reveal" data-a="#x ln x#: the power comes down in front.">Answer</button></div></div>
+ <div class="q"><b>2</b><div>Differentiate <m>x ln x</m>. <button class="reveal" data-a="Product rule: #ln x + 1#.">Answer</button></div></div>
+ <div class="q"><b>3</b><div><m>y</m> depends on <m>x</m>. What is <m>\frac{d}{dx} ln y</m>? <button class="reveal" data-a="Chain rule: #\frac{1}{y} · y′ = \frac{y′}{y}#.">Answer</button></div></div>
+</div>
+</section>
+
+<section class="pg" data-t="03 The method and why" data-ep="3">
+<div class="board"><h4>The method</h4>
+ <span class="m eq">ln y = …  →  \frac{y′}{y} = …  →  y′ = y · (…)</span><small>① Take ln of both sides. ② Break it up with log laws. ③ Differentiate both sides. ④ Multiply by y, and write y in terms of x.</small>
+</div><div class="box"><h4>Definition: logarithmic differentiation</h4><div style="font-size:15px">
+ For a differentiable <m>y = f(x) > 0</m>, differentiate <m>ln y</m> instead of <m>y</m>, then solve for <m>y′</m>:<span class="m eq">y′ = y · \frac{d}{dx}(ln y)</span>
+</div></div><h2 class="sec">Why the left side is <m>\frac{y′}{y}</m></h2><p style="font-size:15px"><m>ln y</m> is a chain: outer <m>ln</m>, inner <m>y</m>. The rate of <m>ln(box)</m> is 1 over the box, times the rate of the box.</p><div class="see"><b>See</b><div style="font-size:14.5px"><m>y = x^2</m> at <m>x = 3</m>: <m>y = 9</m>, <m>y′ = 6</m>, so <m>\frac{y′}{y} = \frac{2}{3}</m>. The log way: <m>ln y = 2 ln x</m>, rate <m>\frac{2}{3}</m>. Same. ✓</div></div><div class="side"><b>New word</b><span><m>\frac{y′}{y}</m> is the <b>relative rate</b>: how fast <m>y</m> changes compared with its own size. 0.05 means “5% per step”.</span></div><h2 class="sec">Why ln helps: the flattening press</h2><svg class="fig" viewBox="0 0 360 170" id="u2_press"></svg><table class="tbl"><tr><th>inside ln</th><th>becomes</th></tr><tr><td><m>ln(ab)</m></td><td><m>ln a + ln b</m></td></tr><tr><td><m>ln \frac{a}{b}</m></td><td><m>ln a − ln b</m></td></tr><tr><td><m>ln(a^n)</m></td><td><m>n ln a</m></td></tr><tr><td><m>ln(a + b)</m></td><td><b>no law!</b></td></tr></table><p style="font-size:15px">(For <m>a, b > 0</m>.) Products turn into sums, and sums are easy to differentiate.</p>
+</section>
+
+<section class="pg" data-t="03 Examples 13–15" data-ep="3">
+<div class="ex"><h4><span>Example 13</span>Differentiate <m>y = x^x</m>, <m>x > 0</m> <em class="on">on-ramp</em></h4><div class="sol">
+ <b>Solution</b><div class="al"><span><m>ln y</m></span><span><m>= x ln x</m></span><span><m>\frac{y′}{y}</m></span><span><m>= ln x + 1</m></span><span><m>y′</m></span><span><m>= x^x (ln x + 1)</m></span></div><span class="why">Product rule on <m>x ln x</m>. Then multiply by <m>y = x^x</m>. At <m>x = 2</m>: <m>4 · 1.693 ≈ 6.77</m>.</span>
+ <div class="ans"><m>x^x (ln x + 1)</m></div>
+</div></div><svg class="fig" viewBox="0 0 360 180" id="u2_xx"></svg>
+<div class="cap"><m>y = x^x</m>: down first, then up. Lowest at <m>x = \frac{1}{e}</m>, where <m>ln x + 1 = 0</m>.</div><div class="ex"><h4><span>Example 14</span><m>y = (x^2 + 1)^3 (x − 1)^5</m>, <m>x > 1</m>. Find <m>y′(2)</m> <em>standard</em></h4><div class="sol">
+ <b>Solution</b><div class="al"><span><m>ln y</m></span><span><m>= 3 ln(x^2 + 1) + 5 ln(x − 1)</m></span><span><m>\frac{y′}{y}</m></span><span><m>= \frac{6x}{x^2 + 1} + \frac{5}{x − 1}</m></span></div><span class="why">At 2: <m>y = 125 · 1 = 125</m> and <m>\frac{y′}{y} = \frac{12}{5} + 5 = 7.4</m>. So <m>y′ = 125 · 7.4</m>. The product rule gives <m>300 + 625</m> too. ✓</span>
+ <div class="ans"><m>925</m></div>
+</div></div><div class="ex"><h4><span>Example 15</span><m>y = \frac{x^4}{\sqrt{x + 1}}</m>, <m>x > 0</m>. Find <m>y′(3)</m> <em>standard</em></h4><div class="sol">
+ <b>Solution</b><div class="al"><span><m>ln y</m></span><span><m>= 4 ln x − \frac{1}{2} ln(x + 1)</m></span><span><m>\frac{y′}{y}</m></span><span><m>= \frac{4}{x} − \frac{1}{2(x + 1)}</m></span></div><span class="why">At 3: <m>y = \frac{81}{2}</m> and <m>\frac{y′}{y} = \frac{4}{3} − \frac{1}{8} = \frac{29}{24}</m>. No quotient rule needed!</span>
+ <div class="ans"><m>\frac{81}{2} · \frac{29}{24} = \frac{783}{16}</m></div>
+</div></div>
+</section>
+
+<section class="pg" data-t="03 Examples 16–18" data-ep="3">
+<div class="ex"><h4><span>Example 16</span><m>y = x^{sin x}</m>, <m>x > 0</m>. Find <m>y′(π)</m> <em>standard</em></h4><div class="sol">
+ <b>Solution</b><div class="al"><span><m>ln y</m></span><span><m>= sin x · ln x</m></span><span><m>\frac{y′}{y}</m></span><span><m>= cos x · ln x + \frac{sin x}{x}</m></span></div><span class="why">At <m>π</m>: <m>sin π = 0</m>, so <m>y = π^0 = 1</m>, and <m>\frac{y′}{y} = −ln π + 0</m>.</span>
+ <div class="ans"><m>−ln π ≈ −1.14</m></div>
+</div></div><div class="ex"><h4><span>Example 17</span><m>y = (2x)^x</m>. Find <m>y′(1)</m> <em class="tr">trap</em></h4><div class="sol">
+ <b>Solution</b><div class="al"><span><m>ln y</m></span><span><m>= x ln(2x)</m></span><span><m>\frac{y′}{y}</m></span><span><m>= ln(2x) + x · \frac{2}{2x} = ln(2x) + 1</m></span></div><span class="why">The inside of <m>ln(2x)</m> has rate 2: it cancels with the 2 below. At 1: <m>y = 2</m>.</span>
+ <div class="ans"><m>2(ln 2 + 1) ≈ 3.39</m></div>
+</div></div><div class="ex"><h4><span>Example 18</span><m>y = x^{ln x}</m>. Find <m>y′(e)</m> <em>Detailed</em></h4><div class="sol">
+ <b>Solution</b><div class="al"><span><m>ln y</m></span><span><m>= ln x · ln x = (ln x)^2</m></span><span><m>\frac{y′}{y}</m></span><span><m>= \frac{2 ln x}{x}</m></span></div><span class="why"><m>(ln x)^2</m> is a chain. At <m>e</m>: <m>ln e = 1</m>, <m>y = e</m>, so <m>y′ = e · \frac{2}{e}</m>.</span>
+ <div class="ans"><m>2</m></div>
+</div></div><svg class="fig" viewBox="0 0 360 150" id="u2_tower"></svg>
+<div class="cap">The same four steps every time.</div>
+</section>
+
+<section class="pg" data-t="03 Negative values and one formula" data-ep="3">
+<div class="box"><h4>When y is negative: use ln |y|</h4><div style="font-size:15px">
+ If <m>y = f(x)</m> is differentiable and <m>y ≠ 0</m>, then<span class="m eq">(ln |y|)′ = \frac{y′}{y}</span><b>Why:</b> if <m>y &lt; 0</m> then <m>|y| = −y</m>, and the rate of <m>ln(−y)</m> is <m>\frac{−y′}{−y} = \frac{y′}{y}</m>. At points where <m>y = 0</m>, use another rule.
+</div></div><svg class="fig" viewBox="0 0 360 150" id="u2_abs"></svg>
+<div class="cap"><m>ln x</m> (right) and its mirror <m>ln(−x)</m> (left): together, <m>ln |x|</m>.</div><div class="ex"><h4><span>Example 19</span><m>y = (x − 1)(x − 2)(x − 3)</m>. Find <m>y′(0)</m> <em>Detailed</em></h4><div class="sol">
+ <b>Solution</b><div class="al"><span><m>\frac{y′}{y}</m></span><span><m>= \frac{1}{x − 1} + \frac{1}{x − 2} + \frac{1}{x − 3}</m></span><span>at 0:</span><span><m>−1 − \frac{1}{2} − \frac{1}{3} = −\frac{11}{6}</m></span></div><span class="why"><m>y(0) = −6</m> is negative. That is fine with <m>ln |y|</m>. <m>y′ = (−6)(−\frac{11}{6})</m>. Expanding <m>x^3 − 6x^2 + 11x − 6</m> gives slope 11 too. ✓</span>
+ <div class="ans"><m>11</m></div>
+</div></div><h2 class="sec">One formula for <m>f^g</m></h2><p style="font-size:15px">For <m>f(x) > 0</m>, write the tower with base <m>e</m>, then use the chain rule:</p><span class="m eq">f^g = e^{g ln f}</span><span class="m eq">(f^g)′ = f^g (g′ ln f + g \frac{f′}{f})</span><div class="see"><b>See</b><div style="font-size:14.5px"><m>y = (sin x)^x</m> for <m>0 &lt; x &lt; π</m>: <m>y′ = (sin x)^x (ln sin x + \frac{x cos x}{sin x})</m>. At <m>x = \frac{π}{2}</m>: <m>1 · (0 + 0) = 0</m>.</div></div>
+</section>
+
+<section class="pg" data-t="03 Practice" data-ep="3">
+<div class="prob"><div class="goalmini">You can run the four steps.</div>
+ <h4>Problem 5 &nbsp;Squash and differentiate <span class="stars" data-ep="3"></span></h4>
+ <div class="parts">
+  <div class="part">(1) <m>y = x^{2x}</m> <button class="reveal" data-a="#ln y = 2x ln x#, so #y′ = x^{2x}(2 ln x + 2)#.">Answer</button></div>
+  <div class="part">(2) <m>y = x^2 (x + 1)</m> at <m>x = 1</m>, by ln <button class="reveal" data-a="#y = 2#, #\frac{y′}{y} = 2 + \frac{1}{2}#, #y′ = 5#.">Answer</button></div>
+  <div class="part">(3) <m>\frac{d}{dx} ln(5x^2)</m> <button class="reveal" data-a="#ln 5 + 2 ln x# gives #\frac{2}{x}#.">Answer</button></div>
+  <div class="part">(4) <m>\frac{y′}{y} = 5</m> and <m>y = 4</m>. What is <m>y′</m>? <button class="reveal" data-a="#y′ = 5 · 4 = 20#">Answer</button></div>
+  <div class="part">(5) <m>y = (x + 1)^2 (x + 2)^3</m> at <m>x = 0</m> <button class="reveal" data-a="#y = 8#, #\frac{y′}{y} = 2 + \frac{3}{2} = 3.5#, #y′ = 28#.">Answer</button></div>
+ </div>
+</div><div class="prob"><div class="goalmini">You can handle x upstairs and downstairs.</div>
+ <h4>Problem 6 &nbsp;Towers and roots</h4>
+ <div class="parts">
+  <div class="part">(1) <m>y = (\frac{x − 1}{x + 1})^{1/2}</m>, <m>x > 1</m>: find <m>\frac{y′}{y}</m> <button class="reveal" data-a="#\frac{1}{2}(\frac{1}{x − 1} − \frac{1}{x + 1}) = \frac{1}{x^2 − 1}#">Answer</button></div>
+  <div class="part">(2) <m>y = x^{3x}</m> at <m>x = 1</m> <button class="reveal" data-a="#y′ = x^{3x}(3 ln x + 3) = 3#.">Answer</button></div>
+  <div class="part">(3) <m>y = x^{1/x}</m> at <m>x = 1</m> <button class="reveal" data-a="#ln y = \frac{ln x}{x}#, rate #\frac{1 − ln x}{x^2} = 1#, so #y′ = 1#.">Answer</button></div>
+  <div class="part">(4) <m>y = 2^x</m>, by ln <button class="reveal" data-a="#ln y = x ln 2#, so #y′ = 2^x ln 2#.">Answer</button></div>
+  <div class="part">(5) <m>y = x^{ln x}</m> at <m>x = 1</m> <button class="reveal" data-a="#\frac{y′}{y} = \frac{2 ln 1}{1} = 0#, so #y′ = 0#: a flat spot.">Answer</button></div>
+ </div>
+</div><div class="cm">
+ <div class="say j" data-mood="proud"><div><b class="who">JUN</b>Towers are just products wearing hats.</div></div>
+ <div class="say d" data-mood="laugh"><div><b class="who">PROF. DELTA</b>And <m>ln</m> takes the hats off. <span class="sfx s">Ha!</span></div></div>
+</div>
+</section>
+
+<section class="pg" data-t="03 Traps and Together" data-ep="3">
+<div class="warn"><h4>Common mistake: the power rule on a moving power</h4>
+ <p class="no"><m>(x^x)′ = x · x^{x − 1} = x^x</m></p>
+ <p class="yes"><m>x^x (ln x + 1)</m></p>
+ <p style="font-size:14.5px">At <m>x = 2</m>: wrong gives 4, right gives 6.77, and a tiny step gives 6.77. <b>Rule:</b> <m>x</m> in the exponent means take <m>ln</m> first.</p>
+</div><div class="warn"><h4>Common mistake: forgetting to multiply by y</h4>
+ <p class="no"><m>(x^x)′ = ln x + 1</m></p>
+ <p class="yes"><m>(x^x)′ = x^x (ln x + 1)</m></p>
+ <p style="font-size:14.5px"><m>ln x + 1</m> is only <m>\frac{y′}{y}</m>. At <m>x = 2</m> it gives 1.69, not 6.77. <b>Rule:</b> the last step is “times <m>y</m>”.</p>
+</div><div class="warn"><h4>Common mistake: inventing a log law</h4>
+ <p class="no"><m>ln(x^2 + 1) = ln x^2 + ln 1</m></p>
+ <p class="yes"><m>ln(x^2 + 1) \t{ stays as it is}</m></p>
+ <p style="font-size:14.5px">At <m>x = 1</m>: <m>ln 2 ≈ 0.69</m>, but <m>ln 1 + ln 1 = 0</m>. <b>Rule:</b> ln splits products and quotients, never sums.</p>
+</div><div class="together">
+ <div class="tag">Together</div>
+ <p>Differentiate <m>y = x^{x^2}</m>, <m>x > 0</m>. Tap a tile, then a box.</p>
+ <p style="margin-top:8px"><b>1</b> <m>ln y =</m> <span class="blank" data-k="x² ln x"></span></p>
+ <p style="margin-top:8px"><b>2</b> <m>\frac{y′}{y} =</m> <span class="blank" data-k="2x ln x"></span> <m>+</m> <span class="blank" data-k="x"></span></p>
+ <p style="margin-top:8px"><b>3</b> So <m>y′ =</m> <span class="blank" data-k="y"></span> <m>· (2x ln x + x)</m></p>
+ <div class="picks"><button>x² ln x</button><button>2 ln x</button><button>x</button><button>ln y</button><button>2x ln x</button><button>y</button><button>2x/x</button></div>
+ <p class="done">y′ = y(2x ln x + x), where y is x to the power x².</p>
+</div><div class="further"><div class="tag">Think further</div>
+ <p>Where is <m>y = x^x</m> lowest, and how low?</p>
+ <div class="part"><button class="reveal" data-a="Slope 0 needs #ln x + 1 = 0#, so #x = \frac{1}{e} ≈ 0.368#. The height there is about #0.692#.">Show idea</button></div>
+</div>
+</section>
+
+<section class="pg" data-t="04 Linear approximation" data-day="u9" data-ep="4">
+<div class="strip"><div class="n">04</div><div><small>Episode 4 <span class="stars" data-ep="4"></span></small><h1>Linear approximation</h1></div></div><a class="les" href="../lesson.html#u9"><b>Lesson</b>Day u9: linear approximation ›</a><div class="goal"><b>Learning<br>goal</b><div>Use a tangent line to estimate hard numbers in your head, and say how wrong you can be.</div></div><p class="lead">Calculators, GPS, engineering and physics all swap a difficult curve for its straight tangent line near one point. It is fast, and you can bound the error.</p><div class="cm">
+ <span class="nar">At a garden shop, no calculator</span>
+ <svg class="fig" viewBox="0 0 360 150" id="u2_garden"></svg>
+ <div class="say j" data-mood="think"><div><b class="who">JUN</b>A square garden of 4.1 m². How long is one side? <m>\sqrt{4.1}</m>…</div></div>
+ <div class="say d" data-mood="point"><div><b class="who">PROF. DELTA</b>You know <m>\sqrt{4} = 2</m> exactly. Start there, and walk along the <b>tangent line</b> for the extra 0.1.</div></div>
+</div><div class="think">
+ <div class="tag">Think first</div>
+ <div class="q"><b>1</b><div>What is the slope of <m>\sqrt{x}</m> at <m>x = 4</m>? <button class="reveal" data-a="#\frac{1}{2\sqrt{4}} = \frac{1}{4}#">Answer</button></div></div>
+ <div class="q"><b>2</b><div>Walk 0.1 to the right with that slope. How much do you rise? <button class="reveal" data-a="#\frac{1}{4} · 0.1 = 0.025#">Answer</button></div></div>
+ <div class="q"><b>3</b><div>So <m>\sqrt{4.1}</m> is about…? <button class="reveal" data-a="#2 + 0.025 = 2.025#">Answer</button></div></div>
+</div>
+</section>
+
+<section class="pg" data-t="04 The tangent line as a shortcut" data-ep="4">
+<div class="box"><h4>Definition: linear approximation</h4><div style="font-size:15px">
+ Let <m>f</m> be differentiable at <m>a</m>. The <b>linear approximation</b> of <m>f</m> at <m>a</m> is its tangent line:<span class="m eq">L(x) = f(a) + f′(a)(x − a)</span>Then <m>f(x) ≈ L(x)</m> for <m>x</m> close to <m>a</m>. (≈ means “is about”.)
+</div></div><svg class="fig" viewBox="0 0 360 200" id="u2_tan"></svg>
+<div class="cap">Near <m>x = 4</m> the line and the curve almost agree. Far away the gap grows.</div><h2 class="sec">Why it works</h2><p style="font-size:15px">Zoom in on a smooth curve and it looks straight. That straight piece is the tangent: same <b>height</b> and same <b>slope</b> at <m>a</m>. So start at height <m>f(a)</m> and go <m>x − a</m> sideways. Each step of 1 raises you by about <m>f′(a)</m>.</p><div class="see"><b>See</b><div style="font-size:14.5px"><m>\sqrt{4.1}</m>: the line says <m>2.025</m>. The true value is <m>2.02485…</m>. Off by only <m>0.00015</m>.</div></div><div class="cm">
+ <div class="say j" data-mood="wow"><div><b class="who">JUN</b>Three digits right, in my head!</div></div>
+ <div class="say d" data-mood="proud"><div><b class="who">PROF. DELTA</b>Choose <m>a</m> well: close to <m>x</m>, and with a value you know.</div></div>
+</div><div class="side"><b>Recall</b><span><m>f′(a)</m> is one number. Put <m>a</m> into the derivative, not <m>x</m>.</span></div>
+</section>
+
+<section class="pg" data-t="04 How wrong? Error and differentials" data-ep="4">
+<div class="thm"><h4>Theorem: the error bound</h4><div>
+ If <m>f″</m> exists and <m>|f″| ≤ M</m> between <m>a</m> and <m>x</m>, then<span class="m eq">|f(x) − L(x)| ≤ \frac{M}{2} (x − a)^2</span>
+</div></div><h2 class="sec">Why: the slope can only drift so fast</h2><p style="font-size:15px"><m>f″</m> is the rate of the slope. After walking a distance <m>t</m> from <m>a</m>, the true slope differs from <m>f′(a)</m> by at most <m>M · t</m>. These slope gaps pile up into a height gap. Over a walk of length <m>h</m> they pile up to at most the area of a triangle:</p><svg class="fig" viewBox="0 0 360 160" id="u2_tri"></svg><div class="proof"><h4>Proof (for x &gt; a)</h4><ol><li>Let <m>g = f − L</m>. Then <m>g(a) = 0</m>, <m>g′(a) = 0</m> and <m>g″ = f″</m>, so <m>|g″| ≤ M</m>.</li><li>Mean value theorem on <m>g′</m> (Calculus 12, <a href="../lesson.html#d39">day 39</a>): <m>|g′(t)| ≤ M(t − a)</m>.</li><li>So <m>k(t) = \frac{M}{2}(t − a)^2 − g(t)</m> has <m>k(a) = 0</m> and <m>k′ = M(t − a) − g′(t) ≥ 0</m>. It never falls, so <m>k ≥ 0</m>: <m>g ≤ \frac{M}{2}(t − a)^2</m>.</li><li>The same with <m>+ g</m> gives <m>−g ≤ \frac{M}{2}(t − a)^2</m>. For <m>x &lt; a</m>, mirror it.</li></ol><div class="qed">∎</div></div><div class="see"><b>See</b><div style="font-size:14.5px"><m>x^2</m> at <m>a = 1</m>: <m>L = 1 + 2(x − 1)</m>. At 1.1, <m>L = 1.2</m>, true <m>1.21</m>. Here <m>M = 2</m>: <m>\frac{2}{2}(0.1)^2 = 0.01</m>. Exact! Halve the step and the error is 4 times smaller.</div></div><div class="box"><h4>Over or under?</h4><div style="font-size:15px">
+ If <m>f″ > 0</m> between, the curve bends up, lies <b>above</b> its tangent, and <m>L</m> is <b>too small</b>. If <m>f″ &lt; 0</m>, <m>L</m> is <b>too big</b>. For <m>\sqrt{x}</m>: <m>f″ &lt; 0</m>, and indeed <m>2.025 > 2.02485</m>.
+</div></div><div class="box"><h4>Differentials</h4><div style="font-size:15px">
+ For a small change <m>dx</m>, define <m>dy = f′(x) dx</m>. It is the change along the <b>tangent line</b>. The true change is <m>Δy = f(x + dx) − f(x)</m>. For small <m>dx</m>, <m>dy ≈ Δy</m>.
+</div></div>
+</section>
+
+<section class="pg" data-t="04 Examples 20–24" data-ep="4">
+<div class="ex"><h4><span>Example 20</span>Estimate <m>\sqrt{9.3}</m> <em class="on">on-ramp</em></h4><div class="sol">
+ <b>Solution</b> Easy point <m>a = 9</m>: height 3, slope <m>\frac{1}{6}</m>.<div class="al"><span></span><span><m>\sqrt{9.3} ≈ 3 + \frac{0.3}{6}</m></span></div><span class="why">The true value is 3.04959…, a little smaller, as <m>f″ &lt; 0</m> promises.</span>
+ <div class="ans"><m>3.05</m></div>
+</div></div><div class="ex"><h4><span>Example 21</span>Estimate <m>\frac{1}{2.04}</m> <em>standard</em></h4><div class="sol">
+ <b>Solution</b> <m>f(x) = \frac{1}{x}</m>, <m>a = 2</m>: <m>f = 0.5</m>, <m>f′ = −\frac{1}{4}</m>.<div class="al"><span></span><span><m>0.5 − \frac{1}{4} · 0.04</m></span></div><span class="why">Negative slope: a step right makes it smaller. True: 0.490196…</span>
+ <div class="ans"><m>0.49</m></div>
+</div></div><div class="ex"><h4><span>Example 22</span>Estimate <m>sin 0.05</m> <em class="tr">trap</em></h4><div class="sol">
+ <b>Solution</b> <m>a = 0</m>: <m>sin 0 = 0</m>, <m>cos 0 = 1</m>, so <m>sin x ≈ x</m>.<span class="why">The angle must be in <b>radians</b>. True: 0.049979…</span>
+ <div class="ans"><m>0.05</m></div>
+</div></div><div class="ex"><h4><span>Example 23</span>How good is <m>e^{0.1} ≈ 1.1</m>? <em>Detailed</em></h4><div class="sol">
+ <b>Solution</b> <m>f″ = e^x</m>, and on <m>[0, 0.1]</m> it stays below 1.2. So <m>M = 1.2</m>.<div class="al"><span>error:</span><span><m>≤ \frac{1.2}{2}(0.1)^2 = 0.006</m></span></div><span class="why">True <m>e^{0.1} = 1.10517…</m>: error 0.0052. Inside the bound. ✓</span>
+ <div class="ans">error at most <m>0.006</m></div>
+</div></div><div class="ex"><h4><span>Example 24</span>A ball of radius 10 cm gets a coat 0.1 cm thick. Extra volume? <em>Detailed</em></h4><div class="sol">
+ <b>Solution</b> <m>V = \frac{4}{3}π r^3</m>, so <m>dV = 4π r^2 dr</m>.<div class="al"><span></span><span><m>4π(100)(0.1) = 40π</m></span></div><span class="why">Area of the skin times thickness. The true change is <m>40.4π</m>.</span>
+ <div class="ans"><m>dV = 40π ≈ 125.7</m> cm³</div>
+</div></div><svg class="fig" viewBox="0 0 360 150" id="u2_shell"></svg>
+</section>
+
+<section class="pg" data-t="04 Practice" data-ep="4">
+<div class="prob"><div class="goalmini">You can pick an easy point and walk the tangent.</div>
+ <h4>Problem 7 &nbsp;Head estimates <span class="stars" data-ep="4"></span></h4>
+ <div class="parts">
+  <div class="part">(1) <m>\sqrt{1.2}</m> <button class="reveal" data-a="#1 + \frac{0.2}{2} = 1.1#">Answer</button></div>
+  <div class="part">(2) <m>5.02^2</m> <button class="reveal" data-a="#25 + 10(0.02) = 25.2#">Answer</button></div>
+  <div class="part">(3) <m>\frac{1}{1.02}</m> <button class="reveal" data-a="#1 − 0.02 = 0.98#">Answer</button></div>
+  <div class="part">(4) <m>tan 0.02</m> <button class="reveal" data-a="#0 + 1 · 0.02 = 0.02#">Answer</button></div>
+  <div class="part">(5) <m>\sqrt{50}</m> <button class="reveal" data-a="#7 + \frac{1}{14} ≈ 7.0714# (true 7.0711)">Answer</button></div>
+ </div>
+</div><div class="prob"><div class="goalmini">You can say how big and which way.</div>
+ <h4>Problem 8 &nbsp;Judge the error</h4>
+ <div class="parts">
+  <div class="part">(1) Is your <m>\sqrt{50}</m> estimate too big or too small? <button class="reveal" data-a="#f″ &lt; 0#, so the line is above the curve: too big.">Answer</button></div>
+  <div class="part">(2) Error bound for <m>x^2</m> at <m>a = 3</m>, <m>x = 3.2</m> <button class="reveal" data-a="#M = 2#: #\frac{2}{2}(0.2)^2 = 0.04#">Answer</button></div>
+  <div class="part">(3) A square of side 20 cm grows by 0.2 cm. <m>dA</m>? <button class="reveal" data-a="#dA = 2s · ds = 8# cm² (true 8.04)">Answer</button></div>
+  <div class="part">(4) <m>y = x^3</m>, <m>x = 10</m>, <m>dx = 0.1</m>: <m>dy</m> and <m>\frac{dy}{y}</m> <button class="reveal" data-a="#dy = 3(100)(0.1) = 30#, #\frac{30}{1000} = 3%#">Answer</button></div>
+  <div class="part">(5) Use <m>(1 + x)^k ≈ 1 + kx</m> for <m>1.01^5</m> <button class="reveal" data-a="#1 + 5(0.01) = 1.05# (true 1.05101)">Answer</button></div>
+ </div>
+</div>
+</section>
+
+<section class="pg" data-t="04 Traps and further" data-ep="4">
+<div class="cm">
+ <span class="nar">Jun rushes</span>
+ <div class="say j" data-mood="happy"><div><b class="who">JUN</b><m>\sqrt{4.1} ≈ 2 + \frac{1}{4} · 4.1 = 3.025</m>.</div></div>
+ <div class="say d shout" data-mood="sad"><div><b class="who">PROF. DELTA</b>A side of 3 m makes a garden of 9 m², not 4.1. You walked 4.1 instead of 0.1.</div></div>
+</div><div class="warn"><h4>Common mistake: x instead of the step x − a</h4>
+ <p class="no"><m>2 + \frac{1}{4} · 4.1</m></p>
+ <p class="yes"><m>2 + \frac{1}{4} (4.1 − 4)</m></p>
+ <p style="font-size:14.5px"><b>Rule:</b> multiply the slope by the distance <b>from</b> <m>a</m>.</p>
+</div><div class="warn"><h4>Common mistake: degrees in a trig estimate</h4>
+ <p class="no"><m>sin 5° ≈ 5</m></p>
+ <p class="yes"><m>sin 5° ≈ \frac{5π}{180} ≈ 0.0873</m></p>
+ <p style="font-size:14.5px">A sine is never bigger than 1. <b>Rule:</b> turn degrees into radians first. The true value is 0.0872.</p>
+</div><div class="together">
+ <div class="tag">Together</div>
+ <p>Estimate <m>\root{3}{8.12}</m>. Tap a tile, then a box.</p>
+ <p style="margin-top:8px"><b>1</b> Easy point <m>a =</m> <span class="blank" data-k="8"></span>, height <span class="blank" data-k="2"></span></p>
+ <p style="margin-top:8px"><b>2</b> Slope <m>\frac{1}{3}a^{−2/3} =</m> <span class="blank" data-k="1/12"></span></p>
+ <p style="margin-top:8px"><b>3</b> Step <m>x − a =</m> <span class="blank" data-k="0.12"></span></p>
+ <p style="margin-top:8px"><b>4</b> Estimate: <span class="blank" data-k="2.01"></span></p>
+ <div class="picks"><button>1/12</button><button>8.12</button><button>8</button><button>0.12</button><button>2.01</button><button>1/3</button><button>2</button></div>
+ <p class="done">2 + 0.12/12 = 2.01. The true value is 2.00995.</p>
+</div><div class="further"><div class="tag">Think further</div>
+ <p>For <m>f(x) = x^3</m> at <m>a = 0</m>, what is <m>L(x)</m>? Is it useful?</p>
+ <div class="part"><button class="reveal" data-a="#f(0) = 0# and #f′(0) = 0#, so #L(x) = 0#. It is still close near 0: #0.1^3 = 0.001#. To do better you need more terms: Taylor series, Chapter 6.">Show idea</button></div>
+</div>
+</section>
+
+<section class="pg explore" data-t="Explore: the clock">
+<div class="strip"><div class="n">✦</div><div><small>Explore &amp; connect · Physics</small><h1>Why a swinging clock works</h1></div></div><div class="cm">
+ <span class="nar">Grandma’s clock</span>
+ <svg class="fig" viewBox="0 0 360 190" id="u2_clock"></svg>
+ <div class="say j" data-mood="think"><div><b class="who">JUN</b>Physics says the pull on the swing goes like <m>sin θ</m>. But the textbook writes just <m>θ</m>. Is that cheating?</div></div>
+ <div class="say d" data-mood="point"><div><b class="who">PROF. DELTA</b>It is Episode 4! Near 0, <m>sin θ ≈ θ</m>. With that swap the swing time is simple:</div></div>
+</div><div class="board"><h4>The swing time</h4>
+ <span class="m eq">T ≈ 2π \sqrt{L / g}</span><small>L = length in metres, g ≈ 9.8 m/s². You take this formula on trust here: it comes from a differential equation, in University Chapter 12, Differential equations (<a href="../lesson.html#u58" style="color:#ffe48a">day u58</a>, second-order: springs).</small><br><small>For L = 1 m: T ≈ 2.0 seconds.</small>
+</div><table class="tbl"><tr><th>angle</th><th><m>θ</m> (rad)</th><th><m>sin θ</m></th><th><m>θ</m> too big by</th></tr><tr><td>10°</td><td>0.1745</td><td>0.1736</td><td>0.5%</td></tr><tr><td>30°</td><td>0.524</td><td>0.500</td><td>4.7%</td></tr><tr><td>60°</td><td>1.047</td><td>0.866</td><td>21%</td></tr></table><p style="font-size:15px">Small swings: excellent. Wide swings: poor. A good clock swings only a little.</p><div class="further"><div class="tag">Think further</div>
+ <p>Heat makes the pendulum 1% longer. Use <m>\sqrt{1 + x} ≈ 1 + \frac{x}{2}</m>. How much does the swing time change, and how much time is lost in one day?</p>
+ <div class="part"><button class="reveal" data-a="#x = 0.01#, so #T# grows by about #0.5%#. One day is #86 400# s, and #0.005 · 86 400 = 432# s: about 7 minutes!">Show idea</button></div>
+</div>
+</section>
+
+<section class="pg tool" data-t="Tech tool: line vs curve">
+<div class="strip"><div class="n">⚙</div><div><small>Tech tool</small><h1>Line against <m>\sqrt{x}</m></h1></div></div><p style="font-size:15px">Pick the easy point <m>a</m>. Then walk a step <m>h</m> along the red tangent. Watch the gap and the promise <m>\frac{M}{2}h^2</m>.</p><svg class="fig" viewBox="0 0 360 220" id="u2_tool"></svg><label>easy point <m>a</m> = <span id="u2_av">4</span></label><input type="range" id="u2_a" min="1" max="9" step="0.5" value="4">
+<label>step <m>h</m> = <span id="u2_hv">2</span></label><input type="range" id="u2_h" min="-0.9" max="5" step="0.1" value="2">
+<div class="read">
+ <div>line <m>L(a + h)</m><b id="u2_l"></b></div>
+ <div>curve <m>\sqrt{a + h}</m><b id="u2_c"></b></div>
+ <div>real gap<b id="u2_g"></b></div>
+ <div>bound <m>\frac{M}{2}h^2</m><b id="u2_b"></b></div>
+</div><div class="cm">
+ <div class="say j" data-mood="wow"><div><b class="who">JUN</b>The line is always above the curve, and the gap never beats the bound!</div></div>
+ <div class="say d" data-mood="proud"><div><b class="who">PROF. DELTA</b>Because <m>\sqrt{x}</m> bends down. Make <m>h</m> half as big and watch the gap.</div></div>
+</div>
+</section>
+
+<section class="pg review" data-t="Review: summary" data-day="u10">
+<div class="strip"><div class="n">✔</div><div><small>University Chapter 2 · Derivatives, deeper</small><h1>Review</h1></div></div><a class="les" href="../lesson.html#u10"><b>Lesson</b>Day u10: weekly test ›</a><div class="board"><h4>Delta’s summary</h4>
+ <small>❶ Long chain: one factor per layer, outside in.</small><span class="m eq">\frac{dy}{dx} = \frac{dy}{dv} · \frac{dv}{du} · \frac{du}{dx}</span><small>❷ 0/0 or ∞/∞ only:</small><span class="m eq">\lim \frac{f}{g} = \lim \frac{f′}{g′}</span><small>❸ x in the exponent, or a giant product:</small><span class="m eq">y′ = y · (ln y)′</span><small>❹ Near a:</small><span class="m eq">f(x) ≈ f(a) + f′(a)(x − a)</span><small>with error at most</small><span class="m eq">\frac{M}{2}(x − a)^2</span>
+</div><div class="sum"><h4>Day by day: the trap to dodge</h4>
+ <p style="font-size:14.5px"><b>6</b> <span class="hl">go down to the bare x</span>; keep insides unchanged.</p>
+ <p style="font-size:14.5px"><b>7</b> <span class="hl">check the shape</span>; top and bottom separately.</p>
+ <p style="font-size:14.5px"><b>8</b> <span class="hl">times y at the end</span>; no law for <m>ln(a + b)</m>.</p>
+ <p style="font-size:14.5px"><b>9</b> <span class="hl">slope at a, step x − a</span>; radians.</p>
+</div><svg class="fig" viewBox="0 0 360 120" id="u2_sum"></svg><div class="cm">
+ <div class="say d" data-mood="point"><div><b class="who">PROF. DELTA</b>Next: 10 Basic, 10 Standard, then the <b>Boss</b>. Write on paper first, then tap.</div></div>
+</div>
+</section>
+
+<section class="pg review" data-t="Review: Basic 01–10">
+<div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>01 &nbsp;Find <m>\frac{d}{dx} e^{sin 2x}</m>.</h4>
+ <div class="mc">
+  <button data-w="The innermost rate 2 is missing. At #x = 0# this gives 1, but a tiny step gives 2. Rule: one factor for every layer."><m>e^{sin 2x} · cos 2x</m></button>
+  <button data-r="#e^{box}#, times #cos 2x#, times #2#. At #x = 0# the slope is 2."><m>2 cos 2x · e^{sin 2x}</m></button>
+  <button data-w="You differentiated inside the exponent and kept only that. At #x = 0# it gives #e^2 ≈ 7.39#, the true slope is 2. Rule: copy the outer e, then multiply by the rates."><m>e^{2 cos 2x}</m></button>
+ </div>
+</div>
+<div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>02 &nbsp;Differentiate <m>sin(3x^2)</m>.</h4>
+ <div class="part"><button class="reveal" data-a="#cos(3x^2) · 6x = 6x cos(3x^2)#.">Show solution</button></div>
+</div>
+<div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>03 &nbsp;<m>\lim_{x->0} \frac{sin 4x}{x}</m> = ?</h4>
+ <div class="mc">
+  <button data-r="#\frac{0}{0}#: #\frac{4 cos 4x}{1} → 4#.">4</button>
+  <button data-w="You used #\frac{sin x}{x} → 1# and lost the 4. At #x = 0.01#: #\frac{0.03999}{0.01} ≈ 4#. Rule: the rate of #sin 4x# is #4 cos 4x#.">1</button>
+  <button data-w="You used the quotient rule, which gives a fraction going to 0. At #x = 0.01# the value is about 4. Rule: differentiate top and bottom separately.">0</button>
+ </div>
+</div>
+<div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>04 &nbsp;<m>\lim_{x->0} \frac{ln(1 + x)}{x}</m></h4>
+ <div class="part"><button class="reveal" data-a="#\frac{0}{0}#: #\frac{1/(1 + x)}{1} → 1#.">Show solution</button></div>
+</div>
+<div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>05 &nbsp;<m>y = x^x</m>. Find <m>y′(2)</m>.</h4>
+ <div class="mc">
+  <button data-w="Power rule: #x · x^{x − 1}# gives #2 · 2 = 4#. The exponent also moves; a tiny step gives 6.77. Rule: take ln first when x is in the exponent.">4</button>
+  <button data-r="#y′ = x^x(ln x + 1) = 4(ln 2 + 1) ≈ 6.77#.">4(ln 2 + 1)</button>
+  <button data-w="That is only #\frac{y′}{y} ≈ 1.69#. Since #y = 4#, #y′ = 4 · 1.69 ≈ 6.77#. Rule: multiply by y at the end.">ln 2 + 1</button>
+ </div>
+</div>
+<div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>06 &nbsp;Find <m>\frac{y′}{y}</m> for <m>y = x^3 \sqrt{x + 1}</m>, <m>x > 0</m>.</h4>
+ <div class="part"><button class="reveal" data-a="#ln y = 3 ln x + \frac{1}{2} ln(x + 1)#, so #\frac{y′}{y} = \frac{3}{x} + \frac{1}{2(x + 1)}#.">Show solution</button></div>
+</div>
+<div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>07 &nbsp;Linear approximation of <m>\sqrt{x}</m> at <m>a = 4</m>?</h4>
+ <div class="mc">
+  <button data-w="The step is missing: at #x = 4# this gives 3, but #\sqrt{4} = 2#. Rule: multiply the slope by #x − a#."><m>2 + \frac{x}{4}</m></button>
+  <button data-r="#f(4) = 2# and #f′(4) = \frac{1}{4}#."><m>2 + \frac{x − 4}{4}</m></button>
+  <button data-w="Slope #\frac{1}{\sqrt{4}}# lost a 2. At #x = 4.41# it gives 2.205, but #\sqrt{4.41} = 2.1#. Rule: #(\sqrt{x})′ = \frac{1}{2\sqrt{x}}#."><m>2 + \frac{x − 4}{2}</m></button>
+ </div>
+</div>
+<div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>08 &nbsp;Estimate <m>\sqrt{25.5}</m>.</h4>
+ <div class="part"><button class="reveal" data-a="#5 + \frac{0.5}{10} = 5.05#.">Show solution</button></div>
+</div>
+<div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>09 &nbsp;Which limit allows L’Hôpital’s rule?</h4>
+ <div class="mc">
+  <button data-w="At 0 this is #\frac{1}{0}#, not undecided. At #x = 0.01# it is about 100 and keeps growing in size. Rule: only #\frac{0}{0}# or #\frac{∞}{∞}#."><m>\lim_{x->0} \frac{cos x}{x}</m></button>
+  <button data-r="At 0 it is #\frac{0}{0}#, so the rule applies: #cos 0 = 1#."><m>\lim_{x->0} \frac{sin x}{x}</m></button>
+  <button data-w="At 2 it is #\frac{3}{1} = 3#. The rule would give #\frac{1}{1} = 1#, which is wrong. Rule: put the number in first."><m>\lim_{x->2} \frac{x + 1}{x − 1}</m></button>
+ </div>
+</div>
+<div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>10 &nbsp;Differentiate <m>cos(e^x)</m>.</h4>
+ <div class="part"><button class="reveal" data-a="#−sin(e^x) · e^x = −e^x sin(e^x)#.">Show solution</button></div>
+</div>
+</section>
+
+<section class="pg review" data-t="Review: Standard 11–15">
+<div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>11 &nbsp;Slope of <m>(1 + \sqrt{x})^4</m> at <m>x = 1</m>?</h4>
+ <div class="mc">
+  <button data-w="You stopped at #4(2)^3 = 32#. The inside #1 + \sqrt{x}# has rate #\frac{1}{2}#, so #32 · \frac{1}{2} = 16#. Rule: multiply by the inside rate.">32</button>
+  <button data-r="#4(1 + \sqrt{x})^3 · \frac{1}{2\sqrt{x}} = 4 · 8 · \frac{1}{2} = 16#.">16</button>
+  <button data-w="Only the inside rate #\frac{1}{2}#. The outside rate #4 · 2^3 = 32# is missing: #32 · \frac{1}{2} = 16#. Rule: one factor per layer, all of them."><m>\frac{1}{2}</m></button>
+ </div>
+</div>
+<div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>12 &nbsp;<m>\lim_{x->0} \frac{cos x − 1}{x sin x}</m></h4>
+ <div class="part"><button class="reveal" data-a="#\frac{0}{0}#: #\frac{−sin x}{sin x + x cos x}#, still #\frac{0}{0}#: #\frac{−cos x}{2 cos x − x sin x} → −\frac{1}{2}#.">Show solution</button></div>
+</div>
+<div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>13 &nbsp;<m>\lim_{x->∞} \frac{ln x}{\sqrt{x}}</m> = ?</h4>
+ <div class="mc">
+  <button data-w="After the rule, #\frac{1/x}{1/(2\sqrt{x})} = \frac{2}{\sqrt{x}}#; you kept only the 2. At #x = 10000# that is 0.02. Rule: simplify, then take the limit.">2</button>
+  <button data-r="#\frac{2}{\sqrt{x}} → 0#: the root grows faster than ln.">0</button>
+  <button data-w="Both grow, but not equally fast: at #x = 10000#, #\frac{9.21}{100} ≈ 0.09#. Rule: for #\frac{∞}{∞}# compare the slopes.">∞</button>
+ </div>
+</div>
+<div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>14 &nbsp;<m>y = (x + 1)^x</m>. Find <m>y′(1)</m>.</h4>
+ <div class="part"><button class="reveal" data-a="#ln y = x ln(x + 1)#, #\frac{y′}{y} = ln(x + 1) + \frac{x}{x + 1}#. At 1: #y = 2#, #y′ = 2(ln 2 + \frac{1}{2}) = 2 ln 2 + 1 ≈ 2.39#.">Show solution</button></div>
+</div>
+<div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>15 &nbsp;<m>y = \frac{(x + 2)^3}{(x − 1)^2}</m>. Find <m>\frac{y′}{y}</m> at <m>x = 2</m>.</h4>
+ <div class="mc">
+  <button data-w="Sign slip: #\frac{3}{4} + 2#. A bottom factor is subtracted: #\frac{3}{4} − 2 = −\frac{5}{4}#. Rule: #ln \frac{a}{b} = ln a − ln b#."><m>\frac{11}{4}</m></button>
+  <button data-r="#\frac{3}{x + 2} − \frac{2}{x − 1} = \frac{3}{4} − 2#."><m>−\frac{5}{4}</m></button>
+  <button data-w="The power 2 was lost: #\frac{3}{4} − 1#. #ln (x − 1)^2 = 2 ln(x − 1)#, so subtract 2. Rule: the power comes down as a factor."><m>−\frac{1}{4}</m></button>
+ </div>
+</div>
+</section>
+
+<section class="pg review" data-t="Review: Standard 16–20">
+<div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>16 &nbsp;Estimate <m>1.02^{10}</m> with a tangent line.</h4>
+ <div class="part"><button class="reveal" data-a="#(1 + x)^{10} ≈ 1 + 10x#, so #1.2#. True: 1.219. #f″ > 0#, so the line is below.">Show solution</button></div>
+</div>
+<div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>17 &nbsp;<m>F = f(g(h(x)))</m>, <m>h(0) = 1</m>, <m>h′(0) = 2</m>, <m>g(1) = 3</m>, <m>g′(1) = 5</m>, <m>f′(3) = −1</m>. <m>F′(0)</m>?</h4>
+ <div class="mc">
+  <button data-r="#f′(3) · g′(1) · h′(0) = (−1)(5)(2)#.">−10</button>
+  <button data-w="#h′(0) = 2# is missing: #(−1)(5) = −5#. All three layers give #(−1)(5)(2) = −10#. Rule: one factor per layer.">−5</button>
+  <button data-w="You added the rates: #−1 + 5 + 2 = 6#. A rate 2, then 5, then −1 multiplies to −10. Rule: rates in a chain multiply.">6</button>
+ </div>
+</div>
+<div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>18 &nbsp;A cube of edge 10 cm grows by 0.05 cm. Estimate the extra volume.</h4>
+ <div class="part"><button class="reveal" data-a="#V = x^3#, #dV = 3x^2 dx = 3(100)(0.05) = 15# cm³.">Show solution</button></div>
+</div>
+<div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>19 &nbsp;<m>\lim_{x->∞} (1 + \frac{2}{x})^x</m> = ?</h4>
+ <div class="mc">
+  <button data-w="You replaced #\frac{2}{x}# by 0 first. At #x = 1000#: #1.002^{1000} ≈ 7.37#, far from 1. Rule: #1^∞# is undecided; take ln.">1</button>
+  <button data-r="#ln y = \frac{ln(1 + 2/x)}{1/x} → 2#, so #y → e^2 ≈ 7.39#."><m>e^2</m></button>
+  <button data-w="That is #ln y#. Undo the ln: #y → e^2 ≈ 7.39#. At #x = 1000# it is 7.37. Rule: finish with e to the limit.">2</button>
+ </div>
+</div>
+<div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>20 &nbsp;Tangent line of <m>ln(1 + sin 2x)</m> at 0, then estimate at <m>x = 0.05</m>.</h4>
+ <div class="part"><button class="reveal" data-a="#f(0) = 0#, #f′ = \frac{2 cos 2x}{1 + sin 2x} = 2#. So #L = 2x# and #L(0.05) = 0.1#.">Show solution</button></div>
+</div>
+</section>
+
+<section class="pg review boss" data-t="Boss battle and chapter clear">
+<div class="strip"><div class="n">☠</div><div><small>Challenge 21–25</small><h1>Boss battle!</h1></div></div><div class="cm">
+ <svg class="fig" viewBox="0 0 360 150" id="u2_boss"></svg>
+ <div class="hp">BOSS HP <i></i></div>
+ <div class="say d" data-mood="point"><div><b class="who">PROF. DELTA</b>The Zero-Over-Zero Ghost! Each problem you crack takes one fifth of its HP.</div></div>
+</div><div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>21 &nbsp;Show where <m>y = x^x</m> has its lowest point.</h4>
+ <div class="part"><button class="reveal" data-a="#y′ = x^x(ln x + 1)#. Since #x^x > 0#, the sign is that of #ln x + 1#: negative before #\frac{1}{e}#, positive after. So the lowest point is at #x = \frac{1}{e}#.">Show solution</button></div>
+</div>
+<div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>22 &nbsp;<m>\lim_{x->0} \frac{e^x − 1 − x}{x^2}</m> = ?</h4>
+ <div class="mc">
+  <button data-r="#\frac{e^x − 1}{2x}#, then #\frac{e^x}{2} → \frac{1}{2}#."><m>\frac{1}{2}</m></button>
+  <button data-w="You said the top is nearly 0 so the answer is 0. The bottom is too: at #x = 0.1#, #\frac{0.00517}{0.01} = 0.517#. Rule: 0/0 is undecided.">0</button>
+  <button data-w="You took the bottom rate as #x#, not #2x#: #\frac{e^x − 1}{x} → 1#. With #2x#: #\frac{e^x}{2} → \frac{1}{2}#; at #x = 0.1# the fraction is 0.517. Rule: differentiate the whole bottom.">1</button>
+ </div>
+</div>
+<div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>23 &nbsp;<m>\lim_{x->0} \frac{e^{ax} − 1 − 3x}{x^2}</m> is a finite number. Find <m>a</m> and the limit.</h4>
+ <div class="part"><button class="reveal" data-a="The shape is #\frac{0}{0}#: #\frac{ae^{ax} − 3}{2x}#. The bottom goes to 0, so the top must too: #a = 3#. Then #\frac{9e^{3x}}{2} → \frac{9}{2}#.">Show solution</button></div>
+</div>
+<div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>24 &nbsp;<m>ln 1.1 ≈ 0.1</m>. Best bound for the error from <m>\frac{M}{2}h^2</m>?</h4>
+ <div class="mc">
+  <button data-w="The half is missing: #M h^2 = 0.01#. With #M = 1#, #\frac{1}{2}(0.1)^2 = 0.005#. Rule: the bound is #\frac{M}{2}(x − a)^2#.">0.01</button>
+  <button data-r="#f″ = −\frac{1}{x^2}#, so #M = 1# on #[1, 1.1]#. Bound 0.005; the real error is 0.0047.">0.005</button>
+  <button data-w="The step was not squared: #\frac{1}{2}(0.1) = 0.05#. It should be #\frac{1}{2}(0.01) = 0.005#. Rule: square the step.">0.05</button>
+ </div>
+</div>
+<div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>25 &nbsp;Four layers: <m>y = \sqrt{1 + sin^2(πx)}</m>. Find <m>y′(\frac{1}{4})</m>.</h4>
+ <div class="part"><button class="reveal" data-a="Rates: #\frac{1}{2\sqrt{v}} · 2 sin(πx) · cos(πx) · π# with #v = 1.5#. Since #sin · cos = \frac{1}{2}#: #y′ = \frac{π}{2\sqrt{1.5}} ≈ 1.28#.">Show solution</button></div>
+</div>
+<div class="cm clear">
+ <span class="sfx">Chapter clear!</span>
+ <svg class="fig" viewBox="0 0 360 122" id="u2_clear"></svg>
+ <p style="font-weight:700">Stars this chapter: <span class="startotal">0</span></p>
+ <div class="say j" data-mood="proud"><div><b class="who">JUN</b>Layers, ghosts, towers and tangent lines. And 0 ÷ 0? It depends on the slopes!</div></div>
+ <div class="say d" data-mood="laugh"><div><b class="who">PROF. DELTA</b>Next, Chapter 3: integration. The chain rule will run backwards.</div></div>
+</div>
+</section>
+
+</div>
+
+<nav id="bar"><button id="prev">‹</button><button id="cbtn">Contents</button><span id="pno"></span><button class="nx" id="next">Next ›</button></nav>
+<div id="toc"><div><h3>Contents</h3><div id="tocl"></div></div></div>
+<script src="book.js"></script>
+<script src="toon.js"></script>
+<script>
+/* pictures: only for this chapter */
+const u2_box=(x,y,w,h,fill,t='',s=13,rx=10)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${fill}" stroke="#1d2433" stroke-width="2"/>`+(t?label(x+w/2,y+h/2+s*.36,t,{s}):'');
+const u2_star=(x,y,s=1)=>`<path transform="translate(${x} ${y}) scale(${s})" d="M0-12l3.5 7.5 8 1-6 5.5 1.5 8-7-4-7 4 1.5-8-6-5.5 8-1z" fill="#ffc93c" stroke="#1d2433" stroke-width="1.2"/>`;
+const u2_ghost=(x,y,k,t)=>`<g transform="translate(${x} ${y}) scale(${k})"><path d="M-40 50V-6a40 44 0 0 1 80 0V50l-13-10-13 10-14-10-13 10-13-10z" fill="#fff" stroke="#1d2433" stroke-width="2.5" stroke-linejoin="round"/><ellipse cx="-13" cy="-14" rx="6" ry="9" fill="#1d2433"/><ellipse cx="13" cy="-14" rx="6" ry="9" fill="#1d2433"/>${label(0,22,t,{s:20})}</g>`;
+/* a row of boxes joined by arrows, a rate above each arrow */
+const u2_chain=(y,vals,rates,fills)=>{const n=vals.length,w=64,g=(348-n*w)/(n-1);return vals.map((v,k)=>u2_box(6+k*(w+g),y,w,36,fills[k],v,12.5)).join('')+rates.map((r,k)=>{const x=6+w+k*(w+g);return arrow(x+2,y+18,x+g-2,y+18,INK,2)+label(x+g/2,y-8,r,{s:11.5,c:'#ef5f6b'})}).join('')};
+const u2_fill=['#f4f6f9','#e8f1fd','#fff6d9','#fdecee'];
+S('u2_cover',`${u2_box(16,44,150,140,'#ffc93c')}${u2_box(34,70,114,100,'#ef5f6b')}${u2_box(52,96,78,60,'#fff','3x',20)}${label(91,63,'e to ( )',{s:14})}${label(91,89,'sin( )',{s:14,c:'#fff'})}${u2_ghost(318,78,.7,'0/0')}${toonAt('d','point',190,92,1.2)}${label(232,42,'PEEL IT!',{s:24,x:'font-family="Bangers,Impact,sans-serif"',c:'#1d2433'})}`);
+S('u2_parcel',`${bg(180,'#fff7e0')}${u2_box(14,12,190,156,'#f4c9a8')}${label(109,32,'e to the …',{s:13})}${u2_box(34,42,150,112,'#ffe0b8')}${label(109,62,'sine of …',{s:13})}${u2_box(54,72,110,68,'#9fd3ff')}${label(109,94,'3 times …',{s:13})}${u2_box(84,104,50,26,'#fff','x',16)}${label(216,48,'3rd: outermost',{a:'',c:'#c9414c'})}${label(216,92,'2nd: middle',{a:'',c:'#c48a00'})}${label(216,122,'1st: innermost',{a:'',c:'#2f7de1'})}${label(216,160,'open outside first',{a:'',s:11.5,c:'#5b6576'})}`);
+S('u2_flow',`${bg(130)}${u2_chain(30,['x','u = 2x','v = sin u','y = v³'],['× 2','sine','cube'],u2_fill)}${arrow(330,88,30,88,'#0e7c75',2.5)}${label(180,110,'differentiate: outer rate first, then inward',{s:12,c:'#0e7c75'})}`);
+{const p=9,a=0,b=gearMesh(24,a,12),c=gearMesh(12,b,8),r=n=>gearRadius(n,p),xa=60,xb=xa+r(24)+r(12),xc=xb+r(12)+r(8);
+ S('u2_gears',`${gear(xa,75,24,p,'#ef5f6b',a)}${gear(xb,75,12,p,'#2f7de1',b)}${gear(xc,75,8,p,'#ffc93c',c)}${label(230,40,'every gear passes',{a:'',s:12.5})}${label(230,58,'the motion on:',{a:'',s:12.5})}${label(230,92,'rates MULTIPLY',{a:'',s:15,c:'#0e7c75'})}`)}
+S('u2_follow',`${bg(96)}${u2_chain(34,['x = 1','h = 2','g = 5','f'],['rate 3','rate −1','rate 4'],u2_fill)}${label(180,90,'3 × (−1) × 4 = −12',{s:13,c:'#0e7c75'})}`);
+S('u2_ghost',`${bg(150,'#2b2b48')}${u2_ghost(100,76,1.1,'0/0')}${u2_box(204,20,130,112,'#cfd6e2')}${u2_box(216,30,106,34,'#e6f7d9','ERROR',18,4)}${[0,1,2].map(i=>[0,1,2,3].map(j=>u2_box(216+j*27,74+i*18,22,13,'#fff','',0,3)).join('')).join('')}${label(40,30,'BOO!',{s:22,c:'#ffe48a',x:'font-family="Bangers,Impact,sans-serif"'})}`);
+{const p=plot('u2_slopes',x=>Math.sin(3*x),-.45,.45,-1.3,1.3);S('u2_slopes',p.svg+plotSeg(p,-.4,-.4,.4,.4,'#ef5f6b',2.5,'6 4')+plotSeg(p,-.4,-1.2,.4,1.2,'#9aa3b2',1.5,'3 3')+plotDot(p,0,0)+label(p.X(.2),p.Y(1.05),'sin 3x',{c:'#2f7de1'})+label(p.X(.37),p.Y(.1),'x',{c:'#ef5f6b',s:15}))}
+{const p=plot('u2_race',Math.exp,0,4,-3,56);S('u2_race',p.svg+plotSeg(p,0,0,4,4,'#ef5f6b',3)+plotTicks(p,170,[[1,'1'],[2,'2'],[3,'3'],[4,'4']],[[20,'20'],[40,'40']])+label(p.X(3.1),p.Y(40),'eˣ',{s:18,c:'#2f7de1'})+label(p.X(3.6),p.Y(10),'x',{s:18,c:'#ef5f6b'}))}
+S('u2_shapes',`${bg(156)}${[['0/0',52],['∞/∞',136]].map(([t,x])=>u2_ghost(x,58,.75,t)).join('')}${label(94,128,'rule works now',{c:'#0e7c75'})}${['0 · ∞','∞ − ∞','1<tspan dy="-5" font-size="9">∞</tspan><tspan dy="5">, 0⁰</tspan>'].map((t,k)=>u2_box(252,16+k*44,94,32,'#fff6d9',t)+arrow(248,32+k*44,190,60,INK,1.8)).join('')}${label(234,150,'rewrite first',{s:11.5,c:'#5b6576'})}`);
+S('u2_twohead',`${bg(160,'#f0ebff')}<g transform="translate(180 96)"><ellipse rx="58" ry="46" fill="#7a5cd6" stroke="#1d2433" stroke-width="2.5"/>${[-1,1].map(s=>`<circle cx="${s*56}" cy="-42" r="30" fill="#7a5cd6" stroke="#1d2433" stroke-width="2.5"/><circle cx="${s*56-8}" cy="-48" r="6" fill="#fff"/><circle cx="${s*56+8}" cy="-48" r="6" fill="#fff"/><circle cx="${s*56-8}" cy="-47" r="2.5" fill="#1d2433"/><circle cx="${s*56+8}" cy="-47" r="2.5" fill="#1d2433"/><path d="M${s*56-10}-30q10 8 20 0" fill="none" stroke="#1d2433" stroke-width="2.5"/>`).join('')}${label(0,14,'xˣ',{s:40,c:'#fff'})}</g>${label(48,124,'x moves in',{s:12})}${label(48,140,'the base',{s:12})}${label(312,124,'x moves in',{s:12})}${label(312,140,'the exponent',{s:12})}`);
+S('u2_press',`${bg(170,'#fff7e0')}${u2_box(50,8,260,26,'#9aa3b2','ln  PRESS',14,4)}${arrow(180,36,180,54)}${u2_box(20,58,140,42,'#fdecee','a³ · b ⁄ c²',16)}${arrow(164,79,196,79,'#ef5f6b',3)}${u2_box(200,58,146,42,'#eafaf8','3 ln a + ln b − 2 ln c',12)}${label(90,124,'tall and tangled',{c:'#c9414c'})}${label(273,124,'flat and easy',{c:'#0e7c75'})}${label(180,154,'× becomes +,  ÷ becomes −,  powers come down',{s:12,c:'#5b6576'})}`);
+{const p=plot('u2_xx',x=>x**x,.01,2,-.2,4.2),e=1/Math.E;S('u2_xx',p.svg+plotSeg(p,e-.25,e**e,e+.25,e**e,'#ef5f6b',3)+plotDot(p,e,e**e)+plotDot(p,1,1)+plotTicks(p,180,[[1,'1'],[2,'2']],[[1,'1'],[2,'2'],[4,'4']])+label(p.X(e),p.Y(e**e)+18,'lowest (0.37, 0.69)')+label(p.X(1.62),p.Y(3.2),'y = xˣ',{c:'#2f7de1',s:14}))}
+S('u2_tower',`${bg(150)}${[['① take ln','#e8f1fd'],['② split with laws','#fff6d9'],['③ differentiate','#f0ebff'],['④ times y','#eafaf8']].map(([t,c],k)=>u2_box(14+k*42,8+k*35,206,28,c,t)).join('')}${toonAt('j','happy',282,4,.9)}${toonAt('d','cheer',16,72,.9)}`);
+{const p=plot('u2_abs',x=>Math.log(Math.abs(x)||1e-9),-4,4,-2.6,2);S('u2_abs',p.svg+plotDot(p,1,0)+plotDot(p,-1,0)+label(p.X(2.6),p.Y(1.6),'ln x',{c:'#2f7de1'})+label(p.X(-2.6),p.Y(1.6),'ln(−x)',{c:'#2f7de1'})+label(p.X(-1),p.Y(0)-10,'−1')+label(p.X(1),p.Y(0)-10,'1'))}
+S('u2_garden',`${bg(150,'#e9f7e4')}${u2_box(30,20,104,104,'#8fce7a','4 m²',16,2)}${u2_box(134,20,9,104,'#ffc93c','',0,0)}${label(82,142,'side 2',{})}${label(206,44,'add a thin strip:',{a:'',s:12.5})}${label(206,62,'area 4.1 m²',{a:'',s:12.5})}${label(206,92,'new side = ?',{a:'',s:16,c:'#c9414c'})}${toonAt('j','think',268,88,.75)}`);
+{const p=plot('u2_tan',x=>Math.sqrt(x),0,10,-.2,4),L=x=>2+(x-4)/4;S('u2_tan',p.svg+plotSeg(p,0,L(0),10,L(10))+plotSeg(p,9,L(9),9,3,'#1d2433',3)+plotDot(p,4,2)+plotTicks(p,200,[[4,'4'],[9,'9']],[[2,'2'],[3,'3']])+label(p.X(4),p.Y(2)+20,'(4, 2)')+label(p.X(9)-6,p.Y(3.5),'gap',{a:'end'})+label(p.X(7),p.Y(2.2),'√x',{c:'#2f7de1',s:15})+label(p.X(2),p.Y(3.3),'L(x)',{c:'#ef5f6b',s:15}))}
+S('u2_tri',`${bg(160)}<path d="M50 126H270V36Z" fill="#cdeee9" stroke="#1d2433" stroke-width="2"/>${arrow(50,126,330,126,INK,2)}${arrow(50,126,50,18,INK,2)}${label(160,146,'distance walked: h')}${label(276,80,'M·h',{a:'',s:14,c:'#c9414c'})}${label(58,24,'biggest slope gap',{a:'',s:11.5})}${label(204,108,'area = ½·M·h²',{s:13,c:'#0e7c75'})}`);
+S('u2_shell',`${bg(150,'#e8f1fd')}<circle cx="110" cy="75" r="64" fill="#ffc93c" stroke="#1d2433" stroke-width="2"/><circle cx="110" cy="75" r="54" fill="#ef5f6b" stroke="#1d2433" stroke-width="2"/>${arrow(110,75,164,75,'#fff')}${label(134,68,'r = 10',{c:'#fff'})}${label(200,52,'thin coat dr = 0.1',{a:''})}${label(200,80,'volume of coat ≈',{a:''})}${label(200,104,'skin area × dr',{a:'',s:14,c:'#0e7c75'})}${arrow(196,48,160,32,INK,1.8)}`);
+S('u2_clock',`${bg(190,'#fff7e0')}${u2_box(50,6,110,42,'#c9925a')}<circle cx="105" cy="27" r="17" fill="#fff" stroke="#1d2433" stroke-width="2"/>${stroke('M105 27V16M105 27l8 5')}${stroke('M105 48L105 168','#9aa3b2',1.5,'stroke-dasharray="4 4"')}${stroke('M105 48L150 162',INK,3)}<circle cx="150" cy="164" r="15" fill="#ffc93c" stroke="#1d2433" stroke-width="2"/>${stroke('M105 100q10 1 20-4','#ef5f6b',2)}${label(120,118,'θ',{s:17,c:'#ef5f6b'})}${label(136,88,'L',{s:15})}${toonAt('j','think',230,82,1.2)}${label(276,50,'tick… tock…',{s:20,x:'font-family="Bangers,Impact,sans-serif"'})}`);
+S('u2_sum',`${bg(120)}${[['6','layers','× × ×','#ffe48a'],['7','ghosts','0/0','#e8f1fd'],['8','towers','ln y','#f0ebff'],['9','lines','L(x)','#fdecee']].map(([d,t,s,c],k)=>u2_box(10+k*88,18,74,80,c)+label(47+k*88,40,'Day '+d,{c:'#5b6576'})+label(47+k*88,68,s,{s:17})+label(47+k*88,88,t,{s:11.5})).join('')}`);
+S('u2_boss',`${bg(150,'#2b2b48')}${[[30,20],[330,30],[320,128],[180,14]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="2" fill="#ffe48a"/>`).join('')}${u2_ghost(268,78,1.25,'0/0')}${toonAt('j','wow',14,62,.95)}${toonAt('d','point',90,60,1)}${label(14,34,'THE GHOST OF 0/0',{a:'',s:22,c:'#ffe48a',x:'font-family="Bangers,Impact,sans-serif"'})}`);
+S('u2_clear',`${toonAt('j','cheer',84,14,1.3)}${toonAt('d','cheer',176,14,1.3)}${[[40,30,1],[320,40,1.2],[300,100,.8],[30,100,.9],[180,14,.7]].map(a=>u2_star(...a)).join('')}`);
+/* tech tool: tangent line against √x */
+{const n=v=>(Math.round(v*1e4)/1e4).toString().replace('-','−'),a_=document.getElementById('u2_a'),h_=document.getElementById('u2_h'),set=(id,v)=>document.getElementById(id).textContent=v;
+ const draw=()=>{const a=+a_.value,h=+h_.value,x=a+h,f=Math.sqrt,s=1/(2*f(a)),L=t=>f(a)+s*(t-a),l=L(x),c=f(x),M=1/(4*Math.min(a,x)**1.5),p=plot('u2_tool',f,0,14,-.3,5);
+  S('u2_tool',p.svg+plotSeg(p,0,L(0),14,L(14))+plotSeg(p,x,l,x,c,'#1d2433',3)+plotDot(p,a,f(a))+plotDot(p,x,c,'#2f7de1')+plotDot(p,x,l,'#ffc93c')+plotTicks(p,220,[[1,'1'],[4,'4'],[9,'9']],[[1,'1'],[2,'2'],[3,'3'],[4,'4']]));
+  set('u2_av',n(a));set('u2_hv',n(h));set('u2_l',n(l));set('u2_c',n(c));set('u2_g',n(Math.abs(l-c)));set('u2_b',n(M/2*h*h))};
+ a_.oninput=draw;h_.oninput=draw;draw()}
+</script>
+</body>
+</html>
