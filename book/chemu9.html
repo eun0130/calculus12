@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Chemistry U9: Nuclear chemistry</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=STIX+Two+Text:ital,wght@0,500;1,500&family=Bangers&display=swap">
+<link rel="stylesheet" href="book.css">
+<style>
+/* this chapter only (shared look: book.css) */
+.ex h4 .m,.ex h4 .m span{color:inherit;font-weight:inherit;margin:0}
+.chemu9p{font-size:15px}
+.board a{color:#ffe58a}
+.chemu9go{display:block;margin-top:6px;font-size:13px;font-weight:700;color:var(--teal2)}
+.tbl td,.tbl th{font-size:13px;padding-left:4px;padding-right:4px}
+.ex .sol>b:not(:first-child){color:inherit;margin-right:0}
+.cover .ep{font-size:13px}
+.mapc em{margin-left:auto;color:var(--dim);font-style:normal;white-space:nowrap}
+/* mass number over atomic number, left of the symbol */
+.chemu9n{display:inline-block;vertical-align:middle;text-align:right;font-size:.66em;line-height:1.05;font-weight:700;margin-right:1px}
+.chemu9n>sup,.chemu9n>sub{display:block;position:static;font-size:1em;line-height:1.05;vertical-align:baseline}
+.chemu9e{display:block;text-align:center;font-size:18px;margin-top:8px}
+</style>
+</head>
+<body>
+<div id="book">
+
+<!-- 1 -->
+<section class="pg" data-t="Cover">
+ <div class="cm cover">
+  <span class="six">U9</span>
+  <span class="ep">CHEMISTRY · UNIVERSITY YEAR 1</span>
+  <h1>Nuclear chemistry</h1>
+  <p style="color:#1d2433;font-weight:700">Medical isotopes and carbon dating</p>
+  <svg class="fig" viewBox="0 0 360 180" id="chemu9_cover"></svg>
+ </div>
+ <div class="quote">A piece of burnt wood can tell you <b>how long ago</b> it stopped living. Nobody wrote the date on it. How?<small>You will work it out on page 17.</small></div>
+ <div class="cast">
+  <div><svg viewBox="0 0 80 80" data-who="j" data-mood="happy"></svg><span><b>Jun</b><br>First year. Thinks “nuclear” means “boom”.</span></div>
+  <div><svg viewBox="0 0 80 80" data-who="d" data-mood="point"></svg><span><b>Professor Delta</b><br>A cat shaped like Δ, the sign for “change”.</span></div>
+ </div>
+ <div class="mapc">
+  <div><b>?</b>Get ready<em>p. 2</em></div>
+  <div><b>01</b>Decay types<em>p. 3</em></div>
+  <div><b>02</b>Half-life and dating<em>p. 12</em></div>
+  <div><b style="color:var(--teal)">✎</b>Together<em>p. 20</em></div>
+  <div><b style="color:var(--coral)">✦</b>Explore: radon and scans<em>p. 21</em></div>
+  <div><b style="color:var(--blue)">⚙</b>Tech tool: decay lab<em>p. 22</em></div>
+  <div><b style="color:var(--violet)">✔</b>Review and boss battle<em>p. 23</em></div>
+  <div><b style="color:var(--violet)">⚑</b>Milestone check<em>p. 26</em></div>
+ </div>
+ <div class="hint">Swipe left or tap Next to turn the page →</div>
+</section>
+
+<!-- 2 -->
+<section class="pg" data-t="Get ready">
+ <div class="cm"><span class="nar">Warm-up</span>
+  <div class="say j" data-mood="laugh"><div>Chemistry never touches the nucleus. You told me that.</div></div>
+  <div class="say d" data-mood="think"><div>Ordinary reactions only move electrons. Today the nucleus itself changes. Six checks first.</div></div></div>
+ <div class="ready"><div class="from">Chemistry F2 · Particles</div>
+  <h4>1 &nbsp;An atom has 6 protons and 8 neutrons. Element and mass number?</h4>
+  <div class="part"><button class="reveal" data-a="Carbon (6 protons). Mass number 6 + 8 = 14.">Show answer</button></div>
+  <a class="chemu9go" href="chemf2.html#p5">Rusty? Chemistry F2 ›</a></div>
+ <div class="ready"><div class="from">Chemistry F2 · Isotopes</div>
+  <h4>2 &nbsp;What is the same and what differs in two isotopes?</h4>
+  <div class="part"><button class="reveal" data-a="Same number of protons (same element). Different number of neutrons.">Show answer</button></div>
+  <a class="chemu9go" href="chemf2.html#p9">Rusty? Chemistry F2 ›</a></div>
+ <div class="ready"><div class="from">Physics · Energy and mass</div>
+  <h4>3 &nbsp;What does <m>E = mc^2</m> say?</h4>
+  <div class="part"><button class="reveal" data-a="Mass and energy are two forms of one thing. A small mass matches a huge energy, because #c^2# is huge.">Show answer</button></div>
+  <a class="chemu9go" href="phys3.html#p16">Rusty? Physics 3 ›</a></div>
+ <div class="ready"><div class="from">Calculus 12 · Logs</div>
+  <h4>4 &nbsp;Solve <m>e^{−x} = 0.5</m>.</h4>
+  <div class="part"><button class="reveal" data-a="#x = ln 2 = 0.693#.">Show answer</button></div>
+  <a class="chemu9go" href="w7.html#p3">Rusty? Maths chapter 7 ›</a></div>
+ <div class="ready"><div class="from">Calculus · Differential equations</div>
+  <h4>5 &nbsp;Which function satisfies <m>\frac{dy}{dt} = −3y</m> with <m>y(0) = 5</m>?</h4>
+  <div class="part"><button class="reveal" data-a="#y = 5 e^{−3t}#.">Show answer</button></div>
+  <a class="chemu9go" href="u12.html#p3">Rusty? Maths U12 ›</a></div>
+ <div class="ready"><div class="from">Chemistry U6 · Rate laws</div>
+  <h4>6 &nbsp;A first-order reaction has a half-life of 10 min. How much is left after 20 min?</h4>
+  <div class="part"><button class="reveal" data-a="A quarter: half, then half of the half.">Show answer</button></div>
+  <a class="chemu9go" href="chemu6.html#p15">Rusty? Chemistry U6 ›</a></div>
+</section>
+
+<!-- 3 -->
+<section class="pg" data-ep="1" data-t="01 The clicking counter">
+ <div class="strip"><div class="n">01</div><div><small>Episode 1 <span class="stars" data-ep="1"></span></small><h1>Decay types</h1></div></div>
+ <div class="goal"><b>Learning<br>goal</b><div>Name the kinds of radioactive decay, balance their equations, and find the energy they release.</div></div>
+ <p class="lead">Some nuclei are not stable. Sooner or later they change on their own and throw something out. Hospitals, smoke alarms and geologists all use this.</p>
+ <div class="cm"><span class="nar">A lab at a Vancouver university</span>
+  <svg class="fig" viewBox="0 0 360 160" id="chemu9_counter"></svg>
+  <div class="say j" data-mood="wow"><div>The counter clicks even with nothing near it!</div></div>
+  <div class="say d" data-mood="happy"><div>That is <b>background radiation</b>: rocks, air, space, even your own body. Unstable nuclei are everywhere, mostly in tiny amounts.</div></div></div>
+ <div class="think"><div class="tag">Think first</div>
+  <div class="q"><b>1</b><div>Burning wood rearranges atoms. Can burning change carbon into nitrogen? <button class="reveal" data-a="No. A chemical reaction moves electrons only. The number of protons in each nucleus stays the same.">Answer</button></div></div>
+  <div class="q"><b>2</b><div>A nucleus throws out 2 protons. Is it still the same element? <button class="reveal" data-a="No. The number of protons names the element.">Answer</button></div></div></div>
+</section>
+
+<!-- 4 -->
+<section class="pg" data-ep="1" data-t="01 Writing nuclei">
+ <p class="chemu9p">A <b>nuclide</b> is one kind of nucleus, with a fixed number of protons and neutrons. Protons and neutrons together are called <b>nucleons</b>. A nucleus that changes on its own is <b>radioactive</b>, and the change is <b>radioactive decay</b>.</p>
+ <svg class="fig" viewBox="0 0 360 150" id="chemu9_nota"></svg>
+ <div class="cap">Carbon-14: mass number 14 on top, atomic number 6 below.</div>
+ <div class="board"><h4>Balancing a nuclear equation</h4>
+  <p>❶ The <b>mass numbers</b> (top) add to the same total on both sides.</p>
+  <p style="margin-top:8px">❷ The <b>charges</b> (bottom) add to the same total on both sides.</p>
+  <small><br>An electron thrown out of a nucleus is written with top 0 and bottom −1.</small></div>
+ <div class="see"><b>See</b><div class="chemu9p">
+  <span class="chemu9e"><span class="chemu9n"><sup>226</sup><sub>88</sub></span><b>Ra</b> → <span class="chemu9n"><sup>222</sup><sub>86</sub></span><b>Rn</b> + <span class="chemu9n"><sup>4</sup><sub>2</sub></span><b>He</b></span>
+  Top: 226 = 222 + 4. Bottom: 88 = 86 + 2.</div></div>
+ <div class="side tip"><b>Note</b><span>We write nuclei only. The electrons around them sort themselves out afterwards.</span></div>
+</section>
+
+<!-- 5 -->
+<section class="pg" data-ep="1" data-t="01 Alpha, beta, gamma">
+ <h2 class="sec">Three classic rays</h2>
+ <table class="tbl"><tr><th>decay</th><th>sends out</th><th>mass no.</th><th>atomic no.</th></tr>
+  <tr><td>alpha <b>α</b></td><td>a <b>He</b> nucleus (2 p, 2 n)</td><td>−4</td><td>−2</td></tr>
+  <tr><td>beta <b>β⁻</b></td><td>a fast electron</td><td>0</td><td>+1</td></tr>
+  <tr><td>gamma <b>γ</b></td><td>a high-energy photon</td><td>0</td><td>0</td></tr></table>
+ <p class="chemu9p">In <b>β⁻ decay</b> a neutron inside the nucleus turns into a proton. The electron is made at that moment, along with a nearly massless <b>antineutrino</b> (<b>ν̄</b>).</p>
+ <span class="chemu9e"><span class="chemu9n"><sup>131</sup><sub>53</sub></span><b>I</b> → <span class="chemu9n"><sup>131</sup><sub>54</sub></span><b>Xe</b> + <span class="chemu9n"><sup>0</sup><sub>−1</sub></span><b>e</b> + <b>ν̄</b></span>
+ <p class="chemu9p"><b>Gamma</b> rays often follow another decay: the new nucleus is left with extra energy and sends it out as light of very high energy.</p>
+ <svg class="fig" viewBox="0 0 360 180" id="chemu9_stop"></svg>
+ <div class="cap">What stops them. Gamma is never stopped completely, only weakened.</div>
+ <div class="side tip"><b>Safety</b><span>All three are <b>ionizing</b>: they knock electrons off molecules and can break <a href="chemu2.html">covalent bonds</a>. Alpha is stopped by skin, but it is the most harmful if swallowed or breathed in.</span></div>
+</section>
+
+<!-- 6 -->
+<section class="pg" data-ep="1" data-t="01 Positrons and why">
+ <h2 class="sec">Two more ways</h2>
+ <p class="chemu9p">A <b>positron</b> (<b>β⁺</b>) is an electron with a positive charge. In <b>positron emission</b> a proton turns into a neutron, a positron and a <b>neutrino</b> (<b>ν</b>).</p>
+ <span class="chemu9e"><span class="chemu9n"><sup>18</sup><sub>9</sub></span><b>F</b> → <span class="chemu9n"><sup>18</sup><sub>8</sub></span><b>O</b> + <span class="chemu9n"><sup>0</sup><sub>+1</sub></span><b>e</b> + <b>ν</b></span>
+ <p class="chemu9p">In <b>electron capture</b> the nucleus grabs one of its own inner electrons. A proton becomes a neutron.</p>
+ <span class="chemu9e"><span class="chemu9n"><sup>55</sup><sub>26</sub></span><b>Fe</b> + <span class="chemu9n"><sup>0</sup><sub>−1</sub></span><b>e</b> → <span class="chemu9n"><sup>55</sup><sub>25</sub></span><b>Mn</b> + <b>ν</b></span>
+ <h2 class="sec">Why does a nucleus decay?</h2>
+ <p class="chemu9p">Protons push each other apart. The <b>strong force</b> holds nucleons together, but only over a very short distance. Neutrons add strong force without adding push. A stable nucleus needs the right mix.</p>
+ <svg class="fig" viewBox="0 0 360 250" id="chemu9_band"></svg>
+ <div class="cap">Some stable nuclei (dots). Heavy stable nuclei need extra neutrons.</div>
+ <table class="tbl"><tr><th>the nucleus has</th><th>it tends to</th></tr>
+  <tr><td>too many neutrons</td><td>β⁻ (n → p)</td></tr>
+  <tr><td>too many protons</td><td>β⁺ or electron capture (p → n)</td></tr>
+  <tr><td>more than 82 protons</td><td>often α (none is stable)</td></tr></table>
+</section>
+
+<!-- 7 -->
+<section class="pg" data-ep="1" data-t="01 How we know">
+ <h2 class="sec">How we know: bend the rays</h2>
+ <p class="chemu9p">Around 1899 to 1903, Becquerel, the Curies, Rutherford and Villard sorted the rays from radioactive substances. An electric field is one way to tell them apart.</p>
+ <svg class="fig" viewBox="0 0 360 220" id="chemu9_field"></svg>
+ <div class="cap">Sketch, not to scale. Beta really bends far more than alpha.</div>
+ <div class="proof"><h4>Reading the bends</h4><ol>
+  <li>Bends toward the <b>negative</b> plate: the ray is positive (alpha).</li>
+  <li>Bends toward the <b>positive</b> plate: the ray is negative (beta).</li>
+  <li>Goes straight: no charge (gamma).</li>
+  <li>Alpha has twice the charge of beta but about 7300 times the mass, so it bends much less.</li></ol><div class="qed">∎</div></div>
+ <p class="chemu9p">In 1908–09 Rutherford and Royds trapped alpha particles in a sealed glass tube. After a few days the gas inside showed the spectrum of <b>helium</b>. So an alpha particle is a helium nucleus.</p>
+ <div class="cm"><div class="say j" data-mood="wow"><div>So they caught the “ray” and it was just helium!</div></div>
+  <div class="say d" data-mood="happy"><div>Much of the helium in party balloons began as alpha particles, deep underground.</div></div></div>
+</section>
+
+<!-- 8 -->
+<section class="pg" data-ep="1" data-t="01 Missing mass">
+ <h2 class="sec">Where the energy comes from</h2>
+ <p class="chemu9p">Weigh the pieces before and after a decay. The products are a little <b>lighter</b>. The missing mass <m>Δm</m> left as energy.</p>
+ <div class="board"><h4>Energy of a nuclear change</h4>
+  <span class="m eq">E = Δm c^2</span>
+  <small><br><m>Δm</m> = mass before − mass after. Masses in <b>u</b> (atomic mass unit). <m>1 u × c^2 = 931.5</m> MeV. One MeV (million electron-volts) is <m>1.602 × 10^{−13}</m> J.</small></div>
+ <p class="chemu9p">The <b>binding energy</b> of a nucleus is the energy needed to pull it fully apart. It equals the mass of the separate nucleons minus the mass of the nucleus, times <m>c^2</m>. A higher binding energy <b>per nucleon</b> means a tighter nucleus.</p>
+ <svg class="fig" viewBox="0 0 360 230" id="chemu9_bind"></svg>
+ <div class="cap">Real binding energies per nucleon. The curve peaks near iron and nickel.</div>
+ <div class="see"><b>See</b><div class="chemu9p">Going <b>up</b> the curve releases energy. Small nuclei can join (<b>fusion</b>, as in the Sun). Very big nuclei can split (<b>fission</b>, as in power reactors) or shed an alpha.</div></div>
+</section>
+
+<!-- 9 -->
+<section class="pg" data-ep="1" data-t="01 Worked examples">
+ <div class="ex"><h4><span>Example 1</span>Complete: polonium-210 (atomic number 84) sends out an alpha particle.</h4><div class="sol"><b>Solution</b>
+  top: <m>210 − 4 = 206</m><span class="why">Mass numbers balance.</span>
+  bottom: <m>84 − 2 = 82</m><span class="why">Charges balance. Element 82 is lead.</span>
+  <div class="ans"><b>Po-210 → Pb-206 + He-4</b></div></div></div>
+ <div class="ex"><h4><span>Example 2</span>Energy released when radium-226 decays to radon-222? <em class="on">mass</em></h4><div class="sol"><b>Solution</b>
+  atomic masses: <b>Ra</b> 226.025410 u, <b>Rn</b> 222.017578 u, <b>He</b> 4.002603 u<span class="why">The electrons balance, so atomic masses work for alpha decay.</span>
+  <m>Δm = 226.025410 − 222.017578 − 4.002603</m><br><m>= 0.005229</m> u<br>
+  <m>E = 0.005229 × 931.5 = 4.87</m> MeV<span class="why">Δm c².</span>
+  <div class="ans">4.87 MeV per nucleus. The light alpha takes most of it, about 4.78 MeV, and the radon recoils with the rest.</div></div></div>
+ <div class="ex"><h4><span>Example 3</span>Binding energy per nucleon of helium-4. <em class="tr">stretch</em></h4><div class="sol"><b>Solution</b>
+  2 <b>H</b> atoms (1.007825 u) + 2 neutrons (1.008665 u) <m>= 4.032980</m> u<span class="why">The separate pieces.</span>
+  <m>Δm = 4.032980 − 4.002603 = 0.030377</m> u
+  <m>E = 0.030377 × 931.5 = 28.3</m> MeV<br><m>28.3 ÷ 4 = 7.07</m> MeV<span class="why">Share it among 4 nucleons.</span>
+  <div class="ans">7.07 MeV per nucleon</div></div></div>
+</section>
+
+<!-- 10 -->
+<section class="pg" data-ep="1" data-t="01 Decay chains">
+ <h2 class="sec">One decay after another</h2>
+ <p class="chemu9p">If the new nucleus is also unstable, it decays again. This is a <b>decay chain</b>. Uranium-238 walks down to stable lead-206.</p>
+ <svg class="fig" viewBox="0 0 360 260" id="chemu9_chain"></svg>
+ <div class="cap">Main path of the uranium-238 chain. Red: α. Blue: β⁻.</div>
+ <div class="ex"><h4><span>Example 4</span>How many α and β⁻ decays take <b>U-238</b> (92) to <b>Pb-206</b> (82)?</h4><div class="sol"><b>Solution</b>
+  <m>238 − 206 = 32 = 4 × 8</m><span class="why">Only alpha changes the mass number: 8 alphas.</span>
+  <m>92 − 8 × 2 = 76</m><span class="why">After the alphas the atomic number would be 76.</span>
+  <m>82 − 76 = 6</m><span class="why">Each β⁻ adds 1.</span>
+  <div class="ans">8 α and 6 β⁻</div></div></div>
+ <div class="side"><b>Link</b><span><b>Radon</b> gas sits in the middle of this chain. It seeps out of the ground, and we will meet it again on page 21.</span></div>
+</section>
+
+<!-- 11 -->
+<section class="pg" data-ep="1" data-t="01 Practice and mistakes">
+ <div class="prob"><div class="goalmini">You can balance decays and find their energy.</div><h4>Problem set 1</h4>
+  <div class="parts">
+   <div class="part">(1) <b>Th-234</b> (90) does β⁻ decay. Product? <button class="reveal" data-a="Mass number stays 234, atomic number 90 + 1 = 91: protactinium, Pa-234.">Answer</button></div>
+   <div class="part">(2) <b>Na-22</b> (11) sends out a positron. Product? <button class="reveal" data-a="Mass 22, atomic number 11 − 1 = 10: neon, Ne-22.">Answer</button></div>
+   <div class="part">(3) <b>Am-241</b> (95), used in many smoke alarms, decays by α. Product? <button class="reveal" data-a="241 − 4 = 237 and 95 − 2 = 93: neptunium, Np-237.">Answer</button></div>
+   <div class="part">(4) <b>Co-60</b> β⁻ decays to <b>Ni-60</b>. Atomic masses 59.933816 u and 59.930786 u. Energy? <button class="reveal" data-a="#Δm = 59.933816 − 59.930786 = 0.003030# u. #E = 0.003030 × 931.5 = 2.82# MeV. (The emitted electron is already counted in the nickel atom’s mass.)">Answer</button></div>
+   <div class="part">(5) Carbon-14 has 8 neutrons and 6 protons; carbon-12 (stable) has 6 and 6. Likely decay of C-14? <button class="reveal" data-a="Too many neutrons, so β⁻: C-14 becomes N-14.">Answer</button></div>
+  </div></div>
+ <div class="cm"><span class="nar">Jun's notebook</span>
+  <div class="say j" data-mood="proud"><div>“In β⁻ decay an electron leaves, so the atomic number goes <b>down</b> by one.”</div></div>
+  <div class="say d shout" data-mood="wow"><div><span class="sfx s">Oops!</span> The electron is not one of the shell electrons. A neutron became a proton.</div></div>
+  <div class="say j" data-mood="facepalm"><div>So one more proton: the number goes up.</div></div></div>
+ <div class="warn"><h4>Common mistake</h4>
+  <p class="no">β⁻: C-14 (6) → boron (5).</p>
+  <p class="yes">β⁻: C-14 (6) → N-14 (7), because 6 = 7 + (−1).</p></div>
+ <div class="further"><div class="tag">Think further</div><p class="chemu9p">Burning 1 mol of methane gives about 890 kJ. How does 1 mol of radium alpha decays (4.87 MeV each) compare?</p>
+  <div class="part"><button class="reveal" data-a="#4.87 × 1.602×10^{−13} × 6.022×10^{23} = 4.70×10^{11}# J per mole, or #4.70×10^8# kJ. That is about 500 000 times more than burning methane.">Show answer</button></div></div>
+</section>
+
+<!-- 12 -->
+<section class="pg" data-ep="2" data-t="02 The charred log">
+ <div class="strip"><div class="n">02</div><div><small>Episode 2 <span class="stars" data-ep="2"></span></small><h1>Half-life and dating</h1></div></div>
+ <div class="goal"><b>Learning<br>goal</b><div>Use the decay law and half-life to find amounts, activities and ages.</div></div>
+ <div class="cm"><span class="nar">A field trip near Pemberton (Jun's sample is made up)</span>
+  <svg class="fig" viewBox="0 0 360 170" id="chemu9_log"></svg>
+  <div class="say j" data-mood="confused"><div>A burnt log in an old ash layer. How old is it?</div></div>
+  <div class="say d" data-mood="happy"><div>Mount Meager last erupted about <b>2360 years</b> ago (around 410 BCE). Geologists learned this partly from carbon in trees it buried. By page 17 you can do the sum.</div></div></div>
+ <div class="think"><div class="tag">Think first</div>
+  <div class="q"><b>1</b><div>You have 1000 unstable nuclei. Half decay in 10 minutes. How many remain after 30 minutes? <button class="reveal" data-a="About 125: 1000, 500, 250, 125.">Answer</button></div></div>
+  <div class="q"><b>2</b><div>Can you tell which nucleus will decay next? <button class="reveal" data-a="No. Each nucleus has the same chance, whatever its age. Only the crowd is predictable.">Answer</button></div></div></div>
+</section>
+
+<!-- 13 -->
+<section class="pg" data-ep="2" data-t="02 The decay law">
+ <p class="chemu9p">Every unstable nucleus of one kind has the same chance to decay in the next second. Twice as many nuclei give twice as many decays per second. That sentence is the whole theory.</p>
+ <div class="board"><h4>Decay law</h4>
+  <span class="m eq">\frac{dN}{dt} = −λN</span>
+  <small><br><m>N</m>: nuclei still unchanged. <m>λ</m>: <b>decay constant</b>, the chance per unit time. The minus sign means <m>N</m> goes down.</small></div>
+ <div class="proof"><h4>Solve it</h4><ol>
+  <li>Separate: <m>\frac{dN}{N} = −λ dt</m></li>
+  <li>Integrate (<a href="w10.html#p7"><m>ln</m> rule</a>): <m>ln N = −λt + c</m></li>
+  <li>At <m>t = 0</m>, <m>N = N_0</m>, so <m>N = N_0 e^{−λt}</m></li>
+  <li>Half left: <m>\frac{1}{2} = e^{−λT}</m>, so <m>λT = ln 2</m></li></ol><div class="qed">∎</div></div>
+ <div class="board"><h4>Half-life</h4>
+  <span class="m eq">T_{1/2} = \frac{ln 2}{λ} = \frac{0.693}{λ}</span>
+  <span class="m eq">N = N_0 (\frac{1}{2})^{t/T_{1/2}}</span>
+  <small><br>The <b>half-life</b> is the time for half of the nuclei to decay. It does not depend on how many you start with. This is <a href="chemu6.html#p10">first-order kinetics</a>.</small></div>
+ <p class="chemu9p">The <b>activity</b> <m>A</m> is the number of decays per second: <m>A = λN</m>. The unit is the <b>becquerel</b> (Bq), one decay per second. Since <m>A</m> is proportional to <m>N</m>, it halves every half-life too.</p>
+</section>
+
+<!-- 14 -->
+<section class="pg" data-ep="2" data-t="02 Testing the law">
+ <h2 class="sec">How we know</h2>
+ <p class="chemu9p">Count a short-lived sample again and again. (Made-up class data for fluorine-18, background already subtracted.)</p>
+ <table class="tbl"><tr><th>t (min)</th><td>0</td><td>55</td><td>110</td><td>165</td><td>220</td><td>330</td></tr>
+  <tr><th>A (Bq)</th><td>800</td><td>560</td><td>405</td><td>283</td><td>198</td><td>101</td></tr>
+  <tr><th>ln A</th><td>6.68</td><td>6.33</td><td>6.00</td><td>5.65</td><td>5.29</td><td>4.62</td></tr></table>
+ <p class="chemu9p">The decay law says <m>ln A = ln A_0 − λt</m>: a straight line with slope <m>−λ</m>.</p>
+ <svg class="fig" viewBox="0 0 360 220" id="chemu9_lnA"></svg>
+ <div class="ex"><h4><span>See</span>Half-life from the slope</h4><div class="sol"><b>Solution</b>
+  <m>slope = \frac{4.62 − 6.68}{330} = −0.00624</m> per min<br>
+  <m>T_{1/2} = \frac{0.693}{0.00624} = 111</m> min<span class="why">The accepted value for F-18 is about 110 min.</span></div></div>
+ <p class="chemu9p">Heating, pressure and chemical bonding hardly change nuclear half-lives (electron capture shifts very slightly). That is why a nucleus makes a good clock.</p>
+</section>
+
+<!-- 15 -->
+<section class="pg" data-ep="2" data-t="02 Fast and slow clocks">
+ <h2 class="sec">From minutes to billions of years</h2>
+ <table class="tbl"><tr><th>nuclide</th><th>half-life</th><th>decay</th><th>used for</th></tr>
+  <tr><td><b>F-18</b></td><td>110 min</td><td>β⁺</td><td>PET scans</td></tr>
+  <tr><td><b>Tc-99m</b></td><td>6.01 h</td><td>γ</td><td>body scans</td></tr>
+  <tr><td><b>Rn-222</b></td><td>3.82 days</td><td>α</td><td>a home hazard</td></tr>
+  <tr><td><b>I-131</b></td><td>8.02 days</td><td>β⁻, γ</td><td>thyroid treatment</td></tr>
+  <tr><td><b>Co-60</b></td><td>5.27 years</td><td>β⁻, γ</td><td>sterilizing tools</td></tr>
+  <tr><td><b>C-14</b></td><td>5730 years</td><td>β⁻</td><td>dating wood, bone</td></tr>
+  <tr><td><b>K-40</b></td><td>1.25 × 10⁹ y</td><td>β⁻, capture</td><td>dating rocks</td></tr>
+  <tr><td><b>U-238</b></td><td>4.47 × 10⁹ y</td><td>α</td><td>dating rocks</td></tr></table>
+ <svg class="fig" viewBox="0 0 360 200" id="chemu9_half"></svg>
+ <div class="cap">The same shape for every nuclide. Only the time scale differs.</div>
+ <p class="chemu9p">The “m” in Tc-99m means <b>metastable</b>: an excited nucleus that waits a while before sending out its gamma ray.</p>
+ <div class="side tip"><b>Trade-off</b><span>For a scan you want a half-life long enough to do the job and short enough that the dose soon fades.</span></div>
+</section>
+
+<!-- 16 -->
+<section class="pg" data-ep="2" data-t="02 Worked examples">
+ <div class="ex"><h4><span>Example 5</span>A hospital has 800 MBq (made up) of <b>Tc-99m</b> at 8 a.m. How much at 8 p.m.?</h4><div class="sol"><b>Solution</b>
+  <m>\frac{t}{T_{1/2}} = \frac{12}{6.01} = 2.00</m><span class="why">About two half-lives.</span>
+  <m>A = 800 × (\frac{1}{2})^{2.00} = 200</m>
+  <div class="ans">about 200 MBq</div></div></div>
+ <div class="ex"><h4><span>Example 6</span>How long until only 5% of an <b>I-131</b> dose remains? <em class="on">ln</em></h4><div class="sol"><b>Solution</b>
+  <m>0.05 = e^{−λt}</m>, so <m>t = \frac{ln 20}{λ} = 8.02 × \frac{ln 20}{ln 2}</m><span class="why">Take ln of both sides.</span>
+  <m>t = 8.02 × 4.32 = 34.7</m>
+  <div class="ans">about 35 days (by decay alone; the body also removes iodine)</div></div></div>
+ <div class="ex"><h4><span>Example 7</span>Activity of 1.00 g of radium-226 (<m>T_{1/2} = 1600</m> y). <em class="tr">stretch</em></h4><div class="sol"><b>Solution</b>
+  <m>λ = \frac{0.693}{1600 × 3.156×10^7} = 1.37×10^{−11}</m> per s<span class="why">1 year is 3.156 × 10⁷ s.</span>
+  <m>N = \frac{1.00}{226} × 6.022×10^{23} = 2.66×10^{21}</m><span class="why">Moles times Avogadro’s number.</span>
+  <m>A = λN = 3.66×10^{10}</m> Bq
+  <div class="ans"><span>about 3.7 × 10¹⁰ Bq. An old unit, the <b>curie</b>, was chosen to be about this.</span></div></div></div>
+</section>
+
+<!-- 17 -->
+<section class="pg" data-ep="2" data-t="02 Carbon dating">
+ <h2 class="sec">A clock that starts at death</h2>
+ <p class="chemu9p">Cosmic rays make neutrons high in the air. A neutron hits nitrogen and makes carbon-14:</p>
+ <span class="chemu9e"><span class="chemu9n"><sup>14</sup><sub>7</sub></span><b>N</b> + <span class="chemu9n"><sup>1</sup><sub>0</sub></span><b>n</b> → <span class="chemu9n"><sup>14</sup><sub>6</sub></span><b>C</b> + <span class="chemu9n"><sup>1</sup><sub>1</sub></span><b>H</b></span>
+ <svg class="fig" viewBox="0 0 360 180" id="chemu9_cycle"></svg>
+ <p class="chemu9p">The <b>C-14</b> ends up in <b>CO₂</b>, then in plants and animals. A living thing keeps taking it in. At death the supply stops and the clock starts. Living carbon gives about <b>0.230 Bq per gram</b>.</p>
+ <div class="board"><h4>Radiocarbon age</h4><span class="m eq">t = \frac{T_{1/2}}{ln 2} ln \frac{A_0}{A}</span>
+  <small><br><m>T_{1/2} = 5730</m> y, <m>A_0</m> living activity, <m>A</m> sample activity.</small></div>
+ <div class="ex"><h4><span>Example 8</span>Jun’s charred wood gives 0.171 Bq per gram of carbon (made up). Age?</h4><div class="sol"><b>Solution</b>
+  <m>\frac{T_{1/2}}{ln 2} = \frac{5730}{0.6931} = 8267</m> y
+  <m>t = 8267 × ln \frac{0.230}{0.171} = 8267 × 0.296 = 2450</m>
+  <div class="ans">about 2400 to 2500 years: it fits the eruption</div></div></div>
+ <p class="chemu9p">Catches: the air’s <b>C-14</b> level has changed over time, so labs <b>calibrate</b> with tree rings. After about 50 000 years too little is left to measure. It only dates things that were once alive.</p>
+</section>
+
+<!-- 18 -->
+<section class="pg" data-ep="2" data-t="02 Dating rocks">
+ <h2 class="sec">Rocks need slower clocks</h2>
+ <p class="chemu9p">When a crystal forms, it locks in some <b>parent</b> nuclide. Over time each decayed parent becomes a <b>daughter</b> atom trapped beside it.</p>
+ <svg class="fig" viewBox="0 0 360 150" id="chemu9_zircon"></svg>
+ <div class="cap">Count parents <m>P</m> and daughters <m>D</m> now. Together they were the parents at the start.</div>
+ <div class="board"><h4>Parent and daughter</h4>
+  <span class="m eq">P = (P + D) e^{−λt}</span>
+  <span class="m eq">t = \frac{1}{λ} ln(1 + \frac{D}{P})</span>
+  <small><br>Needs: no daughter at the start (or a way to correct for it), and nothing gained or lost since.</small></div>
+ <div class="ex"><h4><span>Example 9</span>A zircon has 0.0800 <b>Pb-206</b> atoms per <b>U-238</b> atom (made up). Age?</h4><div class="sol"><b>Solution</b>
+  <m>λ = \frac{0.6931}{4.47×10^9} = 1.551×10^{−10}</m> per year<br>
+  <m>t = \frac{ln 1.0800}{λ} = \frac{0.07696}{1.551×10^{−10}}</m><br><m>= 4.96×10^8</m> y<span class="why">The chain’s later steps are fast, so lead-206 is the daughter.</span>
+  <div class="ans">about 500 million years</div></div></div>
+ <div class="side tip"><b>BC rocks</b><span>The fossil beds of the <b>Burgess Shale</b>, in Yoho National Park, are about 508 million years old. Ages like this rest on clocks such as uranium–lead.</span></div>
+</section>
+
+<!-- 19 -->
+<section class="pg" data-ep="2" data-t="02 Practice and mistakes">
+ <div class="prob"><div class="goalmini">You can work with half-lives.</div><h4>Problem set 2</h4>
+  <div class="parts">
+   <div class="part">(1) Find <m>λ</m> for <b>Rn-222</b> (<m>T_{1/2} = 3.82</m> days). <button class="reveal" data-a="#\frac{0.693}{3.82} = 0.181# per day.">Answer</button></div>
+   <div class="part">(2) What fraction of that radon is left after 10 days? <button class="reveal" data-a="#e^{−0.181 × 10} = 0.163#, about 16%.">Answer</button></div>
+   <div class="part">(3) Activity falls from 640 Bq to 80 Bq in 24 days. Half-life? <button class="reveal" data-a="#\frac{80}{640} = \frac{1}{8}#, three half-lives. So 24 ÷ 3 = 8.0 days.">Answer</button></div>
+   <div class="part">(4) A bone keeps 25% of its living C-14 activity. Age? <button class="reveal" data-a="Two half-lives: 2 × 5730 = 11 460 years.">Answer</button></div>
+   <div class="part">(5) <m>N = 1.0 × 10^{12}</m> nuclei, <m>λ = 1.0 × 10^{−4}</m> per s. Activity? <button class="reveal" data-a="#A = λN = 1.0×10^8# Bq.">Answer</button></div>
+  </div></div>
+ <div class="cm"><span class="nar">Jun's homework</span>
+  <div class="say j" data-mood="proud"><div>“Half-life 5730 years, so after 11 460 years all the C-14 is gone.”</div></div>
+  <div class="say d" data-mood="point"><div>Each half-life takes half of what is <b>left</b>, not half of the start.</div></div>
+  <div class="say j" data-mood="think"><div>So 100%, 50%, 25%. A quarter is still there.</div></div></div>
+ <div class="warn"><h4>Common mistake</h4>
+  <p class="no">Two half-lives: nothing left. Or: after 1.5 half-lives, 25% left.</p>
+  <p class="yes">Fraction left = (½)^(t/T). After 1.5 half-lives it is 35%.</p></div>
+ <div class="further"><div class="tag">Think further</div><p class="chemu9p">The mean lifetime is <m>τ = \frac{1}{λ}</m>. Why is it longer than the half-life?</p>
+  <div class="part"><button class="reveal" data-a="#τ = \frac{T_{1/2}}{ln 2} = 1.44 T_{1/2}#. A few nuclei survive a very long time, and this long tail pulls the average up above the middle value.">Show answer</button></div></div>
+</section>
+
+<!-- 20 -->
+<section class="pg" data-t="Together">
+ <div class="together"><div class="tag">Together</div>
+  <p class="chemu9p">A made-up old antler gives 0.0575 Bq per gram of carbon. Living carbon gives 0.230 Bq per gram. How old is it? Tap a tile, then its box.</p>
+  <svg class="fig" viewBox="0 0 360 180" id="chemu9_tog"></svg>
+  <p class="chemu9p">Step 1. Fraction left, <m>A ÷ A_0</m>: <span class="blank" data-k="0.250"></span></p>
+  <p class="chemu9p">Step 2. That is <m>(\frac{1}{2})^n</m> with <m>n</m> = <span class="blank" data-k="2"></span></p>
+  <p class="chemu9p">Step 3. Age = <m>n</m> × <span class="blank" data-k="5730 y"></span></p>
+  <p class="chemu9p">Step 4. Age: <span class="blank" data-k="11 460 y"></span></p>
+  <p class="chemu9p">Step 5. One more half-life and the activity would be <span class="blank" data-k="0.0288 Bq/g"></span></p>
+  <div class="picks"><button>5730 y</button><button>0.0288 Bq/g</button><button>2</button><button>0.250</button><button>11 460 y</button></div>
+  <p class="done">Done! The antler is about 11 000 radiocarbon years old. A real lab would now calibrate it to calendar years.</p></div>
+ <div class="cm"><div class="say j" data-mood="happy"><div>When the numbers are neat, I just count halvings.</div></div>
+  <div class="say d" data-mood="happy"><div>And when they are not neat, you take <m>ln</m>. Same clock.</div></div></div>
+</section>
+
+<!-- 21 -->
+<section class="pg explore" data-t="Explore: radon and scans">
+ <div class="strip"><div class="n">✦</div><div><small>Explore &amp; connect</small><h1>Basements and hospitals</h1></div></div>
+ <h2 class="sec">Radon at home</h2>
+ <svg class="fig" viewBox="0 0 360 180" id="chemu9_house"></svg>
+ <p class="chemu9p"><b>Radon</b> is a colourless, odourless gas from uranium in soil and rock. It can collect in basements. Breathed in, it and its daughters give off alpha particles inside the lungs. Health Canada’s guideline is <b>200 Bq/m³</b>; a test kit tells you your level.</p>
+ <div class="further"><div class="tag">Try it</div><p class="chemu9p">How many radon atoms in 1 m³ give 200 Bq? (<m>T_{1/2} = 3.82</m> days.)</p>
+  <div class="part"><button class="reveal" data-a="#λ = \frac{0.693}{3.82 × 86400} = 2.10×10^{−6}# per s. #N = \frac{A}{λ} = \frac{200}{2.10×10^{−6}} = 9.5×10^7#. Ninety-five million atoms, yet far too few to weigh.">Show answer</button></div></div>
+ <h2 class="sec">A sugar that glows on a scan</h2>
+ <p class="chemu9p">For a PET scan, a chemist swaps one <b>–OH</b> group of glucose for an <b>F-18</b> atom (see <a href="chemf8.html#p10">functional groups</a>). Busy cells take up more of this sugar. Each positron meets an electron, and two gamma rays fly off in opposite directions.</p>
+ <p class="chemu9p">In Vancouver, TRIUMF’s small TR13 cyclotron makes F-18 by firing 13 MeV protons at a target of oxygen-18 water (<a href="https://proceedings.jacow.org/IPAC2017/papers/thpva130.pdf">a 2017 paper</a>). With a 110 min half-life, it must travel fast. More on the physics: <a href="physu17.html#p18">Physics U17</a>.</p>
+</section>
+
+<!-- 22 -->
+<section class="pg tool" data-t="Tech tool: decay lab">
+ <div class="strip"><div class="n">⚙</div><div><small>Tech tool</small><h1>The decay lab</h1></div></div>
+ <div class="cm"><svg class="fig" viewBox="0 0 360 200" id="chemu9_sim"></svg>
+  <label>Nuclide: <span id="chemu9_oI"></span><input type="range" id="chemu9_I" min="0" max="4" value="0"></label>
+  <label>Time: <span id="chemu9_on"></span><input type="range" id="chemu9_n" min="0" max="6" step="0.1" value="1"></label>
+  <div class="read"><div>time passed<b id="chemu9_rt"></b></div><div>still unchanged<b id="chemu9_rf"></b></div></div></div>
+ <div class="cm"><svg class="fig" viewBox="0 0 360 190" id="chemu9_sim2"></svg>
+  <label>C-14 left in the sample: <span id="chemu9_oP"></span><input type="range" id="chemu9_P" min="1" max="100" value="50"></label>
+  <div class="read"><div>radiocarbon age<b id="chemu9_ra"></b></div><div>activity (Bq/g)<b id="chemu9_rA"></b></div></div></div>
+ <div class="think"><div class="tag">Try these</div>
+  <div class="q"><b>1</b><div>Choose F-18. When is one eighth left? <button class="reveal" data-a="3 half-lives: 330 min. The slider shows 12.5%.">Answer</button></div></div>
+  <div class="q"><b>2</b><div>What C-14 percentage gives the age of the eruption, about 2360 years? <button class="reveal" data-a="About 75%.">Answer</button></div></div></div>
+ <div class="side"><b>Model</b><span>The 100 squares show the average. A real sample of 100 nuclei would wobble around it.</span></div>
+</section>
+
+<!-- 23 -->
+<section class="pg review" data-t="Review: summary">
+ <div class="strip"><div class="n">✔</div><div><small>Chapter review</small><h1>The whole chapter</h1></div></div>
+ <div class="board"><h4>Delta’s summary</h4>
+  <p>❶ Balance mass numbers and charges.</p>
+  <p>❷ α: −4, −2. β⁻: atomic number +1. β⁺ and capture: −1. γ: no change.</p>
+  <p>❸ <m>E = Δm c^2</m>, 1 u ↔ 931.5 MeV</p>
+  <p>❹ <m>N = N_0 e^{−λt} = N_0 (\frac{1}{2})^{t/T_{1/2}}</m></p>
+  <p>❺ <m>T_{1/2} = \frac{ln 2}{λ}</m>, <m>A = λN</m></p>
+  <p>❻ <m>t = \frac{1}{λ} ln \frac{A_0}{A}</m> (carbon); <m>t = \frac{1}{λ} ln(1 + \frac{D}{P})</m> (rocks)</p></div>
+ <svg class="fig" viewBox="0 0 360 140" id="chemu9_flow"></svg>
+ <table class="tbl"><tr><th></th><th>chemical reaction</th><th>nuclear change</th></tr>
+  <tr><td>what moves</td><td>electrons</td><td>protons, neutrons</td></tr>
+  <tr><td>element</td><td>stays</td><td>can change</td></tr>
+  <tr><td>energy</td><td>about eV</td><td>about MeV</td></tr>
+  <tr><td>heat changes rate?</td><td>yes, a lot</td><td>no (hardly)</td></tr></table>
+</section>
+
+<!-- 24 -->
+<section class="pg review" data-t="Review: 1–7">
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>1 &nbsp;Which decay lowers the atomic number by 2?</h4>
+  <div class="mc">
+   <button data-w="β⁻ turns a neutron into a proton, so 6 becomes 7 (C-14 to N-14): up by 1. Rule: only alpha takes away two protons.">β⁻</button>
+   <button data-r="An alpha particle carries 2 protons.">α</button>
+   <button data-w="A gamma photon has no charge: 88 − 0 = 88. Rule: gamma changes energy only.">γ</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>2 &nbsp;<b>Cs-137</b> (55) does β⁻ decay. Write the product.</h4>
+  <div class="part"><button class="reveal" data-a="Mass 137, atomic number 56: Ba-137. Check: 55 = 56 + (−1).">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>3 &nbsp;<b>F-18</b> (9) sends out a positron. Product?</h4>
+  <div class="mc">
+   <button data-w="You added a proton: 9 + 1 = 10 is neon. Charge would be 9 on the left but 10 + 1 = 11 on the right. Rule: β⁺ lowers the atomic number.">Ne-18</button>
+   <button data-w="You changed the mass number: 18 − 1 = 17. A positron has mass number 0. Rule: top numbers must balance.">O-17</button>
+   <button data-r="9 = 8 + (+1), and 18 = 18 + 0.">O-18</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>4 &nbsp;A sample of 64 mg has a half-life of 3 days. How much is left after 12 days?</h4>
+  <div class="part"><button class="reveal" data-a="4 half-lives: 64, 32, 16, 8, 4. So 4 mg of the original nuclide.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>5 &nbsp;Which nuclide gives a good date for a 3000-year-old wooden post?</h4>
+  <div class="mc">
+   <button data-w="U-238 barely changes: 3000 years is 3000 ÷ 4.47 × 10⁹, under a millionth of a half-life, and wood traps no uranium clock. Rule: match the half-life to the age.">U-238</button>
+   <button data-w="F-18 is gone at once: one day is 13 half-lives, leaving about 0.01%. Rule: match the half-life to the age.">F-18</button>
+   <button data-r="Wood was alive, and 5730 years suits a 3000-year age.">C-14</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>6 &nbsp;<b>Na-24</b> has <m>T_{1/2} = 15.0</m> h. What percentage remains after 40 h?</h4>
+  <div class="part"><button class="reveal" data-a="#(\frac{1}{2})^{40/15.0} = (\frac{1}{2})^{2.67} = 0.157#, about 16%.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>7 &nbsp;If the half-life is doubled, the decay constant <m>λ</m> is…</h4>
+  <div class="mc">
+   <button data-w="λ is not proportional to the half-life: with T = 10 s, λ = 0.0693; with 20 s it is 0.0347. Rule: λ = ln 2 ÷ T.">doubled</button>
+   <button data-r="#λ = \frac{ln 2}{T_{1/2}}#, so it halves.">halved</button>
+   <button data-w="Only one power of T is in the formula: from 10 s to 20 s, λ goes 0.0693 to 0.0347, not to 0.0173. Rule: λ = ln 2 ÷ T.">divided by 4</button>
+  </div></div>
+</section>
+
+<!-- 25 -->
+<section class="pg review boss" data-t="Review: 8–14 boss battle">
+ <div class="strip"><div class="n">☠</div><div><small>Problems 8–14</small><h1>Boss battle!</h1></div></div>
+ <div class="hp">BOSS HP <i></i></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>8 &nbsp;Why can a nuclear decay release energy?</h4>
+  <div class="mc">
+   <button data-w="Electrons are not where MeV come from: chemical changes give a few eV, about a million times less than 4.87 MeV. Rule: the energy is in the nucleus.">electrons fall to lower shells</button>
+   <button data-r="The missing mass turns into energy, #E = Δm c^2#.">the products have slightly less mass</button>
+   <button data-w="Mass numbers are kept: 226 = 222 + 4. The exact masses differ by 0.005229 u. Rule: count nucleons for balance, weigh them for energy.">a nucleon is destroyed</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>9 &nbsp;<b>K-40</b> can also capture an electron to become <b>Ar-40</b>. Masses 39.963998 u and 39.962383 u. Energy?</h4>
+  <div class="part"><button class="reveal" data-a="#Δm = 0.001615# u, #E = 0.001615 × 931.5 = 1.50# MeV.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>10 &nbsp;A sample’s activity drops to 30% of its start in 52 h. Half-life?</h4>
+  <div class="part"><button class="reveal" data-a="#λ = \frac{ln(1/0.30)}{52} = 0.02315# per h. #T_{1/2} = \frac{0.693}{0.02315} = 29.9#, about 30 h.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>11 &nbsp;A wood sample has 0.0920 Bq/g (living: 0.230). Age?</h4>
+  <div class="mc">
+   <button data-w="You took the fraction as a straight line: (1 − 0.40) × 11 460 = 6900. But 6900 y leaves 43%, not 40%. Rule: decay is exponential, use ln.">6900 years</button>
+   <button data-r="#t = 8267 × ln 2.5 = 8267 × 0.916 = 7570# years.">7600 years</button>
+   <button data-w="You used log base 10: 8267 × 0.398 = 3290. Check: 3290 y leaves 67%, not 40%. Rule: use natural log, ln.">3300 years</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>12 &nbsp;A rock has <b>Ar-40</b> ÷ <b>K-40</b> = 0.00500 (made up). Only 10.7% of K-40 decays make argon. Age? (<m>T_{1/2} = 1.25×10^9</m> y)</h4>
+  <div class="part"><button class="reveal" data-a="Each argon stands for #\frac{1}{0.107}# decays: #\frac{D}{P} = \frac{0.00500}{0.107} = 0.0467#. #λ = 5.545×10^{−10}# per y. #t = \frac{ln 1.0467}{λ} = 8.2×10^7# years.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>13 &nbsp;Thorium-232 (90) ends at lead-208 (82). How many α and β⁻?</h4>
+  <div class="mc">
+   <button data-w="Six alphas give 90 − 12 = 78, so 4 betas are needed, not 0. Rule: balance the mass number, then the charge.">6 α, 0 β⁻</button>
+   <button data-w="Four alphas give 232 − 16 = 216, not 208. Rule: (232 − 208) ÷ 4 = number of alphas.">4 α, 6 β⁻</button>
+   <button data-r="#\frac{232 − 208}{4} = 6# α, then #82 − (90 − 12) = 4# β⁻.">6 α, 4 β⁻</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Boss</span>14 &nbsp;A patient gets 600 MBq of <b>Tc-99m</b> (made-up dose). The body also clears it with a half-time of 24 h. Activity left in the body after 12 h?</h4>
+  <div class="part"><button class="reveal" data-a="Both act at once, so the constants add: #λ = \frac{0.693}{6.01} + \frac{0.693}{24} = 0.1442# per h. #A = 600 e^{−0.1442 × 12} = 106# MBq.">Show solution</button></div></div>
+ <div class="cm clear"><span class="sfx">Chapter clear!</span>
+  <div class="say j" data-mood="cheer"><div>I can read a clock made of atoms!</div></div></div>
+</section>
+
+<!-- 26 -->
+<section class="pg" data-t="Milestone check">
+ <h2 class="sec">Milestone check</h2>
+ <div class="cm"><svg class="fig" viewBox="0 0 360 130" id="chemu9_mile"></svg>
+  <div class="say d" data-mood="point"><div>Milestone 4 is general chemistry 2, and this is its last chapter. Try these without looking back.</div></div></div>
+ <div class="prob"><h4>I can use rate laws and half-lives.</h4>
+  <div class="part">A first-order drug has <m>k = 0.0693</m> per min. Half-life? <button class="reveal" data-a="#\frac{0.693}{0.0693} = 10.0# min.">Check</button></div>
+  <a class="chemu9go" href="chemu6.html#p15">Not yet? Chemistry U6 ›</a></div>
+ <div class="prob"><h4>I can predict spontaneity with ΔG.</h4>
+  <div class="part"><m>ΔH = −100</m> kJ, <m>ΔS = −200</m> J/K, at 298 K. Spontaneous? <button class="reveal" data-a="#ΔG = −100 − 298 × (−0.200) = −40.4# kJ. Negative, so yes.">Check</button></div>
+  <a class="chemu9go" href="chemu7.html#p10">Not yet? Chemistry U7 ›</a></div>
+ <div class="prob"><h4>I can use the Nernst equation.</h4>
+  <div class="part"><m>E° = 1.10</m> V, <m>n = 2</m>, <m>Q = 100</m>, 25 °C. <m>E</m>? <button class="reveal" data-a="#E = 1.10 − \frac{0.0592}{2} × log 100 = 1.04# V.">Check</button></div>
+  <a class="chemu9go" href="chemu8.html#p12">Not yet? Chemistry U8 ›</a></div>
+ <div class="cm"><div class="say j" data-mood="wow"><div>General chemistry done. What is next?</div></div>
+  <div class="say d" data-mood="happy"><div>Carbon. Millions of molecules, and how their shapes change what they do. Year 2: organic chemistry.</div></div></div>
+ <a class="chemu9go" href="chemu10.html">Next: Chemistry U10, Structure and isomers ›</a>
+ <a class="chemu9go" href="chemu8.html">Back: Chemistry U8, Electrochemistry in depth ›</a>
+</section>
+</div>
+
+<nav id="bar"><button id="prev">‹</button><button id="cbtn">Contents</button><span id="pno"></span><button class="nx" id="next">Next ›</button></nav>
+<div id="toc"><div><h3>Contents</h3><div id="tocl"></div></div></div>
+<script src="book.js"></script>
+<script src="toon.js"></script>
+<script>
+toonFeedback.right=['j','happy'];
+const chemu9_K='#1d2433',chemu9_B='#2f7de1',chemu9_R='#d23c4a',chemu9_G='#0e7c75',chemu9_D='#5b6576';
+const chemu9_t=(x,y,t,c=chemu9_K,s=12,a='middle')=>label(x,y,t,{c,s,a});
+const chemu9_r=(x,y,w,h,f,o='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}" ${o}/>`;
+const chemu9_c=(x,y,r,f,o='')=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" stroke="${chemu9_K}" stroke-width="1.2" ${o}/>`;
+const chemu9_bx=`stroke="${chemu9_K}" stroke-width="2"`;
+/* nucleus: protons red, neutrons grey, packed on a spiral */
+function chemu9_nuc(x,y,p,n,r=5){let s='';const N=p+n;let used=0;for(let k=0;k<N;k++){const a=k*2.39996,d=r*1.15*Math.sqrt(k),isP=Math.floor((k+1)*p/N)>used;if(isP)used++;
+ s+=chemu9_c((x+d*Math.cos(a)).toFixed(1),(y+d*Math.sin(a)).toFixed(1),r,isP?'#ef5f6b':'#cfd6e2')}return s}
+/* axes with ticks */
+function chemu9_axes(p,x0,y0,xs,ys){return stroke(`M${p.X(x0)} ${p.Y(y0)}H344M${p.X(x0)} 12V${p.Y(y0)}`,'#9aa3b2',1.2)
+ +xs.map(([v,l])=>stroke(`M${p.X(v)} ${p.Y(y0)-4}v8`,chemu9_D,1.5)+chemu9_t(p.X(v),p.Y(y0)+14,l,chemu9_D,11)).join('')
+ +ys.map(([v,l])=>stroke(`M${p.X(x0)-4} ${p.Y(v)}h8`,chemu9_D,1.5)+chemu9_t(p.X(x0)-6,p.Y(v)+4,l,chemu9_D,11,'end')).join('')}
+const chemu9_path=(p,pts,c,w=3,d='')=>stroke('M'+pts.map(([x,y])=>p.X(x).toFixed(1)+' '+p.Y(y).toFixed(1)).join('L'),c,w,d?`stroke-dasharray="${d}"`:'');
+
+/* cover */
+S('chemu9_cover',chemu9_r(0,0,360,180,'#eaf6ff','rx="12"')+chemu9_nuc(70,74,8,10,9)+arrow(108,52,142,30,chemu9_R,3)+chemu9_nuc(160,26,2,2,7)+chemu9_t(184,30,'α',chemu9_R,18,'start')
+ +chemu9_r(30,140,112,18,'#8a5a3b',`rx="9" ${chemu9_bx}`)+chemu9_t(86,174,'how old?',chemu9_K,13)+toonAt('j','wow',190,96,.95)+toonAt('d','point',270,92,1));
+
+/* counter */
+S('chemu9_counter',bg(160,'#fff6d9')+chemu9_r(0,128,360,32,'#e8d3a8')+chemu9_r(44,62,100,66,'#5b6576',`rx="10" ${chemu9_bx}`)+chemu9_r(56,72,76,24,'#cfe9d9')+chemu9_t(94,89,'17 /min',chemu9_K,13)+chemu9_c(74,112,6,'#ffc93c')+chemu9_c(114,112,6,'#ef5f6b')
+ +stroke('M144 96q24 -6 30 18',chemu9_K,3)+chemu9_r(166,110,52,18,'#9aa3b2',`rx="8" ${chemu9_bx}`)+chemu9_t(40,30,'click!',chemu9_R,15)+chemu9_t(122,46,'click!',chemu9_R,12)+chemu9_t(190,86,'click!',chemu9_R,13)
+ +chemu9_t(94,148,'empty bench',chemu9_D,11)+toonAt('j','wow',222,52,.95)+toonAt('d','happy',290,48,.9));
+
+/* notation */
+S('chemu9_nota',bg(150)+chemu9_t(92,54,'14',chemu9_R,26,'end')+chemu9_t(92,100,'6',chemu9_B,26,'end')+chemu9_t(98,88,'C',chemu9_K,56,'start')
+ +chemu9_t(12,24,'mass number',chemu9_R,12,'start')+chemu9_t(12,124,'atomic number',chemu9_B,12,'start')+stroke('M40 30l24 12M46 112l28 -10',chemu9_D,1.5)
+ +chemu9_nuc(250,68,6,8,9)+chemu9_c(186,132,6,'#ef5f6b')+chemu9_t(198,136,'6 protons',chemu9_K,12,'start')+chemu9_c(274,132,6,'#cfd6e2')+chemu9_t(286,136,'8 neutrons',chemu9_K,12,'start'));
+
+/* stopping */
+S('chemu9_stop',bg(180)+chemu9_c(30,90,18,'#ffc93c')+chemu9_t(30,126,'source',chemu9_D,11)
+ +chemu9_r(120,24,6,132,'#fff',chemu9_bx)+chemu9_r(204,24,14,132,'#aab4c4',chemu9_bx)+chemu9_r(280,24,40,132,'#8b95a7',chemu9_bx)
+ +arrow(50,62,118,46,chemu9_R,4)+chemu9_t(80,40,'α',chemu9_R,16)+arrow(52,90,202,90,chemu9_B,3)+chemu9_t(160,82,'β',chemu9_B,16)
+ +stroke('M50 118q10 -10 20 2t20 4t20 4t20 4t20 4t20 4t20 4t20 3t20 3t20 2t20 2t20 2',chemu9_G,2.5)+stroke('M290 144h30',chemu9_G,1.5,'stroke-dasharray="3 4"')+arrow(320,147,350,148,chemu9_G,1.5)+chemu9_t(96,148,'γ',chemu9_G,16)
+ +chemu9_t(123,172,'paper',chemu9_K,11)+chemu9_t(211,172,'aluminium',chemu9_K,11)+chemu9_t(300,172,'thick lead',chemu9_K,11));
+
+/* band of stability */
+{const p=plot('chemu9_band',v=>0,-9,96,-8,140),st=[[2,2],[6,6],[8,8],[14,14],[20,20],[26,30],[38,50],[47,60],[50,70],[56,82],[66,98],[74,110],[79,118],[82,126]];
+ S('chemu9_band',bg(250)+chemu9_axes(p,0,0,[20,40,60,80].map(v=>[v,v]),[40,80,120].map(v=>[v,v]))
+ +chemu9_path(p,[[0,0],[88,88]],chemu9_D,1.8,'5 5')+chemu9_t(p.X(86),p.Y(72),'N = Z',chemu9_D,12)+st.map(([z,n])=>plotDot(p,z,n,chemu9_G)).join('')
+ +chemu9_t(p.X(22),p.Y(88),'too many n: β⁻',chemu9_B,13)+arrow(p.X(30),p.Y(83),p.X(40),p.Y(62),chemu9_B,2)
+ +chemu9_t(p.X(60),p.Y(30),'too many p: β⁺, capture',chemu9_R,13)+arrow(p.X(54),p.Y(37),p.X(44),p.Y(50),chemu9_R,2)
+ +chemu9_t(p.X(79),p.Y(133),'Pb-208',chemu9_K,11,'end')+chemu9_t(p.X(0)+8,20,'neutrons N',chemu9_K,12,'start')+chemu9_t(344,p.Y(0)-8,'protons Z',chemu9_K,12,'end'))}
+
+/* rays in an electric field */
+S('chemu9_field',bg(220)+chemu9_r(120,30,190,14,'#ef5f6b',chemu9_bx)+chemu9_t(215,22,'positive plate  + + +',chemu9_R,12)+chemu9_r(120,176,190,14,'#a9ccf5',chemu9_bx)+chemu9_t(215,208,'negative plate  − − −',chemu9_B,12)
+ +chemu9_r(16,88,48,44,'#8b95a7',`rx="6" ${chemu9_bx}`)+chemu9_t(40,150,'source in',chemu9_D,11)+chemu9_t(40,164,'lead box',chemu9_D,11)
+ +stroke('M64 110H330',chemu9_G,3)+chemu9_t(344,108,'γ',chemu9_G,18)+stroke('M64 110H120Q190 106 250 46',chemu9_B,3)+chemu9_t(266,62,'β⁻',chemu9_B,16)
+ +stroke('M64 110H120Q230 114 330 146',chemu9_R,4)+chemu9_t(342,150,'α',chemu9_R,18));
+
+/* binding energy per nucleon (MeV), real nuclides */
+{const p=plot('chemu9_bind',v=>0,-22,250,-1.3,10),pts=[[1,0],[2,1.11],[3,2.83],[4,7.07],[6,5.33],[9,6.46],[12,7.68],[16,7.98],[20,8.03],[32,8.49],[56,8.79],[84,8.72],[120,8.50],[160,8.18],[208,7.87],[238,7.57]];
+ S('chemu9_bind',bg(230)+chemu9_axes(p,0,0,[50,100,150,200].map(v=>[v,v]),[2,4,6,8].map(v=>[v,v]))+chemu9_path(p,pts,chemu9_B)
+ +[[4,7.07],[56,8.79],[238,7.57]].map(([x,y])=>plotDot(p,x,y)).join('')+chemu9_t(p.X(4)+9,p.Y(7.07)+8,'He-4',chemu9_K,12,'start')+chemu9_t(p.X(56),p.Y(8.79)+19,'Fe-56: 8.79',chemu9_K,12)+chemu9_t(p.X(238),p.Y(7.57)+20,'U-238',chemu9_K,12,'end')
+ +arrow(p.X(14),p.Y(4.6),p.X(40),p.Y(4.6),chemu9_R,2.5)+chemu9_t(p.X(28),p.Y(3.6),'fusion',chemu9_R,12)+arrow(p.X(220),p.Y(5.6),p.X(150),p.Y(5.6),chemu9_R,2.5)+chemu9_t(p.X(185),p.Y(4.6),'fission',chemu9_R,12)
+ +chemu9_t(p.X(0)+8,16,'MeV per nucleon',chemu9_K,12,'start')+chemu9_t(344,p.Y(0)-8,'mass number',chemu9_D,11,'end'))}
+
+/* U-238 chain: mass number against atomic number (main branch) */
+{const p=plot('chemu9_chain',v=>0,79.6,93,200,242),c=[[92,238,'U'],[90,234,'Th'],[91,234,'Pa'],[92,234,'U'],[90,230,'Th'],[88,226,'Ra'],[86,222,'Rn'],[84,218,'Po'],[82,214,'Pb'],[83,214,'Bi'],[84,214,'Po'],[82,210,'Pb'],[83,210,'Bi'],[84,210,'Po'],[82,206,'Pb']];
+ let s=bg(260)+stroke(`M${p.X(81.2)} ${p.Y(203)}H344M${p.X(81.2)} 12V${p.Y(203)}`,'#9aa3b2',1.2)
+ +[82,84,86,88,90,92].map(z=>stroke(`M${p.X(z)} ${p.Y(203)-4}v8`,chemu9_D,1.5)+chemu9_t(p.X(z),p.Y(203)+14,z,chemu9_D,11)).join('')
+ +[206,214,222,230,238].map(a=>stroke(`M${p.X(81.2)-4} ${p.Y(a)}h8`,chemu9_D,1.5)+chemu9_t(p.X(81.2)-6,p.Y(a)+4,a,chemu9_D,11,'end')).join('');
+ for(let i=1;i<c.length;i++){const [z0,a0]=c[i-1],[z1,a1]=c[i];s+=arrow(p.X(z0),p.Y(a0),p.X(z1),p.Y(a1),a0===a1?chemu9_B:chemu9_R,2.2)}
+ s+=c.map(([z,a,n])=>chemu9_c(p.X(z),p.Y(a),n==='Rn'?7:4.5,n==='Rn'?'#ffc93c':a===206?'#8fe0b0':'#fff')).join('');
+ s+=[[92,238,'U-238',-8,-6,'end'],[86,222,'Rn-222',9,10,'start'],[88,226,'Ra-226',9,10,'start'],[82,206,'Pb-206 (stable)',9,12,'start']].map(([z,a,t,dx,dy,an])=>chemu9_t(p.X(z)+dx,p.Y(a)+dy,t,chemu9_K,12,an)).join('');
+ S('chemu9_chain',s+chemu9_t(p.X(81.2)+8,18,'mass number',chemu9_K,12,'start')+chemu9_t(344,p.Y(203)-8,'atomic number',chemu9_D,11,'end'))}
+
+/* charred log in an ash layer */
+S('chemu9_log',bg(170,'#eaf6ff')+`<path d="M0 88L60 40l26 16 28-36 40 46 30 22z" fill="#8b95a7" ${chemu9_bx}/>`+chemu9_t(108,14,'Mount Meager',chemu9_K,12)
+ +chemu9_r(0,88,360,26,'#c9a97a')+chemu9_r(0,114,360,32,'#cfd2d8')+chemu9_r(0,146,360,24,'#a8845c')+chemu9_t(348,134,'ash',chemu9_D,12,'end')
+ +chemu9_r(64,120,110,20,'#2b2a2a',`rx="10" ${chemu9_bx}`)+chemu9_c(166,130,9,'#4a4040')+chemu9_t(116,162,'charred log',chemu9_K,12)+toonAt('j','confused',210,40,.9)+toonAt('d','happy',280,36,.9));
+
+/* ln A against t */
+{const p=plot('chemu9_lnA',v=>0,-45,350,3.6,7.2),d=[[0,6.68],[55,6.33],[110,6.00],[165,5.65],[220,5.29],[330,4.62]];
+ S('chemu9_lnA',bg(220)+chemu9_axes(p,0,4,[0,110,220,330].map(v=>[v,v]),[5,6,7].map(v=>[v,v]))+chemu9_path(p,[[0,6.68],[330,4.62]],chemu9_B)+d.map(([x,y])=>plotDot(p,x,y)).join('')
+ +chemu9_t(p.X(0)+8,16,'ln A',chemu9_K,12,'start')+chemu9_t(344,p.Y(4)-8,'t (min)',chemu9_D,11,'end')+chemu9_t(p.X(225),p.Y(6.1),'slope = −λ',chemu9_B,13))}
+
+/* fraction left against half-lives */
+{const p=plot('chemu9_half',v=>0,-.7,5.3,-.14,1.12),pts=[];for(let n=0;n<=5;n+=.1)pts.push([n,Math.pow(.5,n)]);
+ S('chemu9_half',bg(200)+chemu9_axes(p,0,0,[1,2,3,4,5].map(v=>[v,v]),[[.25,'25%'],[.5,'50%'],[1,'100%']])+chemu9_path(p,pts,chemu9_B)
+ +[1,2,3].map(n=>plotSeg(p,n,0,n,Math.pow(.5,n),chemu9_D,1.5,'4 3')+plotDot(p,n,Math.pow(.5,n))).join('')+plotDot(p,0,1)
+ +chemu9_t(p.X(1)+8,p.Y(.5)-6,'½',chemu9_R,15,'start')+chemu9_t(p.X(2)+8,p.Y(.25)-6,'¼',chemu9_R,15,'start')+chemu9_t(p.X(3)+8,p.Y(.125)-6,'⅛',chemu9_R,15,'start')
+ +chemu9_t(344,p.Y(0)-8,'half-lives',chemu9_D,11,'end')+chemu9_t(p.X(0)+10,18,'fraction left',chemu9_K,12,'start'))}
+
+/* carbon-14 cycle */
+{const bx=(x,y,w,t1,t2,f)=>chemu9_r(x,y,w,44,f,`rx="10" ${chemu9_bx}`)+chemu9_t(x+w/2,y+19,t1,chemu9_K,12)+chemu9_t(x+w/2,y+35,t2,chemu9_D,11);
+ S('chemu9_cycle',bg(180,'#eaf6ff')+bx(12,14,150,'cosmic rays','neutron hits N-14','#fff')+bx(198,14,150,'C-14 in CO₂','mixes through the air','#fff6d9')
+ +bx(198,116,150,'alive: eats, breathes','C-14 stays topped up','#cfe9d9')+bx(12,116,150,'dead: no new C-14','clock starts','#fdecee')
+ +arrow(164,36,194,36,chemu9_R,3)+arrow(273,62,273,112,chemu9_R,3)+arrow(194,138,166,138,chemu9_R,3)+chemu9_t(92,92,'β⁻ back to N-14',chemu9_B,12)+arrow(92,112,92,98,chemu9_B,2))}
+
+/* zircon: parents and daughters */
+{const crystal=(x,d,cap)=>`<path d="M${x+40} 10l40 24v60l-40 24-40-24v-60z" fill="#fff" ${chemu9_bx}/>`+[[24,44],[40,34],[56,44],[22,62],[38,56],[56,64],[26,80],[42,74],[58,84],[40,94],[40,110],[58,54]].map(([a,b],k)=>chemu9_c(x+a,b,6,d.includes(k)?'#ffc93c':'#0e7c75')).join('')+chemu9_t(x+40,138,cap,chemu9_K,12);
+ S('chemu9_zircon',bg(150)+crystal(16,[],'new crystal')+arrow(108,64,150,64,chemu9_R,3)+chemu9_t(129,52,'time',chemu9_R,12)+crystal(162,[1,4,8],'today')
+ +chemu9_c(268,48,6,'#0e7c75')+chemu9_t(280,52,'parent U',chemu9_K,12,'start')+chemu9_c(268,76,6,'#ffc93c')+chemu9_t(280,80,'daughter',chemu9_K,12,'start')+chemu9_t(280,96,'Pb',chemu9_K,12,'start'))}
+
+/* together: antler */
+S('chemu9_tog',bg(180,'#eef7f2')+stroke('M40 150Q70 120 74 70M72 96Q50 80 46 46M74 82Q100 70 112 42M70 116Q100 108 122 90',"#a8845c",10)
+ +chemu9_t(84,170,'0.0575 Bq/g',chemu9_R,13)+chemu9_r(146,34,70,120,'#fff',`rx="8" ${chemu9_bx}`)+[0,1,2,3].map(i=>chemu9_r(152,40+i*27,58,24,i<1?'#27b3a7':'#f4f6f9')).join('')+chemu9_t(181,26,'C-14 left',chemu9_K,12)+chemu9_t(181,170,'1 of 4 parts',chemu9_G,12)
+ +toonAt('j','think',232,74,.8)+toonAt('d','point',292,70,.85));
+
+/* radon house */
+S('chemu9_house',bg(180,'#eaf6ff')+chemu9_r(0,116,360,64,'#c9a97a')+`<path d="M74 62L180 14l106 48z" fill="#ef5f6b" ${chemu9_bx}/>`+chemu9_r(88,62,184,54,'#fff',chemu9_bx)+chemu9_r(88,116,184,48,'#e3e7ef',chemu9_bx)+chemu9_t(180,92,'living room',chemu9_D,12)+chemu9_t(180,134,'basement',chemu9_K,12)
+ +[[60,170,110,148],[180,178,190,150],[310,168,250,146]].map(([a,b,c,d])=>arrow(a,b,c,d,'#7a5cd6',3)).join('')+[[120,148],[215,152],[240,132]].map(([x,y])=>chemu9_c(x,y,6,'#ffc93c')).join('')
+ +chemu9_t(42,150,'Rn gas',chemu9_K,13)+chemu9_t(318,134,'soil with U',chemu9_K,12));
+
+/* summary flow */
+S('chemu9_flow',bg(140,'#eef7f2')+chemu9_r(115,8,130,32,'#fff6d9',`rx="10" ${chemu9_bx}`)+chemu9_t(180,29,'unstable nucleus',chemu9_K,12)
+ +[['what comes out','α β γ',12],['how much energy','Δm c²',130],['how fast','half-life',248]].map(([a,b,x])=>chemu9_r(x,72,100,52,'#fff',`rx="10" ${chemu9_bx}`)+chemu9_t(x+50,92,a,chemu9_D,10)+chemu9_t(x+50,113,b,chemu9_G,14)+arrow(180+(x-130)*.3,42,x+50,68,chemu9_R,2.5)).join(''));
+
+/* milestone path */
+S('chemu9_mile',bg(130,'#eef7f2')+stroke('M30 100C100 100 90 45 180 62S270 35 330 40',chemu9_K,3,'stroke-dasharray="7 6"')
+ +chemu9_c(30,100,9,'#27b3a7')+chemu9_c(120,68,9,'#27b3a7')+chemu9_c(226,55,9,'#27b3a7')+chemu9_c(330,40,9,'#ffc93c')+chemu9_t(36,121,'U6: rates')+chemu9_t(104,54,'U7: ΔG')+chemu9_t(226,80,'U8: cells')+chemu9_t(350,68,'U9: nuclei',chemu9_K,12,'end')
+ +stroke('M330 40V12',chemu9_K,2)+`<path d="M330 12h22l-6 7 6 7h-22z" fill="${chemu9_R}"/>`+chemu9_t(322,22,'Milestone 4',chemu9_R,12,'end')+toonAt('j','happy',150,78,.55));
+
+/* decay lab */
+{const $=i=>document.getElementById('chemu9_'+i),N=[['F-18',110,'min'],['Tc-99m',6.01,'h'],['I-131',8.02,'days'],['C-14',5730,'years'],['U-238',4.47,'billion years']];
+ /* fixed order in which the 100 squares decay (37 and 100 share no factor) */
+ const rank=i=>(i*37+11)%100;
+ const lab=()=>{const [name,T,u]=N[+$('I').value],n=+$('n').value,f=Math.pow(.5,n),left=Math.round(100*f),t=n*T,ts=(t>=1000?String(Math.round(t)):String(+t.toPrecision(3)))+' '+u;
+  let s=bg(200);for(let i=0;i<100;i++)s+=chemu9_r(14+(i%10)*14,32+Math.floor(i/10)*14,12,12,rank(i)<left?'#0e7c75':'#d8dee8','rx="3"');
+  const X=v=>188+v*26,Y=v=>172-v*130,pts=[];for(let k=0;k<=60;k++)pts.push(X(k/10).toFixed(1)+' '+Y(Math.pow(.5,k/10)).toFixed(1));
+  s+=stroke('M188 30V172H350','#9aa3b2',1.2)+stroke('M'+pts.join('L'),chemu9_B,2.5)+[0,2,4,6].map(v=>stroke(`M${X(v)} 168v8`,chemu9_D,1.5)+chemu9_t(X(v),188,v,chemu9_D,11)).join('')+chemu9_c(X(n).toFixed(1),Y(f).toFixed(1),5,'#ef5f6b')
+   +chemu9_t(83,22,`${left} of 100 ${name}`,chemu9_K,13)+chemu9_t(348,44,'fraction left',chemu9_D,11,'end')+chemu9_t(348,160,'half-lives',chemu9_D,11,'end')+chemu9_t(83,188,'green: unchanged',chemu9_G,11)
+   +[[.5,'½'],[1,'1']].map(([v,l])=>stroke(`M184 ${Y(v)}h8`,chemu9_D,1.5)+chemu9_t(180,Y(v)+4,l,chemu9_D,11,'end')).join('');
+  S('chemu9_sim',s);$('oI').textContent=`${name} (half-life ${T} ${u})`;$('on').textContent=n.toFixed(1)+' half-lives';$('rt').textContent=ts;$('rf').textContent=(100*f).toFixed(1)+'%'};
+ ['I','n'].forEach(i=>$(i).oninput=lab);lab();
+ const date=()=>{const P=+$('P').value,f=P/100,age=5730/Math.LN2*Math.log(1/f),X=a=>30+a/40000*310,Y=v=>160-v*135,pts=[];for(let a=0;a<=40000;a+=500)pts.push(X(a).toFixed(1)+' '+Y(Math.pow(.5,a/5730)).toFixed(1));
+  const r=Math.round(age/10)*10;
+  let s=bg(190)+stroke('M30 20V160H344','#9aa3b2',1.2)+stroke('M'+pts.join('L'),chemu9_B,3)+[0,10000,20000,30000,40000].map(a=>stroke(`M${X(a)} 156v8`,chemu9_D,1.5)+chemu9_t(X(a),176,a/1000,chemu9_D,11)).join('')
+   +chemu9_t(344,148,'age (thousand years)',chemu9_D,11,'end')+chemu9_t(38,18,'C-14 left',chemu9_K,12,'start')
+   +[[.5,'½'],[1,'1']].map(([v,l])=>stroke(`M26 ${Y(v)}h8`,chemu9_D,1.5)+chemu9_t(24,Y(v)+4,l,chemu9_D,10,'end')).join('');
+  if(age<=40000)s+=stroke(`M30 ${Y(f)}H${X(age)}V160`,chemu9_R,2,'stroke-dasharray="4 3"')+chemu9_c(X(age).toFixed(1),Y(f).toFixed(1),5,'#ef5f6b');
+  else s+=chemu9_t(230,70,'off this graph',chemu9_R,13);
+  S('chemu9_sim2',s);$('oP').textContent=P+'%';$('ra').textContent=r.toLocaleString('en-CA')+' y';$('rA').textContent=(0.230*f).toFixed(4)};
+ $('P').oninput=date;date()}
+</script>
+</body>
+</html>
