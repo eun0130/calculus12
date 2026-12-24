@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Chapter 12: Using integrals</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=STIX+Two+Text:ital,wght@0,500;1,500&family=Bangers&display=swap">
+<link rel="stylesheet" href="book.css">
+</head>
+<body>
+<div id="book">
+
+<!-- 1 cover -->
+<section class="pg" data-t="Cover">
+ <div class="cm cover">
+  <span class="six">12</span>
+  <span class="ep">CHAPTER 12</span>
+  <h1>Using<br>integrals</h1>
+  <p style="color:#1d2433;font-weight:700">Areas, volumes and things that grow</p>
+  <svg class="fig" viewBox="0 0 360 190" id="coverArt"></svg>
+ </div>
+ <div class="quote">A cup of cocoa is 90 °C. The room is 20 °C. When can you drink it without burning your tongue?<small>You will answer this on page 31.</small></div>
+ <div class="cast">
+  <div><svg viewBox="0 0 80 80" data-who="j" data-mood="happy"></svg><span><b>Jun</b><br>Grade 12. Can integrate. Asks what it is for.</span></div>
+  <div><svg viewBox="0 0 80 80" data-who="d" data-mood="proud"></svg><span><b>Professor Delta</b><br>A cat shaped like Δ, the sign for “change”.</span></div>
+ </div>
+ <div class="mapc">
+  <div><b>01</b>Area and average value<em style="margin-left:auto;color:var(--dim);font-style:normal">p. 3</em></div>
+  <div><b>02</b>Volumes of solids<em style="margin-left:auto;color:var(--dim);font-style:normal">p. 10</em></div>
+  <div><b>03</b>Equations of growth, and ln ★<em style="margin-left:auto;color:var(--dim);font-style:normal">p. 16</em></div>
+  <div><b>04</b>Slope fields<em style="margin-left:auto;color:var(--dim);font-style:normal">p. 25</em></div>
+  <div><b style="color:var(--coral)">✦</b>Explore: the cocoa<em style="margin-left:auto;color:var(--dim);font-style:normal">p. 31</em></div>
+  <div><b style="color:var(--blue)">⚙</b>Tech tool: follow the marks<em style="margin-left:auto;color:var(--dim);font-style:normal">p. 32</em></div>
+  <div><b style="color:var(--violet)">✔</b>Review and boss battle<em style="margin-left:auto;color:var(--dim);font-style:normal">p. 33</em></div>
+ </div>
+ <div class="hint">Swipe left or tap Next to turn the page →</div>
+</section>
+
+<!-- 2 get ready -->
+<section class="pg" data-t="Get ready">
+ <div class="cm">
+  <span class="nar">Monday, chapter 12</span>
+  <div class="say j" data-mood="confused"><div><b class="who">JUN</b>Two weeks of integrals. I can do them. But what are they <i>for</i>?</div></div>
+  <div class="say d" data-mood="happy"><div><b class="who">PROF. DELTA</b>For cutting big things into thin slices and adding them. Warm up first. Eight quick ones.</div></div>
+ </div>
+ <div class="ready"><div class="from">Chapter 10 · <a href="../lesson.html#d46">Antiderivatives</a></div>
+  <h4>1 &nbsp;Find <m>∫ x^2 dx</m>.</h4><div class="part"><button class="reveal" data-a="#\frac{x^3}{3} + C#. Add 1 to the power, divide by the new power.">Show answer</button></div></div>
+ <div class="ready"><div class="from">Chapter 10 · <a href="../lesson.html#d49">Fundamental theorem</a></div>
+  <h4>2 &nbsp;Find <m>∫_0^2 3x^2 dx</m>.</h4><div class="part"><button class="reveal" data-a="#[x^3]_0^2 = 8 − 0 = 8#. Top end minus bottom end.">Show answer</button></div></div>
+ <div class="ready"><div class="from">Chapter 10 · <a href="../lesson.html#d46">1/x gives ln</a></div>
+  <h4>3 &nbsp;Find <m>∫ \frac{1}{x} dx</m>.</h4><div class="part"><button class="reveal" data-a="#ln|x| + C#. The bars are there because ln needs a positive number.">Show answer</button></div></div>
+ <div class="ready"><div class="from">Chapter 11 · <a href="../lesson.html#d52">Substitution with ln and e</a></div>
+  <h4>4 &nbsp;Find <m>∫ e^{2x} dx</m>.</h4><div class="part"><button class="reveal" data-a="#\frac{e^{2x}}{2} + C#. Check: its slope is #e^{2x}#.">Show answer</button></div></div>
+ <div class="ready"><div class="from">Chapter 2 · <a href="../lesson.html#d8">The number e and ln</a></div>
+  <h4>5 &nbsp;Solve <m>e^{3t} = 20</m>.</h4><div class="part"><button class="reveal" data-a="ln undoes e: #3t = ln 20#, so #t = \frac{ln 20}{3} ≈ 0.999#.">Show answer</button></div></div>
+ <div class="ready"><div class="from">Chapter 1 · <a href="../lesson.html#d3">Factoring</a></div>
+  <h4>6 &nbsp;Solve <m>x^2 = 3x</m>.</h4><div class="part"><button class="reveal" data-a="#x(x − 3) = 0#, so #x = 0# or #x = 3#. Do not divide by #x#: you lose 0.">Show answer</button></div></div>
+ <div class="ready"><div class="from">Chapter 1 · <a href="../lesson.html#d4">Fraction powers</a></div>
+  <h4>7 &nbsp;Simplify <m>(\sqrt{x})^2</m> and <m>(x^2)^2</m>.</h4><div class="part"><button class="reveal" data-a="#(x^{1/2})^2 = x# and #(x^2)^2 = x^4#. Powers of powers multiply. You will square radii like these in Episode 2.">Show answer</button></div></div>
+ <div class="ready"><div class="from">Chapter 7 · <a href="../lesson.html#d31">e to the inside</a></div>
+  <h4>8 &nbsp;Find <m>\frac{d}{dt} e^{−2t}</m>.</h4><div class="part"><button class="reveal" data-a="#−2e^{−2t}#. Chain rule: the inside #−2t# has slope −2.">Show answer</button></div></div>
+ <div class="cm"><div class="say d" data-mood="point"><div>All eight? Then you have every tool. Now we <b>use</b> them.</div></div></div>
+</section>
+
+<!-- 3 episode 1 -->
+<section class="pg" data-t="01 Area between curves" data-day="d56" data-ep="1">
+ <div class="strip"><div class="n">01</div><div><small>Episode 1 <span class="stars" data-ep="1"></span></small><h1>Area and average value</h1></div></div>
+ <a class="les" href="../lesson.html#d56"><b>Lesson</b>Day 56: area and average value ›</a>
+ <div class="goal"><b>Learning<br>goal</b><div>Find the area between two graphs and the average height of one graph, and explain why the formulas work.</div></div>
+ <p class="lead">Land, profit, temperature: many real amounts live between two curves, or need an average of a curve.</p>
+ <div class="cm">
+  <span class="nar">In Grandma's garden</span>
+  <svg class="fig" viewBox="0 0 360 200" id="garden"></svg>
+  <div class="say j" data-mood="think"><div>The flower bed is between a straight fence <m>y = 4</m> and a curved path <m>y = x^2</m>. How much soil do I buy?</div></div>
+  <div class="say d big" data-mood="point"><div>Cut it into thin strips. Each strip is <b>top minus bottom</b> tall.</div></div>
+ </div>
+ <div class="think"><div class="tag">Think first</div>
+  <div class="q"><b>1</b><div>How tall is the strip at <m>x = 1</m>? <button class="reveal" data-a="#4 − 1^2 = 3#.">Answer</button></div></div>
+  <div class="q"><b>2</b><div>Where does the bed end? <button class="reveal" data-a="Where the strip has height 0: #x^2 = 4#, so #x = 2# (with #x# from 0).">Answer</button></div></div>
+ </div>
+</section>
+
+<!-- 4 rule and why -->
+<section class="pg" data-t="01 The rule and why" data-ep="1">
+ <div class="box"><h4>Area between two graphs</h4><div style="font-size:15px">
+  Let <m>f</m> and <m>g</m> be <b>continuous</b> (no jumps) on <m>[a, b]</m>, with <m>f(x) ≥ g(x)</m> there. So <m>f</m> is the <b>top</b> and <m>g</m> the <b>bottom</b>. The area between them is
+  <span class="m eq">A = ∫_a^b (f(x) − g(x)) dx</span></div></div>
+ <h2 class="sec">Why it is true</h2>
+ <p style="font-size:15px">A thin strip at <m>x</m> is almost a rectangle. Its height is <m>f(x) − g(x)</m>. Its width is a tiny step <m>Δx</m>. Add all the strips. That sum is a <b>Riemann sum</b> (<a href="../lesson.html#d47">Day 47</a>), and as <m>Δx → 0</m> it becomes the integral.</p>
+ <svg class="fig" viewBox="0 0 360 180" id="strips4"></svg>
+ <div class="see"><b>See</b><div style="font-size:14.5px">4 strips, width 0.5, heights at the middles:
+  <table class="tbl tblx"><tr><th><i>x</i></th><td>0.25</td><td>0.75</td><td>1.25</td><td>1.75</td></tr><tr><th>height</th><td>3.9375</td><td>3.4375</td><td>2.4375</td><td>0.9375</td></tr></table>
+  Sum of heights 10.75, times 0.5 = <b>5.375</b>. The integral: <m>∫_0^2 (4 − x^2) dx = 8 − \frac{8}{3} = \frac{16}{3} ≈ 5.33</m>. Very close.
+ </div></div>
+ <div class="side"><b>Below the axis?</b><span>Still top minus bottom. Top <m>y = 1</m>, bottom <m>y = −2</m>: the height is <m>1 − (−2) = 3</m>. A height is never negative.</span></div>
+</section>
+
+<!-- 5 method -->
+<section class="pg" data-t="01 Meeting points and crossings" data-ep="1">
+ <div class="board"><h4>Delta's four steps</h4>
+  <small>① Find where the graphs meet: solve <m>f(x) = g(x)</m>.</small><br>
+  <small>② Test one point between: which graph is on top?</small><br>
+  <small>③ Integrate top − bottom.</small><br>
+  <small>④ If the graphs swap places, cut there and add the pieces.</small>
+ </div>
+ <svg class="fig" viewBox="0 0 360 200" id="cross"></svg>
+ <div class="cap"><m>y = x</m> (red) and <m>y = x^2</m> (blue) swap places at <m>x = 1</m>.</div>
+ <div class="cm">
+  <div class="say j" data-mood="happy"><div>From 0 to 2 I just do <m>∫_0^2 (x − x^2) dx = 2 − \frac{8}{3} = −\frac{2}{3}</m>.</div></div>
+  <div class="say d big" data-mood="facepalm"><div><span class="sfx s">Negative soil?</span> After <m>x = 1</m> your “top” is underneath. Cut the shape there.</div></div>
+ </div>
+ <div class="side tip"><b>Tip</b><span>Area under one graph is the special case where the bottom is the axis, <m>y = 0</m>.</span></div>
+ <div class="side"><b>Sideways strips</b><span>Sometimes slice across: <b>right minus left</b>, integrated in <m>y</m>. Under <m>y = \sqrt{x}</m> from 0 to 4: left edge <m>x = y^2</m>, right edge <m>x = 4</m>, so <m>∫_0^2 (4 − y^2) dy = 8 − \frac{8}{3} = \frac{16}{3}</m>, the same as <m>∫_0^4 \sqrt{x} dx</m>.</span></div>
+</section>
+
+<!-- 6 examples 1-3 -->
+<section class="pg" data-t="01 Examples 1–3" data-ep="1">
+ <div class="ex"><h4><span>Example 1</span>Area between <m>y = 2x</m> and <m>y = x^2</m> <em class="on">on-ramp</em></h4><div class="sol">
+  <b>Solution</b>Meet: <m>x^2 = 2x</m>, <m>x(x − 2) = 0</m>, so <m>x = 0, 2</m>.
+  <span class="why">Test <m>x = 1</m>: the line is 2, the parabola 1. The line is on top.</span>
+  <div class="al"><span><m>A</m></span><span><m>= ∫_0^2 (2x − x^2) dx = [x^2 − \frac{x^3}{3}]_0^2</m></span><span></span><span><m>= 4 − \frac{8}{3} = \frac{4}{3}</m></span></div>
+  <div class="ans"><m>\frac{4}{3}</m></div></div></div>
+ <div class="ex"><h4><span>Example 2</span>Area between <m>y = x + 2</m> and <m>y = x^2</m> <em>standard</em></h4><div class="sol">
+  <b>Solution</b><m>x^2 = x + 2</m> gives <m>(x − 2)(x + 1) = 0</m>: <m>x = −1, 2</m>. At <m>x = 0</m> the line (2) is above (0).
+  <div class="al"><span><m>A</m></span><span><m>= [\frac{x^2}{2} + 2x − \frac{x^3}{3}]_{−1}^{2}</m></span><span></span><span><m>= \frac{10}{3} − (−\frac{7}{6}) = \frac{9}{2}</m></span></div>
+  <span class="why">At 2: <m>2 + 4 − \frac{8}{3}</m>. At −1: <m>\frac{1}{2} − 2 + \frac{1}{3}</m>. Watch the signs at the lower end.</span>
+  <div class="ans"><m>\frac{9}{2}</m></div></div></div>
+ <div class="ex"><h4><span>Example 3</span>Between <m>y = x</m> and <m>y = x^2</m> from 0 to 2 <em class="tr">trap</em></h4><div class="sol">
+  <b>Solution</b>They cross at <m>x = 1</m>. Left of 1 the line is on top; right of 1 the parabola is.
+  <div class="al"><span>left:</span><span><m>∫_0^1 (x − x^2) dx = \frac{1}{6}</m></span><span>right:</span><span><m>∫_1^2 (x^2 − x) dx = \frac{5}{6}</m></span></div>
+  <span class="why">Add the two sizes: <m>\frac{1}{6} + \frac{5}{6} = 1</m>. One integral gives <m>−\frac{2}{3}</m>, because the parts cancel.</span>
+  <div class="ans"><m>1</m></div></div></div>
+</section>
+
+<!-- 7 average value -->
+<section class="pg" data-t="01 Average value and why" data-ep="1">
+ <h2 class="sec">The average height of a graph</h2>
+ <div class="box"><h4>Average value</h4><div style="font-size:15px">The <b>average value</b> of a continuous <m>f</m> on <m>[a, b]</m> is
+  <span class="m eq">\t{average} = \frac{1}{b − a} ∫_a^b f(x) dx</span></div></div>
+ <p style="font-size:15px"><b>Why?</b> To average numbers, add them and divide by how many. Take <m>n</m> heights, spaced <m>Δx = \frac{b − a}{n}</m> apart. Since <m>\frac{1}{n} = \frac{Δx}{b − a}</m>, the average is <m>\frac{1}{b − a}</m> times the sum of <m>f(x) Δx</m>. More heights: the sum becomes the integral.</p>
+ <div class="see"><b>See</b><div style="font-size:14.5px"><m>f(x) = x^2</m> on <m>[0, 3]</m>, heights at the middles:
+  <table class="tbl"><tr><th>how many</th><th>average</th></tr><tr><td>3 heights</td><td>2.917</td></tr><tr><td>6 heights</td><td>2.979</td></tr><tr><td>all (integral ÷ 3 = 9 ÷ 3)</td><td><b>3</b></td></tr></table></div></div>
+ <svg class="fig" viewBox="0 0 360 180" id="avgFig"></svg>
+ <div class="cap">The yellow rectangle of height 3 has the same area (9) as the region under the curve.</div>
+ <div class="side tip"><b>Note</b><span>The graph really reaches its average: <m>x^2 = 3</m> at <m>x = \sqrt{3} ≈ 1.73</m>. A continuous graph always does.</span></div>
+</section>
+
+<!-- 8 examples 4-6 -->
+<section class="pg" data-t="01 Examples 4–6 and Together" data-ep="1">
+ <div class="ex"><h4><span>Example 4</span>Average of <m>3x^2</m> on <m>[1, 3]</m> <em class="on">on-ramp</em></h4><div class="sol">
+  <b>Solution</b><m>∫_1^3 3x^2 dx = [x^3]_1^3 = 27 − 1 = 26</m>. Divide by the length <m>3 − 1 = 2</m>.
+  <span class="why">13 is between the lowest height 3 and the highest 27. Good sign.</span><div class="ans"><m>13</m></div></div></div>
+ <div class="ex"><h4><span>Example 5</span>Average of <m>\frac{1}{x}</m> on <m>[1, e^2]</m> <em class="tr">trap</em></h4><div class="sol">
+  <b>Solution</b><m>∫ \frac{dx}{x} = ln x</m>, so the integral is <m>ln e^2 − ln 1 = 2</m>. The length is <m>e^2 − 1 ≈ 6.39</m>.
+  <span class="why">Divide by the length, not by the end <m>e^2</m>.</span><div class="ans"><m>\frac{2}{e^2 − 1} ≈ 0.31</m></div></div></div>
+ <div class="ex"><h4><span>Example 6</span>A day's temperature <em>Detailed</em></h4><div class="sol">
+  <m>T(t) = 10 + 3t − \frac{t^2}{4}</m> °C for <m>0 ≤ t ≤ 8</m> hours.
+  <svg class="fig" viewBox="0 0 360 150" id="temp"></svg>
+  <b>Solution</b><div class="al"><span><m>∫_0^8 T dt</m></span><span><m>= [10t + \frac{3t^2}{2} − \frac{t^3}{12}]_0^8</m></span><span></span><span><m>= 80 + 96 − \frac{128}{3} = \frac{400}{3}</m></span></div>Divide by 8.
+  <span class="why">The day starts at 10 °C, peaks at 19 °C and ends at 18 °C. An average near 16.7 °C makes sense.</span><div class="ans"><m>\frac{50}{3} ≈ 16.7</m> °C</div></div></div>
+ <div class="together"><div class="tag">Together</div>
+  <p>Area between <m>y = 4x</m> and <m>y = x^2</m>. Tap a tile, then a box.</p>
+  <p style="margin-top:8px"><b>1</b> They meet at 0 and <span class="blank" data-k="4"></span></p>
+  <p><b>2</b> Top − bottom: <span class="blank" data-k="4x − x²"></span></p>
+  <p><b>3</b> Antiderivative: <span class="blank" data-k="2x² − x³/3"></span></p>
+  <p><b>4</b> Area: <span class="blank" data-k="32/3"></span></p>
+  <div class="picks"><button>x² − 4x</button><button>32/3</button><button>4</button><button>2x² − x³/3</button><button>16</button><button>4x − x²</button></div>
+  <p class="done">32 − 64/3 = 32/3. Meet, test, integrate.</p></div>
+</section>
+
+<!-- 9 practice -->
+<section class="pg" data-t="01 Practice" data-ep="1">
+ <div class="prob"><div class="goalmini">You find areas between graphs.</div><h4>Problem 1 &nbsp;Area <span class="stars" data-ep="1"></span></h4>
+  <div class="parts">
+   <div class="part">(1) Under <m>y = 4 − x^2</m>, above the <m>x</m>-axis <button class="reveal" data-a="Ends #±2#. #[4x − \frac{x^3}{3}]_{−2}^{2} = \frac{32}{3}#.">Answer</button></div>
+   <div class="part">(2) Between <m>y = 3x</m> and <m>y = x^2</m> <button class="reveal" data-a="Meet at 0 and 3. #\frac{27}{2} − 9 = \frac{9}{2}#.">Answer</button></div>
+   <div class="part">(3) Between <m>y = 1</m> and <m>y = x^2</m> <button class="reveal" data-a="Meet at #±1#. #[x − \frac{x^3}{3}]_{−1}^{1} = \frac{4}{3}#.">Answer</button></div>
+   <div class="part">(4) Between <m>y = e^x</m> and <m>y = 1</m> from 0 to 2 <button class="reveal" data-a="#[e^x − x]_0^2 = (e^2 − 2) − 1 = e^2 − 3 ≈ 4.39#.">Answer</button></div>
+   <div class="part">(5) Between <m>y = \sqrt{x}</m> and <m>y = x</m> <button class="reveal" data-a="Meet at 0 and 1; the root is on top. #\frac{2}{3} − \frac{1}{2} = \frac{1}{6}#.">Answer</button></div>
+  </div></div>
+ <div class="prob"><div class="goalmini">You find average values.</div><h4>Problem 2 &nbsp;Average value</h4>
+  <div class="parts">
+   <div class="part">(1) <m>2x + 1</m> on <m>[0, 4]</m> <button class="reveal" data-a="#\frac{20}{4} = 5#.">Answer</button></div>
+   <div class="part">(2) <m>x^2</m> on <m>[1, 4]</m> <button class="reveal" data-a="#\frac{(64 − 1)/3}{3} = \frac{21}{3} = 7#.">Answer</button></div>
+   <div class="part">(3) <m>\sqrt{x}</m> on <m>[0, 4]</m> <button class="reveal" data-a="Integral #\frac{2}{3} · 8 = \frac{16}{3}#. Divide by 4: #\frac{4}{3}#.">Answer</button></div>
+   <div class="part">(4) <m>e^x</m> on <m>[0, ln 3]</m> <button class="reveal" data-a="#\frac{3 − 1}{ln 3} ≈ 1.82#.">Answer</button></div>
+  </div></div>
+ <div class="warn"><h4>Common mistake: bottom minus top</h4>
+  <p class="no"><m>∫_0^2 (x^2 − 2x) dx = −\frac{4}{3}</m></p><p class="yes"><m>∫_0^2 (2x − x^2) dx = \frac{4}{3}</m></p>
+  <p style="font-size:14.5px">An area cannot be negative. <b>Rule:</b> test one point, then top minus bottom.</p></div>
+ <div class="further"><div class="tag">Think further</div>
+  <p>What is the average of <m>x^3</m> on <m>[−2, 2]</m>? Is the area between it and the axis also 0?</p>
+  <div class="part"><button class="reveal" data-a="Average 0: heights below and above cancel. But the area cuts at 0: #4 + 4 = 8#.">Show idea</button></div></div>
+</section>
+
+<!-- 10 episode 2 -->
+<section class="pg" data-t="02 Volumes of solids" data-day="d57" data-ep="2">
+ <div class="strip"><div class="n">02</div><div><small>Episode 2 <span class="stars" data-ep="2"></span></small><h1>Volumes of solids</h1></div></div>
+ <a class="les" href="../lesson.html#d57"><b>Lesson</b>Day 57: disks and washers ›</a>
+ <div class="goal"><b>Learning<br>goal</b><div>See a spun shape as a stack of thin slices, and find its volume with disks and washers.</div></div>
+ <p class="lead">Bowls, bottles, table legs: anything made on a spinning wheel has this shape.</p>
+ <div class="cm">
+  <span class="nar">At the pottery class</span>
+  <svg class="fig" viewBox="0 0 360 170" id="spinCan"></svg>
+  <div class="say j" data-mood="wow"><div>I spin a flat rectangle around a line and I get a can!</div></div>
+  <div class="say d" data-mood="point"><div>A <b>solid of revolution</b>: a flat shape turned all the way round a line, called the <b>axis</b>.</div></div>
+ </div>
+ <div class="think"><div class="tag">Think first</div>
+  <div class="q"><b>1</b><div>The rectangle is 2 tall and 3 long. What is one round slice of the can? <button class="reveal" data-a="A circle of radius 2: area #π · 2^2 = 4π#.">Answer</button></div></div>
+  <div class="q"><b>2</b><div>So the volume? <button class="reveal" data-a="#4π · 3 = 12π ≈ 37.7#. Face area times length.">Answer</button></div></div>
+ </div>
+</section>
+
+<!-- 11 disk rule and why -->
+<section class="pg" data-t="02 The disk rule and why" data-ep="2">
+ <div class="box"><h4>Disk method</h4><div style="font-size:15px">Let <m>f</m> be continuous with <m>f(x) ≥ 0</m> on <m>[a, b]</m>. Spin the region under <m>y = f(x)</m> around the <m>x</m>-axis. The volume is
+  <span class="m eq">V = π ∫_a^b f(x)^2 dx</span></div></div>
+ <h2 class="sec">Why it is true</h2>
+ <p style="font-size:15px">Cut the solid at <m>x</m> into a very thin slice. It is a coin, called a <b>disk</b>. Its radius is the height of the curve, <m>f(x)</m>. Its face area is <m>π f(x)^2</m>. Its thickness is <m>Δx</m>. So the coin holds about <m>π f(x)^2 Δx</m>. Add all coins; let them get thinner.</p>
+ <svg class="fig" viewBox="0 0 360 170" id="coins"></svg>
+ <div class="see"><b>See</b><div style="font-size:14.5px">Spin <m>y = x</m> from 0 to 2 (a cone). 4 coins of thickness 0.5, radius at the middles 0.25, 0.75, 1.25, 1.75. Squares add to 5.25, so <m>V ≈ π · 5.25 · 0.5 = 2.625π</m>.
+  <br>Exact: <m>π ∫_0^2 x^2 dx = \frac{8π}{3} ≈ 2.667π</m>. The cone formula <m>\frac{1}{3} π · 2^2 · 2</m> agrees.</div></div>
+ <div class="side"><b>Any slice shape</b><span>If the slice at <m>x</m> has area <m>A(x)</m>, then <m>V = ∫_a^b A(x) dx</m>. Disks are <m>A = π f(x)^2</m>. Square slices of side <m>x</m>, 0 to 3: <m>∫_0^3 x^2 dx = 9</m>, a pyramid: <m>\frac{1}{3} · 9 · 3 = 9</m>. Units: area × thickness = cubic units.</span></div>
+</section>
+
+<!-- 12 disk examples -->
+<section class="pg" data-t="02 Examples 7–9" data-ep="2">
+ <div class="ex"><h4><span>Example 7</span>Spin <m>y = \sqrt{x}</m>, <m>0 ≤ x ≤ 4</m> <em class="on">on-ramp</em></h4><div class="sol">
+  <svg class="fig" viewBox="0 0 360 160" id="spinRoot"></svg>
+  <b>Solution</b>Radius <m>\sqrt{x}</m>, face <m>π x</m>.
+  <div class="al"><span><m>V</m></span><span><m>= π ∫_0^4 x dx = π [\frac{x^2}{2}]_0^4 = 8π</m></span></div><div class="ans"><m>8π</m></div></div></div>
+ <div class="ex"><h4><span>Example 8</span>Spin <m>y = x^2</m>, <m>0 ≤ x ≤ 1</m> <em class="tr">trap</em></h4><div class="sol">
+  <b>Solution</b>Radius <m>x^2</m>. Square the <span><b>whole</b></span> radius: <m>(x^2)^2 = x^4</m>.
+  <div class="al"><span><m>V</m></span><span><m>= π ∫_0^1 x^4 dx = \frac{π}{5}</m></span></div>
+  <span class="why">Without squaring you would get <m>\frac{π}{3}</m>: that is the cone, a fatter solid.</span><div class="ans"><m>\frac{π}{5}</m></div></div></div>
+ <div class="ex"><h4><span>Example 9</span>Why a ball holds <m>\frac{4}{3} π r^3</m> <em>Detailed</em></h4><div class="sol">
+  <svg class="fig" viewBox="0 0 360 160" id="ball"></svg>
+  A half circle <m>y = \sqrt{r^2 − x^2}</m> spins into a ball.
+  <b>Solution</b>Face <m>π (r^2 − x^2)</m>.
+  <div class="al"><span><m>V</m></span><span><m>= π [r^2 x − \frac{x^3}{3}]_{−r}^{r}</m></span><span></span><span><m>= π (\frac{2r^3}{3} + \frac{2r^3}{3}) = \frac{4}{3} π r^3</m></span></div>
+  <span class="why">The famous formula is just a pile of coins.</span><div class="ans"><m>\frac{4}{3} π r^3</m></div></div></div>
+</section>
+
+<!-- 13 washers -->
+<section class="pg" data-t="02 Washers and why" data-ep="2">
+ <h2 class="sec">Solids with a hole</h2>
+ <div class="cm">
+  <svg class="fig" viewBox="0 0 360 170" id="washer"></svg>
+  <div class="say j" data-mood="confused"><div>Now the shape does not touch the axis. There is a hole!</div></div>
+  <div class="say d big" data-mood="happy"><div>Each slice is a <b>washer</b>, a ring like in a tap. Big circle <b>minus</b> the hole.</div></div>
+ </div>
+ <div class="box"><h4>Washer method</h4><div style="font-size:15px">Spin the region between two graphs around an axis that does not cut through the region. <m>R(x)</m> = distance from the axis to the <b>outer</b> edge, <m>r(x)</m> = distance to the <b>inner</b> edge.
+  <span class="m eq">V = π ∫_a^b (R^2 − r^2) dx</span></div></div>
+ <p style="font-size:15px"><b>Why?</b> Ring area = big circle − small circle <m>= π R^2 − π r^2</m>. Times the thickness, then add all rings.</p>
+ <div class="see"><b>See</b><div style="font-size:14.5px">A pipe: <m>R = 2</m>, <m>r = 1</m>, length 3. <m>(4π − π) · 3 = 9π</m>. Check: big can <m>12π</m> minus hole <m>3π</m>.</div></div>
+ <div class="side tip"><b>Note</b><span><m>R^2 − r^2</m> is not <m>(R − r)^2</m>. For 2 and 1: <m>4 − 1 = 3</m>, but <m>(2 − 1)^2 = 1</m>.</span></div>
+</section>
+
+<!-- 14 washer examples -->
+<section class="pg" data-t="02 Examples 10–12" data-ep="2">
+ <div class="ex"><h4><span>Example 10</span>Spin the region between <m>y = x</m> and <m>y = x^2</m> <em>standard</em></h4><div class="sol">
+  <svg class="fig" viewBox="0 0 360 160" id="spinWash"></svg>
+  <b>Solution</b>From 0 to 1 the line is outer: <m>R = x</m>, <m>r = x^2</m>.
+  <div class="al"><span><m>V</m></span><span><m>= π ∫_0^1 (x^2 − x^4) dx</m></span><span></span><span><m>= π (\frac{1}{3} − \frac{1}{5}) = \frac{2π}{15}</m></span></div>
+  <span class="why">Cone <m>\frac{π}{3}</m> minus bowl <m>\frac{π}{5}</m>.</span><div class="ans"><m>\frac{2π}{15}</m></div></div></div>
+ <div class="ex"><h4><span>Example 11</span>Between <m>y = \sqrt{x}</m> and <m>y = 1</m>, <m>1 ≤ x ≤ 4</m> <em class="tr">trap</em></h4><div class="sol">
+  <b>Solution</b><m>R = \sqrt{x}</m>, <m>r = 1</m>.
+  <div class="al"><span><m>V</m></span><span><m>= π ∫_1^4 (x − 1) dx = π [\frac{x^2}{2} − x]_1^4</m></span><span></span><span><m>= π (4 + \frac{1}{2}) = \frac{9π}{2}</m></span></div>
+  <span class="why">Do not write <m>(\sqrt{x} − 1)^2</m>. Square each radius by itself.</span><div class="ans"><m>\frac{9π}{2}</m></div></div></div>
+ <div class="ex"><h4><span>Example 12</span>A different axis: <m>y = −1</m> <em>Detailed</em></h4><div class="sol">
+  Spin the region under <m>y = x^2</m> (0 to 1) around the line <m>y = −1</m>.
+  <svg class="fig" viewBox="0 0 360 170" id="axisDown"></svg>
+  <b>Solution</b>Measure from the new axis: <m>R = x^2 − (−1) = x^2 + 1</m>, <m>r = 0 − (−1) = 1</m>.
+  <div class="al"><span><m>V</m></span><span><m>= π ∫_0^1 (x^4 + 2x^2) dx = π (\frac{1}{5} + \frac{2}{3})</m></span></div>
+  <div class="ans"><m>\frac{13π}{15}</m></div></div></div>
+</section>
+
+<!-- 15 practice -->
+<section class="pg" data-t="02 Practice" data-ep="2">
+ <div class="prob"><div class="goalmini">You use disks.</div><h4>Problem 3 &nbsp;Spin about the <m>x</m>-axis <span class="stars" data-ep="2"></span></h4>
+  <div class="parts">
+   <div class="part">(1) <m>y = 3</m>, 0 to 2 <button class="reveal" data-a="#π · 9 · 2 = 18π#.">Answer</button></div>
+   <div class="part">(2) <m>y = 2x</m>, 0 to 3 <button class="reveal" data-a="#π ∫_0^3 4x^2 dx = 36π#.">Answer</button></div>
+   <div class="part">(3) <m>y = \frac{1}{x}</m>, 1 to 4 <button class="reveal" data-a="#π [−\frac{1}{x}]_1^4 = \frac{3π}{4}#.">Answer</button></div>
+   <div class="part">(4) <m>y = e^x</m>, 0 to 1 <button class="reveal" data-a="#π ∫_0^1 e^{2x} dx = \frac{π (e^2 − 1)}{2} ≈ 10.0#.">Answer</button></div>
+   <div class="part">(5) <m>y = \sqrt{x + 1}</m>, 0 to 2 <button class="reveal" data-a="#π [\frac{x^2}{2} + x]_0^2 = 4π#.">Answer</button></div>
+  </div></div>
+ <div class="prob"><div class="goalmini">You use washers.</div><h4>Problem 4 &nbsp;With a hole</h4>
+  <div class="parts">
+   <div class="part">(1) Between <m>y = 3</m> and <m>y = 1</m>, 0 to 2 <button class="reveal" data-a="#π (9 − 1) · 2 = 16π#.">Answer</button></div>
+   <div class="part">(2) Between <m>y = 2x</m> and <m>y = x</m>, 0 to 1 <button class="reveal" data-a="#π ∫_0^1 (4x^2 − x^2) dx = π#.">Answer</button></div>
+   <div class="part">(3) Between <m>y = 4</m> and <m>y = x^2</m>, 0 to 2 <button class="reveal" data-a="#π ∫_0^2 (16 − x^4) dx = π (32 − \frac{32}{5}) = \frac{128π}{5}#.">Answer</button></div>
+   <div class="part">(4) Between <m>y = x + 1</m> and <m>y = 1</m>, 0 to 1 <button class="reveal" data-a="#π ∫_0^1 (x^2 + 2x) dx = \frac{4π}{3}#.">Answer</button></div>
+  </div></div>
+ <div class="together"><div class="tag">Together</div>
+  <p>Spin the region between <m>y = 2</m> and <m>y = x</m>, from 0 to 2.</p>
+  <p style="margin-top:8px"><b>1</b> <m>R =</m> <span class="blank" data-k="2"></span> <m>r =</m> <span class="blank" data-k="x"></span></p>
+  <p><b>2</b> <m>R^2 − r^2 =</m> <span class="blank" data-k="4 − x²"></span></p>
+  <p><b>3</b> <m>V =</m> <span class="blank" data-k="16π/3"></span></p>
+  <div class="picks"><button>(2 − x)²</button><button>x</button><button>16π/3</button><button>4 − x²</button><button>2</button><button>8π/3</button></div>
+  <p class="done">π(8 − 8/3) = 16π/3. Big circle minus hole.</p></div>
+ <div class="warn"><h4>Common mistake: squaring the difference</h4>
+  <p class="no"><m>π ∫_0^2 (3 − 1)^2 dx = 8π</m></p><p class="yes"><m>π ∫_0^2 (3^2 − 1^2) dx = 16π</m></p>
+  <p style="font-size:14.5px">Check: big can <m>18π</m> minus hole <m>2π</m> is <m>16π</m>. <b>Rule:</b> square each radius, then subtract.</p></div>
+ <div class="further"><div class="tag">Think further</div>
+  <p>Spin the line <m>y = \frac{r}{h} x</m> from 0 to <m>h</m>. Why is a cone one third of a can?</p>
+  <div class="part"><button class="reveal" data-a="#π \frac{r^2}{h^2} ∫_0^h x^2 dx = π \frac{r^2}{h^2} · \frac{h^3}{3} = \frac{1}{3} π r^2 h#. The 3 comes from integrating #x^2#.">Show idea</button></div></div>
+</section>
+
+<!-- 16 episode 3 -->
+<section class="pg" data-t="03 Equations of growth" data-day="d58" data-ep="3">
+ <div class="strip"><div class="n">03</div><div><small>Episode 3 ★ weak spot <span class="stars" data-ep="3"></span></small><h1>Growth equations and ln</h1></div></div>
+ <a class="les" href="../lesson.html#d58"><b>Lesson</b>Day 58: differential equations and ln ›</a>
+ <div class="goal"><b>Learning<br>goal</b><div>Solve <m>y′ = ky</m> by separating the letters, and use ln and e to find the answer.</div></div>
+ <p class="lead">Bacteria, money, medicine in your blood: the more there is, the faster it changes. One equation covers them all.</p>
+ <div class="cm">
+  <span class="nar">A forgotten lunch box</span>
+  <svg class="fig" viewBox="0 0 360 160" id="germs"></svg>
+  <div class="say j" data-mood="wow"><div>Eww. More bacteria make <i>even more</i> bacteria!</div></div>
+  <div class="say d" data-mood="point"><div>So the speed of growth depends on the amount: <m>y′ = ky</m>. Here <m>y</m> is the amount, <m>y′</m> its speed, <m>k</m> a fixed number.</div></div>
+ </div>
+ <div class="think"><div class="tag">Think first</div>
+  <div class="q"><b>1</b><div><m>y′ = 0.5y</m>. How fast does <m>y</m> grow when <m>y = 8</m>? When <m>y = 80</m>? <button class="reveal" data-a="4 and 40 per unit of time. Ten times the amount, ten times the speed.">Answer</button></div></div>
+  <div class="q"><b>2</b><div>Can a straight line <m>y = 5 + 3t</m> solve <m>y′ = 3y</m>? <button class="reveal" data-a="No. At #t = 0#: #y′ = 3# but #3y = 15#.">Answer</button></div></div>
+ </div>
+</section>
+
+<!-- 17 definition -->
+<section class="pg" data-t="03 What is a solution?" data-ep="3">
+ <div class="box"><h4>Definition</h4><div style="font-size:15px">A <b>differential equation</b> is an equation that contains a derivative. A <b>solution</b> is a <b>function</b> (not one number) that makes it true for every <m>t</m>. A <b>starting value</b>, such as <m>y(0) = 5</m>, picks one solution.</div></div>
+ <svg class="fig" viewBox="0 0 360 190" id="growth"></svg>
+ <div class="cap"><m>y = 2e^{t/2}</m>: taller means steeper. At <m>y = 3.3</m> the slope is 1.65; at <m>y = 9</m> it is 4.5.</div>
+ <div class="ex"><h4><span>Example 13</span>Is <m>y = 5e^{3t}</m> a solution of <m>y′ = 3y</m>? <em class="on">on-ramp</em></h4><div class="sol">
+  <b>Solution</b>Left side: <m>y′ = 15e^{3t}</m> (chain rule). Right side: <m>3y = 15e^{3t}</m>.
+  <span class="why">Both sides are the same function, so the equation holds. At <m>t = 0.1</m>: <m>y = 6.749</m> and the slope is <m>20.25</m>.</span><div class="ans">Yes, with <m>y(0) = 5</m></div></div></div>
+ <div class="side"><b>Recall</b><span><m>e^x</m> is its own slope. With an inside <m>kt</m>, the chain rule brings out a <m>k</m>: <m>(e^{kt})′ = ke^{kt}</m>.</span></div>
+</section>
+
+<!-- 18 separating -->
+<section class="pg" data-t="03 Separate and solve" data-ep="3">
+ <h2 class="sec">Sort the letters</h2>
+ <p style="font-size:15px">Write <m>y′</m> as <m>\frac{dy}{dt}</m>. <b>Separate</b>: all <m>y</m> on one side, all <m>t</m> on the other. Take <m>y′ = 3y</m>:</p>
+ <div class="board">
+  <span class="m eq">\frac{dy}{dt} = 3y</span>
+  <small>① divide by <m>y</m>, multiply by <m>dt</m></small>
+  <span class="m eq">\frac{dy}{y} = 3 dt</span>
+  <small>② integrate both sides (one <m>C</m> is enough)</small>
+  <span class="m eq">ln|y| = 3t + C</span>
+  <small>③ undo ln with <m>e</m></small>
+  <span class="m eq">|y| = e^{3t + C} = e^C · e^{3t}</span>
+  <small>④ <m>±e^C</m> is just a number. Call it <m>C</m>.</small>
+  <span class="m eq">y = Ce^{3t}</span>
+ </div>
+ <h2 class="sec">Why the ln appears</h2>
+ <p style="font-size:15px">We need a function whose slope is <m>\frac{1}{y}</m>. For <m>y > 0</m> that is <m>ln y</m>. For <m>y &lt; 0</m> it is <m>ln(−y)</m>: slope <m>\frac{−1}{−y} = \frac{1}{y}</m>. The bars in <m>ln|y|</m> cover both.</p>
+ <div class="side tip"><b>Check</b><span><m>\frac{d}{dt} ln|y| = \frac{y′}{y}</m> (chain rule). The equation says <m>\frac{y′}{y} = 3</m>, so <m>ln|y|</m> climbs 3 per unit of time. Step ② is honest.</span></div>
+ <svg class="fig" viewBox="0 0 360 96" id="undo"></svg>
+</section>
+
+<!-- 19 theorem -->
+<section class="pg" data-t="03 The exact rule and why" data-ep="3">
+ <div class="thm"><h4>Theorem: growth and decay</h4><div>Every solution of <m>y′ = ky</m> has the form
+  <span class="m eq">y = Ce^{kt}</span>and <m>C = y(0)</m>, the starting value. <m>k &gt; 0</m> means <b>growth</b>, <m>k &lt; 0</m> means <b>decay</b> (shrinking).</div></div>
+ <div class="proof"><h4>Proof that there is no other answer</h4>
+  <ol><li>Let <m>y</m> be any solution. Put <m>q = y e^{−kt}</m>.</li>
+  <li>Product rule: <m>q′ = y′ e^{−kt} − k y e^{−kt}</m>.</li>
+  <li>But <m>y′ = ky</m>, so <m>q′ = 0</m> everywhere.</li>
+  <li>A slope of 0 everywhere on an interval means a constant (<a href="../lesson.html#d46">Day 46</a>, from the Mean Value Theorem of <a href="../lesson.html#d39">Day 39</a>): <m>q = C</m>. So <m>y = Ce^{kt}</m>.</li></ol>
+  <p style="margin-top:6px">And at <m>t = 0</m>: <m>y(0) = C e^0 = C</m>.</p><div class="qed">■</div></div>
+ <svg class="fig" viewBox="0 0 360 180" id="family"></svg>
+ <div class="cap">One equation <m>y′ = 0.5y</m>, many curves. <m>C</m> is where each one starts.</div>
+</section>
+
+<!-- 20 examples 14-16 -->
+<section class="pg" data-t="03 Examples 14–16" data-ep="3">
+ <div class="ex"><h4><span>Example 14</span><m>y′ = −0.2y</m>, <m>y(0) = 80</m>. Find <m>y(5)</m>. <em class="on">on-ramp</em></h4><div class="sol">
+  <b>Solution</b><m>k = −0.2</m>, <m>C = 80</m>: <m>y = 80e^{−0.2t}</m>.
+  <div class="al"><span><m>y(5)</m></span><span><m>= 80e^{−1} ≈ 29.4</m></span></div>
+  <span class="why">Negative <m>k</m>: the amount shrank from 80 to 29. That fits.</span><div class="ans"><m>29.4</m></div></div></div>
+ <div class="ex"><h4><span>Example 15</span><m>y′ = 0.5y</m>, <m>y(0) = 10</m>. When is <m>y = 30</m>? <em>standard</em></h4><div class="sol">
+  <b>Solution</b><m>10e^{0.5t} = 30</m>.
+  <div class="al"><span>÷ 10:</span><span><m>e^{0.5t} = 3</m></span><span>take ln:</span><span><m>0.5t = ln 3</m></span><span></span><span><m>t = 2 ln 3 ≈ 2.20</m></span></div>
+  <span class="why">Divide by 10 first. Then ln undoes e.</span><div class="ans"><m>t = 2 ln 3</m></div></div></div>
+ <div class="ex"><h4><span>Example 16</span>100 bacteria become 300 in 2 h. How many at 5 h? <em class="tr">trap</em></h4><div class="sol">
+  <b>Solution</b><m>y = 100e^{kt}</m>. At <m>t = 2</m>: <m>e^{2k} = 3</m>, so <m>k = \frac{ln 3}{2}</m>.
+  <div class="al"><span><m>y(5)</m></span><span><m>= 100e^{5k} = 100 · 3^{5/2} ≈ 1559</m></span></div>
+  <span class="why">Not a straight line: adding 100 per hour would give 600. Check: 300 at 2 h, 900 at 4 h, 1559 at 5 h.</span><div class="ans">about <m>1559</m></div></div></div>
+ <div class="side"><b>Log law</b><span><m>e^{a ln 3} = 3^a</m>, because <m>e^{ln 3} = 3</m>.</span></div>
+</section>
+
+<!-- 21 half life -->
+<section class="pg" data-t="03 Half-life, examples 17–18" data-ep="3">
+ <h2 class="sec">Half-life and doubling time</h2>
+ <div class="box"><h4>Half-life</h4><div style="font-size:15px">The <b>half-life</b> <m>T</m> is the time to fall to half. From <m>e^{−kT} = \frac{1}{2}</m>:
+  <span class="m eq">kT = ln 2</span>Here <m>y = y_0 e^{−kt}</m> with <m>k &gt; 0</m>. <b>Doubling time</b> of growth obeys the same <m>kT = ln 2</m>.</div></div>
+ <svg class="fig" viewBox="0 0 360 180" id="halfFig"></svg>
+ <div class="cap">40 mg with half-life 6 h: 40 → 20 → 10 → 5.</div>
+ <div class="ex"><h4><span>Example 17</span>40 mg, half-life 6 h. When is 10 mg left? <em>standard</em></h4><div class="sol">
+  <b>Solution</b>10 is a quarter: two halvings.
+  <span class="why">With ln: <m>k = \frac{ln 2}{6}</m>, <m>e^{−kt} = \frac{1}{4}</m>, so <m>kt = ln 4 = 2 ln 2</m> and <m>t = 12</m>.</span><div class="ans">12 h</div></div></div>
+ <div class="ex"><h4><span>Example 18</span>Two points: <m>y(1) = 10</m>, <m>y(3) = 40</m> <em>Detailed</em></h4><div class="sol">
+  <b>Solution</b>Divide <m>Ce^{3k} = 40</m> by <m>Ce^k = 10</m>. The <m>C</m> cancels: <m>e^{2k} = 4</m>.
+  <div class="al"><span><m>k</m></span><span><m>= \frac{ln 4}{2} = ln 2</m></span><span><m>C</m></span><span><m>= 10 ÷ e^{ln 2} = 5</m></span></div>
+  <span class="why">So <m>y = 5 · 2^t</m>, and <m>y(4) = 80</m>.</span><div class="ans"><m>y = 5e^{t ln 2}</m></div></div></div>
+</section>
+
+<!-- 22 beyond ky -->
+<section class="pg" data-t="03 Detailed: examples 19–21" data-ep="3">
+ <p class="lead">Separating works on other equations too.</p>
+ <div class="ex"><h4><span>Example 19</span><m>\frac{dy}{dx} = 2xy</m>, <m>y(0) = 3</m> <em>Detailed</em></h4><div class="sol">
+  <b>Solution</b><div class="al"><span>sort:</span><span><m>\frac{dy}{y} = 2x dx</m></span><span>integrate:</span><span><m>ln|y| = x^2 + C</m></span><span>undo:</span><span><m>y = Ce^{x^2}</m></span></div>
+  <span class="why"><m>y(0) = 3</m> gives <m>C = 3</m>. So <m>y(1) = 3e ≈ 8.15</m>.</span><div class="ans"><m>y = 3e^{x^2}</m></div></div></div>
+ <div class="ex"><h4><span>Example 20</span><m>\frac{dy}{dx} = \frac{y}{x}</m>, <m>y(1) = 4</m>, <m>x &gt; 0</m> <em>Detailed</em></h4><div class="sol">
+  <b>Solution</b><m>ln|y| = ln x + C</m>, so <m>|y| = e^C · x</m>, <m>y = Cx</m>.
+  <span class="why"><m>y(1) = 4</m>: <m>C = 4</m>. Check: <m>y′ = 4</m> and <m>\frac{y}{x} = 4</m>.</span><div class="ans"><m>y = 4x</m></div></div></div>
+ <div class="ex"><h4><span>Example 21</span><m>\frac{dy}{dx} = \frac{x}{y}</m>, <m>y(0) = 3</m> <em>Detailed</em></h4><div class="sol">
+  <b>Solution</b><div class="al"><span>sort:</span><span><m>y dy = x dx</m></span><span>integrate:</span><span><m>\frac{y^2}{2} = \frac{x^2}{2} + C</m></span></div>
+  <span class="why">No ln here: the <m>y</m> side is a power. At <m>x = 0</m>: <m>C = \frac{9}{2}</m>. Take the positive root, since <m>y(0) = 3</m>.</span><div class="ans"><m>y = \sqrt{x^2 + 9}</m></div></div></div>
+</section>
+
+<!-- 23 mistakes and together -->
+<section class="pg" data-t="03 Mistakes and Together" data-ep="3">
+ <div class="cm">
+  <span class="nar">Quiz day</span>
+  <div class="say j" data-mood="happy"><div><m>ln y = 3t + C</m>, so <m>y = e^{3t} + C</m>. And <m>C = 4</m> since <m>y(0) = 5</m>.</div></div>
+  <div class="say d shout" data-mood="sad"><div><span class="sfx">Beep!</span> <m>e</m> turns a <b>sum</b> in the power into a <b>product</b>.</div></div>
+ </div>
+ <div class="warn"><h4>Common mistake 1: adding C after e</h4>
+  <p class="no"><m>y = e^{3t} + C</m></p><p class="yes"><m>y = Ce^{3t}</m></p>
+  <p style="font-size:14.5px"><m>e^{3t} + 4</m> at <m>t = 0</m>: slope 3, but <m>3y = 15</m>. <b>Rule:</b> <m>e^{a + b} = e^a · e^b</m>, so <m>C</m> multiplies.</p></div>
+ <div class="warn"><h4>Common mistake 2: ln before dividing</h4>
+  <p class="no"><m>10e^{0.5t} = 30 → 0.5t = ln 30</m></p><p class="yes"><m>e^{0.5t} = 3 → 0.5t = ln 3</m></p>
+  <p style="font-size:14.5px">Wrong gives <m>t ≈ 6.80</m>, and then <m>y ≈ 300</m>, not 30. <b>Rule:</b> get e alone first.</p></div>
+ <div class="together"><div class="tag">Together</div>
+  <p>Solve <m>y′ = 2y</m>, <m>y(0) = 7</m>.</p>
+  <p style="margin-top:8px"><b>1</b> Sort: <m>\frac{dy}{y} =</m> <span class="blank" data-k="2 dt"></span></p>
+  <p><b>2</b> Integrate: <span class="blank" data-k="ln|y|"></span> <m>= 2t + C</m></p>
+  <p><b>3</b> Undo: <m>y =</m> <span class="blank" data-k="Ce²ᵗ"></span></p>
+  <p><b>4</b> <m>C =</m> <span class="blank" data-k="7"></span></p>
+  <div class="picks"><button>e²ᵗ + C</button><button>7</button><button>ln|y|</button><button>2 dt</button><button>Ce²ᵗ</button><button>1/y²</button></div>
+  <p class="done">y = 7e²ᵗ. Check: y′ = 14e²ᵗ = 2y.</p></div>
+ <div class="further"><div class="tag">Think further</div>
+  <p>Step ① divides by <m>y</m>. What if <m>y(0) = 0</m>? And what if <m>y(0) = −2</m> with <m>y′ = 3y</m>?</p>
+  <div class="part"><button class="reveal" data-a="#y = 0# forever is a solution: that is #C = 0# (the proof on page 19 covers it). With −2: #y = −2e^{3t}#, falling faster and faster.">Show idea</button></div></div>
+</section>
+
+<!-- 24 practice -->
+<section class="pg" data-t="03 Practice" data-ep="3">
+ <div class="prob"><div class="goalmini">You solve and check.</div><h4>Problem 5 &nbsp;Solve <span class="stars" data-ep="3"></span></h4>
+  <div class="parts">
+   <div class="part">(1) <m>y′ = 4y</m>, <m>y(0) = 2</m> <button class="reveal" data-a="#y = 2e^{4t}#">Answer</button></div>
+   <div class="part">(2) <m>y′ = −y</m>, <m>y(0) = 6</m>. <m>y(1)</m>? <button class="reveal" data-a="#6e^{−1} ≈ 2.21#">Answer</button></div>
+   <div class="part">(3) Is <m>y = 4e^{−2t}</m> a solution of <m>y′ = −2y</m>? <button class="reveal" data-a="Yes: #y′ = −8e^{−2t}# and #−2y = −8e^{−2t}#.">Answer</button></div>
+   <div class="part">(4) <m>y′ = 0.1y</m>, <m>y(0) = 500</m>. <m>y(10)</m>? <button class="reveal" data-a="#500e^1 ≈ 1359#">Answer</button></div>
+   <div class="part">(5) <m>y′ = \frac{y}{2}</m>, <m>y(0) = 1</m>. <m>y(ln 4)</m>? <button class="reveal" data-a="#e^{(ln 4)/2} = \sqrt{4} = 2#">Answer</button></div>
+   <div class="part">(6) <m>\frac{dy}{dx} = 3x^2 y</m>, <m>y(0) = 1</m> <button class="reveal" data-a="#ln|y| = x^3 + C#, so #y = e^{x^3}#.">Answer</button></div>
+  </div></div>
+ <div class="prob"><div class="goalmini">You use growth and decay.</div><h4>Problem 6 &nbsp;Stories</h4>
+  <div class="parts">
+   <div class="part">(1) 64 g, half-life 3 days. After 9 days? <button class="reveal" data-a="3 halvings: #64 → 32 → 16 → 8# g.">Answer</button></div>
+   <div class="part">(2) A town doubles every 5 years. <m>k</m>? <button class="reveal" data-a="#k = \frac{ln 2}{5} ≈ 0.139# per year.">Answer</button></div>
+   <div class="part">(3) Money: <m>y′ = 0.05y</m>. Doubling time? <button class="reveal" data-a="#\frac{ln 2}{0.05} ≈ 13.9# years.">Answer</button></div>
+   <div class="part">(4) Carbon-14 half-life 5730 years. 25% is left. Age? <button class="reveal" data-a="25% is two halvings: #2 · 5730 = 11460# years.">Answer</button></div>
+   <div class="part">(5) <m>y(0) = 200</m>, <m>y(3) = 50</m>. <m>y(6)</m>? <button class="reveal" data-a="Every 3 units it is ×#\frac{1}{4}#, so #50 ÷ 4 = 12.5#. Here #k = −\frac{ln 4}{3}#.">Answer</button></div>
+  </div></div>
+ <div class="cm"><div class="say d" data-mood="proud"><div>Sort, integrate, undo, start value. Four moves. You own them now.</div></div></div>
+</section>
+
+<!-- 25 episode 4 -->
+<section class="pg" data-t="04 Slope fields" data-day="d59" data-ep="4">
+ <div class="strip"><div class="n">04</div><div><small>Episode 4 <span class="stars" data-ep="4"></span></small><h1>Slope fields</h1></div></div>
+ <a class="les" href="../lesson.html#d59"><b>Lesson</b>Day 59: slope fields, initial values ›</a>
+ <div class="goal"><b>Learning<br>goal</b><div>Draw and read slope fields, sketch a solution from a starting point, and estimate it with Euler steps.</div></div>
+ <p class="lead">Weather and disease forecasts often have no neat formula. They follow slopes, one small step at a time.</p>
+ <div class="cm">
+  <span class="nar">A leaf on a stream</span>
+  <svg class="fig" viewBox="0 0 360 170" id="river"></svg>
+  <div class="say j" data-mood="think"><div>Little arrows show the water at each spot. Drop a leaf, and it just follows them.</div></div>
+  <div class="say d" data-mood="point"><div>Exactly. A differential equation gives an arrow at every point, even before you solve it.</div></div>
+ </div>
+ <div class="think"><div class="tag">Think first</div>
+  <div class="q"><b>1</b><div><m>y′ = x + y</m>. What slope belongs at the point <m>(1, 2)</m>? <button class="reveal" data-a="#1 + 2 = 3#: up 3 for every 1 across.">Answer</button></div></div>
+  <div class="q"><b>2</b><div>And at <m>(0, 0)</m>? <button class="reveal" data-a="#0#: a flat mark.">Answer</button></div></div>
+ </div>
+</section>
+
+<!-- 26 definition -->
+<section class="pg" data-t="04 Draw a field, and why" data-ep="4">
+ <div class="box"><h4>Definition: slope field</h4><div style="font-size:15px">For <m>y′ = F(x, y)</m> (a formula using the point's <m>x</m> and <m>y</m>), a <b>slope field</b> puts at each point <m>(a, b)</m> a short mark with slope <m>F(a, b)</m>. A <b>solution curve</b> touches every mark it passes, going the same way.</div></div>
+ <p style="font-size:15px"><b>Why?</b> <m>y′(x)</m> is the slope of the curve's tangent, and the equation says it equals <m>F(x, y)</m>. So the curve and the mark point the same way.</p>
+ <svg class="fig" viewBox="0 0 360 220" id="fieldX"></svg>
+ <div class="cap">Field of <m>y′ = x</m>, with the solution through <m>(0, 1)</m>: <m>y = \frac{x^2}{2} + 1</m>.</div>
+ <div class="see"><b>See</b><div style="font-size:14.5px">At <m>x = 2</m> the curve is at 3 and the mark has slope 2. At <m>x = 2.01</m> the height is 3.02005: rise ÷ run = <m>0.02005 ÷ 0.01 ≈ 2</m>.</div></div>
+ <div class="board"><h4>Three facts</h4><small>Slope uses only <m>x</m>: marks in a <b>column</b> are parallel.</small><br><small>Slope uses only <m>y</m>: marks in a <b>row</b> are parallel.</small><br><small>For a smooth <m>F</m>, through each point passes exactly <b>one</b> solution curve, so two solution curves never cross.</small></div>
+</section>
+
+<!-- 27 reading -->
+<section class="pg" data-t="04 Read a field" data-ep="4">
+ <h2 class="sec">Rows, columns and flat lines</h2>
+ <svg class="fig" viewBox="0 0 360 210" id="fieldY"></svg>
+ <div class="cap"><m>y′ = y</m>. Flat on the axis; steeper the further from it. Curves: <m>y = e^x</m> and <m>y = −e^x</m>.</div>
+ <div class="ex"><h4><span>Example 22</span>Slopes of <m>y′ = x − y</m> at four points <em class="on">on-ramp</em></h4><div class="sol">
+  <table class="tbl tblx"><tr><th>point</th><td>(0, 0)</td><td>(1, 0)</td><td>(0, 1)</td><td>(1, 1)</td></tr><tr><th>slope</th><td>0</td><td>1</td><td>−1</td><td>0</td></tr></table>
+  <span class="why">Every point on the line <m>y = x</m> gets a flat mark. A line where all marks have the same slope is an <b>isocline</b>: on <m>y = x − 1</m> every mark has slope 1.</span></div></div>
+ <div class="ex"><h4><span>Example 23</span>Where does <m>y′ = y(2 − y)</m> go? <em>Detailed</em></h4><div class="sol">
+  <svg class="fig" viewBox="0 0 360 190" id="logi"></svg>
+  <b>Solution</b>Marks are flat where <m>y = 0</m> or <m>y = 2</m>. From <m>y = 0.5</m> the slope is positive: up toward 2. From <m>y = 3</m> it is negative: down toward 2.
+  <span class="why">You learn the future of the curve without solving anything.</span></div></div>
+</section>
+
+<!-- 28 euler -->
+<section class="pg" data-t="04 Euler steps and why" data-ep="4">
+ <h2 class="sec">Walk along the marks</h2>
+ <div class="box"><h4>Euler's method</h4><div style="font-size:15px">Start at a known point. Choose a step <m>h</m>. Repeat:
+  <span class="m eq">\t{new y} = y + h · F(x, y)</span><span class="m eq">\t{new x} = x + h</span></div></div>
+ <p style="font-size:15px"><b>Why?</b> For a short stretch a curve is close to its tangent line. Along a line, rise = slope × run. So <m>y</m> rises about <m>F · h</m>. Then read a fresh slope.</p>
+ <svg class="fig" viewBox="0 0 360 200" id="euler"></svg>
+ <div class="cap"><m>y′ = y</m>, <m>y(0) = 2</m>, <m>h = 0.5</m>: red steps (2 → 3 → 4.5), blue true curve <m>2e^x</m>.</div>
+ <table class="tbl tblx"><tr><th><i>x</i></th><th><i>y</i></th><th>slope</th><th><i>h</i> × slope</th></tr><tr><td>0</td><td>2</td><td>2</td><td>1</td></tr><tr><td>0.5</td><td>3</td><td>3</td><td>1.5</td></tr><tr><td>1</td><td>4.5</td><td></td><td></td></tr></table>
+ <div class="side tip"><b>Note</b><span>True value <m>2e ≈ 5.44</m>. With <m>h = 0.25</m> you get <m>2 · 1.25^4 ≈ 4.88</m>: smaller steps, closer answer.</span></div>
+</section>
+
+<!-- 29 examples -->
+<section class="pg" data-t="04 Examples 24–26" data-ep="4">
+ <div class="ex"><h4><span>Example 24</span><m>y′ = 2x</m>, curve through <m>(1, 5)</m>. Find <m>y(3)</m>. <em class="on">on-ramp</em></h4><div class="sol">
+  <b>Solution</b><m>y = x^2 + C</m>. An <span><b>initial value</b></span> finds <m>C</m>: <m>5 = 1 + C</m>, so <m>C = 4</m>.
+  <div class="al"><span><m>y(3)</m></span><span><m>= 9 + 4 = 13</m></span></div><div class="ans"><m>13</m></div></div></div>
+ <div class="ex"><h4><span>Example 25</span><m>y′ = x + y</m>, <m>y(0) = 1</m>, two steps of 0.5 <em>standard</em></h4><div class="sol">
+  <b>Solution</b><div class="al"><span>step 1:</span><span>slope <m>0 + 1 = 1</m>, <m>y = 1 + 0.5 = 1.5</m></span><span>step 2:</span><span>slope <m>0.5 + 1.5 = 2</m>, <m>y = 1.5 + 1 = 2.5</m></span></div>
+  <span class="why">The second slope uses the <b>new</b> point <m>(0.5, 1.5)</m>.</span><div class="ans"><m>y(1) ≈ 2.5</m></div></div></div>
+ <div class="ex"><h4><span>Example 26</span>Match the field <em class="tr">trap</em></h4><div class="sol">
+  Is this <m>y′ = x</m>, <m>y′ = y</m> or <m>y′ = x − y</m>?
+  <svg class="fig" viewBox="0 0 360 200" id="match"></svg>
+  <b>Solution</b>Marks are flat on a slanted line <m>y = x</m>, not on an axis. Rows and columns are not parallel.
+  <span class="why">Flat where <m>x − y = 0</m>.</span><div class="ans"><m>y′ = x − y</m></div></div></div>
+</section>
+
+<!-- 30 practice -->
+<section class="pg" data-t="04 Practice" data-ep="4">
+ <div class="prob"><div class="goalmini">You read slopes and fields.</div><h4>Problem 7 &nbsp;Marks <span class="stars" data-ep="4"></span></h4>
+  <div class="parts">
+   <div class="part">(1) <m>y′ = xy</m> at <m>(2, 3)</m> <button class="reveal" data-a="#6#">Answer</button></div>
+   <div class="part">(2) <m>y′ = xy</m> at <m>(−1, 2)</m> <button class="reveal" data-a="#−2#: falling.">Answer</button></div>
+   <div class="part">(3) Where are the marks of <m>y′ = xy</m> flat? <button class="reveal" data-a="On both axes: #x = 0# or #y = 0#.">Answer</button></div>
+   <div class="part">(4) <m>y′ = 3x^2</m> through <m>(1, 2)</m>. <m>y(2)</m>? <button class="reveal" data-a="#y = x^3 + 1#, so #9#.">Answer</button></div>
+  </div></div>
+ <div class="prob"><div class="goalmini">You take Euler steps.</div><h4>Problem 8 &nbsp;Two steps of 0.5</h4>
+  <div class="parts">
+   <div class="part">(1) <m>y′ = 2x</m>, <m>y(0) = 0</m> <button class="reveal" data-a="Slopes 0 then 1: #y = 0, 0, 0.5#. True value 1.">Answer</button></div>
+   <div class="part">(2) <m>y′ = y</m>, <m>y(0) = 1</m> <button class="reveal" data-a="#1 → 1.5 → 2.25#. True value #e ≈ 2.72#.">Answer</button></div>
+   <div class="part">(3) <m>y′ = x − y</m>, <m>y(0) = 1</m> <button class="reveal" data-a="Slope −1: #y = 0.5#. Slope #0.5 − 0.5 = 0#: #y = 0.5#.">Answer</button></div>
+   <div class="part">(4) <m>y′ = 4 − y</m>, <m>y(0) = 0</m> <button class="reveal" data-a="#0 → 2 → 3#. It heads toward 4.">Answer</button></div>
+  </div></div>
+ <div class="together"><div class="tag">Together</div>
+  <p><m>y′ = 2y</m>, <m>y(0) = 1</m>, <m>h = 0.5</m>.</p>
+  <p style="margin-top:8px"><b>1</b> first slope <span class="blank" data-k="2"></span> so <m>y(0.5) ≈</m> <span class="blank" data-k="2"></span></p>
+  <p><b>2</b> new slope <span class="blank" data-k="4"></span> so <m>y(1) ≈</m> <span class="blank" data-k="4"></span></p>
+  <div class="picks"><button>3</button><button>2</button><button>4</button><button>2</button><button>4</button><button>7.4</button></div>
+  <p class="done">1 → 2 → 4. The true value e² ≈ 7.4 is higher: big steps lag.</p></div>
+ <div class="warn"><h4>Common mistake: forgetting h</h4>
+  <p class="no"><m>2 → 2 + 2 = 4 → 4 + 4 = 8</m></p><p class="yes"><m>2 → 2 + 0.5 · 2 = 3 → 3 + 0.5 · 3 = 4.5</m></p>
+  <p style="font-size:14.5px">8 is already above the true 5.44. <b>Rule:</b> the rise is <m>h</m> × slope.</p></div>
+ <div class="further"><div class="tag">Think further</div>
+  <p>Why was Euler too low for <m>y′ = y</m>?</p>
+  <div class="part"><button class="reveal" data-a="The curve bends upward, getting steeper during each step. The step keeps the old, smaller slope.">Show idea</button></div></div>
+</section>
+
+<!-- 31 explore -->
+<section class="pg explore" data-t="Explore: the cocoa">
+ <div class="strip"><div class="n">✦</div><div><small>Explore &amp; connect · Science</small><h1>The cooling cocoa</h1></div></div>
+ <div class="cm">
+  <span class="nar">Snow day</span>
+  <svg class="fig" viewBox="0 0 360 170" id="cocoa"></svg>
+  <div class="say j" data-mood="wow"><div>Ouch! 90 °C. The room is 20 °C. When is it 40 °C?</div></div>
+  <div class="say d" data-mood="point"><div>Newton's law of cooling: heat leaves faster when the <b>difference</b> from the room is bigger. Here <m>T′ = −0.1(T − 20)</m>, time in minutes.</div></div>
+ </div>
+ <div class="board"><h4>Rename the difference</h4>
+  <small>Let <m>u = T − 20</m>. A constant has slope 0, so <m>u′ = T′</m>.</small>
+  <span class="m eq">u′ = −0.1u</span>
+  <small>Our old friend: <m>u = 70e^{−0.1t}</m>, since <m>u(0) = 70</m>.</small>
+  <span class="m eq">T = 20 + 70e^{−0.1t}</span>
+  <small><m>T = 40</m> means <m>70e^{−0.1t} = 20</m>, so <m>t = 10 ln 3.5 ≈ 12.5</m> minutes.</small>
+ </div>
+ <svg class="fig" viewBox="0 0 360 180" id="cool"></svg>
+ <div class="further"><div class="tag">Explore</div><p>How hot is it after 10 minutes? Does it ever reach 20 °C?</p>
+  <div class="part"><button class="reveal" data-a="#20 + 70e^{−1} ≈ 45.8# °C. It gets closer and closer to 20 but the formula never equals 20, since #e^{−0.1t} > 0#.">Show idea</button></div></div>
+</section>
+
+<!-- 32 tool -->
+<section class="pg tool" data-t="Tech tool: follow the marks">
+ <div class="strip"><div class="n">⚙</div><div><small>Tech tool</small><h1>Follow <m>y′ = x − y</m></h1></div></div>
+ <p style="font-size:15px">Move the start. Then make the Euler step smaller. Blue is the true curve <m>y = x − 1 + (y_0 + 1)e^{−x}</m>; red is Euler.</p>
+ <svg class="fig" viewBox="0 0 360 240" id="tool"></svg>
+ <label>start <m>y_0</m> = <span id="w12yv">1</span></label><input type="range" id="w12y" min="-1" max="3" step="0.5" value="1">
+ <label>step <m>h</m> = <span id="w12hv">1</span></label><input type="range" id="w12h" min="0" max="3" step="1" value="0">
+ <div class="read">
+  <div>true <m>y(3)</m><b id="w12t">2.1</b></div>
+  <div>Euler <m>y(3)</m><b id="w12e">2</b></div>
+  <div>gap<b id="w12g">0.1</b></div>
+  <div>number of steps<b id="w12n">3</b></div>
+ </div>
+ <div class="cm"><div class="say j" data-mood="wow"><div>Every start ends up near the line <m>y = x − 1</m>!</div></div>
+ <div class="say d" data-mood="proud"><div>And smaller steps shrink the gap. Check the blue one: <m>y′ = x − y</m> really holds.</div></div></div>
+</section>
+
+<!-- 33 summary -->
+<section class="pg review" data-t="Review: summary" data-day="d60">
+ <div class="strip"><div class="n">✔</div><div><small>Chapter 12 · Using integrals</small><h1>Review</h1></div></div>
+ <a class="les" href="../lesson.html#d60"><b>Lesson</b>Day 60: weekly test ›</a>
+ <div class="board"><h4>Delta's summary</h4>
+  <small>❶ Area (top minus bottom):</small><span class="m eq">∫_a^b (f − g) dx</span>
+  <small>❷ Average value:</small><span class="m eq">\frac{1}{b − a} ∫_a^b f dx</span>
+  <small>❸ Disks and washers:</small><span class="m eq">π ∫ f^2 dx \t{ and } π ∫ (R^2 − r^2) dx</span>
+  <small>❹ <m>y′ = ky</m> gives</small><span class="m eq">y = Ce^{kt}</span>
+  <small>❺ Euler: <m>\t{new y} = y + h · F(x, y)</m></small>
+ </div>
+ <div class="sum"><h4>Day by day: the trap to dodge</h4>
+  <p style="font-size:14.5px"><b>56</b> <span class="hl">cut where graphs cross</span>; average = integral ÷ length.</p>
+  <p style="font-size:14.5px"><b>57</b> <span class="hl">square each radius</span>, then subtract.</p>
+  <p style="font-size:14.5px"><b>58</b> <span class="hl">C multiplies</span>, and get e alone before ln.</p>
+  <p style="font-size:14.5px"><b>59</b> <span class="hl">rise = h × slope</span>, with a fresh slope each step.</p>
+ </div>
+ <svg class="fig" viewBox="0 0 360 120" id="sumMap"></svg>
+ <div class="cm"><div class="say d" data-mood="point"><div>10 Basic, 10 Standard, then the <b>Boss</b>. Paper first, then tap.</div></div></div>
+</section>
+
+<!-- 34 basic -->
+<section class="pg review" data-t="Review: Basic 01–10">
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>01 &nbsp;Area between <m>y = 6x</m> and <m>y = x^2</m></h4>
+  <div class="mc">
+   <button data-r="Meet at 0 and 6. #∫_0^6 (6x − x^2) dx = 108 − 72 = 36#.">36</button>
+   <button data-w="Area under the line only: #3 · 36 = 108#. The part under #x^2# (72) is still inside; #108 − 72 = 36#. Rule: integrate top minus bottom.">108</button>
+   <button data-w="Area under #x^2# only: #\frac{216}{3} = 72#. You need the space above it: #108 − 72 = 36#. Rule: top minus bottom.">72</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>02 &nbsp;Where do <m>y = x^2</m> and <m>y = x + 6</m> meet?</h4>
+  <div class="part"><button class="reveal" data-a="#x^2 − x − 6 = (x − 3)(x + 2) = 0#: #x = 3# and #x = −2#.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>03 &nbsp;Average value of <m>4x</m> on <m>[0, 3]</m></h4>
+  <div class="mc">
+   <button data-w="That is the integral 18, not yet divided by the length 3. No height goes above 12. #18 ÷ 3 = 6#. Rule: average = integral ÷ length.">18</button>
+   <button data-r="#∫_0^3 4x dx = 18#, and #18 ÷ 3 = 6#.">6</button>
+   <button data-w="That is the end height #f(3) = 12#. Heights run from 0 to 12, so the average is in the middle: 6. Rule: average = integral ÷ length.">12</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>04 &nbsp;Spin <m>y = x</m>, <m>0 ≤ x ≤ 3</m>, about the <m>x</m>-axis. Volume?</h4>
+  <div class="part"><button class="reveal" data-a="#π ∫_0^3 x^2 dx = 9π#. Cone check: #\frac{1}{3} π · 9 · 3 = 9π#.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>05 &nbsp;Spin <m>y = \sqrt{x}</m>, <m>0 ≤ x ≤ 6</m>. Volume?</h4>
+  <div class="mc">
+   <button data-w="Forgot the #\frac{1}{2}# in #\frac{x^2}{2}#: #π · 36#. Faces run from 0 to #6π#, about #3π# on average, times 6 is #18π#. Rule: #∫ x dx = \frac{x^2}{2}#.">36π</button>
+   <button data-r="Face #π x#. #π [\frac{x^2}{2}]_0^6 = 18π#.">18π</button>
+   <button data-w="That is the last face, #π · 6#, not the whole stack. You must add all faces: #π ∫_0^6 x dx = 18π#. Rule: volume = integral of face area.">6π</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>06 &nbsp;Between <m>y = 5</m> and <m>y = 2</m>, <m>0 ≤ x ≤ 1</m>, spun about the <m>x</m>-axis. Volume?</h4>
+  <div class="part"><button class="reveal" data-a="#π (25 − 4) · 1 = 21π#.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>07 &nbsp;Solve <m>y′ = 2y</m>, <m>y(0) = 3</m>.</h4>
+  <div class="mc">
+   <button data-w="Swapped the numbers: at #t = 0#, #2e^{3t}# is 2, not 3. The rate 2 goes in the power, the start 3 in front. Rule: #y = Ce^{kt}#.">y = 2e³ᵗ</button>
+   <button data-r="#k = 2#, #C = 3#.">y = 3e²ᵗ</button>
+   <button data-w="Added C: #e^{2t} + 2# starts at 3 but its slope at 0 is 2, while #2y = 6#. Rule: #e^{2t + C} = e^C e^{2t}#, a factor.">y = e²ᵗ + 2</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>08 &nbsp;Show that <m>y = 7e^{−t}</m> solves <m>y′ = −y</m>.</h4>
+  <div class="part"><button class="reveal" data-a="#y′ = 7e^{−t} · (−1) = −7e^{−t}#, and #−y = −7e^{−t}#. Equal.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>09 &nbsp;Slope of the field <m>y′ = x − 2y</m> at <m>(4, 1)</m></h4>
+  <div class="mc">
+   <button data-r="#4 − 2 · 1 = 2#.">2</button>
+   <button data-w="Added instead of subtracted: #4 + 2 = 6#. The formula is #x − 2y = 4 − 2 = 2#. Rule: put the point into the formula exactly.">6</button>
+   <button data-w="Swapped x and y: #1 − 8 = −7#. In #(4, 1)# the first number is #x#. So #4 − 2 = 2#. Rule: a point is (x, y).">−7</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>10 &nbsp;<m>y′ = 3y</m>, <m>y(1) = 2</m>. One Euler step of 0.1.</h4>
+  <div class="part"><button class="reveal" data-a="Slope #3 · 2 = 6#. #y(1.1) ≈ 2 + 0.1 · 6 = 2.6#.">Show solution</button></div></div>
+</section>
+
+<!-- 35 standard -->
+<section class="pg review" data-t="Review: Standard 11–20">
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>11 &nbsp;Area between <m>y = x^3</m> and <m>y = x</m>, <m>−1 ≤ x ≤ 1</m></h4>
+  <div class="mc">
+   <button data-w="One integral: #∫_{−1}^{1} (x − x^3) dx = 0#. The graphs cross at 0, so the two halves cancel. Each half is #\frac{1}{4}#. Rule: cut at crossings, add sizes.">0</button>
+   <button data-w="Only one half: #\frac{1}{2} − \frac{1}{4} = \frac{1}{4}#. There is a matching piece left of 0. Total #\frac{1}{2}#. Rule: add every piece.">1/4</button>
+   <button data-r="#\frac{1}{4} + \frac{1}{4} = \frac{1}{2}#, one piece on each side of 0.">1/2</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>12 &nbsp;Area between <m>y = x^2</m> and <m>y = 2 − x^2</m></h4>
+  <div class="part"><button class="reveal" data-a="Meet at #±1#. #∫_{−1}^{1} (2 − 2x^2) dx = 4 − \frac{4}{3} = \frac{8}{3}#.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>13 &nbsp;Average of <m>e^x</m> on <m>[0, 2]</m></h4>
+  <div class="mc">
+   <button data-w="Not divided: the integral is #e^2 − 1 ≈ 6.39#. Divide by length 2 to get 3.19. Rule: average = integral ÷ length.">e² − 1</button>
+   <button data-w="Averaged the ends: #(1 + 7.39) ÷ 2 = 4.19#. The curve sags below that line, so the true value is 3.19. Rule: use the integral.">(1 + e²)/2</button>
+   <button data-r="#\frac{e^2 − 1}{2} ≈ 3.19#.">(e² − 1)/2</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>14 &nbsp;Spin <m>y = e^{x/2}</m>, <m>0 ≤ x ≤ ln 5</m>. Volume?</h4>
+  <div class="part"><button class="reveal" data-a="Square: #e^x#. #π [e^x]_0^{ln 5} = π (5 − 1) = 4π#.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>15 &nbsp;Spin the region between <m>y = 2x</m> and <m>y = x^2</m></h4>
+  <div class="mc">
+   <button data-w="Squared the difference: #π ∫ (2x − x^2)^2 dx = \frac{16π}{15}#. At #x = 1#: ring #π(4 − 1) = 3π#, not #π#. Rule: square each radius, then subtract.">16π/15</button>
+   <button data-r="#π ∫_0^2 (4x^2 − x^4) dx = π (\frac{32}{3} − \frac{32}{5}) = \frac{64π}{15}#.">64π/15</button>
+   <button data-w="Did not square: #π ∫ (2x − x^2) dx = \frac{4π}{3}#. At #x = 1# the ring is #π(4 − 1)#, not #π(2 − 1)#. Rule: face area uses radius squared.">4π/3</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>16 &nbsp;200 mg, half-life 8 days. Left after 24 days?</h4>
+  <div class="part"><button class="reveal" data-a="3 halvings: #200 → 100 → 50 → 25# mg.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>17 &nbsp;<m>y′ = ky</m>, <m>y(0) = 4</m>, <m>y(2) = 36</m>. Find <m>k</m>.</h4>
+  <div class="mc">
+   <button data-r="#e^{2k} = 9#, so #k = \frac{ln 9}{2} = ln 3#.">ln 3</button>
+   <button data-w="Forgot the 2 in #e^{2k}#: with #k = ln 9#, #y(2) = 4 · 81 = 324#, not 36. #2k = ln 9#. Rule: keep the time in the power.">ln 9</button>
+   <button data-w="Straight-line rate: #(36 − 4) ÷ 2 = 16#. Exponential growth multiplies: #4e^{2k} = 36# gives #k = ln 3#. Rule: divide by C, then ln.">16</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>18 &nbsp;<m>\frac{dy}{dx} = \frac{2x}{y}</m>, <m>y(0) = 3</m>. Find <m>y(4)</m>.</h4>
+  <div class="part"><button class="reveal" data-a="#y dy = 2x dx#, #\frac{y^2}{2} = x^2 + \frac{9}{2}#, so #y^2 = 2x^2 + 9#. #y(4) = \sqrt{41} ≈ 6.40#.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>19 &nbsp;Which field is flat all along <m>y = x</m>?</h4>
+  <div class="mc">
+   <button data-w="At #(1, 1)#, #x + y = 2#, not 0. Its flat line is #y = −x#. Rule: flat marks are where the formula equals 0.">y′ = x + y</button>
+   <button data-r="On #y = x#: #x − y = 0#.">y′ = x − y</button>
+   <button data-w="At #(1, 1)#, #xy = 1#, not 0. It is flat on the two axes. Rule: set the formula equal to 0 to find flat marks.">y′ = xy</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>20 &nbsp;<m>y′ = x + y</m>, <m>y(0) = 2</m>, two steps of 0.5.</h4>
+  <div class="part"><button class="reveal" data-a="Slope 2: #y = 3#. Slope #0.5 + 3 = 3.5#: #y(1) ≈ 4.75#.">Show solution</button></div></div>
+</section>
+
+<!-- 36 boss -->
+<section class="pg review boss" data-t="Boss battle and chapter clear">
+ <div class="strip"><div class="n">☠</div><div><small>Challenge 21–25</small><h1>Boss battle!</h1></div></div>
+ <div class="cm">
+  <svg class="fig" viewBox="0 0 360 150" id="bossArt"></svg>
+  <div class="hp">BOSS HP <i></i></div>
+  <div class="say d" data-mood="point"><div>Slicezilla! Each problem you crack slices off one fifth of its HP.</div></div>
+ </div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>21 &nbsp;A line <m>y = c</m> cuts the region between <m>y = x^2</m> and <m>y = 4</m> into two equal areas. Find <m>c</m>.</h4>
+  <div class="part"><button class="reveal" data-a="Under #y = c#: #2(c\sqrt{c} − \frac{c\sqrt{c}}{3}) = \frac{4}{3}c^{3/2}#. Total #\frac{32}{3}#, half #\frac{16}{3}#. So #c^{3/2} = 4#, #c = 4^{2/3} ≈ 2.52#.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>22 &nbsp;The average of <m>3x^2</m> on <m>[0, a]</m> is 12. Find <m>a &gt; 0</m>.</h4>
+  <div class="mc">
+   <button data-w="Set the end height to 12: #3a^2 = 12#. But with #a = 2# the average is #8 ÷ 2 = 4#. The average is #a^3 ÷ a = a^2#. Rule: average = integral ÷ length.">2</button>
+   <button data-r="#\frac{a^3}{a} = a^2 = 12#, so #a = 2\sqrt{3}#.">2√3</button>
+   <button data-w="Forgot the square: took #a = 12#. Then the average is #12^2 = 144#, not 12. #a^2 = 12#. Rule: compute integral ÷ length, then solve.">12</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>23 &nbsp;Use disks to find the volume of a ball of radius 3.</h4>
+  <div class="part"><button class="reveal" data-a="Volume #π ∫_{−3}^{3} (9 − x^2) dx#. That is #π [9x − \frac{x^3}{3}]_{−3}^{3}#, so #π (18 + 18) = 36π#.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>24 &nbsp;<m>y′ = ky</m>: <m>y(1) = 500</m>, <m>y(4) = 4000</m>. Find <m>y(6)</m>.</h4>
+  <div class="mc">
+   <button data-w="Took #C = 500#, but 500 is at #t = 1#. #500 · 2^6 = 32000#; from #t = 1# only 5 doublings remain: #500 · 32#. Rule: C is the value at t = 0.">32000</button>
+   <button data-r="×8 in 3 units, so ×2 each unit. #y(6) = 4000 · 4 = 16000#.">16000</button>
+   <button data-w="Straight line: #3500 ÷ 3# per unit gives #4000 + 2333 = 6333#. Exponential growth multiplies by 2 each unit. Rule: equal times, equal factors.">6333</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>25 &nbsp;Solve <m>y′ = −2xy</m>, <m>y(0) = 5</m>. Where is <m>y</m> largest?</h4>
+  <div class="part"><button class="reveal" data-a="#\frac{dy}{y} = −2x dx#, #y = 5e^{−x^2}#. Largest at #x = 0# (value 5), where the slope changes from + to −. #y(1) = \frac{5}{e} ≈ 1.84#.">Show solution</button></div></div>
+ <div class="cm clear">
+  <span class="sfx">Chapter clear!</span>
+  <svg class="fig" viewBox="0 0 360 122" id="clearArt"></svg>
+  <p style="font-weight:700">Stars this chapter: <span class="startotal">0</span></p>
+  <div class="say j" data-mood="proud"><div>Cut into slices, add them up. And for growth: sort, integrate, undo!</div></div>
+  <div class="say d" data-mood="laugh"><div>Next, Chapter 13: the final review. Bring all your gears.</div></div>
+ </div>
+</section>
+
+</div>
+
+<nav id="bar"><button id="prev">‹</button><button id="cbtn">Contents</button><span id="pno"></span><button class="nx" id="next">Next ›</button></nav>
+<div id="toc"><div><h3>Contents</h3><div id="tocl"></div></div></div>
+<script src="book.js"></script>
+<script src="toon.js"></script>
+<script>
+/* chapter 12 pictures */
+const BL='#2f7de1',RD='#ef5f6b';
+const w12_h=id=>+document.getElementById(id).viewBox.baseVal.height;
+const w12_path=(p,f,a,b,c,w=3,d='')=>{let s='';for(let k=0;k<=80;k++){const x=a+(b-a)*k/80;s+=(k?'L':'M')+p.X(x).toFixed(1)+' '+p.Y(f(x)).toFixed(1)}return `<path d="${s}" fill="none" stroke="${c}" stroke-width="${w}" ${d?`stroke-dasharray="${d}"`:''}/>`};
+const w12_fill=(p,t,g,a,b,c='#bfe8e3')=>{let s='',u='';for(let k=0;k<=60;k++){const x=a+(b-a)*k/60;s+=(k?'L':'M')+p.X(x).toFixed(1)+' '+p.Y(t(x)).toFixed(1);u='L'+p.X(x).toFixed(1)+' '+p.Y(g(x)).toFixed(1)+u}return `<path d="${s}${u}Z" fill="${c}"/>`};
+/* axes only: a plot whose own curve is replaced by ours */
+const w12_axes=(id,x0,x1,y0,y1)=>{const p=plot(id,()=>0,x0,x1,y0,y1);p.svg=p.svg.replace(/<path d="M[^"]*" fill="none" stroke="#2f7de1"[^>]*\/>/,'');return p};
+const w12_strip=(p,x,w,lo,hi,c='#ffc93c')=>`<rect x="${p.X(x-w/2)}" y="${p.Y(hi)}" width="${p.X(x+w/2)-p.X(x-w/2)}" height="${p.Y(lo)-p.Y(hi)}" fill="${c}" stroke="${INK}" stroke-width="1.4"/>`;
+/* solid made by spinning about y = k: R outer distance, r inner distance, one yellow slice at x0 */
+function w12_spin(id,R,r,a,b,x0,xr,m,k=0,extra=''){const H=w12_h(id),X=x=>24+(x-xr[0])/(xr[1]-xr[0])*312,Y=y=>H/2-(y-k)/m*(H/2-14);
+ const side=(f,sg)=>{const q=[];for(let i=0;i<=50;i++){const x=a+(b-a)*i/50;q.push(`${X(x).toFixed(1)} ${Y(k+sg*f(x)).toFixed(1)}`)}return q};
+ const solid=f=>'M'+side(f,1).concat(side(f,-1).reverse()).join('L')+'Z';
+ const el=(x,f,st)=>`<ellipse cx="${X(x)}" cy="${Y(k)}" rx="8" ry="${Math.abs(Y(k+f(x))-Y(k))}" ${st}/>`;
+ let o=bg(H)+`<path d="${solid(R)}" fill="#bfe3f7" stroke="${BL}" stroke-width="2.5"/>`+el(b,R,`fill="#dff1fc" stroke="${BL}" stroke-width="2.5"`);
+ if(r)o+=`<path d="${solid(r)}" fill="#fff" stroke="#9aa3b2" stroke-width="1.5" stroke-dasharray="4 3"/>`+el(b,r,'fill="#fff" stroke="#5b6576" stroke-width="1.5"');
+ o+=el(x0,R,`fill="#ffc93c" fill-opacity=".85" stroke="${INK}" stroke-width="2"`)+(r?el(x0,r,`fill="#fff" stroke="${INK}" stroke-width="1.5"`):'');
+ o+=`<path d="M8 ${Y(k)}H352" stroke="${INK}" stroke-width="1.6" stroke-dasharray="7 5"/>`+`<path d="M${X(x0)} ${Y(k)}V${Y(k+R(x0))}" stroke="${RD}" stroke-width="3"/>`;
+ S(id,o+extra(X,Y))}
+/* slope field of y' = F(x, y) on its own window */
+function w12_field(H,F,xr,yr){const X=x=>20+(x-xr[0])/(xr[1]-xr[0])*320,Y=y=>H-14-(y-yr[0])/(yr[1]-yr[0])*(H-28),sx=320/(xr[1]-xr[0]),sy=(H-28)/(yr[1]-yr[0]);
+ let o=bg(H);if(xr[0]<0)o+=stroke(`M${X(0)} 8V${H-8}`,'#9aa3b2',1.2);if(yr[0]<=0)o+=stroke(`M12 ${Y(0)}H348`,'#9aa3b2',1.2);
+ const step=v=>{const q=[];for(let t=Math.ceil(v[0]*2)/2;t<=v[1]+1e-9;t+=.5)q.push(t);return q};
+ for(const a of step(xr))for(const b of step(yr)){const m=F(a,b),dy=-m*sy,n=Math.hypot(sx,dy),ux=sx/n*6,uy=dy/n*6;o+=stroke(`M${(X(a)-ux).toFixed(1)} ${(Y(b)-uy).toFixed(1)}L${(X(a)+ux).toFixed(1)} ${(Y(b)+uy).toFixed(1)}`,'#5b6576',2)}
+ const curve=(f,c=BL,w=3.5)=>{let d='',up=1;for(let i=0;i<=200;i++){const x=xr[0]+(xr[1]-xr[0])*i/200,v=f(x);if(!(v>=yr[0]&&v<=yr[1])){up=1;continue}d+=(up?'M':'L')+X(x).toFixed(1)+' '+Y(v).toFixed(1);up=0}return stroke(d,c,w)};
+ const dot=(x,y,c=RD)=>`<circle cx="${X(x)}" cy="${Y(y)}" r="5" fill="${c}" stroke="${INK}" stroke-width="1.2"/>`;
+ return {X,Y,o,curve,dot}}
+
+S('coverArt',`<g transform="translate(14 20)"><path d="M0 150H190" stroke="#1d2433" stroke-width="3"/>${[0,1,2,3,4,5].map(k=>{const h=[50,86,112,124,118,96][k];return `<rect x="${8+k*29}" y="${150-h}" width="27" height="${h}" fill="${k%2?'#ffc93c':'#fff'}" stroke="#1d2433" stroke-width="2"/>`}).join('')}<path d="M8 112Q90-20 182 52" fill="none" stroke="#ef5f6b" stroke-width="5"/></g>${toonAt('d','point',226,64,1.5)}<text x="216" y="40" font-family="Bangers,Impact,sans-serif" font-size="24" fill="#1d2433">SLICE &amp; ADD!</text>`);
+{const p=w12_axes('garden',-.4,3.2,-.5,5),t=x=>4,g=x=>x*x;S('garden',p.svg+w12_fill(p,t,g,0,2,'#cdeccb')+w12_strip(p,1,.14,1,4)+w12_path(p,g,-.4,2.25,RD)+w12_path(p,t,-.4,2.6,BL)+plotTicks(p,200,[[1,'1'],[2,'2']],[[4,'4']])+
+ ['✿','❀','✿','❀'].map((f,i)=>`<text x="${p.X([.3,.55,.7,1.35][i])}" y="${p.Y([2.4,1.4,3.2,3.2][i])}" font-size="18" fill="${i%2?RD:'#7a5cd6'}">${f}</text>`).join('')+label(p.X(2.65),p.Y(4)+4,'fence y = 4',{a:'',c:BL})+label(p.X(2.3),p.Y(3),'path y = x²',{a:'',c:RD})+label(p.X(1)+8,p.Y(1)+16,'one strip',{a:''}))}
+{const p=w12_axes('strips4',-.3,2.6,-.4,4.6),t=x=>4,g=x=>x*x;S('strips4',p.svg+[.25,.75,1.25,1.75].map(x=>w12_strip(p,x,.5,x*x,4,'#ffe48a')).join('')+w12_path(p,g,-.3,2.15,RD)+w12_path(p,t,-.3,2.3,BL)+plotTicks(p,180,[[.5,'0.5'],[1,'1'],[1.5,'1.5'],[2,'2']],[[4,'4']])+label(p.X(2.35),p.Y(2),'4 strips',{}))}
+{const p=w12_axes('cross',-.3,2.3,-.4,4.4),f=x=>x,g=x=>x*x;S('cross',p.svg+w12_fill(p,f,g,0,1)+w12_fill(p,g,f,1,2,'#fdd9a8')+w12_path(p,g,-.3,2.1,BL)+w12_path(p,f,-.3,2.3,RD)+plotDot(p,0,0)+plotDot(p,1,1)+plotDot(p,2,4,BL)+plotDot(p,2,2)+stroke(`M${p.X(2)} ${p.Y(4)}V${p.Y(2)}`,INK,1.5,'stroke-dasharray="4 3"')+plotTicks(p,200,[[1,'1'],[2,'2']],[[2,'2'],[4,'4']])+label(p.X(.75),p.Y(.1),'1/6',{a:''})+label(p.X(1.72),p.Y(2.25),'5/6',{halo:true})+label(p.X(1),p.Y(2.6),'swap at x = 1',{})+stroke(`M${p.X(1)} ${p.Y(2.4)}V${p.Y(1.25)}`,INK,1.2))}
+{const p=w12_axes('avgFig',-.4,3.6,-1,9.8),f=x=>x*x;S('avgFig',p.svg+w12_fill(p,f,()=>0,0,3)+`<rect x="${p.X(0)}" y="${p.Y(3)}" width="${p.X(3)-p.X(0)}" height="${p.Y(0)-p.Y(3)}" fill="#ffc93c" fill-opacity=".45" stroke="#c48a00" stroke-width="2.5"/>`+w12_path(p,f,0,3.1,BL)+plotDot(p,Math.sqrt(3),3)+plotTicks(p,180,[[1,'1'],[2,'2'],[3,'3']],[[3,'3'],[9,'9']])+label(p.X(3)+6,p.Y(3)+4,'average 3',{a:'',c:'#c48a00',s:11})+label(p.X(2.2),p.Y(8),'y = x²',{c:BL}))}
+{const f=t=>10+3*t-t*t/4,p=w12_axes('temp',-.7,9.5,-2,23);S('temp',p.svg+w12_path(p,f,0,8,RD)+plotSeg(p,0,50/3,8,50/3,'#c48a00',2.5,'6 4')+plotDot(p,0,10)+plotDot(p,6,19)+plotDot(p,8,18)+plotTicks(p,150,[[2,'2'],[4,'4'],[6,'6'],[8,'8 h']],[[10,'10'],[19,'19']])+label(p.X(5),p.Y(50/3)+18,'average 16.7',{c:'#c48a00'}))}
+w12_spin('spinCan',()=>2,0,0,3,1.5,[-.3,3.6],2.3,0,(X,Y)=>label(X(1.5)+14,Y(1),'r = 2',{a:'',halo:true})+label(X(3)+12,Y(0)-8,'length 3',{a:'',s:11})+label(X(0)-4,Y(0)-6,'axis',{a:'end',s:11,c:'#5b6576'}));
+{let o=bg(170);const X=x=>34+x*125,Y=y=>85-y*34;[.25,.75,1.25,1.75].forEach(m=>{const x=X(m-.25),w=X(.5)-X(0),h=34*m;o+=`<rect x="${x}" y="${85-h}" width="${w}" height="${2*h}" fill="#ffe48a" stroke="${INK}" stroke-width="1.6"/><ellipse cx="${x+w}" cy="85" rx="7" ry="${h}" fill="#ffc93c" stroke="${INK}" stroke-width="1.6"/>`});
+ o+=stroke(`M${X(0)} 85L${X(2)} ${Y(2)}M${X(0)} 85L${X(2)} ${Y(-2)}`,BL,2.5)+stroke(`M10 85H350`,INK,1.4,'stroke-dasharray="6 5"')+label(X(2)+16,Y(1),'r = x',{a:''})+label(X(.5),24,'4 coins',{a:''})+[0,1,2].map(v=>label(X(v),166,v,{s:11,c:'#5b6576'})).join('');S('coins',o)}
+w12_spin('spinRoot',Math.sqrt,0,0,4,2.5,[-.3,4.6],2.2,0,(X,Y)=>label(X(2.5)+14,Y(.7),'√x',{a:'',halo:true})+label(X(4),Y(-2)+13,'x = 4',{s:11}));
+w12_spin('ball',x=>Math.sqrt(Math.max(0,4-x*x)),0,-2,2,.8,[-3,3],2.2,0,(X,Y)=>label(X(.8)+12,Y(1),'radius √(r² − x²)',{a:'',halo:true,s:11})+label(X(2)+6,Y(0)+16,'r',{})+label(X(-2)-6,Y(0)+16,'−r',{}));
+{let o=bg(170,'#f0ebff')+`<ellipse cx="96" cy="82" rx="66" ry="66" fill="#bfe3f7" stroke="${INK}" stroke-width="2.5"/><circle cx="96" cy="82" r="32" fill="#f0ebff" stroke="${INK}" stroke-width="2.5"/>`+arrow(96,82,162,82,RD,3)+arrow(96,82,76,57,BL,3)+label(150,74,'R',{c:RD,s:15})+label(77,77,'r',{c:BL,s:15})+label(270,62,'ring area',{s:14})+label(270,88,'πR² − πr²',{s:19,c:'#0e7c75'})+label(96,164,'one washer',{s:11,c:'#5b6576'});S('washer',o)}
+w12_spin('spinWash',x=>x,x=>x*x,0,1,.65,[-.08,1.15],1.15,0,(X,Y)=>label(X(.65)+14,Y(.56),'R = x',{a:'',halo:true,c:RD})+label(X(.65)+12,Y(.2),'r = x²',{a:'',halo:true}));
+w12_spin('axisDown',x=>x*x+1,()=>1,0,1,.75,[-.1,1.3],2.2,-1,(X,Y)=>label(X(1)+14,Y(.9),'y = x²',{a:'',c:BL})+label(X(0)+4,Y(-1)+16,'y = −1',{a:'',s:11,halo:true})+label(X(1)+14,Y(-1)-8,'axis',{a:'',s:11,c:'#5b6576'}));
+{const germ=(x,y,c)=>`<g transform="translate(${x} ${y})"><ellipse rx="11" ry="8" fill="${c}" stroke="${INK}" stroke-width="1.5"/><circle cx="-3" cy="-1" r="1.6" fill="${INK}"/><circle cx="4" cy="-1" r="1.6" fill="${INK}"/><path d="M-3 3q3 3 6 0M-11 0l-5-3M11 0l5 3M0-8v-5" stroke="${INK}" stroke-width="1.3" fill="none"/></g>`;
+ let o=bg(160,'#eafaf8');[[1,'0 h: 2',18],[2,'1 h: 4',134],[3,'2 h: 8',250]].forEach(([n,t,x],i)=>{o+=`<rect x="${x}" y="22" width="92" height="104" rx="14" fill="#fff" stroke="${INK}" stroke-width="2"/>`;const c=[2,4,8][i];for(let k=0;k<c;k++)o+=germ(x+27+(k%2)*40,i===2?38+Math.floor(k/2)*26:56+Math.floor(k/2)*34,['#9be38c','#ffe48a'][k%2]);o+=label(x+46,146,t,{})});o+=arrow(113,74,130,74)+arrow(229,74,246,74);S('germs',o)}
+{const f=t=>2*Math.exp(t/2),p=w12_axes('growth',-.4,4.3,-1,16),tg=(a,w)=>plotSeg(p,a-w,f(a)-f(a)/2*w,a+w,f(a)+f(a)/2*w,RD,3),a=1,b=3;S('growth',p.svg+w12_path(p,f,-.4,4.1,BL)+tg(a,.8)+tg(b,.6)+plotDot(p,a,f(a))+plotDot(p,b,f(b))+plotTicks(p,190,[[1,'1'],[2,'2'],[3,'3'],[4,'4']],[[5,'5'],[10,'10'],[15,'15']])+label(p.X(1),p.Y(f(1))-22,'slope 1.65',{c:RD})+label(p.X(3)-8,p.Y(f(3))-12,'slope 4.5',{c:RD,a:'end'}))}
+S('undo',`${bg(96,'#fff6d9')}${AR}<g font-size="14" font-weight="800" text-anchor="middle">${[['y',20],['ln y',150],['y',280]].map(([t,x],i)=>`<rect x="${x}" y="30" width="60" height="36" rx="10" fill="#fff" stroke="${INK}" stroke-width="2"/><text x="${x+30}" y="53">${t}</text>`).join('')}<text x="115" y="34" fill="${BL}">ln</text><text x="245" y="34" fill="${RD}">e to it</text></g>${arrow(84,48,144,48)}${arrow(214,48,274,48)}${label(180,86,'e to the power ln y gives y back',{s:11,c:'#5b6576'})}`);
+{const p=w12_axes('family',-.3,3.6,-8,13),fam=[[4,BL],[2,'#16a39a'],[1,'#7a5cd6'],[0,INK],[-1,RD]];S('family',p.svg+fam.map(([C,c])=>w12_path(p,t=>C*Math.exp(t/2),0,C===4?2.3:3,c,C===0?2:3)+plotDot(p,0,C,c)+label(p.X(C===4?2.3:3)+8,p.Y(C*Math.exp((C===4?2.3:3)/2))+4,'C = '+String(C).replace('-','−'),{a:'',c,s:11,halo:true})).join(''))}
+{const f=t=>40*Math.pow(2,-t/6),p=w12_axes('halfFig',-2,21,-5,45);S('halfFig',p.svg+[[6,20],[12,10],[18,5]].map(([t,v])=>plotSeg(p,t,0,t,v,'#5b6576',1.3,'3 3')+plotSeg(p,0,v,t,v,'#5b6576',1.3,'3 3')).join('')+w12_path(p,f,0,20,BL)+[[0,40],[6,20],[12,10],[18,5]].map(([t,v])=>plotDot(p,t,v)).join('')+plotTicks(p,180,[[6,'6 h'],[12,'12 h'],[18,'18 h']],[[10,'10'],[20,'20'],[40,'40']])+label(p.X(3.5),p.Y(36),'× ½',{c:RD,s:14})+label(p.X(9.5),p.Y(19),'× ½',{c:RD,s:14})+label(p.X(15.5),p.Y(12),'× ½',{c:RD,s:14}))}
+{let o=bg(170,'#e8f1fd')+stroke('M0 40Q90 10 180 40T360 40','#8fc7a0',8)+stroke('M0 140Q90 110 180 140T360 140','#8fc7a0',8);for(let i=0;i<7;i++)for(let j=0;j<3;j++){const x=24+i*50,y=56+j*28+Math.sin(x/57)*-12,m=-Math.cos(x/57)*.5;o+=arrow(x,y,x+24,y+24*m,BL,2)}
+ o+=`<path d="M178 82q18-20 36-2q-18 20-36 2zM178 82l-10 6" fill="#e79b00" stroke="${INK}" stroke-width="1.8"/>`;S('river',o)}
+{const q=w12_field(220,(x,y)=>x,[-3,3],[-1,5]);S('fieldX',q.o+q.curve(x=>x*x/2+1)+q.dot(0,1)+q.dot(2,3)+label(q.X(2)+8,q.Y(3)+14,'(2, 3)',{a:'',halo:true})+label(q.X(0),q.Y(1)+20,'(0, 1)',{halo:true}))}
+{const q=w12_field(210,(x,y)=>y,[-3,3],[-3,3]);S('fieldY',q.o+q.curve(Math.exp)+q.curve(x=>-Math.exp(x),RD)+label(q.X(1.1),q.Y(2.6),'eˣ',{c:BL,halo:true,s:14,a:'end'})+label(q.X(1.1),q.Y(-2.6),'−eˣ',{c:RD,halo:true,s:14,a:'end'}))}
+{const q=w12_field(190,(x,y)=>y*(2-y),[-3,3],[-.5,3.5]),f=x=>2/(1+3*Math.exp(-2*x)),g=x=>x<-.5?NaN:2/(1-Math.exp(-2*x)/3);S('logi',q.o+q.curve(()=>2,'#16a39a',2.5)+q.curve(f)+q.curve(g,RD)+q.dot(0,.5,BL)+q.dot(0,3)+label(q.X(2.5),q.Y(2)-9,'y = 2',{c:'#0e7c75',halo:true}))}
+{const p=w12_axes('euler',-.3,1.3,-.5,7.6),f=x=>2*Math.exp(x);S('euler',p.svg+w12_path(p,f,-.2,1.22,BL)+plotSeg(p,0,2,.5,3)+plotSeg(p,.5,3,1,4.5)+[[0,2],[.5,3],[1,4.5]].map(([x,y])=>plotDot(p,x,y)).join('')+plotDot(p,1,f(1),BL)+plotSeg(p,1,4.5,1,f(1),INK,1.3,'3 3')+plotTicks(p,200,[[.5,'0.5'],[1,'1']],[[2,'2'],[4,'4'],[6,'6']])+label(p.X(1)+8,p.Y(4.5)+4,'4.5',{a:'',c:RD})+label(p.X(1)-8,p.Y(f(1))-4,'5.44',{a:'end',c:BL})+label(p.X(.5)+6,p.Y(3)+18,'(0.5, 3)',{a:''}))}
+{const q=w12_field(200,(x,y)=>x-y,[-2,3],[-2,3]);S('match',q.o)}
+{let o=bg(170,'#e8f1fd')+[[30,24],[70,48],[320,30],[290,70],[190,20],[250,40]].map(([x,y])=>`<text x="${x}" y="${y}" font-size="16" fill="#8fb6e8">❄</text>`).join('');
+ o+=`<path d="M46 70h88l-8 76q-2 10-12 10H66q-10 0-12-10z" fill="#ef5f6b" stroke="${INK}" stroke-width="2.5"/><path d="M134 86q28 0 22 26t-28 22" fill="none" stroke="${INK}" stroke-width="7"/><ellipse cx="90" cy="70" rx="44" ry="9" fill="#7a4a28" stroke="${INK}" stroke-width="2.5"/>`+[68,90,112].map(x=>stroke(`M${x} 56q-10-10 0-20t0-22`,'#9aa3b2',3)).join('')+label(90,112,'90 °C',{c:'#fff',s:16})+label(216,118,'room 20 °C',{s:13})+toonAt('j','wow',262,86,1);S('cocoa',o)}
+{const f=t=>20+70*Math.exp(-.1*t),p=w12_axes('cool',-2.2,31,-8,100),a=10*Math.log(3.5);S('cool',p.svg+plotSeg(p,0,20,30,20,'#16a39a',2,'6 4')+w12_path(p,f,0,30,RD)+plotSeg(p,a,0,a,40,'#5b6576',1.3,'3 3')+plotDot(p,0,90)+plotDot(p,a,40)+plotDot(p,10,f(10),'#ffc93c')+plotTicks(p,180,[[10,'10'],[20,'20'],[30,'30 min']],[[20,'20'],[40,'40'],[90,'90']])+label(p.X(a)+8,p.Y(40)-8,'(12.5, 40)',{a:''})+label(p.X(24),p.Y(20)+15,'room 20',{c:'#0e7c75'}))}
+S('sumMap',`${bg(120)}${[['56','area','∫(f−g)','#ffe48a'],['57','volume','π∫r²','#e8f1fd'],['58','growth','Ceᵏᵗ','#f0ebff'],['59','fields','╱ ╱ ╱','#fdecee']].map(([d,t,s,c],k)=>`<g transform="translate(${10+k*88} 18)"><rect width="74" height="80" rx="12" fill="${c}" stroke="${INK}" stroke-width="2"/><text x="37" y="22" text-anchor="middle" font-size="12" font-weight="900" fill="#5b6576">Day ${d}</text><text x="37" y="50" text-anchor="middle" font-family="STIX Two Text,serif" font-size="17">${s}</text><text x="37" y="70" text-anchor="middle" font-size="11.5" font-weight="800">${t}</text></g>`).join('')}`);
+S('bossArt',`<rect width="360" height="150" rx="10" fill="#3a1d2b"/><g fill="#ffe48a">${[[30,20],[340,24],[330,135],[70,120],[190,14]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="1.8"/>`).join('')}</g>
+ <g transform="translate(266 84)"><path d="M-52 52Q-64-10-30-30Q-26-60 6-58Q44-54 40-18Q62 4 54 52Z" fill="#3c8d5a" stroke="${INK}" stroke-width="2.5"/>${[-30,-8,14,36].map(x=>`<path d="M${x} -40V52" stroke="#ffe48a" stroke-width="2" stroke-dasharray="5 4"/>`).join('')}<circle cx="-14" cy="-28" r="8" fill="#ffe48a"/><circle cx="16" cy="-28" r="8" fill="#ffe48a"/><circle cx="-12" cy="-26" r="3.5" fill="${INK}"/><circle cx="14" cy="-26" r="3.5" fill="${INK}"/><path d="M-22-6h46l-7 11-8-11-8 11-8-11-8 11z" fill="#fff" stroke="${INK}" stroke-width="1.5"/></g>
+ ${toonAt('j','wow',14,64,.95)}${toonAt('d','point',84,62,1)}<text x="16" y="34" font-family="Bangers,Impact,sans-serif" font-size="24" fill="#ffe48a" letter-spacing="1">SLICEZILLA</text>`);
+S('clearArt',`${toonAt('j','cheer',84,14,1.3)}${toonAt('d','cheer',176,14,1.3)}<g fill="#ffc93c" stroke="${INK}" stroke-width="1.2">${[[40,30,1],[320,40,1.2],[300,110,.8],[30,110,.9],[180,14,.7]].map(([x,y,s])=>`<path transform="translate(${x} ${y}) scale(${s})" d="M0-12l3.5 7.5 8 1-6 5.5 1.5 8-7-4-7 4 1.5-8-6-5.5 8-1z"/>`).join('')}</g>`);
+/* tech tool: field of y' = x − y with Euler steps */
+{const n=v=>(Math.round(v*100)/100).toString().replace('-','−');
+ const draw=()=>{const y0=+w12y.value,h=[1,.5,.25,.1][+w12h.value],q=w12_field(240,(x,y)=>x-y,[-.5,3.5],[-1.5,3.5]),f=x=>x-1+(y0+1)*Math.exp(-x),N=Math.round(3/h);let y=y0,d=`M${q.X(0)} ${q.Y(y)}`,dots=q.dot(0,y);
+  for(let i=0;i<N;i++){y+=h*(i*h-y);d+=`L${q.X((i+1)*h)} ${q.Y(y)}`;if(N<=12)dots+=q.dot((i+1)*h,y)}
+  S('tool',q.o+q.curve(x=>x<0?NaN:f(x))+stroke(d,RD,2.5)+dots+label(q.X(3)-18,q.Y(-1.2),'x = 3',{s:11,c:'#5b6576'})+stroke(`M${q.X(3)} ${q.Y(-.7)}V${q.Y(3.4)}`,'#9aa3b2',1,'stroke-dasharray="3 3"'));
+  w12yv.textContent=n(y0);w12hv.textContent=h;w12t.textContent=n(f(3));w12e.textContent=n(y);w12g.textContent=n(Math.abs(f(3)-y));w12n.textContent=N};
+ w12y.oninput=draw;w12h.oninput=draw;draw()}
+</script>
+</body>
+</html>
