@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Physics · University 1 · U3: Work and energy with integrals</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=STIX+Two+Text:ital,wght@0,500;1,500&family=Bangers&display=swap">
+<link rel="stylesheet" href="book.css">
+<style>
+/* this chapter only (shared look: book.css) */
+.say>div{min-width:0}
+.ex h4 span:not(:first-child){color:inherit;margin-right:0;font-weight:inherit}
+.toc7 em{margin-left:auto;color:var(--dim);font-style:normal;white-space:nowrap}
+.al{grid-template-columns:auto minmax(0,1fr)}
+</style>
+</head>
+<body>
+<div id="book">
+<section class="pg" data-t="Cover">
+<div class="cm cover"><span class="six">U3</span><span class="ep">PHYSICS · UNIVERSITY 1</span><h1>Work and<br>energy with<br>integrals</h1><p style="color:#1d2433;font-weight:700">Springs, changing forces and energy hills</p><svg class="fig" viewBox="0 0 360 180" id="physu3_cover"></svg></div>
+<div class="quote">A train motor pushes hard at first, then less and less. “Work = force × distance” needs one force. Which one do you use?<small>You will answer this on page <span data-pg="why"></span>.</small></div>
+<div class="cast"><div><svg viewBox="0 0 80 80" data-who="j" data-mood="happy"></svg><span><b>Jun</b><br>First year now. Still loves a shortcut formula.</span></div><div><svg viewBox="0 0 80 80" data-who="d" data-mood="point"></svg><span><b>Professor Delta</b><br>A cat shaped like Δ. ΔK means change in kinetic energy.</span></div></div>
+<div class="mapc toc7"><div><b>01</b>Work as an integral<em>p. <span data-pg="01"></span></em></div><div><b>02</b>Spring energy<em>p. <span data-pg="02"></span></em></div><div><b>03</b>Energy diagrams<em>p. <span data-pg="03"></span></em></div><div><b>⚙</b>Energy diagram simulator<em>p. <span data-pg="tool"></span></em></div><div><b>✦</b>Explore: the bow<em>p. <span data-pg="explore"></span></em></div><div><b>✔</b>Review and boss battle<em>p. <span data-pg="review"></span></em></div><div><b>★</b>Milestone check<em>p. <span data-pg="mile"></span></em></div></div>
+<div class="hint">Swipe left or tap Next to turn the page →</div>
+</section>
+<section class="pg" data-t="Get ready">
+<div class="cm"><span class="nar">First week of university, Vancouver</span><div class="say j" data-mood="happy"><div><b class="who">JUN</b>I know this one! Work is force times distance. Done.</div></div><div class="say d" data-mood="point"><div><b class="who">PROF. DELTA</b>Done, if the force never changes. Six quick checks first.</div></div></div>
+<div class="ready"><div class="from"><a href="physf6.html">Foundations · Work, energy and power</a></div><h4>1 &nbsp;A constant 30 N force pushes a box 4.0 m, along the motion. Work done?</h4><div class="part"><button class="reveal" data-a="#W = Fd = 30 × 4.0 = 120# J.">Show answer</button></div></div>
+<div class="ready"><div class="from"><a href="physf6.html">Foundations · Work, energy and power</a></div><h4>2 &nbsp;Kinetic energy of a 2.0 kg ball at 3.0 m/s?</h4><div class="part"><button class="reveal" data-a="#K = \frac{1}{2}mv^2 = 0.5 × 2.0 × 9.0 = 9.0# J.">Show answer</button></div></div>
+<div class="ready"><div class="from"><a href="physf6.html">Foundations · Work, energy and power</a></div><h4>3 &nbsp;A 5.0 kg bag is lifted 2.0 m. Gain in gravitational potential energy?</h4><div class="part"><button class="reveal" data-a="#mgh = 5.0 × 9.8 × 2.0 = 98# J.">Show answer</button></div></div>
+<div class="ready"><div class="from"><a href="w4.html">Maths · Derivatives</a></div><h4>4 &nbsp;Differentiate <m>x^3 − 4x</m>.</h4><div class="part"><button class="reveal" data-a="#3x^2 − 4#.">Show answer</button></div></div>
+<div class="ready"><div class="from"><a href="w10.html">Maths · Integrals</a></div><h4>5 &nbsp;Find <m>∫_1^3 2x dx</m>.</h4><div class="part"><button class="reveal" data-a="#[x^2]_1^3 = 9 − 1 = 8#.">Show answer</button></div></div>
+<div class="ready"><div class="from"><a href="physu2.html">Chapter U2 · Newton's laws in depth</a></div><h4>6 &nbsp;Net force 12 N on a 3.0 kg cart. Acceleration?</h4><div class="part"><button class="reveal" data-a="#a = F/m = 12/3.0 = 4.0# m/s².">Show answer</button></div></div>
+</section>
+<section class="pg" data-t="01 Work as an integral" data-ep="01">
+<div class="strip"><div class="n">01</div><div><small>Episode 1 <span class="stars" data-ep="01"></span></small><h1>Work as an integral</h1></div></div>
+<div class="goal"><b>Learning<br>goal</b><div>Find the work done by a force that changes, using area and an integral.</div></div>
+<p class="lead">Real pushes rarely stay the same: motors, springs, bows, gravity far from Earth.</p>
+<div class="cm"><span class="nar">SkyTrain pulling out of a station (made-up numbers)</span><svg class="fig" viewBox="0 0 360 150" id="physu3_train"></svg><div class="say j" data-mood="happy"><div><b class="who">JUN</b>Force times distance! The motor gives 30 000 N and we go 100 m.</div></div><div class="say d" data-mood="think"><div><b class="who">PROF. DELTA</b>It gives 30 000 N at the <b>start</b>. At 100 m it gives only 10 000 N.</div></div><div class="say j" data-mood="confused"><div><b class="who">JUN</b>So… use 30 000? Or 10 000?</div></div><div class="say d" data-mood="point"><div><b class="who">PROF. DELTA</b>Neither. Every metre had its own force. Add them all up.</div></div></div>
+<div class="think"><div class="tag">Think first</div><div class="q"><b>1</b><div>Using 30 000 N for the whole trip: too big or too small? <button class="reveal" data-a="Too big: the force was below 30 000 N almost everywhere. #30000 × 100 = 3.0 × 10^6# J is an overestimate.">Answer</button></div></div><div class="q"><b>2</b><div>On a force against position graph, what shape has area 30 000 N × 100 m? <button class="reveal" data-a="A rectangle. Work is an area on this graph.">Answer</button></div></div></div>
+<div class="side "><b>Recall</b><span><b>Work</b> is energy passed to an object by a force while the object moves. Unit: joule, 1 J = 1 N·m. More in <a href="physf6.html">Foundations: work and energy</a>.</span></div>
+</section>
+<section class="pg" data-t="01 Why an integral" data-ep="01">
+<h2 class="sec">Why it is true: cut into slices</h2>
+<p style="font-size:15px">The motor force is <m>F(x) = 30000 − 200x</m> newtons (made up). Over a short piece <m>Δx</m> the force hardly changes, so that piece gives about <m>F(x) Δx</m> of work. Add the pieces.</p>
+<svg class="fig" viewBox="0 0 360 210" id="physu3_slices"></svg><div class="cap">Four slices of 25 m, each using the force at its left end.</div>
+<table class="tbl"><tr><th>slices</th><th>Δx (m)</th><th>sum of F·Δx (J)</th></tr><tr><td>4</td><td>25</td><td>2 250 000</td></tr><tr><td>10</td><td>10</td><td>2 100 000</td></tr><tr><td>100</td><td>1</td><td>2 010 000</td></tr></table>
+<p style="font-size:15px">The sums close in on 2 000 000 J. The limit of such sums is an <b>integral</b> (<a href="w10.html#p11">Riemann sums</a>).</p>
+<div class="board"><h4>Work by a changing force</h4><div class="law">For motion along the x-axis from <m>x_1</m> to <m>x_2</m>:<span class="m eq">W = ∫_{x_1}^{x_2} F(x) dx</span><small><m>F</m> is the part of the force along x. The work is the <b>signed</b> area under the F–x graph: below the axis counts as negative.</small></div></div>
+<div class="see"><b>See</b><div class="al" style="font-size:15px"><span><m>W</m></span><span><m>= ∫_0^{100} (30000 − 200x) dx</m></span><span></span><span><m>= [30000x − 100x^2]_0^{100}</m></span><span></span><span><m>= 2.0 × 10^6</m> J</span></div><p style="font-size:15px">So the train question is answered: use <b>every</b> force, one slice at a time.</p></div>
+</section>
+<section class="pg" data-t="01 Slanted forces and curved paths" data-ep="01">
+<h2 class="sec">Only the part along the motion counts</h2>
+<svg class="fig" viewBox="0 0 360 150" id="physu3_dot"></svg><div class="cap">A sled rope (made-up numbers). Only F cos θ does work.</div>
+<p style="font-size:15px">For a small step <m>dr</m> in any direction, the work is <m>dW = F cos θ dr</m>. This product is the <b>dot product</b> <m>F · dr</m>.</p>
+<div class="board"><h4>Work along any path</h4><div class="law"><span class="m eq">W = ∫ F · dr = ∫ (F_x dx + F_y dy)</span><small>θ = 0°: full work. θ = 90°: none. θ = 180°: negative work (it takes energy away).</small></div></div>
+<h2 class="sec">Gravity does not care about the route</h2>
+<div class="cm"><span class="nar">Whistler, two ways down</span><svg class="fig" viewBox="0 0 360 170" id="physu3_ski"></svg><div class="say j" data-mood="happy"><div><b class="who">JUN</b>I took the long winding trail. Gravity must have done more work on me!</div></div><div class="say d" data-mood="point"><div><b class="who">PROF. DELTA</b>Write it out. Weight is <m>(0, −mg)</m>, so only <m>dy</m> survives.</div></div></div>
+<div class="al" style="font-size:15px"><span><m>W</m></span><span><m>= ∫ (−mg) dy</m></span><span></span><span><m>= −mg (y_2 − y_1)</m></span></div>
+<p style="font-size:15px">Every sideways step gives zero. Only the change of height is left. For a 70 kg skier going 200 m down (made up): <m>W = 70 × 9.8 × 200 = 1.4 × 10^5</m> J on either route.</p>
+</section>
+<section class="pg" data-t="01 Work and kinetic energy" data-ep="01">
+<h2 class="sec">Why work changes speed</h2>
+<p style="font-size:15px">Start with Newton's second law for the <b>net</b> force: <m>F = ma = m\frac{dv}{dt}</m>. The chain rule (<a href="w6.html">maths chapter 6</a>) turns time into position:</p>
+<div class="al" style="font-size:15px"><span><m>\frac{dv}{dt}</m></span><span><m>= \frac{dv}{dx} · \frac{dx}{dt} = v\frac{dv}{dx}</m></span><span><m>W_{net}</m></span><span><m>= ∫ mv\frac{dv}{dx} dx</m></span><span></span><span><m>= ∫_{v_1}^{v_2} mv dv</m></span><span></span><span><m>= \frac{1}{2}mv_2^2 − \frac{1}{2}mv_1^2</m></span></div>
+<div class="thm"><h4>Work–energy theorem</h4><div>The work done by the <b>net</b> force equals the change in kinetic energy.<span class="m eq">W_{net} = ΔK,  K = \frac{1}{2}mv^2</span><span style="font-size:14px;color:var(--dim)">True for any force, steady or changing, along any path.</span></div></div>
+<svg class="fig" viewBox="0 0 360 130" id="physu3_we"></svg><div class="cap">The train: 2.0 MJ of work becomes kinetic energy.</div>
+<div class="see"><b>See</b><div style="font-size:14.5px">Let the train have mass 40 000 kg and ignore friction (made up). From rest, <m>\frac{1}{2}(40000)v^2 = 2.0 × 10^6</m>, so <m>v^2 = 100</m> and <m>v = 10</m> m/s.</div></div>
+<div class="side tip"><b>Note</b><span>1 MJ (megajoule) = 1 000 000 J.</span></div>
+</section>
+<section class="pg" data-t="01 Examples 1–3" data-ep="01">
+<div class="ex"><h4><span>Example 1</span>A force <m>F = 6x</m> N acts from <m>x = 1.0</m> m to <m>x = 3.0</m> m. Find the work. <em class="on">on-ramp</em></h4><div class="sol"><b>Solution</b><div class="al" style="font-size:15px"><span><m>W</m></span><span><m>= ∫_1^3 6x dx = [3x^2]_1^3</m></span><span></span><span><m>= 27 − 3 = 24</m> J</span></div><span class="why">Check with the trapezoid: average of 6 N and 18 N is 12 N, times 2.0 m is 24 J.</span><div class="ans">24 J</div></div></div>
+<div class="ex"><h4><span>Example 2</span>A 2.0 kg puck starts at rest at <m>x = 0</m>. The net force is <m>F = 12 − 3x^2</m> N. Find its speed at <m>x = 2.0</m> m. <em class="">standard</em></h4><div class="sol"><b>Solution</b><div class="al" style="font-size:15px"><span><m>W</m></span><span><m>= [12x − x^3]_0^2 = 16</m> J</span><span><m>16</m></span><span><m>= \frac{1}{2}(2.0)v^2</m></span><span><m>v</m></span><span><m>= 4.0</m> m/s</span></div><span class="why">Net work = change in K, and K started at zero. No time needed.</span><div class="ans">4.0 m/s</div></div></div>
+<svg class="fig" viewBox="0 0 360 190" id="physu3_ex3"></svg><div class="cap">F = 12 − 3x²: positive up to 2.0 m, negative after.</div>
+<div class="ex"><h4><span>Example 3</span>Same puck, same force. Find its speed at <m>x = 3.0</m> m. <em class="tr">trap</em></h4><div class="sol"><b>Solution</b><div class="al" style="font-size:15px"><span><m>W</m></span><span><m>= [12x − x^3]_0^3 = 36 − 27 = 9</m> J</span><span><m>v</m></span><span><m>= \sqrt{2 × 9/2.0} = 3.0</m> m/s</span></div><span class="why">The trap: past 2.0 m the force points backwards. The red area (7 J) is taken away from the 16 J.</span><div class="ans">3.0 m/s</div></div></div>
+</section>
+<section class="pg" data-t="01 Practice" data-ep="01">
+<div class="prob"><h4>1 &nbsp;<m>F = 2x + 1</m> N from <m>x = 0</m> to 4 m. The work is:</h4><div class="mc"><button data-w="You used the end force: #9 × 4 = 36#. The force was smaller earlier; its average is 5 N, giving 20 J. Rule: integrate a changing force.">36 J</button><button data-r="#[x^2 + x]_0^4 = 16 + 4 = 20# J.">20 J</button><button data-w="That is the force at #x = 4#, in newtons. Over 4 m with average 5 N the work is 20 J. Rule: work is the area under F against x.">9 J</button></div></div>
+<div class="prob"><h4>2 &nbsp;A 50 N rope pulls a sled 8.0 m, at 60° above the ground. Work by the rope?</h4><div class="part"><button class="reveal" data-a="#W = Fd cos θ = 50 × 8.0 × 0.50 = 200# J.">Show solution</button></div></div>
+<div class="prob"><h4>3 &nbsp;A 3.0 kg box speeds up from 2.0 to 4.0 m/s. The net work is:</h4><div class="mc"><button data-w="You squared the change: #0.5 × 3 × 2^2 = 6#. Correct: #0.5 × 3 × (16 − 4) = 18#. Rule: subtract the two kinetic energies.">6 J</button><button data-w="That is only the final energy #0.5 × 3 × 16#. It already had 6 J, so 18 J was added. Rule: #W_{net} = ΔK#.">24 J</button><button data-r="#\frac{1}{2}(3.0)(16 − 4) = 18# J.">18 J</button></div></div>
+<div class="prob"><h4>4 &nbsp;Find the work of <m>F = 4x^3</m> N from 0 to 2.0 m.</h4><div class="part"><button class="reveal" data-a="#[x^4]_0^2 = 16# J.">Show solution</button></div></div>
+<div class="prob"><h4>5 &nbsp;A force (3, 4) N acts while an object moves (2, −1) m in a straight line. Work?</h4><div class="part"><button class="reveal" data-a="#F · d = 3 × 2 + 4 × (−1) = 2# J.">Show solution</button></div></div>
+<div class="cm"><span class="nar">Jun tries it</span><div class="say j" data-mood="happy"><div><b class="who">JUN</b>F = 6x, from 0 to 3 m. At 3 m it is 18 N. So 18 × 3 = 54 J!</div></div><div class="say d" data-mood="sad"><div><b class="who">PROF. DELTA</b><span class="sfx s">Beep!</span> It was 18 N only at the very last step.</div></div></div>
+<div class="warn"><h4>Common mistake: end force × distance</h4><p class="no"><m>W = F(3) × 3 = 54</m> J</p><p class="yes"><m>W = ∫_0^3 6x dx = 27</m> J</p><p style="font-size:14.5px">Check: the graph is a triangle, half of 3 × 18. <b>Rule:</b> force changes → area, not one rectangle.</p></div>
+<div class="further"><div class="tag">Think further</div><p>Gravity on a rocket is <m>\frac{GMm}{r^2}</m> (<a href="phys8.html">gravitation</a>). Can the work to escape to infinitely far be finite?</p><div class="part"><button class="reveal" data-a="Yes: #∫_R^∞ \frac{GMm}{r^2} dr = \frac{GMm}{R}#. The area never ends but its total is limited (maths <a href='u4.html#p14'>improper integrals</a>).">Show idea</button></div></div>
+</section>
+<section class="pg" data-t="02 Spring energy" data-ep="02">
+<div class="strip"><div class="n">02</div><div><small>Episode 2 <span class="stars" data-ep="02"></span></small><h1>Spring energy</h1></div></div>
+<div class="goal"><b>Learning<br>goal</b><div>Use Hooke's law, derive <m>U = \frac{1}{2}kx^2</m>, and trade spring energy for speed and height.</div></div>
+<p class="lead">Bike forks, trampolines, car bumpers and watches all store energy in a spring.</p>
+<div class="cm"><span class="nar">Bike park at Whistler</span><svg class="fig" viewBox="0 0 360 150" id="physu3_bike"></svg><div class="say j" data-mood="confused"><div><b class="who">JUN</b>My front fork squashes when I land. Where does my energy go?</div></div><div class="say d" data-mood="point"><div><b class="who">PROF. DELTA</b>Into the spring. Push it twice as far: how much harder does it push back?</div></div><div class="say j" data-mood="happy"><div><b class="who">JUN</b>Twice as hard. So twice the energy!</div></div><div class="say d" data-mood="think"><div><b class="who">PROF. DELTA</b>Hold that thought, Jun.</div></div></div>
+<svg class="fig" viewBox="0 0 360 170" id="physu3_spring"></svg><div class="cap">x is measured from the natural length. The spring force points back.</div>
+<div class="thm"><h4>Hooke's law (ideal spring)</h4><div><span class="m eq">F_s = −kx</span><span style="font-size:14px;color:var(--dim)"><m>x</m>: stretch (+) or squash (−). <m>k</m>: spring constant in N/m, large for a stiff spring. The minus sign: the force points back to <m>x = 0</m>.</span></div></div>
+<div class="think"><div class="tag">Think first</div><div class="q"><b>1</b><div>A spring has <m>k = 200</m> N/m. What force holds it stretched 0.10 m? <button class="reveal" data-a="#F = kx = 200 × 0.10 = 20# N.">Answer</button></div></div><div class="q"><b>2</b><div>Is the force the same during the whole stretch? <button class="reveal" data-a="No. It grows from 0 to 20 N, so we need an integral.">Answer</button></div></div></div>
+</section>
+<section class="pg" data-t="02 Why U = ½kx²" data-ep="02">
+<h2 class="sec">How we know Hooke's law</h2>
+<p style="font-size:15px">Hang masses on a spring and measure the stretch (made-up lab data).</p>
+<table class="tbl"><tr><th>mass (kg)</th><th>force mg (N)</th><th>stretch (m)</th><th>F/x (N/m)</th></tr><tr><td>0.10</td><td>0.98</td><td>0.020</td><td>49</td></tr><tr><td>0.20</td><td>1.96</td><td>0.040</td><td>49</td></tr><tr><td>0.30</td><td>2.94</td><td>0.060</td><td>49</td></tr><tr><td>0.40</td><td>3.92</td><td>0.080</td><td>49</td></tr></table>
+<svg class="fig" viewBox="0 0 360 210" id="physu3_tri"></svg><div class="cap">Straight line through zero: the work to stretch is a triangle.</div>
+<h2 class="sec">Why it is true</h2>
+<p style="font-size:15px">To stretch slowly, your hand pulls with <m>+kx</m>. Add up its work from 0 to <m>x</m>:</p>
+<div class="al" style="font-size:15px"><span><m>W</m></span><span><m>= ∫_0^x ks ds = \frac{1}{2}kx^2</m></span></div>
+<div class="board"><h4>Spring potential energy</h4><div class="law"><span class="m eq">U_s = \frac{1}{2}kx^2</span>Work done <b>by</b> the spring:<span class="m eq">W_s = U_1 − U_2 = −ΔU_s</span><small>Without friction: <m>\frac{1}{2}mv^2 + \frac{1}{2}kx^2</m> (+ <m>mgy</m> if height changes) stays the same.</small></div></div>
+<div class="see"><b>See</b><div style="font-size:14.5px">Our spring at 0.080 m: <m>U = 0.5 × 49 × 0.080^2 = 0.16</m> J. At 0.040 m only 0.039 J: half the stretch, a quarter of the energy.</div></div>
+</section>
+<section class="pg" data-t="02 Examples 4–6" data-ep="02">
+<div class="ex"><h4><span>Example 4</span>A spring (<m>k = 200</m> N/m) is already stretched 0.10 m. How much more work stretches it to 0.30 m? <em class="tr">trap</em></h4><div class="sol"><b>Solution</b><div class="al" style="font-size:15px"><span><m>W</m></span><span><m>= \frac{1}{2}(200)(0.30^2 − 0.10^2)</m></span><span></span><span><m>= 9.0 − 1.0 = 8.0</m> J</span></div><span class="why">Not ½(200)(0.20)² = 4.0 J. The second part is pulled against a bigger force.</span><div class="ans">8.0 J</div></div></div>
+<div class="ex"><h4><span>Example 5</span>A toy launcher (<m>k = 400</m> N/m) is squashed 0.050 m and fires a 0.020 kg puck on level ice. Speed? <em class="on">on-ramp</em></h4><div class="sol"><b>Solution</b><div class="al" style="font-size:15px"><span><m>\frac{1}{2}kx^2</m></span><span><m>= \frac{1}{2}mv^2</m></span><span><m>0.50</m></span><span><m>= 0.010 v^2</m></span><span><m>v</m></span><span><m>= \sqrt{50} = 7.1</m> m/s</span></div><span class="why">All the spring energy becomes kinetic energy (no friction).</span><div class="ans">7.1 m/s</div></div></div>
+<svg class="fig" viewBox="0 0 360 200" id="physu3_drop"></svg><div class="cap">Example 6: start, first touch, lowest point (made up).</div>
+<div class="ex"><h4><span>Example 6</span>A 2.0 kg block falls 0.40 m onto an upright spring, <m>k = 980</m> N/m. Find the biggest squash <m>x</m>. <em class="">standard</em></h4><div class="sol"><b>Solution</b>The block falls <m>0.40 + x</m> in all, and is at rest at the bottom.<div class="al" style="font-size:15px"><span><m>mg(0.40 + x)</m></span><span><m>= \frac{1}{2}kx^2</m></span><span><m>19.6(0.40 + x)</m></span><span><m>= 490x^2</m></span><span><m>50x^2 − 2x − 0.80</m></span><span><m>= 0</m></span><span><m>x</m></span><span><m>= 0.148</m> m</span></div><span class="why">Keep the positive root. The block still loses height while it squashes the spring.</span><div class="ans">0.15 m</div></div></div>
+</section>
+<section class="pg" data-t="02 Practice" data-ep="02">
+<div class="prob"><h4>1 &nbsp;<m>k = 100</m> N/m, stretch 0.20 m. Stored energy?</h4><div class="mc"><button data-w="You did not square x: #0.5 × 100 × 0.20 = 10#. Correct: #0.5 × 100 × 0.040 = 2.0#. Rule: #U = \frac{1}{2}kx^2#.">10 J</button><button data-r="#\frac{1}{2}(100)(0.20^2) = 2.0# J.">2.0 J</button><button data-w="You lost the half: #100 × 0.040 = 4.0#. The force grows from 0 to 20 N, average 10 N, times 0.20 m is 2.0 J. Rule: keep the ½.">4.0 J</button></div></div>
+<div class="prob"><h4>2 &nbsp;15 N stretches a spring 0.060 m. Find <m>k</m> and the stored energy.</h4><div class="part"><button class="reveal" data-a="#k = 15/0.060 = 250# N/m. #U = 0.5 × 250 × 0.060^2 = 0.45# J.">Show solution</button></div></div>
+<div class="prob"><h4>3 &nbsp;You double the stretch. The stored energy becomes:</h4><div class="mc"><button data-w="Force doubles, and so does distance: 2 × 2 = 4. With #k = 100#: 0.10 m gives 0.5 J, 0.20 m gives 2.0 J. Rule: #U# grows with #x^2#.">2 times</button><button data-r="#\frac{1}{2}k(2x)^2 = 4 × \frac{1}{2}kx^2#.">4 times</button><button data-w="That is a cube. With #k = 100#: 0.5 J becomes 2.0 J, a factor of 4. Rule: #U = \frac{1}{2}kx^2#.">8 times</button></div></div>
+<div class="prob"><h4>4 &nbsp;A 200 kg cart at 3.0 m/s hits a bumper spring, <m>k = 5.0 × 10^4</m> N/m. Biggest squash?</h4><div class="part"><button class="reveal" data-a="#K = 0.5 × 200 × 9.0 = 900# J. #x = \sqrt{2 × 900 / 50000} = 0.19# m.">Show solution</button></div></div>
+<div class="prob"><h4>5 &nbsp;A stiffening spring pulls back with <m>100x + 400x^3</m> N. Work to stretch it 0.50 m?</h4><div class="part"><button class="reveal" data-a="#[50x^2 + 100x^4]_0^{0.50} = 12.5 + 6.25 = 19# J. Here #\frac{1}{2}kx^2# alone is not enough.">Show solution</button></div></div>
+<div class="cm"><span class="nar">Jun tries it</span><div class="say j" data-mood="happy"><div><b class="who">JUN</b>From 0.10 to 0.30 m is a 0.20 m stretch. So ½ × 200 × 0.20² = 4 J.</div></div><div class="say d" data-mood="think"><div><b class="who">PROF. DELTA</b>Look at the graph: the second piece sits where the line is high.</div></div></div>
+<div class="warn"><h4>Common mistake: ½k(Δx)²</h4><p class="no"><m>W = \frac{1}{2}k(x_2 − x_1)^2 = 4.0</m> J</p><p class="yes"><m>W = \frac{1}{2}kx_2^2 − \frac{1}{2}kx_1^2 = 8.0</m> J</p><p style="font-size:14.5px"><b>Rule:</b> subtract the energies, not the positions.</p></div>
+<div class="further"><div class="tag">Think further</div><p>Cut a spring in half. Is each half stiffer, softer, or the same?</p><div class="part"><button class="reveal" data-a="Stiffer: #2k#. The same force stretches each half by half as much, so #F/x# doubles.">Show idea</button></div></div>
+</section>
+<section class="pg" data-t="Together: the spring launcher" data-ep="02">
+<h2 class="sec">Together: from spring to hill</h2>
+<svg class="fig" viewBox="0 0 360 160" id="physu3_tog"></svg><div class="cap">No friction anywhere (made-up model).</div>
+<div class="together"><div class="tag">Together</div><p>A 0.50 kg puck rests against a spring, <m>k = 200</m> N/m, squashed 0.10 m. Released, it slides and climbs a ramp. Tap a tile, then a box.</p><p style="margin-top:8px"><b>1</b> Spring energy: <m>\frac{1}{2}kx^2 =</m> <span class="blank" data-k="1.0 J"></span></p><p><b>2</b> Kinetic energy on the flat: <span class="blank" data-k="1.0 J"></span></p><p><b>3</b> Speed on the flat: <span class="blank" data-k="2.0 m/s"></span></p><p><b>4</b> Top height <m>h = U/(mg) =</m> <span class="blank" data-k="0.20 m"></span></p><p><b>5</b> With twice the mass, the height is <span class="blank" data-k="half"></span></p><div class="picks"><button>2.0 m/s</button><button>1.0 J</button><button>2.0 J</button><button>half</button><button>0.20 m</button><button>1.0 J</button><button>double</button><button>4.0 m/s</button></div><p class="done">Spring → motion → height: 1.0 J all the way. Height 1.0/4.9 = 0.20 m.</p></div>
+<div class="cm"><span class="nar">Back at the desk</span><div class="say j" data-mood="wow"><div><b class="who">JUN</b>I never needed the time or the forces along the ramp!</div></div><div class="say d" data-mood="happy"><div><b class="who">PROF. DELTA</b>That is the power of energy: compare the start and the end.</div></div></div>
+</section>
+<section class="pg" data-t="03 Energy diagrams" data-ep="03">
+<div class="strip"><div class="n">03</div><div><small>Episode 3 <span class="stars" data-ep="03"></span></small><h1>Energy diagrams</h1></div></div>
+<div class="goal"><b>Learning<br>goal</b><div>Get force from potential energy, and read where a particle can go from one graph.</div></div>
+<p class="lead">Chemists use these diagrams for bonds, engineers for bridges, physicists for orbits.</p>
+<div class="cm"><span class="nar">A skate bowl in Vancouver</span><svg class="fig" viewBox="0 0 360 150" id="physu3_bowl"></svg><div class="say j" data-mood="happy"><div><b class="who">JUN</b>I roll in from here. Can I get up the other side?</div></div><div class="say d" data-mood="point"><div><b class="who">PROF. DELTA</b>Not higher than you started, if nothing pushes you. Your height graph is already an energy graph.</div></div><div class="say j" data-mood="confused"><div><b class="who">JUN</b>The hill in the middle looks scary.</div></div><div class="say d" data-mood="point"><div><b class="who">PROF. DELTA</b>It only asks one thing: do you have enough energy?</div></div></div>
+<div class="think"><div class="tag">Think first</div><div class="q"><b>1</b><div>You start at rest, lower than the middle hill. Do you cross it? <button class="reveal" data-a="No. Without a push you cannot rise above your start height.">Answer</button></div></div><div class="q"><b>2</b><div>Where are you fastest? <button class="reveal" data-a="At the lowest point: the least potential energy, so the most kinetic.">Answer</button></div></div></div>
+<div class="side "><b>New words</b><span><b>Conservative force</b>: its work depends only on start and end, not the route (gravity, spring). <b>Friction</b> is not conservative: a longer route costs more.</span></div>
+<div class="board"><h4>Potential energy</h4><div class="law">For a conservative force, define <m>U</m> by<span class="m eq">U(x_2) − U(x_1) = −∫_{x_1}^{x_2} F dx</span><small>You may choose where <m>U = 0</m>. Only changes matter.</small></div></div>
+</section>
+<section class="pg" data-t="03 Why F = −dU/dx" data-ep="03">
+<h2 class="sec">Why it is true</h2>
+<p style="font-size:15px">Differentiate the definition of <m>U</m> with respect to its end point. The <a href="w10.html#p24">fundamental theorem</a> says the derivative of an integral gives back the function:</p>
+<div class="board"><h4>Force from energy</h4><div class="law"><span class="m eq">F(x) = −\frac{dU}{dx}</span><small>Force = minus the slope of the U graph. It points <b>downhill</b>.</small></div></div>
+<div class="see"><b>See</b><div style="font-size:14.5px">Spring: <m>U = \frac{1}{2}kx^2</m> gives <m>F = −kx</m>. Gravity near Earth: <m>U = mgy</m> gives <m>F = −mg</m>. Far away: <m>U = −\frac{GMm}{r}</m> gives <m>F = −\frac{GMm}{r^2}</m>.</div></div>
+<h2 class="sec">Why energy is conserved</h2>
+<p style="font-size:15px">If only conservative forces do work, <m>ΔK = W = −ΔU</m>. So</p>
+<span class="m eq">E = K + U = constant</span>
+<svg class="fig" viewBox="0 0 360 210" id="physu3_para"></svg><div class="cap">Spring with k = 50 N/m, total energy E = 1.0 J.</div>
+<p style="font-size:15px">Kinetic energy is the gap <m>K = E − U</m>. It can never be negative, so the particle stays where <m>U ≤ E</m>. Where <m>U = E</m> it stops and turns: a <b>turning point</b>. Here <m>x = ±0.20</m> m.</p>
+</section>
+<section class="pg" data-t="03 Reading a diagram" data-ep="03">
+<h2 class="sec">Hills, valleys and turning points</h2>
+<p style="font-size:15px">A model particle (made up) has <m>U = x^4 − 4x^2</m> joules, <m>x</m> in metres. Then <m>F = −\frac{dU}{dx} = 8x − 4x^3</m>.</p>
+<svg class="fig" viewBox="0 0 360 240" id="physu3_well"></svg><div class="cap">Two valleys and a hill. The orange line is E = −3 J.</div>
+<table class="tbl"><tr><th>place</th><th>slope</th><th>name</th></tr><tr><td>x = ±1.41 m, U = −4 J</td><td>0, valley</td><td>stable equilibrium</td></tr><tr><td>x = 0, U = 0</td><td>0, hilltop</td><td>unstable equilibrium</td></tr></table>
+<div class="board"><h4>Equilibrium</h4><div class="law"><span class="m eq">F = 0  where  \frac{dU}{dx} = 0</span><small>Minimum of U (<m>U″ &gt; 0</m>): a nudge is pushed back, <b>stable</b>. Maximum (<m>U″ &lt; 0</m>): a nudge grows, <b>unstable</b>.</small></div></div>
+<div class="cm"><span class="nar">Reading E = −3 J</span><div class="say j" data-mood="happy"><div><b class="who">JUN</b>U = −3 at x = ±1 and ±1.73. So it swings from −1.73 to +1.73.</div></div><div class="say d" data-mood="sad"><div><b class="who">PROF. DELTA</b>It would have to cross <m>x = 0</m>, where <m>U = 0 &gt; −3</m>. Negative kinetic energy? No.</div></div><div class="say j" data-mood="think"><div><b class="who">JUN</b>So it is stuck in one valley: 1.0 to 1.73 m, or the mirror one.</div></div></div>
+</section>
+<section class="pg" data-t="03 Examples 7–9" data-ep="03">
+<svg class="fig" viewBox="0 0 360 210" id="physu3_cubic"></svg><div class="cap">U = 3x² − x³ (made up), used in examples 7 and 8.</div>
+<div class="ex"><h4><span>Example 7</span><m>U = 3x^2 − x^3</m> J. Find the force and the equilibrium points. <em class="">standard</em></h4><div class="sol"><b>Solution</b><div class="al" style="font-size:15px"><span><m>F</m></span><span><m>= −\frac{dU}{dx} = −6x + 3x^2</m></span><span><m>F = 0</m></span><span>at <m>x = 0</m> and <m>x = 2</m> m</span><span><m>U″</m></span><span><m>= 6 − 6x</m></span></div><span class="why">U″ = +6 at x = 0 (valley). U″ = −6 at x = 2 (hill, U = 4 J).</span><div class="ans">x = 0 stable, x = 2 m unstable</div></div></div>
+<div class="ex"><h4><span>Example 8</span>A 0.50 kg particle is released at rest at <m>x = 1.0</m> m. Find its top speed and where it turns. <em class="tr">trap</em></h4><div class="sol"><b>Solution</b><div class="al" style="font-size:15px"><span><m>E</m></span><span><m>= U(1) = 2.0</m> J</span><span><m>K_{max}</m></span><span><m>= 2.0 − 0 = 2.0</m> J at <m>x = 0</m></span><span><m>v</m></span><span><m>= \sqrt{2 × 2.0/0.50} = 2.8</m> m/s</span></div>Turning points: <m>U = 2</m> gives <m>(x − 1)(x^2 − 2x − 2) = 0</m>, so <m>x = 1</m>, −0.73 or 2.73.<span class="why">The trap: 2.73 m is beyond the 4 J hill. A 2 J particle never gets there.</span><div class="ans">2.8 m/s; moves between −0.73 m and 1.0 m</div></div></div>
+<div class="ex"><h4><span>Example 9</span>A force is <m>F = 2 − 4x</m> N, with <m>U(0) = 0</m>. Find <m>U</m> and describe the equilibrium. <em class="on">on-ramp</em></h4><div class="sol"><b>Solution</b><div class="al" style="font-size:15px"><span><m>U</m></span><span><m>= −∫_0^x (2 − 4s) ds</m></span><span></span><span><m>= 2x^2 − 2x</m></span></div><span class="why">F = 0 at x = 0.50 m. U″ = 4 is positive, so it is a valley.</span><div class="ans">stable at 0.50 m, U = −0.50 J</div></div></div>
+</section>
+<section class="pg" data-t="03 Practice" data-ep="03">
+<div class="prob"><h4>1 &nbsp;<m>U = 5x^2</m> J. The force at <m>x = 2</m> m is:</h4><div class="mc"><button data-w="You dropped the minus sign. U rises to the right (5 J at 1 m, 20 J at 2 m), so the force pushes left: −20 N. Rule: #F = −dU/dx#.">+20 N</button><button data-r="#F = −10x = −20# N.">−20 N</button><button data-w="You divided U by x: #20/2 = 10#. The slope is #10x = 20#. Rule: differentiate, do not divide.">−10 N</button></div></div>
+<div class="prob"><h4>2 &nbsp;<m>U = x^3 − 12x</m> J. Find and classify the equilibria.</h4><div class="part"><button class="reveal" data-a="#F = 12 − 3x^2 = 0# at #x = ±2#. #U″ = 6x#: at +2 m stable (#U = −16# J), at −2 m unstable (#U = 16# J).">Show solution</button></div></div>
+<div class="prob"><h4>3 &nbsp;At a turning point the particle always has:</h4><div class="mc"><button data-w="Force zero means zero slope. For the spring at 0.20 m the particle turns, yet #F = −50 × 0.20 = −10# N. Rule: turning point means #U = E#.">zero force</button><button data-r="#K = E − U = 0#.">zero kinetic energy</button><button data-w="For the spring at its turning point #U = 1.0# J, all of E. K is what is zero. Rule: turning point means #U = E#.">zero potential energy</button></div></div>
+<div class="prob"><h4>4 &nbsp;<m>F = 3x^2</m> N and <m>U(0) = 0</m>. Find <m>U</m>.</h4><div class="part"><button class="reveal" data-a="#U = −∫_0^x 3s^2 ds = −x^3#.">Show solution</button></div></div>
+<div class="prob"><h4>5 &nbsp;Which force has <b>no</b> potential energy function?</h4><div class="mc"><button data-w="Gravity gives the same work by any route, so #U = mgy# works. Rule: route-independent forces have a U.">gravity</button><button data-w="Its work depends only on the two stretches: #U = \frac{1}{2}kx^2#. Rule: route-independent forces have a U.">an ideal spring force</button><button data-r="Friction 5 N: a 2 m route costs 10 J, a 6 m route 30 J.">sliding friction</button></div></div>
+<div class="cm"><span class="nar">Jun tries it</span><div class="say j" data-mood="happy"><div><b class="who">JUN</b>U = 0 at x = 2 on the double valley, so there is no force there!</div></div><div class="say d" data-mood="facepalm"><div><b class="who">PROF. DELTA</b>Zero height is your choice. Force is the <b>slope</b>.</div></div></div>
+<div class="warn"><h4>Common mistake: force is zero where U is zero</h4><p class="no"><m>U(2) = 0</m>, so <m>F(2) = 0</m></p><p class="yes"><m>F(2) = 16 − 32 = −16</m> N</p><p style="font-size:14.5px">Add 100 J to U: the force does not change. <b>Rule:</b> look at the slope, not the height.</p></div>
+<div class="further"><div class="tag">Think further</div><p>Zoom in on any smooth valley. What does it look like?</p><div class="part"><button class="reveal" data-a="A parabola, like a spring with #k = U″#. For #x^4 − 4x^2# at 1.41 m, #U″ = 12x^2 − 8 = 16# N/m. That is why so many things oscillate.">Show idea</button></div></div>
+</section>
+<section class="pg tool" data-t="Tech tool: energy diagram">
+<div class="strip"><div class="n">⚙</div><div><small>Tech tool</small><h1>Energy diagram simulator</h1></div></div>
+<p style="font-size:15px"><m>U = x^4 − 4x^2</m>, mass 2.0 kg (made up). Choose the total energy, then move the particle.</p>
+<svg class="fig" viewBox="0 0 360 270" id="physu3_sim"></svg>
+<label>Total energy E = <span id="physu3_ev"></span> J</label><input type="range" id="physu3_e" min="-4" max="5" step="0.1" value="-3">
+<label>Position x = <span id="physu3_xv"></span> m</label><input type="range" id="physu3_x" min="-2.3" max="2.3" step="0.01" value="1.41">
+<div class="read"><div>U (J)<b id="physu3_u"></b></div><div>K = E − U (J)<b id="physu3_k"></b></div><div>speed (m/s)<b id="physu3_s"></b></div><div>force (N, + is right)<b id="physu3_f"></b></div></div>
+<div class="side tip"><b>Try</b><span id="physu3_msg"></span></div>
+<div class="think"><div class="tag">Think first</div><div class="q"><b>1</b><div>Find the smallest E that lets the particle visit both valleys. <button class="reveal" data-a="Just above 0 J, the height of the hill. At exactly 0 J it only creeps up to the top.">Answer</button></div></div><div class="q"><b>2</b><div>Where is the force zero but the particle unstable? <button class="reveal" data-a="At x = 0, the hilltop.">Answer</button></div></div></div>
+</section>
+<section class="pg explore" data-t="Explore: the bow">
+<div class="strip"><div class="n">✦</div><div><small>Explore and connect</small><h1>A bow stores work</h1></div></div>
+<p style="font-size:15px">Many First Peoples of the Northwest Coast made hunting bows from woods such as Pacific yew. Choosing and shaping the wood is skilled knowledge about how it bends and springs back. A local museum or Knowledge Keeper can tell you about bows from your area.</p>
+<svg class="fig" viewBox="0 0 360 180" id="physu3_bow"></svg><div class="cap">Drawing the string stores elastic energy.</div>
+<p style="font-size:15px">A bow is not an ideal spring, so measure the force at each draw length and take the area. The numbers below are made up.</p>
+<table class="tbl"><tr><th>draw (m)</th><td>0</td><td>0.10</td><td>0.20</td><td>0.30</td><td>0.40</td><td>0.50</td></tr><tr><th>force (N)</th><td>0</td><td>50</td><td>95</td><td>135</td><td>170</td><td>200</td></tr></table>
+<svg class="fig" viewBox="0 0 360 200" id="physu3_bowg"></svg><div class="cap">Work = area under the curve (trapezoid rule).</div>
+<p style="font-size:15px"><a href="w10.html#p17">Trapezoids</a>:</p>
+<div class="al" style="font-size:15px"><span><m>W</m></span><span><m>≈ 0.10(50 + 95 + 135 + 170 + 100)</m></span><span></span><span><m>= 55</m> J</span></div>
+<p style="font-size:15px">A straight-line spring ending at the same 200 N would store only 50 J. The curve bulges above the line, so it stores more.</p>
+<div class="think"><div class="tag">Think first</div><div class="q"><b>1</b><div>If 80% of 55 J goes to a 0.030 kg arrow (made up), how fast is it? <button class="reveal" data-a="#K = 44# J, #v = \sqrt{2 × 44/0.030} = 54# m/s.">Answer</button></div></div><div class="q"><b>2</b><div>Where does the rest go? <button class="reveal" data-a="Into the moving bow limbs and string, sound and heat.">Answer</button></div></div></div>
+</section>
+<section class="pg review" data-t="Review: summary">
+<div class="strip"><div class="n">✔</div><div><small>Review</small><h1>Summary</h1></div></div>
+<div class="board"><h4>The whole chapter</h4><div class="law"><span class="m eq">W = ∫ F · dr</span><span class="m eq">W_{net} = ΔK</span><span class="m eq">F_s = −kx,  U_s = \frac{1}{2}kx^2</span><span class="m eq">F = −\frac{dU}{dx}</span><span class="m eq">E = K + U</span></div></div>
+<div class="sum"><h4>In words</h4><ul style="padding-left:18px;font-size:14.5px"><li><span class="hl">Changing force: work is signed area.</span></li><li><span class="hl">Net work changes kinetic energy.</span></li><li>Spring energy grows with the square of the stretch.</li><li>Force points downhill on a U graph.</li><li>Turning points: <m>U = E</m>. Equilibria: slope zero.</li><li><m>E</m> stays constant only if no friction or outside push does work.</li></ul></div>
+<svg class="fig" viewBox="0 0 360 210" id="physu3_flow"></svg><div class="cap">Which tool to pick.</div>
+</section>
+<section class="pg review" data-t="Review: Basic 1–5">
+<div class="strip"><div class="n">1–5</div><div><small>Review</small><h1>Basic</h1></div></div>
+<div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>1 &nbsp;20 N pushes along a 3.0 m move. Work?</h4><div class="mc"><button data-w="You divided: #20/3.0 = 6.7#. One metre alone already gives 20 J. Rule: #W = Fd cos θ#.">6.7 J</button><button data-r="#20 × 3.0 = 60# J.">60 J</button><button data-w="You squared the distance: #20 × 9 = 180#. 3 m at 20 J per metre is 60 J. Rule: #W = Fd#.">180 J</button></div></div>
+<div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>2 &nbsp;Find the work of <m>F = 3x^2</m> N from 0 to 2.0 m.</h4><div class="part"><button class="reveal" data-a="#[x^3]_0^2 = 8.0# J.">Show solution</button></div></div>
+<div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>3 &nbsp;<m>k = 800</m> N/m, squashed 0.050 m. Stored energy?</h4><div class="mc"><button data-w="The half is missing: #800 × 0.0025 = 2.0#. The average force is 20 N over 0.050 m, 1.0 J. Rule: #U = \frac{1}{2}kx^2#.">2.0 J</button><button data-r="#0.5 × 800 × 0.0025 = 1.0# J.">1.0 J</button><button data-w="x is not squared: #0.5 × 800 × 0.050 = 20#. That is the average force in newtons; times 0.050 m gives 1.0 J. Rule: square x.">20 J</button></div></div>
+<div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>4 &nbsp;<m>U = 4x</m> J. Find the force.</h4><div class="part"><button class="reveal" data-a="#F = −dU/dx = −4# N: it points toward −x everywhere.">Show solution</button></div></div>
+<div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>5 &nbsp;A conservative system has <m>E = 10</m> J and <m>U = 7</m> J at some point. K there?</h4><div class="mc"><button data-w="You added: #10 + 7#. Since #K + U = E#, #K + 7 = 10#. Rule: #K = E − U#.">17 J</button><button data-w="Subtracted backwards: #7 − 10#. K is never negative, #\frac{1}{2}mv^2 ≥ 0#. Rule: #K = E − U#.">−3 J</button><button data-r="#10 − 7 = 3# J.">3 J</button></div></div>
+</section>
+<section class="pg review" data-t="Review: Standard 6–10">
+<div class="strip"><div class="n">6–10</div><div><small>Review</small><h1>Standard</h1></div></div>
+<div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>6 &nbsp;A 1.0 kg cart starts at rest; net force <m>10 − 2x</m> N. Speed at <m>x = 4.0</m> m?</h4><div class="part"><button class="reveal" data-a="#W = [10x − x^2]_0^4 = 40 − 16 = 24# J. #v = \sqrt{2 × 24/1.0} = 6.9# m/s.">Show solution</button></div></div>
+<div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>7 &nbsp;<m>F = 4 − 2x</m> N from 0 to 4.0 m. Total work?</h4><div class="mc"><button data-w="You used the end force: #(−4) × 4 = −16#. The force began at +4 N. Areas are +4 J and −4 J. Rule: integrate.">−16 J</button><button data-w="You added both areas as positive: #4 + 4#. The part below the axis is negative: #4 − 4 = 0#. Rule: area is signed.">8 J</button><button data-r="#[4x − x^2]_0^4 = 16 − 16 = 0#.">0 J</button></div></div>
+<div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>8 &nbsp;A 0.20 kg glider on a spring (<m>k = 50</m> N/m) swings to ±0.10 m. Speed at <m>x = 0.060</m> m?</h4><div class="part"><button class="reveal" data-a="#\frac{1}{2}(50)(0.010 − 0.0036) = 0.16# J of K. #v = \sqrt{2 × 0.16/0.20} = 1.3# m/s.">Show solution</button></div></div>
+<div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>9 &nbsp;<m>U = x^2 − 6x</m> J. The equilibrium is:</h4><div class="mc"><button data-w="At 6 m #U = 0#, but the slope is #2(6) − 6 = 6#, so #F = −6# N. Rule: equilibrium means zero slope.">x = 6 m, stable</button><button data-r="#dU/dx = 2x − 6 = 0# and #U″ = 2 &gt; 0#.">x = 3 m, stable</button><button data-w="Right place, but #U(2) = −8#, #U(3) = −9#, #U(4) = −8#: a valley. Rule: a minimum of U is stable.">x = 3 m, unstable</button></div></div>
+<div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>10 &nbsp;A 70 kg skier starts at rest and drops 30 m. Friction does −8.0 kJ. Speed at the bottom? (made up)</h4><div class="part"><button class="reveal" data-a="#mgh = 70 × 9.8 × 30 = 20580# J. #K = 20580 − 8000 = 12580# J. #v = \sqrt{2 × 12580/70} = 19# m/s.">Show solution</button></div></div>
+</section>
+<section class="pg review boss" data-t="Review: boss battle">
+<div class="strip"><div class="n">☠</div><div><small>Challenge 11–14</small><h1>Boss battle!</h1></div></div>
+<div class="cm"><svg class="fig" viewBox="0 0 360 140" id="physu3_boss"></svg><div class="hp" data-hits="4">BOSS HP <i></i></div><div class="say d" data-mood="point"><div><b class="who">PROF. DELTA</b>The Energy Hog! Each problem you crack takes a quarter of its HP.</div></div></div>
+<div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>11 &nbsp;A push <m>\frac{8}{x^2}</m> N (x in m) acts from <m>x = 2</m> m to very far away. Total work?</h4><div class="mc"><button data-w="The road is endless but the area is not: to 100 m it is #4 − 0.08 = 3.92# J, never above 4. Rule: take the limit of the integral.">infinite</button><button data-r="#∫_2^∞ 8x^{−2} dx = 8/2 = 4# J.">4 J</button><button data-w="That is the force at 2 m, #8/4 = 2# N, not an area. Up to 4 m alone gives #4 − 2 = 2# J, and more follows. Rule: integrate to infinity.">2 J</button></div></div>
+<div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>12 &nbsp;A test cord pulls back with <m>60x + 3x^2</m> N. It stops a 20 kg mass after 10 m of stretch, on level ground. How fast was the mass?</h4><div class="part"><button class="reveal" data-a="#W = [30x^2 + x^3]_0^{10} = 3000 + 1000 = 4000# J. #v = \sqrt{2 × 4000/20} = 20# m/s.">Show solution</button></div></div>
+<div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>13 &nbsp;<m>U = x^4 − 4x^2</m>. A particle is released from rest at <m>x = 2</m> m. It:</h4><div class="mc"><button data-w="That is the valley bottom, where #K = 0 − (−4) = 4# J, its fastest point. Rule: it turns only where #U = E#.">turns back at x = 1.41 m</button><button data-r="#E = U(2) = 16 − 16 = 0#, equal to the hilltop: K falls to 0 there.">creeps up to x = 0 with almost no speed left</button><button data-w="At #x = 0#, #K = E − U = 0 − 0 = 0#. No speed is left over. Rule: check #E − U# at the hill.">crosses into the left valley at good speed</button></div></div>
+<div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>14 &nbsp;A spring (<m>k = 100</m> N/m, squashed 0.20 m) fires a 1.0 kg block over a frictionless patch, then onto rough floor, <m>μ_k = 0.25</m>. How far on the rough floor?</h4><div class="part"><button class="reveal" data-a="#U = 0.5 × 100 × 0.040 = 2.0# J. Friction #= 0.25 × 1.0 × 9.8 = 2.45# N. #d = 2.0/2.45 = 0.82# m.">Show solution</button></div></div>
+<div class="cm clear"><span class="sfx">Chapter clear!</span><svg class="fig" viewBox="0 0 360 122" id="physu3_clear"></svg><p style="font-weight:700">Stars this chapter: <span class="startotal">0</span></p><div class="say j" data-mood="happy"><div><b class="who">JUN</b>Force changes? Integrate. Stuck with forces? Try energy.</div></div><div class="say d" data-mood="happy"><div><b class="who">PROF. DELTA</b>One milestone check, then on to systems and centre of mass.</div></div></div>
+</section>
+<section class="pg review" data-t="Milestone check">
+<div class="strip"><div class="n">★</div><div><small>University Year 1</small><h1>Milestone check</h1></div></div>
+<p style="font-size:15px">Milestone 3 asks you to use calculus in motion and work problems, handle rotation and model oscillations. This chapter covers the work part. Check what you have so far.</p>
+<svg class="fig" viewBox="0 0 360 110" id="physu3_mile"></svg><div class="cap">Your Year 1 path.</div>
+<div class="prob"><h4>A &nbsp;<b>Motion:</b> <m>x = 3t^2 − t^3</m> m. Velocity and acceleration at <m>t = 1</m> s?</h4><div class="part"><button class="reveal" data-a="#v = 6t − 3t^2 = 3# m/s. #a = 6 − 6t = 0#.">Show solution</button></div></div>
+<div class="prob"><h4>B &nbsp;<b>Forces to energy:</b> a 4.0 kg object starts at rest with net force <m>2x</m> N. Speed at 6.0 m?</h4><div class="part"><button class="reveal" data-a="#W = x^2 = 36# J. #v = \sqrt{2 × 36/4.0} = 4.2# m/s.">Show solution</button></div></div>
+<div class="prob"><h4>C &nbsp;<b>Work to motion:</b> net work on a moving object is −12 J. Its kinetic energy:</h4><div class="mc"><button data-r="#ΔK = W_{net} = −12# J.">falls by 12 J</button><button data-w="Negative work removes energy: from 20 J you get #20 − 12 = 8# J. Rule: #ΔK = W_{net}#, sign included.">rises by 12 J</button><button data-w="Only zero net work keeps K. Here #ΔK = −12# J, say 20 J down to 8 J. Rule: #W_{net} = ΔK#.">stays the same</button></div></div>
+<div class="prob"><h4>D &nbsp;<b>Looking ahead to oscillations:</b> <m>U = 8x^2</m> J. What is the spring constant?</h4><div class="part"><button class="reveal" data-a="#\frac{1}{2}kx^2 = 8x^2#, so #k = 16# N/m. Also #U″ = 16#.">Show solution</button></div></div>
+<div class="cm"><div class="say j" data-mood="cheer"><div><b class="who">JUN</b>Next stop: centre of mass, then spinning things!</div></div><div class="say d" data-mood="point"><div><b class="who">PROF. DELTA</b>And those oscillations are your spring valley, moving in time.</div></div></div>
+<p style="font-size:15px;font-weight:700">Shaky on A? <a href="physu1.html">U1 Motion with calculus</a>. On forces? <a href="physu2.html">U2 Newton's laws</a>.</p>
+</section>
+</div>
+<nav id="bar"><button id="prev">‹</button><button id="cbtn">Contents</button><span id="pno"></span><button class="nx" id="next">Next ›</button></nav>
+<div id="toc"><div><h3>Contents</h3><div id="tocl"></div></div></div>
+<script src="book.js"></script>
+<script src="toon.js"></script>
+<script>
+/* choice feedback: Jun happy when right */
+toonFeedback.right=['j','happy'];
+/* page numbers in the cover */
+document.querySelectorAll('[data-pg]').forEach(e=>{const k=e.dataset.pg,i=P.findIndex(p=>/^\d/.test(k)?p.dataset.ep===k:k==='why'?p.dataset.t==='01 Why an integral':k==='mile'?p.dataset.t==='Milestone check':p.classList.contains(k));e.textContent=i+1});
+
+/* ---------- drawing helpers ---------- */
+const physu3_RED='#d23c4a',physu3_BLUE='#2f7de1',physu3_GRN='#0e7c75',physu3_VIO='#7a5cd6',physu3_OR='#e07b00';
+const physu3_t=(x,y,s,o={})=>label(x,y,s,o);
+const physu3_ln=(x1,y1,x2,y2,c=INK,w=2,d='')=>stroke(`M${x1} ${y1}L${x2} ${y2}`,c,w,d?`stroke-dasharray="${d}"`:'');
+const physu3_box=(x,y,w,h,f,r=4)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${f}" stroke="${INK}" stroke-width="2"/>`;
+const physu3_c=(x,y,r,f='#fff',s=INK,w=2)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" stroke="${s}" stroke-width="${w}"/>`;
+/* zigzag spring from x1 to x2 at height y */
+function physu3_coil(x1,x2,y,n=10,a=9,vert=false){const pts=[[x1,0],[x1+6,0]];for(let i=0;i<n;i++)pts.push([x1+6+(x2-x1-12)*(i+.5)/n,i%2?a:-a]);pts.push([x2-6,0],[x2,0]);
+ return stroke(pts.map(([u,v],i)=>(i?'L':'M')+(vert?`${(y+v).toFixed(1)} ${u.toFixed(1)}`:`${u.toFixed(1)} ${(y+v).toFixed(1)}`)).join(''),'#5b6576',2.5)}
+/* axes with ticks: returns {X,Y,s,curve(fn,a,b,c,w),area(fn,a,b,fill)} */
+function physu3_axes(H,x0,x1,y0,y1,xs,ys,xl,yl){const X=x=>52+(x-x0)/(x1-x0)*288,Y=y=>H-34-(y-y0)/(y1-y0)*(H-58);let s=bg(H);
+ for(const [v,l] of ys)s+=physu3_ln(52,Y(v),340,Y(v),'#dde3ec',1)+physu3_t(46,Y(v)+4,l,{a:'end',w:600,s:11});
+ const zy=Y(Math.max(y0,Math.min(0,y1)));
+ for(const [v,l] of xs)s+=physu3_ln(X(v),H-34,X(v),H-29,'#5b6576',1.5)+physu3_t(X(v),H-18,l,{w:600,s:11});
+ s+=physu3_ln(52,20,52,H-34,'#5b6576',1.5)+physu3_ln(52,zy,344,zy,'#5b6576',1.5)+physu3_t(8,14,yl,{a:'start',s:11})+physu3_t(196,H-4,xl,{s:11});
+ const pts=(fn,a,b)=>{let d='';for(let k=0;k<=100;k++){const x=a+(b-a)*k/100;d+=(k?'L':'M')+X(x).toFixed(1)+' '+Y(fn(x)).toFixed(1)}return d};
+ return {X,Y,s,curve:(fn,a=x0,b=x1,c=physu3_BLUE,w=3)=>stroke(pts(fn,a,b),c,w),area:(fn,a,b,f)=>`<path d="${pts(fn,a,b)}L${X(b)} ${Y(0)}L${X(a)} ${Y(0)}Z" fill="${f}"/>`}}
+const physu3_train=(x,y)=>physu3_box(x,y,96,34,'#dfe6f0',9)+physu3_box(x+100,y,96,34,'#dfe6f0',9)+[0,1,2,3].map(i=>physu3_box(x+8+i*21,y+7,15,12,'#7cc4ff',2)+physu3_box(x+108+i*21,y+7,15,12,'#7cc4ff',2)).join('')+physu3_ln(x+4,y+27,x+192,y+27,physu3_BLUE,4)+[18,78,118,178].map(d=>physu3_c(x+d,y+37,5,'#333')).join('');
+
+/* cover */
+S('physu3_cover',bg(180,'#dff3ff')+stroke('M14 66Q92 196 180 96Q268 196 346 40',physu3_VIO,6)+physu3_c(70,121,9,'#ffc93c')+physu3_coil(206,300,150,9,10)+physu3_box(300,128,14,44,'#8a5a2b')+physu3_box(186,138,20,22,'#ef5f6b')+toonAt('j','wow',92,30,.95)+toonAt('d','point',250,42,.85)+physu3_t(196,30,'∫ F dx',{s:24,c:physu3_RED}));
+/* train */
+S('physu3_train',bg(150,'#eaf6ff')+physu3_train(20,66)+physu3_ln(0,110,360,110,INK,4)+arrow(222,82,286,82,physu3_RED,4)+physu3_t(256,68,'F(x)',{c:physu3_RED,s:14})+physu3_t(30,130,'x = 0: F = 30 000 N',{a:'start'})+physu3_t(330,130,'x = 100 m: F = 10 000 N',{a:'end'})+arrow(120,142,240,142,INK,2)+physu3_t(20,30,'motor force (made up)',{a:'start'}));
+/* slices */
+{const a=physu3_axes(210,0,100,0,32000,[[0,'0'],[25,'25'],[50,'50'],[75,'75'],[100,'100']],[[10000,'10 000'],[20000,'20 000'],[30000,'30 000']],'position x (m)','F (N)'),f=x=>30000-200*x;
+ let g=a.s;[0,25,50,75].forEach(x=>g+=`<rect x="${a.X(x)}" y="${a.Y(f(x))}" width="${a.X(25)-a.X(0)}" height="${a.Y(0)-a.Y(f(x))}" fill="#ffe48a" stroke="${INK}" stroke-width="1.5"/>`);
+ S('physu3_slices',g+a.curve(f)+physu3_t(a.X(12.5),a.Y(9000),'F(0)Δx',{s:11})+physu3_t(262,36,'F = 30 000 − 200x',{c:physu3_BLUE}))}
+/* dot product */
+S('physu3_dot',bg(150)+physu3_ln(10,118,350,118,INK,3)+physu3_box(50,94,70,20,'#ef5f6b')+physu3_ln(44,116,126,116,INK,3)+toonAt('j','happy',56,42,.7)+arrow(120,100,220,42,physu3_RED,3.5)+physu3_ln(120,100,220,100,physu3_GRN,3,'6 4')+arrow(212,100,222,100,physu3_GRN,3)+physu3_ln(220,48,220,100,'#9aa3b2',1.5,'4 4')+stroke('M152 100A32 32 0 0 0 148 84',INK,1.8)+physu3_t(166,92,'θ')+physu3_t(230,36,'rope force F',{a:'start',c:physu3_RED})+physu3_t(192,135,'F cos θ',{c:physu3_GRN})+arrow(250,100,322,100,physu3_BLUE,3)+physu3_t(286,90,'motion dr',{c:physu3_BLUE}));
+/* two routes */
+S('physu3_ski',bg(170,'#eaf6ff')+`<path d="M0 34H60L330 140H360V170H0Z" fill="#fff" stroke="${INK}" stroke-width="2"/>`+stroke('M60 34L330 140',physu3_RED,3,'stroke-dasharray="7 5"')+stroke('M60 34C200 30 260 60 180 82C90 104 130 140 330 140',physu3_BLUE,3)+toonAt('j','happy',22,-4,.6)+physu3_t(160,24,'winding trail',{c:physu3_BLUE})+physu3_t(246,96,'straight',{c:physu3_RED,a:'start',halo:true})+physu3_ln(344,34,344,140,INK,1.5)+physu3_ln(60,34,350,34,'#9aa3b2',1.5,'4 4')+physu3_t(338,66,'200 m',{a:'end'})+physu3_t(150,162,'same drop, same work by gravity'));
+/* work to kinetic */
+S('physu3_we',bg(130)+physu3_box(20,34,130,60,'#ffe48a',10)+physu3_t(85,60,'net work',{s:13})+physu3_t(85,80,'2.0 × 10⁶ J')+arrow(156,64,204,64,INK,4)+physu3_box(210,34,130,60,'#e8f1fd',10)+physu3_t(275,60,'kinetic energy',{s:13})+physu3_t(275,80,'40 000 kg, 10 m/s',{s:11})+physu3_t(180,118,'W = ΔK',{s:15,c:physu3_VIO}));
+/* example 3 */
+{const a=physu3_axes(190,0,3,-16,14,[[0,'0'],[1,'1'],[2,'2'],[3,'3']],[[-15,'−15'],[-10,'−10'],[10,'10']],'x (m)','F (N)'),f=x=>12-3*x*x;
+ S('physu3_ex3',a.s+a.area(f,0,2,'#bfe8e4')+a.area(f,2,3,'#f9c3c8')+a.curve(f)+physu3_t(a.X(.8),a.Y(4),'+16 J',{c:physu3_GRN,s:14})+physu3_t(a.X(2.66),a.Y(3),'−7 J',{c:physu3_RED,s:14}))}
+/* bike */
+S('physu3_bike',bg(150,'#dff3ff')+`<path d="M0 62L90 90L360 140V150H0Z" fill="#8fbf7f" stroke="${INK}" stroke-width="2"/>`+[120,208].map((x,i)=>physu3_c(x,i?96:82,24,'none',INK,4)).join('')+stroke('M120 82L150 54L188 62L164 90L120 82M164 90L150 54M150 54L144 42h16',physu3_RED,4)+stroke('M208 96L196 72',INK,5)+physu3_coil(44,72,193,7,7,true).replace('#5b6576',physu3_VIO)+physu3_ln(193,44,180,40,INK,4)+toonAt('j','wow',122,-6,.66)+physu3_t(250,40,'fork spring',{a:'start',c:physu3_VIO})+arrow(248,44,206,56,physu3_VIO,2));
+/* natural vs stretched */
+{const row=(y,x,t)=>physu3_box(20,y-28,14,52,'#8a5a2b')+physu3_coil(34,x,y)+physu3_box(x,y-18,40,36,'#ffc93c')+physu3_t(350,y-26,t,{a:'end'});
+ S('physu3_spring',bg(170)+row(48,190,'natural: x = 0')+row(124,260,'stretched')+physu3_ln(190,20,190,160,'#9aa3b2',1.5,'5 4')+arrow(190,152,258,152,INK,2)+physu3_t(224,166,'x')+arrow(260,96,212,96,physu3_RED,4)+physu3_t(206,100,'F = −kx',{a:'end',c:physu3_RED,halo:true}))}
+/* Hooke line */
+{const a=physu3_axes(210,0,.09,0,4.6,[[0,'0'],[.02,'0.02'],[.04,'0.04'],[.06,'0.06'],[.08,'0.08']],[[1,'1'],[2,'2'],[3,'3'],[4,'4']],'stretch x (m)','F (N)'),f=x=>49*x;
+ S('physu3_tri',a.s+a.area(f,0,.08,'#d9ceff')+a.curve(f,0,.085)+[.02,.04,.06,.08].map(x=>physu3_c(a.X(x),a.Y(f(x)),4.5,physu3_RED)).join('')+physu3_t(a.X(.058),a.Y(1),'area = ½ × x × kx',{c:physu3_VIO}))}
+/* drop on spring */
+{const col=(cx,top,by,t)=>physu3_coil(top,170,cx,8,11,true)+physu3_box(cx-20,by,40,28,'#ef5f6b')+physu3_t(cx,190,t,{s:11});
+ S('physu3_drop',bg(200)+physu3_ln(10,171,350,171,INK,4)+col(70,100,12,'start: at rest')+col(180,100,72,'first touch')+col(290,136,108,'lowest: at rest')+physu3_ln(48,40,48,100,physu3_BLUE,2)+arrow(48,70,48,99,physu3_BLUE,2)+physu3_t(42,74,'0.40 m',{a:'end',s:11,c:physu3_BLUE})+physu3_ln(180,100,326,100,'#9aa3b2',1.5,'4 4')+arrow(328,101,328,135,physu3_RED,2)+physu3_t(336,122,'x',{a:'start',c:physu3_RED}))}
+/* together track */
+S('physu3_tog',bg(160)+stroke('M20 120H220C270 120 290 80 345 40',INK,4)+physu3_box(14,82,12,40,'#8a5a2b')+physu3_coil(26,82,104,6,9)+physu3_box(82,94,30,22,'#ef5f6b')+arrow(116,104,170,104,physu3_BLUE,3)+physu3_t(142,94,'v = ?',{c:physu3_BLUE})+physu3_box(303,49,28,18,'#f9c3c8')+physu3_ln(346,62,346,120,physu3_RED,1.8,'5 4')+physu3_ln(240,120,350,120,'#9aa3b2',1.5,'4 4')+physu3_t(336,96,'h = ?',{a:'end',c:physu3_RED})+physu3_t(60,146,'squashed 0.10 m')+physu3_t(180,30,'k = 200 N/m, m = 0.50 kg'));
+/* skate bowl */
+S('physu3_bowl',bg(150,'#eaf6ff')+`<path d="M10 28C40 170 130 160 180 80C230 160 320 170 350 28V150H10Z" fill="#cfd6e2" stroke="${INK}" stroke-width="2.5"/>`+toonAt('j','happy',14,14,.66)+toonAt('d','think',154,26,.65)+physu3_ln(36,62,330,62,physu3_OR,2,'7 5')+physu3_t(268,56,'start height',{c:physu3_OR})+physu3_t(180,138,'middle hill'));
+/* parabola */
+{const a=physu3_axes(210,-.3,.3,0,2.2,[[-.2,'−0.2'],[0,'0'],[.2,'0.2']],[[.5,'0.5'],[1,'1.0'],[2,'2.0']],'x (m)','U (J)'),f=x=>25*x*x;
+ S('physu3_para',a.s+a.curve(f,-.29,.29)+physu3_ln(a.X(-.3),a.Y(1),a.X(.3),a.Y(1),physu3_OR,2.5,'7 5')+physu3_t(a.X(.27),a.Y(1)+16,'E',{c:physu3_OR})+[-.2,.2].map(x=>physu3_c(a.X(x),a.Y(1),5,physu3_RED)).join('')+arrow(a.X(.05),a.Y(f(.05))-3,a.X(.05),a.Y(1)+2,physu3_GRN,2.5)+physu3_t(a.X(.06),a.Y(.55),'K = E − U',{a:'start',c:physu3_GRN})+physu3_t(a.X(0),a.Y(1)-10,'turning points: ±0.20 m',{c:physu3_RED,halo:true}))}
+/* double well */
+const physu3_U=x=>x**4-4*x*x;
+const physu3_wellAxes=H=>physu3_axes(H,-2.4,2.4,-5,10.5,[[-2,'−2'],[-1,'−1'],[0,'0'],[1,'1'],[2,'2']],[[-4,'−4'],[0,'0'],[4,'4'],[8,'8']],'x (m)','U (J)');
+{const a=physu3_wellAxes(240),r=Math.sqrt(3);
+ S('physu3_well',a.s+a.curve(physu3_U)+physu3_ln(52,a.Y(-3),340,a.Y(-3),physu3_OR,2.5,'7 5')+[-r,-1,1,r].map(x=>physu3_c(a.X(x),a.Y(-3),4,physu3_RED)).join('')+physu3_t(a.X(0),a.Y(1.6),'hill: unstable',{halo:true})+physu3_t(a.X(-Math.SQRT2),a.Y(-4)+15,'stable',{c:physu3_GRN,halo:true})+physu3_t(a.X(Math.SQRT2),a.Y(-4)+15,'stable',{c:physu3_GRN,halo:true})+physu3_t(a.X(0),a.Y(-3)-6,'E = −3 J',{c:physu3_OR,halo:true}))}
+/* cubic */
+{const a=physu3_axes(210,-1.2,3.2,-2,6.5,[[-1,'−1'],[0,'0'],[1,'1'],[2,'2'],[3,'3']],[[2,'2'],[4,'4'],[6,'6']],'x (m)','U (J)'),f=x=>3*x*x-x**3;
+ S('physu3_cubic',a.s+a.curve(f,-1.1,3.15)+physu3_ln(52,a.Y(2),340,a.Y(2),physu3_OR,2,'7 5')+[1-Math.sqrt(3),1,1+Math.sqrt(3)].map(x=>physu3_c(a.X(x),a.Y(2),4.5,physu3_RED)).join('')+physu3_t(a.X(2),a.Y(4)-8,'hill (2, 4)')+physu3_t(a.X(0),a.Y(0)-10,'valley',{c:physu3_GRN,halo:true})+physu3_t(a.X(1.7),a.Y(2)+16,'E = 2 J',{c:physu3_OR,halo:true}))}
+/* bow */
+S('physu3_bow',bg(180,'#fff6d9')+stroke('M150 18Q232 90 150 162','#8a5a2b',8)+stroke('M150 18L72 90L150 162',INK,2)+stroke('M150 18L150 162','#9aa3b2',1.5,'stroke-dasharray="5 5"')+physu3_ln(72,90,262,90,'#5b6576',3)+`<path d="M262 82l22 8-22 8z" fill="#5b6576"/>`+arrow(150,146,76,146,physu3_RED,2.5)+physu3_t(112,164,'draw x',{c:physu3_RED})+arrow(70,90,34,90,physu3_BLUE,3.5)+physu3_t(42,76,'pull F',{c:physu3_BLUE})+physu3_t(246,40,'yew bow',{a:'start'}));
+{const a=physu3_axes(200,0,.5,0,220,[[0,'0'],[.1,'0.1'],[.2,'0.2'],[.3,'0.3'],[.4,'0.4'],[.5,'0.5']],[[50,'50'],[100,'100'],[150,'150'],[200,'200']],'draw x (m)','F (N)'),pts=[[0,0],[.1,50],[.2,95],[.3,135],[.4,170],[.5,200]],d=pts.map(([x,y],i)=>(i?'L':'M')+a.X(x)+' '+a.Y(y)).join('');
+ S('physu3_bowg',a.s+`<path d="${d}L${a.X(.5)} ${a.Y(0)}Z" fill="#ffe48a"/>`+stroke(d,physu3_BLUE,3)+physu3_ln(a.X(0),a.Y(0),a.X(.5),a.Y(200),'#9aa3b2',2,'6 4')+pts.map(([x,y])=>physu3_c(a.X(x),a.Y(y),4,physu3_RED)).join('')+physu3_t(a.X(.34),a.Y(35),'55 J',{s:15}))}
+/* flow */
+S('physu3_flow',bg(210)+[['Force given, want work: ∫ F dx','#e3f6f4'],['Want speed: W_net = ΔK','#e8f1fd'],['No friction: K₁ + U₁ = K₂ + U₂','#f0ebff'],['Given U, want force: F = −dU/dx','#fff6d9']].map(([s,c],i)=>physu3_box(30,8+i*51,300,36,c,10)+physu3_t(180,31+i*51,s.replace('W_net','net work'),{s:13})).join(''));
+S('physu3_boss',bg(140,'#3a1d2b')+physu3_coil(120,300,80,12,30).replace('#5b6576','#ef5f6b')+physu3_c(214,66,30,'#7a5cd6')+physu3_c(204,60,7)+physu3_c(224,60,7)+physu3_c(204,61,2.5,INK)+physu3_c(224,61,2.5,INK)+stroke('M200 80l7-6 7 6 7-6 7 6','#fff',2.5)+toonAt('j','point',28,36,1)+physu3_t(322,30,'ENERGY',{c:'#ffe48a',s:15})+physu3_t(322,48,'HOG',{c:'#ffe48a',s:15}));
+S('physu3_clear',toonAt('j','cheer',84,14,1.3)+toonAt('d','happy',176,14,1.3)+`<g fill="#ffc93c" stroke="${INK}" stroke-width="1.2">${[[40,30,1],[320,40,1.2],[300,100,.8],[40,95,.9],[180,14,.7]].map(([x,y,s])=>`<path transform="translate(${x} ${y}) scale(${s})" d="M0-12l3.5 7.5 8 1-6 5.5 1.5 8-7-4-7 4 1.5-8-6-5.5 8-1z"/>`).join('')}</g>`);
+S('physu3_mile',bg(110)+physu3_ln(40,46,320,46,'#9aa3b2',5)+[['Motion','U1–U2','#bfe8e4'],['Energy','U3 ✓','#ffe48a'],['Rotation','U4–U6','#fff'],['Oscillations','U7, orbits U8','#fff']].map(([a,b,c],i)=>physu3_c(48+i*88,46,17,c,INK,2.5)+physu3_t(48+i*88,50,i+1)+physu3_t(48+i*88,82,a,{s:11})+physu3_t(48+i*88,98,b,{s:11,w:600})).join(''));
+
+/* energy diagram simulator */
+{const draw=()=>{const E=+physu3_e.value,x=+physu3_x.value,U=physu3_U(x),K=E-U,ok=K>-0.005,a=physu3_wellAxes(270);
+  let g=a.s;
+  /* allowed stretches of x, shaded */
+  let st=null;for(let i=0;i<=480;i++){const s=-2.4+i*.01,al=i<480&&physu3_U(s)<=E+0.005;if(al&&st===null)st=s;if(!al&&st!==null){g+=`<rect x="${a.X(st)}" y="${a.Y(-5)-8}" width="${Math.max(3,a.X(s-.01)-a.X(st))}" height="8" fill="${physu3_GRN}"/>`;st=null}}
+  g+=a.curve(physu3_U)+physu3_ln(52,a.Y(E),340,a.Y(E),physu3_OR,2.5,'7 5')+physu3_t(196,a.Y(E)-6,`E = ${E.toFixed(1).replace('-','−')} J`,{c:physu3_OR,halo:true});
+  const px=a.X(x),py=a.Y(U);
+  if(ok&&K>.01)g+=physu3_ln(px,py,px,a.Y(E),physu3_GRN,4);
+  const F=8*x-4*x**3;
+  if(ok&&Math.abs(F)>.3){const L=Math.sign(F)*Math.min(60,8+Math.abs(F)*3);g+=arrow(px,py-14,px+L,py-14,physu3_RED,3)}
+  g+=physu3_c(px,py,8,ok?'#ffc93c':'#fff',ok?INK:physu3_RED,2.5)+(ok?'':physu3_t(196,26,'not allowed here: U is above E',{c:physu3_RED,halo:true}))+physu3_t(346,H0,'green bar: where it can be',{a:'end',c:physu3_GRN,s:10});
+  S('physu3_sim',g);
+  const m=v=>(Math.abs(v)<.005?0:v).toFixed(2).replace('-','−');
+  physu3_ev.textContent=m(E);physu3_xv.textContent=m(x);physu3_u.textContent=m(U);physu3_k.textContent=ok?m(Math.max(0,K)):'—';physu3_s.textContent=ok?Math.sqrt(Math.max(0,K)).toFixed(2):'—';physu3_f.textContent=m(F);
+  physu3_msg.textContent=E<=-3.995?'E is at the valley floor: the particle can only sit still at x = ±1.41 m.':E<-0.005?'E is below the hilltop: the particle is trapped in one of two separate valleys.':E<0.05?'E equals the hilltop: it can just creep up to x = 0.':'E is above the hill: the particle swings across both valleys. Speed K = ½mv² with m = 2.0 kg, so v = √K.'};
+ var H0=14;physu3_e.oninput=physu3_x.oninput=draw;draw()}
+</script>
+</body>
+</html>

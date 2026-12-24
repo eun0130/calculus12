@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Physics U1: Motion with calculus</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=STIX+Two+Text:ital,wght@0,500;1,500&family=Bangers&display=swap">
+<link rel="stylesheet" href="book.css">
+<style>
+/* this chapter only (shared look: book.css) */
+.ex h4 .m,.ex h4 .m span{color:inherit;font-weight:inherit;margin:0}
+.parts .part>span{flex:1 1 100%}
+.physu1p{font-size:15px}
+.physu1go{display:block;margin-top:6px;font-size:13px;font-weight:700;color:var(--teal2)}
+</style>
+</head>
+<body>
+<div id="book">
+
+<!-- 1 -->
+<section class="pg" data-t="Cover">
+ <div class="cm cover">
+  <span class="six">U1</span>
+  <span class="ep">PHYSICS · UNIVERSITY YEAR 1</span>
+  <h1>Motion with<br>calculus</h1>
+  <p style="color:#1d2433;font-weight:700">Velocity is a derivative, distance an integral</p>
+  <svg class="fig" viewBox="0 0 360 190" id="cover"></svg>
+ </div>
+ <div class="quote">A speedometer says 50 km/h right now. But “right now” lasts zero seconds, and you go zero metres in it. So what is the 50?<small>You will answer this on page 5.</small></div>
+ <div class="cast">
+  <div><svg viewBox="0 0 80 80" data-who="j" data-mood="happy"></svg><span><b>Jun</b><br>Finished Physics 12. Has a drawer full of formulas. Starting university.</span></div>
+  <div><svg viewBox="0 0 80 80" data-who="d" data-mood="point"></svg><span><b>Professor Delta</b><br>A cat shaped like Δ, the sign for “change”.</span></div>
+ </div>
+ <div class="mapc">
+  <div><b>?</b>Get ready<em style="margin-left:auto;color:var(--dim);font-style:normal">p. 2</em></div>
+  <div><b>01</b>v = dx/dt and a = dv/dt<em style="margin-left:auto;color:var(--dim);font-style:normal">p. 3</em></div>
+  <div><b>02</b>Motion from a graph of a(t)<em style="margin-left:auto;color:var(--dim);font-style:normal">p. 8</em></div>
+  <div><b>03</b>Projectiles in 2D<em style="margin-left:auto;color:var(--dim);font-style:normal">p. 13</em></div>
+  <div><b style="color:var(--teal)">✎</b>Together<em style="margin-left:auto;color:var(--dim);font-style:normal">p. 18</em></div>
+  <div><b style="color:var(--coral)">✦</b>Explore: feeling an earthquake<em style="margin-left:auto;color:var(--dim);font-style:normal">p. 19</em></div>
+  <div><b style="color:var(--blue)">⚙</b>Tech tool: the launcher<em style="margin-left:auto;color:var(--dim);font-style:normal">p. 20</em></div>
+  <div><b style="color:var(--violet)">✔</b>Review and boss battle<em style="margin-left:auto;color:var(--dim);font-style:normal">p. 21</em></div>
+  <div><b style="color:var(--violet)">⚑</b>Milestone check<em style="margin-left:auto;color:var(--dim);font-style:normal">p. 24</em></div>
+ </div>
+ <div class="hint">Swipe left or tap Next to turn the page →</div>
+</section>
+
+<!-- 2 -->
+<section class="pg" data-t="Get ready">
+ <div class="cm"><span class="nar">Warm-up</span>
+  <div class="say j" data-mood="think"><div>University. Do I have to forget Physics 12?</div></div>
+  <div class="say d" data-mood="happy"><div>No. You will see <b>where it came from</b>. Six checks first. Think, then tap.</div></div></div>
+ <div class="ready"><div class="from">Physics F3 · Motion in a line</div>
+  <h4>1 &nbsp;A SeaBus goes 900 m in 150 s. Average speed?</h4>
+  <div class="part"><button class="reveal" data-a="#\frac{900}{150} = 6.0# m/s.">Show answer</button></div>
+  <a class="physu1go" href="physf3.html">Rusty? Physics F3 ›</a></div>
+ <div class="ready"><div class="from">Physics F4 · Equations of motion</div>
+  <h4>2 &nbsp;From rest, <m>a = 2.0</m> m/s² for 3.0 s. How far?</h4>
+  <div class="part"><button class="reveal" data-a="#d = \frac{1}{2}at^2 = \frac{1}{2} × 2.0 × 9.0 = 9.0# m.">Show answer</button></div>
+  <a class="physu1go" href="physf4.html">Rusty? Physics F4 ›</a></div>
+ <div class="ready"><div class="from">Maths Chapter 5 · The power rule</div>
+  <h4>3 &nbsp;Differentiate <m>f(t) = 5t^3 − 2t + 7</m>.</h4>
+  <div class="part"><button class="reveal" data-a="#f′(t) = 15t^2 − 2#. The constant 7 disappears.">Show answer</button></div>
+  <a class="physu1go" href="w5.html">Rusty? Maths chapter 5 ›</a></div>
+ <div class="ready"><div class="from">Maths Chapter 10 · Integrals</div>
+  <h4>4 &nbsp;Find <m>∫6t dt</m>.</h4>
+  <div class="part"><button class="reveal" data-a="#3t^2 + C#. Check by differentiating: you get 6t back.">Show answer</button></div>
+  <a class="physu1go" href="w10.html">Rusty? Maths chapter 10 ›</a></div>
+ <div class="ready"><div class="from">Maths Chapter 10 · Integrals</div>
+  <h4>5 &nbsp;Find <m>∫_0^2 3t^2 dt</m>.</h4>
+  <div class="part"><button class="reveal" data-a="#t^3# from 0 to 2: #8 − 0 = 8#.">Show answer</button></div></div>
+ <div class="ready"><div class="from">Physics F2 · Vectors</div>
+  <h4>6 &nbsp;A velocity is 10 m/s at 30° above level. Its two parts?</h4>
+  <div class="part"><button class="reveal" data-a="Level: #10 cos 30° = 8.7# m/s. Up: #10 sin 30° = 5.0# m/s.">Show answer</button></div>
+  <a class="physu1go" href="physf2.html">Rusty? Physics F2 ›</a></div>
+</section>
+
+<!-- 3 -->
+<section class="pg" data-ep="1" data-t="01 The speedometer riddle">
+ <div class="strip"><div class="n">01</div><div><small>Episode 1 <span class="stars" data-ep="1"></span></small><h1>v = dx/dt and a = dv/dt</h1></div></div>
+ <div class="goal"><b>Learning<br>goal</b><div>Get velocity and acceleration at one instant from a position function.</div></div>
+ <p class="lead">Real motion keeps changing: a train leaving a station, a car in traffic. Physics F4 formulas only work when <m>a</m> is constant. Calculus works always.</p>
+ <div class="cm">
+  <span class="nar">SkyTrain, leaving Metrotown</span>
+  <svg class="fig" viewBox="0 0 360 150" id="train"></svg>
+  <div class="say j" data-mood="happy"><div>My phone logged our position: <m>x = 0.50t^2</m> metres. At 4 s we are at 8 m. So speed is 8 ÷ 4 = 2 m/s.</div></div>
+  <div class="say d shout" data-mood="wow"><div><span class="sfx s">Hold on!</span> That is the <b>average</b> since the start. You were standing still at the start, and faster at 4 s.</div></div>
+  <div class="say j" data-mood="confused"><div>Then how fast are we exactly at 4 s?</div></div>
+ </div>
+ <div class="think"><div class="tag">Think first</div>
+  <svg class="fig" viewBox="0 0 360 200" id="xt"></svg>
+  <div class="cap">Position of the train, <m>x = 0.50t^2</m> (made-up model).</div>
+  <div class="q"><b>1</b><div>Where is the curve steeper, at 1 s or at 5 s? What does steeper mean? <button class="reveal" data-a="At 5 s. More metres gained each second: the train is faster.">Answer</button></div></div>
+  <div class="q"><b>2</b><div>Average velocity from 4 s to 6 s? <button class="reveal" data-a="#\frac{18 − 8}{6 − 4} = 5.0# m/s. It is the slope of the red dashed line.">Answer</button></div></div>
+ </div>
+</section>
+
+<!-- 4 -->
+<section class="pg" data-ep="1" data-t="01 The definitions">
+ <div class="cm"><div class="say d" data-mood="point"><div>Take a tiny time <m>Δt</m>. Measure the tiny change in position <m>Δx</m>. Divide. Then make <m>Δt</m> smaller and smaller.</div></div></div>
+ <div class="board"><h4>Velocity and acceleration</h4>
+  <span class="m eq">v(t) = \lim_{Δt->0} \frac{Δx}{Δt} = \frac{dx}{dt}</span>
+  <span class="m eq">a(t) = \frac{dv}{dt} = \frac{d^2x}{dt^2}</span>
+  <small><br><b>Position</b> <m>x</m>: where you are, in m, measured from a chosen zero. <b>Velocity</b> <m>v</m>: rate of change of position, in m/s; its sign gives the direction. <b>Speed</b> is <m>|v|</m>. <b>Acceleration</b> <m>a</m>: rate of change of velocity, in m/s².</small></div>
+ <p class="physu1p"><m>\frac{dx}{dt}</m> is read “dee x dee t”. It is the <b>derivative</b> from <a href="w4.html">maths chapter 4</a>: the slope of the tangent line. So <b>velocity is the slope of the x–t graph</b>, and <b>acceleration is the slope of the v–t graph</b>.</p>
+ <svg class="fig" viewBox="0 0 360 120" id="chain"></svg>
+ <div class="tbl-wrap"><table class="tbl"><tr><th>you have</th><th>power rule</th><th>units</th></tr>
+  <tr><td><m>x = ct^n</m></td><td><m>v = nct^{n−1}</m></td><td>m/s</td></tr>
+  <tr><td><m>x = 0.50t^2</m></td><td><m>v = 1.0t</m></td><td>m/s</td></tr>
+  <tr><td><m>v = 1.0t</m></td><td><m>a = 1.0</m></td><td>m/s²</td></tr></table></div>
+ <div class="side tip"><b>Signs</b><span>If <m>v</m> and <m>a</m> have the <b>same</b> sign, the object speeds up. <b>Opposite</b> signs: it slows down. A negative <m>a</m> alone does not mean “slowing”.</span></div>
+</section>
+
+<!-- 5 -->
+<section class="pg" data-ep="1" data-t="01 Why the limit works">
+ <h2 class="sec">How we know: shrink the time</h2>
+ <p class="physu1p">The train has <m>x = 0.50t^2</m>, so <m>x(4) = 8.00</m> m. Time a shorter and shorter piece that starts at 4 s.</p>
+ <table class="tbl"><tr><th>Δt (s)</th><th>x(4 + Δt) (m)</th><th>Δx ÷ Δt (m/s)</th></tr>
+  <tr><td>1</td><td>12.5</td><td>4.5</td></tr><tr><td>0.1</td><td>8.405</td><td>4.05</td></tr><tr><td>0.01</td><td>8.04005</td><td>4.005</td></tr></table>
+ <svg class="fig" viewBox="0 0 360 210" id="secant"></svg>
+ <div class="cap">Secant lines from 4 s swing toward the tangent line (slope 4.0).</div>
+ <div class="proof"><h4>Proof for every Δt</h4><ol>
+  <li><m>\frac{Δx}{Δt} = \frac{0.50(4 + Δt)^2 − 8}{Δt}</m></li>
+  <li><m>= \frac{4Δt + 0.50Δt^2}{Δt} = 4 + 0.50Δt</m></li>
+  <li>As <m>Δt -> 0</m>, this goes to <b>4.0 m/s</b>.</li></ol><div class="qed">∎</div></div>
+ <div class="cm"><div class="say j" data-mood="wow"><div>So the speedometer's number is the value the averages <b>close in on</b>!</div></div>
+  <div class="say d" data-mood="happy"><div>Yes. No zero ÷ zero needed. That is the riddle on the cover, solved.</div></div></div>
+</section>
+
+<!-- 6 -->
+<section class="pg" data-ep="1" data-t="01 Worked examples">
+ <div class="ex"><h4><span>Example 1</span>A cyclist: <m>x = 2.0 + 3.0t + 0.50t^2</m> (metres, seconds). Find <m>x</m>, <m>v</m>, <m>a</m> at 4.0 s.</h4><div class="sol"><b>Solution</b>
+  <m>x(4) = 2.0 + 12 + 8.0 = 22</m> m<span class="why">Just put t = 4 in.</span>
+  <m>v = \frac{dx}{dt} = 3.0 + 1.0t</m>, so <m>v(4) = 7.0</m> m/s<span class="why">Differentiate first, then put t in.</span>
+  <m>a = \frac{dv}{dt} = 1.0</m> m/s²<span class="why">Constant here.</span>
+  <div class="ans">22 m, 7.0 m/s, 1.0 m/s²</div></div></div>
+ <div class="ex"><h4><span>Example 2</span>A robot on a rail: <m>x = t^3 − 6t^2 + 9t</m>. When is it at rest? How far does it travel from 0 to 4 s?</h4><div class="sol"><b>Solution</b>
+  <m>v = 3t^2 − 12t + 9 = 3(t − 1)(t − 3)</m><span class="why">At rest means v = 0.</span>
+  <m>t = 1</m> s and <m>t = 3</m> s<span class="why">Here it turns around.</span>
+  <m>x</m>: 0 → 4 → 0 → 4 m at <m>t</m> = 0, 1, 3, 4<span class="why">Positions at start, turns, end.</span>
+  distance <m>= 4 + 4 + 4 = 12</m> m, displacement <m>= 4</m> m<span class="why">Distance counts every metre. Displacement is end minus start.</span>
+  <div class="ans">rest at 1 s and 3 s; 12 m travelled</div></div></div>
+ <svg class="fig" viewBox="0 0 360 170" id="ex2x"></svg>
+ <svg class="fig" viewBox="0 0 360 170" id="ex2v"></svg>
+ <div class="cap">Robot: position (top), velocity (bottom). Flat spots above are zeros below.</div>
+ <div class="ex"><h4><span>Example 3</span>Same robot. Is it speeding up at 1.5 s? At 2.5 s?</h4><div class="sol"><b>Solution</b>
+  <m>a = \frac{dv}{dt} = 6t − 12</m><span class="why">Differentiate v.</span>
+  1.5 s: <m>v = −2.25</m> m/s, <m>a = −3.0</m> m/s²<span class="why">Same sign: speeding up.</span>
+  2.5 s: <m>v = −2.25</m> m/s, <m>a = +3.0</m> m/s²<span class="why">Opposite signs: slowing down.</span></div></div>
+</section>
+
+<!-- 7 -->
+<section class="pg" data-ep="1" data-t="01 Practice and mistakes">
+ <div class="prob"><div class="goalmini">You can differentiate motion.</div><h4>Problem set 1</h4>
+  <div class="parts">
+   <div class="part">(1) <m>x = 4.0t^2 − 2.0t</m>. Find <m>v</m> at 3.0 s. <button class="reveal" data-a="#v = 8.0t − 2.0#, so #v(3) = 22# m/s.">Answer</button></div>
+   <div class="part">(2) Same motion. Find <m>a</m>. <button class="reveal" data-a="#a = \frac{dv}{dt} = 8.0# m/s² at every time.">Answer</button></div>
+   <div class="part">(3) <m>x = 5.0 + 12t − 2.0t^2</m>. When and where does it stop? <button class="reveal" data-a="#v = 12 − 4.0t = 0# at #t = 3.0# s. #x(3) = 5 + 36 − 18 = 23# m.">Answer</button></div>
+   <div class="part">(4) A float on waves: <m>y = 0.30 sin 2t</m> (m). Velocity at <m>t = 0</m>? (The derivative of <m>sin 2t</m> is <m>2 cos 2t</m>.) <button class="reveal" data-a="#v = 0.60 cos 2t#, so #v(0) = 0.60# m/s.">Answer</button></div>
+   <div class="part">(5) At some instant <m>v = −5</m> m/s and <m>a = −2</m> m/s². Speeding up or slowing? <button class="reveal" data-a="Speeding up: same sign. It moves in the negative direction, faster and faster.">Answer</button></div>
+  </div></div>
+ <div class="cm"><span class="nar">Jun's homework</span>
+  <div class="say j" data-mood="proud"><div>“<m>x = 0.50t^2</m>, so at 4 s: <m>v = \frac{x}{t} = \frac{8}{4} = 2</m> m/s.”</div></div>
+  <div class="say d" data-mood="point"><div>Check against the slope: <m>v = 1.0t = 4</m> m/s. You got half, because you averaged from rest.</div></div>
+  <div class="say j" data-mood="confused"><div>Old habit: distance over time.</div></div></div>
+ <div class="warn"><h4>Common mistake</h4>
+  <p class="no"><m>v = \frac{x}{t}</m></p>
+  <p class="yes"><m>v = \frac{dx}{dt}</m>. The first one only works for constant velocity starting at <m>x = 0</m>.</p></div>
+ <div class="further"><div class="tag">Think further</div><p class="physu1p">The derivative of acceleration is called <b>jerk</b>, <m>j = \frac{da}{dt}</m>. Trains start gently to keep it small.</p>
+  <div class="part"><button class="reveal" data-a="#a = 0.30t# gives #j = 0.30# m/s³. A sudden jump in a would be a very large jerk: standing riders stumble.">If a = 0.30t, what is the jerk, and why care?</button></div></div>
+</section>
+
+<!-- 8 -->
+<section class="pg" data-ep="2" data-t="02 The train with no driver">
+ <div class="strip"><div class="n">02</div><div><small>Episode 2 <span class="stars" data-ep="2"></span></small><h1>Motion from a graph of a(t)</h1></div></div>
+ <div class="goal"><b>Learning<br>goal</b><div>Go backwards: from acceleration to velocity to position.</div></div>
+ <p class="lead">Phones, rockets and cars measure <b>acceleration</b>, not position. To find where you are, you must undo the derivative. That is the <b>integral</b>.</p>
+ <div class="cm"><span class="nar">Expo Line, front window seat</span>
+  <div class="say j" data-mood="wow"><div>No driver! How does the computer know when to brake for the next station?</div></div>
+  <div class="say d" data-mood="happy"><div>One way to check: add up its acceleration. Look at this trip (made-up numbers).</div></div></div>
+ <div class="think"><div class="tag">Think first</div>
+  <svg class="fig" viewBox="0 0 360 180" id="at"></svg>
+  <div class="cap">Acceleration of the train. It starts from rest.</div>
+  <div class="q"><b>1</b><div>From 10 s to 30 s, <m>a = 0</m>. Is the train stopped? <button class="reveal" data-a="No. Zero acceleration means the velocity does not change. It cruises.">Answer</button></div></div>
+  <div class="q"><b>2</b><div>It gains 1.0 m/s every second for 10 s. Speed at 10 s? <button class="reveal" data-a="#1.0 × 10 = 10# m/s. That is the area of the first rectangle.">Answer</button></div></div>
+ </div>
+</section>
+
+<!-- 9 -->
+<section class="pg" data-ep="2" data-t="02 The area laws">
+ <div class="board"><h4>From a(t) back to motion</h4>
+  <span class="m eq">v(t) = v_0 + ∫_0^t a dt</span>
+  <span class="m eq">x(t) = x_0 + ∫_0^t v dt</span>
+  <small><br><m>v_0</m>, <m>x_0</m>: velocity and position at <m>t = 0</m>. The area under <m>a</m>–<m>t</m> is the <b>change</b> in velocity. The area under <m>v</m>–<m>t</m> is the <b>change</b> in position (displacement). Area below the axis counts as negative.</small></div>
+ <svg class="fig" viewBox="0 0 360 170" id="vt"></svg>
+ <svg class="fig" viewBox="0 0 360 170" id="xtr"></svg>
+ <div class="cap">The same trip: velocity (top) and position (bottom).</div>
+ <div class="side"><b>Note</b><span>The integral alone cannot know where you started. That is the “+ C” of <a href="w10.html">maths chapter 10</a>: physics calls it <m>v_0</m> or <m>x_0</m>.</span></div>
+ <div class="see"><b>See</b><div class="physu1p">Down the chain: <b>slope</b> (x → v → a). Up the chain: <b>area</b> (a → v → x).</div></div>
+</section>
+
+<!-- 10 -->
+<section class="pg" data-ep="2" data-t="02 Why area gives velocity">
+ <h2 class="sec">Why it is true: thin strips</h2>
+ <p class="physu1p">In a short time <m>Δt</m>, <m>a</m> hardly changes, so <m>Δv ≈ a Δt</m>: the area of one thin strip. Add all the strips. Thinner strips, better answer. The limit is the integral.</p>
+ <svg class="fig" viewBox="0 0 360 180" id="strips"></svg>
+ <div class="cap">A drone with <m>a = 0.60t</m> m/s². Five strips, left heights.</div>
+ <table class="tbl"><tr><th>strips</th><th>Δt (s)</th><th>Δv (m/s)</th></tr>
+  <tr><td>5</td><td>1.0</td><td>6.0</td></tr><tr><td>10</td><td>0.50</td><td>6.75</td></tr><tr><td>100</td><td>0.050</td><td>7.425</td></tr><tr><td>integral</td><td>→ 0</td><td>7.5</td></tr></table>
+ <p class="physu1p"><m>∫_0^5 0.60t dt = 0.30 × 25 = 7.5</m> m/s. This is the Fundamental Theorem (<a href="w10.html">maths chapter 10</a>).</p>
+ <div class="proof"><h4>Where Physics 12 formulas come from</h4><ol>
+  <li>Let <m>a</m> be constant. <m>v = v_0 + ∫a dt = v_0 + at</m></li>
+  <li><m>x = x_0 + ∫(v_0 + at) dt</m></li>
+  <li><m>x = x_0 + v_0t + \frac{1}{2}at^2</m></li></ol><div class="qed">∎</div></div>
+ <div class="cm"><div class="say j" data-mood="wow"><div>The ½ I memorised in <a href="physf4.html">Physics F4</a> is just the power rule backwards!</div></div></div>
+</section>
+
+<!-- 11 -->
+<section class="pg" data-ep="2" data-t="02 Worked examples">
+ <div class="ex"><h4><span>Example 4</span>The train trip on page 8. How far apart are the two stations?</h4><div class="sol"><b>Solution</b>
+  0–10 s: <m>v</m> rises 0 → 10 m/s; area <m>= \frac{1}{2}(10)(10) = 50</m> m<span class="why">Triangle under v–t.</span>
+  10–30 s: <m>10 × 20 = 200</m> m<span class="why">Rectangle.</span>
+  30–38 s: <m>a = −1.25</m>, so <m>Δv = −1.25 × 8 = −10</m> m/s: it stops<span class="why">Area under a–t, below the axis.</span>
+  area <m>= \frac{1}{2}(8)(10) = 40</m> m<span class="why">Last triangle.</span>
+  <div class="ans">50 + 200 + 40 = 290 m</div></div></div>
+ <div class="ex"><h4><span>Example 5</span>A cart starts at rest at <m>x = 0</m> with <m>a = 6.0 − 2.0t</m>. Find its top speed and where that happens.</h4><div class="sol"><b>Solution</b>
+  <m>v = ∫(6 − 2t) dt = 6t − t^2 + C</m>, and <m>C = v_0 = 0</m><span class="why">Integrate, then fix C.</span>
+  <m>x = ∫v dt = 3t^2 − \frac{t^3}{3}</m><span class="why">x0 = 0.</span>
+  <m>v</m> is largest when <m>a = 0</m>: <m>t = 3.0</m> s<span class="why">Slope of v is zero.</span>
+  <m>v(3) = 18 − 9 = 9.0</m> m/s, <m>x(3) = 27 − 9 = 18</m> m
+  <div class="ans">9.0 m/s at x = 18 m</div></div></div>
+ <div class="ex"><h4><span>Example 6</span>A boat at 12 m/s brakes harder and harder: <m>a = −1.5t</m>. How far until it stops?</h4><div class="sol"><b>Solution</b>
+  <m>v = 12 − 0.75t^2</m><span class="why">v0 = 12.</span>
+  <m>v = 0</m> gives <m>t^2 = 16</m>, <m>t = 4.0</m> s<span class="why">Find the stopping time first.</span>
+  <m>Δx = ∫_0^4 (12 − 0.75t^2) dt = 48 − 16 = 32</m> m
+  <div class="ans">32 m</div></div></div>
+</section>
+
+<!-- 12 -->
+<section class="pg" data-ep="2" data-t="02 Practice and mistakes">
+ <div class="prob"><div class="goalmini">You can integrate motion.</div><h4>Problem set 2</h4>
+  <div class="parts">
+   <div class="part">(1) <m>a = 4.0</m>, <m>v_0 = 3.0</m> m/s. Find <m>v</m> and the displacement after 5.0 s. <button class="reveal" data-a="#v = 3.0 + 20 = 23# m/s. #Δx = 15 + 50 = 65# m.">Answer</button></div>
+   <div class="part">(2) <m>a = 2.0t</m>, <m>v_0 = 1.0</m> m/s. Find <m>v</m> at 3.0 s. <button class="reveal" data-a="#v = 1.0 + t^2 = 10# m/s.">Answer</button></div>
+   <div class="part">(3) Same motion, <m>x_0 = 0</m>. Find <m>x</m> at 3.0 s. <button class="reveal" data-a="#x = t + \frac{t^3}{3} = 3.0 + 9.0 = 12# m.">Answer</button></div>
+   <div class="part">(4) An <m>a</m>–<m>t</m> graph rises in a straight line from 0 to 4.0 m/s² over 6.0 s. Change in velocity? <button class="reveal" data-a="Triangle area: #\frac{1}{2} × 6.0 × 4.0 = 12# m/s.">Answer</button></div>
+   <div class="part">(5) <m>a = 3.0 − 0.50t</m> from rest. When is <m>v</m> back to zero? <button class="reveal" data-a="#v = 3.0t − 0.25t^2 = 0# at #t = 12# s (not counting the start).">Answer</button></div>
+  </div></div>
+ <div class="cm"><span class="nar">Jun's homework, the cart of Example 5</span>
+  <div class="say j" data-mood="proud"><div>“<m>x = \frac{1}{2}at^2</m>. At 3 s, <m>a = 6 − 6 = 0</m>, so <m>x = 0</m> m.”</div></div>
+  <div class="say d shout" data-mood="wow"><div><span class="sfx s">Zero?!</span> It has been speeding up for 3 whole seconds. It is 18 m away.</div></div>
+  <div class="say j" data-mood="confused"><div>But the formula is on my formula sheet…</div></div></div>
+ <div class="warn"><h4>Common mistake</h4>
+  <p class="no">Using <m>\frac{1}{2}at^2</m> when <m>a</m> changes with time.</p>
+  <p class="yes">Constant <m>a</m> only. Otherwise integrate twice.</p></div>
+ <div class="further"><div class="tag">Think further</div><p class="physu1p">Displacement is <m>∫v dt</m>. <b>Distance</b> is <m>∫|v| dt</m>: split at every time where <m>v = 0</m>.</p>
+  <div class="part"><button class="reveal" data-a="#v = 0# at #t = 2#. From 0 to 2: #+4# m. From 2 to 3: #−1# m. Distance 5 m, displacement 3 m.">v = 4 − 2t from 0 to 3 s: distance?</button></div></div>
+</section>
+
+<!-- 13 -->
+<section class="pg" data-ep="3" data-t="03 The leaping salmon">
+ <div class="strip"><div class="n">03</div><div><small>Episode 3 <span class="stars" data-ep="3"></span></small><h1>Projectiles in 2D</h1></div></div>
+ <div class="goal"><b>Learning<br>goal</b><div>Build the whole path of a flying object from <m>a = −g</m> and two integrals.</div></div>
+ <p class="lead">A <b>projectile</b> is anything flying with only gravity acting (we ignore air): a ball, a jumping salmon, a skier in the air.</p>
+ <div class="cm"><span class="nar">Stamp River, Vancouver Island, fall</span>
+  <svg class="fig" viewBox="0 0 360 180" id="salmon"></svg>
+  <div class="say j" data-mood="wow"><div>That salmon goes up, over and down all at once. Which formula is that?</div></div>
+  <div class="say d" data-mood="point"><div>Two easy motions, running at the same time. One sideways, one up and down.</div></div></div>
+ <div class="think"><div class="tag">Think first</div>
+  <div class="q"><b>1</b><div>You drop one ball and throw another level, from the same height, at the same moment. Which lands first? <button class="reveal" data-a="They land together. Sideways speed does not change the fall. See page 15.">Answer</button></div></div>
+  <div class="q"><b>2</b><div>Once the salmon has left the water, what pushes it forward? <button class="reveal" data-a="Nothing. It keeps its sideways velocity, because there is no sideways force (no air).">Answer</button></div></div></div>
+</section>
+
+<!-- 14 -->
+<section class="pg" data-ep="3" data-t="03 Vectors and the law">
+ <p class="physu1p">In a plane, position is a <b>vector</b> with two parts: <m>r(t) = (x(t), y(t))</m>. Differentiate each part by itself:</p>
+ <div class="board"><h4>Motion in 2D</h4>
+  <span class="m eq">v = (\frac{dx}{dt}, \frac{dy}{dt}), a = (\frac{dv_x}{dt}, \frac{dv_y}{dt})</span>
+  <span class="m eq">\t{projectile: } a = (0, −g)</span>
+  <small><br><m>x</m> is level, <m>y</m> is up, <m>g = 9.8</m> m/s². Launch speed <m>v_0</m> at angle <m>θ</m> above level.</small></div>
+ <div class="proof"><h4>Integrate twice</h4><ol>
+  <li><m>v_x = v_0 cos θ</m> (integral of 0 is a constant)</li>
+  <li><m>v_y = v_0 sin θ − gt</m></li>
+  <li><m>x = (v_0 cos θ)t</m></li>
+  <li><m>y = y_0 + (v_0 sin θ)t − \frac{1}{2}gt^2</m></li></ol><div class="qed">∎</div></div>
+ <svg class="fig" viewBox="0 0 360 210" id="vec"></svg>
+ <div class="cap">Launch at 20 m/s, 30°. Level arrows stay the same. Vertical arrows shrink, then grow downward.</div>
+ <div class="see"><b>See</b><div class="physu1p"><b>Top</b> of the path: <m>v_y = 0</m>. <b>Back at launch height</b>: <m>y = y_0</m>. <b>Speed</b>: <m>\sqrt{v_x^2 + v_y^2}</m>.</div></div>
+</section>
+
+<!-- 15 -->
+<section class="pg" data-ep="3" data-t="03 How we know">
+ <h2 class="sec">How we know: the two-ball drop</h2>
+ <p class="physu1p">Release two balls together: one drops, one is fired level at 3.0 m/s. A camera takes a picture every 0.10 s.</p>
+ <svg class="fig" viewBox="0 0 360 240" id="strobe"></svg>
+ <table class="tbl"><tr><th>t (s)</th><th>0.10</th><th>0.20</th><th>0.30</th><th>0.40</th></tr>
+  <tr><td>both fell (m)</td><td>0.049</td><td>0.20</td><td>0.44</td><td>0.78</td></tr>
+  <tr><td>fired ball, sideways (m)</td><td>0.30</td><td>0.60</td><td>0.90</td><td>1.20</td></tr></table>
+ <div class="cap">Calculated model values, <m>\frac{1}{2}gt^2</m> and 3.0t.</div>
+ <p class="physu1p">The heights match at every picture. The sideways steps are equal. So the two directions do not disturb each other.</p>
+ <div class="cm"><div class="say j" data-mood="happy"><div>So one hard 2D problem is two 1D problems with the same clock.</div></div>
+  <div class="say d" data-mood="happy"><div>Time <m>t</m> is the bridge between them. Remember that.</div></div></div>
+</section>
+
+<!-- 16 -->
+<section class="pg" data-ep="3" data-t="03 Worked examples">
+ <div class="ex"><h4><span>Example 7</span>A ball is kicked on level ground at 20 m/s, 30°. Find its top height and range.</h4><div class="sol"><b>Solution</b>
+  <m>v_x = 20 cos 30° = 17.3</m>, <m>v_{y0} = 20 sin 30° = 10.0</m> m/s<span class="why">Split first.</span>
+  top: <m>10.0 − 9.8t = 0</m>, <m>t = 1.02</m> s<span class="why">Vertical velocity zero.</span>
+  <m>H = 10.0 × 1.02 − 4.9 × 1.02^2 = 5.1</m> m
+  lands at <m>t = 2.04</m> s; <m>R = 17.3 × 2.04 = 35</m> m<span class="why">Up time equals down time on level ground.</span>
+  <div class="ans">5.1 m high, 35 m far</div></div></div>
+ <div class="ex"><h4><span>Example 8</span>A snowboarder at Whistler leaves a ledge level at 12 m/s, 4.9 m above the snow (made-up). Where and how fast does she land?</h4><div class="sol"><b>Solution</b>
+  <svg class="fig" viewBox="0 0 360 160" id="ledge"></svg>
+  <m>4.9t^2 = 4.9</m>, so <m>t = 1.0</m> s<span class="why">Vertical motion gives the time.</span>
+  <m>x = 12 × 1.0 = 12</m> m<span class="why">Level motion gives the distance.</span>
+  <m>v_y = −9.8</m> m/s; speed <m>= \sqrt{12^2 + 9.8^2} = 15</m> m/s<span class="why">Add the parts as vectors.</span>
+  <div class="ans">12 m out, at 15 m/s</div></div></div>
+ <div class="ex"><h4><span>Example 9</span>A salmon leaves the water at 6.0 m/s, 70°. A ledge 1.5 m high is 1.2 m ahead (made-up). Does it clear?</h4><div class="sol"><b>Solution</b>
+  <m>v_x = 6.0 cos 70° = 2.05</m>, <m>v_{y0} = 6.0 sin 70° = 5.64</m> m/s
+  at <m>x = 1.2</m>: <m>t = \frac{1.2}{2.05} = 0.585</m> s<span class="why">Use x to find the time.</span>
+  <m>y = 5.64 × 0.585 − 4.9 × 0.585^2 = 1.62</m> m<span class="why">Then ask y.</span>
+  <div class="ans">Yes, by about 0.1 m</div></div></div>
+</section>
+
+<!-- 17 -->
+<section class="pg" data-ep="3" data-t="03 Practice and mistakes">
+ <div class="prob"><div class="goalmini">You can solve projectiles.</div><h4>Problem set 3</h4>
+  <div class="parts">
+   <div class="part">(1) A marble rolls off a 0.80 m table at 1.5 m/s. How far out does it land? <button class="reveal" data-a="#t = \sqrt{\frac{2 × 0.80}{9.8}} = 0.404# s; #x = 1.5 × 0.404 = 0.61# m.">Answer</button></div>
+   <div class="part">(2) Launch 15 m/s at 40°. Find <m>v_x</m> and <m>v_{y0}</m>. <button class="reveal" data-a="#v_x = 15 cos 40° = 11# m/s, #v_{y0} = 15 sin 40° = 9.6# m/s.">Answer</button></div>
+   <div class="part">(3) Same launch. Top height? <button class="reveal" data-a="#H = \frac{v_{y0}^2}{2g} = \frac{9.64^2}{19.6} = 4.7# m.">Answer</button></div>
+   <div class="part">(4) At the top, what are the velocity and the acceleration? <button class="reveal" data-a="Velocity: level, 11 m/s. Acceleration: 9.8 m/s², straight down.">Answer</button></div>
+   <div class="part">(5) Level ground, 10 m/s at 45°. Range? <button class="reveal" data-a="#v_x = v_{y0} = 7.07# m/s, flight #\frac{2 × 7.07}{9.8} = 1.44# s, range #7.07 × 1.44 = 10# m.">Answer</button></div>
+  </div></div>
+ <div class="cm"><span class="nar">Jun at the basketball court</span>
+  <div class="say j" data-mood="proud"><div>“At the very top the ball stops going up, so <m>a = 0</m> there.”</div></div>
+  <div class="say d" data-mood="point"><div>Look 0.10 s before and after: <m>v_y</m> goes from +0.98 to −0.98 m/s. So <m>a = \frac{−1.96}{0.20} = −9.8</m> m/s².</div></div>
+  <div class="say j" data-mood="wow"><div>The velocity is zero for an instant, but it is still <b>changing</b>.</div></div></div>
+ <div class="warn"><h4>Common mistake</h4>
+  <p class="no">“<m>v_y = 0</m>, so <m>a = 0</m>.”</p>
+  <p class="yes"><m>a</m> is the <b>slope</b> of <m>v</m>, not its value. In flight it is always <m>−g</m>.</p></div>
+ <div class="further"><div class="tag">Think further</div><p class="physu1p">On level ground, <m>R = \frac{v_0^2 sin 2θ}{g}</m>. Which <m>θ</m> throws farthest? Use a derivative.</p>
+  <div class="part"><button class="reveal" data-a="#\frac{dR}{dθ} = \frac{2v_0^2 cos 2θ}{g} = 0# gives #2θ = 90°#, so #θ = 45°#.">Show idea</button></div></div>
+</section>
+
+<!-- 18 -->
+<section class="pg" data-t="Together">
+ <div class="together"><div class="tag">Together</div>
+  <p class="physu1p">A drone moves along a line: <m>x = 2t^3 − 9t^2 + 12t</m>. Tap a tile, then its box.</p>
+  <p class="physu1p">Step 1. Velocity: <m>v =</m> <span class="blank" data-k="6t² − 18t + 12"></span></p>
+  <p class="physu1p">Step 2. Acceleration: <m>a =</m> <span class="blank" data-k="12t − 18"></span></p>
+  <p class="physu1p">Step 3. Factor <m>v = 6(t − 1)(t − 2)</m>. At rest at <m>t =</m> <span class="blank" data-k="1 s and 2 s"></span></p>
+  <p class="physu1p">Step 4. At <m>t = 1</m> the acceleration is <span class="blank" data-k="−6 m/s²"></span></p>
+  <p class="physu1p">Step 5. Integrate <m>v</m> from 0 to 1: displacement <m>=</m> <span class="blank" data-k="5 m"></span></p>
+  <div class="picks"><button>5 m</button><button>12t − 18</button><button>−6 m/s²</button><button>6t² − 18t + 12</button><button>1 s and 2 s</button></div>
+  <p class="done">Done! You went down the chain by slopes and back up by area.</p></div>
+ <svg class="fig" viewBox="0 0 360 180" id="drone"></svg>
+ <div class="cap">The drone's velocity. Green area: the 5 m of step 5.</div>
+ <div class="cm"><div class="say j" data-mood="happy"><div>And <m>x(1) = 2 − 9 + 12 = 5</m>. Both roads agree!</div></div>
+  <div class="say d" data-mood="happy"><div>Always check an integral that way when you can.</div></div></div>
+</section>
+
+<!-- 19 -->
+<section class="pg explore" data-t="Explore: feeling an earthquake">
+ <div class="strip"><div class="n">✦</div><div><small>Explore &amp; connect</small><h1>Feeling an earthquake</h1></div></div>
+ <div class="cm"><span class="nar">Off the BC coast</span>
+  <p class="physu1p">Vancouver Island sits above the Cascadia subduction zone, where the “Big One” can happen. Strong-motion sensors, like those in BC’s earthquake early-warning network, record ground <b>acceleration</b>. Computers integrate it to get ground velocity, then displacement.</p>
+  <svg class="fig" viewBox="0 0 360 300" id="quake"></svg>
+  <div class="cap">A simple made-up jolt: +2.0 m/s² for 0.50 s, then −2.0 m/s² for 0.50 s.</div>
+  <div class="say j" data-mood="think"><div>The ground speeds up, slows down, stops… and ends up 0.50 m away.</div></div></div>
+ <div class="side"><b>Phones</b><span>Your phone also has a tiny accelerometer. Integrating it is how it can guess movement for a short time.</span></div>
+ <div class="further"><div class="tag">Try it</div><p class="physu1p">A sensor is wrong by a tiny constant 0.010 m/s². How wrong is the position after 60 s?</p>
+  <div class="part"><button class="reveal" data-a="#\frac{1}{2} × 0.010 × 60^2 = 18# m. Errors grow like t²: that is why phones also use GPS.">Show idea</button></div></div>
+</section>
+
+<!-- 20 -->
+<section class="pg tool" data-t="Tech tool: the launcher">
+ <div class="strip"><div class="n">⚙</div><div><small>Tech tool</small><h1>The launcher</h1></div></div>
+ <div class="cm"><svg class="fig" viewBox="0 0 360 230" id="sim"></svg>
+  <label>Launch speed: <b id="physu1ov"></b><input type="range" id="physu1v" min="5" max="30" value="20"></label>
+  <label>Angle θ: <b id="physu1oa"></b><input type="range" id="physu1a" min="0" max="85" value="30"></label>
+  <label>Launch height: <b id="physu1oh"></b><input type="range" id="physu1h" min="0" max="20" value="0"></label>
+  <label>Time, part of the flight: <b id="physu1ot"></b><input type="range" id="physu1t" min="0" max="100" value="25"></label>
+  <div class="read"><div>x<b id="physu1rx"></b></div><div>y<b id="physu1ry"></b></div><div>v<sub>x</sub><b id="physu1rvx"></b></div><div>v<sub>y</sub><b id="physu1rvy"></b></div><div>Top height<b id="physu1rH"></b></div><div>Range<b id="physu1rR"></b></div></div></div>
+ <div class="think"><div class="tag">Try these</div>
+  <div class="q"><b>1</b><div>Height 0, speed 20. Compare 30° and 60°. <button class="reveal" data-a="Same range, 35.3 m. The 60° ball goes higher and stays up longer.">Answer</button></div></div>
+  <div class="q"><b>2</b><div>Slide time. Which readout never changes? <button class="reveal" data-a="#v_x#: there is no level force.">Answer</button></div></div>
+  <div class="q"><b>3</b><div>Height 10 m, speed 20. Is 45° still the best? <button class="reveal" data-a="No. 40° goes a bit farther (49.8 m against 49.1 m). Extra height favours a flatter throw.">Answer</button></div></div></div>
+ <div class="side"><b>Model</b><span>No air drag, <m>g = 9.8</m> m/s². The picture rescales to fit.</span></div>
+</section>
+
+<!-- 21 -->
+<section class="pg review" data-t="Review: summary">
+ <div class="strip"><div class="n">✔</div><div><small>Chapter review</small><h1>The whole chapter</h1></div></div>
+ <div class="board"><h4>One chain</h4>
+  <m>v = \frac{dx}{dt}</m>, <m>a = \frac{dv}{dt}</m><br>
+  <m>v = v_0 + ∫a dt</m>, <m>x = x_0 + ∫v dt</m></div>
+ <svg class="fig" viewBox="0 0 360 120" id="flow"></svg>
+ <div class="sum"><h4>Constant a only</h4><p class="physu1p"><span class="hl"><m>v = v_0 + at</m>, &nbsp;<m>x = x_0 + v_0t + \frac{1}{2}at^2</m></span></p></div>
+ <div class="sum"><h4>Projectiles (no air)</h4><p class="physu1p"><span class="hl"><m>x = (v_0 cos θ)t</m>, &nbsp;<m>y = y_0 + (v_0 sin θ)t − \frac{1}{2}gt^2</m></span><br><m>v_x</m> is constant; <m>v_y = v_0 sin θ − gt</m>. Time links the two.</p></div>
+ <div class="sum"><h4>Words</h4><table class="tbl"><tr><th>word</th><th>meaning</th></tr>
+  <tr><td>displacement</td><td><m>∫v dt</m></td></tr><tr><td>distance</td><td><m>∫|v| dt</m></td></tr><tr><td>speed</td><td><m>|v|</m></td></tr></table></div>
+</section>
+
+<!-- 22 -->
+<section class="pg review" data-t="Review: 1–7">
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>1 &nbsp;<m>x = 2t^3</m> (m, s). Velocity at 2 s?</h4>
+  <div class="mc">
+   <button data-w="You did #x ÷ t = 16 ÷ 2 = 8#. That is the average from 0 to 2 s. From 1.9 to 2.1 s the average is 24.0. Rule: instant velocity is dx/dt.">8 m/s</button>
+   <button data-w="That is #x(2) = 16#, a position in metres, not a velocity. The slope is #6 × 4 = 24#. Rule: differentiate before you put t in.">16 m/s</button>
+   <button data-r="#v = 6t^2 = 24# m/s.">24 m/s</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>2 &nbsp;<m>x = 7 + 4t − t^2</m>. Find <m>v</m>, <m>a</m>, and where it turns.</h4>
+  <div class="part"><button class="reveal" data-a="#v = 4 − 2t#, #a = −2# m/s². Turns when #v = 0#: #t = 2# s, #x = 11# m.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>3 &nbsp;The slope of a <m>v</m>–<m>t</m> graph is the…</h4>
+  <div class="mc">
+   <button data-w="Displacement is the area under v–t, not its slope. A flat line at 5 m/s has slope 0 but covers 50 m in 10 s. Rule: slope goes down the chain.">displacement</button>
+   <button data-r="#a = \frac{dv}{dt}#, the slope.">acceleration</button>
+   <button data-w="Position comes from area, plus a start value. A flat 5 m/s line has slope 0, yet the position keeps growing. Rule: slope of v–t is a.">position</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>4 &nbsp;<m>a = 3.0</m> m/s², <m>v_0 = 2.0</m> m/s, for 4.0 s. Final velocity and displacement?</h4>
+  <div class="part"><button class="reveal" data-a="#v = 2.0 + 12 = 14# m/s. #Δx = 8.0 + \frac{1}{2}(3.0)(16) = 32# m.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>5 &nbsp;The area under an <m>a</m>–<m>t</m> graph gives…</h4>
+  <div class="mc">
+   <button data-w="Only the change. With #v_0 = 10# and area 5, the velocity is 15, not 5 m/s. Rule: final velocity = v0 + area.">the final velocity, always</button>
+   <button data-w="Units say no: (m/s²) × s = m/s, not metres. A 2 m/s² rectangle of 3 s is 6 m/s. Rule: check the units of an area.">the distance</button>
+   <button data-r="#∫a dt = v − v_0#, the change in velocity.">the change in velocity</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>6 &nbsp;<m>a = 12t^2</m>, starting at rest at <m>x = 0</m>. Find <m>v</m> and <m>x</m> at 2.0 s.</h4>
+  <div class="part"><button class="reveal" data-a="#v = 4t^3 = 32# m/s. #x = t^4 = 16# m.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>7 &nbsp;<m>v = 4 − 2t</m> (m/s). Distance travelled from 0 to 3 s?</h4>
+  <div class="mc">
+   <button data-w="That is the displacement: #12 − 9 = 3# m. It went 4 m out, then 1 m back: 5 m walked. Rule: split where v = 0 and add sizes.">3 m</button>
+   <button data-r="#4# m forward (0 to 2 s), then #1# m back: 5 m.">5 m</button>
+   <button data-w="You used #v_0 × t = 4 × 3 = 12#. But it slows from the start and turns back at 2 s: 4 m out, 1 m back. Rule: changing v needs an integral.">12 m</button>
+  </div></div>
+</section>
+
+<!-- 23 -->
+<section class="pg review boss" data-t="Review: 8–14 boss battle">
+ <div class="strip"><div class="n">☠</div><div><small>Problems 8–14</small><h1>Boss battle!</h1></div></div>
+ <div class="hp">BOSS HP <i></i></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>8 &nbsp;<m>x = t^3</m>. At what time does the velocity equal the average velocity from 1 s to 3 s?</h4>
+  <div class="part"><button class="reveal" data-a="Average #\frac{27 − 1}{2} = 13# m/s. #3t^2 = 13#, so #t = 2.08# s, about 2.1 s.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>9 &nbsp;From one 1.0 m high table, ball A rolls off at 1 m/s and ball B at 2 m/s. Then…</h4>
+  <div class="mc">
+   <button data-w="Faster does not mean longer in the air. Both start with #v_{y0} = 0#, so both fall 1 m in 0.45 s. Rule: fall time depends only on height and vertical velocity.">B stays up longer</button>
+   <button data-r="Same fall time; B goes twice as far.">they land together, B twice as far</button>
+   <button data-w="B is not dragged down sooner: #a_y = −9.8# for both, so at 0.2 s each has fallen 0.20 m. Rule: level speed does not change the fall.">B lands first</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>10 &nbsp;A stone leaves a 20 m cliff level at 8.0 m/s. Find flight time, distance out and landing speed.</h4>
+  <div class="part"><button class="reveal" data-a="#t = \sqrt{\frac{40}{9.8}} = 2.02# s; #x = 8.0 × 2.02 = 16# m; #v_y = 19.8#, speed #\sqrt{8^2 + 19.8^2} = 21# m/s.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>11 &nbsp;<m>a = 8 − 2t</m> from rest. Largest velocity?</h4>
+  <div class="mc">
+   <button data-w="8 is the largest acceleration, at t = 0, when v is still 0. #v = 8t − t^2# peaks at t = 4. Rule: v peaks where a changes from + to −.">8 m/s</button>
+   <button data-w="You looked at #t = 8#, where #v = 64 − 64 = 0#. At t = 4, #v = 32 − 16 = 16#. Rule: set a = 0 for the peak of v.">0 m/s</button>
+   <button data-r="#a = 0# at #t = 4#: #v = 32 − 16 = 16# m/s.">16 m/s</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>12 &nbsp;A ball is kicked at 20 m/s, 45°, toward a 6.0 m wall 30 m away. By how much does it clear?</h4>
+  <div class="part"><button class="reveal" data-a="#v_x = 14.14#, #t = 2.12# s. #y = 14.14 × 2.12 − 4.9 × 2.12^2 = 7.95# m. It clears by about 2.0 m.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>13 &nbsp;Level ground, same speed. Which angle gives the same range as 20°?</h4>
+  <div class="mc">
+   <button data-w="You doubled it. #sin 80° = 0.98# but #sin 40° = 0.64#: the 40° ball goes farther. Rule: equal ranges come from angles that add to 90°.">40°</button>
+   <button data-r="#sin 2θ#: #sin 40° = sin 140°#, and #140° ÷ 2 = 70°#.">70°</button>
+   <button data-w="#sin 320°# is negative, so #160°# aims backward and down. Rule: equal ranges come from θ and 90° − θ.">160°</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Boss</span>14 &nbsp;A model rocket goes straight up: <m>a = 4.0 + 1.2t</m> for 5.0 s from rest. Then the engine stops (no air). Greatest height?</h4>
+  <div class="part"><button class="reveal" data-a="At 5 s: #v = 4t + 0.6t^2 = 35# m/s, #y = 2t^2 + 0.2t^3 = 75# m. Then #\frac{35^2}{19.6} = 62.5# m more. Total about 138 m.">Show solution</button></div></div>
+ <div class="cm clear"><span class="sfx">Chapter clear!</span>
+  <div class="say j" data-mood="proud"><div>Slopes going down, areas going up. My formula drawer just became one page.</div></div></div>
+</section>
+
+<!-- 24 -->
+<section class="pg" data-t="Milestone check">
+ <h2 class="sec">Milestone check</h2>
+ <div class="cm"><svg class="fig" viewBox="0 0 360 130" id="mile"></svg>
+  <div class="say d" data-mood="point"><div>Milestone 3 is first-year mechanics. Its first goal: use calculus in motion and work problems. This chapter is the motion part. Can you do these without looking back?</div></div></div>
+ <div class="prob"><h4>I can get v and a from x(t).</h4>
+  <div class="part">A ride: <m>x = 3.0t^2 − 0.20t^3</m>. Greatest velocity? <button class="reveal" data-a="#a = 6.0 − 1.2t = 0# at #t = 5.0# s; #v = 30 − 15 = 15# m/s.">Check</button></div>
+  <a class="physu1go" href="#p4">Not yet? Page 4 ›</a></div>
+ <div class="prob"><h4>I can rebuild motion from a(t).</h4>
+  <div class="part"><m>a = 2.0 cos t</m> from rest at <m>x = 0</m>. Find <m>v(t)</m> and <m>x(t)</m>. <button class="reveal" data-a="#v = 2.0 sin t#; #x = 2.0 − 2.0 cos t#. The constant is needed so that x(0) = 0.">Check</button></div>
+  <a class="physu1go" href="#p9">Not yet? Page 9 ›</a></div>
+ <div class="prob"><h4>I can solve a projectile.</h4>
+  <div class="part">From level ground, 25 m/s at 53°. Time of flight? <button class="reveal" data-a="#v_{y0} = 25 sin 53° = 20.0# m/s; #t = \frac{2 × 20.0}{9.8} = 4.1# s.">Check</button></div>
+  <a class="physu1go" href="#p14">Not yet? Page 14 ›</a></div>
+ <div class="cm"><div class="say j" data-mood="wow"><div>Next: forces that change. Then what <m>a</m> to integrate comes from Newton.</div></div>
+  <div class="say d" data-mood="happy"><div>Exactly. Kinematics says how things move. Newton's laws say why.</div></div></div>
+ <a class="physu1go" href="physu2.html">Next chapter: U2 Newton's laws in depth ›</a>
+ <a class="physu1go" href="physu3.html">Then: U3 Work and energy with integrals ›</a>
+</section>
+</div>
+
+<nav id="bar"><button id="prev">‹</button><button id="cbtn">Contents</button><span id="pno"></span><button class="nx" id="next">Next ›</button></nav>
+<div id="toc"><div><h3>Contents</h3><div id="tocl"></div></div></div>
+<script src="book.js"></script>
+<script src="toon.js"></script>
+<script>
+toonFeedback.right=['j','happy'];
+/* keep a question's words and maths in one line of text */
+document.querySelectorAll('.parts .part').forEach(p=>{const b=p.querySelector('.reveal'),t=document.createElement('span');while(p.firstChild!==b)t.append(p.firstChild);p.prepend(t)});
+
+const physu1_K='#1d2433',physu1_B='#2f7de1',physu1_R='#d23c4a',physu1_G='#0e7c75',physu1_V='#7a5cd6';
+const physu1_r=(x,y,w,h,f,o='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}" ${o}/>`;
+const physu1_t=(x,y,t,c=physu1_K,a='middle',s=12)=>label(x,y,t,{c,a,s});
+const physu1_dot=(x,y,c,r=5)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" stroke="${physu1_K}" stroke-width="1.5"/>`;
+/* a titled graph on the engine's plot(): range is extended so tick labels and the title have room */
+function physu1_graph(id,fn,[x0,x1,y0,y1],xs,ys,title,under=()=>'',over=()=>''){
+ const H=+document.getElementById(id).viewBox.baseVal.height,dx=(x1-x0)*.07,dy=(y1-y0)*.14,p=plot(id,fn,x0-dx,x1+dx*.3,y0-dy,y1+dy);
+ /* under(p) is drawn behind the curve, over(p) in front */
+ let d='';for(let k=0;k<=240;k++){const x=x0+(x1-x0)*k/240;d+=(k?'L':'M')+p.X(x).toFixed(1)+' '+p.Y(fn(x)).toFixed(1)}
+ const i=p.svg.indexOf('<path'),head=p.svg.slice(0,i),rest=p.svg.slice(i).replace(/(fill="none" stroke="#9aa3b2"|)/,'').replace(/<path d="[^"]*" fill="none"/,`<path d="${d}" fill="none"`);
+ S(id,head+under(p)+rest+plotTicks(p,H,xs.map(v=>[v,v]),ys.map(v=>[v,String(v).replace('-','−')]))+over(p)+physu1_t(354,16,title,physu1_B,'end'))}
+const physu1_area=(p,fn,a,b,c)=>{let d=`M${p.X(a)} ${p.Y(0)}`;for(let k=0;k<=60;k++){const t=a+(b-a)*k/60;d+=`L${p.X(t)} ${p.Y(fn(t))}`}return `<path d="${d}L${p.X(b)} ${p.Y(0)}Z" fill="${c}"/>`};
+
+/* cover */
+{let d='';for(let k=0;k<=30;k++){const x=k/30;d+=(k?'L':'M')+(70+x*220)+' '+(150-4*x*(1-x)*90)}
+S('cover',`${physu1_r(0,0,360,190,'#eaf6ff','rx="12"')}${stroke('M0 168H360','#9cc7e8',3)}${stroke(d,physu1_R,3,'stroke-dasharray="6 6"')}
+${arrow(180,60,238,60,physu1_B,4)}${arrow(180,60,180,108,physu1_G,4)}${physu1_dot(180,60,'#ffc93c',9)}${physu1_t(246,56,'v',physu1_B,'start',15)}${physu1_t(188,108,'a = −g',physu1_G,'start',13)}
+${toonAt('j','wow',8,88,1.15)}${toonAt('d','point',270,84,1.2)}
+<text x="180" y="30" text-anchor="middle" font-family="Bangers,Impact,sans-serif" font-size="25" fill="${physu1_K}">SLOPE DOWN, AREA UP!</text>`)}
+
+/* train */
+S('train',`${physu1_r(0,0,360,150,'#eef7f2','rx="10"')}${stroke('M0 112H360',physu1_K,3)}${[40,120,200,280].map(x=>stroke(`M${x} 112V140`,'#9aa3b2',8)).join('')}
+${physu1_r(96,62,190,46,'#fff',`rx="14" stroke="${physu1_K}" stroke-width="2"`)}${physu1_r(96,90,190,8,physu1_B)}${[112,146,180,214,248].map(x=>physu1_r(x,70,24,16,'#bfe0ff',`rx="3" stroke="${physu1_K}"`)).join('')}
+${arrow(292,85,344,85,physu1_R,4)}${physu1_t(318,74,'v = ?',physu1_R)}${physu1_t(48,40,'Metrotown')}${stroke('M48 48V112',physu1_K,2)}${physu1_t(190,35,'x = 0.50 t²  (metres)')}`);
+
+const physu1_xt=t=>.5*t*t;
+physu1_graph('xt',physu1_xt,[0,6,0,18],[1,2,3,4,5,6],[6,12,18],'x (m) against t (s)',()=>'',p=>
+ plotSeg(p,4,8,6,18,physu1_R,2.5,'6 4')+plotDot(p,4,8)+plotDot(p,6,18)+physu1_t(p.X(4)-8,p.Y(8)-8,'(4, 8)',physu1_K,'end')+physu1_t(p.X(6)-10,p.Y(18)+2,'(6, 18)',physu1_K,'end'));
+/* secants from t = 4: end times 6 and 5, then the tangent (slope 4) */
+physu1_graph('secant',physu1_xt,[0,6.4,0,20],[1,2,3,4,5,6],[5,10,15,20],'x (m) against t (s)',()=>'',p=>{
+ const line=(m,c,dash)=>plotSeg(p,2.5,8-1.5*m,6.3,8+2.3*m,c,2,dash);
+ return line(5,physu1_R,'6 4')+line(4.5,physu1_V,'3 3')+line(4,physu1_G,'')+plotDot(p,4,8)+plotDot(p,6,18,physu1_R)+plotDot(p,5,12.5,physu1_V)
+ +physu1_t(92,36,'Δt = 2: slope 5.0',physu1_R,'start')+physu1_t(92,53,'Δt = 1: slope 4.5',physu1_V,'start')+physu1_t(92,70,'tangent: slope 4.0',physu1_G,'start')});
+
+/* chain: slope one way, area the other */
+const physu1_chain=(id,H)=>{const box=(x,a,b)=>physu1_r(x,42,86,38,'#fff',`rx="10" stroke="${physu1_K}" stroke-width="2"`)+physu1_t(x+43,58,a,physu1_K,'middle',14)+physu1_t(x+43,73,b,'#5b6576','middle',11);
+ S(id,bg(H)+box(10,'x','position, m')+box(137,'v','velocity, m/s')+box(264,'a','accel., m/s²')
+ +[[96,137],[223,264]].map(([a,b])=>arrow(a+3,50,b-3,50,physu1_R)+arrow(b-3,72,a+3,72,physu1_G)).join('')
+ +physu1_t(180,28,'slope (derivative) →',physu1_R)+physu1_t(180,104,'← area (integral)',physu1_G))};
+physu1_chain('chain',120);physu1_chain('flow',120);
+
+/* robot */
+const physu1_rx=t=>t*t*t-6*t*t+9*t,physu1_rv=t=>3*t*t-12*t+9;
+physu1_graph('ex2x',physu1_rx,[0,4,0,4],[1,2,3,4],[2,4],'x (m) against t (s)',()=>'',p=>plotDot(p,1,4)+plotDot(p,3,0)+plotDot(p,4,4));
+physu1_graph('ex2v',physu1_rv,[0,4,-3,9],[1,2,3,4],[-3,3,6,9],'v (m/s) against t (s)',()=>'',p=>plotDot(p,1,0)+plotDot(p,3,0));
+
+/* train trip */
+const physu1_a=t=>t<10?1:t<30?0:-1.25,physu1_v=t=>t<10?t:t<30?10:10-1.25*(t-30),physu1_x=t=>t<10?t*t/2:t<30?50+10*(t-10):250+10*(t-30)-.625*(t-30)**2;
+physu1_graph('at',physu1_a,[0,38,-1.25,1],[10,20,30,38],[-1.25,1],'a (m/s²) against t (s)',p=>physu1_area(p,physu1_a,0,9.99,'#cfe3fb')+physu1_area(p,physu1_a,30,38,'#fbd5d8'),p=>physu1_t(p.X(5),p.Y(.45),'+10 m/s',physu1_B)+physu1_t(p.X(34),p.Y(-.55),'−10 m/s',physu1_R));
+physu1_graph('vt',physu1_v,[0,38,0,10],[10,20,30,38],[5,10],'v (m/s) against t (s)',p=>physu1_area(p,physu1_v,0,38,'#d8f1ec'),p=>physu1_t(p.X(6.5),p.Y(1.6),'50 m')+physu1_t(p.X(20),p.Y(4),'200 m')+physu1_t(p.X(32.8),p.Y(2),'40 m'));
+physu1_graph('xtr',physu1_x,[0,38,0,290],[10,20,30,38],[50,250,290],'x (m) against t (s)',()=>'',p=>plotDot(p,10,50)+plotDot(p,30,250)+plotDot(p,38,290));
+
+/* strips */
+physu1_graph('strips',t=>.6*t,[0,5,0,3],[1,2,3,4,5],[1,2,3],'a (m/s²) against t (s)',p=>[1,2,3,4].map(k=>physu1_r(p.X(k),p.Y(.6*k),p.X(k+1)-p.X(k),p.Y(0)-p.Y(.6*k),'#cfe3fb',`stroke="${physu1_B}"`)).join(''),p=>physu1_t(p.X(4.5),p.Y(1),'2.4'));
+
+/* salmon scene */
+{let d='';for(let k=0;k<=30;k++){const x=k/30*1.45,y=x*Math.tan(70*Math.PI/180)-4.9*x*x/(2.052*2.052);d+=(k?'L':'M')+(80+x*90).toFixed(1)+' '+(150-y*72).toFixed(1)}
+const fish=(x,y,r)=>`<g transform="translate(${x} ${y}) rotate(${r})"><path d="M-20 0Q0 -13 20 0Q0 13 -20 0ZM-18 0L-30 -9V9Z" fill="#ff8a70" stroke="${physu1_K}" stroke-width="2"/><circle cx="11" cy="-2" r="2" fill="${physu1_K}"/></g>`;
+S('salmon',`${physu1_r(0,0,360,180,'#eaf6ff','rx="10"')}${physu1_r(0,150,188,30,'#8fc7ee')}${physu1_r(188,42,172,138,'#b9c2b0',`stroke="${physu1_K}" stroke-width="2"`)}${physu1_r(188,34,172,8,'#8fc7ee')}${stroke(d,physu1_R,2.5,'stroke-dasharray="5 5"')}
+${fish(134,57,-45)}${arrow(80,150,104,84,physu1_B,3)}${physu1_t(70,96,'6.0 m/s',physu1_B,'middle',13)}${physu1_t(106,142,'70°')}${physu1_t(274,100,'ledge 1.5 m')}${arrow(80,168,188,168,physu1_K,1.5)}${physu1_t(134,163,'1.2 m')}`)}
+
+/* velocity arrows along a 20 m/s, 30 degree path */
+{const vx=17.32,T=20/9.8,X=t=>28+vx*t*7.6,Y=t=>150-(10*t-4.9*t*t)*19;let d='';for(let k=0;k<=40;k++){const t=T*k/40;d+=(k?'L':'M')+X(t).toFixed(1)+' '+Y(t).toFixed(1)}
+S('vec',bg(210)+stroke('M10 150H350','#9aa3b2',2)+stroke(d,physu1_K,2,'stroke-dasharray="5 5"')
++[0,T/4,T/2,3*T/4,T].map(t=>{const x=X(t),y=Y(t),vy=10-9.8*t;return arrow(x,y,x+38,y,physu1_B,3)+(Math.abs(vy)>.1?arrow(x,y,x,y-vy*3.6,physu1_G,3):'')+physu1_dot(x,y,'#ffc93c')}).join('')
++physu1_t(X(T/2),Y(T/2)-12,'top: v<tspan dy="3" font-size="9">y</tspan><tspan dy="-3">&#8203;</tspan> = 0')+physu1_t(90,200,'blue: v<tspan dy="3" font-size="9">x</tspan><tspan dy="-3">&#8203;</tspan> = 17.3 m/s',physu1_B)+physu1_t(265,200,'green: v<tspan dy="3" font-size="9">y</tspan><tspan dy="-3">&#8203;</tspan>',physu1_G))}
+
+/* strobe: 1 m = 230 px down, 150 px across */
+{let t0='';[0,.1,.2,.3,.4].forEach(t=>{const y=40+4.9*t*t*230,x=110+3*t*150;
+ t0+=stroke(`M70 ${y}H${x}`,'#5b6576',1,'stroke-dasharray="3 4"')+physu1_dot(70,y,'#ffc93c',6)+physu1_dot(x,y,'#ff8a70',6)+physu1_t(x+13,y+4,t.toFixed(1)+' s','#fff','start',11)});
+S('strobe',bg(240,'#1d2433')+t0+physu1_t(70,22,'dropped','#ffc93c')+physu1_t(230,22,'fired at 3.0 m/s','#ff8a70'))}
+
+/* snowboarder ledge: 1 m = 20 px */
+{let d='';for(let k=0;k<=30;k++){const t=k/30;d+=(k?'L':'M')+(60+12*t*20)+' '+(35+4.9*t*t*20)}
+S('ledge',`${physu1_r(0,0,360,160,'#eaf6ff','rx="10"')}<path d="M0 35H60V133H360V160H0Z" fill="#fff" stroke="${physu1_K}" stroke-width="2"/>${stroke(d,physu1_R,2.5,'stroke-dasharray="5 5"')}${arrow(60,35,112,35,physu1_B,3)}${physu1_dot(60,31,physu1_V,7)}${physu1_t(92,24,'12 m/s',physu1_B)}
+${arrow(44,40,44,131,physu1_K,1.5)}${physu1_t(38,90,'4.9 m',physu1_K,'end')}${arrow(62,148,298,148,physu1_K,1.5)}${physu1_t(180,145,'12 m')}${physu1_dot(300,129,physu1_V,7)}`)}
+
+/* drone velocity */
+{const v=t=>6*t*t-18*t+12;physu1_graph('drone',v,[0,2.5,-2,12],[1,2],[4,8,12],'v (m/s) against t (s)',p=>physu1_area(p,v,0,1,'#bfe8df'),p=>plotDot(p,1,0)+plotDot(p,2,0)+physu1_t(p.X(.33),p.Y(1.8),'5 m'))}
+
+/* earthquake: a, v, x stacked, 1 s across */
+{const X=t=>50+t*270,v=t=>t<.5?2*t:2-2*t,x=t=>t<.5?t*t:.5-(1-t)**2;
+const row=(y0,fn,sc,c,name,mark)=>{let d='';for(let k=0;k<=100;k++){const t=k/100;d+=(k?'L':'M')+X(t)+' '+(y0-fn(t)*sc).toFixed(1)}return stroke(`M50 ${y0}H330`,'#9aa3b2',1.5)+stroke(d,c,3)+physu1_t(22,y0+4,name,c,'middle',14)+mark};
+S('quake',bg(300)+row(62,t=>t<.5?2:-2,18,physu1_R,'a',physu1_t(X(.25),18,'+2.0 m/s²',physu1_R)+physu1_t(X(.75),112,'−2.0 m/s²',physu1_R))
++row(180,v,42,physu1_B,'v',physu1_t(X(.5),130,'peak 1.0 m/s',physu1_B))
++row(266,x,100,physu1_G,'x',physu1_t(X(1),206,'0.50 m',physu1_G,'end'))
++[0,.5,1].map(t=>physu1_t(X(t),290,t+' s','#5b6576')).join(''))}
+
+/* milestone path */
+S('mile',bg(130,'#eef7f2')+stroke('M30 100C100 100 90 45 180 62S270 35 330 40',physu1_K,3,'stroke-dasharray="7 6"')
++[[30,100,'Physics 12','middle'],[180,62,'U1: motion','middle'],[330,40,'Milestone 3','end']].map(([x,y,n,a],i)=>physu1_dot(x,y,['#27b3a7','#ffc93c','#fff'][i],9)+physu1_t(a==='end'?350:x+(i?0:12),y+26,n,physu1_K,a)).join('')
++stroke('M330 40V12',physu1_K,2)+`<path d="M330 12h22l-6 7 6 7h-22z" fill="${physu1_R}"/>`+toonAt('j','happy',172,0,.55));
+
+/* launcher */
+{const $=i=>document.getElementById('physu1'+i);
+const draw=()=>{const v=+$('v').value,th=$('a').value*Math.PI/180,h=+$('h').value,f=$('t').value/100,vx=v*Math.cos(th),vy=v*Math.sin(th);
+ const T=(vy+Math.sqrt(vy*vy+19.6*h))/9.8,R=vx*T,H=h+vy*vy/19.6,y=t=>h+vy*t-4.9*t*t,t=f*T;
+ const k=Math.min(270/Math.max(R,1),140/Math.max(H,1)),X=m=>40+m*k,Y=m=>170-m*k;
+ let d='';for(let i=0;i<=80;i++){const s=T*i/80;d+=(i?'L':'M')+X(vx*s).toFixed(1)+' '+Y(y(s)).toFixed(1)}
+ const px=X(vx*t),py=Y(y(t)),wy=vy-9.8*t,q=1.5;
+ S('sim',bg(230)+stroke('M10 170H350',physu1_K,3)+(h?physu1_r(12,Y(h),28,170-Y(h),'#b9c2b0',`stroke="${physu1_K}"`):'')+stroke(d,physu1_K,2,'stroke-dasharray="5 5"')
+ +arrow(px,py,px+vx*q,py,physu1_B,3)+(Math.abs(wy)>.5?arrow(px,py,px,py-wy*q,physu1_G,3):'')+physu1_dot(px,py,'#ffc93c',7)
+ +stroke(`M${X(R)} 164v12`,physu1_R,3)+physu1_t(12,18,'lands '+R.toFixed(1)+' m out',physu1_R,'start')+physu1_t(350,18,'blue v<tspan dy="3" font-size="9">x</tspan><tspan dy="-3">&#8203;</tspan> · green v<tspan dy="3" font-size="9">y</tspan><tspan dy="-3">&#8203;</tspan>','#5b6576','end',11));
+ const n=x=>(Math.abs(x)<.05?0:x).toFixed(1).replace('-','−');
+ $('ov').textContent=v+' m/s';$('oa').textContent=$('a').value+'°';$('oh').textContent=h+' m';$('ot').textContent=n(t)+' s of '+n(T)+' s';
+ $('rx').textContent=n(vx*t)+' m';$('ry').textContent=n(y(t))+' m';$('rvx').textContent=n(vx)+' m/s';$('rvy').textContent=n(wy)+' m/s';$('rH').textContent=n(H)+' m';$('rR').textContent=n(R)+' m'};
+['v','a','h','t'].forEach(i=>$(i).oninput=draw);draw()}
+</script>
+</body>
+</html>
