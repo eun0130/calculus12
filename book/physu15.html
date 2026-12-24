@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Physics U15: Optics</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=STIX+Two+Text:ital,wght@0,500;1,500&family=Bangers&display=swap">
+<link rel="stylesheet" href="book.css">
+<style>
+/* this chapter only (shared look: book.css) */
+.ex h4 .m,.ex h4 .m span{color:inherit;font-weight:inherit;margin:0}
+.parts .part>span{flex:1 1 100%}
+.physu15p{font-size:15px}
+.cm.cover .six{font-size:64px}
+.cm.cover .ep{font-size:12px}
+.physu15go{display:block;margin-top:6px;font-size:13px;font-weight:700;color:var(--teal2)}
+</style>
+</head>
+<body>
+<div id="book">
+
+<!-- 1 -->
+<section class="pg" data-t="Cover">
+<div class="cm cover"><span class="six">U15</span><span class="ep">PHYSICS · UNIVERSITY YEAR 2</span><h1>Optics</h1>
+<p style="color:#1d2433;font-weight:700">Glasses, cameras and rainbows</p><svg class="fig" viewBox="0 0 360 190" id="physu15_cover"></svg></div>
+<div class="quote">Your paddle goes into the sea and suddenly looks broken. Pull it out: fine. Who bent it, the water or your eyes?<small>You will answer this on page 3.</small></div>
+<div class="cast"><div><svg viewBox="0 0 80 80" data-who="j" data-mood="happy"></svg><span><b>Jun</b><br>Weekend kayaker. Believes everything a camera shows.</span></div>
+<div><svg viewBox="0 0 80 80" data-who="d" data-mood="point"></svg><span><b>Professor Delta</b><br>A cat shaped like Δ. Checks path differences for fun.</span></div></div>
+<div class="mapc"><div><b>?</b>Get ready<em style="margin-left:auto;color:var(--dim);font-style:normal">p. 2</em></div><div><b>01</b>Reflection and refraction<em style="margin-left:auto;color:var(--dim);font-style:normal">p. 3</em></div><div><b>02</b>Lenses<em style="margin-left:auto;color:var(--dim);font-style:normal">p. 9</em></div><div><b><span style="color:var(--teal)">✎</span></b>Together<em style="margin-left:auto;color:var(--dim);font-style:normal">p. 14</em></div><div><b>03</b>Interference and diffraction<em style="margin-left:auto;color:var(--dim);font-style:normal">p. 15</em></div><div><b><span style="color:var(--coral)">✦</span></b>Explore: BC skies<em style="margin-left:auto;color:var(--dim);font-style:normal">p. 21</em></div><div><b><span style="color:var(--blue)">⚙</span></b>Tech tools<em style="margin-left:auto;color:var(--dim);font-style:normal">p. 22</em></div><div><b>☠</b>Review and boss battle<em style="margin-left:auto;color:var(--dim);font-style:normal">p. 23</em></div><div><b><span style="color:var(--violet)">⚑</span></b>Milestone check<em style="margin-left:auto;color:var(--dim);font-style:normal">p. 26</em></div></div>
+</section>
+
+<!-- 2 -->
+<section class="pg" data-t="Get ready">
+<h2 class="sec">Get ready</h2><p class="physu15p">Six quick checks. Tap, then compare.</p><div class="ready"><div class="from">Physics F7 · Waves</div><h4>1 &nbsp;Green light has <m>f = 5.6 × 10^{14}</m> Hz and travels at <m>3.00 × 10^8</m> m/s. Wavelength?</h4><div class="part"><button class="reveal" data-a="#λ = \frac{c}{f} = 5.4 × 10^{−7}# m = 540 nm.">Show answer</button></div><a class="physu15go" href="physf7.html#p16">Rusty? Physics F7 ›</a></div><div class="ready"><div class="from">Physics U13 · Maxwell</div><h4>2 &nbsp;What is light, according to Maxwell?</h4><div class="part"><button class="reveal" data-a="A wave of changing E and B fields. In empty space its speed is #c = \frac{1}{\sqrt{μ_0 ε_0}}#.">Show answer</button></div><a class="physu15go" href="physu13.html#p20">Rusty? Physics U13 ›</a></div><div class="ready"><div class="from">Maths Chapter 6 · Chain rule</div><h4>3 &nbsp;Differentiate <m>\sqrt{a^2 + x^2}</m> (a is a constant).</h4><div class="part"><button class="reveal" data-a="#\frac{1}{2}(a^2 + x^2)^{−1/2} · 2x = \frac{x}{\sqrt{a^2 + x^2}}#.">Show answer</button></div><a class="physu15go" href="w6.html">Rusty? Maths chapter 6 ›</a></div><div class="ready"><div class="from">Physics U13 · Phasors</div><h4>4 &nbsp;Two equal waves arrive exactly in step. The amplitude doubles. What happens to the brightness (intensity ∝ amplitude²)?</h4><div class="part"><button class="reveal" data-a="#2^2 = 4# times the brightness of one wave.">Show answer</button></div><a class="physu15go" href="physu13.html#p15">Rusty? Physics U13 phasors ›</a></div><div class="ready"><div class="from">Maths Chapter 10 · Integrals</div><h4>5 &nbsp;Find <m>∫cos(kx) dx</m>.</h4><div class="part"><button class="reveal" data-a="#\frac{1}{k} sin(kx) + C#.">Show answer</button></div><a class="physu15go" href="w10.html">Rusty? Maths chapter 10 ›</a></div><div class="ready"><div class="from">Trigonometry</div><h4>6 &nbsp;For a tiny angle of 0.010 rad, what are <m>sin θ</m> and <m>tan θ</m>?</h4><div class="part"><button class="reveal" data-a="Both are 0.010 to three figures. For small angles #sin θ ≈ tan θ ≈ θ# (in radians).">Show answer</button></div></div>
+</section>
+
+<!-- 3 -->
+<section class="pg" data-ep="1" data-t="01 The bent paddle">
+<div class="strip"><div class="n">01</div><div><small>Episode 1 <span class="stars" data-ep="1"></span></small><h1>Reflection and refraction</h1></div></div><div class="goal"><b>Learning<br>goal</b><div>Predict where light goes at a surface, and explain why.</div></div><p class="lead">Every camera, phone screen, internet fibre and pair of glasses relies on what light does at a surface.</p><div class="cm"><span class="nar">Deep Cove, Saturday morning</span><svg class="fig" viewBox="0 0 360 180" id="physu15_paddle"></svg><div class="say j" data-mood="wow"><div>My paddle snapped! Oh. No. It is fine when I lift it.</div></div><div class="say d" data-mood="happy"><div>The paddle is straight. The <b>light</b> from the blade changes direction as it leaves the water. Your brain assumes it came in a straight line.</div></div><div class="say j" data-mood="confused"><div>So I see the blade where it is not?</div></div></div><div class="think"><div class="tag">Think first</div><div class="q"><b>1</b><div>Does the blade look deeper or shallower than it really is? <button class="reveal" data-a="Shallower. The rays bend away from the upright as they leave the water, so they seem to come from higher up.">Answer</button></div></div><div class="q"><b>2</b><div>Light hits a calm lake at 30° from the upright. At what angle does the reflected part leave? <button class="reveal" data-a="30° from the upright, on the other side.">Answer</button></div></div></div>
+</section>
+
+<!-- 4 -->
+<section class="pg" data-ep="1" data-t="01 Index and Snell">
+<div class="board"><h4>Three laws at a surface</h4><span class="m eq">n = \frac{c}{v}</span><span class="m eq">θ_r = θ_i</span><span class="m eq">n_1 sin θ_1 = n_2 sin θ_2</span><small><br><b>Index of refraction</b> <m>n</m>: how many times slower light is in the material than in empty space. <b>Normal</b>: the line at right angles to the surface. <b>All angles are measured from the normal.</b> <m>θ_i</m> incoming, <m>θ_r</m> reflected, <m>θ_1</m> and <m>θ_2</m> in the first and second material. The second law is <b>reflection</b>, the third is <b>Snell’s law</b> of <b>refraction</b> (bending).</small></div><svg class="fig" viewBox="0 0 360 230" id="physu15_snell"></svg><div class="cap">Air to water at 40°: the ray bends to 28.9°, toward the normal. A weak part reflects.</div><table class="tbl"><tr><th>material</th><th>n</th><th>speed (10⁸ m/s)</th></tr><tr><td>vacuum, air</td><td>1.00</td><td>3.00</td></tr><tr><td>water</td><td>1.33</td><td>2.26</td></tr><tr><td>glass (typical)</td><td>1.50</td><td>2.00</td></tr><tr><td>diamond</td><td>2.42</td><td>1.24</td></tr></table><div class="side tip"><b>Which way?</b><span>Into a <b>slower</b> material (bigger n): bend <b>toward</b> the normal. Into a faster one: bend <b>away</b>.</span></div><div class="see"><b>See</b><div class="physu15p">The frequency never changes at a surface: crests cannot pile up there. So the wavelength shrinks: <m>λ_n = \frac{λ_0}{n}</m>.</div></div>
+</section>
+
+<!-- 5 -->
+<section class="pg" data-ep="1" data-t="01 Why: least time">
+<h2 class="sec">Why it is true: the fastest path</h2><p class="physu15p">Fermat’s principle: between two points light takes a path whose travel time does not change for tiny changes of the path. For one flat surface that is the <b>shortest time</b>. A lifeguard does the same: run further on sand, swim less.</p><svg class="fig" viewBox="0 0 360 210" id="physu15_fermat"></svg><div class="cap">From A (1.0 m above water) to B (1.0 m below). Where should the ray cross?</div><div class="proof"><h4>Snell from calculus</h4><ol><li>Time: <m>T(x) = \frac{n_1}{c}\sqrt{a^2 + x^2} + \frac{n_2}{c}\sqrt{b^2 + (d − x)^2}</m></li><li>Least time: <m>T′(x) = 0</m> (chain rule, <a href="w9.html#p17">maths chapter 9</a> for best values)</li><li><m>\frac{n_1 x}{\sqrt{a^2 + x^2}} = \frac{n_2 (d − x)}{\sqrt{b^2 + (d − x)^2}}</m></li><li>Each fraction is a sine: <b><m>n_1 sin θ_1 = n_2 sin θ_2</m></b></li></ol><div class="qed">∎</div></div><p class="physu15p">Check with numbers: <m>a = b = 1.0</m> m, <m>d = 1.39</m> m, water below. The “optical length” <m>n_1 s_1 + n_2 s_2</m> is <m>c × T</m>.</p><svg class="fig" viewBox="0 0 360 190" id="physu15_leng"></svg><div class="cap">Optical length (m) against crossing point x (m). Lowest at x = 0.84 m, where θ₁ = 40° and θ₂ = 28.9°.</div><div class="side"><b>Mirror too</b><span>Reflection is the same sum with <m>n_2 = n_1</m>: least time gives equal angles.</span></div>
+</section>
+
+<!-- 6 -->
+<section class="pg" data-ep="1" data-t="01 Why: wave crests">
+<h2 class="sec">How waves do it</h2><p class="physu15p">Fermat tells us <i>which</i> path. <a href="physu13.html#p20">Maxwell’s light</a> tells us why: the fields on both sides of the surface must stay joined, so the crests must <b>meet at the surface</b>.</p><svg class="fig" viewBox="0 0 360 230" id="physu15_front"></svg><div class="cap">Crests (dashed) are closer together in water, but their ends match along the surface.</div><div class="proof"><h4>Matching crests</h4><ol><li>Along the surface, neighbouring crests are a distance <m>D</m> apart.</li><li>Above: <m>D = \frac{λ_1}{sin θ_1}</m>. Below: <m>D = \frac{λ_2}{sin θ_2}</m>.</li><li>Put in <m>λ = \frac{λ_0}{n}</m>: <m>n_1 sin θ_1 = n_2 sin θ_2</m></li></ol><div class="qed">∎</div></div><p class="physu15p">Why slower? The light’s electric field shakes the electrons in the material. Their own small waves add to the incoming one, and the total wave creeps forward at <m>v = \frac{c}{n}</m>.</p><div class="cm"><div class="say j" data-mood="think"><div>So the light does not “choose” the fastest path?</div></div><div class="say d" data-mood="happy"><div>No planning needed. Waves from all paths add up, and only near the least-time path do they agree. Episode 3 shows this adding.</div></div></div>
+</section>
+
+<!-- 7 -->
+<section class="pg" data-ep="1" data-t="01 Trapped light and rainbows">
+<h2 class="sec">Total internal reflection</h2><p class="physu15p">Going from slow to fast (water to air), the outgoing angle is bigger. At the <b>critical angle</b> <m>θ_c</m> it reaches 90°. Beyond that, <b>all</b> the light reflects.</p><div class="box"><h4>Critical angle (needs n₁ &gt; n₂)</h4><div><span class="m eq">sin θ_c = \frac{n_2}{n_1}</span>Water to air: <m>θ_c = 48.8</m>°. Glass to air: 41.8°. This traps light in internet fibres.</div></div><svg class="fig" viewBox="0 0 360 180" id="physu15_tir"></svg><div class="cap">A lamp under water: 30° escapes, 48.8° skims the surface, 60° is trapped.</div><h2 class="sec">Rainbows</h2><p class="physu15p">In water <m>n</m> is a little different for each colour (<b>dispersion</b>): about 1.331 for red, 1.343 for violet. Sunlight bends into a drop, reflects once inside, and bends out.</p><svg class="fig" viewBox="0 0 360 210" id="physu15_drop"></svg><div class="cap">One drop. The light comes back about 42° from the direction opposite the Sun.</div><div class="proof"><h4>Why 42°?</h4><ol><li>The angle back from the anti-Sun direction: <m>β = 4θ_2 − 2θ_1</m></li><li>Many rays pile up where <m>β</m> stops changing: <m>\frac{dβ}{dθ_1} = 0</m></li><li>With Snell this gives <m>cos^2 θ_1 = \frac{n^2 − 1}{3}</m></li><li>n = 1.333: <m>θ_1 = 59.4</m>°, <m>θ_2 = 40.2</m>°, <m>β = 42.1</m>°</li></ol></div><p class="physu15p">Red: 42.4°. Violet: 40.6°. So red is on the outside of the bow.</p>
+</section>
+
+<!-- 8 -->
+<section class="pg" data-ep="1" data-t="01 Examples">
+<div class="ex"><h4><span>Example 1</span>Light in air hits water at 50°. Find the angle in the water.</h4><div class="sol"><b>Solution</b>
+<m>1.00 sin 50° = 1.33 sin θ_2</m><span class="why">Snell, angles from the normal.</span><m>sin θ_2 = \frac{0.766}{1.33} = 0.576</m><span class="why">Divide by n of the second material.</span><m>θ_2 = 35.2</m>°<span class="why">Smaller: it bent toward the normal. Good.</span>
+<div class="ans">35.2°</div></div></div><div class="ex"><h4><span>Example 2</span>A red laser (<m>λ_0 = 633</m> nm) enters glass with <m>n = 1.50</m>. Find speed, wavelength and frequency inside.</h4><div class="sol"><b>Solution</b>
+<m>v = \frac{c}{n} = 2.00 × 10^8</m> m/s<span class="why">Definition of n.</span><m>λ_n = \frac{633}{1.50} = 422</m> nm<span class="why">Shorter wavelength.</span><m>f = \frac{3.00 × 10^8}{633 × 10^{−9}} = 4.74 × 10^{14}</m> Hz<span class="why">Unchanged: same as outside.</span>
+<div class="ans">2.00 × 10⁸ m/s, 422 nm, 4.74 × 10¹⁴ Hz</div></div></div><div class="ex"><h4><span>Example 3</span>A diver 2.0 m down looks up. The whole sky fits inside a circle. How big is its radius?</h4><div class="sol"><b>Solution</b>
+<m>θ_c = 48.8</m>°<span class="why">Sky light just skimming the surface arrives at the critical angle.</span><m>r = h tan θ_c = 2.0 × 1.14 = 2.3</m> m<span class="why">Right triangle: depth 2.0 m, angle from the upright.</span>
+<div class="ans">2.3 m</div></div></div><svg class="fig" viewBox="0 0 360 160" id="physu15_window"></svg><div class="cap">The diver’s window on the sky.</div>
+</section>
+
+<!-- 9 -->
+<section class="pg" data-ep="1" data-t="01 Practice and mistakes">
+<div class="prob"><div class="goalmini">You can use the three laws.</div><h4>Problem set 1</h4><div class="parts"><div class="part">(1) Speed of light in diamond (n = 2.42)? <button class="reveal" data-a="#\frac{3.00 × 10^8}{2.42} = 1.24 × 10^8# m/s.">Answer</button></div><div class="part">(2) Water to air, 30° in the water. Angle in air? <button class="reveal" data-a="#sin θ_2 = 1.33 × 0.500 = 0.665#, so θ₂ = 41.7°.">Answer</button></div><div class="part">(3) Air to glass (1.50) at 60°. Angle in glass? <button class="reveal" data-a="#sin θ_2 = \frac{0.866}{1.50} = 0.577#, so θ₂ = 35.3°.">Answer</button></div><div class="part">(4) Water to air at 60°. What happens? <button class="reveal" data-a="#1.33 × 0.866 = 1.15#, more than 1: no refracted ray. Total internal reflection.">Answer</button></div><div class="part">(5) A ray makes 35° with a mirror’s surface. Angle between incoming and reflected rays? <button class="reveal" data-a="Angle from the normal is 55°, so the rays are #55° + 55° = 110°# apart.">Answer</button></div></div></div><div class="cm"><span class="nar">Jun’s homework</span><div class="say j" data-mood="proud"><div>“50° into water. The index is 1.33, so the angle is 50 ÷ 1.33 = 37.6°.”</div></div><div class="say d" data-mood="point"><div>Snell divides the <b>sine</b>, not the angle. <m>sin 50° ÷ 1.33</m> gives 35.2°.</div></div><div class="say j" data-mood="facepalm"><div>Angles do not divide nicely. Noted.</div></div></div><div class="warn"><h4>Common mistake</h4><p class="no"><m>θ_2 = θ_1 ÷ n</m></p><p class="yes"><m>sin θ_2 = sin θ_1 ÷ n</m> (from air), angles from the normal, not from the surface.</p></div><div class="further"><div class="tag">Think further</div><p class="physu15p">Looking straight down, angles are small, so <m>sin θ ≈ tan θ</m>. A thing at real depth <m>h</m> then seems to be at depth <m>h ÷ n</m>.</p><div class="part">A starfish lies 2.0 m down. How deep does it look from straight above? <button class="reveal" data-a="#\frac{2.0}{1.33} = 1.5# m. Water looks shallower than it is: step carefully.">Answer</button></div></div>
+</section>
+
+<!-- 10 -->
+<section class="pg" data-ep="2" data-t="02 Grandma’s glasses">
+<div class="strip"><div class="n">02</div><div><small>Episode 2 <span class="stars" data-ep="2"></span></small><h1>Lenses</h1></div></div><div class="goal"><b>Learning<br>goal</b><div>Find where a lens makes an image, how big, and which way up.</div></div><p class="lead">A lens is a piece of glass shaped so that refraction brings light together, or spreads it out. It is inside cameras, microscopes and your own eyes.</p><div class="cm"><span class="nar">A kitchen table in Burnaby</span><svg class="fig" viewBox="0 0 360 150" id="physu15_glasses"></svg><div class="say j" data-mood="laugh"><div>Grandma’s reading glasses make my thumb huge!</div></div><div class="say d" data-mood="happy"><div>Her lenses are thicker in the middle: <b>converging</b>. Put one near the window and it paints the window on the wall, upside down.</div></div><div class="say j" data-mood="wow"><div>Huge and upside down, from the same glass?</div></div></div><div class="think"><div class="tag">Think first</div><svg class="fig" viewBox="0 0 360 200" id="physu15_lensA"></svg><div class="cap">Object 30 cm from a lens of focal length 10 cm.</div><div class="q"><b>1</b><div>Is the image bigger or smaller than the object? Which way up? <button class="reveal" data-a="Smaller (half size) and upside down, 15 cm behind the lens.">Answer</button></div></div><div class="q"><b>2</b><div>Cover the top half of the lens. Do you lose half the picture? <button class="reveal" data-a="No. Every part of the lens sends light to every point of the image. The picture just gets dimmer.">Answer</button></div></div></div>
+</section>
+
+<!-- 11 -->
+<section class="pg" data-ep="2" data-t="02 The thin lens equation">
+<div class="board"><h4>Thin lens</h4><span class="m eq">\frac{1}{f} = \frac{1}{d_o} + \frac{1}{d_i}</span><span class="m eq">m = \frac{h_i}{h_o} = −\frac{d_i}{d_o}</span><small><br><b>Focal length</b> <m>f</m>: where rays that come in parallel to the axis meet. <m>d_o</m>, <m>d_i</m>: object and image distance from the lens. <m>m</m>: magnification; minus means upside down.<br><b>Signs:</b> converging <m>f</m> &gt; 0, diverging <m>f</m> &lt; 0. <m>d_i</m> &gt; 0: <b>real</b> image behind the lens (catch it on a screen). <m>d_i</m> &lt; 0: <b>virtual</b> image on the object’s side.</small></div><div class="proof"><h4>Why: two pairs of similar triangles</h4><ol><li>The ray through the centre goes straight: <m>\frac{h}{h′} = \frac{d_o}{d_i}</m> (h′ = image height, size only)</li><li>The parallel ray leaves through the far focus: <m>\frac{h}{h′} = \frac{f}{d_i − f}</m></li><li>Set them equal: <m>d_o d_i − d_o f = d_i f</m></li><li>Divide by <m>d_o d_i f</m>: <m>\frac{1}{f} = \frac{1}{d_i} + \frac{1}{d_o}</m></li></ol><div class="qed">∎</div></div><div class="box"><h4>What sets f: the lensmaker’s equation</h4><div><span class="m eq">\frac{1}{f} = (n − 1)(\frac{1}{R_1} − \frac{1}{R_2})</span>Thin lens in air. <m>R_1</m>, <m>R_2</m>: radius of each face, positive if its centre is behind the face. It follows from Snell with small angles. Glass with <m>n = 1.50</m>, both faces 20 cm: <m>R_1 = +20</m>, <m>R_2 = −20</m>, so <m>\frac{1}{f} = 0.50 × \frac{2}{20}</m> and <m>f = 20</m> cm.</div></div><div class="side tip"><b>Power</b><span><m>P = \frac{1}{f}</m> with f in metres, unit <b>dioptre</b> (D). Thin lenses touching: add their powers.</span></div>
+</section>
+
+<!-- 12 -->
+<section class="pg" data-ep="2" data-t="02 Lens examples">
+<div class="ex"><h4><span>Example 4</span>Object 30 cm from a converging lens, <m>f = 10</m> cm.</h4><div class="sol"><b>Solution</b>
+<m>\frac{1}{d_i} = \frac{1}{10} − \frac{1}{30} = \frac{1}{15}</m><span class="why">Solve for <m>\frac{1}{d_i}</m>.</span><m>d_i = 15</m> cm, <m>m = −\frac{15}{30} = −0.50</m><span class="why">Flip at the end.</span>
+<div class="ans">real, inverted, half size, 15 cm</div></div></div><div class="ex"><h4><span>Example 5</span>Magnifying glass: <m>f = 10</m> cm, stamp at 6.0 cm.</h4><div class="sol"><b>Solution</b>
+<m>\frac{1}{d_i} = \frac{1}{10} − \frac{1}{6.0} = −\frac{1}{15}</m><span class="why">Inside the focus the answer turns negative.</span><m>d_i = −15</m> cm, <m>m = +2.5</m><span class="why">Same side as the stamp, upright.</span>
+<div class="ans">virtual, upright, 2.5×</div></div></div><svg class="fig" viewBox="0 0 360 200" id="physu15_lensB"></svg><div class="cap">Example 5. Dashed lines: where the eye thinks the rays came from.</div><div class="ex"><h4><span>Example 6</span>Diverging lens <m>f = −20</m> cm, object at 30 cm.</h4><div class="sol"><b>Solution</b>
+<m>\frac{1}{d_i} = −\frac{1}{20} − \frac{1}{30} = −\frac{1}{12}</m><span class="why">Keep the minus on f.</span><m>d_i = −12</m> cm, <m>m = +0.40</m><span class="why">Always virtual and small for a diverging lens with a real object.</span>
+<div class="ans">virtual, upright, 0.40×</div></div></div><div class="ex"><h4><span>Example 7</span>Jun’s made-up grandpa can focus no closer than 100 cm. What lens lets him read at 25 cm? (Ignore the gap to the eye.)</h4><div class="sol"><b>Solution</b>
+<m>d_o = 25</m> cm, <m>d_i = −100</m> cm<span class="why">The lens must make a virtual image where he can see it.</span><m>\frac{1}{f} = \frac{1}{25} − \frac{1}{100} = \frac{3}{100}</m>, <m>f = 33</m> cm<span class="why">Add the fractions first, then flip.</span><m>P = \frac{1}{0.333} = +3.0</m> D<span class="why">f in metres.</span>
+<div class="ans">+3.0 D</div></div></div>
+</section>
+
+<!-- 13 -->
+<section class="pg" data-ep="2" data-t="02 Practice and mistakes">
+<div class="prob"><div class="goalmini">You can locate images.</div><h4>Problem set 2</h4><div class="parts"><div class="part">(1) <m>f = 20</m> cm, <m>d_o = 60</m> cm. Find <m>d_i</m> and m. <button class="reveal" data-a="#d_i = 30# cm, m = −0.50.">Answer</button></div><div class="part">(2) <m>f = 20</m> cm, <m>d_o = 15</m> cm. <button class="reveal" data-a="#\frac{1}{d_i} = \frac{1}{20} − \frac{1}{15} = −\frac{1}{60}#: #d_i# = −60 cm, m = +4.0.">Answer</button></div><div class="part">(3) A lens has power −2.0 D. Focal length and type? <button class="reveal" data-a="#f = \frac{1}{−2.0} = −0.50# m: diverging (used for short sight).">Answer</button></div><div class="part">(4) Where must an object be for a same-size real image? <button class="reveal" data-a="At #d_o = 2f#; then #d_i# = 2f and m = −1.">Answer</button></div><div class="part">(5) A 50 mm camera lens photographs a heron 10 m away. Lens to sensor distance? <button class="reveal" data-a="#\frac{1}{d_i} = \frac{1}{50} − \frac{1}{10000}#, #d_i# = 50.25 mm. It moves only 0.25 mm from the far-away setting.">Answer</button></div></div></div><div class="cm"><span class="nar">Jun’s homework</span><div class="say j" data-mood="proud"><div>“<m>f = 10</m>, <m>d_o = 30</m>, so <m>d_i = f − d_o = −20</m> cm.”</div></div><div class="say d" data-mood="point"><div>You flipped each term separately. Subtract the <b>fractions</b> first: <m>\frac{1}{10} − \frac{1}{30} = \frac{1}{15}</m>, then flip: 15 cm.</div></div></div><div class="warn"><h4>Common mistake</h4><p class="no"><m>d_i = f − d_o</m></p><p class="yes"><m>d_i = \frac{1}{1/f − 1/d_o}</m></p></div><div class="further"><div class="tag">Think further</div><p class="physu15p">How close can an object and its real image be? Total distance <m>D = d_o + d_i = \frac{d_o^2}{d_o − f}</m>.</p><div class="part">Differentiate and find the smallest D. <button class="reveal" data-a="#D′ = \frac{d_o(d_o − 2f)}{(d_o − f)^2} = 0# at #d_o# = 2f. Then D = 4f. A lens with f = 10 cm needs at least 40 cm from object to screen.">Show</button></div></div>
+</section>
+
+<!-- 14 -->
+<section class="pg" data-ep="2" data-t="Together">
+<h2 class="sec">Together: a projector lens</h2><p class="physu15p">A lens with <m>f = 12</m> cm and a small bright slide 36 cm away. Tap a tile, then a box.</p><div class="together"><div class="tag">Together</div><p>1. <m>\frac{1}{d_i} = \frac{1}{12} − \frac{1}{36}</m> = <span class="blank" data-k="2/36"></span></p><p>2. So <m>d_i</m> = <span class="blank" data-k="18 cm"></span></p><p>3. <m>m = −\frac{d_i}{d_o}</m> = <span class="blank" data-k="−0.50"></span></p><p>4. The image is <span class="blank" data-k="real"></span> and <span class="blank" data-k="inverted"></span></p><div class="picks"><button>18 cm</button><button>virtual</button><button>2/36</button><button>inverted</button><button>+2.0</button><button>24 cm</button><button>real</button><button>−0.50</button><button>upright</button></div><p class="done">Done! A projector does the reverse trip: slide just outside f, huge image far away. Load the slide upside down.</p></div><div class="cm"><div class="say j" data-mood="think"><div>Put the slide at 13 cm instead?</div></div><div class="say d" data-mood="point"><div>Try it: <m>\frac{1}{12} − \frac{1}{13} = \frac{1}{156}</m>. Image at 156 cm, 12 times bigger.</div></div></div>
+</section>
+
+<!-- 15 -->
+<section class="pg" data-ep="3" data-t="03 Soap bubble colours">
+<div class="strip"><div class="n">03</div><div><small>Episode 3 <span class="stars" data-ep="3"></span></small><h1>Interference and diffraction</h1></div></div><div class="goal"><b>Learning<br>goal</b><div>Explain bright and dark patterns by adding waves, and calculate where they fall.</div></div><p class="lead">Lenses treat light as straight rays. Look at very small things and that fails: light is a wave, and waves add.</p><div class="cm"><span class="nar">Bubbles on a Kitsilano balcony</span><svg class="fig" viewBox="0 0 360 140" id="physu15_bubble"></svg><div class="say j" data-mood="wow"><div>Clear soap, clear air. Where do the colours come from?</div></div><div class="say d" data-mood="happy"><div>From waves meeting. Crest on crest: bright. Crest on trough: dark. First the cleanest version: two narrow slits, one colour.</div></div></div><div class="think"><div class="tag">Think first</div><svg class="fig" viewBox="0 0 360 210" id="physu15_slits"></svg><div class="cap">Light of one colour passes two slits a distance d apart.</div><div class="q"><b>1</b><div>At the centre of the screen both paths are equal. Bright or dark? <button class="reveal" data-a="Bright: the waves arrive in step.">Answer</button></div></div><div class="q"><b>2</b><div>At a point where one path is half a wavelength longer? <button class="reveal" data-a="Dark: crest meets trough.">Answer</button></div></div></div>
+</section>
+
+<!-- 16 -->
+<section class="pg" data-ep="3" data-t="03 Two slits">
+<div class="board"><h4>Young’s double slit</h4><span class="m eq">\t{bright: } d sin θ = mλ</span><span class="m eq">\t{dark: } d sin θ = (m + \frac{1}{2})λ</span><span class="m eq">y_m ≈ \frac{mλL}{d}</span><small><br><m>d</m>: slit spacing. <m>θ</m>: angle to the screen point. <m>m = 0, ±1, ±2</m>…: the <b>order</b>. <m>L</m>: slits-to-screen distance. <m>y</m>: distance from the centre. The last line needs small angles.</small></div><svg class="fig" viewBox="0 0 360 200" id="physu15_path"></svg><div class="cap">For a far screen the two rays are almost parallel. The extra length is d sin θ.</div><div class="proof"><h4>How bright in between?</h4><ol><li>Phase difference: <m>δ = \frac{2πd sin θ}{λ}</m></li><li>Add the fields: <m>E_0 cos ωt + E_0 cos(ωt + δ)</m></li><li><m>= 2E_0 cos\frac{δ}{2} cos(ωt + \frac{δ}{2})</m></li><li>Intensity ∝ amplitude²: <b><m>I = 4I_1 cos^2\frac{δ}{2}</m></b></li></ol><div class="qed">∎</div></div><svg class="fig" viewBox="0 0 360 160" id="physu15_two"></svg><div class="cap">Two very narrow slits: intensity swings between 0 and 4 times one slit’s.</div><div class="side"><b>Energy</b><span>Average of <m>4I_1 cos^2</m> is <m>2I_1</m>: exactly two slits’ worth. Light is moved, not made or destroyed.</span></div>
+</section>
+
+<!-- 17 -->
+<section class="pg" data-ep="3" data-t="03 One slit">
+<h2 class="sec">Diffraction: one slit spreads</h2><p class="physu15p">Send light through one slit of width <m>a</m>. It spreads out: <b>diffraction</b>. Every slice <m>dx</m> of the opening sends its own little wave (Huygens’ idea). The slice at <m>x</m> has extra path <m>x sin θ</m>. Add them with an integral.</p><div class="proof"><h4>Add all the slices</h4><ol><li><m>E ∝ ∫_{−a/2}^{a/2} cos(ωt − kx sin θ) dx</m>, with <m>k = \frac{2π}{λ}</m></li><li>Expand the cosine. The sine part is odd in x, so it cancels.</li><li><m>E ∝ a cos ωt \frac{sin β}{β}</m>, with <m>β = \frac{πa sin θ}{λ}</m></li><li><b><m>I = I_0 (\frac{sin β}{β})^2</m></b></li></ol><div class="qed">∎</div></div><svg class="fig" viewBox="0 0 360 190" id="physu15_one"></svg><div class="cap">One slit. Wide bright middle, weak side bumps (first one 4.7% of the centre).</div><div class="box"><h4>Single slit dark fringes</h4><div><span class="m eq">a sin θ = mλ, m = ±1, ±2, …</span>Central bright width on the screen: <m>\frac{2λL}{a}</m>. <b>Narrower slit, wider pattern.</b></div></div><div class="see"><b>See</b><div class="physu15p">Why dark at <m>a sin θ = λ</m>: pair each slice in the top half with one a distance <m>\frac{a}{2}</m> below. Their paths differ by <m>\frac{λ}{2}</m>, so every pair cancels.</div></div>
+</section>
+
+<!-- 18 -->
+<section class="pg" data-ep="3" data-t="03 Gratings, films, resolution">
+<h2 class="sec">Many slits, thin films, sharp eyes</h2><div class="box"><h4>Diffraction grating</h4><div>Thousands of equal slits, spacing <m>d</m>. Bright lines still at <m>d sin θ = mλ</m>, but very thin and sharp, because a tiny change of angle puts so many waves out of step. It splits light into colours.</div></div><svg class="fig" viewBox="0 0 360 160" id="physu15_grat"></svg><div class="cap">Two slits give broad fringes; ten slits give sharp lines at the same places.</div><div class="box"><h4>Thin film in air</h4><div>One reflection is off the front, one off the back. The front one (into higher n) flips the wave by half a cycle. So a film of thickness <m>t</m>, seen straight on, reflects strongly when<span class="m eq">2nt = (m + \frac{1}{2})λ</span><m>λ</m> is the wavelength in air. A soap film much thinner than λ looks black.</div></div><svg class="fig" viewBox="0 0 360 150" id="physu15_film"></svg><div class="cap">Two reflections from one soap film. Thickness changes, so colour changes.</div><div class="box"><h4>Resolution (round opening)</h4><div><span class="m eq">θ_{\t{min}} ≈ \frac{1.22 λ}{D}</span>Two points closer in angle than this blur into one (Rayleigh’s criterion). <m>D</m>: opening diameter; θ in radians. Bigger telescopes see finer detail.</div></div>
+</section>
+
+<!-- 19 -->
+<section class="pg" data-ep="3" data-t="03 Examples">
+<div class="ex"><h4><span>Example 8</span>Double slit, <m>d = 0.25</m> mm, <m>λ = 532</m> nm, <m>L = 2.0</m> m (made-up set-up). Spacing of bright fringes?</h4><div class="sol"><b>Solution</b>
+<m>Δy = \frac{λL}{d}</m><span class="why">Neighbouring orders differ by one m.</span><m>\frac{532 × 10^{−9} × 2.0}{0.25 × 10^{−3}} = 4.3 × 10^{−3}</m> m<span class="why">All in metres.</span>
+<div class="ans">4.3 mm</div></div></div><div class="ex"><h4><span>Example 9</span>Single slit <m>a = 0.050</m> mm, <m>λ = 633</m> nm, <m>L = 1.5</m> m. Width of the central bright band?</h4><div class="sol"><b>Solution</b>
+<m>\t{width} = \frac{2λL}{a}</m><span class="why">From first dark on one side to first dark on the other.</span><m>= 0.038</m> m<span class="why">Far wider than the slit itself.</span>
+<div class="ans">3.8 cm</div></div></div><div class="ex"><h4><span>Example 10</span>A grating has 600 lines per mm. Where is the first green (532 nm) line, and how many orders exist?</h4><div class="sol"><b>Solution</b>
+<m>d = \frac{1 \t{mm}}{600} = 1.67 × 10^{−6}</m> m<span class="why">Spacing.</span><m>sin θ_1 = \frac{λ}{d} = 0.319</m>, <m>θ_1 = 18.6</m>°<span class="why">Not small: use sine, not y ≈ mλL/d.</span><m>m ≤ \frac{d}{λ} = 3.13</m><span class="why">Sine cannot exceed 1.</span>
+<div class="ans">18.6°; orders up to 3</div></div></div><div class="ex"><h4><span>Example 11</span>Thinnest soap film (n = 1.33) that reflects 600 nm light strongly?</h4><div class="sol"><b>Solution</b>
+<m>2nt = \frac{1}{2}λ</m><span class="why">m = 0 gives the thinnest.</span><m>t = \frac{600}{4 × 1.33} = 113</m> nm<span class="why">About 1/500 of a hair’s width (taking a hair as 0.06 mm).</span>
+<div class="ans">113 nm</div></div></div><div class="ex"><h4><span>Example 12</span>Jun’s pupil is 3.0 mm wide. Headlights are 1.5 m apart. Farthest distance to see two, if only diffraction limits? (550 nm)</h4><div class="sol"><b>Solution</b>
+<m>θ = \frac{1.22 × 550 × 10^{−9}}{3.0 × 10^{−3}} = 2.24 × 10^{−4}</m> rad<span class="why">Rayleigh’s criterion with D = 3.0 mm.</span><m>r = \frac{1.5}{θ} = 6.7 × 10^3</m> m<span class="why">Small angle: θ ≈ size ÷ distance. Real eyes and air do worse.</span>
+<div class="ans">about 6.7 km</div></div></div>
+</section>
+
+<!-- 20 -->
+<section class="pg" data-ep="3" data-t="03 Practice and mistakes">
+<div class="prob"><div class="goalmini">You can find fringes.</div><h4>Problem set 3</h4><div class="parts"><div class="part">(1) <m>d = 0.20</m> mm, <m>λ = 633</m> nm, <m>L = 1.0</m> m. Fringe spacing? <button class="reveal" data-a="#\frac{633 × 10^{−9} × 1.0}{0.20 × 10^{−3}} = 3.2 × 10^{−3}# m = 3.2 mm.">Answer</button></div><div class="part">(2) The two paths differ by 1.5λ. Bright or dark? <button class="reveal" data-a="Dark: a whole number plus one half.">Answer</button></div><div class="part">(3) You halve a single slit’s width. The central band? <button class="reveal" data-a="Twice as wide (width = 2λL/a).">Answer</button></div><div class="part">(4) Grating with 500 lines/mm, 600 nm. First-order angle? <button class="reveal" data-a="#d = 2.0 × 10^{−6}# m, sin θ = 0.30, θ = 17.5°.">Answer</button></div><div class="part">(5) Double slit: <m>d = 0.30</m> mm, each slit <m>a = 0.060</m> mm. Which bright order first goes missing? <button class="reveal" data-a="At #m = \frac{d}{a} = 5#: the single-slit dark falls on it.">Answer</button></div></div></div><div class="cm"><span class="nar">Jun’s homework</span><div class="say j" data-mood="proud"><div>“One slit, <m>a sin θ = λ</m>. Whole wavelength, so that is the first <b>bright</b> spot.”</div></div><div class="say d" data-mood="point"><div>For <b>one</b> slit it is the first <b>dark</b>. The slices cancel in pairs. The formula looks like the double slit, but it counts something else.</div></div><div class="say j" data-mood="confused"><div>Same shape, opposite meaning.</div></div></div><div class="warn"><h4>Common mistake</h4><p class="no"><m>a sin θ = mλ</m> gives bright fringes</p><p class="yes">Two slits, spacing d: <m>d sin θ = mλ</m> bright. One slit, width a: <m>a sin θ = mλ</m> dark (m ≠ 0).</p></div><div class="further"><div class="tag">Think further</div><div class="part">Two desk lamps light one wall. Why are there no stripes? <button class="reveal" data-a="Each lamp’s atoms emit at random moments, so the phase difference jumps billions of times a second or more and the stripes average out. The sources must be coherent (keep a steady phase difference): two slits lit by one wave are.">Show</button></div></div>
+</section>
+
+<!-- 21 -->
+<section class="pg explore" data-t="Explore: rain and radio">
+<h2 class="sec">Explore &amp; connect: BC skies</h2><svg class="fig" viewBox="0 0 360 180" id="physu15_bow"></svg><div class="cap">Morning or late afternoon, Sun behind you: the bow is a circle 42° round your shadow’s direction.</div><p class="physu15p"><b>Vancouver rainbows.</b> The bow only appears if the Sun is lower than about 42°. Around midday in late June (solar noon, about 1:15 pm daylight time) the Vancouver Sun is about 64° up, so the whole bow would be below the flat horizon: no rainbow then.</p><div class="part">Why are winter showers good for bows even at noon? <button class="reveal" data-a="The December noon Sun is only about 17° up, so the top of the 42° circle is 25° above the horizon.">Think</button></div><p class="physu15p"><b>A telescope near Penticton.</b> CHIME, at the Dominion Radio Astrophysical Observatory, listens to radio waves from about 400 to 800 MHz with four long curved reflectors, each about 20 m wide and 100 m long. Radio waves are light with long wavelengths, so the same diffraction rules apply.</p><svg class="fig" viewBox="0 0 360 150" id="physu15_chime"></svg><div class="cap">Four long trough-shaped reflectors (sketch).</div><div class="part">At 600 MHz, estimate the smallest angle one 20 m width can separate (use θ ≈ λ/D for a long strip). <button class="reveal" data-a="#λ = \frac{3.00 × 10^8}{6.0 × 10^8} = 0.50# m, θ ≈ 0.50 ÷ 20 = 0.025 rad ≈ 1.4°. (CHIME combines all four to do better across them.)">Estimate</button></div>
+</section>
+
+<!-- 22 -->
+<section class="pg tool" data-t="Tech tool: slits and surfaces">
+<h2 class="sec">Tech tool 1: bend the ray</h2><svg class="fig" viewBox="0 0 360 230" id="physu15_simS"></svg><label>angle of incidence <span id="physu15_oth"></span></label><input type="range" id="physu15_th" min="0" max="89" step="1" value="40"><label>top material n₁ <span id="physu15_on1"></span></label><input type="range" id="physu15_n1" min="1" max="2.42" step="0.01" value="1"><label>bottom material n₂ <span id="physu15_on2"></span></label><input type="range" id="physu15_n2" min="1" max="2.42" step="0.01" value="1.33"><div class="read"><div>refracted angle<b id="physu15_r2"></b></div><div>critical angle<b id="physu15_rc"></b></div></div><div class="side tip"><b>Try</b><span>Set n₁ = 1.50, n₂ = 1.00, then raise the angle past 42°.</span></div><h2 class="sec">Tech tool 2: the slit lab</h2><svg class="fig" viewBox="0 0 360 230" id="physu15_simP"></svg><label>wavelength λ <span id="physu15_owl"></span></label><input type="range" id="physu15_wl" min="400" max="700" step="5" value="550"><label>slit spacing d <span id="physu15_od"></span></label><input type="range" id="physu15_d" min="0.1" max="0.6" step="0.01" value="0.25"><label>slit width a <span id="physu15_oa"></span></label><input type="range" id="physu15_a" min="0.01" max="0.09" step="0.005" value="0.05"><label>screen distance L <span id="physu15_oL"></span></label><input type="range" id="physu15_L" min="0.5" max="3.0" step="0.1" value="2.0"><div class="read"><div>fringe spacing<b id="physu15_rs"></b></div><div>central envelope width<b id="physu15_rw"></b></div><div>d ÷ a<b id="physu15_rm"></b></div></div><div class="side tip"><b>Try</b><span>Make d ÷ a = 5 and look for the missing 5th fringe.</span></div>
+</section>
+
+<!-- 23 -->
+<section class="pg review" data-t="Review: summary">
+<h2 class="sec">Chapter summary</h2><div class="sum"><h4>At a surface</h4><p class="physu15p"><span class="hl"><m>n = \frac{c}{v}</m>, <m>n_1 sin θ_1 = n_2 sin θ_2</m></span><br>Reflection: equal angles. Frequency stays, <m>λ_n = λ_0/n</m>. Trapped beyond <m>sin θ_c = n_2/n_1</m>.</p></div><div class="sum"><h4>Thin lenses</h4><p class="physu15p"><span class="hl"><m>\frac{1}{f} = \frac{1}{d_o} + \frac{1}{d_i}</m>, <m>m = −\frac{d_i}{d_o}</m></span><br><m>P = 1/f</m> in dioptres. Negative <m>d_i</m>: virtual.</p></div><div class="sum"><h4>Waves adding</h4><p class="physu15p"><span class="hl">Two slits bright: <m>d sin θ = mλ</m></span><br><span class="hl">One slit dark: <m>a sin θ = mλ</m></span>, <m>m ≠ 0</m><br><m>I = I_0 (\frac{sin β}{β})^2 cos^2 α</m> for two slits of width a, <m>α = πd sin θ/λ</m><br>Film in air: <m>2nt = (m + \frac{1}{2})λ</m> bright. Resolution: <m>1.22 λ/D</m>.</p></div><svg class="fig" viewBox="0 0 360 120" id="physu15_map"></svg><div class="cap">Which picture of light to use.</div>
+</section>
+
+<!-- 24 -->
+<section class="pg review" data-t="Review: 1–7">
+<div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>1 &nbsp;Light goes from air into glass. Which stays the same?</h4><div class="mc"><button data-w="In glass it is c ÷ 1.50 = 2.00 × 10⁸ m/s, not 3.00 × 10⁸. Rule: a bigger n means slower light.">speed</button><button data-r="Crests cannot pile up at the surface.">frequency</button><button data-w="600 nm becomes 600 ÷ 1.50 = 400 nm. Rule: wavelength shrinks by n.">wavelength</button></div></div><div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>2 &nbsp;Air to water at 45°. Find the refracted angle.</h4><div class="part"><button class="reveal" data-a="#sin θ_2 = \frac{0.707}{1.33} = 0.532#, θ₂ = 32.1°.">Show solution</button></div></div><div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>3 &nbsp;An image with <m>d_i = −8</m> cm is…</h4><div class="mc"><button data-w="A minus sign means the object’s side: f = 10, #d_o# = 4 gives #d_i# = −6.7 cm, and no screen catches it. Rule: negative #d_i# is virtual.">real, on the far side</button><button data-r="Rays only seem to come from it.">virtual, on the object’s side</button><button data-w="#d_i# is a distance, not a height; height uses m = −#d_i# ÷ #d_o#. With #d_o# = 4, m = +2. Rule: d is along the axis.">8 cm tall</button></div></div><div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>4 &nbsp;<m>f = 15</m> cm, <m>d_o = 45</m> cm. Find <m>d_i</m> and m.</h4><div class="part"><button class="reveal" data-a="#\frac{1}{d_i} = \frac{1}{15} − \frac{1}{45} = \frac{2}{45}#, #d_i# = 22.5 cm, m = −0.50.">Show solution</button></div></div><div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>5 &nbsp;Total internal reflection can happen going from…</h4><div class="mc"><button data-w="Air to water at 89°: sin θ₂ = 1.000 ÷ 1.33 = 0.75, still a ray. Rule: it needs a move into a smaller n.">air to water</button><button data-r="n drops, so past 41.8° nothing gets out.">glass to air</button><button data-w="1.33 to 1.50 is up: sin θ₂ = 0.89 sin θ₁, never above 1. Rule: only from larger n to smaller n.">water to glass</button></div></div><div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>6 &nbsp;Glass fibre core n = 1.48, coating n = 1.46. Smallest angle from the normal that stays trapped?</h4><div class="part"><button class="reveal" data-a="#sin θ_c = \frac{1.46}{1.48} = 0.986#, #θ_c# = 80.6°. Only rays running nearly along the fibre stay in.">Show solution</button></div></div><div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>7 &nbsp;Double slit: you change green light to red. The fringes…</h4><div class="mc"><button data-w="Spacing is λL/d. With L/d = 8000: 532 nm gives 4.3 mm, 633 nm gives 5.1 mm. Rule: longer wavelength spreads more.">move closer</button><button data-r="Spacing λL/d grows with λ.">move apart</button><button data-w="Only the centre stays. m = 1 goes from 4.3 to 5.1 mm (L/d = 8000). Rule: every order except 0 depends on λ.">stay put</button></div></div>
+</section>
+
+<!-- 25 -->
+<section class="pg review boss" data-t="Review: 8–14 boss battle">
+<div class="strip"><div class="n">☠</div><div><small>Problems 8–14</small><h1>Boss battle!</h1></div></div><div class="hp">BOSS HP <i></i></div><div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>8 &nbsp;Glass lens n = 1.50 with one flat face and one face of radius 15 cm, bulging. Focal length?</h4><div class="part"><button class="reveal" data-a="#\frac{1}{f} = 0.50 × \frac{1}{15} = \frac{1}{30}#, f = 30 cm (flat face: 1/R = 0).">Show solution</button></div></div><div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>9 &nbsp;Single slit, <m>a = 4λ</m>. Angle of the first dark?</h4><div class="mc"><button data-w="That would need a = λ: sin θ = 1. Here sin θ = 1/4. Rule: a sin θ = λ for the first dark.">90°</button><button data-r="sin θ = λ/a = 0.25.">14.5°</button><button data-w="That is half: sin θ = λ/(2a) = 0.125. At 7.2° the slices only differ by λ/2 end to end, still bright. Rule: first dark needs a whole λ.">7.2°</button></div></div><div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>10 &nbsp;Two thin lenses touching: f = +20 cm and f = −50 cm. Focal length of the pair?</h4><div class="part"><button class="reveal" data-a="Powers add: #5.0 − 2.0 = +3.0# D, f = 0.33 m = 33 cm.">Show solution</button></div></div><div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>11 &nbsp;A thin oil film on a glass plate, seen straight on: air (1.00), oil (1.45), glass (1.60). Thinnest film for bright 580 nm?</h4><div class="mc"><button data-w="That is λ/(4n) = 580 ÷ 5.8, for one flip. Here both reflections go into higher n: two flips cancel. Rule: count the flips first.">100 nm</button><button data-r="Two flips cancel, so 2nt = λ: t = 580 ÷ 2.90 = 200 nm.">200 nm</button><button data-w="You forgot n: 2t = 580 gives 290, but the wavelength inside is 580 ÷ 1.45 = 400 nm, so t = 200. Rule: use λ/n in the film.">290 nm</button></div></div><div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>12 &nbsp;A converging lens makes an image on a screen 90 cm from the object, and m = −2. Find f.</h4><div class="part"><button class="reveal" data-a="#d_i = 2d_o# and #d_o + d_i = 90#: #d_o# = 30, #d_i# = 60. #\frac{1}{f} = \frac{1}{30} + \frac{1}{60}#, f = 20 cm.">Show solution</button></div></div><div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>13 &nbsp;Two slits, path difference λ/3. Intensity compared with the bright centre?</h4><div class="mc"><button data-w="Intensity is not linear in path. δ = 120°, cos² 60° = 0.25. Rule: I = I_max cos²(δ/2).">2/3</button><button data-r="δ = 2π/3, cos²(π/3) = 1/4.">1/4</button><button data-w="cos(δ/2) = 0.5 is the amplitude ratio; square it: 0.25. Rule: intensity is amplitude squared.">1/2</button></div></div><div class="prob"><h4><span class="lvl" style="background:var(--violet)">Boss</span>14 &nbsp;A telescope mirror is 2.4 m wide, light 550 nm. (a) Smallest angle? (b) Smallest detail on the Moon, 3.84 × 10⁸ m away?</h4><div class="part"><button class="reveal" data-a="(a) #θ = \frac{1.22 × 550 × 10^{−9}}{2.4} = 2.8 × 10^{−7}# rad. (b) #θr = 107# m, about 110 m. So no telescope like this can see a footprint.">Show solution</button></div></div><div class="cm clear"><span class="sfx">Chapter clear!</span><div class="say j" data-mood="proud"><div>Bent paddle, big thumb, bubble colours. All one thing: light is a wave.</div></div></div>
+</section>
+
+<!-- 26 -->
+<section class="pg" data-t="Milestone check">
+<h2 class="sec">Milestone check</h2><div class="cm"><div class="say d" data-mood="point"><div>Milestone 5 asks you to analyse waves <b>and optics</b>. Here is the optics part. No peeking back.</div></div></div><div class="prob"><h4>I can follow light through a surface.</h4><div class="part">Glass (1.50) to water (1.33): the critical angle? <button class="reveal" data-a="#sin θ_c = \frac{1.33}{1.50}#, #θ_c# = 62.5°.">Check</button></div><a class="physu15go" href="#p4">Not yet? Page 4 ›</a></div><div class="prob"><h4>I can locate an image.</h4><div class="part">f = 8.0 cm, object at 24 cm. <button class="reveal" data-a="#d_i# = 12 cm, m = −0.50.">Check</button></div><a class="physu15go" href="#p11">Not yet? Page 11 ›</a></div><div class="prob"><h4>I can predict a fringe pattern.</h4><div class="part">d = 0.10 mm, λ = 500 nm, L = 1.0 m. Where is the third bright fringe? <button class="reveal" data-a="#y_3 = \frac{3 × 500 × 10^{−9}}{10^{−4}} = 0.015# m = 15 mm.">Check</button></div><a class="physu15go" href="#p16">Not yet? Page 16 ›</a></div><div class="cm"><div class="say j" data-mood="wow"><div>Wait. If light is a wave, why does it sometimes arrive in lumps?</div></div><div class="say d" data-mood="happy"><div>Save that question. It starts <a href="physu17.html">modern physics</a>. Next stop: heat and engines.</div></div></div><a class="physu15go" href="physu16.html">Next: Physics U16 Thermodynamics ›</a><a class="physu15go" href="physu17.html">Then: Physics U17 Modern physics, light in lumps ›</a><a class="physu15go" href="physu14.html">Look back: U14 Waves and sound ›</a><a class="physu15go" href="physu13.html#p20">Look back: U13 where light came from ›</a>
+</section>
+</div>
+
+<nav id="bar"><button id="prev">‹</button><button id="cbtn">Contents</button><span id="pno"></span><button class="nx" id="next">Next ›</button></nav>
+<div id="toc"><div><h3>Contents</h3><div id="tocl"></div></div></div>
+<script src="book.js"></script>
+<script src="toon.js"></script>
+<script>
+toonFeedback.right=['j','happy'];
+const physu15_K='#1d2433',physu15_B='#2f7de1',physu15_R='#d23c4a',physu15_G='#0e7c75',physu15_V='#7a5cd6',physu15_W='#cfe6f7',physu15_D='#8b93a3';
+const physu15_S=(i,h)=>S('physu15_'+i,h);
+const physu15_r=(x,y,w,h,f,o='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}" ${o}/>`;
+const physu15_t=(x,y,t,c=physu15_K,a='middle',s=12)=>label(x,y,t,{c,a,s});
+const physu15_l=(x1,y1,x2,y2,c=physu15_K,w=2,dash='')=>stroke(`M${x1.toFixed(1)} ${y1.toFixed(1)}L${x2.toFixed(1)} ${y2.toFixed(1)}`,c,w,dash?`stroke-dasharray="${dash}"`:'');
+/* a ray with an arrow head half way along */
+const physu15_ray=(x1,y1,x2,y2,c=physu15_R,w=2.5)=>physu15_l(x1,y1,x2,y2,c,w)+arrow(x1,y1,(x1+x2)/2+.01,(y1+y2)/2+.01,c,w);
+const physu15_dot=(x,y,c='#ffc93c',r=5)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" stroke="${physu15_K}" stroke-width="1.5"/>`;
+const physu15_rad=d=>d*Math.PI/180;
+const physu15_path=(fn,x0,x1,n,X,Y)=>{let d='';for(let k=0;k<=n;k++){const x=x0+(x1-x0)*k/n;d+=(k?'L':'M')+X(x).toFixed(1)+' '+Y(fn(x)).toFixed(1)}return d};
+/* wavelength (nm) to a screen colour */
+const physu15_hue=w=>`hsl(${w<440?270:w<490?270-(w-440)*1.6:w<510?190-(w-490)*3.5:w<580?120-(w-510)*.86:w<645?60-(w-580)*.92:0},90%,55%)`;
+
+/* cover: a drop-shaped bow and the cast */
+physu15_S('cover',physu15_r(0,0,360,190,'#eaf6ff','rx="12"')+['#e23b4a','#f28a2e','#ffd23c','#3fb56a','#2f7de1','#7a5cd6'].map((c,i)=>stroke(`M${75+i*9} 178A${105-i*9} ${105-i*9} 0 0 1 ${285-i*9} 178`,c,9)).join('')
++toonAt('j','wow',6,92,1.1)+toonAt('d','point',272,88,1.15)+`<text x="180" y="42" text-anchor="middle" font-family="Bangers,Impact,sans-serif" font-size="26" fill="${physu15_K}">LIGHT BENDS!</text>`);
+
+/* paddle: real blade and where it seems to be */
+physu15_S('paddle',physu15_r(0,0,360,180,'#eaf6ff','rx="10"')+physu15_r(0,80,360,100,'#9fd0ee')+toonAt('j','confused',20,8,1)+`<path d="M8 66H120Q108 92 66 92Q22 92 8 66Z" fill="#ef5f6b" stroke="${physu15_K}" stroke-width="2"/>`
++stroke('M95 40L190 80',physu15_K,6)+stroke('M190 80L268 150',physu15_K,6,'stroke-dasharray="3 7" opacity=".55"')+stroke('M190 80L282 122',physu15_K,6)
++`<ellipse cx="284" cy="123" rx="20" ry="9" transform="rotate(25 284 123)" fill="#ffc93c" stroke="${physu15_K}" stroke-width="2"/>`+physu15_t(296,100,'where you see it',physu15_K,'middle',11)+physu15_t(268,170,'where it is (dotted)',physu15_K,'middle',11));
+
+/* Snell */
+{const a=physu15_rad(40),b=Math.asin(Math.sin(a)/1.33),cx=180,cy=115,arc=(r,a0,a1,c)=>stroke(`M${cx+r*Math.sin(a0)} ${cy-r*Math.cos(a0)}A${r} ${r} 0 0 1 ${cx+r*Math.sin(a1)} ${cy-r*Math.cos(a1)}`,c,1.8);
+physu15_S('snell',bg(230)+physu15_r(0,115,360,115,physu15_W)+physu15_l(0,115,360,115)+physu15_l(180,12,180,218,physu15_D,1.5,'5 4')
++physu15_ray(cx-115*Math.sin(a),cy-115*Math.cos(a),cx,cy,physu15_R,3.5)+physu15_ray(cx,cy,cx+105*Math.sin(b),cy+105*Math.cos(b),physu15_R,3.5)+physu15_ray(cx,cy,cx+100*Math.sin(a),cy-100*Math.cos(a),'#f29aa2',2)
++arc(40,-a,0,physu15_K)+arc(34,0,a,physu15_K)+arc(44,Math.PI,Math.PI-b,physu15_K)
++physu15_t(162,66,'40°')+physu15_t(198,70,'40°')+physu15_t(197,176,'28.9°',physu15_K,'start')+physu15_t(12,30,'air, n₁ = 1.00',physu15_K,'start')+physu15_t(12,210,'water, n₂ = 1.33',physu15_K,'start')+physu15_t(186,22,'normal',physu15_D,'start',11))}
+
+/* Fermat: 1 m = 150 px */
+{const X=x=>70+x*150,Ax=X(0),Bx=X(1.39),Ay=25,By=185;const ray=(x,c,w)=>physu15_l(Ax,Ay,X(x),105,c,w,c===physu15_R?'':'5 4')+physu15_l(X(x),105,Bx,By,c,w,c===physu15_R?'':'5 4');
+physu15_S('fermat',bg(210)+physu15_r(0,105,360,105,physu15_W)+physu15_l(0,105,360,105)+ray(.3,physu15_D,2)+ray(1.2,physu15_D,2)+ray(.84,physu15_R,3.5)+physu15_dot(Ax,Ay)+physu15_dot(Bx,By,'#ff8a70')
++physu15_t(Ax-12,Ay+4,'A')+physu15_t(Bx+14,By+4,'B')+physu15_t(Ax-8,70,'a = 1.0 m',physu15_K,'end',11)+physu15_l(Ax,Ay,Ax,105,physu15_D,1,'2 3')+physu15_l(Bx,105,Bx,By,physu15_D,1,'2 3')+physu15_t(Bx+8,150,'b = 1.0 m',physu15_K,'start',11)
++label(X(.84)+16,99,'x = 0.84',{c:physu15_R,a:'start',halo:true})+physu15_t(184,203,'d = 1.39 m across',physu15_K,'middle',11))}
+
+/* optical length graph */
+{const L=x=>Math.sqrt(1+x*x)+1.33*Math.sqrt(1+(1.3912-x)**2),X=x=>50+x/1.4*290,Y=v=>160-(v-2.8)/.5*135;
+physu15_S('leng',bg(190)+stroke('M50 15V160H345',physu15_D,1.5)+stroke(physu15_path(L,0,1.39,120,X,Y),physu15_B,3)
++[0,.4,.8,1.2].map(v=>physu15_l(X(v),160,X(v),165,physu15_D,1.5)+physu15_t(X(v),178,v,'#5b6576','middle',11)).join('')
++[2.8,3.0,3.2].map(v=>physu15_l(45,Y(v),50,Y(v),physu15_D,1.5)+physu15_t(42,Y(v)+4,v.toFixed(1),'#5b6576','end',11)).join('')
++physu15_dot(X(.839),Y(L(.839)),physu15_R)+physu15_t(X(.84),Y(L(.84))-12,'2.82 at x = 0.84',physu15_R)+physu15_t(352,178,'x',physu15_K,'end'))}
+
+/* wavefronts: crest spacing D = 90 px along the surface; θ1 = 40°, θ2 = 28.9° */
+{const cy=115,D=90,a=physu15_rad(40),b=Math.asin(Math.sin(a)/1.33);let s=bg(230)+physu15_r(0,cy,360,115,physu15_W)+physu15_l(0,cy,360,cy);
+for(let x=45;x<=315;x+=D){const u=90,v=90;s+=physu15_l(x,cy,x+u*Math.cos(a),cy-u*Math.sin(a),physu15_B,2.5,'7 4')+physu15_l(x,cy,x-v*Math.cos(b),cy+v*Math.sin(b),physu15_B,2.5,'7 4')+physu15_dot(x,cy,'#ffc93c',4)}
+s+=physu15_ray(40,30,40+70*Math.sin(a),30+70*Math.cos(a))+physu15_ray(268,142,268+70*Math.sin(b),142+70*Math.cos(b))+arrow(137,cy+66,223,cy+66,physu15_K,1.5)+arrow(223,cy+66,137,cy+66,physu15_K,1.5)+physu15_t(180,cy+84,'D (same for both)')+physu15_l(135,cy,137,cy+72,physu15_D,1,'2 3')+physu15_l(225,cy,223,cy+72,physu15_D,1,'2 3')+physu15_t(12,18,'air: crests far apart',physu15_K,'start')+physu15_t(12,222,'water: closer',physu15_K,'start');
+physu15_S('front',s)}
+
+/* total internal reflection */
+{const sx=110,sy=160,top=55;let s=bg(180)+physu15_r(0,top,360,125,physu15_W)+physu15_l(0,top,360,top);
+[[30,physu15_G],[48.75,'#c77d00'],[60,physu15_R]].forEach(([d,c])=>{const t=physu15_rad(d),x=sx+(sy-top)*Math.tan(t);s+=physu15_ray(sx,sy,x,top,c);
+ const o=1.33*Math.sin(t);if(o<.99){const q=Math.asin(o);s+=physu15_ray(x,top,x+45*Math.sin(q),top-45*Math.cos(q),c)}else if(d<50)s+=physu15_ray(x,top,x+60,top-1,c);else s+=physu15_ray(x,top,x+(x-sx)*.6,top+(sy-top)*.6,c)});
+physu15_S('tir',s+physu15_dot(sx,sy)+physu15_t(sx-10,sy+5,'lamp',physu15_K,'end')+physu15_t(150,24,'30°: out',physu15_G)+physu15_t(268,42,'48.8°: skims',"#8a5a06")+physu15_t(346,170,'60°: trapped',physu15_R,'end'))}
+
+/* raindrop: exact path for n = 1.333 */
+{const cx=195,cy=105,R=75,i=physu15_rad(59.4),r=physu15_rad(40.2);
+/* sunlight travels to the right and meets the drop above centre */
+const at=f=>[cx+R*Math.cos(f),cy-R*Math.sin(f)],f1=Math.PI-i,p1=at(f1),step=Math.PI-2*r,p2=at(f1-step),p3=at(f1-2*step),out=physu15_rad(180+42.1),e=[p3[0]+80*Math.cos(out),p3[1]-80*Math.sin(out)];
+physu15_S('drop',bg(210)+`<circle cx="${cx}" cy="${cy}" r="${R}" fill="${physu15_W}" stroke="${physu15_K}" stroke-width="2"/>`+physu15_ray(10,p1[1],p1[0],p1[1],'#c77d00',3)+physu15_ray(p1[0],p1[1],p2[0],p2[1],'#c77d00')+physu15_ray(p2[0],p2[1],p3[0],p3[1],'#c77d00')+physu15_ray(p3[0],p3[1],e[0],e[1],physu15_R,3)
++physu15_l(p3[0],p3[1],p3[0]-95,p3[1],physu15_D,1.5,'4 4')+physu15_t(12,p1[1]-8,'sunlight',physu15_K,'start')+physu15_t(p3[0]-70,p3[1]+18,'42°',physu15_R)+physu15_t(350,24,'in, reflect, out',physu15_K,'end',11))}
+
+/* diver's window: 1 m = 45 px */
+{const h=90,w=h*Math.tan(physu15_rad(48.75));physu15_S('window',bg(160)+physu15_r(0,35,360,125,physu15_W)+physu15_l(0,35,360,35)+physu15_l(180-w,35,180+w,35,'#ffc93c',6)+physu15_ray(180-w,35,180,125)+physu15_ray(180+w,35,180,125)+physu15_l(180,35,180,125,physu15_D,1.5,'4 4')+physu15_dot(180,129,physu15_V,7)
++physu15_t(135,24,'sky window')+physu15_t(186,80,'2.0 m',physu15_K,'start')+physu15_t(180+w/2+8,28,'r = 2.3 m')+physu15_t(152,110,'48.8°',physu15_K,'end'))}
+
+physu15_S('glasses',physu15_r(0,0,360,150,'#fff6e6','rx="10"')+physu15_r(0,115,360,35,'#d9b48a')+[95,185].map(x=>`<circle cx="${x}" cy="78" r="36" fill="#dff0ff" fill-opacity=".8" stroke="${physu15_K}" stroke-width="4"/>`).join('')+stroke('M131 74q9-8 18 0',physu15_K,4)+stroke('M59 72L20 60M221 72L262 60',physu15_K,4)
++`<path d="M175 114V76q10-20 20 0v38Z" fill="#f2c29b" stroke="${physu15_K}" stroke-width="2"/>`+toonAt('j','laugh',270,40,1));
+
+/* ray diagrams: object at distance o (cm), focal f, k px per cm, object height h (px) */
+function physu15_lens(id,f,o,k,x0,h){const ax=110,di=1/(1/f-1/o),m=-di/o,ox=x0-o*k,ix=x0+di*k,oy=ax-h,iy=ax-h*m,virt=di<0;
+ const ext=(x1,y1,x2,y2,xe)=>[xe,y1+(y2-y1)*(xe-x1)/(x2-x1)];
+ let s=bg(200)+physu15_l(5,ax,355,ax,physu15_D,1.5)+`<ellipse cx="${x0}" cy="${ax}" rx="9" ry="78" fill="#dff0ff" stroke="${physu15_B}" stroke-width="2"/>`
+ +[-f,f].map(v=>physu15_dot(x0+v*k,ax,physu15_K,3)+physu15_t(x0+v*k,ax+16,'F')).join('');
+ const xe=virt?345:Math.min(350,ix+30);
+ s+=physu15_ray(ox,oy,x0,oy)+physu15_ray(x0,oy,...ext(x0,oy,x0+f*k,ax,xe))+physu15_ray(ox,oy,x0,ax,physu15_G)+physu15_ray(x0,ax,...ext(ox,oy,x0,ax,xe),physu15_G);
+ if(virt)s+=physu15_l(x0,oy,ix,iy,physu15_R,1.5,'4 4')+physu15_l(x0,ax,ix,iy,physu15_G,1.5,'4 4');
+ s+=arrow(ox,ax,ox,oy,physu15_K,3.5)+arrow(ix,ax,ix,iy,physu15_V,3.5)+physu15_t(virt?ox:ox+14,virt?ax+32:ax+16,'object, '+o+' cm',physu15_K,'middle',11)+physu15_t(virt?ix:ix,virt?iy-8:iy+30,'image, '+Math.abs(Math.round(di))+' cm',physu15_V,'middle',11);
+ physu15_S(id,s)}
+physu15_lens('lensA',10,30,5.5,195,50);
+physu15_lens('lensB',10,6,9,200,30);
+
+physu15_S('bubble',physu15_r(0,0,360,140,'#eaf6ff','rx="10"')+[[110,68,45],[200,52,30],[255,90,36]].map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#fff" fill-opacity=".5" stroke="${physu15_V}" stroke-width="2"/>`+['#e23b4a','#ffd23c','#3fb56a','#2f7de1'].map((c,i)=>stroke(`M${x-r+7+i*3} ${y}A${r-7-i*3} ${r-7-i*3} 0 0 1 ${x} ${y-r+7+i*3}`,c,3)).join('')).join('')+toonAt('j','wow',8,62,.95));
+
+/* two slits set-up */
+{let s=bg(210)+physu15_r(100,0,10,70,physu15_K)+physu15_r(100,82,10,46,physu15_K)+physu15_r(100,140,10,70,physu15_K);
+for(let x=20;x<=92;x+=18)s+=physu15_l(x,45,x,165,physu15_B,2,'');
+[76,134].forEach(y=>[25,50,75].forEach(r=>s+=stroke(`M110 ${y-r}A${r} ${r} 0 0 1 110 ${y+r}`,physu15_B,1.3,'opacity=".6"')));
+s+=physu15_r(310,10,8,190,'#1d2433');for(let k=-3;k<=3;k++)s+=physu15_r(321,105+k*28-7,18,14,'#ffc93c',`opacity="${1-Math.abs(k)*.18}"`);
+physu15_S('slits',s+physu15_ray(110,76,310,49,physu15_R,2)+physu15_ray(110,134,310,49,physu15_R,2)+physu15_t(96,79,'d',physu15_R,'end',14)+physu15_l(100,76,100,134,physu15_R,2)+physu15_t(300,207,'screen',physu15_K,'end',11)+physu15_t(14,30,'one colour',physu15_K,'start',11))}
+
+/* path difference: rays at angle θ */
+{const t=physu15_rad(28),y1=55,y2=145,x=70,ux=Math.cos(t),uy=-Math.sin(t),dL=(y2-y1)*Math.sin(t),fx=x+dL*ux,fy=y2+dL*uy;
+physu15_S('path',bg(200)+physu15_r(64,10,6,40,physu15_K)+physu15_r(64,60,6,80,physu15_K)+physu15_r(64,150,6,40,physu15_K)
++physu15_ray(x,y1,x+230*ux,y1+230*uy)+physu15_ray(x,y2,x+260*ux,y2+260*uy)+physu15_l(x,y1,fx,fy,physu15_V,2,'5 3')+physu15_l(x,y2,fx,fy,physu15_G,6)+physu15_l(x,y2,x+90,y2,physu15_D,1.5,'4 4')
++physu15_t(52,104,'d',physu15_K,'middle',15)+physu15_l(58,y1,58,y2,physu15_K,1.5)+physu15_t(x+24,y2+24,'extra path: d sin θ',physu15_G,'start')+physu15_t(x+62,y2-7,'θ',physu15_K,'middle',14)+physu15_t(350,190,'to the same far point',physu15_K,'end',11))}
+
+/* intensity graphs: x = sin θ in units of λ/d or λ/a */
+function physu15_igraph(id,H,fns,x0,x1,ticks,xl){const X=x=>20+(x-x0)/(x1-x0)*320,base=H-34,Y=v=>base-v*(base-22);
+ physu15_S(id,bg(H)+physu15_l(20,base,340,base,physu15_D,1.5)+fns.map(([f,c,w,dash])=>stroke(physu15_path(f,x0,x1,600,X,Y),c,w,dash?'stroke-dasharray="5 4"':'')).join('')
+ +ticks.map(([v,l])=>physu15_l(X(v),base,X(v),base+5,physu15_D,1.5)+physu15_t(X(v),base+17,l,'#5b6576','middle',11)).join('')+physu15_t(180,H-4,xl,physu15_K,'middle',11));return {X,Y}}
+const physu15_sinc=b=>Math.abs(b)<1e-6?1:(Math.sin(b)/b)**2;
+{const g=physu15_igraph('two',160,[[m=>Math.cos(Math.PI*m)**2,physu15_B,3]],-3,3,[-3,-2,-1,0,1,2,3].map(v=>[v,String(v).replace('-','−')]),'order m = d sin θ ÷ λ');
+document.getElementById('physu15_two').innerHTML+=physu15_t(20,16,'peak 4I₁',physu15_B,'start',11)}
+{const g=physu15_igraph('one',190,[[u=>physu15_sinc(Math.PI*u),physu15_R,3]],-3.5,3.5,[-3,-2,-1,0,1,2,3].map(v=>[v,String(v).replace('-','−')]),'a sin θ ÷ λ');
+document.getElementById('physu15_one').innerHTML+=physu15_t(g.X(0)+32,26,'I₀',physu15_R)+physu15_t(g.X(1.5),g.Y(.045)-34,'4.7%',physu15_R,'middle',11)+physu15_t(g.X(1),140,'dark',physu15_K,'middle',10)+physu15_t(g.X(-1),140,'dark',physu15_K,'middle',10)}
+{const N=n=>m=>{const s=Math.sin(Math.PI*m);return Math.abs(s)<1e-6?1:(Math.sin(n*Math.PI*m)/(n*s))**2};
+physu15_igraph('grat',160,[[N(2),physu15_D,2,1],[N(10),physu15_V,2.5]],-1.5,1.5,[-1,0,1].map(v=>[v,String(v).replace('-','−')]),'order m (dashed: 2 slits, solid: 10 slits)')}
+
+physu15_S('film',bg(150)+physu15_r(0,65,360,45,'#e9ddff')+physu15_l(0,65,360,65)+physu15_l(0,110,360,110)+physu15_ray(70,10,130,65,physu15_K)+physu15_ray(130,65,185,15,physu15_R)+physu15_ray(130,65,155,110,physu15_D)+physu15_ray(155,110,180,65,physu15_B)+physu15_ray(180,65,235,15,physu15_B)
++physu15_t(182,12,'1: flipped',physu15_R,'end',11)+physu15_t(240,26,'2: no flip',physu15_B,'start',11)+physu15_t(350,92,'soap, n = 1.33',physu15_K,'end')+physu15_t(350,135,'air',physu15_K,'end')+physu15_t(14,135,'slant drawn; maths is straight on',physu15_D,'start',10)+arrow(40,88,40,108,physu15_K,1.5)+arrow(40,88,40,67,physu15_K,1.5)+physu15_t(52,92,'t',physu15_K,'middle',14));
+
+/* rainbow geometry */
+physu15_S('bow',bg(180,'#eaf6ff')+physu15_r(0,150,360,30,'#b9d8a8')+['#e23b4a','#ffd23c','#3fb56a','#2f7de1','#7a5cd6'].map((c,i)=>stroke(`M${150+i*5} 150A${110-i*5} ${110-i*5} 0 0 1 ${370-i*5-10} 150`,c,5)).join('')
++toonAt('j','happy',22,100,.8)+physu15_l(55,125,260,150,physu15_D,1.5,'5 4')+physu15_l(55,125,215,13,physu15_K,1.5)+physu15_t(120,112,'42°',physu15_K)+arrow(8,116,48,122,'#c77d00',3)+physu15_t(10,100,'sunlight',physu15_K,'start',11)+physu15_t(262,170,'to your shadow’s direction',physu15_K,'middle',11));
+
+physu15_S('chime',bg(150,'#eef7f2')+[0,1,2,3].map(i=>{const x=30+i*78;return `<path d="M${x} 50Q${x+32} 100 ${x+64} 50L${x+84} 110Q${x+52} 160 ${x+20} 110Z" fill="#dfe5ee" stroke="${physu15_K}" stroke-width="2"/>`}).join('')+physu15_t(62,35,'20 m wide')+arrow(62,42,30,42,physu15_K,1.5)+arrow(62,42,94,42,physu15_K,1.5)+physu15_t(340,28,'λ ≈ 0.4 to 0.75 m',physu15_V,'end'));
+
+physu15_S('map',bg(120)+[[8,'rays','things ≫ λ','lenses'],[130,'waves','things ~ λ','slits, films'],[252,'photons','very faint light','next story']].map(([x,a,b,c],i)=>physu15_r(x,20,100,80,i<2?'#fff':'#f0ebff',`rx="12" stroke="${physu15_K}" stroke-width="2"`)+physu15_t(x+50,44,a,physu15_B,'middle',14)+physu15_t(x+50,65,b,physu15_K,'middle',11)+physu15_t(x+50,84,c,'#5b6576','middle',11)).join(''));
+
+/* tool 1: refraction */
+{const $=i=>document.getElementById('physu15_'+i);
+const draw=()=>{const th=+$('th').value,n1=+$('n1').value,n2=+$('n2').value,a=physu15_rad(th),s2=n1*Math.sin(a)/n2,cx=180,cy=115,R=100;
+ const tint=n=>`rgba(47,125,225,${((n-1)*.25).toFixed(2)})`;
+ let s=bg(230)+physu15_r(0,0,360,115,tint(n1))+physu15_r(0,115,360,115,tint(n2))+physu15_l(0,cy,360,cy)+physu15_l(cx,10,cx,220,physu15_D,1.5,'5 4')
+ +physu15_ray(cx-R*Math.sin(a),cy-R*Math.cos(a),cx,cy,physu15_R,3.5)+physu15_ray(cx,cy,cx+R*Math.sin(a),cy-R*Math.cos(a),s2>1?physu15_R:'#f29aa2',s2>1?3.5:2);
+ if(s2<=1){const b=Math.asin(s2);s+=physu15_ray(cx,cy,cx+R*Math.sin(b),cy+R*Math.cos(b),physu15_R,3.5)}
+ else s+=physu15_t(180,190,'total internal reflection',physu15_R,'middle',14);
+ physu15_S('simS',s+physu15_t(12,22,'n₁ = '+n1.toFixed(2),physu15_K,'start')+physu15_t(12,218,'n₂ = '+n2.toFixed(2),physu15_K,'start'));
+ $('oth').textContent=th+'°';$('on1').textContent=n1.toFixed(2);$('on2').textContent=n2.toFixed(2);
+ $('r2').textContent=s2>1?'none':(Math.asin(s2)*180/Math.PI).toFixed(1)+'°';$('rc').textContent=n1>n2?(Math.asin(n2/n1)*180/Math.PI).toFixed(1)+'°':'none'};
+['th','n1','n2'].forEach(i=>$(i).oninput=draw);draw()}
+
+/* tool 2: double slit with finite width, screen from −30 mm to +30 mm */
+{const $=i=>document.getElementById('physu15_'+i);
+const draw=()=>{const wl=+$('wl').value,d=+$('d').value,a=+$('a').value,L=+$('L').value,lam=wl*1e-9;
+ const sinT=y=>y/Math.hypot(y,L),env=y=>physu15_sinc(Math.PI*a*1e-3*sinT(y/1000)/lam),I=y=>env(y)*Math.cos(Math.PI*d*1e-3*sinT(y/1000)/lam)**2;
+ const X=y=>180+y*16/3,Y=v=>160-v*135,col=physu15_hue(wl);
+ let s=bg(230)+physu15_l(20,160,340,160,physu15_D,1.5)+physu15_r(20,180,320,28,'#111826');
+ for(let px=0;px<320;px++){const y=(px+.5-160)*3/16;s+=physu15_r(20+px,180,1.2,28,col,`opacity="${Math.sqrt(I(y)).toFixed(3)}"`)}
+ s+=stroke(physu15_path(env,-30,30,240,X,Y),physu15_D,1.5,'stroke-dasharray="4 4"')+stroke(physu15_path(I,-30,30,1280,X,Y),col==='hsl(60,90%,55%)'?'#c9a400':col,2)
+ +[-30,-15,0,15,30].map(v=>physu15_t(X(v),174,String(v).replace('-','−'),'#5b6576','middle',10)).join('')+physu15_t(352,224,'screen position, mm',physu15_K,'end',11)+physu15_t(20,16,'dashed: one-slit envelope',physu15_D,'start',11);
+ physu15_S('simP',s);
+ $('owl').textContent=wl+' nm';$('od').textContent=d.toFixed(2)+' mm';$('oa').textContent=a.toFixed(3)+' mm';$('oL').textContent=L.toFixed(1)+' m';
+ $('rs').textContent=(lam*L/(d*1e-3)*1000).toFixed(2)+' mm';$('rw').textContent=(2*lam*L/(a*1e-3)*1000).toFixed(1)+' mm';$('rm').textContent=(d/a).toFixed(1)};
+['wl','d','a','L'].forEach(i=>$(i).oninput=draw);draw()}
+</script>
+</body>
+</html>

@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Physics U14: Waves and sound</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=STIX+Two+Text:ital,wght@0,500;1,500&family=Bangers&display=swap">
+<link rel="stylesheet" href="book.css">
+<style>
+/* this chapter only (shared look: book.css) */
+.ex h4 .m,.ex h4 .m span{color:inherit;font-weight:inherit;margin:0}
+.parts .part>span{flex:1 1 100%}
+.physu14p{font-size:15px}
+.physu14go{display:block;margin-top:6px;font-size:13px;font-weight:700;color:var(--teal2)}
+.cover .six{font-size:52px}
+.cover h1{margin-top:20px}
+.mapc em{margin-left:auto;color:var(--dim);font-style:normal}
+</style>
+</head>
+<body>
+<div id="book">
+<!-- 1 -->
+<section class="pg" data-t="Cover">
+ <div class="cm cover">
+  <span class="six">U14</span>
+  <span class="ep">PHYSICS · UNIVERSITY YEAR 2</span>
+  <h1>Waves and sound</h1>
+  <p style="color:#1d2433;font-weight:700">Ropes, guitars, sirens and earthquakes</p>
+  <svg class="fig" viewBox="0 0 360 190" id="physu14_cover"></svg>
+ </div>
+ <div class="quote">A siren goes by: <i>eee-ooo</i>. The driver hears one steady note. Who is wrong, you or the driver?<small>You will answer this on page 16.</small></div>
+ <div class="cast">
+  <div><svg viewBox="0 0 80 80" data-who="j" data-mood="happy"></svg><span><b>Jun</b><br>Student. Plays guitar, loudly.</span></div>
+  <div><svg viewBox="0 0 80 80" data-who="d" data-mood="point"></svg><span><b>Professor Delta</b><br>A cat shaped like Δ, the sign for “change”.</span></div>
+ </div>
+ <div class="mapc">
+  <div><b>?</b>Get ready<em>p. 2</em></div>
+  <div><b>01</b>The wave equation<em>p. 3</em></div>
+  <div><b>02</b>Standing waves<em>p. 10</em></div>
+  <div><b>03</b>Doppler effect<em>p. 16</em></div>
+  <div><b><span style="color:var(--teal)">✎</span></b>Together<em>p. 20</em></div>
+  <div><b><span style="color:var(--coral)">✦</span></b>Explore: quakes and orcas<em>p. 21</em></div>
+  <div><b><span style="color:var(--blue)">⚙</span></b>Tech tool: wave labs<em>p. 22</em></div>
+  <div><b><span style="color:var(--violet)">✔</span></b>Review and boss battle<em>p. 23</em></div>
+  <div><b><span style="color:var(--violet)">⚑</span></b>Milestone check<em>p. 26</em></div>
+ </div>
+ <div class="hint">Swipe left or tap Next to turn the page →</div>
+</section>
+
+<!-- 2 -->
+<section class="pg" data-t="Get ready">
+<div class="cm"><span class="nar">Warm-up</span><div class="say j" data-mood="think"><div>In <a href="physu7.html">Oscillations</a> one thing bounced. What if a whole rope bounces?</div></div><div class="say d" data-mood="happy"><div>Then every point is an oscillator, passing the motion on. Six checks first. Angles are in <b>radians</b>.</div></div></div><div class="ready"><div class="from">Physics F7 · Waves</div><h4>1 &nbsp;A wave has <m>f = 5.0</m> Hz and wavelength 2.0 m. Its speed?</h4><div class="part"><button class="reveal" data-a="#v = fλ = 5.0 × 2.0 = 10# m/s.">Show answer</button></div><a class="physu14go" href="physf7.html#p10">Rusty? Physics F7 ›</a></div><div class="ready"><div class="from">Physics U7 · Oscillations</div><h4>2 &nbsp;<m>y = A cos 10t</m>. What are <m>ω</m> and the period?</h4><div class="part"><button class="reveal" data-a="#ω = 10# rad/s, #T = \frac{2π}{10} = 0.63# s.">Show answer</button></div><a class="physu14go" href="physu7.html#p4">Rusty? Physics U7 ›</a></div><div class="ready"><div class="from">Maths U9 · Partial derivatives</div><h4>3 &nbsp;Find <m>\frac{∂}{∂x} sin(2x − 5t)</m>.</h4><div class="part"><button class="reveal" data-a="#2 cos(2x − 5t)#. “Partial” means: change x only, hold t still.">Show answer</button></div><a class="physu14go" href="u9.html#p11">Rusty? Maths U9 ›</a></div><div class="ready"><div class="from">Maths Chapter 2 · Logarithms</div><h4>4 &nbsp;What is <m>log_{10} 1000</m>?</h4><div class="part"><button class="reveal" data-a="3, because #10^3 = 1000#.">Show answer</button></div><a class="physu14go" href="w2.html#p10">Rusty? Maths chapter 2 ›</a></div><div class="ready"><div class="from">Maths U3 · Sine of a sum</div><h4>5 &nbsp;Expand <m>sin(a + b)</m>.</h4><div class="part"><button class="reveal" data-a="#sin a cos b + cos a sin b#.">Show answer</button></div><a class="physu14go" href="u3.html#p20">Rusty? Maths U3 ›</a></div><div class="ready"><div class="from">Physics U2 · Newton's laws</div><h4>6 &nbsp;A net force of 0.50 N acts on 0.010 kg. Acceleration?</h4><div class="part"><button class="reveal" data-a="#a = \frac{F}{m} = 50# m/s².">Show answer</button></div><a class="physu14go" href="physu2.html">Rusty? Physics U2 ›</a></div>
+</section>
+
+<!-- 3 -->
+<section class="pg" data-ep="1" data-t="01 The rope at the dock">
+<div class="strip"><div class="n">01</div><div><small>Episode 1 <span class="stars" data-ep="1"></span></small><h1>The wave equation</h1></div></div><div class="goal"><b>Learning<br>goal</b><div>Describe a moving wave with <m>y(x, t)</m>, and see why Newton’s law makes it move.</div></div><p class="lead">A <b>wave</b> carries energy from place to place. The material only wiggles; it does not travel with the wave.</p><div class="cm"><span class="nar">A dock on the Sunshine Coast (story scene)</span><svg class="fig" viewBox="0 0 360 180" id="physu14_dock"></svg><div class="say j" data-mood="wow"><div>I flicked the rope and the bump ran all the way to the post!</div></div><div class="say d" data-mood="point"><div>Watch the knot in the middle. Does it run to the post too?</div></div><div class="say j" data-mood="confused"><div>No… it jumps up, comes down, and stays where it was.</div></div></div><div class="think"><div class="tag">Think first</div><div class="q"><b>1</b><div>In which direction does the knot move, compared with the bump? <button class="reveal" data-a="At right angles to it: the bump goes along, the knot goes up and down. That is a transverse wave.">Answer</button></div></div><div class="q"><b>2</b><div>You pull the rope tighter. Will the bump be faster or slower? <button class="reveal" data-a="Faster. A tighter rope pulls each piece back harder. The formula is on page 5.">Answer</button></div></div></div>
+</section>
+
+<!-- 4 -->
+<section class="pg" data-ep="1" data-t="01 A shape that travels">
+<p class="physu14p">Let <m>y(x, t)</m> be how high the rope is at position <m>x</m> and time <m>t</m>. It has <b>two</b> inputs.</p><p class="physu14p">A bump that keeps its shape and moves right at speed <m>v</m> is <m>y = f(x − vt)</m>. Why the minus? To stay on the same spot of the bump, keep <m>x − vt</m> fixed. As <m>t</m> grows, <m>x</m> must grow too.</p><svg class="fig" viewBox="0 0 360 150" id="physu14_pulse"></svg>
+<div class="cap">The same bump at <m>t = 0</m> and <m>t = 0.10</m> s, moving at 20 m/s: it shifted 2.0 m.</div><h2 class="sec">The wave that repeats</h2><div class="board"><h4>Sinusoidal wave</h4><span class="m eq">y = A sin(kx − ωt)</span><span class="m eq">k = \frac{2π}{λ}, ω = 2πf</span><span class="m eq">v = \frac{ω}{k} = fλ</span><small><m>kx + ωt</m> travels the other way (to the left).</small></div><div class="tbl-wrap"><table class="tbl"><tr><th>letter</th><th>name</th><th>meaning</th></tr><tr><td><m>A</m></td><td>amplitude (m)</td><td>biggest height</td></tr><tr><td><m>λ</m></td><td>wavelength (m)</td><td>length of one repeat</td></tr><tr><td><m>k</m></td><td>wave number (rad/m)</td><td>radians per metre</td></tr><tr><td><m>ω</m></td><td>angular frequency (rad/s)</td><td>radians per second</td></tr></table></div><svg class="fig" viewBox="0 0 360 270" id="physu14_snap"></svg>
+<div class="cap">Top: a photo of the whole rope. Bottom: a film of one point.</div><div class="side"><b>New word</b><span>Here <m>k</m> is <b>not</b> a spring constant. It is the wave number.</span></div>
+</section>
+
+<!-- 5 -->
+<section class="pg" data-ep="1" data-t="01 Why it moves">
+<h2 class="sec">Why it is true: Newton on a tiny piece</h2><p class="physu14p">Take a short piece of rope of length <m>Δx</m>. Let <m>μ</m> be the mass per metre and <m>F_T</m> the tension. Its mass is <m>μΔx</m>.</p><svg class="fig" viewBox="0 0 360 190" id="physu14_element"></svg>
+<div class="cap">The two tension pulls point in slightly different directions, because the rope is curved.</div><div class="proof"><h4>Small slopes</h4><ol><li>Upward part of one pull is about <m>F_T × \t{slope}</m>, and the slope is <m>\frac{∂y}{∂x}</m>.</li><li>Net up force = <m>F_T ×</m> (slope at right end − slope at left end)</li><li>That change in slope is about <m>\frac{∂^2 y}{∂x^2} Δx</m>.</li><li>Newton: <m>μΔx \frac{∂^2 y}{∂t^2} = F_T \frac{∂^2 y}{∂x^2} Δx</m></li></ol><div class="qed">∎</div></div><div class="board"><h4>The wave equation</h4><span class="m eq">\frac{∂^2 y}{∂t^2} = v^2 \frac{∂^2 y}{∂x^2}</span><span class="m eq">v = \sqrt{\frac{F_T}{μ}} \t{  (string)}</span></div><p class="physu14p">In words: a piece accelerates in proportion to how <b>curved</b> the rope is there. (<a href="u9.html#p13">Second partial derivatives</a>.)</p><p class="physu14p">Any <m>f(x − vt)</m> works. The chain rule gives <m>\frac{∂^2 y}{∂x^2} = f''</m> and <m>\frac{∂^2 y}{∂t^2} = v^2 f''</m>.</p><div class="side tip"><b>Speed</b><span>The rope and its tension set <m>v</m>. Your hand sets <m>f</m>. Then <m>λ = v ÷ f</m>.</span></div>
+</section>
+
+<!-- 6 -->
+<section class="pg" data-ep="1" data-t="01 Examples 1–3">
+<div class="ex"><h4><span>Example 1</span>A rope wave is <m>y = 0.030 sin(2.0x − 40t)</m> (metres, seconds). Find <m>λ</m>, <m>f</m>, <m>v</m>.</h4><div class="sol"><b>Solution</b>
+<m>λ = \frac{2π}{2.0} = 3.14</m> m<span class="why">k is the number beside x.</span><m>f = \frac{40}{2π} = 6.37</m> Hz<span class="why">ω is the number beside t.</span><m>v = \frac{40}{2.0} = 20</m> m/s<span class="why">Minus sign: it moves toward +x.</span>
+<div class="ans">3.14 m, 6.37 Hz, 20 m/s</div></div></div><div class="ex"><h4><span>Example 2</span>The rope has <m>μ = 0.25</m> kg/m (made-up). What tension gives that speed? How fast does a point of the rope move at most?</h4><div class="sol"><b>Solution</b>
+<m>F_T = μv^2 = 0.25 × 400 = 100</m> N<span class="why">Solve v = √(F/μ).</span><m>\frac{∂y}{∂t} = −1.2 cos(2.0x − 40t)</m><span class="why">Change t only. 0.030 × 40 = 1.2.</span>largest speed <m>= Aω = 1.2</m> m/s<span class="why">This is the point’s speed, not the wave’s 20 m/s.</span>
+<div class="ans">100 N; 1.2 m/s</div></div></div><div class="ex"><h4><span>Example 3</span>Check that this wave obeys the wave equation, and find the average power it carries.</h4><div class="sol"><b>Solution</b>
+<m>\frac{∂^2 y}{∂t^2} = −1600y</m>, <m>\frac{∂^2 y}{∂x^2} = −4y</m><span class="why">Differentiate twice each way.</span><m>−1600y = v^2(−4y)</m>, so <m>v^2 = 400</m><span class="why">True with v = 20 m/s.</span><m>P = \frac{1}{2}μω^2 A^2 v</m><span class="why">Each metre holds the SHM energy ½μω²A², and v metres pass each second.</span><m>P = 0.5 × 0.25 × 1600 × 0.0009 × 20 = 3.6</m> W
+<div class="ans">It fits; 3.6 W</div></div></div>
+</section>
+
+<!-- 7 -->
+<section class="pg" data-ep="1" data-t="01 Sound and loudness">
+<h2 class="sec">Sound: a push that travels</h2><p class="physu14p">In air the wiggle is <b>along</b> the direction of travel: squeezed, spread, squeezed. That is a <b>longitudinal</b> wave. The same wave equation holds, with <m>v = \sqrt{\frac{B}{ρ}}</m> (<m>B</m>: how hard the material is to squeeze; <m>ρ</m>: density).</p><p class="physu14p">In air, <m>v ≈ 331 + 0.6T</m> m/s (<m>T</m> in °C): about 343 m/s at 20 °C.</p><h2 class="sec">Intensity</h2><p class="physu14p"><b>Intensity</b> <m>I</m> is power per square metre. A small source sends power <m>P</m> evenly over a sphere of area <m>4πr^2</m>.</p><svg class="fig" viewBox="0 0 360 170" id="physu14_sphere"></svg>
+<div class="cap">Twice as far: the same power covers 4 times the area.</div><div class="board"><h4>Intensity and decibels</h4><span class="m eq">I = \frac{P}{4πr^2}</span><span class="m eq">β = 10 log_{10} \frac{I}{I_0} \t{ dB}</span><small><m>I_0 = 1.0 × 10^{−12}</m> W/m², about the quietest sound a good ear hears at 1000 Hz.</small></div><p class="physu14p">Why a log? Ears handle a range of a million million in intensity. A <a href="w2.html#p14">log scale</a> squeezes it into 0 to 120.</p><svg class="fig" viewBox="0 0 360 170" id="physu14_db"></svg>
+<div class="cap">Rough, typical levels.</div><div class="side tip"><b>Two facts</b><span>Ten times the intensity is <b>+10 dB</b>. Twice the intensity is <b>+3 dB</b>, since <m>10 log_{10} 2 = 3.01</m>.</span></div>
+</section>
+
+<!-- 8 -->
+<section class="pg" data-ep="1" data-t="01 Examples 4–6">
+<div class="ex"><h4><span>Example 4</span>A speaker gives 0.50 W of sound evenly in all directions (made-up). Level at 4.0 m?</h4><div class="sol"><b>Solution</b>
+<m>I = \frac{0.50}{4π × 16} = 2.49 × 10^{−3}</m> W/m²<span class="why">Spread over a sphere.</span><m>β = 10 log_{10}(2.49 × 10^9) = 94.0</m> dB<span class="why">Divide by I₀ first.</span>
+<div class="ans">94 dB</div></div></div><div class="ex"><h4><span>Example 5</span>What is the level at 8.0 m?</h4><div class="sol"><b>Solution</b>
+<m>I</m> is <m>\frac{1}{4}</m> as big<span class="why">Twice the distance.</span><m>Δβ = 10 log_{10} \frac{1}{4} = −6.0</m> dB<span class="why">Ratios become differences.</span><m>β = 94.0 − 6.0 = 88</m> dB
+<div class="ans">88 dB (real rooms echo, so the drop is smaller indoors)</div></div></div><div class="ex"><h4><span>Example 6</span>One trumpet gives 70 dB at your seat (made-up). What do 2 give? What do 10 give?</h4><div class="sol"><b>Solution</b>
+2: <m>70 + 10 log_{10} 2 = 73</m> dB<span class="why">Add intensities, then take the log.</span>10: <m>70 + 10 log_{10} 10 = 80</m> dB<span class="why">Ten times the intensity.</span>
+<div class="ans">73 dB and 80 dB</div></div></div>
+</section>
+
+<!-- 9 -->
+<section class="pg" data-ep="1" data-t="01 Practice and mistakes">
+<div class="prob"><div class="goalmini">You can read a wave and a sound level.</div><h4>Problem set 1</h4><div class="parts"><div class="part">(1) <m>y = 0.010 sin(5.0x − 100t)</m>. Find <m>v</m> and <m>λ</m>. <button class="reveal" data-a="#v = \frac{100}{5.0} = 20# m/s, #λ = \frac{2π}{5.0} = 1.26# m.">Answer</button></div><div class="part">(2) A string has <m>μ = 0.010</m> kg/m and tension 90 N. Wave speed? <button class="reveal" data-a="#v = \sqrt{\frac{90}{0.010}} = 95# m/s.">Answer</button></div><div class="part">(3) <m>I = 1.0 × 10^{−5}</m> W/m². Level? <button class="reveal" data-a="#10 log_{10}(10^7) = 70# dB.">Answer</button></div><div class="part">(4) A level of 90 dB. Intensity? <button class="reveal" data-a="#I = I_0 × 10^9 = 1.0 × 10^{−3}# W/m².">Answer</button></div><div class="part">(5) You move 10 times farther from a small source outdoors. Change in level? <button class="reveal" data-a="#I# is divided by 100: #−20# dB.">Answer</button></div><div class="part">(6) Speed of sound on a −10 °C morning at Whistler? <button class="reveal" data-a="#331 + 0.6 × (−10) = 325# m/s.">Answer</button></div></div></div><div class="cm"><span class="nar">Jun’s notebook</span><div class="say j" data-mood="proud"><div>Two friends each shout at 60 dB. Together: 120 dB. Painful!</div></div><div class="say d" data-mood="wow"><div>Then two friends could hurt your ears. Add the <b>intensities</b>, not the decibels.</div></div><div class="say j" data-mood="facepalm"><div>Twice the intensity… 63 dB.</div></div></div><div class="warn"><h4>Common mistake</h4>
+<p class="no">60 dB + 60 dB = 120 dB</p>
+<p class="yes"><m>60 + 10 log_{10} 2 = 63</m> dB</p></div><div class="further"><div class="tag">Think further</div><p class="physu14p">Why does the intensity of a wave go as amplitude²?</p><div class="part"><button class="reveal" data-a="Energy goes as #\frac{1}{2}ω^2 A^2# for every piece, just like a spring. Double A, four times the intensity: +6 dB.">Show idea</button></div></div>
+</section>
+
+<!-- 10 -->
+<section class="pg" data-ep="2" data-t="02 The guitar">
+<div class="strip"><div class="n">02</div><div><small>Episode 2 <span class="stars" data-ep="2"></span></small><h1>Standing waves</h1></div></div><div class="goal"><b>Learning<br>goal</b><div>Add two waves, and find which notes a string or a pipe can play.</div></div><p class="lead">Guitars, flutes, organ pipes and your own voice pick out certain notes. Why those and no others?</p><div class="cm"><span class="nar">Jun’s bedroom (story scene)</span><svg class="fig" viewBox="0 0 360 170" id="physu14_guitar"></svg><div class="say j" data-mood="happy"><div>I pluck the string. It does not run anywhere. It just swells in the middle!</div></div><div class="say d" data-mood="think"><div>Waves <b>are</b> running on it, both ways at once. You see their sum.</div></div></div><div class="think"><div class="tag">Think first</div><div class="q"><b>1</b><div>Two bumps meet head on. Do they bounce, stick, or pass through? <button class="reveal" data-a="They pass through. While they overlap, their heights add.">Answer</button></div></div><div class="q"><b>2</b><div>You press the string at its middle point (12th fret). What happens to the note? <button class="reveal" data-a="Half the length gives twice the frequency: one octave higher.">Answer</button></div></div></div>
+</section>
+
+<!-- 11 -->
+<section class="pg" data-ep="2" data-t="02 Superposition and beats">
+<div class="box"><h4>Superposition principle</h4><div>When waves overlap, the total displacement is the <b>sum</b> of the separate displacements.</div></div><p class="physu14p">Why it is true: the wave equation is <b>linear</b>. If <m>y_1</m> and <m>y_2</m> each solve it, so does <m>y_1 + y_2</m>, because the derivative of a sum is the sum of the derivatives. (It holds for small waves.)</p><svg class="fig" viewBox="0 0 360 210" id="physu14_super"></svg>
+<div class="cap">Two bumps pass through each other. In the middle picture the heights add.</div><h2 class="sec">Interference</h2><p class="physu14p">Two speakers play the same note in step. Look at the <b>path difference</b>, how much farther one sound travels. A whole number of wavelengths: loud (constructive). A whole number and a half: quiet (destructive).</p><div class="see"><b>See</b><p class="physu14p">At 686 Hz, <m>λ = 343 ÷ 686 = 0.50</m> m. Speakers 3.00 m and 3.75 m away: difference <m>0.75</m> m <m>= 1.5λ</m>. Quiet spot.</p></div><h2 class="sec">Beats</h2><p class="physu14p">Two notes of nearly equal frequency drift in and out of step, so the loudness throbs.</p><svg class="fig" viewBox="0 0 360 170" id="physu14_beats"></svg>
+<div class="cap">10 Hz plus 12 Hz over one second: two throbs (a slow picture of the idea).</div><div class="board"><h4>Beat frequency</h4><span class="m eq">f_{beat} = |f_1 − f_2|</span></div>
+</section>
+
+<!-- 12 -->
+<section class="pg" data-ep="2" data-t="02 Why it stands still">
+<h2 class="sec">How we know: add two opposite waves</h2><p class="physu14p">A wave hits the fixed end and comes back. Add a right-moving and a left-moving wave. Use <m>sin(a ∓ b)</m> from <a href="u3.html#p20">trigonometry</a>:</p><div class="proof"><h4>The sum</h4><ol><li><m>y = A sin(kx − ωt) + A sin(kx + ωt)</m></li><li>Each term expands to <m>sin kx cos ωt ∓ cos kx sin ωt</m>.</li><li>The second parts cancel: <m>y = 2A sin kx cos ωt</m></li></ol><div class="qed">∎</div></div><p class="physu14p"><m>x</m> and <m>t</m> are now in <b>separate</b> factors: the shape stays put and only its size pulses. Points with <m>sin kx = 0</m> never move (<b>nodes</b>). Halfway between are <b>antinodes</b>. Nodes are <m>\frac{λ}{2}</m> apart.</p><p class="physu14p">A string fixed at both ends needs <m>sin kL = 0</m>, so <m>kL = nπ</m>: only whole numbers of half-wavelengths fit.</p><svg class="fig" viewBox="0 0 360 250" id="physu14_modes"></svg>
+<div class="cap">The first three patterns (harmonics) on a string. N = node.</div><div class="board"><h4>String fixed at both ends</h4><span class="m eq">λ_n = \frac{2L}{n}</span><span class="m eq">f_n = \frac{nv}{2L}, n = 1, 2, 3, ...</span></div><div class="side"><b>Link</b><span><m>f_1</m> is the <b>fundamental</b>. Each pattern is one SHM, and pushing at <m>f_n</m> gives <a href="physu7.html#p18">resonance</a>.</span></div>
+</section>
+
+<!-- 13 -->
+<section class="pg" data-ep="2" data-t="02 Pipes">
+<p class="physu14p">Air in a pipe also carries waves both ways. At a <b>closed</b> end the air cannot move: a node. At an <b>open</b> end it moves freely: an antinode (very nearly).</p><svg class="fig" viewBox="0 0 360 260" id="physu14_pipes"></svg>
+<div class="cap">The curves show how far the air moves, drawn sideways.</div><div class="board"><h4>Pipes of length L</h4><span class="m eq">\t{both ends open: } f_n = \frac{nv}{2L}, n = 1, 2, 3, ...</span><span class="m eq">\t{one end closed: } f_n = \frac{nv}{4L}, n = 1, 3, 5, ...</span></div><p class="physu14p"><b>Why only odd?</b> From a node to an antinode is a quarter wavelength. The next fit adds a half: <m>L = \frac{λ}{4}, \frac{3λ}{4}, \frac{5λ}{4}</m>.</p><div class="side tip"><b>Tone colour</b><span>A real instrument plays several harmonics at once. Their mix is why a flute and a guitar sound different on the same note.</span></div>
+</section>
+
+<!-- 14 -->
+<section class="pg" data-ep="2" data-t="02 Examples 7–9">
+<div class="ex"><h4><span>Example 7</span>A guitar string is 0.65 m long, <m>f_1 = 329.6</m> Hz, <m>μ = 4.0 × 10^{−4}</m> kg/m (made-up). Find <m>v</m>, the tension and <m>f_3</m>.</h4><div class="sol"><b>Solution</b>
+<m>v = 2Lf_1 = 2 × 0.65 × 329.6 = 428</m> m/s<span class="why">From f₁ = v/2L.</span><m>F_T = μv^2 = 4.0 × 10^{−4} × 428.5^2 = 73</m> N<span class="why">String speed formula.</span><m>f_3 = 3 × 329.6 = 989</m> Hz<span class="why">Whole multiples.</span>
+<div class="ans">428 m/s, 73 N, 989 Hz</div></div></div><div class="ex"><h4><span>Example 8</span>Jun blows across a 0.20 m tube closed at the bottom. First two notes? (<m>v = 343</m> m/s)</h4><div class="sol"><b>Solution</b>
+<m>f_1 = \frac{343}{4 × 0.20} = 429</m> Hz<span class="why">Quarter wavelength fits.</span>next: <m>3f_1 = 1290</m> Hz<span class="why">Only odd multiples.</span>
+<div class="ans">429 Hz and 1290 Hz</div></div></div><div class="ex"><h4><span>Example 9</span>A string and a 440 Hz fork give 4 beats per second. Tighten the string a little: 6 beats. What was the string’s frequency?</h4><div class="sol"><b>Solution</b>
+436 Hz or 444 Hz<span class="why">Both are 4 away from 440.</span>Tighter means higher pitch<span class="why">v grows with tension.</span>The gap grew, so it started above 440<span class="why">A string at 436 would have got closer.</span>
+<div class="ans">444 Hz: loosen it</div></div></div>
+</section>
+
+<!-- 15 -->
+<section class="pg" data-ep="2" data-t="02 Practice and mistakes">
+<div class="prob"><div class="goalmini">You can find the notes that fit.</div><h4>Problem set 2</h4><div class="parts"><div class="part">(1) A 1.2 m string with <m>v = 240</m> m/s. Find <m>f_1</m> and <m>f_3</m>. <button class="reveal" data-a="#f_1 = \frac{240}{2.4} = 100# Hz, #f_3 = 300# Hz.">Answer</button></div><div class="part">(2) <m>y = 0.040 sin(πx) cos(50πt)</m>. Where are the nodes? Frequency? <button class="reveal" data-a="#sin πx = 0# at x = 0, 1, 2 … m. #f = \frac{50π}{2π} = 25# Hz.">Answer</button></div><div class="part">(3) An open pipe should play 262 Hz. Length? (343 m/s) <button class="reveal" data-a="#L = \frac{343}{2 × 262} = 0.65# m.">Answer</button></div><div class="part">(4) A closed pipe has <m>f_1 = 100</m> Hz. Next note? <button class="reveal" data-a="300 Hz (no even multiples).">Answer</button></div><div class="part">(5) Speakers in step, path difference 1.0 m, <m>λ = 0.50</m> m. Loud or quiet? <button class="reveal" data-a="Loud: exactly 2 wavelengths.">Answer</button></div><div class="part">(6) Forks of 256 Hz and 260 Hz. Beats per second? <button class="reveal" data-a="#260 − 256 = 4#.">Answer</button></div></div></div><div class="cm"><span class="nar">Jun and the tube</span><div class="say j" data-mood="proud"><div>My closed tube plays 429, so next is 858, then 1290.</div></div><div class="say d" data-mood="point"><div>858 Hz needs <m>L = \frac{λ}{2}</m>: a node at <b>both</b> ends. Your top is open.</div></div><div class="say j" data-mood="facepalm"><div>So 858 just does not fit.</div></div></div><div class="warn"><h4>Common mistake</h4>
+<p class="no">Every pipe plays <m>f, 2f, 3f, ...</m></p>
+<p class="yes">A pipe closed at one end plays only <m>f, 3f, 5f, ...</m></p></div><div class="further"><div class="tag">Think further</div><p class="physu14p">To raise a string’s note by one octave using tension only, how much tighter?</p><div class="part"><button class="reveal" data-a="#f ∝ \sqrt{F_T}#, so 4 times the tension. That is why players shorten the string instead.">Show idea</button></div></div>
+</section>
+
+<!-- 16 -->
+<section class="pg" data-ep="3" data-t="03 The passing siren">
+<div class="strip"><div class="n">03</div><div><small>Episode 3 <span class="stars" data-ep="3"></span></small><h1>Doppler effect</h1></div></div><div class="goal"><b>Learning<br>goal</b><div>Predict the pitch heard when the source or the listener moves.</div></div><p class="lead">The <b>Doppler effect</b> is the change in observed frequency caused by motion. Police radar, medical ultrasound and astronomy all use it.</p><div class="cm"><span class="nar">A level crossing in the Fraser Valley (story scene)</span><svg class="fig" viewBox="0 0 360 170" id="physu14_train"></svg><div class="say j" data-mood="wow"><div>The horn dropped in pitch as the train went past!</div></div><div class="say d" data-mood="point"><div>The horn did not change. Ride in the cab and it stays one note.</div></div><div class="say j" data-mood="confused"><div>So the driver and I are both right?</div></div></div><div class="think"><div class="tag">Think first</div><div class="q"><b>1</b><div>While the train comes toward you, do wave crests reach you more or less often? <button class="reveal" data-a="More often: each crest starts closer to you than the last, so it has less far to go.">Answer</button></div></div><div class="q"><b>2</b><div>Does the sound itself travel faster because the train moves? <button class="reveal" data-a="No. Once made, sound moves at the speed set by the air. Only the spacing changes.">Answer</button></div></div></div>
+</section>
+
+<!-- 17 -->
+<section class="pg" data-ep="3" data-t="03 Why the pitch shifts">
+<h2 class="sec">Why it is true: count the spacing</h2><p class="physu14p">The source has frequency <m>f</m> and moves at <m>v_s</m> through still air. Sound speed is <m>v</m>. Between two crests, time <m>T = 1 ÷ f</m> passes.</p><svg class="fig" viewBox="0 0 360 230" id="physu14_fronts"></svg>
+<div class="cap">Source moving right at 0.4v. Crests crowd in front and stretch behind.</div><div class="proof"><h4>Moving source</h4><ol><li>The first crest travels <m>vT</m> ahead.</li><li>The source moves <m>v_s T</m> before sending the next.</li><li>Spacing in front: <m>λ' = (v − v_s)T</m></li><li>Heard: <m>f' = \frac{v}{λ'} = f \frac{v}{v − v_s}</m></li></ol><div class="qed">∎</div></div><p class="physu14p"><b>Moving listener</b>: the spacing is unchanged, but running toward the source at <m>v_o</m> you meet crests at speed <m>v + v_o</m>. So <m>f' = f \frac{v + v_o}{v}</m>.</p><div class="board"><h4>Doppler (motion along the line)</h4><span class="m eq">f' = f \frac{v ± v_o}{v ∓ v_s}</span><small>Upper signs: moving <b>toward</b> each other. Lower: apart. Speeds are measured relative to the air.</small></div><h2 class="sec">Passing by: calculus</h2><p class="physu14p">Pass at distance <m>d</m>: <m>r = \sqrt{x^2 + d^2}</m>, so <m>\frac{dr}{dt} = v_s \frac{x}{r}</m>. Only this rate counts: <m>f' ≈ f \frac{v}{v + dr/dt}</m>. The pitch slides smoothly.</p><svg class="fig" viewBox="0 0 360 190" id="physu14_slide"></svg>
+<div class="cap">400 Hz horn, 30 m/s, you stand 10 m from the track. Time 0 = closest. (Sound travel delay ignored.)</div>
+</section>
+
+<!-- 18 -->
+<section class="pg" data-ep="3" data-t="03 Examples 10–12">
+<div class="ex"><h4><span>Example 10</span>A 400 Hz horn on a train at 30 m/s (made-up). What do you hear as it comes, and as it leaves? (<m>v = 343</m> m/s)</h4><div class="sol"><b>Solution</b>
+coming: <m>400 × \frac{343}{313} = 438</m> Hz<span class="why">Toward: subtract below, pitch up.</span>leaving: <m>400 × \frac{343}{373} = 368</m> Hz<span class="why">Away: add below, pitch down.</span>
+<div class="ans">438 Hz, then 368 Hz</div></div></div><div class="ex"><h4><span>Example 11</span>A cyclist rides at 10 m/s toward a still 500 Hz siren. Heard?</h4><div class="sol"><b>Solution</b>
+<m>500 × \frac{343 + 10}{343} = 515</m> Hz<span class="why">Listener moves: change the top.</span>
+<div class="ans">515 Hz</div></div></div><div class="ex"><h4><span>Example 12</span>Ultrasound: 5.0 MHz into blood moving at 0.50 m/s straight toward the probe (sound in tissue 1540 m/s). Frequency shift of the echo?</h4><div class="sol"><b>Solution</b>
+The cell hears <m>f \frac{v + u}{v}</m><span class="why">It is a moving listener.</span>then sends it back as a moving source: <m>f \frac{v + u}{v − u}</m><span class="why">Two shifts.</span><m>Δf = f \frac{2u}{v − u} ≈ \frac{2uf}{v}</m><br><m>= \frac{2 × 0.50 × 5.0 × 10^6}{1540} = 3200</m> Hz<span class="why">u is tiny beside v.</span>
+<div class="ans">about 3.2 kHz: you can hear it</div></div></div><div class="side"><b>Faster than sound</b><span>If <m>v_s &gt; v</m>, the crests pile into a cone: a <b>shock wave</b> (sonic boom), with <m>sin θ = \frac{v}{v_s}</m>.</span></div>
+</section>
+
+<!-- 19 -->
+<section class="pg" data-ep="3" data-t="03 Practice and mistakes">
+<div class="prob"><div class="goalmini">You can choose the signs.</div><h4>Problem set 3</h4><div class="parts"><div class="part">(1) A 700 Hz source comes toward you at 20 m/s. Heard? (343 m/s) <button class="reveal" data-a="#700 × \frac{343}{323} = 743# Hz.">Answer</button></div><div class="part">(2) The same source moving away? <button class="reveal" data-a="#700 × \frac{343}{363} = 661# Hz.">Answer</button></div><div class="part">(3) You run at 5.0 m/s away from a still 600 Hz bell. <button class="reveal" data-a="#600 × \frac{338}{343} = 591# Hz.">Answer</button></div><div class="part">(4) A car at 25 m/s honks 300 Hz toward a rock wall. What echo does the driver hear? <button class="reveal" data-a="#300 × \frac{343 + 25}{343 − 25} = 347# Hz.">Answer</button></div><div class="part">(5) You and the ambulance drive the same way at the same speed, in still air. Shift? <button class="reveal" data-a="None: the two factors cancel.">Answer</button></div><div class="part">(6) A jet flies at <m>1.5v</m>. Half-angle of its shock cone? <button class="reveal" data-a="#sin θ = \frac{1}{1.5}#, #θ = 42°#.">Answer</button></div></div></div><div class="cm"><span class="nar">Jun’s shortcut</span><div class="say j" data-mood="proud"><div>Only the relative speed matters. Train coming or me running, same thing.</div></div><div class="say d" data-mood="point"><div>Try 100 m/s. Source coming: <m>343 ÷ 243 = 1.41</m>. You running: <m>443 ÷ 343 = 1.29</m>.</div></div><div class="say j" data-mood="wow"><div>Different! The air knows who is moving.</div></div></div><div class="warn"><h4>Common mistake</h4>
+<p class="no">Doppler depends only on the relative speed.</p>
+<p class="yes">For sound, <m>v_o</m> goes on top and <m>v_s</m> below, each measured against the air.</p></div><div class="further"><div class="tag">Think further</div><p class="physu14p">Light from far galaxies arrives with longer wavelengths than it left with. What does that suggest?</p><div class="part"><button class="reveal" data-a="They are moving away from us (red shift): the universe is expanding. Light needs no air, so its formula is different, from relativity.">Show idea</button></div></div>
+</section>
+
+<!-- 20 -->
+<section class="pg" data-t="Together">
+<div class="together"><div class="tag">Together</div><p class="physu14p">A string is 0.80 m long, fixed at both ends, <m>μ = 0.0050</m> kg/m, tension 72 N (made-up). Tap a tile, then its box.</p><p class="physu14p">Step 1. <m>v = \sqrt{F_T ÷ μ} =</m> <span class="blank" data-k="120 m/s"></span></p><p class="physu14p">Step 2. <m>f_1 = v ÷ 2L =</m> <span class="blank" data-k="75 Hz"></span></p><p class="physu14p">Step 3. Third harmonic <m>f_3 =</m> <span class="blank" data-k="225 Hz"></span></p><p class="physu14p">Step 4. Its wavelength <m>= 2L ÷ 3 =</m> <span class="blank" data-k="0.53 m"></span></p><p class="physu14p">Step 5. Nodes, counting both ends: <span class="blank" data-k="4"></span></p><div class="picks"><button>225 Hz</button><button>4</button><button>120 m/s</button><button>0.53 m</button><button>75 Hz</button></div><p class="done">Done! Check: <m>f_3 λ_3 = 225 × 0.533 = 120</m> m/s.</p></div><svg class="fig" viewBox="0 0 360 130" id="physu14_third"></svg>
+<div class="cap">The third harmonic.</div><div class="cm"><div class="say j" data-mood="happy"><div>Tension and mass give the speed. Length picks the notes.</div></div></div>
+</section>
+
+<!-- 21 -->
+<section class="pg explore" data-t="Explore: quakes and orcas">
+<div class="strip"><div class="n">✦</div><div><small>Explore &amp; connect · BC</small><h1>Quakes and orcas</h1></div></div><div class="cm"><span class="nar">The Big One</span><p class="physu14p">Coastal BC sits by the Cascadia subduction zone. A quake sends out <b>P waves</b> (longitudinal, faster) and <b>S waves</b> (transverse, slower, usually shakes harder). Rounded crust speeds: 6.0 and 3.5 km/s.</p><svg class="fig" viewBox="0 0 360 190" id="physu14_quake"></svg>
+<div class="cap">At 100 km: P arrives after 17 s, S after 29 s.</div><div class="say j" data-mood="think"><div>So the gentle first jolt is a warning.</div></div></div><p class="physu14p">Sensors near the source can send an alert faster than the waves travel. Canada’s earthquake early warning system, run by Natural Resources Canada, uses this in BC.</p><p class="physu14p">S waves cannot cross a liquid. Their “shadow” on the far side of Earth is evidence that the outer core is liquid.</p><div class="further"><div class="tag">Try it</div><p class="physu14p">P arrives, and 12 s later S arrives. How far is the quake?</p><div class="part"><button class="reveal" data-a="#d(\frac{1}{3.5} − \frac{1}{6.0}) = 12#, so #d ≈ 100# km.">Show idea</button></div></div><h2 class="sec">Orcas</h2><p class="physu14p">Orcas off the BC coast click and listen for echoes. Sound in seawater travels near 1500 m/s.</p><svg class="fig" viewBox="0 0 360 130" id="physu14_orca"></svg>
+<div class="cap">The sound goes there and back.</div><div class="further"><div class="tag">Try it</div><p class="physu14p">An echo returns after 0.040 s. How far is the salmon?</p><div class="part"><button class="reveal" data-a="#d = \frac{1500 × 0.040}{2} = 30# m.">Show idea</button></div></div>
+</section>
+
+<!-- 22 -->
+<section class="pg tool" data-t="Tech tool: wave labs">
+<div class="strip"><div class="n">⚙</div><div><small>Tech tool</small><h1>Wave labs</h1></div></div><div class="cm"><span class="nar">String lab</span><label>harmonic n: <b id="physu14on"></b><input type="range" id="physu14n" min="1" max="6" step="1" value="1"></label><label>tension (N): <b id="physu14oT"></b><input type="range" id="physu14T" min="20" max="200" step="4" value="72"></label><label>length (m): <b id="physu14oL"></b><input type="range" id="physu14L" min="0.3" max="1.2" step="0.05" value="0.8"></label><label>mass per metre (g/m): <b id="physu14om"></b><input type="range" id="physu14m" min="0.5" max="10" step="0.5" value="5"></label><label>moment in the cycle: <b id="physu14op"></b><input type="range" id="physu14p" min="0" max="360" step="15" value="0"></label><svg class="fig" viewBox="0 0 360 150" id="physu14_sim1"></svg><div class="read"><div>wave speed<b id="physu14rv"></b></div><div>wavelength<b id="physu14rl"></b></div><div>frequency f<sub>n</sub><b id="physu14rf"></b></div><div>nodes<b id="physu14rn"></b></div></div></div><div class="cm"><span class="nar">Doppler lab: 400 Hz source, v = 343 m/s</span><label>source speed (m/s): <b id="physu14ou"></b><input type="range" id="physu14u" min="0" max="515" step="5" value="135"></label><svg class="fig" viewBox="0 0 360 240" id="physu14_sim2"></svg><div class="read"><div>v<sub>s</sub> / v<b id="physu14rM"></b></div><div>heard in front<b id="physu14ra"></b></div><div>heard behind<b id="physu14rb"></b></div><div>cone half-angle<b id="physu14rc"></b></div></div><p class="physu14p" id="physu14note" style="font-size:13px;margin:6px 0 0"></p></div><div class="think"><div class="tag">Try these</div><div class="q"><b>1</b><div>Make the tension 4 times bigger (try 40 N, then 160 N). What happens to <m>f_1</m>? <button class="reveal" data-a="It doubles: #f ∝ \sqrt{F_T}#.">Answer</button></div></div><div class="q"><b>2</b><div>Slide the source speed to 345 m/s and beyond. What happens to the crests in front? <button class="reveal" data-a="They bunch into one wall, then a cone: the shock wave. The “in front” formula no longer applies.">Answer</button></div></div></div>
+</section>
+
+<!-- 23 -->
+<section class="pg review" data-t="Review: summary and Basic 1–5">
+<div class="strip"><div class="n">✔</div><div><small>Chapter review</small><h1>The whole chapter</h1></div></div><div class="board"><h4>Waves</h4><span class="m eq">\frac{∂^2 y}{∂t^2} = v^2 \frac{∂^2 y}{∂x^2}</span><span class="m eq">y = A sin(kx − ωt), v = fλ = \frac{ω}{k}</span></div><div class="sum"><h4>Speeds and loudness</h4><p class="physu14p"><span class="hl"><m>v = \sqrt{F_T ÷ μ}</m></span> (string) · air about 343 m/s<br><span class="hl"><m>I = \frac{P}{4πr^2}</m>, &nbsp;<m>β = 10 log_{10}(I ÷ I_0)</m></span></p></div><div class="sum"><h4>Fitting waves in</h4><table class="tbl"><tr><th>system</th><th><m>f_n</m></th><th><m>n</m></th></tr><tr><td>string, open pipe</td><td><m>\frac{nv}{2L}</m></td><td>1, 2, 3 …</td></tr><tr><td>one end closed</td><td><m>\frac{nv}{4L}</m></td><td>1, 3, 5 …</td></tr></table></div><div class="sum"><h4>Doppler and beats</h4><p class="physu14p"><span class="hl"><m>f' = f \frac{v ± v_o}{v ∓ v_s}</m>, &nbsp;<m>f_{beat} = |f_1 − f_2|</m></span></p></div><svg class="fig" viewBox="0 0 360 120" id="physu14_flow"></svg><div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>1 &nbsp;<m>y = 0.02 sin(4x − 12t)</m>. Wave speed?</h4><div class="mc"><button data-w="You multiplied: #4 × 12 = 48#. Check units: (rad/s) ÷ (rad/m) = m/s, so #12 ÷ 4 = 3#. Rule: v = ω/k.">48 m/s</button><button data-r="#v = \frac{12}{4} = 3.0# m/s.">3.0 m/s</button><button data-w="You divided upside down: #4 ÷ 12 = 0.33#. The crest at #4x − 12t = 0# is at #x = 3t#. Rule: v = ω/k.">0.33 m/s</button></div></div><div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>2 &nbsp;<m>μ = 0.020</m> kg/m, tension 50 N. Wave speed, and time to cross 10 m?</h4><div class="part"><button class="reveal" data-a="#v = \sqrt{\frac{50}{0.020}} = 50# m/s; #t = \frac{10}{50} = 0.20# s.">Show solution</button></div></div><div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>3 &nbsp;The tension of a string is made 4 times bigger. The wave speed…</h4><div class="mc"><button data-w="Speed has a square root: from 100 N to 400 N with 0.25 kg/m, 20 becomes 40 m/s, not 80. Rule: v = √(F/μ).">becomes 4 times bigger</button><button data-w="Tighter ropes pull back harder: at 100 N it is 20 m/s, at 400 N it is 40 m/s. Rule: the medium sets the speed, and tension is part of it.">stays the same</button><button data-r="#\sqrt{4} = 2#.">doubles</button></div></div><div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>4 &nbsp;<m>I = 3.2 × 10^{−4}</m> W/m². Level in dB?</h4><div class="part"><button class="reveal" data-a="#10 log_{10}(3.2 × 10^8) = 85# dB.">Show solution</button></div></div><div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>5 &nbsp;You go twice as far from a small source outdoors. The level…</h4><div class="mc"><button data-w="Halving 80 dB gives 40 dB, which would be 1/10 000 of the intensity. You have 1/4: #80 − 6 = 74#. Rule: subtract decibels, do not divide.">halves</button><button data-r="#10 log_{10} \frac{1}{4} = −6.0#.">drops by about 6 dB</button><button data-w="3 dB is for half the intensity. Twice as far gives 1/4: #3 + 3 = 6#. Rule: I goes as 1/r².">drops by 3 dB</button></div></div>
+</section>
+
+<!-- 24 -->
+<section class="pg review" data-t="Review: 6–11">
+<div class="strip"><div class="n">✔</div><div><small>Problems 6–11</small><h1>Keep going</h1></div></div><div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>6 &nbsp;A 0.50 m string has <m>f_1 = 196</m> Hz. Find <m>v</m> and <m>f_4</m>.</h4><div class="part"><button class="reveal" data-a="#v = 2Lf_1 = 196# m/s, #f_4 = 4 × 196 = 784# Hz.">Show solution</button></div></div><div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>7 &nbsp;A pipe closed at one end has <m>f_1 = 85</m> Hz. The next note it can play?</h4><div class="mc"><button data-w="That is #2 × 85#. It needs a half wavelength, with the same kind of end at both sides, but one end is open and one closed. Rule: closed pipes give odd multiples only.">170 Hz</button><button data-r="#3 × 85 = 255# Hz.">255 Hz</button><button data-w="That is #4 × 85#, an even multiple. The allowed list is 85, 255, 425. Rule: n = 1, 3, 5.">340 Hz</button></div></div><div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>8 &nbsp;Notes of 512 Hz and 509 Hz sound together. Beat frequency and time between beats?</h4><div class="part"><button class="reveal" data-a="#f_{beat} = 3# Hz, so one beat every #\frac{1}{3} = 0.33# s.">Show solution</button></div></div><div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>9 &nbsp;A source moves toward you. Compared with a still source, the sound reaching you has…</h4><div class="mc"><button data-w="The air sets the speed: still 343 m/s, not #343 + 30 = 373#. Rule: source motion changes spacing, not speed.">a higher speed</button><button data-r="#λ' = (v − v_s) ÷ f#.">a shorter wavelength and the same speed</button><button data-w="At 400 Hz and 30 m/s the spacing is #313 ÷ 400 = 0.78# m, not 0.86 m. Rule: a moving source squeezes the crests.">the same wavelength</button></div></div><div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>10 &nbsp;Show that <m>y = A cos kx sin ωt</m> obeys the wave equation. What is <m>v</m>?</h4><div class="part"><button class="reveal" data-a="#\frac{∂^2 y}{∂t^2} = −ω^2 y# and #\frac{∂^2 y}{∂x^2} = −k^2 y#. So #−ω^2 y = v^2 (−k^2 y)# when #v = \frac{ω}{k}#.">Show solution</button></div></div><div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>11 &nbsp;An ambulance siren of 900 Hz sounds like 960 Hz as it comes. Its speed? (343 m/s)</h4><div class="mc"><button data-w="You used #343 × 60 ÷ 900#, the moving-listener formula. Check: #900 × 343 ÷ 320 = 965#, not 960. Rule: a moving source is in the bottom.">23 m/s</button><button data-r="#960 = 900 \frac{343}{343 − v_s}#, so #v_s = 343(1 − \frac{900}{960}) = 21# m/s.">21 m/s</button><button data-w="You got #343 × 960 ÷ 900 = 366#, which is faster than sound, not an ambulance. Rule: solve for v_s, then check the size.">366 m/s</button></div></div>
+</section>
+
+<!-- 25 -->
+<section class="pg review boss" data-t="Review: 12–14 boss battle">
+<div class="strip"><div class="n">☠</div><div><small>Problems 12–14</small><h1>Boss battle!</h1></div></div><div class="hp">BOSS HP <i></i></div><div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>12 &nbsp;A 512 Hz fork is held over a tube with water; the air column is closed at the water. Find the two shortest lengths that ring loudly. (343 m/s)</h4><div class="part"><button class="reveal" data-a="#λ = \frac{343}{512} = 0.670# m. Lengths #\frac{λ}{4} = 0.167# m and #\frac{3λ}{4} = 0.502# m.">Show solution</button></div></div><div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>13 &nbsp;How many times more intense is 80 dB than 60 dB?</h4><div class="mc"><button data-w="You divided decibels: #80 ÷ 60 = 1.33#. But #10^{−4}# against #10^{−6}# W/m² is a factor 100. Rule: each 10 dB is a factor 10.">1.33 times</button><button data-w="20 is the difference in dB. Two steps of 10 dB multiply: #10 × 10 = 100#. Rule: decibel differences are log ratios.">20 times</button><button data-r="#10^{20/10} = 100#.">100 times</button></div></div><div class="prob"><h4><span class="lvl" style="background:var(--violet)">Boss</span>14 &nbsp;A train at 25 m/s sounds a 500 Hz horn while heading toward a cliff. You stand behind the train. What two notes do you hear, and how many beats per second?</h4><div class="part"><button class="reveal" data-a="Direct (moving away): #500 × \frac{343}{368} = 466# Hz. The cliff receives #500 × \frac{343}{318} = 539# Hz and sends that back; you and the cliff are still, so you hear 539 Hz. Beats: #539 − 466 = 73# per second, a rough buzz.">Show solution</button></div></div><div class="cm clear"><span class="sfx">Chapter clear!</span><div class="say j" data-mood="proud"><div>Rope, string, pipe, siren, quake: one wave equation and a bit of counting.</div></div></div>
+</section>
+
+<!-- 26 -->
+<section class="pg" data-t="Milestone check">
+<h2 class="sec">Milestone check</h2><div class="cm"><svg class="fig" viewBox="0 0 360 130" id="physu14_mile"></svg><div class="say d" data-mood="point"><div>Milestone 5 is waves, heat and modern physics. One goal: <b>analyse waves and optics</b>. Try these without looking back.</div></div></div><div class="prob"><h4>I can read a wave function.</h4><div class="part"><m>y = 0.05 sin(3x + 60t)</m>: speed and direction? <button class="reveal" data-a="20 m/s, toward −x.">Check</button></div><a class="physu14go" href="#p4">Not yet? Page 4 ›</a></div><div class="prob"><h4>I can get the wave equation from Newton.</h4><div class="part">Which two things balance on a tiny piece of string? <button class="reveal" data-a="Its mass times acceleration, and the difference of the upward tension pulls at its two ends, which comes from the curvature.">Check</button></div><a class="physu14go" href="#p5">Not yet? Page 5 ›</a></div><div class="prob"><h4>I can find standing-wave notes.</h4><div class="part">Open pipe, 1.0 m, 343 m/s: <m>f_1</m>? <button class="reveal" data-a="#\frac{343}{2 × 1.0} = 171.5#, about 172 Hz.">Check</button></div><a class="physu14go" href="#p13">Not yet? Page 13 ›</a></div><div class="prob"><h4>I can handle Doppler signs.</h4><div class="part">Listener moving away from a still source: which part changes, and how? <button class="reveal" data-a="The top: #v − v_o#. The pitch drops.">Check</button></div><a class="physu14go" href="#p17">Not yet? Page 17 ›</a></div><div class="cm"><div class="say j" data-mood="wow"><div>Light is a wave too, right?</div></div><div class="say d" data-mood="happy"><div>Yes. Next chapter: <b>Optics</b>. Interference comes back, with rainbows.</div></div></div><a class="physu14go" href="physu15.html">Next: Physics U15 Optics ›</a>
+</section>
+</div>
+
+<nav id="bar"><button id="prev">‹</button><button id="cbtn">Contents</button><span id="pno"></span><button class="nx" id="next">Next ›</button></nav>
+<div id="toc"><div><h3>Contents</h3><div id="tocl"></div></div></div>
+<script src="book.js"></script>
+<script src="toon.js"></script>
+<script>
+toonFeedback.right=['j','happy'];
+const physu14_K='#1d2433',physu14_B='#2f7de1',physu14_R='#d23c4a',physu14_G='#0e7c75',physu14_V='#7a5cd6',physu14_D='#5b6576';
+const physu14_r=(x,y,w,h,f,o=`stroke="${physu14_K}" stroke-width="2"`)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}" ${o}/>`;
+const physu14_t=(x,y,t,c=physu14_K,a='middle',s=12)=>label(x,y,t,{c,a,s});
+const physu14_c=(x,y,r,f,o=`stroke="${physu14_K}" stroke-width="2"`)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" ${o}/>`;
+const physu14_sfx=(x,y,t,s=24,c=physu14_K)=>`<text x="${x}" y="${y}" text-anchor="middle" font-family="Bangers,Impact,sans-serif" font-size="${s}" fill="${c}">${t}</text>`;
+const physu14_S=(id,h)=>S('physu14_'+id,h);
+/* curve y = fn(x) for pixel x from x0 to x1 */
+const physu14_path=(x0,x1,fn,c=physu14_B,w=3,o='')=>{let d='';const n=Math.ceil((x1-x0)/1.5);for(let i=0;i<=n;i++){const x=x0+(x1-x0)*i/n;d+=(i?'L':'M')+x.toFixed(1)+' '+fn(x).toFixed(1)}return stroke(d,c,w,o)};
+const physu14_dash='stroke-dasharray="4 4"';
+/* a horizontal double arrow with a label */
+const physu14_span=(x1,x2,y,t,c=physu14_D)=>arrow((x1+x2)/2,y,x1,y,c,1.8)+arrow((x1+x2)/2,y,x2,y,c,1.8)+physu14_t((x1+x2)/2,y-6,t,c);
+
+/* cover */
+physu14_S('cover',physu14_r(0,0,360,190,'#eaf6ff','rx="12"')+physu14_path(12,348,x=>158+16*Math.sin(x/22),physu14_B,4)
+ +toonAt('j','wow',44,52,1.15)+toonAt('d','happy',230,56,1.1)+[18,34,50].map(r=>stroke(`M${170+r*.5} ${100-r*.8}Q${170+r*1.1} 100 ${170+r*.5} ${100+r*.8}`,physu14_R,3)).join('')+physu14_sfx(180,40,'WHOOOM!',32,physu14_R));
+
+/* rope at the dock */
+physu14_S('dock',bg(180,'#eaf6ff')+physu14_r(0,140,360,40,'#9fd0f0','')+physu14_r(0,124,80,18,'#cfa676')+physu14_r(318,40,14,110,'#a9774f')
+ +physu14_path(78,318,x=>96-42*Math.exp(-Math.pow((x-190)/24,2)),physu14_K,4)+toonAt('j','happy',16,56,.9)+arrow(214,48,268,48,physu14_R,3)+physu14_t(236,36,'bump travels',physu14_R)
+ +physu14_c(176,96-42*Math.exp(-Math.pow(14/24,2)),6,'#ffc93c')+arrow(146,82,146,44,physu14_G,2.5)+arrow(146,58,146,96,physu14_G,2.5)+physu14_t(146,32,'knot: up, down',physu14_G)+physu14_sfx(280,104,'FLICK!',22));
+
+/* travelling bump */
+{const X=x=>24+x*47,g=(x,c)=>100-55*Math.exp(-Math.pow((x-c)/.55,2));
+ physu14_S('pulse',bg(150)+stroke('M24 100H310',physu14_D,1.5)+[0,1,2,3,4,5,6].map(v=>stroke(`M${X(v)} 96v8`,physu14_D,1.5)+physu14_t(X(v),120,v,physu14_D,'middle',11)).join('')
+ +physu14_path(24,306,x=>g((x-24)/47,1.5),physu14_B)+physu14_path(24,306,x=>g((x-24)/47,3.5),physu14_R,3,'stroke-dasharray="7 4"')
+ +physu14_t(X(1.5),34,'t = 0',physu14_B)+physu14_t(X(3.5),34,'t = 0.10 s',physu14_R)+physu14_span(X(1.5),X(3.5),140,'')+physu14_t(X(2.5),134,'2.0 m')+physu14_t(354,120,'x (m)',physu14_D,'end',11))}
+
+/* snapshot and history of y = 0.030 sin(2x − 40t) */
+{let s=bg(270);const row=(top,x1,fn,ticks,xl,yl,c)=>{const X=v=>52+v/x1*280,Y=v=>top+40-v*11;s+=stroke(`M52 ${top}V${top+80}M52 ${Y(0)}H332`,'#9aa3b2',1.5);
+  [-3,3].forEach(v=>s+=stroke(`M48 ${Y(v)}h8`,physu14_D,1.5)+physu14_t(44,Y(v)+4,v<0?'−3':'3',physu14_D,'end',11));
+  ticks.forEach(([v,l])=>s+=stroke(`M${X(v)} ${Y(0)-4}v8`,physu14_D,1.5)+label(X(v),top+92,l,{c:physu14_D,s:11}));
+  s+=physu14_path(52,332,p=>Y(fn((p-52)/280*x1)),c)+physu14_t(10,top-6,yl,c,'start',11)+physu14_t(350,top+106,xl,physu14_D,'end',11);return {X,Y}};
+ const a=row(26,6.283,x=>3*Math.sin(2*x),[[1.571,'1.57'],[3.142,'3.14'],[4.712,'4.71'],[6.283,'6.28']],'x (m)','y (cm) at t = 0',physu14_B);
+ s+=physu14_span(a.X(.785),a.X(3.927),22,'λ = 3.14 m');
+ const b=row(154,.3142,t=>-3*Math.sin(40*t),[[.0785,'0.079'],[.1571,'0.157'],[.2356,'0.236'],[.3142,'0.314']],'t (s)','y (cm) at x = 0',physu14_G);
+ s+=physu14_span(b.X(.0393),b.X(.1964),150,'T = 0.157 s');physu14_S('snap',s)}
+
+/* a tiny piece of rope */
+{const c=x=>140-90*Math.exp(-Math.pow((x-180)/130,2)),sl=x=>(c(x+1)-c(x-1))/2,end=(x,d)=>{const a=Math.atan(sl(x));return arrow(x,c(x),x+d*64*Math.cos(a),c(x)+d*64*Math.sin(a),physu14_R,3)};
+ physu14_S('element',bg(190)+physu14_path(20,340,c,physu14_D,2,physu14_dash)+physu14_path(130,230,c,physu14_K,6)+end(130,-1)+end(230,1)
+ +physu14_c(130,c(130),5,'#ffc93c')+physu14_c(230,c(230),5,'#ffc93c')+physu14_t(62,c(130)+62,'tension F_T'.replace('_T','<tspan dy="3" font-size="9">T</tspan>'),physu14_R)+physu14_t(298,c(230)+62,'tension F<tspan dy="3" font-size="9">T</tspan>',physu14_R)
+ +stroke(`M130 ${c(130)+8}V168M230 ${c(230)+8}V168`,physu14_D,1.2,physu14_dash)+physu14_span(130,230,170,'Δx')+physu14_t(180,30,'curved piece, mass μΔx')+arrow(180,c(180)+8,180,c(180)+42,physu14_G,3)+physu14_t(188,c(180)+38,'net force',physu14_G,'start'))}
+
+/* sphere */
+{let s=bg(170)+physu14_c(46,85,8,'#ffc93c')+stroke('M46 85L340 16M46 85L340 154',physu14_D,1.2,physu14_dash);
+ const sq=(x,h,f)=>physu14_r(x,85-h/2,h*.45,h,f,`stroke="${physu14_K}" stroke-width="2" fill-opacity=".8"`);
+ s+=sq(140,44,'#ffd5cc')+sq(234,88,'#cfe3fb')+physu14_t(150,130,'r: area 1')+physu14_t(254,151,'2r: area 4',physu14_K)+physu14_t(46,112,'source')+physu14_t(150,54,'I')+physu14_t(254,32,'I ÷ 4');physu14_S('sphere',s)}
+
+/* decibel ladder */
+{const X=d=>24+d*2.6;let s=bg(170)+stroke(`M${X(0)} 90H${X(120)}`,physu14_K,3);
+ [0,20,40,60,80,100,120].forEach(d=>s+=stroke(`M${X(d)} 84v12`,physu14_K,2)+physu14_t(X(d),112,d,physu14_D,'middle',11));
+ [[0,'threshold',1],[30,'whisper',0],[60,'talking',1],[80,'traffic',0],[105,'rock show',1],[120,'pain',0]].forEach(([d,n,hi])=>{const y=hi?30:56;s+=stroke(`M${X(d)} ${y+5}V88`,physu14_D,1,physu14_dash)+physu14_c(X(d),90,4,physu14_R,'')+physu14_t(X(d),y,n,physu14_K,d===0?'start':d===120?'end':'middle')});
+ physu14_S('db',s+physu14_t(180,134,'level β (dB)',physu14_D)+physu14_t(X(0),156,'10<tspan dy="-5" font-size="9">−12</tspan><tspan dy="5">&#8203;</tspan> W/m²',physu14_B,'start',11)+physu14_t(X(60),156,'10<tspan dy="-5" font-size="9">−6</tspan><tspan dy="5">&#8203;</tspan>',physu14_B,'middle',11)+physu14_t(X(120),156,'1 W/m²',physu14_B,'end',11))}
+
+/* guitar */
+physu14_S('guitar',bg(170,'#fff7e8')+`<path d="M230 84c0-40 30-48 52-32c24-14 62 0 62 32s-38 46-62 32c-22 16-52 8-52-32z" fill="#cfa676" stroke="${physu14_K}" stroke-width="2.5"/>`+physu14_c(266,84,15,'#5b4330')
+ +physu14_r(72,74,166,20,'#a9774f')+physu14_r(52,70,22,28,'#cfa676')+stroke('M74 84H320',physu14_D,1,physu14_dash)+physu14_path(74,320,x=>84-16*Math.sin((x-74)/246*Math.PI),physu14_R,2.5)+physu14_path(74,320,x=>84+16*Math.sin((x-74)/246*Math.PI),physu14_R,1.5,physu14_dash)
+ +physu14_c(74,84,4,physu14_K,'')+physu14_c(320,84,4,physu14_K,'')+toonAt('j','happy',96,100,.8)+physu14_sfx(180,38,'TWANG!',28,physu14_R));
+
+/* superposition */
+{const b=(x,c)=>30*Math.exp(-Math.pow((x-c)/22,2));let s=bg(210);
+ [[50,100,260,'before'],[120,180,180,'overlap: heights add'],[190,260,100,'after: passed through']].forEach(([y,c1,c2,t],i)=>{s+=stroke(`M20 ${y}H340`,'#c3cad6',1)+physu14_path(20,340,x=>y-b(x,c1)-b(x,c2),i===1?physu14_V:physu14_K,3);
+  if(i===0)s+=arrow(126,34,156,34,physu14_B)+arrow(234,34,204,34,physu14_R);s+=physu14_t(i===1?16:180,y-(i===1?30:i===2?24:14),t,physu14_D,i===1?'start':'middle',11)});physu14_S('super',s)}
+
+/* beats */
+{const X=t=>30+t*310;physu14_S('beats',bg(170)+stroke('M30 82H340',physu14_D,1)+physu14_path(30,340,p=>{const t=(p-30)/310;return 82-24*(Math.sin(20*Math.PI*t)+Math.sin(24*Math.PI*t))},physu14_B,2)
+ +[1,-1].map(k=>physu14_path(30,340,p=>82-k*48*Math.abs(Math.cos(2*Math.PI*(p-30)/310)),physu14_R,1.5,physu14_dash)).join('')
+ +[0,.5,1].map(v=>stroke(`M${X(v)} 136v8`,physu14_D,1.5)+physu14_t(X(v),158,v,physu14_D,'middle',11)).join('')+physu14_t(180,22,'loud · quiet · loud · quiet · loud',physu14_R)+physu14_t(340,168,'t (s)',physu14_D,'end',11))}
+
+/* harmonics of a string */
+{let s=bg(250);[1,2,3].forEach((n,i)=>{const y=50+i*78;[1,-1].forEach(k=>s+=physu14_path(60,320,x=>y-k*24*Math.sin(n*Math.PI*(x-60)/260),k>0?physu14_B:physu14_D,k>0?3:1.5,k>0?'':physu14_dash));
+  for(let j=0;j<=n;j++)s+=physu14_c(60+260*j/n,y,5,physu14_R,'')+physu14_t(60+260*j/n,y+18,'N',physu14_R,'middle',11);
+  s+=physu14_t(10,y+4,'n = '+n,physu14_K,'start')+physu14_t(350,y-18,['λ = 2L','λ = L','λ = 2L/3'][i],physu14_D,'end',11)});physu14_S('modes',s)}
+
+/* pipes: displacement envelope */
+{let s=bg(260);const pipe=(y,closed,q,name)=>{s+=stroke(`M70 ${y-22}H310M70 ${y+22}H310`,physu14_K,3)+(closed?physu14_r(62,y-23,9,46,physu14_K,''):'');
+  const f=x=>{const u=(x-72)/236;return closed?Math.sin(q*Math.PI/2*u):Math.cos(q*Math.PI*u)};[1,-1].forEach(k=>s+=physu14_path(72,308,x=>y-k*17*f(x),physu14_B,2,k<0?physu14_dash:''));s+=physu14_t(190,y-28,name)};
+ pipe(48,false,1,'open–open, n = 1');pipe(128,true,1,'closed–open, n = 1 (λ = 4L)');pipe(208,true,3,'closed–open, n = 3 (λ = 4L/3)');
+ physu14_S('pipes',s+physu14_t(66,250,'closed: node',physu14_R,'start')+physu14_t(312,250,'open: antinode',physu14_G,'end'))}
+
+/* train */
+{let s=bg(170,'#eaf6ff')+physu14_r(0,128,360,42,'#cfe3b0','')+stroke('M0 130H360',physu14_D,4);
+ s+=physu14_r(96,82,92,42,'#2f7de1')+physu14_r(188,66,40,58,'#d23c4a')+[108,136,164,196].map(x=>physu14_r(x,92,18,14,'#fff')).join('')+[116,166,208].map(x=>physu14_c(x,128,8,physu14_K)).join('');
+ [0,1,2].forEach(i=>s+=stroke(`M${240+i*10} ${70-i*4}q10 14 0 28`,physu14_R,2.5)+stroke(`M${82-i*24} ${70-i*6}q-12 14 0 ${28+i*4}`,physu14_B,2.5));
+ physu14_S('train',s+arrow(124,62,176,62,physu14_K,3)+physu14_sfx(266,42,'HOOOONK!',24,physu14_R)+physu14_sfx(50,42,'hooonk…',20,physu14_B)+toonAt('j','wow',284,100,.8)+physu14_t(150,154,'30 m/s'))}
+
+/* wavefronts, source at 0.4 v */
+{const sx=200,cy=110,R=26;let s=bg(230);for(let n=1;n<=4;n++)s+=physu14_c(sx-.4*R*n,cy,R*n,'none',`stroke="${physu14_B}" stroke-width="2"`)+physu14_c(sx-.4*R*n,cy,2,physu14_D,'');
+ physu14_S('fronts',s+physu14_c(sx,cy,7,physu14_R)+arrow(sx+4,cy,sx+34,cy,physu14_R,3)+physu14_t(312,40,'ahead:',physu14_G)+physu14_t(312,56,'short λ',physu14_G)+physu14_t(40,26,'behind:',physu14_V)+physu14_t(40,42,'long λ',physu14_V)+physu14_t(sx,cy+22,'source',physu14_R))}
+
+/* pitch as the train passes */
+{const X=t=>52+(t+2)/4*288,Y=f=>150-(f-360)*1.4,f=t=>{const x=30*t;return 400*343/(343+30*x/Math.hypot(x,10))};
+ let s=bg(190)+stroke('M52 20V150H340',physu14_D,1.5);[368,400,438].forEach(v=>s+=stroke(`M52 ${Y(v)}H340`,'#c3cad6',1,physu14_dash)+physu14_t(46,Y(v)+4,v,physu14_D,'end',11));
+ [-2,-1,0,1,2].forEach(v=>s+=stroke(`M${X(v)} 146v8`,physu14_D,1.5)+physu14_t(X(v),166,String(v).replace('-','−'),physu14_D,'middle',11));
+ physu14_S('slide',s+physu14_path(52,340,p=>Y(f((p-52)/288*4-2)),physu14_R)+physu14_t(10,14,'heard (Hz)',physu14_R,'start',11)+physu14_t(340,182,'t (s)',physu14_D,'end',11))}
+
+/* together: third harmonic */
+{let s=bg(130);[1,-1].forEach(k=>s+=physu14_path(40,320,x=>60-k*30*Math.sin(3*Math.PI*(x-40)/280),k>0?physu14_B:physu14_D,k>0?3:1.5,k>0?'':physu14_dash));
+ for(let j=0;j<4;j++)s+=physu14_c(40+280*j/3,60,5,physu14_R,'');physu14_S('third',s+physu14_span(40,320,116,'L = 0.80 m'))}
+
+/* P and S waves */
+{const X=t=>30+t*9;let s=bg(190)+physu14_t(10,28,'quake',physu14_R,'start')+physu14_t(350,28,'you, 100 km away',physu14_K,'end')+stroke('M30 46H330',physu14_D,2)+physu14_c(30,46,8,physu14_R)+physu14_r(322,36,18,18,'#ffc93c');
+ s+=stroke(`M${X(0)} 160H${X(32)}`,physu14_D,1.5);[0,10,20,30].forEach(t=>s+=stroke(`M${X(t)} 156v8`,physu14_D,1.5)+physu14_t(X(t),178,t,physu14_D,'middle',11));
+ s+=physu14_path(X(0),X(32),p=>{const t=(p-30)/9;return 112-(t>16.7&&t<28.6?9*Math.sin(t*6):t>=28.6?30*Math.exp(-(t-28.6)/6)*Math.sin(t*4):0)},physu14_K,2);
+ physu14_S('quake',s+stroke(`M${X(16.7)} 74V150`,physu14_B,1.5,physu14_dash)+stroke(`M${X(28.6)} 74V150`,physu14_R,1.5,physu14_dash)+physu14_t(X(16.7),68,'P: 17 s',physu14_B)+physu14_t(X(28.6),68,'S: 29 s',physu14_R)+physu14_t(350,188,'t (s)',physu14_D,'end',11))}
+
+/* orca echo */
+physu14_S('orca',bg(130,'#d9eefc')+`<path d="M30 70q30-34 74-6l26-18-6 24 8 20-28-12q-40 24-74-8z" fill="${physu14_K}"/><ellipse cx="54" cy="62" rx="8" ry="4" fill="#fff"/>`
+ +`<path d="M290 66q22-20 46 0q-24 20-46 0zM336 66l16-10v20z" fill="#ff9d86" stroke="${physu14_K}" stroke-width="2"/>`+arrow(140,50,278,50,physu14_B,3)+arrow(278,84,140,84,physu14_R,3)+physu14_t(208,40,'click',physu14_B)+physu14_t(208,104,'echo back',physu14_R)+physu14_t(208,122,'there and back: 0.040 s'));
+
+/* review flow and milestone */
+{const box=(x,w,t,f)=>physu14_r(x,45,w,30,f,`stroke="${physu14_K}" stroke-width="2" rx="8"`)+physu14_t(x+w/2,65,t);
+ physu14_S('flow',bg(120)+box(8,92,'Newton','#ffd5cc')+arrow(102,60,124,60)+box(126,106,'wave equation','#fff3c4')+arrow(234,60,256,60)+box(258,94,'f(x − vt)','#cfe3fb')+physu14_t(180,26,'add two: standing waves, beats',physu14_R)+physu14_t(180,104,'move the source: Doppler',physu14_G))}
+physu14_S('mile',bg(130,'#fff7e8')+stroke('M24 104C110 40 200 130 330 44',physu14_D,4,'stroke-dasharray="8 7"')+[[24,104],[100,78],[180,85],[255,82],[318,52]].map(([x,y],i)=>physu14_c(x,y,13,i===4?'#ffc93c':'#fff')+physu14_t(x,y+4,i+1)).join('')
+ +physu14_t(180,116,'milestone 5 of 5')+physu14_t(110,26,'waves and optics'));
+
+/* labs */
+{const $=id=>document.getElementById('physu14'+id);
+ const string=()=>{const n=+$('n').value,T=+$('T').value,L=+$('L').value,m=+$('m').value,ph=+$('p').value,v=Math.sqrt(T/(m/1000)),f=n*v/(2*L),lam=2*L/n,W=300*L/1.2,x0=180-W/2,x1=180+W/2;
+  $('on').textContent=n;$('oT').textContent=T+' N';$('oL').textContent=L.toFixed(2)+' m';$('om').textContent=m.toFixed(1)+' g/m';$('op').textContent=ph+'° of 360°';
+  $('rv').textContent=v.toFixed(0)+' m/s';$('rl').textContent=lam.toFixed(2)+' m';$('rf').textContent=f.toFixed(1)+' Hz';$('rn').textContent=n+1;
+  const sh=k=>x=>75-k*45*Math.sin(n*Math.PI*(x-x0)/W);let s=bg(150)+physu14_path(x0,x1,sh(1),'#9aa3b2',1,physu14_dash)+physu14_path(x0,x1,sh(-1),'#9aa3b2',1,physu14_dash)+physu14_path(x0,x1,sh(Math.cos(ph*Math.PI/180)),physu14_B,3);
+  for(let j=0;j<=n;j++)s+=physu14_c(x0+W*j/n,75,4.5,physu14_R,'');physu14_S('sim1',s+physu14_t(180,142,'L = '+L.toFixed(2)+' m',physu14_D))};
+ const dop=()=>{const u=+$('u').value,M=u/343,f=400,cy=120,R=22,sx=180+Math.min(M,1.5)*60;
+  $('ou').textContent=u+' m/s';$('rM').textContent=M.toFixed(2);
+  $('ra').textContent=u<343?(f*343/(343-u)).toFixed(0)+' Hz':'shock';$('rb').textContent=(f*343/(343+u)).toFixed(0)+' Hz';
+  $('note').textContent=u<300?'Formula f′ = f·v/(v − v_s) works well here.':u<343?'Near the speed of sound: v − v_s is tiny, so the formula shoots up toward infinity. Real crests pile into a shock front instead.':'Faster than sound: no sound gets ahead of the source. In front you hear nothing, then the boom as the cone passes.';$('rc').textContent=u>343?(Math.asin(343/u)*180/Math.PI).toFixed(0)+'°':u===343?'90° (wall)':'no cone';
+  let s='';for(let n=1;n<=5;n++)s+=physu14_c(sx-M*R*n,cy,R*n,'none',`stroke="${physu14_B}" stroke-width="1.8"`);
+  if(M>1){const a=Math.asin(1/M),l=200;[-1,1].forEach(k=>s+=stroke(`M${sx} ${cy}L${sx-l*Math.cos(a)} ${cy+k*l*Math.sin(a)}`,physu14_R,3))}
+  physu14_S('sim2',bg(240)+`<svg x="0" y="0" width="360" height="240" viewBox="0 0 360 240">${s}</svg>`+physu14_c(sx,cy,7,physu14_R)+(u?arrow(sx+8,cy,sx+34,cy,physu14_R,3):'')+physu14_t(350,18,'moving right →',physu14_D,'end',11))};
+ ['n','T','L','m','p'].forEach(i=>$(i).oninput=string);$('u').oninput=dop;string();dop()}
+</script>
+</body>
+</html>
