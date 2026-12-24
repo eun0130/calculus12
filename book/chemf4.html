@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Chemistry F4: The mole</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=STIX+Two+Text:ital,wght@0,500;1,500&family=Bangers&display=swap">
+<link rel="stylesheet" href="book.css">
+<style>
+/* this chapter only (shared look: book.css) */
+.ex h4 .m,.ex h4 .m span{color:inherit;font-weight:inherit;margin:0}
+.parts .part>span{flex:1 1 100%}
+.chemf4go{display:block;margin-top:6px;font-size:13px;font-weight:700;color:var(--teal2)}
+.mapc em{margin-left:auto;color:var(--dim);font-style:normal;white-space:nowrap}
+.board p{margin-top:6px}
+</style>
+</head>
+<body>
+<div id="book">
+
+<!-- 1 -->
+<section class="pg" data-t="Cover">
+ <div class="cm cover">
+  <span class="six">F4</span>
+  <span class="ep">CHEMISTRY · FOUNDATIONS F4</span>
+  <h1>The mole</h1>
+  <p style="color:#1d2433;font-weight:700">Counting atoms by weighing</p>
+  <svg class="fig" viewBox="0 0 360 180" id="chemf4_cover"></svg>
+ </div>
+ <div class="quote">A sip of water holds more molecules than anyone could count in a billion lifetimes. So how do chemists count them every day?<small>They use a kitchen-style balance.</small></div>
+ <div class="cast">
+  <div><svg viewBox="0 0 80 80" data-who="j" data-mood="happy"></svg><span><b>Jun</b><br>Ready to count every molecule, one at a time.</span></div>
+  <div><svg viewBox="0 0 80 80" data-who="d" data-mood="point"></svg><span><b>Professor Delta</b><br>A cat shaped like Δ, the sign for “change”.</span></div>
+ </div>
+ <div class="mapc">
+  <div><b>?</b>Do you remember?<em>p. 2</em></div>
+  <div><b>01</b>Avogadro's number<em>p. 4</em></div>
+  <div><b>02</b>Molar mass<em>p. 9</em></div>
+  <div><b>03</b>Grams, moles, particles<em>p. 14</em></div>
+  <div><b style="color:var(--coral)">✦</b>Explore: moles around BC<em>p. 20</em></div>
+  <div><b style="color:var(--blue)">⚙</b>Tech tool: the mole balance<em>p. 21</em></div>
+  <div><b style="color:var(--violet)">✔</b>Review and boss battle<em>p. 22</em></div>
+ </div>
+ <div class="hint">Swipe left or tap Next to turn the page →</div>
+</section>
+
+<!-- 2 -->
+<section class="pg" data-t="Do you remember?">
+ <div class="cm">
+  <span class="nar">Before we start</span>
+  <div class="say d" data-mood="happy"><div>Five quick ones. A wrong answer is useful: it tells you where to read.</div></div>
+ </div>
+ <div class="prob"><h4>1 &nbsp;You buy 3 dozen eggs. How many eggs?</h4>
+  <div class="mc">
+   <button data-w="15 is 3 + 12. “3 dozen” means 3 groups of 12: 12 + 12 + 12 = 36. Rule: number of items = number of groups × group size.">15</button>
+   <button data-r="3 groups of 12: #3 × 12 = 36#.">36</button>
+   <button data-w="4 is 12 ÷ 3. Three groups of 12 must be more than 12: 3 × 12 = 36. Rule: number of items = number of groups × group size.">4</button>
+  </div>
+  <a class="chemf4go" href="#p5">Missed it? Read 01, page 5 ›</a>
+ </div>
+ <div class="prob"><h4>2 &nbsp;What is <m>10^{3} × 10^{20}</m>?</h4>
+  <div class="mc">
+   <button data-w="You multiplied the exponents: 3 × 20 = 60. Small check: 10² × 10³ = 100 × 1000 = 10⁵, not 10⁶. Rule: when multiplying powers of ten, add exponents.">10⁶⁰</button>
+   <button data-r="Add the exponents: #3 + 20 = 23#.">10²³</button>
+   <button data-w="10 × 10 = 100 is not needed: the base stays 10. 10² × 10³ = 10⁵, not 100⁵. Rule: keep the base, add the exponents.">100²³</button>
+  </div>
+  <a class="chemf4go" href="#p7">Missed it? Read 01, page 7 ›</a>
+ </div>
+ <div class="prob"><h4>3 &nbsp;How many atoms are in one water molecule, H₂O?</h4>
+  <div class="mc">
+   <button data-w="2 counts only the hydrogen atoms. The O with no subscript means 1 oxygen: 2 + 1 = 3. Rule: no subscript means one atom.">2</button>
+   <button data-w="1 counts the molecule, not the atoms in it: 2 H + 1 O = 3 atoms. Rule: a subscript counts atoms inside one molecule.">1</button>
+   <button data-r="2 hydrogen and 1 oxygen: 3 atoms.">3</button>
+  </div>
+  <a class="chemf4go" href="#p11">Missed it? Read 02, page 11 ›</a>
+ </div>
+ <div class="prob"><h4>4 &nbsp;Carbon's atomic mass on the periodic table is about…</h4>
+  <div class="mc">
+   <button data-w="6 is the atomic number: the number of protons. Mass also counts 6 neutrons: 6 + 6 = 12. Rule: atomic mass is the decimal number, 12.01.">6 u</button>
+   <button data-r="12.01 u: about 6 protons and 6 neutrons.">12 u</button>
+   <button data-w="18 is 6 protons + 6 neutrons + 6 electrons, but electrons weigh almost nothing: about 0.003 u together. Rule: count protons and neutrons.">18 u</button>
+  </div>
+  <a class="chemf4go" href="#p10">Missed it? Read 02, page 10 ›</a>
+ </div>
+ <div class="prob"><h4>5 &nbsp;One marble has a mass of 5 g. A bag of marbles (bag not counted) is 200 g. How many marbles?</h4>
+  <div class="mc">
+   <button data-w="1000 is 200 × 5. Ten marbles would already be 50 g, so 1000 marbles would be 5000 g. Rule: count = total mass ÷ mass of one.">1000</button>
+   <button data-r="#200 ÷ 5 = 40#. You counted by weighing.">40</button>
+   <button data-w="195 is 200 − 5: that removes one marble's mass, it does not count. 2 marbles are 10 g, so 10 g ÷ 5 g = 2. Rule: count = total mass ÷ mass of one.">195</button>
+  </div>
+  <a class="chemf4go" href="#p15">Missed it? Read 03, page 15 ›</a>
+ </div>
+</section>
+
+<!-- 3 -->
+<section class="pg" data-t="Get ready">
+ <div class="cm"><span class="nar">Warm-up</span>
+  <div class="say j" data-mood="think"><div>A mole? Like the animal that digs?</div></div>
+  <div class="say d" data-mood="laugh"><div>Same word, no fur. It is a counting word. First, six checks.</div></div></div>
+ <div class="ready"><div class="from"><a href="chemf1.html">Foundations 1: Matter</a></div>
+  <h4>1 &nbsp;Is CO₂ an element or a compound?</h4>
+  <div class="part"><button class="reveal" data-a="A compound: two elements, carbon and oxygen, joined together.">Show answer</button></div></div>
+ <div class="ready"><div class="from"><a href="chemf2.html">Foundations 2: Atoms</a></div>
+  <h4>2 &nbsp;Why is chlorine's atomic mass 35.45, not a whole number?</h4>
+  <div class="part"><button class="reveal" data-a="It is an average over its isotopes, chlorine-35 and chlorine-37.">Show answer</button></div></div>
+ <div class="ready"><div class="from"><a href="chemf3.html">Foundations 3: Bonding and naming</a></div>
+  <h4>3 &nbsp;How many atoms of each element in Ca(OH)₂?</h4>
+  <div class="part"><button class="reveal" data-a="1 Ca, 2 O, 2 H. The small 2 multiplies everything inside the brackets.">Show answer</button></div></div>
+ <div class="ready"><div class="from">Grade 9 · Scientific notation</div>
+  <h4>4 &nbsp;Write 602 000 in scientific notation.</h4>
+  <div class="part"><button class="reveal" data-a="#6.02 × 10^{5}#. The point moved 5 places.">Show answer</button></div></div>
+ <div class="ready"><div class="from">Grade 9 · Rearranging</div>
+  <h4>5 &nbsp;If <m>n = \frac{m}{M}</m>, what is <m>m</m>?</h4>
+  <div class="part"><button class="reveal" data-a="#m = n × M#. Multiply both sides by M.">Show answer</button></div></div>
+ <div class="ready"><div class="from">Earlier grades · Units</div>
+  <h4>6 &nbsp;How many grams is 2.5 kg?</h4>
+  <div class="part"><button class="reveal" data-a="2500 g. 1 kg = 1000 g.">Show answer</button></div></div>
+</section>
+
+<!-- 4 -->
+<section class="pg" data-t="01 Counting by weighing" data-ep="1">
+ <div class="strip"><div class="n">01</div><div><small>Episode 1 <span class="stars" data-ep="1"></span></small><h1>Avogadro's number</h1></div></div>
+ <div class="goal"><b>Learning<br>goal</b><div>Know what one mole is, and change moles to numbers of particles and back.</div></div>
+ <p class="lead">Chemistry happens particle by particle, but we can only measure things we can weigh.</p>
+ <div class="cm">
+  <span class="nar">Story (made-up numbers): a hardware store</span>
+  <svg class="fig" viewBox="0 0 360 160" id="chemf4_washers"></svg>
+  <div class="say j" data-mood="sad"><div>I have to count this whole bin of washers. One, two, three…</div></div>
+  <div class="say d" data-mood="point"><div>Count only 100. Weigh them: 250 g. Now weigh the whole bin.</div></div>
+  <div class="say j" data-mood="wow"><div>1800 g. One washer is 2.50 g, so that is <b>720 washers</b>!</div></div>
+ </div>
+ <div class="think"><div class="tag">Think first</div>
+  <div class="q"><b>1</b><div>What must be true about the washers for this trick to work? <button class="reveal" data-a="Each one has the same mass (or we know their average mass).">Answer</button></div></div>
+  <div class="q"><b>2</b><div>Atoms are far too small to pick up and count. Could weighing still count them? <button class="reveal" data-a="Yes, if we know the average mass of one atom. That is the whole idea of this chapter.">Answer</button></div></div>
+ </div>
+</section>
+
+<!-- 5 -->
+<section class="pg" data-t="01 What is a mole?" data-ep="1">
+ <p style="font-size:15px">We count small things in packs: a pair is 2, a dozen is 12. Atoms need a <b>very</b> big pack. It is called the <b>mole</b> (unit symbol: mol).</p>
+ <div class="board"><h4>Definition</h4>
+  <p><b>1 mole</b> is exactly <m>6.02214076 × 10^{23}</m> particles.</p>
+  <p>This number is <b>Avogadro's number</b>. Written per mole it is the <b>Avogadro constant</b>, <m>N_\t{A}</m>. We use <m>6.022 × 10^{23}</m> per mol.</p></div>
+ <div class="cm"><svg class="fig" viewBox="0 0 360 190" id="chemf4_packs"></svg><div class="cap">A mole is a pack size, like a dozen</div></div>
+ <div class="box"><h4>Say what you count</h4><div style="font-size:15px">The “particle” can be an atom, a molecule, an ion or a <b>formula unit</b> (one set of the formula, such as one Na and one Cl in NaCl). “1 mol of oxygen” is unclear: 1 mol of O atoms or of O₂ molecules?</div></div>
+ <div class="board"><h4>Moles and particles</h4>
+  <span class="m eq">N = n × N_\t{A}</span>
+  <span class="m eq">n = \frac{N}{N_\t{A}}</span>
+  <p><small>N = number of particles (no unit), n = amount in moles (mol).</small></p></div>
+ <div class="side tip"><b>Big!</b><span>Count one particle each second and one mole takes about <m>1.9 × 10^{16}</m> years: more than a million times the age of the universe.</span></div>
+</section>
+
+<!-- 6 -->
+<section class="pg" data-t="01 How we know" data-ep="1">
+ <h2 class="sec">How we know: counting with electricity</h2>
+ <p style="font-size:15px">Run electricity through a solution of silver ions, Ag⁺. Each ion takes <b>one electron</b> and becomes a silver atom stuck on the metal plate.</p>
+ <div class="cm"><svg class="fig" viewBox="0 0 360 230" id="chemf4_cell"></svg><div class="cap">One electron arrives, one silver atom is added</div></div>
+ <div class="cm"><span class="nar">The counting</span>
+  <p style="font-size:14.5px">To get <b>107.87 g</b> of silver (one mole of it), <b>96 485 coulombs</b> of charge must pass. A coulomb (C) is a unit of electric charge. Millikan's oil-drop experiments (1909–1913) showed one electron carries a tiny fixed charge, today <m>1.6022 × 10^{−19}</m> C.</p>
+  <span class="m eq">\frac{96485}{1.6022 × 10^{−19}} = 6.022 × 10^{23}</span>
+  <p style="font-size:14.5px">That many electrons passed, so that many silver atoms were made. We counted atoms without seeing one.</p></div>
+ <div class="side"><b>History</b><span>In 1811 Amedeo Avogadro proposed that equal volumes of gases, at the same temperature and pressure, hold equal numbers of molecules. The constant is named to honour him; he never knew its value.</span></div>
+ <div class="see"><b>Today</b><div style="font-size:14.5px">Since 2019 the number is fixed by definition. The value chosen came from the best measurements, such as counting atoms in near-perfect silicon spheres; experiments like this one agree with it.</div></div>
+</section>
+
+<!-- 7 -->
+<section class="pg" data-t="01 Examples" data-ep="1">
+ <div class="ex"><h4><span>Example 1</span>How many molecules are in 2.50 mol of water?</h4><div class="sol">
+  <m>N = n × N_\t{A}</m><span class="why">Moles to particles: multiply.</span>
+  <m>N = 2.50 × 6.022 × 10^{23}</m><br>
+  <m>N = 15.1 × 10^{23} = 1.51 × 10^{24}</m><span class="why">Three significant figures, like 2.50.</span>
+  <div class="ans"><m>1.51 × 10^{24}</m> molecules</div></div></div>
+ <div class="ex"><h4><span>Example 2</span>How many moles is <m>1.204 × 10^{24}</m> molecules of CO₂?</h4><div class="sol">
+  <m>n = \frac{N}{N_\t{A}}</m><span class="why">Particles to moles: divide.</span>
+  <m>n = \frac{1.204 × 10^{24}}{6.022 × 10^{23}}</m><br>
+  <m>\frac{1.204}{6.022} = 0.200</m> and <m>10^{24−23} = 10</m><span class="why">Divide the numbers, subtract exponents.</span>
+  <div class="ans">2.00 mol</div></div></div>
+ <div class="ex"><h4><span>Example 3</span>How many hydrogen atoms are in 0.500 mol of methane, CH₄?</h4><div class="sol">
+  molecules = <m>0.500 × 6.022 × 10^{23} = 3.011 × 10^{23}</m><span class="why">Count molecules first.</span>
+  each has 4 H: <m>4 × 3.011 × 10^{23} = 1.20 × 10^{24}</m><span class="why">The subscript counts atoms in one molecule.</span>
+  <div class="ans"><m>1.20 × 10^{24}</m> H atoms</div></div></div>
+ <div class="cm"><svg class="fig" viewBox="0 0 360 150" id="chemf4_ch4"></svg><div class="cap">One methane molecule: 1 C and 4 H (drawn flat; really a 3D shape)</div></div>
+</section>
+
+<!-- 8 -->
+<section class="pg" data-t="01 Practice" data-ep="1">
+ <div class="prob"><div class="goalmini">You can change moles and particles.</div><h4>Problem set 1</h4>
+  <div class="parts">
+   <div class="part">(1) Atoms in 3.00 mol of iron? <button class="reveal" data-a="#3.00 × 6.022 × 10^{23} = 1.81 × 10^{24}# atoms.">Answer</button></div>
+   <div class="part">(2) Moles in <m>3.011 × 10^{23}</m> neon atoms? <button class="reveal" data-a="#\frac{3.011 × 10^{23}}{6.022 × 10^{23}} = 0.500# mol.">Answer</button></div>
+   <div class="part">(3) Oxygen atoms in 1.50 mol of CO₂? <button class="reveal" data-a="#1.50 × 2 = 3.00# mol of O atoms, which is #1.81 × 10^{24}# atoms.">Answer</button></div>
+   <div class="part">(4) Total atoms in 2.00 mol of NH₃? <button class="reveal" data-a="4 atoms per molecule: #2.00 × 4 = 8.00# mol of atoms, #4.82 × 10^{24}# atoms.">Answer</button></div>
+   <div class="part">(5) Na⁺ and Cl⁻ ions together in 1.00 mol of NaCl? <button class="reveal" data-a="Each formula unit gives 2 ions: 2.00 mol of ions, #1.20 × 10^{24}#.">Answer</button></div>
+   <div class="part">(6) How many moles of eggs is one dozen? <button class="reveal" data-a="#\frac{12}{6.022 × 10^{23}} = 1.99 × 10^{−23}# mol. That is why nobody buys eggs by the mole.">Answer</button></div>
+  </div></div>
+ <div class="cm"><span class="nar">Jun's homework</span>
+  <div class="say j" data-mood="proud"><div>1 mol of O₂ means <m>6.022 × 10^{23}</m> oxygen atoms. Done.</div></div>
+  <div class="say d shout" data-mood="wow"><div><span class="sfx s">Halt!</span> That many <b>molecules</b>. Each one holds two atoms.</div></div></div>
+ <div class="warn"><h4>Common mistake: molecules are not atoms</h4>
+  <p class="no">1 mol O₂ has <m>6.022 × 10^{23}</m> atoms.</p>
+  <p class="yes">1 mol O₂ has <m>6.022 × 10^{23}</m> molecules and <m>1.204 × 10^{24}</m> atoms.</p></div>
+ <div class="further"><div class="tag">Think further</div>
+  <p>Why is the pack so huge? Why not let a mole be 1000?</p>
+  <div class="part"><button class="reveal" data-a="The size is chosen so that one mole of an element has a mass in grams equal to its atomic mass in u: handy on a balance. A thousand atoms would be far too light to weigh. Episode 2 shows this.">Show idea</button></div></div>
+</section>
+
+<!-- 9 -->
+<section class="pg" data-t="02 One mole on the table" data-ep="2">
+ <div class="strip"><div class="n">02</div><div><small>Episode 2 <span class="stars" data-ep="2"></span></small><h1>Molar mass</h1></div></div>
+ <div class="goal"><b>Learning<br>goal</b><div>Find the mass of one mole of any element or compound from the periodic table.</div></div>
+ <div class="cm">
+  <span class="nar">Story (made up): the school prep room</span>
+  <svg class="fig" viewBox="0 0 360 170" id="chemf4_piles"></svg>
+  <div class="say j" data-mood="confused"><div>You said each dish holds one mole. So why are they not the same mass?</div></div>
+  <div class="say d" data-mood="happy"><div>Same <b>count</b>, different particles. A dozen grapes and a dozen melons.</div></div>
+ </div>
+ <div class="think"><div class="tag">Think first</div>
+  <div class="q"><b>1</b><div>A magnesium atom is about twice as heavy as a carbon atom. You take 100 of each. How do the two masses compare? <button class="reveal" data-a="Magnesium's is about twice carbon's. Equal counts keep the same mass ratio as single atoms.">Answer</button></div></div>
+  <div class="q"><b>2</b><div>So if 12 g of carbon holds some number of atoms, what mass of magnesium (24 u against 12 u) holds that number? <button class="reveal" data-a="About 24 g.">Answer</button></div></div>
+ </div>
+</section>
+
+<!-- 10 -->
+<section class="pg" data-t="02 Grams per mole" data-ep="2">
+ <div class="board"><h4>Molar mass, M</h4>
+  <p><b>The mass of one mole of a substance</b>, in grams per mole (g/mol).</p>
+  <p>For an element made of single atoms, it has the <b>same number</b> as the atomic mass in u.</p></div>
+ <table class="tbl"><tr><th>element</th><th>one atom (u)</th><th>one mole (g)</th></tr>
+  <tr><td>H</td><td>1.008</td><td>1.008</td></tr><tr><td>C</td><td>12.01</td><td>12.01</td></tr>
+  <tr><td>N</td><td>14.01</td><td>14.01</td></tr><tr><td>O</td><td>16.00</td><td>16.00</td></tr>
+  <tr><td>Na</td><td>22.99</td><td>22.99</td></tr><tr><td>Mg</td><td>24.31</td><td>24.31</td></tr>
+  <tr><td>S</td><td>32.07</td><td>32.07</td></tr><tr><td>Cl</td><td>35.45</td><td>35.45</td></tr>
+  <tr><td>Ca</td><td>40.08</td><td>40.08</td></tr></table>
+ <h2 class="sec">Why the numbers match</h2>
+ <p style="font-size:15px">Equal numbers of atoms keep the mass ratio of one atom. Mg : C is <m>24.31 ÷ 12.01 = 2.02</m> for one atom, and also for a billion of each.</p>
+ <div class="cm"><svg class="fig" viewBox="0 0 360 170" id="chemf4_ratio"></svg><div class="cap">Equal counts: the mass ratio stays 2.02</div></div>
+ <p style="font-size:15px">Chemists chose the pack size so that <m>N_\t{A}</m> atoms of mass 12.01 u weigh 12.01 g. Then the same pack works for every element.</p>
+</section>
+
+<!-- 11 -->
+<section class="pg" data-t="02 Compounds" data-ep="2">
+ <h2 class="sec">Molar mass of a compound</h2>
+ <p style="font-size:15px">One mole of water molecules contains <b>2 mol of H atoms</b> and <b>1 mol of O atoms</b>. Atoms only join up; their masses add.</p>
+ <div class="cm"><svg class="fig" viewBox="0 0 360 170" id="chemf4_water"></svg></div>
+ <div class="board"><h4>Recipe</h4>
+  <p>1. Count each element's atoms in the formula.</p>
+  <p>2. Multiply each count by that element's molar mass.</p>
+  <p>3. Add them up.</p></div>
+ <div class="box"><h4>Brackets</h4><div style="font-size:15px">A number after a bracket multiplies <b>everything inside</b>. Mg(NO₃)₂ has 1 Mg, <m>1 × 2 = 2</m> N and <m>3 × 2 = 6</m> O.</div></div>
+ <div class="side tip"><b>Diatomic</b><span>Oxygen gas is O₂, not O. So is H₂, N₂ and Cl₂. M of oxygen gas is <m>2 × 16.00 = 32.00</m> g/mol.</span></div>
+</section>
+
+<!-- 12 -->
+<section class="pg" data-t="02 Examples" data-ep="2">
+ <div class="ex"><h4><span>Example 1</span>Molar mass of carbon dioxide, CO₂.</h4><div class="sol">
+  C: <m>1 × 12.01 = 12.01</m><br>O: <m>2 × 16.00 = 32.00</m><span class="why">The subscript 2 belongs to O only.</span>
+  <m>12.01 + 32.00 = 44.01</m>
+  <div class="ans">44.01 g/mol</div></div></div>
+ <div class="ex"><h4><span>Example 2</span>Molar mass of calcium hydroxide, Ca(OH)₂.</h4><div class="sol">
+  Ca: <m>1 × 40.08 = 40.08</m><br>O: <m>2 × 16.00 = 32.00</m><span class="why">The bracket doubles O…</span>
+  H: <m>2 × 1.008 = 2.016</m><span class="why">…and H.</span>
+  total <m>= 74.096</m>
+  <div class="ans">74.10 g/mol</div></div></div>
+ <div class="ex"><h4><span>Example 3</span>What is the mass of 0.250 mol of table salt, NaCl?</h4><div class="sol">
+  <m>M = 22.99 + 35.45 = 58.44</m> g/mol<span class="why">Add one of each.</span>
+  mass <m>= 0.250 × 58.44 = 14.61</m><span class="why">Each mole brings 58.44 g.</span>
+  <div class="ans">14.6 g</div></div></div>
+ <div class="see"><b>See</b><div style="font-size:14.5px">A mole of water is 18.02 g, about a mouthful. A mole of table sugar, C₁₂H₂₂O₁₁, is 342.30 g, a big bag. Same number of molecules.</div></div>
+</section>
+
+<!-- 13 -->
+<section class="pg" data-t="02 Practice" data-ep="2">
+ <div class="prob"><h4>Problem set 2</h4>
+  <div class="parts">
+   <div class="part">(1) Molar mass of oxygen gas, O₂? <button class="reveal" data-a="#2 × 16.00 = 32.00# g/mol.">Answer</button></div>
+   <div class="part">(2) Molar mass of ammonia, NH₃? <button class="reveal" data-a="#14.01 + 3 × 1.008 = 17.03# g/mol.">Answer</button></div>
+   <div class="part">(3) Molar mass of glucose, C₆H₁₂O₆? <button class="reveal" data-a="#6 × 12.01 + 12 × 1.008 + 6 × 16.00 = 180.16# g/mol.">Answer</button></div>
+   <div class="part">(4) Molar mass of Mg(NO₃)₂? <button class="reveal" data-a="#24.31 + 2 × 14.01 + 6 × 16.00 = 148.33# g/mol.">Answer</button></div>
+   <div class="part">(5) Mass of 2.00 mol of water? <button class="reveal" data-a="#2.00 × 18.02 = 36.0# g.">Answer</button></div>
+   <div class="part">(6) 0.500 mol of a gas has a mass of 22.0 g. Its molar mass? <button class="reveal" data-a="#22.0 ÷ 0.500 = 44.0# g/mol. CO₂ would fit.">Answer</button></div>
+  </div></div>
+ <div class="cm"><span class="nar">Jun's shortcut</span>
+  <div class="say j" data-mood="proud"><div>Ca(OH)₂: 40.08 + 16.00 + 1.008 = 57.09. Quick!</div></div>
+  <div class="say d" data-mood="facepalm"><div>You left one O and one H on the table. The 2 outside doubles both.</div></div></div>
+ <div class="warn"><h4>Common mistake: ignoring the bracket</h4>
+  <p class="no">Ca(OH)₂ → 57.09 g/mol</p>
+  <p class="yes">Ca(OH)₂ → <m>40.08 + 2 × (16.00 + 1.008) = 74.10</m> g/mol</p></div>
+ <div class="further"><div class="tag">Think further</div><p>Blue copper(II) sulfate crystals are CuSO₄·5H₂O: five water molecules are built into each unit. What is its molar mass?</p>
+  <div class="part"><button class="reveal" data-a="CuSO₄: #63.55 + 32.07 + 4 × 16.00 = 159.62#. Water: #5 × 18.02 = 90.10#. Total about 249.7 g/mol.">Show idea</button></div></div>
+</section>
+
+<!-- 14 -->
+<section class="pg" data-t="03 The road map" data-ep="3">
+ <div class="strip"><div class="n">03</div><div><small>Episode 3 <span class="stars" data-ep="3"></span></small><h1>Grams, moles, particles</h1></div></div>
+ <div class="goal"><b>Learning<br>goal</b><div>Move between mass, moles and number of particles in any direction.</div></div>
+ <div class="cm">
+  <span class="nar">Story (made-up numbers): on the ferry to Nanaimo</span>
+  <svg class="fig" viewBox="0 0 360 160" id="chemf4_ferry"></svg>
+  <div class="say j" data-mood="think"><div>My bottle says 500 g of water. How many molecules am I holding?</div></div>
+  <div class="say d" data-mood="point"><div>No balance can show molecules. But it can show grams, and we know the way from grams.</div></div>
+ </div>
+ <div class="cm"><span class="nar">The road map</span>
+  <svg class="fig" viewBox="0 0 360 170" id="chemf4_road"></svg>
+  <div class="cap">Mass and particles never connect directly. Go through moles.</div></div>
+ <div class="think"><div class="tag">Think first</div>
+  <div class="q"><b>1</b><div>Which two steps take you from grams to molecules? <button class="reveal" data-a="Divide by the molar mass to get moles, then multiply by Avogadro's number.">Answer</button></div></div></div>
+</section>
+
+<!-- 15 -->
+<section class="pg" data-t="03 The two bridges" data-ep="3">
+ <div class="board"><h4>Two bridges</h4>
+  <p><b>Mass ↔ moles</b></p><span class="m eq">n = \frac{m}{M}</span>
+  <p><b>Moles ↔ particles</b></p><span class="m eq">N = n × N_\t{A}</span>
+  <p><small>m = mass in g, M = molar mass in g/mol, n in mol.</small></p></div>
+ <p style="font-size:15px"><b>Why it works:</b> it is the washer trick. “How many packs?” = total mass ÷ mass of one pack. Units check it too: <m>g ÷ \frac{g}{mol} = mol</m>.</p>
+ <div class="cm"><svg class="fig" viewBox="0 0 360 240" id="chemf4_graph"></svg><div class="cap">Mass against moles: straight lines through zero. The slope is the molar mass.</div></div>
+ <div class="side tip"><b>Read it</b><span>At 2.0 mol: water is about 36 g, carbon dioxide about 88 g, salt about 117 g.</span></div>
+ <p style="font-size:15px">To find <b>atoms</b> inside molecules, add one last step: multiply by the number of atoms in one molecule.</p>
+</section>
+
+<!-- 16 -->
+<section class="pg" data-t="03 Examples" data-ep="3">
+ <div class="ex"><h4><span>Example 1</span>How many moles are in 36.0 g of water?</h4><div class="sol">
+  <m>M = 18.02</m> g/mol<br>
+  <m>n = \frac{36.0}{18.02} = 2.00</m><span class="why">Grams to moles: divide by M.</span>
+  <div class="ans">2.00 mol</div></div></div>
+ <div class="ex"><h4><span>Example 2</span>How many molecules are in 9.00 g of water?</h4><div class="sol">
+  <m>n = \frac{9.00}{18.02} = 0.4994</m> mol<span class="why">Step 1: grams → moles. Keep an extra digit.</span>
+  <m>N = 0.4994 × 6.022 × 10^{23}</m><span class="why">Step 2: moles → molecules.</span>
+  <m>N = 3.01 × 10^{23}</m>
+  <div class="ans"><m>3.01 × 10^{23}</m> molecules</div></div></div>
+ <div class="ex"><h4><span>Example 3</span>What is the mass of <m>1.50 × 10^{23}</m> molecules of CO₂?</h4><div class="sol">
+  <m>n = \frac{1.50 × 10^{23}}{6.022 × 10^{23}} = 0.2491</m> mol<span class="why">Particles → moles first.</span>
+  <m>m = n × M = 0.2491 × 44.01</m><span class="why">Moles → grams: multiply by M.</span>
+  <m>m = 10.96</m>
+  <div class="ans">11.0 g</div></div></div>
+ <div class="cm"><span class="nar">Jun's bottle</span>
+  <div class="say j" data-mood="wow"><div><m>500 ÷ 18.02 = 27.7</m> mol, so about <m>1.67 × 10^{25}</m> molecules. In one bottle!</div></div></div>
+</section>
+
+<!-- 17 -->
+<section class="pg" data-t="03 Worked plan" data-ep="3">
+ <h2 class="sec">A plan that always works</h2>
+ <div class="box"><h4>Four moves</h4><div style="font-size:15px">1. Write what you have, with its unit.<br>2. Find M from the formula.<br>3. Go to moles.<br>4. Leave moles for what you want.</div></div>
+ <div class="ex"><h4><span>Example 4</span>How many oxygen atoms are in 25.0 g of calcium carbonate, CaCO₃?</h4><div class="sol">
+  <m>M = 40.08 + 12.01 + 3 × 16.00 = 100.09</m> g/mol<br>
+  <m>n = \frac{25.0}{100.09} = 0.2498</m> mol of CaCO₃<br>
+  O atoms: <m>0.2498 × 3 = 0.7493</m> mol<span class="why">3 O in each formula unit.</span>
+  <m>0.7493 × 6.022 × 10^{23} = 4.51 × 10^{23}</m>
+  <div class="ans"><m>4.51 × 10^{23}</m> O atoms</div></div></div>
+ <div class="cm"><svg class="fig" viewBox="0 0 360 130" id="chemf4_chain"></svg><div class="cap">Example 4 as a chain</div></div>
+ <div class="see"><b>Sense check</b><div style="font-size:14.5px">25.0 g is a quarter of 100 g, so about a quarter mole of CaCO₃. A quarter mole with 3 O each is three quarters of a mole of O.</div></div>
+</section>
+
+<!-- 18 -->
+<section class="pg" data-t="03 Practice" data-ep="3">
+ <div class="prob"><h4>Problem set 3</h4>
+  <div class="parts">
+   <div class="part">(1) Moles in 117 g of NaCl? <button class="reveal" data-a="#117 ÷ 58.44 = 2.00# mol.">Answer</button></div>
+   <div class="part">(2) Mass of 0.100 mol of sugar, C₁₂H₂₂O₁₁? <button class="reveal" data-a="#0.100 × 342.30 = 34.2# g.">Answer</button></div>
+   <div class="part">(3) Molecules in 4.40 g of CO₂? <button class="reveal" data-a="#4.40 ÷ 44.01 = 0.09998# mol; × #6.022 × 10^{23}# = #6.02 × 10^{22}#.">Answer</button></div>
+   <div class="part">(4) O atoms in 8.00 g of O₂? <button class="reveal" data-a="#8.00 ÷ 32.00 = 0.250# mol O₂ = 0.500 mol O = #3.01 × 10^{23}# atoms.">Answer</button></div>
+   <div class="part">(5) Which has more atoms: 10.0 g of He or 10.0 g of Ne? <button class="reveal" data-a="He: #10.0 ÷ 4.003 = 2.50# mol. Ne: #10.0 ÷ 20.18 = 0.496# mol. Helium has about 5 times as many atoms.">Answer</button></div>
+   <div class="part">(6) Mass of one gold atom? (M = 196.97 g/mol) <button class="reveal" data-a="#\frac{196.97}{6.022 × 10^{23}} = 3.27 × 10^{−22}# g.">Answer</button></div>
+  </div></div>
+ <div class="cm"><span class="nar">Jun's leap</span>
+  <div class="say j" data-mood="cheer"><div>9.00 g of water × <m>6.022 × 10^{23}</m> = <m>5.42 × 10^{24}</m> molecules!</div></div>
+  <div class="say d" data-mood="point"><div>Avogadro's number counts per <b>mole</b>, not per gram. Cross the first bridge first.</div></div></div>
+ <div class="warn"><h4>Common mistake: skipping moles</h4>
+  <p class="no"><m>9.00 × 6.022 × 10^{23}</m></p>
+  <p class="yes"><m>\frac{9.00}{18.02} × 6.022 × 10^{23} = 3.01 × 10^{23}</m></p></div>
+ <div class="further"><div class="tag">Think further</div><p>1 g of hydrogen gas or 1 g of oxygen gas: which holds more molecules, and how many times more?</p>
+  <div class="part"><button class="reveal" data-a="Hydrogen. Moles are 1 ÷ 2.016 against 1 ÷ 32.00, so #32.00 ÷ 2.016 = 15.9# times more molecules.">Show idea</button></div></div>
+</section>
+
+<!-- 19 -->
+<section class="pg" data-t="Together">
+ <h2 class="sec">Do one together</h2>
+ <div class="cm"><span class="nar">A block of dry ice, solid CO₂ (made-up mass)</span>
+  <div class="say j" data-mood="think"><div>22.0 g of CO₂. Molecules? Oxygen atoms?</div></div>
+  <div class="say d" data-mood="point"><div>One bridge at a time.</div></div></div>
+ <div class="together"><div class="tag">Together</div>
+  <p>Tap a tile, then a box.</p>
+  <p style="margin-top:8px"><b>1</b> Molar mass of CO₂: <span class="blank" data-k="44.01 g/mol"></span></p>
+  <p><b>2</b> Moles of CO₂: <span class="blank" data-k="0.500 mol"></span></p>
+  <p><b>3</b> Molecules: <span class="blank" data-k="3.01 × 10²³"></span></p>
+  <p><b>4</b> Oxygen atoms: <span class="blank" data-k="6.02 × 10²³"></span></p>
+  <div class="picks"><button>6.02 × 10²³</button><button>2.00 mol</button><button>44.01 g/mol</button><button>3.01 × 10²³</button><button>28.01 g/mol</button><button>0.500 mol</button><button>1.32 × 10²⁵</button></div>
+  <p class="done">Solved: half a mole of molecules, and one full mole of oxygen atoms.</p></div>
+ <div class="cm"><svg class="fig" viewBox="0 0 360 120" id="chemf4_dry"></svg></div>
+ <div class="side tip"><b>Safety</b><span>Real dry ice is about −78 °C. It burns skin: adults with thick gloves only.</span></div>
+</section>
+
+<!-- 20 -->
+<section class="pg explore" data-t="Explore: moles around BC">
+ <div class="strip"><div class="n">✦</div><div><small>Explore &amp; connect</small><h1>Moles around BC</h1></div></div>
+ <div class="cm"><span class="nar">North Vancouver waterfront</span>
+  <svg class="fig" viewBox="0 0 360 150" id="chemf4_sulfur"></svg>
+  <p style="font-size:14.5px">The bright yellow piles seen across Burrard Inlet are sulfur, much of it removed from natural gas, waiting for ships. How many moles of S atoms are in one tonne (1000 kg)?</p>
+  <p style="font-size:14.5px"><m>\frac{1.00 × 10^{6}}{32.07} = 3.12 × 10^{4}</m> mol</p></div>
+ <div class="cm"><span class="nar">A vitamin C tablet (made-up dose: 500 mg)</span>
+  <p style="font-size:14.5px">Vitamin C is C₆H₈O₆, M = 176.12 g/mol. <m>500</m> mg = <m>0.500</m> g.</p>
+  <p style="font-size:14.5px"><m>0.500 ÷ 176.12 = 2.84 × 10^{−3}</m> mol, which is <m>1.71 × 10^{21}</m> molecules.</p></div>
+ <div class="cm"><span class="nar">On the road</span>
+  <p style="font-size:14.5px">Burning 1 L of gasoline gives roughly 2.3 kg of CO₂. That is more mass than the fuel, because oxygen from the air joins in.</p></div>
+ <div class="further"><div class="tag">Try it</div><p>About how many moles of CO₂ are in 2.3 kg?</p>
+  <div class="part"><button class="reveal" data-a="#2300 ÷ 44.01 ≈ 52# mol.">Show idea</button></div></div>
+</section>
+
+<!-- 21 -->
+<section class="pg tool" data-t="Tech tool: the mole balance">
+ <div class="strip"><div class="n">⚙</div><div><small>Tech tool</small><h1>The mole balance</h1></div></div>
+ <div class="cm"><svg class="fig" viewBox="0 0 360 230" id="chemf4_sim"></svg>
+  <div class="cap">Each tile is 1 mol. A part tile is part of a mole.</div>
+  <label>Substance: <b id="chemf4_vs"></b><input type="range" id="chemf4_s" min="0" max="5" value="0"></label>
+  <label>Mass: <b id="chemf4_vm"></b><input type="range" id="chemf4_m" min="1" max="200" value="36"></label>
+  <div class="read"><div>Molar mass<b id="chemf4_r1"></b></div><div>Moles<b id="chemf4_r2"></b></div><div>Particles<b id="chemf4_r3"></b></div><div>Atoms<b id="chemf4_r4"></b></div></div>
+  <p style="font-size:14px;font-weight:700" id="chemf4_msg"></p></div>
+ <div class="think"><div class="tag">Try these</div>
+  <div class="q"><b>1</b><div>Set water, 36 g. How many tiles? <button class="reveal" data-a="About 2: 2.00 mol.">Answer</button></div></div>
+  <div class="q"><b>2</b><div>Keep the mass, switch to gold. Why so few tiles? <button class="reveal" data-a="Each gold atom is heavy (197 u), so the same mass holds few of them.">Answer</button></div></div>
+  <div class="q"><b>3</b><div>Double the mass. What happens to moles and particles? <button class="reveal" data-a="Both double.">Answer</button></div></div></div>
+</section>
+
+<!-- 22 -->
+<section class="pg review" data-t="Review: summary">
+ <div class="strip"><div class="n">✔</div><div><small>Chapter review</small><h1>The whole chapter</h1></div></div>
+ <div class="board"><h4>The mole</h4>
+  <p>1 mol = <m>6.022 × 10^{23}</m> particles (say which particle).</p>
+  <p>M = mass of 1 mol, in g/mol: add the atoms of the formula.</p></div>
+ <div class="sum"><h4>Bridges</h4><p style="font-size:15px"><span class="hl"><m>n = \frac{m}{M}</m></span> &nbsp; <span class="hl"><m>N = n × N_\t{A}</m></span></p></div>
+ <div class="sum"><h4>Atoms inside</h4><p style="font-size:15px">Multiply by the atoms per molecule or formula unit. Brackets multiply everything inside.</p></div>
+ <table class="tbl"><tr><th>you have</th><th>you want</th><th>do</th></tr>
+  <tr><td>grams</td><td>moles</td><td>÷ M</td></tr><tr><td>moles</td><td>grams</td><td>× M</td></tr>
+  <tr><td>moles</td><td>particles</td><td>× <m>N_\t{A}</m></td></tr><tr><td>particles</td><td>moles</td><td>÷ <m>N_\t{A}</m></td></tr></table>
+ <svg class="fig" viewBox="0 0 360 140" id="chemf4_map"></svg>
+</section>
+
+<!-- 23 -->
+<section class="pg review" data-t="Review: 1–6">
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>1 &nbsp;One mole is…</h4>
+  <div class="mc">
+   <button data-w="A mole counts particles; it is not a mass. 1 mol of water is 18.02 g, not 6.022 × 10²³ g. Rule: mole = a number of particles.">6.022 × 10²³ grams</button>
+   <button data-r="It is a pack of #6.022 × 10^{23}# particles.">6.022 × 10²³ particles</button>
+   <button data-w="12 is a dozen. A mole of carbon has a mass of about 12 g, but holds 6.022 × 10²³ atoms. Rule: mole = 6.022 × 10²³ particles.">12 particles</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>2 &nbsp;Molar mass of CaCO₃?</h4>
+  <div class="part"><button class="reveal" data-a="#40.08 + 12.01 + 3 × 16.00 = 100.09# g/mol.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>3 &nbsp;How many moles are in 88.0 g of CO₂?</h4>
+  <div class="mc">
+   <button data-r="#88.0 ÷ 44.01 = 2.00# mol.">2.00 mol</button>
+   <button data-w="You did 44.01 ÷ 88.0 = 0.500. But 1 mol is only 44.01 g, so 88.0 g must be more than 1 mol. Rule: n = m ÷ M.">0.500 mol</button>
+   <button data-w="You multiplied: 88.0 × 44.01 = 3873. But 3870 mol of CO₂ would be about 170 kg, not 88.0 g. Rule: grams to moles, divide by M.">3870 mol</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>4 &nbsp;How many molecules in 0.200 mol of N₂?</h4>
+  <div class="part"><button class="reveal" data-a="#0.200 × 6.022 × 10^{23} = 1.20 × 10^{23}# molecules.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>5 &nbsp;How many H atoms in 1.00 mol of (NH₄)₂SO₄?</h4>
+  <div class="mc">
+   <button data-w="That is the number of formula units, 1 × 6.022 × 10²³. Each unit holds 8 H. Rule: multiply by the atoms per formula unit.">6.02 × 10²³</button>
+   <button data-r="The bracket doubles H₄: 8 H per unit, #8 × 6.022 × 10^{23} = 4.82 × 10^{24}#.">4.82 × 10²⁴</button>
+   <button data-w="You used 4 H: 4 × 6.022 × 10²³ = 2.41 × 10²⁴. The 2 after the bracket makes 2 × 4 = 8. Rule: a bracket number multiplies everything inside.">2.41 × 10²⁴</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>6 &nbsp;Mass of 3.00 mol of aluminium (M = 26.98 g/mol)?</h4>
+  <div class="part"><button class="reveal" data-a="#3.00 × 26.98 = 80.9# g.">Show solution</button></div></div>
+</section>
+
+<!-- 24 -->
+<section class="pg review boss" data-t="Review: 7–13 boss battle">
+ <div class="strip"><div class="n">☠</div><div><small>Problems 7–13</small><h1>Boss battle!</h1></div></div>
+ <div class="hp">BOSS HP <i></i></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>7 &nbsp;Which holds the most molecules: 10.0 g of…</h4>
+  <div class="mc">
+   <button data-w="O₂: 10.0 ÷ 32.00 = 0.313 mol. H₂ gives 4.96 mol. Rule: same mass, smaller molar mass, more molecules.">O₂</button>
+   <button data-w="CO₂: 10.0 ÷ 44.01 = 0.227 mol, the fewest of the three. Heaviest molecules, fewest of them. Rule: n = m ÷ M.">CO₂</button>
+   <button data-r="#10.0 ÷ 2.016 = 4.96# mol, by far the most.">H₂</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>8 &nbsp;Find the mass of <m>2.41 × 10^{24}</m> water molecules.</h4>
+  <div class="part"><button class="reveal" data-a="#n = \frac{2.41 × 10^{24}}{6.022 × 10^{23}} = 4.00# mol; #4.00 × 18.02 = 72.1# g.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>9 &nbsp;0.250 mol of a gas has a mass of 16.0 g. Which gas?</h4>
+  <div class="mc">
+   <button data-w="0.250 mol of O₂ is 0.250 × 32.00 = 8.00 g, only half of 16.0 g. Rule: M = m ÷ n, here 64 g/mol.">O₂</button>
+   <button data-r="#M = 16.0 ÷ 0.250 = 64.0# g/mol. SO₂: #32.07 + 2 × 16.00 = 64.07#.">SO₂</button>
+   <button data-w="CH₄ has M = 16.04, so 0.250 mol is 4.01 g. You matched the 16 to the mass, not to M. Rule: M = m ÷ n.">CH₄</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>10 &nbsp;Total atoms in 17.1 g of sugar, C₁₂H₂₂O₁₁?</h4>
+  <div class="part"><button class="reveal" data-a="#17.1 ÷ 342.30 = 0.04996# mol. Atoms per molecule: #12 + 22 + 11 = 45#. #0.04996 × 45 × 6.022 × 10^{23} = 1.35 × 10^{24}#.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>11 &nbsp;1 mol of helium and 1 mol of argon have the same…</h4>
+  <div class="mc">
+   <button data-w="Masses differ: 1 mol He is 4.00 g, 1 mol Ar is 39.95 g. Rule: equal moles mean equal counts, not equal masses.">mass</button>
+   <button data-r="Each is #6.022 × 10^{23}# atoms.">number of atoms</button>
+   <button data-w="A He atom has 2 protons, an Ar atom 18, so the totals differ ninefold. Rule: equal moles mean equal numbers of particles you named.">number of protons</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>12 &nbsp;What is the mass of one water molecule?</h4>
+  <div class="part"><button class="reveal" data-a="#\frac{18.02}{6.022 × 10^{23}} = 2.99 × 10^{−23}# g.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>13 &nbsp;Moles of water inside 25.0 g of CuSO₄·5H₂O (M = 249.7 g/mol)?</h4>
+  <div class="mc">
+   <button data-w="25.0 ÷ 249.7 = 0.100 mol is the crystal units. Each unit holds 5 water molecules. Rule: multiply by the number inside the formula.">0.100 mol</button>
+   <button data-w="25.0 ÷ 18.02 = 1.39 mol treats the whole crystal as water. Only 90.1 g of each 249.7 g is water. Rule: use the substance's own M first.">1.39 mol</button>
+   <button data-r="#25.0 ÷ 249.7 = 0.1001# mol of units; × 5 = 0.501 mol of water.">0.501 mol</button>
+  </div></div>
+ <div class="cm clear"><span class="sfx">Chapter clear!</span>
+  <div class="say j" data-mood="cheer"><div>Weigh it, divide by M, and I have counted molecules!</div></div></div>
+</section>
+
+<!-- 25 -->
+<section class="pg" data-t="Where you will use this">
+ <h2 class="sec">Where you will use this</h2>
+ <div class="cm"><svg class="fig" viewBox="0 0 360 150" id="chemf4_next"></svg></div>
+ <div class="sum"><h4>Next in Foundations: reactions, stoichiometry, solutions</h4><p style="font-size:15px">Balanced equations are read in moles. Molarity is moles per litre.</p></div>
+ <div class="sum"><h4>Grade 12: Reaction rates; Equilibrium constant</h4><p style="font-size:15px">Rates and concentrations are measured with moles.</p></div>
+ <div class="sum"><h4>Grade 12: Solubility; Acids and bases; Titration</h4><p style="font-size:15px">Each calculation passes through moles.</p></div>
+ <div class="sum"><h4>Grade 12: Electrochemistry</h4><p style="font-size:15px">Moles of electrons, just like the silver experiment.</p></div>
+ <div class="cm"><div class="say d" data-mood="happy"><div>You can count what nobody can see.</div></div>
+  <div class="say j" data-mood="proud"><div>And I never had to count past one hundred washers.</div></div></div>
+ <p><a class="chemf4go" href="../science/index.html#chem">Back to the chemistry chapter list ›</a></p>
+</section>
+</div>
+
+<nav id="bar"><button id="prev">‹</button><button id="cbtn">Contents</button><span id="pno"></span><button class="nx" id="next">Next ›</button></nav>
+<div id="toc"><div><h3>Contents</h3><div id="tocl"></div></div></div>
+<script src="book.js"></script>
+<script src="toon.js"></script>
+<script>
+toonFeedback.right=['j','happy'];
+const chemf4_K='#1d2433',chemf4_R='#d23c4a',chemf4_B='#2f7de1',chemf4_T='#0e7c75',chemf4_D='#5b6576';
+const chemf4_t=(x,y,t,c=chemf4_K,s=12,a='middle')=>label(x,y,t,{c,a,s});
+const chemf4_r=(x,y,w,h,f,o='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}" ${o}/>`;
+const chemf4_b=(x,y,w,h,f)=>chemf4_r(x,y,w,h,f,`rx="6" stroke="${chemf4_K}" stroke-width="2"`);
+const chemf4_c=(x,y,r,f,o=`stroke="${chemf4_K}" stroke-width="1.6"`)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" ${o}/>`;
+const chemf4_bg=(h,c='#f4f6f9')=>chemf4_r(0,0,360,h,c,'rx="10"');
+/* atoms: H white, O red, C dark grey */
+const chemf4_atom=(x,y,s,r)=>chemf4_c(x,y,r,{H:'#fff',O:'#ef5f6b',C:'#5b6576'}[s])+chemf4_t(x,y+4,s,s==='H'?chemf4_K:'#fff',Math.min(13,r+2));
+/* water: bent, about 104.5 degrees between the two O-H bonds */
+const chemf4_h2o=(x,y,k=1)=>{const d=26*k,a=52.25*Math.PI/180,hx=d*Math.sin(a),hy=d*Math.cos(a);return stroke(`M${(x-hx).toFixed(1)} ${(y+hy).toFixed(1)}L${x} ${y}L${(x+hx).toFixed(1)} ${(y+hy).toFixed(1)}`,chemf4_K,3*k)+chemf4_atom(+(x-hx).toFixed(1),+(y+hy).toFixed(1),'H',9*k)+chemf4_atom(+(x+hx).toFixed(1),+(y+hy).toFixed(1),'H',9*k)+chemf4_atom(x,y,'O',14*k)};
+/* carbon dioxide: straight, double bonds */
+const chemf4_co2=(x,y,k=1)=>[-3,3].map(o=>stroke(`M${x-30*k} ${y+o*k}H${x+30*k}`,chemf4_K,2*k)).join('')+chemf4_atom(x-30*k,y,'O',12*k)+chemf4_atom(x+30*k,y,'O',12*k)+chemf4_atom(x,y,'C',12*k);
+/* balance with a reading */
+const chemf4_scale=(x,y,w,txt)=>chemf4_r(x+w/2-4,y,8,6,chemf4_D)+chemf4_b(x,y+6,w,28,'#dfe4ec')+chemf4_b(x+w/2-34,y+11,68,18,'#1d2433')+chemf4_t(x+w/2,y+24,txt,'#8ff0c0',12);
+/* washers */
+const chemf4_wash=(x,y,r=7)=>chemf4_c(x,y,r,'#aab3c2')+chemf4_c(x,y,r/2.6,'#f4f6f9');
+
+S('chemf4_cover',`${chemf4_bg(180,'#eaf6ff')}${chemf4_scale(115,116,130,'18.02 g')}<path d="M150 64h60l-6 52h-48z" fill="#fff" stroke="${chemf4_K}" stroke-width="2.5"/><path d="M153 86h54l-4 28h-46z" fill="#8cc4ea"/>${chemf4_t(180,36,'6.022 × 10²³',chemf4_R,22)}${chemf4_t(180,54,'molecules in there',chemf4_D,11)}${toonAt('j','wow',10,82,1.1)}${toonAt('d','point',262,82,1.1)}`);
+
+/* washers: 100 weigh 250 g, bin 1800 g */
+S('chemf4_washers',`${chemf4_bg(160)}${Array.from({length:30},(_,i)=>chemf4_wash(58+(i%6)*15+(i/6|0)%2*4,48+(i/6|0)*11)).join('')}${chemf4_scale(36,106,130,'250 g')}${chemf4_t(100,26,'100 washers (30 drawn)')}
+<path d="M224 46h100l-8 60h-84z" fill="#cfe0f7" stroke="${chemf4_K}" stroke-width="2.5"/>${Array.from({length:21},(_,i)=>chemf4_wash(242+(i%7)*11,60+(i/7|0)*15,6)).join('')}${chemf4_scale(208,106,132,'1800 g')}${chemf4_t(274,26,'the whole bin')}${chemf4_t(180,155,'1800 g ÷ 2.50 g = 720 washers',chemf4_T,13)}`);
+
+/* pack sizes */
+S('chemf4_packs',`${chemf4_bg(190)}${[['a pair','2',['#e8f1fd']],['a dozen','12',['#fff6d9']],['a mole','6.022 × 10²³',['#e3f6f4']]].map(([a,b,[f]],i)=>chemf4_b(10+i*116,14,108,160,f)+chemf4_t(64+i*116,36,a,chemf4_K,14)+chemf4_t(64+i*116,162,b,chemf4_T,i===2?13:16)).join('')}
+${chemf4_c(46,98,13,'#ffc93c')}${chemf4_c(82,98,13,'#ffc93c')}${Array.from({length:12},(_,i)=>chemf4_c(147+(i%3)*33,58+(i/3|0)*25,10,'#fff')).join('')}${Array.from({length:96},(_,i)=>chemf4_c(256+(i%8)*12,58+(i/8|0)*7,2.6,chemf4_B,'')).join('')}${chemf4_t(298,30,'too many to draw',chemf4_D,9).replace('y="30"','y="48"')}`);
+
+/* silver plating cell: electrons flow from the battery − terminal to the plate where Ag+ ions gain them */
+S('chemf4_cell',`${chemf4_bg(230)}${chemf4_b(140,10,80,34,'#ffc93c')}${chemf4_t(156,33,'−',chemf4_K,20)}${chemf4_t(204,32,'+',chemf4_K,18)}${chemf4_t(180,31,'battery',chemf4_K,10)}
+<path d="M50 100v100q0 12 12 12h236q12 0 12-12V100" fill="#eaf6ff" stroke="${chemf4_K}" stroke-width="2.5"/>${stroke('M140 27H100V80',chemf4_K,2.5)}${stroke('M220 27H260V80',chemf4_K,2.5)}
+${chemf4_b(90,80,20,108,'#cfd6e0')}${chemf4_b(250,80,20,108,'#cfd6e0')}${arrow(100,45,100,72,chemf4_B,3)}${chemf4_t(74,62,'e⁻',chemf4_B,14)}${arrow(260,72,260,45,chemf4_B,3)}${chemf4_t(286,62,'e⁻',chemf4_B,14)}
+${[[155,118],[180,150],[150,176]].map(([x,y])=>chemf4_c(x,y,15,'#fff')+chemf4_t(x,y+5,'Ag<tspan dy="-4" font-size="15">+</tspan>',chemf4_R,12)+arrow(x-17,y,x-38,y,chemf4_R,2)).join('')}
+${[96,120,144,168].map(y=>chemf4_c(115,y,7,'#cfd6e0')).join('')}${chemf4_t(120,203,'new Ag atoms',chemf4_T,11)}${chemf4_t(258,203,'silver plate',chemf4_D,11)}${chemf4_t(180,227,'Ag<tspan dy="-3" font-size="13">+</tspan><tspan dy="3"> + e⁻ → Ag</tspan>',chemf4_K,13)}`);
+
+/* methane */
+S('chemf4_ch4',`${chemf4_bg(150)}${[[180,30],[235,75],[180,120],[125,75]].map(([x,y])=>stroke(`M180 75L${x} ${y}`,chemf4_K,3)+chemf4_atom(x,y,'H',14)).join('')}${chemf4_atom(180,75,'C',19)}${chemf4_t(56,71,'1 molecule',chemf4_D)}${chemf4_t(56,88,'5 atoms',chemf4_D)}${chemf4_t(303,79,'4 are H',chemf4_R,13)}`);
+
+/* one mole each */
+S('chemf4_piles',`${chemf4_bg(170,'#eaf6ff')}${[['carbon','C','12.01 g','#3b4352',14],['water','H₂O','18.02 g','#8cc4ea',20],['table salt','NaCl','58.44 g','#fff',34]].map(([n,f,g,c,h],i)=>{const x=64+i*116;return `<path d="M${x-36} 82Q${x} ${82-h*1.7} ${x+36} 82Z" fill="${c}" stroke="${chemf4_K}" stroke-width="2"/>`+`<path d="M${x-44} 82h88q-6 14-22 14h-44q-16 0-22-14z" fill="#dfe4ec" stroke="${chemf4_K}" stroke-width="2"/>`+chemf4_scale(x-48,97,96,g)+chemf4_t(x,149,n)+chemf4_t(x,164,f+', 1 mol',chemf4_T,11)}).join('')}${chemf4_t(180,22,'one mole in each dish',chemf4_R,13)}`);
+
+/* mass ratio with equal counts */
+S('chemf4_ratio',`${chemf4_bg(170)}${[[92,'10 C atoms','120 u',9,'#5b6576'],[268,'10 Mg atoms','243 u',12,'#bfe8e2']].map(([x,n,m,r,f])=>Array.from({length:10},(_,i)=>chemf4_c(x-52+(i%5)*26,66+(i/5|0)*28,r,f)).join('')+chemf4_t(x,30,n,chemf4_K,13)+chemf4_b(x-56,120,112,24,'#fff')+chemf4_t(x,137,m,chemf4_T,14)).join('')}${chemf4_t(180,137,'×2.02',chemf4_R,15)}${chemf4_t(180,163,'10 × 12.01 and 10 × 24.31',chemf4_D,11)}`);
+
+/* one water molecule, then adding molar masses */
+S('chemf4_water',`${chemf4_bg(170)}${chemf4_h2o(86,52,1.3)}${chemf4_t(86,112,'1 molecule of H₂O')}${chemf4_b(178,16,168,110,'#fff')}${chemf4_t(262,40,'2 H: 2 × 1.008 = 2.016',chemf4_K,11)}${chemf4_t(262,64,'1 O: 1 × 16.00 = 16.00',chemf4_R,11)}${stroke('M194 78H330',chemf4_K,2)}${chemf4_t(262,100,'18.016 → 18.02 g/mol',chemf4_T,12)}${chemf4_t(180,154,'mass of 1 mol of H₂O = 18.02 g',chemf4_T,13)}`);
+
+/* ferry */
+S('chemf4_ferry',`${chemf4_bg(160,'#eaf6ff')}<path d="M0 62L50 24L96 56L140 30L196 66L250 20L310 60L360 38V100H0Z" fill="#bfe0cf"/>${chemf4_r(0,100,360,60,'#8cc4ea')}<path d="M70 106h220l-20 28H90z" fill="#fff" stroke="${chemf4_K}" stroke-width="2.5"/>${chemf4_b(106,84,148,22,'#fff')}${chemf4_b(132,64,96,20,'#fff')}${[118,142,166,190,214,238].map(x=>chemf4_r(x-6,90,12,9,chemf4_B)).join('')}${chemf4_r(106,115,148,6,chemf4_B)}${chemf4_b(306,88,26,56,'#cfe0f7')}${chemf4_b(312,78,14,10,chemf4_T)}${chemf4_t(319,120,'500 g',chemf4_K,8)}${toonAt('j','think',6,88,.8)}${chemf4_t(180,153,'bottle: 500 g of water',chemf4_K,11)}`);
+
+/* road map */
+S('chemf4_road',`${chemf4_bg(170)}${[[6,'grams','m','#fdecee'],[138,'moles','n','#fff6d9'],[270,'particles','N','#e8f1fd']].map(([x,a,b,f])=>chemf4_b(x,60,84,52,f)+chemf4_t(x+42,82,a,chemf4_K,14)+chemf4_t(x+42,101,b,chemf4_D,12)).join('')}${arrow(95,72,133,72,chemf4_T,3)}${chemf4_t(114,48,'÷ M',chemf4_T,13)}${arrow(133,100,95,100,chemf4_R,3)}${chemf4_t(114,132,'× M',chemf4_R,13)}${arrow(227,72,265,72,chemf4_T,3)}${chemf4_t(246,48,'× Nᴀ',chemf4_T,13)}${arrow(265,100,227,100,chemf4_R,3)}${chemf4_t(246,132,'÷ Nᴀ',chemf4_R,13)}${chemf4_t(180,22,'moles sit in the middle')}${chemf4_t(180,158,'M = molar mass, Nᴀ = 6.022 × 10²³ per mol',chemf4_D,11)}`);
+
+/* mass against moles */
+{const X=n=>56+n*130,Y=m=>196-m*1.3;
+ S('chemf4_graph',`${chemf4_bg(240)}${[0,20,40,60,80,100,120].map(v=>stroke(`M56 ${Y(v)}H316`,'#dfe4ec',1)+stroke(`M52 ${Y(v)}h8`)+chemf4_t(48,Y(v)+4,v,chemf4_K,10,'end')).join('')}${[0,.5,1,1.5,2].map(n=>stroke(`M${X(n)} 196v6`)+chemf4_t(X(n),213,n.toFixed(1),chemf4_K,10)).join('')}${stroke('M56 26V196H326',chemf4_K,2)}
+ ${[[58.44,chemf4_R,'NaCl'],[44.01,'#7a5cd6','CO₂'],[18.02,chemf4_B,'H₂O']].map(([M,c,n])=>stroke(`M${X(0)} ${Y(0)}L${X(2)} ${Y(2*M)}`,c,3)+chemf4_c(X(2),Y(2*M),4,c,'')+chemf4_t(X(2)+9,Y(2*M)+4,n,c,12,'start')).join('')}
+ ${chemf4_t(12,16,'mass (g)',chemf4_K,11,'start')}${chemf4_t(186,232,'amount (mol)',chemf4_K,11)}`)}
+
+/* chain for example 4 */
+S('chemf4_chain',`${chemf4_bg(130)}${[['25.0 g','CaCO₃'],['0.2498','mol CaCO₃'],['0.7493','mol O'],['4.51×10²³','O atoms']].map(([a,b],i)=>chemf4_b(6+i*90,48,76,52,['#fdecee','#fff6d9','#fff6d9','#e8f1fd'][i])+chemf4_t(44+i*90,70,a,chemf4_K,i===3?11:13)+chemf4_t(44+i*90,88,b,chemf4_D,10)+(i<3?arrow(84+i*90,74,94+i*90,74,chemf4_K,2):'')).join('')}${['÷ 100.09','× 3','× Nᴀ'].map((s,i)=>chemf4_t(89+i*90,34,s,chemf4_T,12)).join('')}${chemf4_t(180,120,'grams → moles → atoms inside → count',chemf4_D,11)}`);
+
+/* dry ice */
+S('chemf4_dry',`${chemf4_bg(120,'#eaf6ff')}${chemf4_b(28,42,82,50,'#fff')}${chemf4_t(69,72,'22.0 g',chemf4_T,14)}${[[36,30],[62,24],[90,32]].map(([x,y])=>stroke(`M${x} ${y+8}q8-6 0-12t0-12`,'#9aa3b2',2.5)).join('')}${chemf4_t(69,110,'dry ice',chemf4_D,11)}${arrow(126,66,170,66)}${chemf4_co2(246,62,1.25)}${chemf4_t(246,110,'each molecule: 1 C, 2 O',chemf4_D,11)}`);
+
+/* sulfur piles */
+S('chemf4_sulfur',`${chemf4_bg(150,'#eaf6ff')}<path d="M0 70L60 26L110 60L170 22L240 64L300 30L360 58V100H0Z" fill="#9cc7b4"/>${chemf4_r(0,100,360,50,'#8cc4ea')}<path d="M40 104L104 54L168 104Z" fill="#ffd93c" stroke="${chemf4_K}" stroke-width="2"/><path d="M128 104L182 66L236 104Z" fill="#f4c91f" stroke="${chemf4_K}" stroke-width="2"/><path d="M252 118h90l-12 18h-66z" fill="${chemf4_R}" stroke="${chemf4_K}" stroke-width="2"/>${chemf4_b(310,100,22,18,'#fff')}${chemf4_t(104,94,'S',chemf4_K,18)}${chemf4_t(180,20,'sulfur waiting for a ship',chemf4_K,12)}`);
+
+/* summary map */
+S('chemf4_map',`${chemf4_bg(140)}${chemf4_scale(14,58,96,'grams')}${chemf4_t(62,116,'weigh',chemf4_D,11)}${arrow(114,75,140,75,chemf4_K)}${chemf4_b(144,50,72,50,'#fff6d9')}${chemf4_t(180,80,'moles',chemf4_K,14)}${arrow(220,75,246,75,chemf4_K)}${Array.from({length:30},(_,i)=>chemf4_c(262+(i%6)*15,54+(i/6|0)*11,4,chemf4_B,'')).join('')}${chemf4_t(299,116,'particles',chemf4_D,11)}${chemf4_t(180,28,'the whole chapter in one line',chemf4_T,13)}`);
+
+/* where next */
+S('chemf4_next',`${chemf4_bg(150)}<path d="M36 46v50q0 10 10 10h40q10 0 10-10V46" fill="#fff" stroke="${chemf4_K}" stroke-width="2.5"/>${chemf4_r(38,70,56,34,'#8cc4ea')}${chemf4_t(66,128,'solutions')}${chemf4_b(128,56,104,40,'#fff6d9')}${chemf4_t(180,81,'2H₂ + O₂ → 2H₂O',chemf4_K,11)}${chemf4_t(180,128,'equations')}${chemf4_b(264,46,66,54,'#ffc93c')}${chemf4_r(330,62,8,22,chemf4_K)}${chemf4_t(297,79,'+   −',chemf4_K,16)}${chemf4_t(297,128,'batteries')}`);
+
+/* the mole balance */
+{const L=[['water H₂O',18.02,3,'molecules'],['carbon dioxide CO₂',44.01,3,'molecules'],['table salt NaCl',58.44,2,'formula units'],['sugar C₁₂H₂₂O₁₁',342.30,45,'molecules'],['iron Fe',55.85,1,'atoms'],['gold Au',196.97,1,'atoms']];
+ const sup=e=>[...String(e)].map(c=>({'-':'⁻'}[c]??'⁰¹²³⁴⁵⁶⁷⁸⁹'[+c])).join(''),sci=x=>{const [a,e]=x.toExponential(2).split('e+');return a+' × 10'+sup(e)},sf=x=>x.toPrecision(3);
+ window.chemf4_sim=()=>{const [name,M,k,kind]=L[+chemf4_s.value],m=+chemf4_m.value,n=m/M,N=n*6.022e23;
+  let tiles='';for(let i=0;i<12;i++){const x=21+(i%6)*54,y=80+(i/6|0)*54,f=Math.max(0,Math.min(1,n-i));tiles+=chemf4_r(x,y,48,48,'#fff','rx="5" stroke="#9aa3b2" stroke-width="1.5" stroke-dasharray="4 3"')+(f>0?chemf4_r(x,(y+48*(1-f)).toFixed(1),48,(48*f).toFixed(1),'#16a39a',`rx="${f>.2?5:0}"`):'')}
+  S('chemf4_sim',chemf4_bg(230)+chemf4_scale(105,8,150,m+' g')+chemf4_t(180,62,name,chemf4_K,13)+tiles+chemf4_t(180,208,sf(n)+' mol',chemf4_T,16));
+  chemf4_vs.textContent=name;chemf4_vm.textContent=m+' g';chemf4_r1.textContent=M.toFixed(2)+' g/mol';chemf4_r2.textContent=sf(n)+' mol';chemf4_r3.textContent=sci(N)+' '+kind;chemf4_r4.textContent=sci(N*k);
+  chemf4_msg.textContent=m+' g ÷ '+M.toFixed(2)+' g/mol = '+sf(n)+' mol.'};
+ [chemf4_s,chemf4_m].forEach(x=>x.oninput=chemf4_sim);chemf4_sim()}
+</script>
+</body>
+</html>
