@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Physics U5: Rotation</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=STIX+Two+Text:ital,wght@0,500;1,500&family=Bangers&display=swap">
+<link rel="stylesheet" href="book.css">
+<style>
+/* this chapter only (shared look: book.css) */
+.ex h4 .m,.ex h4 .m span{color:inherit;font-weight:inherit;margin:0}
+.parts .part>span{flex:1 1 100%}
+.physu5p{font-size:15px}
+.physu5go{display:block;margin-top:6px;font-size:13px;font-weight:700;color:var(--teal2)}
+</style>
+</head>
+<body>
+<div id="book">
+
+<!-- 1 -->
+<section class="pg" data-t="Cover">
+ <div class="cm cover">
+  <span class="six">U5</span>
+  <span class="ep">PHYSICS · UNIVERSITY YEAR 1</span>
+  <h1>Rotation</h1>
+  <p style="color:#1d2433;font-weight:700">Wheels, flywheels and figure skaters</p>
+  <svg class="fig" viewBox="0 0 360 190" id="cover"></svg>
+ </div>
+ <div class="quote">A hoop and a solid ball start together at the top of a ramp. Same mass, same size. Which one wins, and does the mass even matter?<small>You will answer this on page 17.</small></div>
+ <div class="cast">
+  <div><svg viewBox="0 0 80 80" data-who="j" data-mood="happy"></svg><span><b>Jun</b><br>First-year student. Good with straight lines. Now everything spins.</span></div>
+  <div><svg viewBox="0 0 80 80" data-who="d" data-mood="point"></svg><span><b>Professor Delta</b><br>A cat shaped like Δ, the sign for “change”.</span></div>
+ </div>
+ <div class="mapc">
+  <div><b>?</b>Get ready<em style="margin-left:auto;color:var(--dim);font-style:normal">p. 2</em></div>
+  <div><b>01</b>Angular motion<em style="margin-left:auto;color:var(--dim);font-style:normal">p. 3</em></div>
+  <div><b>02</b>Moment of inertia<em style="margin-left:auto;color:var(--dim);font-style:normal">p. 8</em></div>
+  <div><b>03</b>Torque and τ = Iα<em style="margin-left:auto;color:var(--dim);font-style:normal">p. 13</em></div>
+  <div><b style="color:var(--teal)">✎</b>Together<em style="margin-left:auto;color:var(--dim);font-style:normal">p. 16</em></div>
+  <div><b>04</b>Rolling<em style="margin-left:auto;color:var(--dim);font-style:normal">p. 17</em></div>
+  <div><b style="color:var(--coral)">✦</b>Explore: energy in a flywheel<em style="margin-left:auto;color:var(--dim);font-style:normal">p. 21</em></div>
+  <div><b style="color:var(--blue)">⚙</b>Tech tool: ramp race<em style="margin-left:auto;color:var(--dim);font-style:normal">p. 22</em></div>
+  <div><b style="color:var(--violet)">✔</b>Review and boss battle<em style="margin-left:auto;color:var(--dim);font-style:normal">p. 23</em></div>
+  <div><b style="color:var(--violet)">⚑</b>Milestone check<em style="margin-left:auto;color:var(--dim);font-style:normal">p. 26</em></div>
+ </div>
+ <div class="hint">Swipe left or tap Next to turn the page →</div>
+</section>
+
+<!-- 2 -->
+<section class="pg" data-t="Get ready">
+ <div class="cm"><span class="nar">Warm-up</span>
+  <div class="say j" data-mood="think"><div>Is spinning a whole new kind of physics?</div></div>
+  <div class="say d" data-mood="happy"><div>No. It is your old physics, wearing new letters. Check the old letters first.</div></div></div>
+ <div class="ready"><div class="from">Maths · Radians</div>
+  <h4>1 &nbsp;How many radians in one full turn?</h4>
+  <div class="part"><button class="reveal" data-a="#2π ≈ 6.28# rad. Half a turn is π.">Show answer</button></div></div>
+ <div class="ready"><div class="from">Physics 7 · Circular motion</div>
+  <h4>2 &nbsp;A point moves at 6.0 m/s on a circle of radius 2.0 m. Centripetal acceleration?</h4>
+  <div class="part"><button class="reveal" data-a="#\frac{v^2}{r} = \frac{36}{2.0} = 18# m/s², toward the centre.">Show answer</button></div>
+  <a class="physu5go" href="phys7.html#p3">Rusty? Physics chapter 7 ›</a></div>
+ <div class="ready"><div class="from">Physics 6 · Torque</div>
+  <h4>3 &nbsp;20 N pushes at right angles, 0.30 m from a hinge. Torque?</h4>
+  <div class="part"><button class="reveal" data-a="#τ = rF = 0.30 × 20 = 6.0# N·m.">Show answer</button></div>
+  <a class="physu5go" href="phys6.html#p7">Rusty? Physics chapter 6 ›</a></div>
+ <div class="ready"><div class="from">Physics U2 · Newton's laws</div>
+  <h4>4 &nbsp;A net 12 N acts on 3.0 kg. Acceleration?</h4>
+  <div class="part"><button class="reveal" data-a="#a = \frac{F}{m} = 4.0# m/s².">Show answer</button></div>
+  <a class="physu5go" href="physu2.html#p3">Rusty? Physics U2 ›</a></div>
+ <div class="ready"><div class="from">Physics U3 · Work and energy</div>
+  <h4>5 &nbsp;Kinetic energy of 2.0 kg at 3.0 m/s?</h4>
+  <div class="part"><button class="reveal" data-a="#\frac{1}{2}mv^2 = \frac{1}{2} × 2.0 × 9.0 = 9.0# J.">Show answer</button></div>
+  <a class="physu5go" href="physu3.html#p6">Rusty? Physics U3 ›</a></div>
+ <div class="ready"><div class="from">Maths Chapter 10 · Integrals</div>
+  <h4>6 &nbsp;Find <m>∫_0^3 x^2 dx</m>.</h4>
+  <div class="part"><button class="reveal" data-a="#\frac{x^3}{3}# from 0 to 3: #\frac{27}{3} = 9#.">Show answer</button></div>
+  <a class="physu5go" href="w10.html">Rusty? Maths chapter 10 ›</a></div>
+</section>
+
+<!-- 3 -->
+<section class="pg" data-ep="1" data-t="01 The big wheel at the top">
+ <div class="strip"><div class="n">01</div><div><small>Episode 1 <span class="stars" data-ep="1"></span></small><h1>Angular motion</h1></div></div>
+ <div class="goal"><b>Learning<br>goal</b><div>Describe spinning with an angle, a rate of turning and a change of that rate.</div></div>
+ <p class="lead">Every point on a spinning wheel moves at a different speed. So “the speed of the wheel” means nothing. We need numbers that are the same for the whole wheel.</p>
+ <div class="cm">
+  <span class="nar">A ski lift station above Whistler (made-up numbers)</span>
+  <svg class="fig" viewBox="0 0 360 170" id="lift"></svg>
+  <div class="say j" data-mood="wow"><div>That wheel is huge! The cable runs at 5.0 m/s. So the wheel spins at 5.0 m/s?</div></div>
+  <div class="say d" data-mood="point"><div>Only its <b>rim</b> does. The centre goes nowhere. What is the same for every point of the wheel?</div></div>
+ </div>
+ <div class="think"><div class="tag">Think first</div>
+  <svg class="fig" viewBox="0 0 360 200" id="marks"></svg>
+  <div class="cap">Two paint marks on one wheel: A at 1.0 m, B at 2.5 m from the centre.</div>
+  <div class="q"><b>1</b><div>The wheel turns a quarter turn. Which mark turns through the bigger angle? <button class="reveal" data-a="Neither. Both turn through 90°. A rigid wheel turns as one piece.">Answer</button></div></div>
+  <div class="q"><b>2</b><div>Which mark travels farther? <button class="reveal" data-a="B. Its circle is 2.5 times bigger, so it moves 2.5 times as far, 2.5 times as fast.">Answer</button></div></div>
+ </div>
+</section>
+
+<!-- 4 -->
+<section class="pg" data-ep="1" data-t="01 Angles that move">
+ <div class="cm"><div class="say d" data-mood="happy"><div>Measure angles in <b>radians</b>: arc length divided by radius. One radian is where the arc is as long as the radius.</div></div></div>
+ <svg class="fig" viewBox="0 0 360 170" id="rad"></svg>
+ <div class="board"><h4>Angular motion about a fixed axis</h4>
+  <span class="m eq">θ = \frac{s}{r}</span>
+  <span class="m eq">ω = \frac{dθ}{dt}, α = \frac{dω}{dt} = \frac{d^2θ}{dt^2}</span>
+  <span class="m eq">s = rθ, v = rω, a_t = rα</span>
+  <small><br><b>Axis</b>: the line the object turns around. <b>Angular position</b> <m>θ</m> (rad). <b>Angular velocity</b> <m>ω</m> (rad/s). <b>Angular acceleration</b> <m>α</m> (rad/s²). Counter-clockwise is positive. <m>r</m> is the distance from the axis.</small></div>
+ <p class="physu5p">A point on a spinning body has two accelerations. <b>Tangential</b> <m>a_t = rα</m> changes its speed. <b>Centripetal</b> <m>a_c = \frac{v^2}{r} = rω^2</m> bends its path (<a href="phys7.html#p3">Physics chapter 7</a>).</p>
+ <div class="side tip"><b>rpm</b><span>One revolution is <m>2π</m> rad. So <m>\t{rpm} × \frac{2π}{60}</m> gives rad/s. The formulas above need radians, never degrees.</span></div>
+</section>
+
+<!-- 5 -->
+<section class="pg" data-ep="1" data-t="01 How we know">
+ <h2 class="sec">Why it is true: integrate, as before</h2>
+ <p class="physu5p">From <m>s = rθ</m> with <m>r</m> fixed, differentiate: <m>\frac{ds}{dt} = r\frac{dθ}{dt}</m>, so <m>v = rω</m>. Again: <m>a_t = rα</m>. Now let <m>α</m> be constant and integrate, just like <a href="physu1.html">Physics U1</a>.</p>
+ <div class="proof"><h4>Constant α</h4><ol>
+  <li><m>ω = ω_0 + ∫α dt = ω_0 + αt</m></li>
+  <li><m>θ = θ_0 + ∫ω dt = θ_0 + ω_0t + \frac{1}{2}αt^2</m></li>
+  <li>Remove <m>t</m>: <m>ω^2 = ω_0^2 + 2α(θ − θ_0)</m></li></ol><div class="qed">∎</div></div>
+ <div class="tbl-wrap"><table class="tbl"><tr><th>straight line</th><th>turning</th></tr>
+  <tr><td><m>x</m> (m)</td><td><m>θ</m> (rad)</td></tr>
+  <tr><td><m>v</m> (m/s)</td><td><m>ω</m> (rad/s)</td></tr>
+  <tr><td><m>a</m> (m/s²)</td><td><m>α</m> (rad/s²)</td></tr></table></div>
+ <p class="physu5p">Check with the lift. It starts from rest and reaches rim speed 5.0 m/s in 20 s. <m>ω = \frac{5.0}{2.5} = 2.0</m> rad/s, so <m>α = 0.10</m> rad/s².</p>
+ <svg class="fig" viewBox="0 0 360 170" id="wt"></svg>
+ <div class="cap">The area under the ω–t line is the angle: <m>\frac{1}{2}(20)(2.0) = 20</m> rad. Cable moved: <m>rθ = 50</m> m.</div>
+</section>
+
+<!-- 6 -->
+<section class="pg" data-ep="1" data-t="01 Examples 1–3">
+ <div class="ex"><h4><span>Example 1</span>A bike wheel of radius 0.34 m rolls at 6.8 m/s. Find <m>ω</m> and the rpm.</h4><div class="sol"><b>Solution</b>
+  <m>ω = \frac{v}{r} = \frac{6.8}{0.34} = 20</m> rad/s<span class="why">Seen from the axle, the rim moves at 6.8 m/s. (Why: page 18.)</span>
+  <m>20 × \frac{60}{2π} = 191</m> rpm<span class="why">Rad/s to turns per minute.</span>
+  <div class="ans">20 rad/s, about 190 rpm</div></div></div>
+ <div class="ex"><h4><span>Example 2</span>A fan starting up: <m>θ = 4.0t^2 − 0.50t^3</m> (rad, made-up, 0 to 2.5 s). Find <m>θ</m>, <m>ω</m>, <m>α</m> at 2.0 s.</h4><div class="sol"><b>Solution</b>
+  <m>θ = 16 − 4.0 = 12</m> rad<span class="why">Put t = 2 in.</span>
+  <m>ω = 8.0t − 1.5t^2 = 16 − 6.0 = 10</m> rad/s<span class="why">Differentiate once.</span>
+  <m>α = 8.0 − 3.0t = 2.0</m> rad/s²<span class="why">Differentiate again. It changes, so the constant-α formulas are not allowed.</span>
+  <div class="ans">12 rad, 10 rad/s, 2.0 rad/s²</div></div></div>
+ <div class="ex"><h4><span>Example 3</span>A grinding wheel (radius 0.10 m) at 30 rad/s is switched off: <m>α = −5.0</m> rad/s². Find the stopping time, the turns, and the rim distance.</h4><div class="sol"><b>Solution</b>
+  <m>0 = 30 − 5.0t</m>, <m>t = 6.0</m> s<span class="why">Stopped means ω = 0.</span>
+  <m>θ = 30(6.0) − 2.5(36) = 90</m> rad<span class="why">Constant α.</span>
+  <m>\frac{90}{2π} = 14.3</m> turns; <m>s = 0.10 × 90 = 9.0</m> m<span class="why">s = rθ, with θ in radians.</span>
+  <div class="ans">6.0 s, 14 turns, 9.0 m</div></div></div>
+</section>
+
+<!-- 7 -->
+<section class="pg" data-ep="1" data-t="01 Practice and mistakes">
+ <div class="prob"><div class="goalmini">You can describe spinning.</div><h4>Problem set 1</h4>
+  <div class="parts">
+   <div class="part">(1) Change 120 rpm to rad/s. <button class="reveal" data-a="#120 × \frac{2π}{60} = 4π = 12.6# rad/s.">Answer</button></div>
+   <div class="part">(2) <m>r = 0.50</m> m, <m>ω = 8.0</m> rad/s. Rim speed and centripetal acceleration? <button class="reveal" data-a="#v = rω = 4.0# m/s; #a_c = rω^2 = 0.50 × 64 = 32# m/s².">Answer</button></div>
+   <div class="part">(3) From rest, <m>α = 3.0</m> rad/s² for 4.0 s. Final <m>ω</m> and angle? <button class="reveal" data-a="#ω = 12# rad/s; #θ = \frac{1}{2}(3.0)(16) = 24# rad.">Answer</button></div>
+   <div class="part">(4) <m>θ = 2.0t^3</m>. Find <m>ω</m> and <m>α</m> at 2.0 s. <button class="reveal" data-a="#ω = 6.0t^2 = 24# rad/s; #α = 12t = 24# rad/s².">Answer</button></div>
+   <div class="part">(5) A wheel speeds up from 10 to 22 rad/s with <m>α = 3.0</m> rad/s². Angle turned? <button class="reveal" data-a="#θ = \frac{22^2 − 10^2}{2 × 3.0} = \frac{384}{6.0} = 64# rad.">Answer</button></div>
+  </div></div>
+ <div class="cm"><span class="nar">Jun's homework</span>
+  <div class="say j" data-mood="proud"><div>“The lift wheel (2.5 m) turns 90°. Cable moved: <m>s = rθ = 2.5 × 90 = 225</m> m.”</div></div>
+  <div class="say d shout" data-mood="wow"><div><span class="sfx s">225 m?!</span> The whole rim is only <m>2π × 2.5 = 16</m> m round.</div></div>
+  <div class="say j" data-mood="confused"><div>Degrees sneaked in.</div></div></div>
+ <div class="warn"><h4>Common mistake</h4>
+  <p class="no"><m>s = 2.5 × 90</m></p>
+  <p class="yes"><m>90° = \frac{π}{2}</m> rad, so <m>s = 2.5 × \frac{π}{2} = 3.9</m> m.</p></div>
+ <div class="further"><div class="tag">Think further</div><p class="physu5p">While the lift starts (<m>α = 0.10</m> rad/s²), a bolt on the rim has both accelerations at once, at right angles.</p>
+  <div class="part"><button class="reveal" data-a="#a_t = 2.5 × 0.10 = 0.25# m/s², #a_c = 2.5 × 2.0^2 = 10# m/s². Total #\sqrt{0.25^2 + 10^2} ≈ 10# m/s². Almost all of it points inward.">At the moment ω reaches 2.0 rad/s, how big are they?</button></div></div>
+</section>
+
+<!-- 8 -->
+<section class="pg" data-ep="2" data-t="02 The baton">
+ <div class="strip"><div class="n">02</div><div><small>Episode 2 <span class="stars" data-ep="2"></span></small><h1>Moment of inertia</h1></div></div>
+ <div class="goal"><b>Learning<br>goal</b><div>Measure how hard an object is to spin up: it depends on where the mass sits.</div></div>
+ <p class="lead">A skater pulls in her arms. A tightrope walker carries a long pole. A car engine has a heavy flywheel. All three use the same idea.</p>
+ <div class="cm"><span class="nar">The living room, two home-made batons</span>
+  <svg class="fig" viewBox="0 0 360 170" id="baton"></svg>
+  <div class="say j" data-mood="confused"><div>Same rod, same two 0.50 kg weights. But one baton fights me when I twist it!</div></div>
+  <div class="say d" data-mood="happy"><div>Same mass, so it is not the mass alone. Look at <b>how far out</b> the mass is.</div></div></div>
+ <div class="think"><div class="tag">Think first</div>
+  <div class="q"><b>1</b><div>Which is harder to start twisting about the middle: weights at the ends (0.50 m out) or near the middle (0.10 m out)? <button class="reveal" data-a="The ends. Those weights must move on a bigger circle, so they need more speed for the same ω.">Answer</button></div></div>
+  <div class="q"><b>2</b><div>Both turn at 4.0 rad/s. Speed of each weight? <button class="reveal" data-a="Ends: #0.50 × 4.0 = 2.0# m/s. Near the middle: #0.10 × 4.0 = 0.40# m/s.">Answer</button></div></div>
+ </div>
+</section>
+
+<!-- 9 -->
+<section class="pg" data-ep="2" data-t="02 The definition">
+ <div class="board"><h4>Moment of inertia</h4>
+  <span class="m eq">I = Σ m_i r_i^2 = ∫r^2 dm</span>
+  <span class="m eq">K_{rot} = \frac{1}{2}Iω^2</span>
+  <small><br><m>r</m> is the distance of each bit of mass from the <b>axis</b>. Units of <m>I</m>: kg·m². The same object has a different <m>I</m> about a different axis. <m>K_{rot}</m> is the kinetic energy of spinning.</small></div>
+ <p class="physu5p">Why the square: every bit moves with <m>v = rω</m>. So its kinetic energy is <m>\frac{1}{2}m(rω)^2 = \frac{1}{2}(mr^2)ω^2</m>. Add all the bits. The bracket adds up to <m>I</m>.</p>
+ <p class="physu5p">Batons: ends, <m>I = 2 × 0.50 × 0.50^2 = 0.25</m> kg·m². Middle, <m>I = 2 × 0.50 × 0.10^2 = 0.010</m> kg·m². 5 times as far, 25 times as hard.</p>
+ <svg class="fig" viewBox="0 0 360 265" id="shapes"></svg>
+ <div class="tbl-wrap"><table class="tbl"><tr><th>shape (mass M)</th><th>axis</th><th><m>I</m></th></tr>
+  <tr><td>thin hoop, radius R</td><td>centre</td><td><m>MR^2</m></td></tr>
+  <tr><td>solid disk or cylinder</td><td>centre</td><td><m>\frac{1}{2}MR^2</m></td></tr>
+  <tr><td>solid sphere</td><td>centre</td><td><m>\frac{2}{5}MR^2</m></td></tr>
+  <tr><td>thin hollow sphere</td><td>centre</td><td><m>\frac{2}{3}MR^2</m></td></tr>
+  <tr><td>thin rod, length L</td><td>middle</td><td><m>\frac{1}{12}ML^2</m></td></tr>
+  <tr><td>thin rod, length L</td><td>one end</td><td><m>\frac{1}{3}ML^2</m></td></tr></table></div>
+</section>
+
+<!-- 10 -->
+<section class="pg" data-ep="2" data-t="02 Why: integrals">
+ <h2 class="sec">How we know: slice it and add</h2>
+ <div class="proof"><h4>Rod about its middle</h4>
+  <svg class="fig" viewBox="0 0 360 100" id="rod"></svg><ol>
+  <li>A slice of length <m>dx</m> has mass <m>dm = \frac{M}{L}dx</m></li>
+  <li><m>I = ∫_{−L/2}^{L/2} x^2 \frac{M}{L} dx</m></li>
+  <li><m>I = \frac{M}{L} × \frac{2(L/2)^3}{3} = \frac{1}{12}ML^2</m></li></ol><div class="qed">∎</div></div>
+ <div class="proof"><h4>Solid disk</h4>
+  <svg class="fig" viewBox="0 0 360 140" id="rings"></svg><ol>
+  <li>A thin ring has area <m>2πr dr</m>, so <m>dm = M\frac{2πr dr}{πR^2} = \frac{2M}{R^2}r dr</m></li>
+  <li><m>I = ∫_0^R r^2 \frac{2M}{R^2}r dr = \frac{2M}{R^2} × \frac{R^4}{4} = \frac{1}{2}MR^2</m></li></ol><div class="qed">∎</div></div>
+ <div class="thm"><h4>Parallel-axis theorem</h4><div><m>I = I_{cm} + Md^2</m><br>for an axis parallel to one through the centre of mass, a distance <m>d</m> away.</div></div>
+ <p class="physu5p">Why: measure <m>x</m> and <m>y</m> from the centre of mass, the balance point (<a href="physu4.html#p4">U4</a>). The new axis is at <m>x = d</m>. Then:</p>
+ <span class="m eq">I = ∫((x − d)^2 + y^2) dm</span>
+ <span class="m eq">= I_{cm} − 2d∫x dm + Md^2</span>
+ <p class="physu5p">The middle term is zero, because <m>∫x dm = 0</m> about the balance point.</p>
+ <div class="see"><b>See</b><div class="physu5p">Rod end: <m>\frac{1}{12}ML^2 + M(\frac{L}{2})^2 = \frac{1}{3}ML^2</m>. It matches the table.</div></div>
+</section>
+
+<!-- 11 -->
+<section class="pg" data-ep="2" data-t="02 Examples 4–6">
+ <div class="ex"><h4><span>Example 4</span>A light rod carries 2.0 kg at 0.30 m on one side of the axis and 3.0 kg at 0.20 m on the other. Find <m>I</m>.</h4><div class="sol"><b>Solution</b>
+  <m>I = 2.0(0.30)^2 + 3.0(0.20)^2</m><span class="why">Sides do not matter: r is squared.</span>
+  <m>I = 0.18 + 0.12 = 0.30</m> kg·m²
+  <div class="ans">0.30 kg·m²</div></div></div>
+ <div class="ex"><h4><span>Example 5</span>A flywheel is a solid disk, 20 kg, radius 0.30 m. It spins at 100 rad/s. How much energy is stored?</h4><div class="sol"><b>Solution</b>
+  <m>I = \frac{1}{2}MR^2 = \frac{1}{2}(20)(0.090) = 0.90</m> kg·m²<span class="why">Disk from the table.</span>
+  <m>K = \frac{1}{2}Iω^2 = \frac{1}{2}(0.90)(100)^2 = 4500</m> J<span class="why">ω in rad/s.</span>
+  <div class="ans">4.5 kJ</div></div></div>
+ <div class="ex"><h4><span>Example 6</span>A door (30 kg, 0.90 m wide) turns about its hinge edge. Find <m>I</m>, two ways.</h4><div class="sol"><b>Solution</b>
+  <m>I = \frac{1}{3}ML^2 = \frac{1}{3}(30)(0.81) = 8.1</m> kg·m²<span class="why">Seen from above, a door is a rod turning about one end.</span>
+  <m>I_{cm} + Md^2 = \frac{1}{12}(30)(0.81) + 30(0.45)^2</m><span class="why">Parallel axis, d = half the width.</span>
+  <m>= 2.0 + 6.1 = 8.1</m> kg·m²
+  <div class="ans">8.1 kg·m²</div></div></div>
+</section>
+
+<!-- 12 -->
+<section class="pg" data-ep="2" data-t="02 Practice and mistakes">
+ <div class="prob"><div class="goalmini">You can find I.</div><h4>Problem set 2</h4>
+  <div class="parts">
+   <div class="part">(1) Hoop, 2.0 kg, radius 0.50 m, about its centre. <button class="reveal" data-a="#MR^2 = 2.0 × 0.25 = 0.50# kg·m².">Answer</button></div>
+   <div class="part">(2) Solid sphere, 5.0 kg, radius 0.10 m. <button class="reveal" data-a="#\frac{2}{5}(5.0)(0.010) = 0.020# kg·m².">Answer</button></div>
+   <div class="part">(3) Rod, 1.2 kg, length 1.0 m, about one end. <button class="reveal" data-a="#\frac{1}{3}(1.2)(1.0)^2 = 0.40# kg·m².">Answer</button></div>
+   <div class="part">(4) Disk, 4.0 kg, radius 0.20 m, about a point on its rim (axis straight through the disk). <button class="reveal" data-a="#\frac{1}{2}MR^2 + MR^2 = 1.5 × 4.0 × 0.040 = 0.24# kg·m².">Answer</button></div>
+   <div class="part">(5) <m>I = 0.30</m> kg·m², <m>ω = 8.0</m> rad/s. Kinetic energy? <button class="reveal" data-a="#\frac{1}{2}(0.30)(64) = 9.6# J.">Answer</button></div>
+  </div></div>
+ <div class="cm"><span class="nar">Jun's homework, the rod about its end</span>
+  <div class="say j" data-mood="proud"><div>“All the mass acts at the centre of mass, so <m>I = M(\frac{L}{2})^2 = \frac{1}{4}ML^2</m>.”</div></div>
+  <div class="say d" data-mood="point"><div>That works for weight and torque (<a href="physu4.html#p5">U4</a>). Not for <m>I</m>. The far half counts for much more than the near half.</div></div></div>
+ <div class="warn"><h4>Common mistake</h4>
+  <p class="no"><m>I = Md^2</m> for an extended object.</p>
+  <p class="yes"><m>I = I_{cm} + Md^2</m>. Here <m>\frac{1}{12} + \frac{1}{4} = \frac{1}{3}</m>.</p></div>
+ <div class="further"><div class="tag">Think further</div><p class="physu5p">A bat is heavier at one end. Model: a rod with mass per metre <m>λ = kx</m>, turned about the light end (<m>x = 0</m>).</p>
+  <div class="part"><button class="reveal" data-a="#M = ∫_0^L kx dx = \frac{kL^2}{2}#. #I = ∫_0^L x^2 kx dx = \frac{kL^4}{4} = \frac{1}{2}ML^2#. More than the even rod's #\frac{1}{3}ML^2#.">Find I in terms of M and L</button></div></div>
+</section>
+
+<!-- 13 -->
+<section class="pg" data-ep="3" data-t="03 The heavy door">
+ <div class="strip"><div class="n">03</div><div><small>Episode 3 <span class="stars" data-ep="3"></span></small><h1>Torque and τ = Iα</h1></div></div>
+ <div class="goal"><b>Learning<br>goal</b><div>Predict how fast a turning force spins something up.</div></div>
+ <p class="lead">In <a href="phys6.html#p7">Physics chapter 6</a> the torques cancelled and nothing turned. Now they do not cancel. Then what?</p>
+ <div class="cm"><span class="nar">The library door (the one from Example 6)</span>
+  <svg class="fig" viewBox="0 0 360 170" id="door"></svg>
+  <div class="say j" data-mood="sad"><div>I pushed next to the hinge with 12 N. It barely moved. A small kid opened it after me.</div></div>
+  <div class="say d" data-mood="happy"><div>The kid pushed at the handle. Same force, much more <b>torque</b>.</div></div></div>
+ <div class="think"><div class="tag">Think first</div>
+  <div class="q"><b>1</b><div>Torque of 12 N at 0.90 m from the hinge? And at 0.15 m? (Push at right angles.) <button class="reveal" data-a="#0.90 × 12 = 10.8# N·m and #0.15 × 12 = 1.8# N·m: six times less.">Answer</button></div></div>
+  <div class="q"><b>2</b><div>Newton says <m>F = ma</m>. Guess the turning version. <button class="reveal" data-a="Torque plays force, I plays mass, α plays acceleration: #τ = Iα#.">Answer</button></div></div>
+ </div>
+</section>
+
+<!-- 14 -->
+<section class="pg" data-ep="3" data-t="03 τ = Iα and why">
+ <div class="board"><h4>Newton's second law for turning</h4>
+  <span class="m eq">Στ = Iα</span>
+  <span class="m eq">τ = rF sin θ</span>
+  <small><br><m>Στ</m>: net torque about a fixed axis (N·m). <m>I</m>: about that same axis. <m>α</m>: in rad/s². <m>θ</m> in the second line is the angle between <m>r</m> and <m>F</m>.</small></div>
+ <div class="proof"><h4>From F = ma</h4><ol>
+  <li>One small mass <m>m</m> at distance <m>r</m>. Along the circle: <m>F_t = ma_t = mrα</m></li>
+  <li>Multiply by <m>r</m>: <m>τ = (mr^2)α</m></li>
+  <li>Add all the masses. They share one <m>α</m>. Forces between them act along the line joining them, so their torques cancel in pairs.</li>
+  <li><m>Στ_{outside} = (Σmr^2)α = Iα</m></li></ol><div class="qed">∎</div></div>
+ <p class="physu5p">A test you can picture: spin the 0.90 kg·m² disk of Example 5 with steady torques and time it.</p>
+ <table class="tbl"><tr><th>net τ (N·m)</th><th>1.8</th><th>3.6</th><th>5.4</th></tr>
+  <tr><td>α (rad/s²)</td><td>2.0</td><td>4.0</td><td>6.0</td></tr></table>
+ <svg class="fig" viewBox="0 0 360 170" id="ta"></svg>
+ <div class="cap">Calculated model values. A straight line through zero with slope <m>I = 0.90</m> kg·m².</div>
+ <div class="see"><b>See</b><div class="physu5p">The door: <m>α = \frac{10.8}{8.1} = 1.3</m> rad/s² at the handle, <m>\frac{1.8}{8.1} = 0.22</m> rad/s² near the hinge.</div></div>
+</section>
+
+<!-- 15 -->
+<section class="pg" data-ep="3" data-t="03 Examples 7–9">
+ <div class="ex"><h4><span>Example 7</span>A rope on the rim of the flywheel (<m>I = 0.90</m>, <m>R = 0.30</m> m) pulls with 15 N. Friction torque is 0.90 N·m. From rest, what happens in 5.0 s?</h4><div class="sol"><b>Solution</b>
+  <m>Στ = 15(0.30) − 0.90 = 3.6</m> N·m<span class="why">Friction turns the other way.</span>
+  <m>α = \frac{3.6}{0.90} = 4.0</m> rad/s²<span class="why">τ = Iα.</span>
+  <m>ω = 20</m> rad/s, <m>θ = \frac{1}{2}(4.0)(25) = 50</m> rad<span class="why">Constant α.</span>
+  rope used <m>= Rθ = 15</m> m
+  <div class="ans">20 rad/s after 50 rad</div></div></div>
+ <div class="ex"><h4><span>Example 8</span>A 2.0 kg bucket hangs from a rope round a drum (solid disk, 4.0 kg, radius 0.10 m). Let go. Find <m>a</m> and the tension <m>T</m>.</h4><div class="sol"><b>Solution</b>
+  <svg class="fig" viewBox="0 0 360 200" id="well"></svg>
+  bucket: <m>mg − T = ma</m><span class="why">Down is positive.</span>
+  drum: <m>TR = Iα = \frac{1}{2}MR^2 × \frac{a}{R}</m>, so <m>T = \frac{1}{2}Ma</m><span class="why">The rope does not slip: a = Rα.</span>
+  <m>a = \frac{mg}{m + M/2} = \frac{19.6}{4.0} = 4.9</m> m/s²<span class="why">Add the two lines.</span>
+  <m>T = \frac{1}{2}(4.0)(4.9) = 9.8</m> N
+  <div class="ans">4.9 m/s², 9.8 N (less than the weight, 19.6 N)</div></div></div>
+ <div class="ex"><h4><span>Example 9</span>A 1.0 m rod hinged at one end is held level and released. Find <m>α</m> at that instant.</h4><div class="sol"><b>Solution</b>
+  <svg class="fig" viewBox="0 0 360 140" id="drop"></svg>
+  <m>τ = Mg\frac{L}{2}</m><span class="why">Weight acts at the middle.</span>
+  <m>α = \frac{MgL/2}{ML^2/3} = \frac{3g}{2L} = 15</m> rad/s²<span class="why">M cancels.</span>
+  tip: <m>a_t = Lα = 1.5g</m><span class="why">The tip falls faster than a dropped coin.</span>
+  <div class="ans">15 rad/s²</div></div></div>
+</section>
+
+<!-- 16 -->
+<section class="pg" data-ep="3" data-t="03 Practice and Together">
+ <div class="prob"><div class="goalmini">You can use τ = Iα.</div><h4>Problem set 3</h4>
+  <div class="parts">
+   <div class="part">(1) Net torque 6.0 N·m on <m>I = 1.5</m> kg·m². <m>α</m>? <button class="reveal" data-a="#α = \frac{6.0}{1.5} = 4.0# rad/s².">Answer</button></div>
+   <div class="part">(2) 40 N on a 0.25 m wrench, at 30° to the handle. Torque? <button class="reveal" data-a="#0.25 × 40 × sin 30° = 5.0# N·m.">Answer</button></div>
+   <div class="part">(3) <m>I = 0.50</m> kg·m² goes from rest to 12 rad/s in 3.0 s. Net torque? <button class="reveal" data-a="#α = 4.0#, so #τ = 0.50 × 4.0 = 2.0# N·m.">Answer</button></div>
+   <div class="part">(4) 8.0 N along the rim of a 10 kg disk, radius 0.20 m. <m>α</m>? <button class="reveal" data-a="#I = 0.20#, #τ = 1.6# N·m, #α = 8.0# rad/s².">Answer</button></div>
+   <div class="part">(5) <m>τ = 3.0t</m> on <m>I = 1.5</m>, from rest. <m>ω</m> at 4.0 s? <button class="reveal" data-a="#α = 2.0t#, so #ω = ∫_0^4 2.0t dt = 16# rad/s.">Answer</button></div>
+  </div></div>
+ <div class="together"><div class="tag">Together</div>
+  <p class="physu5p">New windlass: drum is a disk, 2.0 kg, radius 0.10 m. Bucket 4.0 kg.</p>
+  <p class="physu5p">Drum: <m>I = \frac{1}{2}MR^2 =</m> <span class="blank" data-k="0.010"></span> kg·m²</p>
+  <p class="physu5p">Torque on drum equals <span class="blank" data-k="TR"></span></p>
+  <p class="physu5p">With <m>a = Rα</m> this gives <m>T =</m> <span class="blank" data-k="1.0a"></span></p>
+  <p class="physu5p">Bucket: <m>39.2 − T = 4.0a</m>, so <m>a =</m> <span class="blank" data-k="7.8"></span> m/s²</p>
+  <div class="picks"><button>7.8</button><button>TR</button><button>9.8</button><button>1.0a</button><button>0.010</button><button>mgR</button></div>
+  <p class="done">So T is 7.8 N, far less than the 39 N weight. The lighter the drum, the closer the bucket gets to free fall.</p></div>
+ <div class="warn"><h4>Common mistake</h4>
+  <p class="no">Drum torque <m>= mgR</m>.</p>
+  <p class="yes">The rope pulls the drum with <m>T</m>. If <m>T</m> were <m>mg</m>, the bucket would have no net force and could not speed up.</p></div>
+ <div class="further"><div class="tag">Think further</div><p class="physu5p">What happens in Example 8 if the drum gets very heavy?</p>
+  <div class="part"><button class="reveal" data-a="#a = \frac{mg}{m + M/2} -> 0#, and #T -> mg#. A huge drum hardly turns, so the bucket almost just hangs.">Predict a and T</button></div></div>
+</section>
+
+<!-- 17 -->
+<section class="pg" data-ep="4" data-t="04 The great ramp race">
+ <div class="strip"><div class="n">04</div><div><small>Episode 4 <span class="stars" data-ep="4"></span></small><h1>Rolling</h1></div></div>
+ <div class="goal"><b>Learning<br>goal</b><div>Put sliding and spinning together, and predict who wins a ramp race.</div></div>
+ <p class="lead">A rolling wheel does two things at once: its centre travels, and it spins about that centre. Energy has to pay for both.</p>
+ <div class="cm"><span class="nar">A plank on two textbooks</span>
+  <svg class="fig" viewBox="0 0 360 180" id="race"></svg>
+  <div class="say j" data-mood="proud"><div>The hoop and the ball weigh the same. Gravity treats them the same. It is a tie!</div></div>
+  <div class="say d" data-mood="point"><div>Ready, set…</div></div>
+  <div class="say d shout" data-mood="wow"><div><span class="sfx">CLACK!</span> The ball wins.</div></div></div>
+ <div class="think"><div class="tag">Think first</div>
+  <div class="q"><b>1</b><div>Both lose the same height energy. The hoop spends more of it on spinning. What is left for moving forward? <button class="reveal" data-a="Less. So the hoop's centre is slower, and it arrives later.">Answer</button></div></div>
+  <div class="q"><b>2</b><div>Why does the hoop spend more on spinning? <button class="reveal" data-a="All its mass is at the rim, far from the axle: the largest I for its M and R.">Answer</button></div></div></div>
+</section>
+
+<!-- 18 -->
+<section class="pg" data-ep="4" data-t="04 The rolling law">
+ <svg class="fig" viewBox="0 0 360 190" id="roll"></svg>
+ <div class="cap">Rolling = moving forward + spinning. At the ground the two arrows cancel.</div>
+ <div class="board"><h4>Rolling without slipping</h4>
+  <span class="m eq">v = Rω, a = Rα</span>
+  <span class="m eq">K = \frac{1}{2}Mv^2 + \frac{1}{2}Iω^2 = \frac{1}{2}Mv^2(1 + k)</span>
+  <small><br><m>v</m>, <m>a</m>: of the <b>centre</b>. <m>k = \frac{I}{MR^2}</m> is the shape number: hoop 1, disk ½, solid sphere ⅖, sliding block 0.</small></div>
+ <p class="physu5p">Why <m>v = Rω</m>: in one turn the wheel lays its whole rim on the ground, <m>2πR</m>, and the centre moves that far.</p>
+ <div class="proof"><h4>Down a slope of angle β</h4>
+  <svg class="fig" viewBox="0 0 360 170" id="fbd"></svg><ol>
+  <li>Along the slope: <m>Mg sin β − f = Ma</m></li>
+  <li>About the centre only friction <m>f</m> has a torque: <m>fR = Iα = kMR^2 \frac{a}{R}</m>, so <m>f = kMa</m></li>
+  <li><m>a = \frac{g sin β}{1 + k}</m></li></ol><div class="qed">∎</div></div>
+ <p class="physu5p">Mass and radius cancel. Only the <b>shape</b> <m>k</m> matters. Energy agrees: <m>Mgh = \frac{1}{2}Mv^2(1 + k)</m> gives <m>v = \sqrt{\frac{2gh}{1 + k}}</m>. Static friction does no work, because the contact point is not sliding.</p>
+ <div class="side tip"><b>Grip</b><span>No slipping needs <m>f ≤ μ_s Mg cos β</m>, that is <m>μ_s ≥ \frac{k}{1 + k} tan β</m>.</span></div>
+</section>
+
+<!-- 19 -->
+<section class="pg" data-ep="4" data-t="04 Examples 10–12">
+ <div class="ex"><h4><span>Example 10</span>A solid ball rolls from rest down a ramp of height 0.50 m. Speed at the bottom?</h4><div class="sol"><b>Solution</b>
+  <m>v = \sqrt{\frac{2gh}{1 + 2/5}} = \sqrt{\frac{10gh}{7}}</m><span class="why">Energy, with k = ⅖.</span>
+  <m>v = \sqrt{\frac{10(9.8)(0.50)}{7}} = \sqrt{7.0} = 2.6</m> m/s<span class="why">A frictionless sliding block would reach 3.1 m/s.</span>
+  <div class="ans">2.6 m/s</div></div></div>
+ <div class="ex"><h4><span>Example 11</span>Race down 2.0 m of ramp at 20°: solid ball, disk, hoop. Times?</h4><div class="sol"><b>Solution</b>
+  <m>g sin 20° = 3.35</m> m/s²<span class="why">The common part.</span>
+  ball: <m>a = \frac{3.35}{1.4} = 2.39</m>; disk: <m>\frac{3.35}{1.5} = 2.23</m>; hoop: <m>\frac{3.35}{2} = 1.68</m> m/s²<span class="why">Divide by 1 + k.</span>
+  <m>t = \sqrt{\frac{2 × 2.0}{a}}</m><span class="why">From d = ½at².</span>
+  ball 1.29 s, disk 1.34 s, hoop 1.54 s
+  <div class="ans">ball, then disk, then hoop</div></div></div>
+ <svg class="fig" viewBox="0 0 360 170" id="vrace"></svg>
+ <div class="cap">Speed against time on that ramp. Each line stops when its object reaches the bottom.</div>
+ <div class="ex"><h4><span>Example 12</span>What grip do the ball and hoop need at 20°?</h4><div class="sol"><b>Solution</b>
+  <m>μ_s ≥ \frac{k}{1 + k} tan 20°</m>, <m>tan 20° = 0.364</m><span class="why">From page 18.</span>
+  ball: <m>\frac{2}{7} × 0.364 = 0.10</m><span class="why">k/(1 + k) = 0.4/1.4.</span>
+  hoop: <m>\frac{1}{2} × 0.364 = 0.18</m><span class="why">The hoop needs more grip.</span>
+  <div class="ans">ball 0.10, hoop 0.18</div></div></div>
+</section>
+
+<!-- 20 -->
+<section class="pg" data-ep="4" data-t="04 Practice and mistakes">
+ <div class="prob"><div class="goalmini">You can solve rolling.</div><h4>Problem set 4</h4>
+  <div class="parts">
+   <div class="part">(1) A wheel of radius 0.35 m rolls at 7.0 m/s. <m>ω</m>? <button class="reveal" data-a="#ω = \frac{7.0}{0.35} = 20# rad/s.">Answer</button></div>
+   <div class="part">(2) Same wheel. Speed of the top point and the bottom point, seen from the road? <button class="reveal" data-a="Top: #2v = 14# m/s. Bottom (contact): 0.">Answer</button></div>
+   <div class="part">(3) A 2.0 kg solid disk rolls at 3.0 m/s. Total kinetic energy? <button class="reveal" data-a="#\frac{1}{2}Mv^2(1 + \frac{1}{2}) = 9.0 × 1.5 = 13.5#, about 14 J.">Answer</button></div>
+   <div class="part">(4) What fraction of a rolling hoop's energy is spin? A solid ball's? <button class="reveal" data-a="#\frac{k}{1 + k}#: hoop one half, ball #\frac{2}{7}#.">Answer</button></div>
+   <div class="part">(5) A hoop rolls from rest down a height of 0.40 m. Speed? <button class="reveal" data-a="#v = \sqrt{gh} = \sqrt{3.92} = 2.0# m/s.">Answer</button></div>
+  </div></div>
+ <div class="cm"><span class="nar">Jun's homework, the ball of Example 10</span>
+  <div class="say j" data-mood="proud"><div>“<m>mgh = \frac{1}{2}mv^2</m>, so <m>v = 3.1</m> m/s. Done!”</div></div>
+  <div class="say d" data-mood="point"><div>Then what pays for the spinning? You gave all the energy to the forward motion.</div></div></div>
+ <div class="warn"><h4>Common mistake</h4>
+  <p class="no"><m>mgh = \frac{1}{2}mv^2</m> for a rolling object.</p>
+  <p class="yes"><m>mgh = \frac{1}{2}mv^2 + \frac{1}{2}Iω^2</m>, with <m>ω = \frac{v}{R}</m>.</p></div>
+ <div class="further"><div class="tag">Think further</div><p class="physu5p">A yo-yo falls while its string unwinds from a thin axle of radius <m>r = R/10</m>. Treat it as a disk. Here <m>a = \frac{g}{1 + I/(Mr^2)}</m>: the same rule, with the axle radius.</p>
+  <div class="part"><button class="reveal" data-a="#\frac{I}{Mr^2} = \frac{R^2}{2r^2} = 50#, so #a = \frac{9.8}{51} = 0.19# m/s². Nearly all the energy goes into spin.">How fast does it speed up?</button></div></div>
+</section>
+
+<!-- 21 -->
+<section class="pg explore" data-t="Explore: flywheels">
+ <div class="strip"><div class="n">✦</div><div><small>Explore &amp; connect</small><h1>A battery that spins</h1></div></div>
+ <div class="cm"><svg class="fig" viewBox="0 0 360 180" id="fly"></svg>
+  <div class="say j" data-mood="wow"><div>Can you really store electricity in a wheel?</div></div>
+  <div class="say d" data-mood="happy"><div>A motor spins it up. Later the same motor runs as a generator and slows it down. That is flywheel storage.</div></div></div>
+ <p class="physu5p">Made-up design: a steel disk, 500 kg, radius 0.60 m, spinning at 3000 rpm in a vacuum case.</p>
+ <div class="ex"><h4><span>Worked</span>How much energy?</h4><div class="sol"><b>Solution</b>
+  <m>I = \frac{1}{2}(500)(0.60)^2 = 90</m> kg·m²
+  <m>ω = 3000 × \frac{2π}{60} = 314</m> rad/s
+  <m>K = \frac{1}{2}(90)(314)^2 = 4.4 × 10^6</m> J, about 1.2 kWh<span class="why">1 kWh = 3.6 million J.</span>
+  <div class="ans">enough to run a 1.5 kW kettle for about 50 minutes</div></div></div>
+ <div class="q"><b>1</b><div>Double the rpm. Energy? <button class="reveal" data-a="Four times as much, because #K# goes as #ω^2#. But the steel is pulled harder too: #a_c = Rω^2# is also four times bigger.">Answer</button></div></div>
+ <div class="q"><b>2</b><div>Why put the case in a vacuum? <button class="reveal" data-a="Air drag gives a torque against the spin. #Στ = Iα# says the wheel would slow down and lose energy.">Answer</button></div></div>
+ <div class="q"><b>3</b><div>Look around BC life: name two things that are hard to start and stop turning. <button class="reveal" data-a="For example: the big wheel of a ski lift, and a ferry's propeller and shaft. Both have a large I.">Ideas</button></div></div>
+</section>
+
+<!-- 22 -->
+<section class="pg tool" data-t="Tech tool: ramp race">
+ <div class="strip"><div class="n">⚙</div><div><small>Tech tool</small><h1>Ramp race</h1></div></div>
+ <p class="physu5p">Two objects, one 2.0 m ramp. Choose them, tilt the ramp, then drag time.</p>
+ <svg class="fig" viewBox="0 0 360 220" id="sim"></svg>
+ <label>Red object: <span id="physu5oa"></span></label><input type="range" id="physu5a" min="0" max="4" step="1" value="3">
+ <label>Blue object: <span id="physu5ob"></span></label><input type="range" id="physu5b" min="0" max="4" step="1" value="1">
+ <label>Ramp angle <span id="physu5og"></span></label><input type="range" id="physu5g" min="5" max="40" value="20">
+ <label>Time <span id="physu5ot"></span></label><input type="range" id="physu5t" min="0" max="100" value="55">
+ <div class="read">
+  <div>red acceleration<b id="physu5aa"></b></div><div>blue acceleration<b id="physu5ab"></b></div>
+  <div>red finish time<b id="physu5ta"></b></div><div>blue finish time<b id="physu5tb"></b></div>
+  <div>red grip needed<b id="physu5ma"></b></div><div>blue grip needed<b id="physu5mb"></b></div>
+ </div>
+ <p class="physu5p">Model: rolling without slipping, no air drag. “Grip needed” is the smallest <m>μ_s</m>.</p>
+ <div class="q"><b>?</b><div>Can two different objects ever tie? Try it. <button class="reveal" data-a="No. Each has a different shape number k, so a different #a = \frac{g sin β}{1 + k}#. Only two of the same shape tie.">Answer</button></div></div>
+</section>
+
+<!-- 23 -->
+<section class="pg review" data-t="Review: summary and Basic">
+ <div class="strip"><div class="n">✔</div><div><small>Chapter review</small><h1>Everything on one board</h1></div></div>
+ <div class="board"><h4>Rotation</h4>
+  <span class="m eq">ω = \frac{dθ}{dt}, α = \frac{dω}{dt}, v = rω</span>
+  <span class="m eq">I = ∫r^2 dm, I = I_{cm} + Md^2</span>
+  <span class="m eq">Στ = Iα</span>
+  <span class="m eq">K = \frac{1}{2}Mv^2 + \frac{1}{2}Iω^2</span>
+  <span class="m eq">\t{ramp: } a = \frac{g sin β}{1 + k}</span></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>1 &nbsp;Two points on a spinning disk, at <m>r</m> and <m>2r</m>. The outer one has…</h4>
+  <div class="mc">
+   <button data-w="Same ω does not give the same v. With #ω = 3#, #r = 1# gives 3 m/s but #r = 2# gives 6 m/s. Rule: v = rω.">the same ω and the same v</button>
+   <button data-r="One rigid body, one ω; #v = rω# doubles.">the same ω and twice the v</button>
+   <button data-w="Both turn the same angle each second. With #θ = 3# rad at the inner point, the outer also turns 3 rad. Rule: a rigid body has one ω.">twice the ω and twice the v</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>2 &nbsp;From rest to 15 rad/s in 6.0 s, steadily. Find <m>α</m> and the number of turns.</h4>
+  <div class="part"><button class="reveal" data-a="#α = 2.5# rad/s²; #θ = \frac{1}{2}(2.5)(36) = 45# rad, that is #\frac{45}{2π} = 7.2# turns.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>3 &nbsp;<m>I</m> of a small 0.50 kg mass at 0.40 m from the axis (kg·m²)?</h4>
+  <div class="mc">
+   <button data-w="You used #mr = 0.50 × 0.40 = 0.20#. The distance must be squared: #0.50 × 0.16 = 0.080#. Rule: I = mr² for a point mass.">0.20</button>
+   <button data-w="You added a ½ as for a disk: #0.040#. All of this mass is at 0.40 m: #0.50 × 0.16 = 0.080#. Rule: I = mr² for a point mass.">0.040</button>
+   <button data-r="#0.50 × 0.40^2 = 0.080#.">0.080</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>4 &nbsp;A solid disk, 8.0 kg, radius 0.25 m, turns at 12 rad/s. Find <m>I</m> and <m>K</m>.</h4>
+  <div class="part"><button class="reveal" data-a="#I = \frac{1}{2}(8.0)(0.0625) = 0.25# kg·m²; #K = \frac{1}{2}(0.25)(144) = 18# J.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>5 &nbsp;Net torque 12 N·m, <m>I = 3.0</m> kg·m². <m>α</m> in rad/s²?</h4>
+  <div class="mc">
+   <button data-w="You multiplied: #12 × 3 = 36#. Check: #Iα = 3 × 36 = 108#, not 12. Rule: α = τ ÷ I.">36</button>
+   <button data-r="#α = \frac{12}{3.0} = 4.0#.">4.0</button>
+   <button data-w="You divided upside down: #3 ÷ 12 = 0.25#. Check: #3 × 0.25 = 0.75#, not 12. Rule: α = τ ÷ I.">0.25</button>
+  </div></div>
+</section>
+
+<!-- 24 -->
+<section class="pg review" data-t="Review: Standard 06–10">
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>6 &nbsp;<m>θ = t^3 − 3t^2</m>. When after the start is <m>ω = 0</m>? Find <m>α</m> and <m>θ</m> then.</h4>
+  <div class="part"><button class="reveal" data-a="#ω = 3t^2 − 6t = 0# at #t = 2# s; #α = 6t − 6 = 6# rad/s²; #θ = 8 − 12 = −4# rad.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>7 &nbsp;A rod's <m>I</m> about its end, compared with about its middle, is…</h4>
+  <div class="mc">
+   <button data-w="You doubled it. With #ML^2 = 12#: middle is 1, end is #12 ÷ 3 = 4#. Rule: use I = I(cm) + Md².">2 times</button>
+   <button data-r="#\frac{1}{3} ÷ \frac{1}{12} = 4#.">4 times</button>
+   <button data-w="That is only the added part: #Md^2 = 12 ÷ 4 = 3#, and you must add #I_{cm} = 1# to get 4. Rule: I = I(cm) + Md².">3 times</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>8 &nbsp;A grindstone, <m>I = 0.40</m> kg·m², at 50 rad/s stops in 8.0 s. Friction torque?</h4>
+  <div class="part"><button class="reveal" data-a="#α = \frac{0 − 50}{8.0} = −6.25# rad/s²; #τ = Iα = −2.5# N·m: size 2.5 N·m, against the spin.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>9 &nbsp;A small solid ball and a large heavy hoop roll down one ramp.</h4>
+  <div class="mc">
+   <button data-w="Mass cancels in #a = \frac{g sin β}{1 + k}#. At 20° the hoop has #3.35 ÷ 2 = 1.68# for 1 kg or 100 kg. Rule: only the shape number k matters.">the heavy hoop wins</button>
+   <button data-w="They do not tie: ball #3.35 ÷ 1.4 = 2.39#, hoop #3.35 ÷ 2 = 1.68# m/s² at 20°. Rule: only equal shape numbers tie.">they tie</button>
+   <button data-r="#k = 0.4# against #k = 1#: the ball has the larger a.">the ball wins</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>10 &nbsp;A solid disk rolls from rest down a height of 1.2 m. Speed at the bottom?</h4>
+  <div class="part"><button class="reveal" data-a="#v = \sqrt{\frac{2gh}{1.5}} = \sqrt{\frac{4(9.8)(1.2)}{3}} = \sqrt{15.7} = 4.0# m/s.">Show solution</button></div></div>
+</section>
+
+<!-- 25 -->
+<section class="pg review boss" data-t="Review: boss battle">
+ <div class="strip"><div class="n">⚔</div><div><small>Challenge</small><h1>Boss battle</h1></div></div>
+ <div class="hp">BOSS HP <i></i></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>11 &nbsp;Drum: disk, 2.0 kg. Bucket: 1.0 kg. The bucket's acceleration (m/s²)?</h4>
+  <div class="mc">
+   <button data-w="9.8 is free fall: it forgets the drum. #T = \frac{1}{2}Ma = a#, so #9.8 − a = a#, #a = 4.9#. Rule: the rope also has to spin the drum.">9.8</button>
+   <button data-w="You used a hoop, #I = MR^2#: #9.8 ÷ 3 = 3.3#. A disk has #\frac{1}{2}MR^2#, giving #9.8 ÷ 2 = 4.9#. Rule: pick I by shape.">3.3</button>
+   <button data-r="#a = \frac{mg}{m + M/2} = \frac{9.8}{2.0} = 4.9#.">4.9</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>12 &nbsp;A hoop starts at rest on a 30° slope and rolls 3.0 m. How long?</h4>
+  <div class="part"><button class="reveal" data-a="#a = \frac{9.8 sin 30°}{2} = 2.45# m/s²; #t = \sqrt{\frac{2 × 3.0}{2.45}} = 1.6# s.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>13 &nbsp;A ball rolls down a ramp without slipping. The work done by friction is…</h4>
+  <div class="mc">
+   <button data-w="It would be negative if the ball slid. Here the contact point has speed 0, so power is #f × 0 = 0#. Rule: static friction on a rolling body does no work.">negative</button>
+   <button data-r="The contact point is momentarily at rest, so friction moves nothing.">zero</button>
+   <button data-w="Friction speeds up the spin but slows the centre by the same energy: #+fRθ − fd = 0# since #d = Rθ#. Rule: it only moves energy from travel to spin.">positive</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Boss</span>14 &nbsp;A 1.5 m rod, hinged at one end, is released from level. Find <m>α</m> at the start, then <m>ω</m> and the tip speed as it passes straight down (no friction).</h4>
+  <div class="part"><button class="reveal" data-a="#α = \frac{3g}{2L} = 9.8# rad/s². Energy: #Mg\frac{L}{2} = \frac{1}{2}(\frac{ML^2}{3})ω^2#, so #ω = \sqrt{\frac{3g}{L}} = 4.4# rad/s. Tip: #Lω = 6.6# m/s. α changes on the way, so use energy.">Show solution</button></div></div>
+ <div class="cm clear"><span class="sfx">Chapter clear!</span>
+  <div class="say j" data-mood="proud"><div>x became θ, m became I, F became τ. Same physics, spinning.</div></div></div>
+</section>
+
+<!-- 26 -->
+<section class="pg" data-t="Milestone check">
+ <h2 class="sec">Milestone check</h2>
+ <div class="cm"><svg class="fig" viewBox="0 0 360 130" id="mile"></svg>
+  <div class="say d" data-mood="point"><div>Milestone 3 is first-year mechanics. Rotation is one of its flags. Try these without looking back.</div></div></div>
+ <div class="prob"><h4>I can move between angle, ω and α.</h4>
+  <div class="part"><m>ω = 6.0t</m> rad/s from <m>θ = 0</m>. Angle at 3.0 s? <button class="reveal" data-a="#θ = ∫_0^3 6.0t dt = 27# rad.">Check</button></div>
+  <a class="physu5go" href="#p5">Not yet? Page 5 ›</a></div>
+ <div class="prob"><h4>I can find I by integrating or by the parallel axis.</h4>
+  <div class="part">A rod (<m>M</m>, <m>L</m>) turns about a point <m>L/4</m> from one end. Find <m>I</m>. <button class="reveal" data-a="#I = \frac{1}{12}ML^2 + M(\frac{L}{4})^2 = \frac{7}{48}ML^2#.">Check</button></div>
+  <a class="physu5go" href="#p10">Not yet? Page 10 ›</a></div>
+ <div class="prob"><h4>I can solve a rotation problem with forces.</h4>
+  <div class="part">A 3.0 kg block hangs from a rope round a 6.0 kg disk drum. Find <m>a</m> and <m>T</m>. <button class="reveal" data-a="#a = \frac{29.4}{3.0 + 3.0} = 4.9# m/s²; #T = \frac{1}{2}(6.0)(4.9) = 14.7#, about 15 N.">Check</button></div>
+  <a class="physu5go" href="#p15">Not yet? Page 15 ›</a></div>
+ <div class="cm"><div class="say j" data-mood="wow"><div>Why does the skater speed up when she pulls her arms in?</div></div>
+  <div class="say d" data-mood="happy"><div>Her <m>I</m> drops, and something else stays the same. That is the next chapter: <a href="physu6.html">angular momentum</a>.</div></div></div>
+</section>
+</div>
+
+<nav id="bar"><button id="prev">‹</button><button id="cbtn">Contents</button><span id="pno"></span><button class="nx" id="next">Next ›</button></nav>
+<div id="toc"><div><h3>Contents</h3><div id="tocl"></div></div></div>
+<script src="book.js"></script>
+<script src="toon.js"></script>
+<script>
+toonFeedback.right=['j','happy'];
+/* keep a question's words and maths in one line of text */
+document.querySelectorAll('.parts .part').forEach(p=>{const b=p.querySelector('.reveal'),t=document.createElement('span');while(p.firstChild!==b)t.append(p.firstChild);p.prepend(t)});
+
+const physu5_K='#1d2433',physu5_B='#2f7de1',physu5_R='#d23c4a',physu5_G='#0e7c75',physu5_V='#7a5cd6',physu5_Y='#ffc93c',physu5_D='#5b6576';
+const physu5_r=(x,y,w,h,f,o='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}" ${o}/>`;
+const physu5_t=(x,y,t,c=physu5_K,a='middle',s=12)=>label(x,y,t,{c,a,s});
+const physu5_c=(x,y,r,f,o=`stroke="${physu5_K}" stroke-width="2"`)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" ${o}/>`;
+/* sub-script inside an SVG label */
+const physu5_sub=(a,b)=>`${a}<tspan dy="3" font-size="9">${b}</tspan><tspan dy="-3">&#8203;</tspan>`;
+/* a wheel with spokes, turned by angle q */
+const physu5_wheel=(x,y,r,q=0,f='#fff')=>{let s=physu5_c(x,y,r,f,`stroke="${physu5_K}" stroke-width="3"`);for(let i=0;i<6;i++){const a=q+i*Math.PI/3;s+=stroke(`M${x} ${y}L${x+r*Math.cos(a)} ${y+r*Math.sin(a)}`,'#9aa3b2',2)}return s+physu5_c(x,y,Math.max(3,r*.14),physu5_K,'')};
+/* curved arrow (screen angles in degrees, a0 -> a1) */
+const physu5_arc=(x,y,r,a0,a1,c=physu5_R,w=3)=>{const P=a=>[x+r*Math.cos(a*Math.PI/180),y+r*Math.sin(a*Math.PI/180)];let d='';for(let i=0;i<=30;i++){const[p,q]=P(a0+(a1-a0)*i/30);d+=(i?'L':'M')+p.toFixed(1)+' '+q.toFixed(1)}
+ const[ex,ey]=P(a1),dir=(a1+(a1>a0?90:-90))*Math.PI/180,h=b=>`${(ex-9*Math.cos(dir+b)).toFixed(1)} ${(ey-9*Math.sin(dir+b)).toFixed(1)}`;return stroke(d+`M${h(.5)}L${ex.toFixed(1)} ${ey.toFixed(1)}L${h(-.5)}`,c,w)};
+/* a simple graph with labelled ticks: lines = [[fn, tEnd, colour, name]] */
+function physu5_graph(id,lines,x1,y1,xs,ys,xl,yl,extra=()=>''){
+ const H=+document.getElementById(id).viewBox.baseVal.height,X=x=>44+x/x1*296,Y=y=>H-32-y/y1*(H-60);
+ let s=bg(H)+stroke(`M44 20V${H-32}H346`,'#9aa3b2',1.5);
+ xs.forEach(v=>s+=stroke(`M${X(v)} ${H-36}v8`,physu5_D,1.5)+physu5_t(X(v),H-17,v,physu5_D,'middle',11));
+ ys.forEach(v=>s+=stroke(`M40 ${Y(v)}h8`,physu5_D,1.5)+physu5_t(36,Y(v)+4,v,physu5_D,'end',11));
+ s+=extra(X,Y);
+ lines.forEach(([fn,te,c])=>{let d='';for(let i=0;i<=60;i++){const t=te*i/60;d+=(i?'L':'M')+X(t).toFixed(1)+' '+Y(fn(t)).toFixed(1)}s+=stroke(d,c,3)});
+ S(id,s+physu5_t(12,14,yl,physu5_B,'start',11)+physu5_t(350,H-4,xl,physu5_D,'end',11))}
+
+/* cover */
+S('cover',physu5_r(0,0,360,190,'#eaf6ff','rx="12"')+`<path d="M20 60L340 170H20Z" fill="#cfd9c4" stroke="${physu5_K}" stroke-width="2"/>`
+ +physu5_wheel(110,68,23,.4,'#ffd5cc')+physu5_c(196,103,19,physu5_B)+physu5_arc(110,68,31,200,310)+physu5_arc(196,103,27,200,310)
+ +toonAt('j','wow',262,44,1.1)+toonAt('d','point',34,108,.95)
+ +`<text x="232" y="34" text-anchor="middle" font-family="Bangers,Impact,sans-serif" font-size="24" fill="${physu5_K}">WHO ROLLS FASTEST?</text>`);
+
+/* ski lift wheel */
+S('lift',physu5_r(0,0,360,170,'#eaf6ff','rx="10"')+`<path d="M0 170L90 60L150 120L240 40L360 170Z" fill="#fff" stroke="#9cc7e8" stroke-width="2"/>`
+ +stroke('M180 100V165',physu5_K,9)+`<ellipse cx="180" cy="90" rx="90" ry="28" fill="#ffd5cc" stroke="${physu5_K}" stroke-width="3"/>`+stroke('M90 90H270M135 66L225 114M225 66L135 114','#9aa3b2',2)+physu5_c(180,90,7,physu5_K,'')
+ +stroke('M20 118H180M20 62H180',physu5_K,2.5)+arrow(26,118,76,118,physu5_R,4)+arrow(76,62,26,62,physu5_R,4)+physu5_t(48,138,'5.0 m/s',physu5_R,'middle',13)
+ +arrow(180,90,270,90,physu5_B,2)+physu5_t(232,84,'2.5 m',physu5_B)+toonAt('j','wow',282,100,.8));
+
+/* two marks */
+S('marks',bg(200)+physu5_wheel(150,100,88,0)+`<circle cx="150" cy="100" r="35" fill="none" stroke="${physu5_B}" stroke-width="2" stroke-dasharray="4 4"/>`
+ +physu5_c(185,100,7,physu5_B)+physu5_c(238,100,7,physu5_R)+physu5_t(185,88,'A',physu5_B,'middle',15)+physu5_t(252,105,'B',physu5_R,'start',15)
+ +physu5_arc(150,100,35,0,-90,physu5_B)+physu5_arc(150,100,88,0,-90,physu5_R)+physu5_t(266,52,'quarter turn',physu5_D,'middle')+physu5_t(296,150,'A: 1.0 m',physu5_B)+physu5_t(296,170,'B: 2.5 m',physu5_R));
+
+/* one radian */
+{const x=110,y=140,r=110,e=[x+r*Math.cos(1),y-r*Math.sin(1)];
+S('rad',bg(170)+stroke(`M${x} ${y}H${x+r}M${x} ${y}L${e[0]} ${e[1]}`,physu5_K,2.5)+physu5_arc(x,y,r,0,-57.3,physu5_R,4)+physu5_arc(x,y,30,0,-57.3,physu5_B,2)
+ +physu5_t(x+50,y+18,'r')+physu5_t(x+r-2,y-62,'arc s = r',physu5_R,'start')+physu5_t(x+46,y-20,'θ = 1 rad',physu5_B,'start')+physu5_t(312,135,'1 rad ≈ 57°',physu5_D,'middle'))}
+
+/* omega-t of the lift */
+physu5_graph('wt',[[t=>.1*t,20,physu5_B]],22,2.4,[5,10,15,20],[1,2],'t (s)','ω (rad/s)',(X,Y)=>`<path d="M${X(0)} ${Y(0)}L${X(20)} ${Y(2)}V${Y(0)}Z" fill="#cfe3fb"/>`+physu5_t(X(14),Y(.45),'area = 20 rad'));
+
+/* batons */
+{const b=(y,d,name,c)=>stroke(`M80 ${y}H280`,physu5_K,6)+[-1,1].map(k=>physu5_c(180+k*d,y,15,c)).join('')+stroke(`M180 ${y-22}V${y+22}`,physu5_D,1.5,'stroke-dasharray="4 3"')+physu5_t(14,y+4,name,physu5_K,'start');
+S('baton',bg(170,'#fff7e8')+b(45,100,'ends',physu5_R)+b(125,20,'middle',physu5_B)+arrow(180,74,278,74,physu5_R,2)+physu5_t(228,88,'0.50 m',physu5_R)+arrow(180,154,200,154,physu5_B,2)+physu5_t(240,158,'0.10 m',physu5_B)
+ +physu5_t(325,49,'0.50 kg',physu5_D,'middle',11)+physu5_t(325,129,'0.50 kg',physu5_D,'middle',11))}
+
+/* shapes */
+{const cell=(i,draw,name,f)=>{const x=60+(i%3)*120,y=52+Math.floor(i/3)*125;return draw(x,y)+stroke(`M${x} ${y-44}V${y+44}`,physu5_R,2,'stroke-dasharray="4 3"')+physu5_t(x,y+58,name)+physu5_t(x,y+74,f,physu5_B)};
+S('shapes',bg(265)+cell(0,(x,y)=>`<ellipse cx="${x}" cy="${y}" rx="40" ry="18" fill="none" stroke="${physu5_K}" stroke-width="6"/>`,'hoop','I = MR²')
+ +cell(1,(x,y)=>`<ellipse cx="${x}" cy="${y}" rx="40" ry="18" fill="#9cc7e8" stroke="${physu5_K}" stroke-width="2"/>`,'disk','I = ½MR²')
+ +cell(2,(x,y)=>physu5_c(x,y,32,'#ffb3a1'),'solid sphere','I = ⅖MR²')
+ +cell(3,(x,y)=>physu5_c(x,y,32,'#fff',`stroke="${physu5_K}" stroke-width="5"`),'hollow sphere','I = ⅔MR²')
+ +cell(4,(x,y)=>physu5_r(x-45,y-5,90,10,physu5_Y,`stroke="${physu5_K}" stroke-width="2"`),'rod, middle','I = ML²/12')
+ +cell(5,(x,y)=>physu5_r(x,y-5,54,10,physu5_Y,`stroke="${physu5_K}" stroke-width="2"`),'rod, end','I = ML²/3'))}
+
+/* rod slice and disk ring */
+S('rod',physu5_r(30,30,300,18,'#ffe9a8',`stroke="${physu5_K}" stroke-width="2"`)+stroke('M180 12V66',physu5_R,2,'stroke-dasharray="4 3"')+physu5_r(264,30,12,18,physu5_B)+physu5_t(270,22,'dx',physu5_B)+arrow(180,62,270,62,physu5_K,1.5)+physu5_t(225,76,'x')+physu5_t(30,68,'−L/2')+physu5_t(330,68,'L/2')+physu5_t(180,94,'axis',physu5_R));
+S('rings',physu5_c(150,70,62,'#eaf6ff')+`<circle cx="150" cy="70" r="40" fill="none" stroke="${physu5_B}" stroke-width="9" opacity=".7"/>`+physu5_c(150,70,3,physu5_K,'')+arrow(150,70,190,70,physu5_K,1.5)+physu5_t(170,64,'r')+arrow(150,70,106,114,physu5_D,1.5)+physu5_t(96,128,'R',physu5_D)+stroke('M186 52L240 34',physu5_B,1.5)+physu5_t(246,32,'ring, width dr',physu5_B,'start'));
+
+/* door from above */
+S('door',bg(170,'#fff7e8')+stroke('M20 40H60M300 40H340',physu5_K,8)+physu5_r(60,34,240,12,'#d9a05b',`stroke="${physu5_K}" stroke-width="2"`)+physu5_c(60,40,8,physu5_K,'')
+ +arrow(100,112,100,50,physu5_B,4)+arrow(300,112,300,50,physu5_R,4)+physu5_t(100,128,'12 N at 0.15 m',physu5_B)+physu5_t(284,128,'12 N at 0.90 m',physu5_R)+physu5_t(60,20,'hinge')+physu5_t(180,20,'door, seen from above',physu5_D)
+ +toonAt('j','sad',150,98,.85));
+
+/* torque-alpha */
+physu5_graph('ta',[[t=>.9*t,6.5,physu5_B]],7,6,[2,4,6],[2,4],'α (rad/s²)','τ (N·m)',(X,Y)=>[[2,1.8],[4,3.6],[6,5.4]].map(([a,t])=>physu5_c(X(a),Y(t),9,physu5_Y)).join(''));
+
+/* windlass with free-body arrows */
+S('well',bg(200)+physu5_wheel(80,55,36,.3)+stroke('M116 55V130',physu5_K,2)+`<path d="M98 130h36l-5 38h-26Z" fill="#9cc7e8" stroke="${physu5_K}" stroke-width="2"/>`+physu5_arc(80,55,46,250,350)+physu5_t(80,110,'4.0 kg drum',physu5_D)+physu5_t(116,186,'2.0 kg bucket',physu5_D)
+ +physu5_t(270,24,'forces on the bucket')+physu5_c(270,105,9,physu5_V)+arrow(270,95,270,60,physu5_G,4)+arrow(270,115,270,183,physu5_R,4)+physu5_t(282,68,'T = 9.8 N',physu5_G,'start')+physu5_t(282,178,'mg',physu5_R,'start')+physu5_t(282,192,'19.6 N',physu5_R,'start'));
+
+/* falling rod */
+S('drop',bg(140)+physu5_r(50,40,220,10,physu5_Y,`stroke="${physu5_K}" stroke-width="2"`)+physu5_c(50,45,7,physu5_K,'')+arrow(160,45,160,105,physu5_R,4)+physu5_t(168,100,'Mg at L/2',physu5_R,'start')+physu5_arc(50,45,70,10,55,physu5_B)+physu5_t(96,126,'α',physu5_B,'middle',15)+physu5_t(160,28,'L = 1.0 m')+physu5_t(50,28,'hinge'));
+
+/* ramp race */
+S('race',physu5_r(0,0,360,180,'#fff7e8','rx="10"')+`<path d="M20 50L330 152H20Z" fill="#e8cfa5" stroke="${physu5_K}" stroke-width="2"/>`+physu5_r(12,152,336,8,'#c9a26b')
+ +physu5_wheel(96,54,19,0,'#ffd5cc').replace(/<path[^>]*>/g,'')+physu5_c(96,54,13,'#fff7e8')+physu5_c(180,83,18,physu5_B)+arrow(206,66,250,81,physu5_R,3)
+ +physu5_t(96,26,'hoop')+physu5_t(180,54,'solid ball',physu5_B)+toonAt('j','confused',282,56,.9)+toonAt('d','point',40,96,.7));
+
+/* rolling = translate + spin */
+{const w=(x,name,arr)=>physu5_wheel(x,90,38)+arr(x)+physu5_t(x,165,name);
+S('roll',bg(190)+stroke('M10 129H350',physu5_K,3)
+ +w(60,'moving',x=>[52,90,128].map(y=>arrow(x,y,x+28,y,physu5_B,3)).join(''))
+ +w(180,'+ spinning',x=>arrow(x,52,x+28,52,physu5_G,3)+arrow(x,128,x-28,128,physu5_G,3))
+ +w(300,'= rolling',x=>arrow(x,52,x+50,52,physu5_R,3)+arrow(x,90,x+28,90,physu5_R,3)+physu5_c(x,128,5,physu5_R))
+ +physu5_t(60,42,'v',physu5_B,'middle',14)+physu5_t(180,42,'Rω = v',physu5_G)+physu5_t(318,42,'2v',physu5_R,'middle',14)+physu5_t(300,146,'0 at contact',physu5_R,'middle',11)+physu5_t(180,184,'arrows: velocity of that point',physu5_D,'middle',11))}
+
+/* free-body diagram on a slope */
+{const b=25*Math.PI/180,c=Math.cos(b),s=Math.sin(b),qx=170,qy=30+150*Math.tan(b),cx=qx+30*s,cy=qy-30*c;
+S('fbd',bg(170)+`<path d="M20 30L310 ${30+290*Math.tan(b)}H20Z" fill="#dfe6f0" stroke="${physu5_K}" stroke-width="2"/>`+physu5_wheel(cx,cy,30)
+ +arrow(cx,cy,cx,cy+70,physu5_R,3.5)+physu5_t(cx+8,cy+72,'Mg',physu5_R,'start')
+ +arrow(cx,cy,cx+58*s,cy-58*c,physu5_B,3.5)+physu5_t(cx+58*s+8,cy-58*c+6,'N',physu5_B,'start')
+ +arrow(qx,qy,qx-55*c,qy-55*s,physu5_G,3.5)+physu5_t(qx-55*c+4,qy-55*s+22,'f (friction)',physu5_G,'end')
+ +physu5_t(262,160,'β'))}
+
+/* speeds on the 20° ramp */
+{const g=9.8*Math.sin(20*Math.PI/180),L=[[.4,physu5_R,'ball'],[.5,physu5_B,'disk'],[1,physu5_G,'hoop']].map(([k,c,n])=>{const a=g/(1+k);return[t=>a*t,Math.sqrt(4/a),c,n]});
+physu5_graph('vrace',L,1.7,3.5,[.5,1,1.5],[1,2,3],'t (s)','v (m/s)',(X,Y)=>L.map((l,i)=>physu5_t(60,34+i*15,l[3],l[2],'start')).join(''))}
+
+/* flywheel storage */
+S('fly',physu5_r(0,0,360,180,'#eef7f2','rx="10"')+physu5_r(105,15,150,150,'#dfe6f0',`rx="20" stroke="${physu5_K}" stroke-width="3"`)+physu5_wheel(180,90,62,.2,'#c8d0dd')+physu5_arc(180,90,50,200,320)
+ +arrow(30,70,98,70,physu5_R,4)+physu5_t(54,58,'charge',physu5_R)+arrow(262,110,330,110,physu5_G,4)+physu5_t(308,98,'use',physu5_G)+physu5_t(180,176,'500 kg, R = 0.60 m',physu5_K,'middle',11)+toonAt('d','think',12,104,.8));
+
+/* milestone path */
+S('mile',bg(130,'#eef7f2')+stroke('M30 100C100 100 90 45 180 62S270 35 330 40',physu5_K,3,'stroke-dasharray="7 6"')
+ +[[30,100,'Physics U1–U4','start',18],[180,62,'U5: rotation','middle',180],[330,40,'Milestone 3','end',350]].map(([x,y,n,a,tx],i)=>physu5_c(x,y,9,['#27b3a7',physu5_Y,'#fff'][i])+physu5_t(tx,y+26,n,physu5_K,a)).join('')
+ +stroke('M330 40V12',physu5_K,2)+`<path d="M330 12h22l-6 7 6 7h-22z" fill="${physu5_R}"/>`+toonAt('j','happy',172,0,.55));
+
+/* ramp race tool */
+{const $=i=>document.getElementById('physu5'+i);
+const OB=[['sliding block (no friction)',0],['solid sphere',.4],['solid disk',.5],['hollow sphere',2/3],['hoop',1]];
+const draw=()=>{const A=OB[+$('a').value],B=OB[+$('b').value],deg=+$('g').value,b=deg*Math.PI/180,L=2,
+ acc=k=>9.8*Math.sin(b)/(1+k),tm=k=>Math.sqrt(2*L/acc(k)),T=Math.max(tm(A[1]),tm(B[1])),t=$('t').value/100*T;
+ const c=Math.cos(b),s=Math.sin(b),len=Math.min(300,130/s),X0=30,Y0=64,sc=len/L;
+ const obj=(o,c2,lift)=>{const d=Math.min(L,.5*acc(o[1])*t*t),x=X0+d*sc*c+lift*s,y=Y0+d*sc*s-lift*c,q=d*sc/11;
+  if(o[1]===0)return `<g transform="rotate(${deg} ${x} ${y})">${physu5_r(x-11,y-9,22,18,c2,`stroke="${physu5_K}" stroke-width="2"`)}</g>`;
+  const hollow=o[1]>.6;return physu5_c(x,y,11,hollow?'#fff':c2,`stroke="${hollow?c2:physu5_K}" stroke-width="${hollow?4:2}"`)+stroke(`M${x} ${y}l${9*Math.cos(q)} ${9*Math.sin(q)}`,physu5_K,2)};
+ const ex=X0+len*c,ey=Y0+len*s;
+ S('sim',bg(220)+`<path d="M${X0} ${Y0}L${ex} ${ey}H${X0}Z" fill="#dfe6f0" stroke="${physu5_K}" stroke-width="2"/>`+stroke(`M${X0+23*s} ${Y0-23*c}L${ex+23*s} ${ey-23*c}`,'#9aa3b2',1.5)+obj(B,physu5_B,34)+obj(A,physu5_R,11)
+  +physu5_t(348,18,'ramp 2.0 m, '+deg+'°',physu5_D,'end')+physu5_t(348,36,'t = '+t.toFixed(2)+' s',physu5_K,'end'));
+ $('oa').textContent=A[0];$('ob').textContent=B[0];$('og').textContent=deg+'°';$('ot').textContent=t.toFixed(2)+' s';
+ for(const[n,o]of[['a',A],['b',B]]){$('a'+n).textContent=acc(o[1]).toFixed(2)+' m/s²';$('t'+n).textContent=tm(o[1]).toFixed(2)+' s';$('m'+n).textContent=o[1]?(o[1]/(1+o[1])*Math.tan(b)).toFixed(2):'none'}};
+['a','b','g','t'].forEach(i=>$(i).oninput=draw);draw()}
+</script>
+</body>
+</html>

@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Physics U4: Systems and centre of mass</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=STIX+Two+Text:ital,wght@0,500;1,500&family=Bangers&display=swap">
+<link rel="stylesheet" href="book.css">
+<style>
+/* this chapter only (shared look: book.css) */
+.ex h4 .m,.ex h4 .m span{color:inherit;font-weight:inherit;margin:0}
+.parts .part>span{flex:1 1 100%}
+.physu4p{font-size:15px}
+.physu4go{display:block;margin-top:6px;font-size:13px;font-weight:700;color:var(--teal2)}
+</style>
+</head>
+<body>
+<div id="book">
+
+<!-- 1 -->
+<section class="pg" data-t="Cover">
+ <div class="cm cover">
+  <span class="six">U4</span>
+  <span class="ep">PHYSICS · UNIVERSITY YEAR 1</span>
+  <h1>Systems and<br>centre of mass</h1>
+  <p style="color:#1d2433;font-weight:700">Why a high jumper bends over the bar</p>
+  <svg class="fig" viewBox="0 0 360 190" id="cover"></svg>
+ </div>
+ <div class="quote">Can your body go over a bar while your balance point goes under it?<small>You will answer this on page 8.</small></div>
+ <div class="cast">
+  <div><svg viewBox="0 0 80 80" data-who="j" data-mood="happy"></svg><span><b>Jun</b><br>First-year student. Tried the high jump once. The bar lost.</span></div>
+  <div><svg viewBox="0 0 80 80" data-who="d" data-mood="point"></svg><span><b>Professor Delta</b><br>A cat shaped like Δ, the sign for “change”.</span></div>
+ </div>
+ <div class="mapc">
+  <div><b>?</b>Get ready<em style="margin-left:auto;color:var(--dim);font-style:normal">p. 2</em></div>
+  <div><b>01</b>Centre of mass<em style="margin-left:auto;color:var(--dim);font-style:normal">p. 3</em></div>
+  <div><b>02</b>Rockets and changing mass<em style="margin-left:auto;color:var(--dim);font-style:normal">p. 11</em></div>
+  <div><b style="color:var(--teal)">✎</b>Together<em style="margin-left:auto;color:var(--dim);font-style:normal">p. 18</em></div>
+  <div><b style="color:var(--coral)">✦</b>Explore: wobbling worlds<em style="margin-left:auto;color:var(--dim);font-style:normal">p. 19</em></div>
+  <div><b style="color:var(--blue)">⚙</b>Tech tools: jumper and rocket<em style="margin-left:auto;color:var(--dim);font-style:normal">p. 20</em></div>
+  <div><b style="color:var(--violet)">✔</b>Review and boss battle<em style="margin-left:auto;color:var(--dim);font-style:normal">p. 22</em></div>
+  <div><b style="color:var(--violet)">⚑</b>Milestone check<em style="margin-left:auto;color:var(--dim);font-style:normal">p. 26</em></div>
+ </div>
+ <div class="hint">Swipe left or tap Next to turn the page →</div>
+</section>
+
+<!-- 2 -->
+<section class="pg" data-t="Get ready">
+ <div class="cm"><span class="nar">Warm-up</span>
+  <div class="say j" data-mood="think"><div>Do I need anything old for this?</div></div>
+  <div class="say d" data-mood="happy"><div>Momentum, Newton and two integrals. Six checks. Think, then tap.</div></div></div>
+ <div class="ready"><div class="from">Physics 12 · Momentum</div>
+  <h4>1 &nbsp;A 70 kg runner moves at 3.0 m/s. Momentum?</h4>
+  <div class="part"><button class="reveal" data-a="#p = mv = 70 × 3.0 = 210# kg·m/s.">Show answer</button></div>
+  <a class="physu4go" href="phys4.html#p3">Rusty? Physics 12 chapter 4 ›</a></div>
+ <div class="ready"><div class="from">Physics 12 · Conservation</div>
+  <h4>2 &nbsp;A 60 kg skater at rest throws a 3.0 kg bag at 10 m/s. How fast does she roll back?</h4>
+  <div class="part"><button class="reveal" data-a="#60v = 3.0 × 10#, so #v = 0.50# m/s, backward.">Show answer</button></div>
+  <a class="physu4go" href="phys4.html#p15">Rusty? Conservation of momentum ›</a></div>
+ <div class="ready"><div class="from">Physics U2 · Systems</div>
+  <h4>3 &nbsp;A net outside force of 12 N acts on 4.0 kg of joined blocks. Acceleration?</h4>
+  <div class="part"><button class="reveal" data-a="#a = \frac{12}{4.0} = 3.0# m/s². Forces between the blocks cancel.">Show answer</button></div>
+  <a class="physu4go" href="physu2.html#p4">Rusty? Physics U2 ›</a></div>
+ <div class="ready"><div class="from">Maths Chapter 10 · Integrals</div>
+  <h4>4 &nbsp;Find <m>∫_0^2 x dx</m>.</h4>
+  <div class="part"><button class="reveal" data-a="#\frac{x^2}{2}# from 0 to 2: #2 − 0 = 2#.">Show answer</button></div>
+  <a class="physu4go" href="w10.html">Rusty? Maths chapter 10 ›</a></div>
+ <div class="ready"><div class="from">Maths Chapter 10 · The 1/x case</div>
+  <h4>5 &nbsp;Find <m>∫_2^8 \frac{dm}{m}</m>.</h4>
+  <div class="part"><button class="reveal" data-a="#ln 8 − ln 2 = ln 4 = 1.39#.">Show answer</button></div>
+  <a class="physu4go" href="w10.html#p7">Rusty? The exception 1/x ›</a></div>
+ <div class="ready"><div class="from">Everyday maths · Weighted average</div>
+  <h4>6 &nbsp;A quiz mark 80 counts once. A test mark 90 counts three times. Average?</h4>
+  <div class="part"><button class="reveal" data-a="#\frac{1 × 80 + 3 × 90}{4} = 87.5#. It sits closer to the heavier mark.">Show answer</button></div></div>
+</section>
+
+<!-- 3 -->
+<section class="pg" data-ep="1" data-t="01 The high jumper">
+ <div class="strip"><div class="n">01</div><div><small>Episode 1 <span class="stars" data-ep="1"></span></small><h1>Centre of mass</h1></div></div>
+ <div class="goal"><b>Learning<br>goal</b><div>Find the one point that moves as if all the mass were there.</div></div>
+ <p class="lead">A body has many parts, all moving differently. One special point keeps the physics simple. Engineers use it for ships, cranes and cars.</p>
+ <div class="cm"><span class="nar">School track, spring (story)</span>
+  <svg class="fig" viewBox="0 0 360 170" id="track"></svg>
+  <div class="say j" data-mood="confused"><div>She goes over backwards, bent like a banana. Why not just jump feet first?</div></div>
+  <div class="say d" data-mood="point"><div>Dick Fosbury won Olympic gold that way in 1968. Debbie Brill of BC found a backward style of her own at about the same time: the Brill Bend. The bend is pure physics.</div></div>
+ </div>
+ <div class="think"><div class="tag">Think first</div>
+  <svg class="fig" viewBox="0 0 360 120" id="saw"></svg>
+  <div class="cap">A light stick with 1.0 kg at 0 m and 3.0 kg at 4.0 m.</div>
+  <div class="q"><b>1</b><div>Where would you put one finger to balance it? <button class="reveal" data-a="At 3.0 m, close to the heavy end. There #1.0 × 3.0 = 3.0 × 1.0#: both sides tip equally.">Answer</button></div></div>
+  <div class="q"><b>2</b><div>Can a balance point be in empty space? <button class="reveal" data-a="Yes. A ring or a doughnut has it in the middle of the hole.">Answer</button></div></div>
+ </div>
+</section>
+
+<!-- 4 -->
+<section class="pg" data-ep="1" data-t="01 The definition">
+ <div class="cm"><div class="say d" data-mood="point"><div>A <b>system</b> is the set of objects you choose to study. Its <b>centre of mass</b> is the mass-weighted average position.</div></div></div>
+ <div class="board"><h4>Centre of mass</h4>
+  <span class="m eq">x_{\t{cm}} = \frac{m_{1}x_{1} + m_{2}x_{2} + …}{M}</span>
+  <span class="m eq">r_{\t{cm}} = \frac{1}{M} Σ m_{i}r_{i}</span>
+  <small><br><m>M</m>: total mass. <m>m_{i}</m>, <m>r_{i}</m>: mass and position of part number <m>i</m>. <m>Σ</m> means “add them all”. In a plane, do <m>x</m> and <m>y</m> separately.</small></div>
+ <div class="see"><b>See</b><div class="physu4p">The stick: <m>x_{\t{cm}} = \frac{1.0 × 0 + 3.0 × 4.0}{4.0} = 3.0</m> m.</div></div>
+ <svg class="fig" viewBox="0 0 360 200" id="three"></svg>
+ <div class="cap">Three balls: 2.0 kg, 3.0 kg and 5.0 kg. The star is their centre of mass (Example 1).</div>
+ <div class="side tip"><b>Zero</b><span>You may put the zero anywhere. The numbers change, but the point stays at the same place on the object.</span></div>
+</section>
+
+<!-- 5 -->
+<section class="pg" data-ep="1" data-t="01 Why it matters">
+ <h2 class="sec">Why it is true: the big law</h2>
+ <div class="proof"><h4>Differentiate twice</h4><ol>
+  <li><m>M x_{\t{cm}} = Σ m_{i}x_{i}</m></li>
+  <li>Differentiate: <m>M v_{\t{cm}} = Σ m_{i}v_{i}</m>. That is the total momentum <m>P</m>.</li>
+  <li>Again: <m>M a_{\t{cm}} = Σ m_{i}a_{i}</m>, the sum of all forces on all parts.</li>
+  <li>Forces <b>between</b> parts come in equal, opposite pairs (Newton 3). They add to zero.</li></ol><div class="qed">∎</div></div>
+ <div class="board"><h4>Motion of a system</h4>
+  <span class="m eq">P = M v_{\t{cm}}</span>
+  <span class="m eq">ΣF_{\t{ext}} = M a_{\t{cm}}</span>
+  <small><br><m>F_{\t{ext}}</m>: forces from <b>outside</b> the system. If they add to zero, <m>v_{\t{cm}}</m> stays constant.</small></div>
+ <svg class="fig" viewBox="0 0 360 180" id="shell"></svg>
+ <div class="cap">A firework bursts. With no air drag, the centre of mass of the pieces stays on the old curve until a piece hits something.</div>
+ <div class="cm"><span class="nar">How we know</span>
+  <svg class="fig" viewBox="0 0 360 170" id="plumb"></svg>
+  <p class="physu4p">Hang a cardboard shape from a pin and draw the vertical line below the pin. Hang it from a second hole and draw again. The lines cross at one point. Balance the shape there: it stays level.</p>
+  <div class="say j" data-mood="wow"><div>So near Earth, gravity acts as if it pulls at that one point.</div></div></div>
+</section>
+
+<!-- 6 -->
+<section class="pg" data-ep="1" data-t="01 Solid bodies">
+ <h2 class="sec">A solid body: cut it up</h2>
+ <p class="physu4p">A rod is not a few balls. Cut it into tiny pieces of mass <m>dm</m>. The sum becomes an integral (<a href="w10.html">maths chapter 10</a>).</p>
+ <div class="board"><h4>Continuous bodies</h4>
+  <span class="m eq">x_{\t{cm}} = \frac{1}{M} ∫x dm, M = ∫dm</span>
+  <small><br>For a thin rod, <m>dm = λ dx</m>. The <b>linear density</b> <m>λ</m> is the mass per metre, in kg/m.</small></div>
+ <svg class="fig" viewBox="0 0 360 120" id="rod"></svg>
+ <div class="see"><b>See</b><div class="physu4p"><b>Even rod</b>, length <m>L</m>: <m>x_{\t{cm}} = \frac{λL^2/2}{λL} = \frac{L}{2}</m>. The middle, as you expect.</div></div>
+ <div class="see"><b>See</b><div class="physu4p"><b>Rod with <m>λ = cx</m></b> (heavier to the right): <m>M = \frac{cL^2}{2}</m>, <m>∫x·cx dx = \frac{cL^3}{3}</m>, so <m>x_{\t{cm}} = \frac{2L}{3}</m>.</div></div>
+ <svg class="fig" viewBox="0 0 360 180" id="arc"></svg>
+ <div class="proof"><h4>A wire bent into a half circle</h4><ol>
+  <li>A piece at angle <m>θ</m> has height <m>y = R sin θ</m> and mass <m>dm = λR dθ</m>.</li>
+  <li><m>∫_0^π R sin θ · λR dθ = 2λR^2</m></li>
+  <li>Divide by <m>M = λπR</m>: <m>y_{\t{cm}} = \frac{2R}{π} ≈ 0.64R</m></li></ol><div class="qed">∎</div></div>
+ <div class="cm"><div class="say j" data-mood="wow"><div>0.64 R high, but the wire is on the circle. The point is in empty space!</div></div>
+  <div class="say d" data-mood="happy"><div>Keep that. It is the whole trick of the high jump.</div></div></div>
+</section>
+
+<!-- 7 -->
+<section class="pg" data-ep="1" data-t="01 Worked examples">
+ <div class="ex"><h4><span>Example 1</span>2.0 kg at (0, 0), 3.0 kg at (4.0, 0), 5.0 kg at (0, 2.0), in metres. Find the centre of mass.</h4><div class="sol"><b>Solution</b>
+  <m>M = 10.0</m> kg<span class="why">Total mass first.</span>
+  <m>x = \frac{3.0 × 4.0}{10.0} = 1.2</m> m<span class="why">Only the 3.0 kg ball has x not zero.</span>
+  <m>y = \frac{5.0 × 2.0}{10.0} = 1.0</m> m<span class="why">Same idea, other direction.</span>
+  <div class="ans">(1.2, 1.0) m</div></div></div>
+ <div class="ex"><h4><span>Example 2</span>A 1.2 m bat-shaped rod has <m>λ = 2.0 + 3.0x</m> kg/m (made-up). Find <m>x_{\t{cm}}</m>.</h4><div class="sol"><b>Solution</b>
+  <m>M = ∫_0^{1.2} (2 + 3x) dx = 2.4 + 2.16 = 4.56</m> kg<span class="why">Mass is the integral of λ.</span>
+  <m>∫_0^{1.2} x(2 + 3x) dx = 1.44 + 1.728 = 3.168</m><span class="why">Each piece counts with its position.</span>
+  <m>x_{\t{cm}} = \frac{3.168}{4.56} = 0.69</m> m<span class="why">Past the middle (0.60 m), toward the heavy end.</span>
+  <div class="ans">0.69 m from the light end</div></div></div>
+ <div class="ex"><h4><span>Example 3</span>Jun (55 kg) walks 3.0 m along a 35 kg canoe, from one end to the other. The water gives no sideways force (made-up model). How far does the canoe slide?</h4><div class="sol"><b>Solution</b>
+  <svg class="fig" viewBox="0 0 360 150" id="canoe"></svg>
+  <m>Δx_{\t{cm}} = 0</m><span class="why">No outside sideways force, and all started at rest.</span>
+  Canoe slides back <m>d</m>, so Jun moves <m>3.0 − d</m> over the lake.<span class="why">Watch both from the shore.</span>
+  <m>55(3.0 − d) = 35d</m>, so <m>d = \frac{165}{90} = 1.8</m> m
+  <div class="ans">canoe 1.8 m back; Jun only 1.2 m forward</div></div></div>
+</section>
+
+<!-- 8 -->
+<section class="pg" data-ep="1" data-t="01 The bar trick">
+ <h2 class="sec">The answer to the cover</h2>
+ <p class="physu4p">In the air, the only force is gravity (ignore drag). So the centre of mass follows a fixed parabola. Twisting and bending cannot change it. Bending only moves your <b>body around that point</b>.</p>
+ <svg class="fig" viewBox="0 0 360 220" id="bar2"></svg>
+ <div class="cap">Simple model: the jumper is an even, bendy wire 1.8 m long. Bent into a half circle, the centre of mass is 0.21 m below the top of her back.</div>
+ <div class="ex"><h4><span>Example 4</span>Her centre of mass starts 1.10 m high and leaves the ground with vertical speed 4.2 m/s (made-up). How high can the bar be?</h4><div class="sol"><b>Solution</b>
+  rise <m>= \frac{4.2^2}{2 × 9.8} = 0.90</m> m<span class="why">Vertical speed becomes zero at the top.</span>
+  top of the centre of mass: <m>1.10 + 0.90 = 2.00</m> m<br>
+  radius: <m>πR = 1.8</m>, <m>R = 0.573</m> m<span class="why">The wire is the half circle.</span>
+  drop <m>= R − \frac{2R}{π} = 0.21</m> m<span class="why">Top of wire minus centre of mass.</span>
+  <div class="ans">back can reach 2.21 m, while the centre of mass peaks at 2.00 m</div></div></div>
+ <div class="cm"><div class="say j" data-mood="wow"><div>So her parts go over one at a time, and the average stays <b>under</b> the bar!</div></div>
+  <div class="say d" data-mood="happy"><div>Yes. Same jumping energy, a higher bar. (A real body is thick and uneven, so the real gain is different.)</div></div></div>
+</section>
+
+<!-- 9 -->
+<section class="pg" data-ep="1" data-t="01 Practice">
+ <div class="prob"><div class="goalmini">You can find and use a centre of mass.</div><h4>Problem set 1</h4>
+  <div class="parts">
+   <div class="part">(1) 4.0 kg at 1.0 m and 1.0 kg at 6.0 m on a line. <m>x_{\t{cm}}</m>? <button class="reveal" data-a="#\frac{4.0 × 1.0 + 1.0 × 6.0}{5.0} = 2.0# m.">Answer</button></div>
+   <div class="part">(2) A 2.0 kg cart at +6.0 m/s and a 4.0 kg cart at −1.5 m/s. <m>v_{\t{cm}}</m>? <button class="reveal" data-a="#\frac{12 − 6.0}{6.0} = 1.0# m/s, in the + direction.">Answer</button></div>
+   <div class="part">(3) A 1.0 m rod with <m>λ = 6.0x</m> kg/m. Mass and <m>x_{\t{cm}}</m>? <button class="reveal" data-a="#M = 3.0x^2# from 0 to 1 = 3.0 kg. #∫6x^2 dx = 2.0#. #x_{\t{cm}} = \frac{2.0}{3.0} = 0.67# m.">Answer</button></div>
+   <div class="part">(4) A 70 kg and a 50 kg skater stand 6.0 m apart and pull on a rope (no friction). Where do they meet? <button class="reveal" data-a="At the centre of mass: #\frac{50 × 6.0}{120} = 2.5# m from the 70 kg skater.">Answer</button></div>
+   <div class="part">(5) A wire half circle has <m>R = 0.20</m> m. Height of its centre of mass above the diameter? <button class="reveal" data-a="#\frac{2 × 0.20}{π} = 0.13# m.">Answer</button></div>
+  </div></div>
+ <div class="prob"><h4>Quick choice</h4>
+  <p class="physu4p">You sit in a still boat and push hard on the inside of the front wall. The boat plus you…</p>
+  <div class="mc">
+   <button data-w="Your feet and seat push the boat backward just as hard. Both forces are inside the system: #+F − F = 0#. Rule: inside forces cannot move the centre of mass.">starts moving forward</button>
+   <button data-r="Both pushes are inside the system, so #ΣF_{\t{ext}} = 0#.">stays at rest</button>
+   <button data-w="Pushing forward and being pushed back are a pair: with 50 N each, the sum is 0, not 50 N backward. Rule: only outside forces change total momentum.">starts moving backward</button>
+  </div></div>
+</section>
+
+<!-- 10 -->
+<section class="pg" data-ep="1" data-t="01 Mistakes and further">
+ <div class="cm"><span class="nar">Jun's homework, the stick</span>
+  <div class="say j" data-mood="proud"><div>“Positions 0 m and 4.0 m. Average: the centre of mass is at 2.0 m.”</div></div>
+  <div class="say d" data-mood="point"><div>Test it: left side <m>1.0 × 2.0 = 2.0</m>, right side <m>3.0 × 2.0 = 6.0</m>. It tips to the right.</div></div>
+  <div class="say j" data-mood="facepalm"><div>I forgot the masses.</div></div></div>
+ <div class="warn"><h4>Common mistake</h4>
+  <p class="no"><m>x_{\t{cm}} = \frac{x_{1} + x_{2}}{2}</m></p>
+  <p class="yes"><m>x_{\t{cm}} = \frac{m_{1}x_{1} + m_{2}x_{2}}{m_{1} + m_{2}}</m>. The plain average only works for equal masses.</p></div>
+ <div class="further"><div class="tag">Think further</div><p class="physu4p">A disc of radius <m>R</m> has a round hole of radius <m>R/2</m>, whose centre is <m>R/2</m> to the right. Treat the hole as <b>negative mass</b>. Where is the centre of mass?</p>
+  <svg class="fig" viewBox="0 0 360 160" id="hole"></svg>
+  <div class="part"><button class="reveal" data-a="The hole has #\frac{1}{4}# of the full mass #M#. #x = \frac{0 − (M/4)(R/2)}{M − M/4} = −\frac{R}{6}#: left of the middle.">Show idea</button></div></div>
+</section>
+
+<!-- 11 -->
+<section class="pg" data-ep="2" data-t="02 Nothing to push on">
+ <div class="strip"><div class="n">02</div><div><small>Episode 2 <span class="stars" data-ep="2"></span></small><h1>Rockets and changing mass</h1></div></div>
+ <div class="goal"><b>Learning<br>goal</b><div>Find how fast an object gets when it throws away (or collects) mass.</div></div>
+ <p class="lead">A rocket burns most of its own mass. So <m>F = ma</m> with one fixed <m>m</m> is not enough. Go back to momentum.</p>
+ <div class="cm"><span class="nar">An empty parking lot (story)</span>
+  <svg class="fig" viewBox="0 0 360 160" id="cart"></svg>
+  <div class="say j" data-mood="confused"><div>In space there is no ground and no air. What does a rocket push against?</div></div>
+  <div class="say d" data-mood="point"><div>Its own exhaust. Sit on this wagon and throw sandbags backward. You roll forward.</div></div>
+ </div>
+ <div class="think"><div class="tag">Think first</div>
+  <div class="q"><b>1</b><div>Throw all the bags at once, or one by one. Same final speed? <button class="reveal" data-a="No. One by one wins: later bags push a lighter wagon. See page 13.">Answer</button></div></div>
+  <div class="q"><b>2</b><div>Where does the centre of mass of wagon plus bags go, with no friction? <button class="reveal" data-a="Nowhere. It was at rest and there is no outside level force.">Answer</button></div></div>
+ </div>
+</section>
+
+<!-- 12 -->
+<section class="pg" data-ep="2" data-t="02 The rocket equation">
+ <h2 class="sec">Why it is true: one small puff</h2>
+ <svg class="fig" viewBox="0 0 360 210" id="puff"></svg>
+ <p class="physu4p">The rocket has mass <m>m</m>, speed <m>v</m>. In a short time it throws out a little gas, backward at speed <m>u</m> <b>relative to the rocket</b>. Its mass changes by <m>dm</m>, a <b>negative</b> number. The gas has mass <m>−dm</m> and speed <m>v − u</m>.</p>
+ <div class="proof"><h4>Momentum before = after (no outside force)</h4><ol>
+  <li><m>mv = (m + dm)(v + dv) + (−dm)(v − u)</m></li>
+  <li><m>0 = m dv + u dm + dm dv</m></li>
+  <li><m>dm dv</m> is tiny times tiny: drop it. <m>m dv = −u dm</m></li>
+  <li>Integrate (<a href="w10.html#p7">the 1/m case</a>): <m>∫ dv = −u ∫_{m_0}^{m_f} \frac{dm}{m}</m></li></ol><div class="qed">∎</div></div>
+ <div class="board"><h4>Rocket equation</h4>
+  <span class="m eq">Δv = u ln\frac{m_0}{m_f}</span>
+  <small><br><m>m_0</m>: mass at the start. <m>m_f</m>: mass at the end. <m>u</m>: <b>exhaust speed</b>, the speed of the gas seen from the rocket. <m>Δv</m>: gain in speed, with no gravity and no drag.</small></div>
+ <p class="physu4p">Divide step 3 by <m>dt</m>: <m>m\frac{dv}{dt} = u\frac{|dm|}{dt}</m>. The right side acts like a force, the <b>thrust</b>. With outside forces too:</p>
+ <div class="board"><h4>Thrust</h4>
+  <span class="m eq">m a = u R + F_{\t{ext}}</span>
+  <small><br><m>R = |dm/dt|</m>: burn rate in kg/s. <m>uR</m> is in newtons. Straight up, with no drag, <m>F_{\t{ext}} = −mg</m>, and after burning for time <m>t</m>: <m>Δv = u ln(m_0/m_f) − gt</m> (with <m>g</m> taken as constant).</small></div>
+</section>
+
+<!-- 13 -->
+<section class="pg" data-ep="2" data-t="02 How we know: the bags">
+ <h2 class="sec">How we know: count the bags</h2>
+ <p class="physu4p">Model: wagon and rider 60 kg, plus 40 kg of sand. Each bag leaves at 5.0 m/s relative to the wagon. No friction.</p>
+ <p class="physu4p">One throw of mass <m>b</m> from total mass <m>m</m> adds <m>\frac{b × 5.0}{m}</m> m/s (momentum conservation). Add the throws.</p>
+ <table class="tbl"><tr><th>how you throw</th><th>sum</th><th>final speed (m/s)</th></tr>
+  <tr><td>1 × 40 kg</td><td><m>200/100</m></td><td>2.00</td></tr>
+  <tr><td>2 × 20 kg</td><td><m>100/100 + 100/80</m></td><td>2.25</td></tr>
+  <tr><td>4 × 10 kg</td><td><m>50/100 + … + 50/70</m></td><td>2.39</td></tr>
+  <tr><td>40 × 1 kg</td><td><m>5/100 + … + 5/61</m></td><td>2.54</td></tr>
+  <tr><td>smooth stream</td><td><m>5.0 ln(100/60)</m></td><td>2.55</td></tr></table>
+ <svg class="fig" viewBox="0 0 360 200" id="bags"></svg>
+ <div class="cap">Smaller bags, thrown more often, climb toward the rocket equation's 2.55 m/s.</div>
+ <div class="cm"><div class="say j" data-mood="wow"><div>The sum of tiny throws <b>is</b> the integral of <m>1/m</m>!</div></div>
+  <div class="say d" data-mood="happy"><div>A rocket throws billions of very small bags: molecules.</div></div></div>
+</section>
+
+<!-- 14 -->
+<section class="pg" data-ep="2" data-t="02 Worked examples">
+ <div class="ex"><h4><span>Example 5</span>A space probe of 1200 kg burns 400 kg of fuel. <m>u = 3000</m> m/s (made-up). Find <m>Δv</m>.</h4><div class="sol"><b>Solution</b>
+  <m>m_f = 1200 − 400 = 800</m> kg<span class="why">What is left, not what was burned.</span>
+  <m>Δv = 3000 ln\frac{1200}{800} = 3000 × 0.405</m><span class="why">Rocket equation.</span>
+  <div class="ans">1.22 × 10³ m/s</div></div></div>
+ <div class="ex"><h4><span>Example 6</span>A small rocket has mass 500 kg, burns 4.0 kg/s, <m>u = 2500</m> m/s (made-up). Acceleration at lift-off?</h4><div class="sol"><b>Solution</b>
+  <svg class="fig" viewBox="0 0 360 170" id="fbd"></svg>
+  thrust <m>= uR = 2500 × 4.0 = 10 000</m> N<br>
+  weight <m>= 500 × 9.8 = 4900</m> N<br>
+  <m>a = \frac{10 000 − 4900}{500} = 10.2</m><span class="why">Thrust up, weight down.</span>
+  <div class="ans">10 m/s² upward</div></div></div>
+ <div class="ex"><h4><span>Example 7</span>The same rocket burns 300 kg going straight up. No drag, <m>g</m> constant. Speed at burn-out?</h4><div class="sol"><b>Solution</b>
+  <m>t = \frac{300}{4.0} = 75</m> s<span class="why">Burn time.</span>
+  <m>u ln\frac{500}{200} = 2500 × 0.916 = 2291</m> m/s
+  <m>gt = 9.8 × 75 = 735</m> m/s<span class="why">Gravity takes this back.</span>
+  <div class="ans">about 1.6 × 10³ m/s</div></div></div>
+</section>
+
+<!-- 15 -->
+<section class="pg" data-ep="2" data-t="02 Gaining mass">
+ <h2 class="sec">Collecting mass</h2>
+ <p class="physu4p">Mass can also come <b>in</b>. Keep the same method: choose a system whose mass does not change (the old part and the new part), then use <m>ΣF_{\t{ext}} = \frac{dP}{dt}</m>.</p>
+ <div class="ex"><h4><span>Example 8</span>Sand drops onto a belt at 20 kg/s. The belt moves at a steady 1.5 m/s. What extra force must the motor give?</h4><div class="sol"><b>Solution</b>
+  <svg class="fig" viewBox="0 0 360 150" id="belt"></svg>
+  In time <m>dt</m>, mass <m>20 dt</m> goes from 0 to 1.5 m/s.<span class="why">It lands with no sideways speed.</span>
+  <m>F = \frac{dP}{dt} = 20 × 1.5 = 30</m> N
+  <div class="ans">30 N</div></div></div>
+ <div class="ex"><h4><span>Example 9</span>A 200 kg open cart rolls at 3.0 m/s with no friction. 50 kg of rain falls straight down into it. New speed?</h4><div class="sol"><b>Solution</b>
+  <m>200 × 3.0 = (200 + 50)v</m><span class="why">No level outside force on cart plus rain.</span>
+  <div class="ans">2.4 m/s</div></div></div>
+ <div class="side"><b>Energy</b><span>On the belt, the motor gives <m>Fv = 45</m> W but the sand gains only <m>\frac{1}{2} × 20 × 1.5^2 = 22.5</m> W of kinetic energy. The rest becomes heat while the sand slides (<a href="physu3.html">U3</a>).</span></div>
+</section>
+
+<!-- 16 -->
+<section class="pg" data-ep="2" data-t="02 Practice">
+ <div class="prob"><div class="goalmini">You can handle changing mass.</div><h4>Problem set 2</h4>
+  <div class="parts">
+   <div class="part">(1) <m>u = 2000</m> m/s and <m>m_0 = 3 m_f</m>. <m>Δv</m>? <button class="reveal" data-a="#2000 ln 3 = 2.2 × 10^3# m/s.">Answer</button></div>
+   <div class="part">(2) <m>u = 3000</m> m/s, burn rate 5.0 kg/s. Thrust? <button class="reveal" data-a="#3000 × 5.0 = 15 000# N.">Answer</button></div>
+   <div class="part">(3) What mass ratio <m>m_0/m_f</m> gives <m>Δv = u</m>? <button class="reveal" data-a="#ln(m_0/m_f) = 1#, so the ratio is #e ≈ 2.72#.">Answer</button></div>
+   <div class="part">(4) Gravel falls onto a belt at 5.0 kg/s; the belt moves at 2.0 m/s. Extra force? <button class="reveal" data-a="#5.0 × 2.0 = 10# N.">Answer</button></div>
+   <div class="part">(5) A 0.50 kg toy rocket throws out water at 0.80 kg/s at 12 m/s (made-up). Can it lift off? <button class="reveal" data-a="Thrust #12 × 0.80 = 9.6# N. Weight #0.50 × 9.8 = 4.9# N. Yes.">Answer</button></div>
+  </div></div>
+ <div class="prob"><h4>Quick choice</h4>
+  <p class="physu4p">A cart rolls without friction. Sand leaks straight down from a hole in it. The cart's speed…</p>
+  <div class="mc">
+   <button data-w="Lighter does not mean faster without a push. Each grain leaves still moving at 3 m/s and takes its momentum: 100 kg × 3 = 90 kg × 3 + 10 kg × 3. Rule: thrust needs speed relative to the cart.">increases</button>
+   <button data-r="The sand leaves with the cart's own level speed, so #u = 0# along the track: no thrust.">stays the same</button>
+   <button data-w="Nothing pulls back on the cart. Losing 10 kg that keeps 3 m/s leaves 270 kg·m/s for 90 kg: still 3 m/s. Rule: use total momentum.">decreases</button>
+  </div></div>
+</section>
+
+<!-- 17 -->
+<section class="pg" data-ep="2" data-t="02 Mistakes and further">
+ <div class="cm"><span class="nar">Jun's homework, the probe of Example 5</span>
+  <div class="say j" data-mood="proud"><div>“400 kg at 3000 m/s out of 1200 kg: <m>Δv = \frac{400 × 3000}{1200} = 1000</m> m/s.”</div></div>
+  <div class="say d shout" data-mood="wow"><div><span class="sfx s">All at once?!</span> That is one giant bag. The engine burns little by little.</div></div>
+  <div class="say j" data-mood="think"><div>So the later fuel pushes a lighter probe: 1216 m/s.</div></div></div>
+ <div class="warn"><h4>Common mistake</h4>
+  <p class="no"><m>Δv = u\frac{\t{fuel}}{m_0}</m></p>
+  <p class="yes"><m>Δv = u ln\frac{m_0}{m_f}</m>, with <m>m_f</m> the mass <b>left</b>.</p></div>
+ <div class="further"><div class="tag">Think further: staging</div><p class="physu4p">A 1000 kg rocket has 900 kg of fuel and <m>u = 3000</m> m/s. One stage gives <m>3000 ln 10 = 6.9 × 10^3</m> m/s. Now split it: stage 1 burns 720 kg, then drops an 80 kg empty tank. Stage 2 burns 180 kg and ends at 20 kg. Total <m>Δv</m>?</p>
+  <svg class="fig" viewBox="0 0 360 150" id="stage"></svg>
+  <div class="part"><button class="reveal" data-a="#3000 ln\frac{1000}{280} + 3000 ln\frac{200}{20} = 3819 + 6908#, about #1.07 × 10^4# m/s. Dropping dead weight pays.">Show idea</button></div></div>
+</section>
+
+<!-- 18 -->
+<section class="pg" data-t="Together">
+ <div class="together"><div class="tag">Together</div>
+  <p class="physu4p">Story: a 120 kg astronaut (with suit and gas) is at rest. A hand jet sprays 6.0 kg of gas at <m>u = 60</m> m/s, little by little. Tap a tile, then its box.</p>
+  <p class="physu4p">Step 1. Mass left: <m>m_f =</m> <span class="blank" data-k="114 kg"></span></p>
+  <p class="physu4p">Step 2. <m>ln(m_0/m_f) =</m> <span class="blank" data-k="0.0513"></span></p>
+  <p class="physu4p">Step 3. <m>Δv =</m> <span class="blank" data-k="3.08 m/s"></span></p>
+  <p class="physu4p">Step 4. If all the gas left at once: <span class="blank" data-k="3.00 m/s"></span></p>
+  <p class="physu4p">Step 5. Velocity of the centre of mass of astronaut plus gas: <span class="blank" data-k="zero"></span></p>
+  <div class="picks"><button>3.00 m/s</button><button>zero</button><button>114 kg</button><button>3.08 m/s</button><button>0.0513</button></div>
+  <p class="done">Done! With little fuel, the two ways almost agree. With lots of fuel they do not.</p></div>
+ <svg class="fig" viewBox="0 0 360 170" id="astro"></svg>
+ <div class="cap">Astronaut to the right, gas to the left. The star, their centre of mass, stays put.</div>
+ <div class="cm"><div class="say j" data-mood="happy"><div>Two ideas in one picture: the rocket moves, the centre of mass does not.</div></div></div>
+</section>
+
+<!-- 19 -->
+<section class="pg explore" data-t="Explore: wobbling worlds">
+ <div class="strip"><div class="n">✦</div><div><small>Explore &amp; connect</small><h1>Wobbling worlds</h1></div></div>
+ <div class="cm"><span class="nar">A clear night by the sea</span>
+  <p class="physu4p">The Moon does not circle the centre of the Earth. Both circle their shared centre of mass, once in about 27.3 days.</p>
+  <svg class="fig" viewBox="0 0 360 200" id="moon"></svg>
+  <div class="cap">Sizes and distance not to scale.</div>
+  <p class="physu4p">Moon mass = Earth mass ÷ 81.3. Distance between centres: 384 400 km (average). From Earth's centre: <m>x = \frac{384 400 × 1}{81.3 + 1} = 4670</m> km. Earth's radius is 6370 km, so the point is <b>inside</b> the Earth.</p>
+ </div>
+ <div class="think"><div class="tag">Try it</div>
+  <div class="q"><b>1</b><div>The Sun is 1047 times as massive as Jupiter. Their centres are <m>7.79 × 10^8</m> km apart. The Sun's radius is <m>6.96 × 10^5</m> km. Is the centre of mass inside the Sun? <button class="reveal" data-a="#x = \frac{7.79 × 10^8}{1048} = 7.43 × 10^5# km. Just outside the surface.">Answer</button></div></div>
+ </div>
+ <div class="side tip"><b>Planets</b><span>Astronomers find some planets around other stars from this wobble of the star.</span></div>
+ <div class="side"><b>Shore link</b><span>The Moon is the main cause of the tides on the BC coast. You will meet gravity and orbits later in this course.</span></div>
+</section>
+
+<!-- 20 -->
+<section class="pg tool" data-t="Tech tool: the jumper">
+ <div class="strip"><div class="n">⚙</div><div><small>Tech tool 1</small><h1>Bend over the bar</h1></div></div>
+ <div class="cm"><svg class="fig" viewBox="0 0 360 230" id="jsim"></svg>
+  <label>Bend of the body: <b id="physu4ob"></b><input type="range" id="physu4b" min="0" max="200" step="5" value="90"></label>
+  <label>Vertical take-off speed: <b id="physu4ov"></b><input type="range" id="physu4v" min="3" max="5" step="0.1" value="4.2"></label>
+  <div class="read"><div>Centre of mass peak<b id="physu4rc"></b></div><div>Drop below the back<b id="physu4rd"></b></div><div>Top of the back<b id="physu4rt"></b></div></div></div>
+ <div class="think"><div class="tag">Try these</div>
+  <div class="q"><b>1</b><div>Speed 4.2. Bend 0°, then 180°. What changes? <button class="reveal" data-a="The centre of mass peak stays 2.00 m. The back goes from 2.00 m to 2.21 m.">Answer</button></div></div>
+  <div class="q"><b>2</b><div>Can bending raise the centre of mass peak? <button class="reveal" data-a="No. Only the take-off (speed and starting height) sets it.">Answer</button></div></div></div>
+ <div class="side"><b>Model</b><span>An even wire 1.8 m long bent into a circle arc; the centre of mass starts 1.10 m high. Thickness is ignored.</span></div>
+</section>
+
+<!-- 21 -->
+<section class="pg tool" data-t="Tech tool: the rocket">
+ <div class="strip"><div class="n">⚙</div><div><small>Tech tool 2</small><h1>Build a rocket</h1></div></div>
+ <div class="cm"><svg class="fig" viewBox="0 0 360 220" id="rsim"></svg>
+  <label>Exhaust speed u: <b id="physu4ou"></b><input type="range" id="physu4u" min="1000" max="4500" step="100" value="2500"></label>
+  <label>Fuel in a 1000 kg rocket: <b id="physu4of"></b><input type="range" id="physu4f" min="50" max="900" step="10" value="600"></label>
+  <label>Burn time: <b id="physu4ot"></b><input type="range" id="physu4t" min="20" max="200" step="5" value="100"></label>
+  <div class="read"><div>m₀ / m<sub>f</sub><b id="physu4rm"></b></div><div>Thrust<b id="physu4rT"></b></div><div>Δv in space<b id="physu4rs"></b></div><div>Δv straight up<b id="physu4rg"></b></div></div></div>
+ <div class="think"><div class="tag">Try these</div>
+  <div class="q"><b>1</b><div>Double <m>u</m>. What happens to the space <m>Δv</m>? <button class="reveal" data-a="It doubles exactly: #Δv# is proportional to #u#.">Answer</button></div></div>
+  <div class="q"><b>2</b><div><m>u = 2500</m>, 600 kg of fuel. Burn 60 s, then 150 s. Which is faster going up? <button class="reveal" data-a="60 s: 1703 m/s against 821 m/s. A slow burn loses more to gravity.">Answer</button></div></div></div>
+ <div class="side"><b>Model</b><span>No drag, <m>g = 9.8</m> m/s² constant, steady burn. Real rockets must also beat air drag.</span></div>
+</section>
+
+<!-- 22 -->
+<section class="pg review" data-t="Review: summary">
+ <div class="strip"><div class="n">✔</div><div><small>Chapter review</small><h1>The whole chapter</h1></div></div>
+ <div class="board"><h4>Two big ideas</h4>
+  <m>r_{\t{cm}} = \frac{1}{M} Σ m_{i}r_{i}</m> &nbsp;or&nbsp; <m>\frac{1}{M}∫r dm</m><br>
+  <m>ΣF_{\t{ext}} = M a_{\t{cm}}</m></div>
+ <svg class="fig" viewBox="0 0 360 150" id="flow"></svg>
+ <div class="sum"><h4>Rockets (no drag)</h4><p class="physu4p"><span class="hl">thrust <m>= uR</m></span><br><span class="hl"><m>Δv = u ln\frac{m_0}{m_f}</m></span> in space; subtract <m>gt</m> going straight up.</p></div>
+ <div class="sum"><h4>Shapes to remember</h4><table class="tbl"><tr><th>shape</th><th>centre of mass</th></tr>
+  <tr><td>even rod</td><td><m>L/2</m></td></tr><tr><td>rod with <m>λ = cx</m></td><td><m>2L/3</m></td></tr><tr><td>half-circle wire</td><td><m>2R/π</m> above the diameter</td></tr></table></div>
+</section>
+
+<!-- 23 -->
+<section class="pg review" data-t="Review: Basic 1–5">
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>1 &nbsp;3.0 kg at 0 m and 1.0 kg at 8.0 m. <m>x_{\t{cm}}</m>?</h4>
+  <div class="mc">
+   <button data-w="That is the plain average #(0 + 8) ÷ 2 = 4#. Sides: #3 × 4 = 12# against #1 × 4 = 4#, not balanced. Rule: weight each position by its mass.">4.0 m</button>
+   <button data-r="#\frac{3.0 × 0 + 1.0 × 8.0}{4.0} = 2.0# m.">2.0 m</button>
+   <button data-w="You leaned to the light end. At 6 m: #3 × 6 = 18# against #1 × 2 = 2#. Rule: the centre of mass is nearer the heavier part.">6.0 m</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>2 &nbsp;5.0 kg moving at +2.0 m/s, 3.0 kg at −2.0 m/s. Find <m>v_{\t{cm}}</m>.</h4>
+  <div class="part"><button class="reveal" data-a="#\frac{5.0 × 2.0 − 3.0 × 2.0}{8.0} = 0.50# m/s.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>3 &nbsp;A toy at rest on smooth ice bursts into pieces. Its centre of mass…</h4>
+  <div class="mc">
+   <button data-w="Big pieces go slowly, small ones fast: 2 kg × 1 m/s cancels 1 kg × 2 m/s. Total momentum stays 0. Rule: inside forces cannot move the centre of mass.">follows the biggest piece</button>
+   <button data-r="No outside level force, and it started at rest.">stays where it was</button>
+   <button data-w="Energy goes up, but momentum does not: #+5 − 5 = 0#. Rule: energy has no direction; momentum does.">moves, because energy was released</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>4 &nbsp;In space, a 200 kg craft burns 1.5 kg/s with <m>u = 2000</m> m/s. Thrust and starting acceleration?</h4>
+  <div class="part"><button class="reveal" data-a="#uR = 2000 × 1.5 = 3000# N. #a = \frac{3000}{200} = 15# m/s².">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>5 &nbsp;<m>u = 3000</m> m/s and half the mass is burned (in space). <m>Δv</m>?</h4>
+  <div class="mc">
+   <button data-w="You took half of u: the all-at-once answer #3000 × ½ = 1500#. Burning slowly gives more. Rule: Δv = u ln(m0/mf).">1.5 × 10³ m/s</button>
+   <button data-w="Half burned does not give Δv = u. That needs ratio #e = 2.72#, but here it is 2, and #ln 2 = 0.69#. Rule: take the ln of the mass ratio.">3.0 × 10³ m/s</button>
+   <button data-r="#3000 ln 2 = 2.1 × 10^3# m/s.">2.1 × 10³ m/s</button>
+  </div></div>
+</section>
+
+<!-- 24 -->
+<section class="pg review" data-t="Review: Standard 6–10">
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>6 &nbsp;A 2.0 m rod has <m>λ = 3.0x^2</m> kg/m. Mass and <m>x_{\t{cm}}</m>?</h4>
+  <div class="part"><button class="reveal" data-a="#M = x^3# from 0 to 2 = 8.0 kg. #∫3x^3 dx = 12#. #x_{\t{cm}} = \frac{12}{8.0} = 1.5# m.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>7 &nbsp;A wire half circle, <m>R = 0.50</m> m. Its centre of mass is how far above the diameter?</h4>
+  <div class="mc">
+   <button data-w="#R/2 = 0.25# treats height as evenly spread. More wire lies near the top: #sin θ# averages 0.64, not 0.50. Rule: integrate y over the wire's mass.">0.25 m</button>
+   <button data-r="#\frac{2R}{π} = \frac{1.00}{π} = 0.32# m.">0.32 m</button>
+   <button data-w="#4R/(3π) = 0.21# is for a filled half disc. A wire has no mass inside, so its point is higher: 0.32. Rule: match the formula to where the mass is.">0.21 m</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>8 &nbsp;A 65 kg person walks 4.0 m along a 130 kg raft at rest (no water force). How far does the raft move?</h4>
+  <div class="part"><button class="reveal" data-a="#65(4.0 − d) = 130d#, so #d = \frac{260}{195} = 1.3# m, opposite to the walk.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>9 &nbsp;A 100 kg cart at 4.0 m/s catches 25 kg of snow falling straight down. New speed?</h4>
+  <div class="mc">
+   <button data-r="#100 × 4.0 = 125v#, so #v = 3.2# m/s.">3.2 m/s</button>
+   <button data-w="Then momentum grows from 400 to #125 × 4 = 500# with no level force. Rule: momentum stays, so more mass means less speed.">4.0 m/s</button>
+   <button data-w="You flipped the ratio: #4 × 125 ÷ 100 = 5#. Snow cannot speed the cart up. Rule: m1 v1 = m2 v2 with m2 the total mass.">5.0 m/s</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>10 &nbsp;An 800 kg rocket has <m>u = 2000</m> m/s. What burn rate just holds its weight at the start?</h4>
+  <div class="part"><button class="reveal" data-a="#uR = mg#, #R = \frac{800 × 9.8}{2000} = 3.9# kg/s. It must burn faster to rise.">Show solution</button></div></div>
+</section>
+
+<!-- 25 -->
+<section class="pg review boss" data-t="Review: boss battle 11–14">
+ <div class="strip"><div class="n">☠</div><div><small>Problems 11–14</small><h1>Boss battle!</h1></div></div>
+ <div class="hp">BOSS HP <i></i></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>11 &nbsp;To get <m>Δv = 2u</m> in space, <m>m_0/m_f</m> must be…</h4>
+  <div class="mc">
+   <button data-w="You doubled the ratio for Δv = u: #2 × 2.72 = 5.44#. But #ln 5.44 = 1.69#, not 2. Rule: doubling Δv squares the ratio.">5.4</button>
+   <button data-w="Ratio 4 gives #ln 4 = 1.39#, so Δv = 1.39u only. Rule: solve ln(ratio) = Δv / u.">4.0</button>
+   <button data-r="#ln(m_0/m_f) = 2#, so #m_0/m_f = e^2 = 7.4#.">7.4</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>12 &nbsp;A shell 45 m up moves level at 20 m/s. It splits into two equal halves. One stops dead; the other flies on level. No drag. How far past the burst point does the second land?</h4>
+  <div class="part"><button class="reveal" data-a="Momentum: #2m × 20 = m × 40#. Fall time #\sqrt{90/9.8} = 3.03# s. Distance #40 × 3.03 = 121# m. The centre of mass lands halfway, at 61 m, just where an unbroken shell would.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>13 &nbsp;Straight up, no drag: <m>u = 2500</m> m/s, <m>m_0/m_f = 4.0</m>, burn 100 s. Speed at burn-out?</h4>
+  <div class="mc">
+   <button data-w="That is the space value #2500 ln 4 = 3466#. For 100 s gravity removed #980# m/s. Rule: going up, subtract g t.">3.5 × 10³ m/s</button>
+   <button data-r="#3466 − 980 = 2486# m/s.">2.5 × 10³ m/s</button>
+   <button data-w="You added gravity: #3466 + 980 = 4446#. Gravity points down, against the climb. Rule: the sign of an outside force matters.">4.4 × 10³ m/s</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Boss</span>14 &nbsp;A probe has a mass of 500 kg empty and needs <m>Δv = 2000</m> m/s in space, with <m>u = 3000</m> m/s. How much fuel?</h4>
+  <div class="part"><button class="reveal" data-a="#\frac{m_0}{500} = e^{2000/3000} = 1.948#, so #m_0 = 974# kg. Fuel #= 974 − 500 = 4.7 × 10^2# kg.">Show solution</button></div></div>
+ <div class="cm clear"><span class="sfx">Chapter clear!</span>
+  <div class="say j" data-mood="proud"><div>Bend the body, throw the fuel: momentum keeps the books.</div></div></div>
+</section>
+
+<!-- 26 -->
+<section class="pg" data-t="Milestone check">
+ <h2 class="sec">Milestone check</h2>
+ <div class="cm"><svg class="fig" viewBox="0 0 360 130" id="mile"></svg>
+  <div class="say d" data-mood="point"><div>Milestone 3 is first-year mechanics. Can you do these without looking back?</div></div></div>
+ <div class="prob"><h4>I can find a centre of mass by integration.</h4>
+  <div class="part">A 3.0 m rod has <m>λ = 4.0x</m> kg/m. <m>x_{\t{cm}}</m>? <button class="reveal" data-a="#\frac{2L}{3} = 2.0# m. (#M = 18# kg, #∫4x^2 dx = 36#.)">Check</button></div>
+  <a class="physu4go" href="#p6">Not yet? Page 6 ›</a></div>
+ <div class="prob"><h4>I can use outside forces on a whole system.</h4>
+  <div class="part">Blocks of 2.0 kg and 6.0 kg, joined by a spring, on smooth ice. A 16 N outside push acts on one. <m>a_{\t{cm}}</m>? <button class="reveal" data-a="#\frac{16}{8.0} = 2.0# m/s², however the spring bounces.">Check</button></div>
+  <a class="physu4go" href="#p5">Not yet? Page 5 ›</a></div>
+ <div class="prob"><h4>I can derive and use the rocket equation.</h4>
+  <div class="part"><m>m_0 = 900</m> kg, <m>m_f = 300</m> kg, <m>u = 2000</m> m/s, space. <m>Δv</m>? <button class="reveal" data-a="#2000 ln 3 = 2.2 × 10^3# m/s.">Check</button></div>
+  <a class="physu4go" href="#p12">Not yet? Page 12 ›</a></div>
+ <div class="cm"><div class="say j" data-mood="wow"><div>Next: bodies that spin. I bet the centre of mass comes back.</div></div>
+  <div class="say d" data-mood="happy"><div>It does. A thrown wrench spins <b>around</b> it.</div></div></div>
+ <a class="physu4go" href="physu5.html">Next chapter: U5 Rotation ›</a>
+</section>
+</div>
+
+<nav id="bar"><button id="prev">‹</button><button id="cbtn">Contents</button><span id="pno"></span><button class="nx" id="next">Next ›</button></nav>
+<div id="toc"><div><h3>Contents</h3><div id="tocl"></div></div></div>
+<script src="book.js"></script>
+<script src="toon.js"></script>
+<script>
+toonFeedback.right=['j','happy'];
+/* keep a question's words and maths in one line of text */
+document.querySelectorAll('.parts .part').forEach(p=>{const b=p.querySelector('.reveal'),t=document.createElement('span');while(p.firstChild!==b)t.append(p.firstChild);p.prepend(t)});
+
+const physu4_K='#1d2433',physu4_B='#2f7de1',physu4_R='#d23c4a',physu4_G='#0e7c75',physu4_V='#7a5cd6',physu4_D='#5b6576';
+const physu4_r=(x,y,w,h,f,o='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}" ${o}/>`;
+const physu4_o=`stroke="${physu4_K}" stroke-width="2"`;
+const physu4_t=(x,y,t,c=physu4_K,a='middle',s=12)=>label(x,y,t,{c,a,s});
+const physu4_dot=(x,y,c,r=5)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" ${physu4_o}/>`;
+const physu4_star=(x,y,r=10)=>{let d='';for(let k=0;k<10;k++){const a=-Math.PI/2+k*Math.PI/5,q=k%2?r*.45:r;d+=(k?'L':'M')+(x+q*Math.cos(a)).toFixed(1)+' '+(y+q*Math.sin(a)).toFixed(1)}return `<path d="${d}Z" fill="#ffc93c" stroke="${physu4_K}" stroke-width="1.5"/>`};
+const physu4_path=(n,f)=>{let d='';for(let k=0;k<=n;k++){const [x,y]=f(k/n);d+=(k?'L':'M')+x.toFixed(1)+' '+y.toFixed(1)}return d};
+const physu4_cm=(s)=>s+'<tspan dy="3" font-size="9">cm</tspan><tspan dy="-3">&#8203;</tspan>';
+/* bent jumper: arc of length len px, bend th (rad), top of the back at (x,top) */
+const physu4_body=(x,top,len,th,c=physu4_V)=>{const R=th?len/th:0;
+ const at=s=>th?[x+R*Math.sin((s-.5)*th),top+R*(1-Math.cos((s-.5)*th))]:[x+(s-.5)*len,top];
+ const h=at(0),f=at(1);
+ return stroke(physu4_path(40,at),c,9)+`<circle cx="${h[0]}" cy="${h[1]}" r="9" fill="#ffd9b8" ${physu4_o}/>`+physu4_r(f[0]-5,f[1]-5,10,10,physu4_K,'rx="3"')};
+/* height of the centre of mass below the top of the arc, same units as len */
+const physu4_drop=(len,th)=>th?len/th*(1-Math.sin(th/2)/(th/2)):0;
+/* bar with two posts */
+const physu4_bar=(y,x1,x2,floor)=>stroke(`M${x1} ${floor}V${y-8}M${x2} ${floor}V${y-8}`,physu4_D,4)+stroke(`M${x1} ${y}H${x2}`,physu4_R,4);
+
+/* cover */
+S('cover',`${physu4_r(0,0,360,190,'#eaf6ff','rx="12"')}${physu4_r(0,166,360,24,'#8fd0a0')}
+${physu4_bar(104,100,262,166)}${physu4_body(181,82,150,Math.PI)}${physu4_star(181,82+physu4_drop(150,Math.PI),12)}
+${toonAt('j','wow',6,96,1)}${toonAt('d','point',276,96,1)}
+<text x="180" y="30" text-anchor="middle" font-family="Bangers,Impact,sans-serif" font-size="25" fill="${physu4_K}">OVER THE BAR, UNDER THE BAR!</text>`);
+
+/* track scene */
+S('track',`${physu4_r(0,0,360,170,'#eaf6ff','rx="10"')}${physu4_r(0,140,360,30,'#d98a6c')}${physu4_r(200,112,150,30,'#7fb4ee',`rx="8" ${physu4_o}`)}
+${physu4_bar(78,122,194,140)}${stroke(physu4_path(30,s=>[20+s*240,132-(4*s*(1-s*.8))*92]),physu4_D,2,'stroke-dasharray="5 5"')}${physu4_body(158,56,100,2.6)}
+${physu4_t(52,22,'run, turn, arch')}${physu4_t(275,132,'soft mat')}${physu4_t(280,60,'bar',physu4_R)}${arrow(266,62,200,76,physu4_R,2)}`);
+
+/* seesaw: 1 m = 70 px, from x = 40 */
+S('saw',`${bg(120)}${stroke('M40 56H320',physu4_K,6)}${physu4_dot(40,44,'#bfe0ff',11)}${physu4_dot(320,36,'#ff8a70',19)}
+${[0,1,2,3,4].map(m=>physu4_t(40+70*m,84,m+' m',physu4_D)).join('')}${physu4_t(52,22,'1.0 kg')}${physu4_t(314,12,'3.0 kg')}${physu4_t(180,106,'Where does it balance?',physu4_R)}`);
+
+/* three balls: 1 m = 55 px */
+{const X=x=>70+55*x,Y=y=>170-55*y;
+S('three',bg(200)+stroke(`M${X(0)} ${Y(0)}H345M${X(0)} ${Y(0)}V14`,'#9aa3b2',1.5)+[1,2,3,4].map(v=>stroke(`M${X(v)} ${Y(0)-4}v8`,physu4_D,1.5)+physu4_t(X(v),188,v,physu4_D)).join('')+[1,2].map(v=>stroke(`M${X(0)-4} ${Y(v)}h8`,physu4_D,1.5)+physu4_t(X(0)-24,Y(v)+4,v,physu4_D)).join('')
++physu4_t(330,160,'x (m)',physu4_D)+physu4_t(94,18,'y (m)',physu4_D)
++stroke(`M${X(1.2)} ${Y(0)}V${Y(1)}H${X(0)}`,physu4_D,1.2,'stroke-dasharray="4 4"')
++physu4_dot(X(0),Y(0),'#bfe0ff',10)+physu4_dot(X(4),Y(0),'#8fd0a0',12)+physu4_dot(X(0),Y(2),'#ff8a70',15)+physu4_star(X(1.2),Y(1),11)
++physu4_t(X(0)-14,Y(0)+18,'2.0 kg',physu4_K,'end')+physu4_t(X(4),Y(0)-18,'3.0 kg')+physu4_t(X(0)+22,Y(2)+4,'5.0 kg',physu4_K,'start')+physu4_t(X(1.2)+16,Y(1)+2,'(1.2, 1.0)',physu4_K,'start'))}
+
+/* firework: centre of mass stays on the parabola */
+{const f=s=>[20+320*s,160-4*s*(1-s)*120];
+const [bx,by]=f(.4),[cx,cy]=f(.7);
+S('shell',bg(180,'#1d2433')+stroke(physu4_path(30,s=>f(s*.4)),'#ffc93c',3)+stroke(physu4_path(30,s=>f(.4+s*.6)),'#ffc93c',2,'stroke-dasharray="6 6"')
++[[-34,-24],[34,24]].map(([dx,dy])=>stroke(`M${bx} ${by}L${cx+dx} ${cy+dy}`,'#ff8a70',1.5,'stroke-dasharray="3 4"')+physu4_dot(cx+dx,cy+dy,'#ff8a70',7)).join('')
++physu4_star(bx,by,13)+physu4_star(cx,cy,9)+physu4_t(bx,by-20,'burst','#fff')+physu4_t(cx+46,cy-20,'centre of mass','#ffc93c')+physu4_t(cx-40,cy+40,'pieces','#ff8a70'))}
+
+/* plumb line: an L-shaped card hung twice; its centre of mass is at the crossing */
+{/* L card: rectangles 30x100 and 60x30 (area weights) */
+const pts=[[0,0],[30,0],[30,70],[90,70],[90,100],[0,100]],c=[(3000*15+1800*60)/4800,(3000*50+1800*85)/4800];
+const card=(ox,p,name)=>{const a=Math.atan2(c[0]-p[0],c[1]-p[1]),R=(q)=>{const dx=q[0]-p[0],dy=q[1]-p[1];return [ox+dx*Math.cos(a)-dy*Math.sin(a),28+dx*Math.sin(a)+dy*Math.cos(a)]},cc=R(c);
+ return `<path d="M${pts.map(q=>R(q).map(v=>v.toFixed(1)).join(' ')).join('L')}Z" fill="#ffe9b0" ${physu4_o}/>`+stroke(`M${ox} 28V150`,physu4_R,2,'stroke-dasharray="5 4"')+physu4_dot(ox,28,physu4_K,4)+physu4_star(cc[0],cc[1],8)+physu4_t(ox,164,name,physu4_D)};
+S('plumb',bg(170)+physu4_t(180,100,'then',physu4_D)+card(92,[8,8],'hang 1')+card(268,[82,78],'hang 2'))}
+
+/* rod cut into pieces */
+S('rod',bg(120)+Array.from({length:14},(_,i)=>physu4_r(40+i*20,48,20,26,`rgb(${220-i*12},${235-i*10},255)`,`stroke="${physu4_K}"`)).join('')
++physu4_r(200,48,20,26,'#ffc93c',physu4_o)+arrow(40,92,210,92,physu4_B,2)+physu4_t(120,108,'x',physu4_B)+physu4_t(210,36,'dm = λ dx')+physu4_t(40,36,'light',physu4_D)+physu4_t(318,36,'heavy',physu4_D));
+
+/* half-circle wire: R = 120 px */
+{const cx=180,cy=150,R=120,ycm=cy-2*R/Math.PI,th=2.2,px=cx+R*Math.cos(th),py=cy-R*Math.sin(th);
+S('arc',bg(180)+stroke(`M${cx-R-14} ${cy}H${cx+R+14}`,'#9aa3b2',1.5)+stroke(`M${cx-R} ${cy}A${R} ${R} 0 0 1 ${cx+R} ${cy}`,physu4_V,7)
++stroke(`M${cx} ${cy}L${px} ${py}`,physu4_D,1.5)+physu4_dot(px,py,'#ffc93c',7)+physu4_t(px-10,py-8,'dm','#1d2433','end')+physu4_t(cx-24,cy-8,'θ')+physu4_t((cx+px)/2+10,(cy+py)/2-4,'R')
++physu4_star(cx+40,ycm,10)+stroke(`M${cx+40} ${ycm}V${cy}`,physu4_R,2,'stroke-dasharray="4 4"')+physu4_t(cx+50,(ycm+cy)/2+4,'0.64 R',physu4_R,'start')+physu4_t(cx+26,ycm+4,'centre of mass',physu4_K,'end',11))}
+
+/* canoe before and after: 1 m = 60 px; canoe 3 m */
+{const boat=(x,y,pos,name)=>`<path d="M${x-16} ${y}H${x+196}L${x+180} ${y+18}H${x}Z" fill="#c98b5a" ${physu4_o}/>`+physu4_dot(x+pos*60,y-22,'#ffd9b8',8)+stroke(`M${x+pos*60} ${y-14}V${y}`,physu4_B,6)+physu4_t(x+212,y+13,name,physu4_D,'middle',11);
+const d=165/90;
+S('canoe',bg(150,'#eaf6ff')+boat(130,42,0,'before')+boat(130-d*60,108,3,'after')+stroke(`M130 14V136`,physu4_R,1.5,'stroke-dasharray="4 4"')
++arrow(130,142,20,142,physu4_R,2.5)+physu4_t(136,146,'canoe: 1.8 m back',physu4_R,'start',11)+physu4_t(226,14,'Jun starts at the left end',physu4_D,'middle',11))}
+
+/* the bar trick: 1 m = 150 px, ground not to scale */
+{const len=1.8*150,th=Math.PI,drop=physu4_drop(len,th),top=45,yc=top+drop,x=180;
+S('bar2',bg(220,'#eaf6ff')+physu4_bar(top+6,40,320,180)+physu4_body(x,top,len,th)+physu4_star(x,yc,11)
++stroke(`M70 ${top}H180M70 ${yc}H${x-12}`,physu4_D,1,'stroke-dasharray="4 4"')+arrow(104,top+8,104,yc,physu4_R,2)+physu4_t(98,yc+4,'0.21 m',physu4_R,'end')
++physu4_t(x,24,'top of back: 2.21 m')+physu4_t(x,yc+28,'centre of mass: 2.00 m')+physu4_t(316,top-6,'bar',physu4_R,'end')+physu4_t(x,208,'heights in the model of Example 4',physu4_D,'middle',11))}
+
+/* disc with a hole */
+S('hole',bg(160,'#fff')+`<circle cx="180" cy="80" r="66" fill="#bfe0ff" ${physu4_o}/><circle cx="213" cy="80" r="33" fill="#fff" ${physu4_o}/>`
++physu4_dot(180,80,physu4_K,3)+physu4_t(213,84,'hole',physu4_D)+physu4_t(162,62,'?',physu4_R,'middle',16)+stroke('M180 14V146',physu4_D,1,'stroke-dasharray="4 4"')+physu4_t(286,84,'radius R',physu4_D,'start'));
+
+/* wagon */
+S('cart',`${physu4_r(0,0,360,160,'#eef7f2','rx="10"')}${stroke('M0 130H360',physu4_K,3)}${physu4_r(170,92,100,20,'#d23c4a',`rx="4" ${physu4_o}`)}${physu4_dot(188,120,'#777',10)}${physu4_dot(252,120,'#777',10)}
+${toonAt('j','cheer',184,30,.85)}${[0,1,2].map(i=>physu4_r(240+i*2,80-i*12,26,12,'#e6c97a',`rx="4" ${physu4_o}`)).join('')}${physu4_r(72,74,28,20,'#e6c97a',`rx="6" ${physu4_o}`)}
+${arrow(66,84,18,90,physu4_R,4)}${physu4_t(62,62,'bag, backward',physu4_R)}${arrow(282,102,344,102,physu4_B,4)}${physu4_t(314,88,'roll',physu4_B)}${toonAt('d','point',288,6,.8)}`);
+
+/* one puff: before and after */
+{const rocket=(x,y)=>`<path d="M${x} ${y-16}H${x+66}Q${x+96} ${y} ${x+66} ${y+16}H${x}Z" fill="#dfe6f2" ${physu4_o}/><path d="M${x} ${y-16}l-12-8v48l12-8z" fill="${physu4_R}" ${physu4_o}/>`;
+S('puff',bg(210,'#eef1fb')+physu4_t(16,20,'before',physu4_D,'start')+rocket(110,48)+physu4_t(150,53,'m')+arrow(212,48,290,48,physu4_B,3)+physu4_t(252,38,'v',physu4_B)
++stroke('M10 96H350','#9aa3b2',1,'stroke-dasharray="4 4"')+physu4_t(16,118,'after',physu4_D,'start')+rocket(150,148)+physu4_t(190,153,'m + dm')+arrow(252,148,340,148,physu4_B,3)+physu4_t(300,138,'v + dv',physu4_B)
++[[92,148,10],[78,140,7],[76,158,8]].map(([x,y,r])=>physu4_dot(x,y,'#cfd6e2',r)).join('')+arrow(84,176,124,176,physu4_R,3)+physu4_t(78,200,'gas: mass −dm, speed v − u',physu4_R,'start'))}
+
+/* bags: final speed against the number of throws */
+{const data=[[1,2.00],[2,2.25],[4,2.39],[40,2.54]],X=i=>70+i*75,Y=v=>165-(v-1.8)*170;
+S('bags',bg(200)+stroke(`M42 ${Y(1.8)}H345M42 ${Y(1.8)}V20`,'#9aa3b2',1.5)+[2.0,2.2,2.4].map(v=>stroke(`M38 ${Y(v)}h8`,physu4_D,1.5)+physu4_t(34,Y(v)+4,v.toFixed(1),physu4_D,'end',11)).join('')
++stroke(`M42 ${Y(2.554)}H345`,physu4_R,2,'stroke-dasharray="6 5"')+physu4_t(150,Y(2.554)-7,'limit 2.55',physu4_R)
++data.map(([n,v],i)=>physu4_r(X(i)-18,Y(v),36,Y(1.8)-Y(v),'#bfe0ff',physu4_o)+physu4_t(X(i),Y(v)+16,v.toFixed(2),physu4_K,'middle',11)+physu4_t(X(i),181,n,physu4_D)).join('')
++physu4_t(180,196,'number of throws',physu4_D,'middle',11)+physu4_t(48,16,'final speed (m/s)',physu4_D,'start',11))}
+
+/* free-body diagram of the rocket */
+S('fbd',bg(170,'#fff')+physu4_dot(180,85,physu4_K,8)+arrow(180,77,180,77-68,physu4_G,4)+arrow(180,93,180,93+68*.49,physu4_R,4)+physu4_t(192,30,'thrust 10 000 N',physu4_G,'start')+physu4_t(192,122,'weight 4900 N',physu4_R,'start')+physu4_t(150,89,'500 kg',physu4_K,'end'));
+
+/* conveyor belt */
+S('belt',bg(150)+`<path d="M90 16h60l-20 30h-20z" fill="#cfd6e2" ${physu4_o}/>`+[50,62,74,86].map((y,i)=>physu4_dot(120+(i%2?4:-4),y,'#e6c97a',3)).join('')
++physu4_r(60,100,250,22,'#5b6576','rx="11"')+physu4_dot(72,111,'#ddd',9)+physu4_dot(298,111,'#ddd',9)+`<path d="M96 100q24-22 48 0z M170 100q20-14 40 0z M230 100q18-12 36 0z" fill="#e6c97a" stroke="${physu4_K}"/>`
++arrow(190,70,260,70,physu4_B,3)+physu4_t(225,60,'1.5 m/s',physu4_B)+physu4_t(156,32,'20 kg/s',physu4_K,'start')+arrow(120,138,190,138,physu4_G,3)+physu4_t(198,142,'motor: 30 N',physu4_G,'start'));
+
+/* two-stage rocket */
+{const col=(x,parts,name)=>{let y=130,ly=999;return parts.map(([kg,c,t])=>{const h=kg*.11;y-=h;ly=Math.min(y+h/2+4,ly-13);return physu4_r(x,y,60,h,c,physu4_o)+physu4_t(x+68,ly,t,physu4_K,'start',11)}).join('')+physu4_t(x+30,146,name)};
+S('stage',bg(150,'#fff')+col(40,[[100,'#9aa3b2','empty 100 kg'],[900,'#ffb26b','fuel 900 kg']],'one stage')+col(200,[[80,'#9aa3b2','tank 80'],[720,'#ffb26b','fuel 720'],[20,'#7a5cd6','end 20'],[180,'#ffe48a','fuel 180']],'two stages'))}
+
+/* astronaut */
+S('astro',bg(170,'#1d2433')+[[30,30],[320,40],[280,140],[40,155],[200,20]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="2" fill="#fff"/>`).join('')
++`<circle cx="240" cy="62" r="18" fill="#fff" ${physu4_o}/>${physu4_r(224,78,32,38,'#fff',`rx="9" ${physu4_o}`)}${physu4_r(230,56,20,12,'#2f7de1','rx="5"')}`
++[[150,96,10],[125,86,8],[105,104,9],[88,92,6]].map(([x,y,r])=>physu4_dot(x,y,'#cfd6e2',r)).join('')+arrow(264,90,326,90,'#8fc7ee',4)+physu4_t(300,116,'3.08 m/s','#8fc7ee')+arrow(80,98,28,98,'#ff8a70',4)+physu4_t(94,132,'gas 6.0 kg','#ff8a70')+physu4_star(196,94,11)+physu4_t(190,152,'centre of mass stays','#ffc93c'));
+
+/* Earth and Moon */
+S('moon',bg(200,'#1d2433')+`<circle cx="100" cy="100" r="64" fill="#3f8ee6" stroke="#fff" stroke-width="2"/><circle cx="310" cy="100" r="18" fill="#cfd6e2" stroke="#fff" stroke-width="2"/>`
++stroke('M100 100H310','#fff',1,'stroke-dasharray="4 4"')+physu4_dot(100,100,'#fff',4)+physu4_star(147,100,10)+physu4_t(100,120,'Earth’s centre','#fff','middle',11)+stroke('M150 90L206 44','#ffc93c',1.5)+physu4_t(210,28,'centre of mass','#ffc93c','start')+physu4_t(210,43,'4670 km out','#ffc93c','start')+physu4_t(310,140,'Moon','#fff'));
+
+/* summary flow */
+{const box=(x,y,w,a,b)=>physu4_r(x,y,w,44,'#fff',`rx="10" ${physu4_o}`)+physu4_t(x+w/2,y+19,a,physu4_K,'middle',13)+physu4_t(x+w/2,y+35,b,physu4_D,'middle',11);
+S('flow',bg(150)+box(96,8,168,'momentum of a system','P = M × velocity of CM')+box(8,96,164,'no outside force','CM keeps its velocity')+box(188,96,164,'throw mass away','rocket: u ln(mass ratio)')+arrow(140,54,92,94,physu4_R)+arrow(220,54,268,94,physu4_G))}
+
+/* milestone path */
+S('mile',bg(130,'#eef7f2')+stroke('M30 100C100 100 90 45 180 62S270 35 330 40',physu4_K,3,'stroke-dasharray="7 6"')
++[[30,100,'U3: energy','start'],[180,62,'U4: systems','middle'],[330,40,'Milestone 3','end']].map(([x,y,n,a],i)=>physu4_dot(x,y,['#27b3a7','#ffc93c','#fff'][i],9)+physu4_t(a==='end'?350:a==='start'?12:x,y+26,n,physu4_K,a)).join('')
++stroke('M330 40V12',physu4_K,2)+`<path d="M330 12h22l-6 7 6 7h-22z" fill="${physu4_R}"/>`+toonAt('j','happy',172,0,.55));
+
+/* tool 1: the jumper. 1 m = 80 px, floor at y = 215 */
+{const $=i=>document.getElementById('physu4'+i);
+const draw=()=>{const deg=+$('b').value,th=deg*Math.PI/180,v=+$('v').value,yc=1.1+v*v/19.6,d=physu4_drop(1.8,th),top=yc+d,Y=m=>215-m*80,x=180;
+ S('jsim',bg(230,'#eaf6ff')+stroke('M10 215H350',physu4_K,3)+[0,1,2].map(m=>stroke(`M14 ${Y(m)}h8`,physu4_D,1.5)+physu4_t(26,Y(m)-3,m+' m',physu4_D,'start',11)).join('')
+ +stroke(`M70 ${Y(yc)}H345`,physu4_G,1.5,'stroke-dasharray="5 5"')+stroke(`M70 ${Y(top)}H345`,physu4_R,2,'stroke-dasharray="3 4"')
+ +physu4_body(x,Y(top),144,th)+physu4_star(x,Y(yc),9)+physu4_t(350,190,'red: top of the back',physu4_R,'end',11)+physu4_t(350,206,'green: centre of mass peak',physu4_G,'end',11));
+ $('ob').textContent=deg+'°';$('ov').textContent=v.toFixed(1)+' m/s';$('rc').textContent=yc.toFixed(2)+' m';$('rd').textContent=d.toFixed(2)+' m';$('rt').textContent=top.toFixed(2)+' m'};
+['b','v'].forEach(i=>$(i).oninput=draw);draw();
+
+/* tool 2: the rocket */
+const rk=()=>{const u=+$('u').value,f=+$('f').value,t=+$('t').value,ratio=1000/(1000-f),T=u*f/t,dv=u*Math.log(ratio),lifts=T>9800,up=dv-9.8*t;
+ const H=220,X=m=>52+m/900*290,Y=w=>180-w/10500*160;
+ S('rsim',bg(H)+stroke(`M52 180H345M52 180V14`,'#9aa3b2',1.5)+[0,300,600,900].map(m=>stroke(`M${X(m)} 176v8`,physu4_D,1.5)+physu4_t(X(m),197,m,physu4_D,'middle',11)).join('')
+ +[0,5000,10000].map(w=>stroke(`M48 ${Y(w)}h8`,physu4_D,1.5)+physu4_t(45,Y(w)+4,w,physu4_D,'end',10)).join('')
+ +stroke(physu4_path(90,s=>[X(900*s),Y(u*Math.log(1000/(1000-900*s)))]),physu4_B,3)+physu4_dot(X(f),Y(dv),'#ffc93c',7)
+ +physu4_t(197,213,'fuel (kg)',physu4_D,'middle',11)+physu4_t(60,18,'Δv in space (m/s)',physu4_B,'start',11));
+ $('ou').textContent=u+' m/s';$('of').textContent=f+' kg';$('ot').textContent=t+' s';
+ $('rm').textContent=ratio.toFixed(2);$('rT').textContent=Math.round(T)+' N';$('rs').textContent=Math.round(dv)+' m/s';
+ $('rg').textContent=lifts?Math.round(up)+' m/s':'no lift-off yet'};
+['u','f','t'].forEach(i=>$(i).oninput=rk);rk()}
+</script>
+</body>
+</html>
