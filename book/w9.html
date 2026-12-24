@@ -1,0 +1,995 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Chapter 9: Rates and best values</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=STIX+Two+Text:ital,wght@0,500;1,500&family=Bangers&display=swap">
+<link rel="stylesheet" href="book.css">
+</head>
+<body>
+<div id="book">
+
+<!-- 1 cover -->
+<section class="pg" data-t="Cover">
+ <div class="cm cover">
+  <span class="six">9</span>
+  <span class="ep">CHAPTER 9</span>
+  <h1>Rates and<br>best values</h1>
+  <p style="color:#1d2433;font-weight:700">Sliding ladders, biggest fields, sharper guesses</p>
+  <svg class="fig" viewBox="0 0 360 200" id="coverArt"></svg>
+ </div>
+ <div class="quote">The bottom of a ladder slides out at 2 m each second. Does the top fall at 2 m each second too?<small>You will answer this on page 7.</small></div>
+ <div class="cast">
+  <div><svg viewBox="0 0 80 80" data-who="j" data-mood="happy"></svg><span><b>Jun</b><br>Grade 12. Good with formulas, nervous about word problems.</span></div>
+  <div><svg viewBox="0 0 80 80" data-who="d" data-mood="proud"></svg><span><b>Professor Delta</b><br>A cat shaped like Δ, the sign for “change”.</span></div>
+ </div>
+ <div class="mapc">
+  <div><b>01</b>Related rates ★<em style="margin-left:auto;color:var(--dim);font-style:normal">p. 3</em></div>
+  <div><b>02</b>Related rates practice ★<em style="margin-left:auto;color:var(--dim);font-style:normal">p. 10</em></div>
+  <div><b>03</b>Optimization: best values<em style="margin-left:auto;color:var(--dim);font-style:normal">p. 17</em></div>
+  <div><b>04</b>Newton's method<em style="margin-left:auto;color:var(--dim);font-style:normal">p. 24</em></div>
+  <div><b style="color:var(--coral)">✦</b>Explore: the soda can<em style="margin-left:auto;color:var(--dim);font-style:normal">p. 29</em></div>
+  <div><b style="color:var(--blue)">⚙</b>Tech tool: Newton steps<em style="margin-left:auto;color:var(--dim);font-style:normal">p. 30</em></div>
+  <div><b style="color:var(--violet)">✔</b>Review, midterm map, boss<em style="margin-left:auto;color:var(--dim);font-style:normal">p. 31</em></div>
+ </div>
+ <div class="hint">Swipe left or tap Next to turn the page →</div>
+</section>
+
+<!-- 2 get ready -->
+<section class="pg" data-t="Get ready">
+ <div class="cm">
+  <span class="nar">Monday, before class</span>
+  <div class="say j" data-mood="confused"><div><b class="who">JUN</b>Word problems! A tank, a ladder, two cars… Where do I even start?</div></div>
+  <div class="say d" data-mood="happy"><div><b class="who">PROF. DELTA</b>With things you already know. Eight quick checks first. Tap to see.</div></div>
+ </div>
+ <div class="ready"><div class="from">Chapter 5 · <a href="../lesson.html#d21">Power rule</a></div>
+  <h4>1 &nbsp;Find <m>\frac{d}{dx} x^3</m>.</h4>
+  <div class="part"><button class="reveal" data-a="#3x^2#: the 3 comes down and the power drops by one.">Show answer</button></div></div>
+ <div class="ready"><div class="from">Chapter 6 · <a href="../lesson.html#d27">Chain rule</a></div>
+  <h4>2 &nbsp;Find <m>\frac{d}{dx} (3x + 1)^2</m>.</h4>
+  <div class="part"><button class="reveal" data-a="#2(3x + 1) · 3 = 6(3x + 1)#: outside slope times inside slope.">Show answer</button></div></div>
+ <div class="ready"><div class="from">Chapter 5 · <a href="../lesson.html#d24">Product rule</a></div>
+  <h4>3 &nbsp;If <m>x</m> and <m>y</m> both depend on <m>t</m>, what is the slope of <m>xy</m> in <m>t</m>?</h4>
+  <div class="part"><button class="reveal" data-a="#x′y + xy′#: first′ times second, plus first times second′.">Show answer</button></div></div>
+ <div class="ready"><div class="from">Chapter 3 · <a href="../lesson.html#d11">Right triangles and the circle</a></div>
+  <h4>4 &nbsp;A right triangle has legs 6 and 8. How long is the long side?</h4>
+  <div class="part"><button class="reveal" data-a="Pythagoras: #6^2 + 8^2 = 36 + 64 = 100#, so the long side is 10.">Show answer</button></div></div>
+ <div class="ready"><div class="from">Chapter 1 · <a href="../lesson.html#d3">Factoring</a></div>
+  <h4>5 &nbsp;Solve <m>x^2 − 8x + 12 = 0</m>.</h4>
+  <div class="part"><button class="reveal" data-a="#(x − 2)(x − 6) = 0#, so #x = 2# or #x = 6#.">Show answer</button></div></div>
+ <div class="ready"><div class="from">Chapter 5 · <a href="../lesson.html#d23">Tangent lines</a></div>
+  <h4>6 &nbsp;Tangent line to <m>y = x^2</m> at <m>x = 1</m>?</h4>
+  <div class="part"><button class="reveal" data-a="Point #(1, 1)#, slope 2: #y − 1 = 2(x − 1)#, so #y = 2x − 1#.">Show answer</button></div></div>
+ <div class="ready"><div class="from">Chapter 8 · <a href="../lesson.html#d37">Concavity</a></div>
+  <h4>7 &nbsp;If <m>f″(x) &lt; 0</m>, how does the curve bend?</h4>
+  <div class="part"><button class="reveal" data-a="It bends down, like an upside-down cup. The slope keeps getting smaller.">Show answer</button></div></div>
+ <div class="ready"><div class="from">Chapter 5 · <a href="../lesson.html#d22">Negative powers</a></div>
+  <h4>8 &nbsp;Find <m>\frac{d}{dx} \frac{72}{x}</m>.</h4>
+  <div class="part"><button class="reveal" data-a="#72x^{−1}#, slope #−72x^{−2} = −\frac{72}{x^2}#.">Show answer</button></div></div>
+ <div class="cm"><div class="say j" data-mood="proud"><div>All eight! The tools are the same old ones.</div></div>
+ <div class="say d" data-mood="point"><div>Yes. The new part is reading the story. Turn the page.</div></div></div>
+</section>
+
+<!-- 3 episode 1 -->
+<section class="pg" data-t="01 Related rates" data-day="d41" data-ep="1">
+ <div class="strip"><div class="n">01</div><div><small>Episode 1 ★ weak spot <span class="stars" data-ep="1"></span></small><h1>Related rates: the chain rule in time</h1></div></div>
+ <a class="les" href="../lesson.html#d41"><b>Lesson</b>Day 41: related rates, the chain rule in time ›</a>
+ <div class="goal"><b>Learning<br>goal</b><div>If you know how fast one thing changes, find how fast a linked thing changes.</div></div>
+ <p class="lead">Balloons, ripples, ladders, cars: two things change together. Engineers use this to find a speed that is hard to measure.</p>
+ <div class="cm">
+  <span class="nar">At the pool</span>
+  <svg class="fig" viewBox="0 0 360 170" id="ripple"></svg>
+  <div class="say j" data-mood="wow"><div>I dropped a pebble. The ring grows 0.5 m each second. How fast does the wet circle inside grow?</div></div>
+  <div class="say d" data-mood="point"><div>The radius drives the area. Two speeds, one link. That is a <b>related rates</b> problem.</div></div>
+ </div>
+ <div class="think">
+  <div class="tag">Think first</div>
+  <svg class="fig" viewBox="0 0 360 140" id="sqThink"></svg>
+  <div class="q"><b>1</b><div>A square has side 3 cm. The side grows 2 cm each second. About how much area is added in the first 0.01 s? <button class="reveal" data-a="The side goes to 3.02. Area #3.02^2 = 9.1204#, so about 0.12 cm² is added.">Answer</button></div></div>
+  <div class="q"><b>2</b><div>So how fast is the area growing, per second? <button class="reveal" data-a="#0.1204 ÷ 0.01 ≈ 12# cm² each second. Not 2 and not 4.">Answer</button></div></div>
+ </div>
+</section>
+
+<!-- 4 rate, link -->
+<section class="pg" data-t="01 Rates and the link" data-ep="1">
+ <div class="box"><h4>Definition: rate of change in time</h4><div>
+  If a quantity <m>Q</m> depends on the time <m>t</m>, its <b>rate</b> is
+  <span class="m eq">\frac{dQ}{dt}</span>
+  <span style="font-size:14px;color:var(--dim)">It says how much <m>Q</m> changes in one unit of time, right now. Plus means growing. Minus means shrinking.</span>
+ </div></div>
+ <div class="box"><h4>Definition: a related rates problem</h4><div style="font-size:15px">
+  There is a <b>link</b>: an equation between the changing quantities that is true at <b>every moment</b>, like <m>A = s^2</m>. We know one rate and want another.
+ </div></div>
+ <table class="tbl"><tr><th>time (s)</th><th>side <m>s</m></th><th>area <m>A</m></th><th>area added ÷ time</th></tr>
+  <tr><td>0</td><td>3</td><td>9</td><td>—</td></tr>
+  <tr><td>0.1</td><td>3.2</td><td>10.24</td><td>12.4</td></tr>
+  <tr><td>0.01</td><td>3.02</td><td>9.1204</td><td>12.04</td></tr></table>
+ <p style="font-size:15px">The shorter the time, the closer we get to <b>12</b> cm² per second.</p>
+ <svg class="fig" viewBox="0 0 360 96" id="flow"></svg>
+ <div class="board"><h4>Rates multiply</h4>
+  <span class="m eq">\frac{dA}{dt} = \frac{dA}{ds} · \frac{ds}{dt}</span>
+  <small>Time moves the side. The side moves the area. It is the chain rule from Chapter 6, with time on the inside.</small><br>
+  <small>Here <m>\frac{dA}{ds} = 2s = 6</m> and <m>\frac{ds}{dt} = 2</m>, so <m>6 · 2 = 12</m>. ✓</small>
+ </div>
+ <div class="side"><b>Units</b><span><m>\frac{\t{cm²}}{\t{cm}} · \frac{\t{cm}}{\t{s}} = \frac{\t{cm²}}{\t{s}}</m>. The cm cancel.</span></div>
+</section>
+
+<!-- 5 why -->
+<section class="pg" data-t="01 Why it is true" data-ep="1">
+ <h2 class="sec">Why we may differentiate both sides</h2>
+ <p style="font-size:15px">The link <m>A = s^2</m> is true at every moment. So the left side and the right side are always the <b>same number</b>. Same numbers change by the same amount. So their rates are equal too.</p>
+ <h2 class="sec">Why the side brings its rate</h2>
+ <p style="font-size:15px">Let the side grow by a small <m>Δs</m>. Look at what is added to the square.</p>
+ <svg class="fig" viewBox="0 0 360 200" id="strips"></svg>
+ <div class="al" style="font-size:15px">
+  <span><m>ΔA</m></span><span><m>= (s + Δs)^2 − s^2 = 2s Δs + (Δs)^2</m></span>
+  <span>÷ <m>Δt</m>:</span><span><m>\frac{ΔA}{Δt} = 2s \frac{Δs}{Δt} + Δs · \frac{Δs}{Δt}</m></span>
+ </div>
+ <p style="font-size:15px">Now let <m>Δt → 0</m>. The tiny corner term has an extra <m>Δs → 0</m>, so it disappears.</p>
+ <div class="thm"><h4>Result</h4><div><span class="m eq">\frac{dA}{dt} = 2s · \frac{ds}{dt}</span></div></div>
+ <div class="side tip"><b>Note</b><span>Two strips, each <m>s</m> long, grow with the side. That picture is why the answer is <m>2s</m> times the side rate.</span></div>
+ <div class="board"><h4>Three moves</h4>
+  <small>① Write the link. No numbers yet.</small><br>
+  <small>② Differentiate both sides in <m>t</m>. Every changing letter brings its own rate.</small><br>
+  <small>③ Put in the numbers for this moment. Solve.</small>
+ </div>
+</section>
+
+<!-- 6 examples 1-3 -->
+<section class="pg" data-t="01 Examples 1–3" data-ep="1">
+ <div class="ex"><h4><span>Example 1</span>A square's side is 5 cm and grows 3 cm/s. How fast does the area grow? <em class="on">on-ramp</em></h4><div class="sol">
+  <b>Solution</b>Link: <m>A = s^2</m>.
+  <div class="al"><span><m>\frac{dA}{dt}</m></span><span><m>= 2s · \frac{ds}{dt}</m></span><span></span><span><m>= 2(5)(3) = 30</m></span></div>
+  <span class="why">Numbers go in only after differentiating.</span>
+  <div class="ans">30 cm²/s</div>
+ </div></div>
+ <div class="ex"><h4><span>Example 2</span>Backwards: the area grows 24 cm²/s when <m>s = 4</m>. How fast is the side? <em>standard</em></h4><div class="sol">
+  <b>Solution</b>Same link, same derivative. The unknown is now <m>\frac{ds}{dt}</m>.
+  <div class="al"><span><m>24</m></span><span><m>= 2(4) · \frac{ds}{dt}</m></span><span><m>\frac{ds}{dt}</m></span><span><m>= 24 ÷ 8 = 3</m></span></div>
+  <span class="why">It is an ordinary equation for one unknown.</span>
+  <div class="ans">3 cm/s</div>
+ </div></div>
+ <div class="ex"><h4><span>Example 3</span>The pool ring: <m>r = 4</m> m and <m>\frac{dr}{dt} = 0.5</m> m/s. Find the area rate. <em>standard</em></h4><div class="sol">
+  <b>Solution</b>Link: <m>A = π r^2</m>. The number <m>π</m> never changes, so it just waits.
+  <div class="al"><span><m>\frac{dA}{dt}</m></span><span><m>= 2π r · \frac{dr}{dt}</m></span><span></span><span><m>= 2π(4)(0.5) = 4π ≈ 12.6</m></span></div>
+  <span class="why">Check: in 0.01 s, <m>r = 4.005</m> and the area grows about 0.126 m².</span>
+  <div class="ans">4π ≈ 12.6 m²/s</div>
+ </div></div>
+ <table class="tbl"><tr><th>quantity</th><th>unit</th><th>unit of its rate</th></tr>
+  <tr><td>length</td><td>cm</td><td>cm/s</td></tr>
+  <tr><td>area</td><td>cm²</td><td>cm²/s</td></tr>
+  <tr><td>volume</td><td>cm³</td><td>cm³/s</td></tr></table>
+</section>
+
+<!-- 7 examples 4-6 -->
+<section class="pg" data-t="01 Examples 4–6" data-ep="1">
+ <div class="ex"><h4><span>Example 4</span>Air goes into a balloon at <m>100π</m> cm³/s. How fast is <m>r</m> growing when <m>r = 5</m> cm? <em>standard</em></h4><div class="sol">
+  <svg class="fig" viewBox="0 0 360 140" id="balloon"></svg>
+  <b>Solution</b>Link: the volume of a ball, <m>V = \frac{4}{3}π r^3</m>.
+  <div class="al"><span><m>\frac{dV}{dt}</m></span><span><m>= 4π r^2 · \frac{dr}{dt}</m></span><span><m>100π</m></span><span><m>= 4π(25) · \frac{dr}{dt}</m></span></div>
+  <span class="why"><m>3 · \frac{4}{3} = 4</m>. And <m>4π · 25 = 100π</m>.</span>
+  <div class="ans">1 cm/s</div>
+ </div></div>
+ <div class="ex"><h4><span>Example 5</span>The ladder: 5 m long, bottom 3 m out, sliding at 2 m/s. How fast does the top fall? <em class="tr">trap</em></h4><div class="sol">
+  <svg class="fig" viewBox="0 0 360 170" id="ladder"></svg>
+  <b>Solution</b>Link: <m>x^2 + y^2 = 25</m> (Pythagoras). Differentiate:
+  <span class="m eq">2x \frac{dx}{dt} + 2y \frac{dy}{dt} = 0</span>
+  Now find <m>y</m> at this moment: <m>9 + y^2 = 25</m>, so <m>y = 4</m>.
+  <div class="al"><span><m>2(3)(2) + 2(4) \frac{dy}{dt}</m></span><span><m>= 0</m></span><span><m>\frac{dy}{dt}</m></span><span><m>= −\frac{12}{8} = −1.5</m></span></div>
+  <span class="why">The minus says <m>y</m> gets shorter. So the answer to the cover is no: 1.5, not 2.</span>
+  <div class="ans">falls at 1.5 m/s</div>
+ </div></div>
+ <div class="ex"><h4><span>Example 6</span>A rectangle: <m>x = 8</m> grows 3 cm/s, <m>y = 5</m> shrinks 2 cm/s. Area rate? <em>Detailed</em></h4><div class="sol">
+  <b>Solution</b>Link: <m>A = xy</m>. Both change, so use the product rule in time.
+  <div class="al"><span><m>\frac{dA}{dt}</m></span><span><m>= \frac{dx}{dt} y + x \frac{dy}{dt}</m></span><span></span><span><m>= (3)(5) + (8)(−2) = −1</m></span></div>
+  <span class="why">A shrinking side has a <b>negative</b> rate. Just now the area is getting smaller.</span>
+  <div class="ans">−1 cm²/s</div>
+ </div></div>
+</section>
+
+<!-- 8 practice -->
+<section class="pg" data-t="01 Practice" data-ep="1">
+ <div class="prob"><div class="goalmini">You can differentiate a link in time.</div>
+  <h4>Problem 1 &nbsp;Warm up <span class="stars" data-ep="1"></span></h4>
+  <div class="parts">
+   <div class="part">(1) Cube: <m>V = s^3</m>, <m>s = 2</m>, <m>\frac{ds}{dt} = 1.5</m>. Find <m>\frac{dV}{dt}</m>. <button class="reveal" data-a="#3s^2 · s′ = 3(4)(1.5) = 18#">Answer</button></div>
+   <div class="part">(2) Circle: <m>r = 10</m>, <m>\frac{dr}{dt} = 0.5</m>. Area rate? <button class="reveal" data-a="#2π(10)(0.5) = 10π#">Answer</button></div>
+   <div class="part">(3) A dot on <m>y = x^2</m> at <m>x = 2</m>, with <m>\frac{dx}{dt} = 3</m>. Find <m>\frac{dy}{dt}</m>. <button class="reveal" data-a="#2x · x′ = 2(2)(3) = 12#">Answer</button></div>
+   <div class="part">(4) Ball skin <m>S = 4π r^2</m>, <m>r = 3</m>, <m>\frac{dr}{dt} = 2</m>. Find <m>\frac{dS}{dt}</m>. <button class="reveal" data-a="#8π r · r′ = 8π(3)(2) = 48π#">Answer</button></div>
+   <div class="part">(5) <m>y = \sqrt{x}</m>, <m>x = 9</m>, <m>\frac{dx}{dt} = 12</m>. Find <m>\frac{dy}{dt}</m>. <button class="reveal" data-a="#\frac{x′}{2\sqrt{x}} = \frac{12}{6} = 2#">Answer</button></div>
+  </div>
+ </div>
+ <div class="prob"><div class="goalmini">You can solve for the rate you want.</div>
+  <h4>Problem 2 &nbsp;Step it up</h4>
+  <div class="parts">
+   <div class="part">(1) A 13 m ladder, bottom 5 m out, sliding 0.6 m/s. Top rate? <button class="reveal" data-a="#y = 12#. #2(5)(0.6) + 2(12)y′ = 0#, so #y′ = −0.25#: down at 0.25 m/s.">Answer</button></div>
+   <div class="part">(2) Can: <m>V = 10π r^2</m>, <m>r = 3</m> shrinks 0.5 cm/s. Volume rate? <button class="reveal" data-a="#20π r · r′ = 20π(3)(−0.5) = −30π#: it loses volume.">Answer</button></div>
+   <div class="part">(3) Rectangle: <m>x = 3</m> grows 2, <m>y = 5</m> grows 1. Area rate? <button class="reveal" data-a="#(2)(5) + (3)(1) = 13#">Answer</button></div>
+   <div class="part">(4) Cube: <m>\frac{dV}{dt} = 24</m> when <m>s = 2</m>. Find <m>\frac{ds}{dt}</m>. <button class="reveal" data-a="#24 = 3(4) s′#, so #s′ = 2#.">Answer</button></div>
+   <div class="part">(5) <m>xy = 12</m>, <m>x = 3</m>, <m>\frac{dx}{dt} = 2</m>. Find <m>\frac{dy}{dt}</m>. <button class="reveal" data-a="#y = 4#. #x′y + xy′ = 0#: #8 + 3y′ = 0#, so #y′ = −\frac{8}{3}#.">Answer</button></div>
+   <div class="part">(6) The 5 m ladder of Example 5: how fast does the floor angle <m>θ</m> change? Use <m>cos θ = \frac{x}{5}</m>. <button class="reveal" data-a="In time (chain rule, Chapter 7): #−sin θ · θ′ = \frac{x′}{5}#. Numbers last: #y = 4#, so #sin θ = \frac{4}{5}#, and #x′ = 2#: #−\frac{4}{5} θ′ = \frac{2}{5}#, so #θ′ = −0.5# rad/s. Minus: the ladder lies flatter.">Answer</button></div>
+  </div>
+ </div>
+</section>
+
+<!-- 9 together, mistakes -->
+<section class="pg" data-t="01 Together and mistakes" data-ep="1">
+ <div class="together">
+  <div class="tag">Together</div>
+  <p>A puddle: <m>r = 6</m> cm, growing 2 cm/s. Tap a tile, then a box.</p>
+  <p style="margin-top:8px"><b>1</b> Link: <m>A = π r^2</m>. In time: <m>\frac{dA}{dt} =</m> <span class="blank" data-k="2πr"></span> <m>· \frac{dr}{dt}</m></p>
+  <p><b>2</b> Numbers last: <m>2π ·</m> <span class="blank" data-k="6"></span> <m>·</m> <span class="blank" data-k="2"></span></p>
+  <p><b>3</b> Area rate <m>=</m> <span class="blank" data-k="24π"></span> cm²/s</p>
+  <div class="picks"><button>36π</button><button>2πr</button><button>2</button><button>24π</button><button>6</button><button>πr</button></div>
+  <p class="done">2π · 6 · 2 = 24π. You did it!</p>
+ </div>
+ <div class="cm">
+  <div class="say j" data-mood="happy"><div><m>A = s^2</m>, so <m>\frac{dA}{dt} = 2s</m>. Done!</div></div>
+  <div class="say d shout" data-mood="sad"><div><span class="sfx">Beep!</span> Where is the speed of the side? If the side stops, your answer does not.</div></div>
+ </div>
+ <div class="warn"><h4>Common mistake 1: the lost rate</h4>
+  <p class="no"><m>\frac{d}{dt}(s^2) = 2s</m></p>
+  <p class="yes"><m>\frac{d}{dt}(s^2) = 2s · \frac{ds}{dt}</m></p>
+  <p style="font-size:14.5px">With <m>s = 3</m>, speed 2: wrong gives 6, right gives 12, and the table gave 12. <b>Rule:</b> every changing letter brings its rate.</p>
+ </div>
+ <div class="warn"><h4>Common mistake 2: numbers too early</h4>
+  <p class="no"><m>3^2 + y^2 = 25</m>, then differentiate</p>
+  <p class="yes">differentiate first, then <m>x = 3</m></p>
+  <p style="font-size:14.5px">If you write 3 first, <m>x</m> looks fixed, so its rate becomes 0 and the ladder never moves. <b>Rule:</b> a changing letter stays a letter until the last step.</p>
+ </div>
+ <div class="further"><div class="tag">Think further</div>
+  <p>A square's side grows. At what side length does the area grow at the same number per second as the side?</p>
+  <div class="part"><button class="reveal" data-a="#2s · s′ = s′# gives #2s = 1#, so #s = 0.5#. The units differ (cm² and cm), only the numbers match.">Show idea</button></div>
+ </div>
+</section>
+
+<!-- 10 episode 2 -->
+<section class="pg" data-t="02 Related rates practice" data-day="d42" data-ep="2">
+ <div class="strip"><div class="n">02</div><div><small>Episode 2 ★ weak spot <span class="stars" data-ep="2"></span></small><h1>Related rates practice</h1></div></div>
+ <a class="les" href="../lesson.html#d42"><b>Lesson</b>Day 42: related rates practice ›</a>
+ <div class="goal"><b>Learning<br>goal</b><div>Use one five-step plan on any related rates story, even with an extra letter.</div></div>
+ <p class="lead">Cones, shadows and cars: real tasks have tanks, street lamps and roads. They look different, but the plan is always the same.</p>
+ <div class="cm">
+  <span class="nar">The water tower</span>
+  <div class="say j" data-mood="sad"><div>This tank is a cone. The volume has <m>r</m> <i>and</i> <m>h</m>. Two unknown rates! I am stuck.</div></div>
+  <div class="say d" data-mood="point"><div>Look at the shape. Is <m>r</m> really free? Or does <m>h</m> decide it?</div></div>
+ </div>
+ <div class="think">
+  <div class="tag">Think first</div>
+  <svg class="fig" viewBox="0 0 360 200" id="cone"></svg>
+  <div class="q"><b>1</b><div>The tank has top radius 5 m and height 10 m. When the water is 4 m deep, how wide is its radius? <button class="reveal" data-a="The water cone has the same shape as the tank: radius is half the depth, so #r = 2#.">Answer</button></div></div>
+  <div class="q"><b>2</b><div>Write <m>r</m> using only <m>h</m>. <button class="reveal" data-a="#r = \frac{h}{2}#, true at every moment.">Answer</button></div></div>
+ </div>
+</section>
+
+<!-- 11 recipe -->
+<section class="pg" data-t="02 The five steps" data-ep="2">
+ <div class="box"><h4>The five-step plan</h4><div style="font-size:15px">
+  <table class="tbl"><tr><th></th><th>do this</th></tr>
+  <tr><td>1</td><td><b>Draw.</b> Name what changes. Mark what is fixed.</td></tr>
+  <tr><td>2</td><td><b>Link.</b> Write one equation. Remove extra letters with a fact about the shape.</td></tr>
+  <tr><td>3</td><td><b>Differentiate</b> both sides in time.</td></tr>
+  <tr><td>4</td><td><b>Now</b> put in the numbers.</td></tr>
+  <tr><td>5</td><td><b>Solve.</b> Check the sign and the unit.</td></tr></table>
+ </div></div>
+ <svg class="fig" viewBox="0 0 360 96" id="steps"></svg>
+ <h2 class="sec">Two kinds of facts</h2>
+ <p style="font-size:15px">A fact like <m>r = \frac{h}{2}</m> is true <b>at every moment</b>, so use it at once. A number like <m>h = 4</m> is true at <b>one moment</b> only. It must wait for step 4.</p>
+ <div class="see"><b>See</b><div style="font-size:14.5px">
+  <div class="row"><m>r = h/2</m><small>always true: use in step 2</small></div>
+  <div class="row"><m>h = 4</m><small>this moment only: step 4</small></div>
+  <div class="row">lamp height 6 m<small>never changes: write 6 at once</small></div>
+ </div></div>
+ <table class="tbl"><tr><th>what happens</th><th>sign of the rate</th></tr>
+  <tr><td>getting longer, filling, driving away</td><td>+</td></tr>
+  <tr><td>getting shorter, draining, driving toward</td><td>−</td></tr>
+  <tr><td>standing still</td><td>0</td></tr></table>
+</section>
+
+<!-- 12 similar triangles -->
+<section class="pg" data-t="02 Similar triangles" data-ep="2">
+ <div class="box"><h4>Definition: similar triangles</h4><div>
+  Two triangles are <b>similar</b> if they have the same three angles. Then one is a zoomed copy of the other, and matching sides have the same ratio.
+ </div></div>
+ <p style="font-size:15px"><b>Why the ratio is the same:</b> zooming multiplies <i>every</i> side by one number <m>k</m>. In <m>\frac{\t{side 1}}{\t{side 2}}</m> the <m>k</m> is on top and bottom, so it cancels. Check: 3-4-5 zoomed by 2 is 6-8-10, and <m>\frac{6}{8} = \frac{3}{4}</m>.</p>
+ <svg class="fig" viewBox="0 0 360 190" id="similar"></svg>
+ <div class="cap">Small triangle: the person and the shadow <m>s</m>. Big triangle: the lamp and <m>x + s</m>.</div>
+ <div class="board"><h4>Street lamp 6 m, person 2 m</h4>
+  <span class="m eq">\frac{s}{2} = \frac{x + s}{6}</span>
+  <small>Multiply by 6: <m>3s = x + s</m>, so <m>s = \frac{x}{2}</m>. The shadow is half the distance from the pole.</small>
+ </div>
+ <div class="cm"><div class="say j" data-mood="wow"><div>Big base is <m>x + s</m>, not just <m>x</m>! It runs from the pole to the shadow tip.</div></div>
+ <div class="say d" data-mood="proud"><div>You saw it before I had to say it. <span class="sfx s">Nice!</span></div></div></div>
+</section>
+
+<!-- 13 examples 7-9 -->
+<section class="pg" data-t="02 Examples 7–9: tanks" data-ep="2">
+ <div class="ex"><h4><span>Example 7</span>Water enters the cone tank at 8 m³/min. How fast does the level rise when <m>h = 4</m>? <em>standard</em></h4><div class="sol">
+  <b>Solution</b>Link: <m>V = \frac{1}{3}π r^2 h</m>. Use <m>r = \frac{h}{2}</m>:
+  <span class="m eq">V = \frac{π}{12} h^3</span>
+  <div class="al"><span><m>\frac{dV}{dt}</m></span><span><m>= \frac{π}{4} h^2 · \frac{dh}{dt}</m></span><span><m>8</m></span><span><m>= \frac{π}{4}(16) · \frac{dh}{dt} = 4π · \frac{dh}{dt}</m></span></div>
+  <span class="why">One letter left, so only one unknown rate.</span>
+  <div class="ans"><m>\frac{2}{π} ≈ 0.64</m> m/min</div>
+ </div></div>
+ <div class="ex"><h4><span>Example 8</span>Same tank. The level rises 0.5 m/min when <m>h = 6</m>. How fast does water come in? <em class="on">on-ramp</em></h4><div class="sol">
+  <b>Solution</b>Same derivative, other unknown.
+  <div class="al"><span><m>\frac{dV}{dt}</m></span><span><m>= \frac{π}{4}(36)(0.5) = 4.5π</m></span></div>
+  <span class="why">About 14.1 m³ each minute. Higher up, the water surface is wider, so the same rise needs more water.</span>
+  <div class="ans"><m>4.5π</m> m³/min</div>
+ </div></div>
+ <div class="ex"><h4><span>Example 9</span>Sand makes a cone with <m>r = h</m>. Sand falls at <m>18π</m> m³/min. How fast is the pile rising at <m>h = 3</m>? <em>Detailed</em></h4><div class="sol">
+  <svg class="fig" viewBox="0 0 360 130" id="sand"></svg>
+  <b>Solution</b><m>V = \frac{1}{3}π r^2 h = \frac{π}{3} h^3</m>.
+  <div class="al"><span><m>\frac{dV}{dt}</m></span><span><m>= π h^2 · \frac{dh}{dt}</m></span><span><m>18π</m></span><span><m>= 9π · \frac{dh}{dt}</m></span></div>
+  <span class="why">Check: at 2 m/min the level goes from <m>h = 3</m> to 3.02 in 0.01 min. The volume grows by <m>\frac{π}{3}(3.02^3 − 27) ≈ 0.57</m>, so about 57 m³ per minute. And <m>18π ≈ 56.5</m>. ✓</span>
+  <div class="ans">2 m/min</div>
+ </div></div>
+</section>
+
+<!-- 14 examples 10-12 -->
+<section class="pg" data-t="02 Examples 10–12: shadows and cars" data-ep="2">
+ <div class="ex"><h4><span>Example 10</span>The person walks away from the 6 m lamp at 1.5 m/s. How fast are the shadow and its tip moving? <em>standard</em></h4><div class="sol">
+  <b>Solution</b>From page 12: <m>s = \frac{x}{2}</m>.
+  <div class="al"><span>shadow:</span><span><m>\frac{ds}{dt} = \frac{1}{2}(1.5) = 0.75</m></span><span>tip:</span><span><m>x + s = \frac{3}{2}x</m>, rate <m>\frac{3}{2}(1.5) = 2.25</m></span></div>
+  <span class="why">The tip is the person plus the shadow, so <m>1.5 + 0.75 = 2.25</m>.</span>
+  <div class="ans">shadow 0.75 m/s, tip 2.25 m/s</div>
+ </div></div>
+ <svg class="fig" viewBox="0 0 360 190" id="cars"></svg>
+ <div class="ex"><h4><span>Example 11</span>Car A drives east at 60 km/h, car B north at 80 km/h. A is 3 km and B 4 km from the crossing. How fast do they drift apart? <em class="tr">trap</em></h4><div class="sol">
+  <b>Solution</b>Link: <m>D^2 = x^2 + y^2</m>, so <m>D = 5</m> now.
+  <div class="al"><span><m>2D \frac{dD}{dt}</m></span><span><m>= 2x \frac{dx}{dt} + 2y \frac{dy}{dt}</m></span><span><m>5 \frac{dD}{dt}</m></span><span><m>= 3(60) + 4(80) = 500</m></span></div>
+  <span class="why">Divide every side by 2 first. The trap is <m>60 + 80 = 140</m>: they do not drive on one line.</span>
+  <div class="ans">100 km/h</div>
+ </div></div>
+ <div class="ex"><h4><span>Example 12</span>Now A is 6 km away driving <b>toward</b> the crossing at 50 km/h. B is 8 km away driving out at 30 km/h. <em>Detailed</em></h4><div class="sol">
+  <b>Solution</b><m>D = 10</m>. Toward means <m>\frac{dx}{dt} = −50</m>.
+  <div class="al"><span><m>10 \frac{dD}{dt}</m></span><span><m>= 6(−50) + 8(30) = −60</m></span></div>
+  <span class="why">A minus answer: right now the cars are getting closer.</span>
+  <div class="ans">−6 km/h</div>
+ </div></div>
+</section>
+
+<!-- 15 practice -->
+<section class="pg" data-t="02 Practice" data-ep="2">
+ <div class="prob"><div class="goalmini">You can remove an extra letter.</div>
+  <h4>Problem 3 &nbsp;Tanks and piles <span class="stars" data-ep="2"></span></h4>
+  <div class="parts">
+   <div class="part">(1) Cone tank (<m>r = h/2</m>): water in at <m>π</m> m³/min. Level rate at <m>h = 2</m>? <button class="reveal" data-a="#π = \frac{π}{4}(4) h′ = π h′#, so #h′ = 1# m/min.">Answer</button></div>
+   <div class="part">(2) Same tank, <m>h = 8</m> rising 0.25 m/min. Water rate? <button class="reveal" data-a="#\frac{π}{4}(64)(0.25) = 4π# m³/min.">Answer</button></div>
+   <div class="part">(3) Sand pile <m>r = h</m>, <m>h = 4</m> rising 0.5 m/min. Sand rate? <button class="reveal" data-a="#π h^2 h′ = π(16)(0.5) = 8π# m³/min.">Answer</button></div>
+   <div class="part">(4) Lamp 5 m, person 2 m at <m>x</m> from the pole. Write <m>s</m> with <m>x</m>. <button class="reveal" data-a="#\frac{s}{2} = \frac{x + s}{5}# gives #5s = 2x + 2s#, so #s = \frac{2x}{3}#.">Answer</button></div>
+  </div>
+ </div>
+ <div class="prob"><div class="goalmini">You can handle signs and two moving things.</div>
+  <h4>Problem 4 &nbsp;Shadows and cars</h4>
+  <div class="parts">
+   <div class="part">(1) In (4) above, the person walks away at 1.5 m/s. Shadow rate and tip rate? <button class="reveal" data-a="Shadow #\frac{2}{3}(1.5) = 1# m/s. Tip #1.5 + 1 = 2.5# m/s.">Answer</button></div>
+   <div class="part">(2) <m>x = 5</m> growing 26, <m>y = 12</m> growing 13. Rate of <m>D</m>? <button class="reveal" data-a="#D = 13#. #13 D′ = 5(26) + 12(13) = 286#, so #D′ = 22#.">Answer</button></div>
+   <div class="part">(3) <m>x = 8</m> shrinking 40, <m>y = 6</m> growing 20. Rate of <m>D</m>? <button class="reveal" data-a="#D = 10#. #10 D′ = 8(−40) + 6(20) = −200#, so #D′ = −20#: closer.">Answer</button></div>
+   <div class="part">(4) A kite is 30 m high and moves sideways at 5 m/s. It is 40 m away sideways. How fast does the string (straight) grow? <button class="reveal" data-a="#D^2 = x^2 + 900#, #D = 50#. #50 D′ = 40(5)#, so #D′ = 4# m/s. The height is fixed: rate 0.">Answer</button></div>
+  </div>
+ </div>
+</section>
+
+<!-- 16 together, mistakes -->
+<section class="pg" data-t="02 Together and mistakes" data-ep="2">
+ <div class="together">
+  <div class="tag">Together</div>
+  <p><m>x = 12</m> km growing 13 km/h, <m>y = 5</m> km growing 26 km/h. Tap a tile, then a box.</p>
+  <p style="margin-top:8px"><b>1</b> Now <m>D =</m> <span class="blank" data-k="13"></span></p>
+  <p><b>2</b> <m>D · D′ =</m> <span class="blank" data-k="156 + 130"></span></p>
+  <p><b>3</b> <m>D′ =</m> <span class="blank" data-k="22"></span> km/h</p>
+  <div class="picks"><button>17</button><button>13</button><button>39</button><button>156 + 130</button><button>22</button></div>
+  <p class="done">286 ÷ 13 = 22 km/h.</p>
+ </div>
+ <div class="cm">
+  <span class="nar">Jun's homework</span>
+  <div class="say j" data-mood="happy"><div><m>h = 4</m>, so <m>V = \frac{π}{12}(64)</m>. Then <m>\frac{dV}{dt} = 0</m>. The tank is not filling?</div></div>
+  <div class="say d big" data-mood="facepalm"><div>You froze the water, then asked how fast it moves.</div></div>
+ </div>
+ <div class="warn"><h4>Common mistake 3: freezing a changing letter</h4>
+  <p class="no"><m>V = \frac{π}{12}(64)</m>, rate 0</p>
+  <p class="yes"><m>\frac{dV}{dt} = \frac{π}{4} h^2 \frac{dh}{dt}</m>, then <m>h = 4</m></p>
+  <p style="font-size:14.5px">A fixed number has slope 0. <b>Rule:</b> differentiate first, plug in last.</p>
+ </div>
+ <div class="warn"><h4>Common mistake 4: the wrong big base</h4>
+  <p class="no"><m>\frac{s}{2} = \frac{x}{6}</m></p>
+  <p class="yes"><m>\frac{s}{2} = \frac{x + s}{6}</m></p>
+  <p style="font-size:14.5px">At <m>x = 3</m> the true shadow is 1.5. Wrong one gives 1. Check: <m>\frac{1.5}{2} = \frac{4.5}{6} = 0.75</m>. <b>Rule:</b> the big base goes all the way to the tip.</p>
+ </div>
+ <div class="further"><div class="tag">Think further</div>
+  <p>The shadow tip moves at 2.25 m/s near the pole. What is its speed 100 m away?</p>
+  <div class="part"><button class="reveal" data-a="Still 2.25 m/s. #x + s = \frac{3}{2}x#, and its slope #\frac{3}{2} x′# has no #x# in it.">Show idea</button></div>
+ </div>
+</section>
+
+<!-- 17 episode 3 -->
+<section class="pg" data-t="03 Best values" data-day="d43" data-ep="3">
+ <div class="strip"><div class="n">03</div><div><small>Episode 3 <span class="stars" data-ep="3"></span></small><h1>Optimization: best values</h1></div></div>
+ <a class="les" href="../lesson.html#d43"><b>Lesson</b>Day 43: fences, boxes and closest points ›</a>
+ <div class="goal"><b>Learning<br>goal</b><div>Turn a story into one function, then find its largest or smallest value.</div></div>
+ <p class="lead"><b>Optimization</b> means finding the best: the most area, the least metal, the shortest path. AI training does it too: it looks for the smallest error.</p>
+ <div class="cm">
+  <span class="nar">Grandpa's garden</span>
+  <svg class="fig" viewBox="0 0 360 170" id="garden"></svg>
+  <div class="say j" data-mood="think"><div>40 m of fence, a rectangle. Long and thin, or square? Which holds the most carrots?</div></div>
+  <div class="say d" data-mood="point"><div>Try numbers first. Then let the slope find the winner.</div></div>
+ </div>
+ <div class="think">
+  <div class="tag">Think first</div>
+  <table class="tbl"><tr><th>width <m>x</m></th><th>length <m>20 − x</m></th><th>area</th></tr>
+   <tr><td>2</td><td>18</td><td>36</td></tr><tr><td>6</td><td>14</td><td>84</td></tr><tr><td>10</td><td>10</td><td>?</td></tr><tr><td>14</td><td>6</td><td>84</td></tr></table>
+  <div class="q"><b>1</b><div>Fill in the ? and name the best width in the table. <button class="reveal" data-a="#10 · 10 = 100#. Width 10, a square.">Answer</button></div></div>
+  <div class="q"><b>2</b><div>Why is the length <m>20 − x</m>? <button class="reveal" data-a="Two widths and two lengths use 40 m: #2x + 2L = 40#, so #L = 20 − x#.">Answer</button></div></div>
+ </div>
+</section>
+
+<!-- 18 definitions -->
+<section class="pg" data-t="03 Definitions and the plan" data-ep="3">
+ <div class="box"><h4>Definition: maximum and minimum</h4><div style="font-size:15px">
+  On an interval, <m>f(c)</m> is the <b>maximum</b> if no other value there is larger. It is the <b>minimum</b> if no other value is smaller.
+ </div></div>
+ <div class="box"><h4>Definition: critical point</h4><div style="font-size:15px">
+  A point <m>c</m> inside the interval where <m>f′(c) = 0</m> or <m>f′(c)</m> does not exist.
+ </div></div>
+ <div class="thm"><h4>Theorem: where the best values hide</h4><div>
+  If <m>f</m> is continuous on a closed interval <m>[a, b]</m>, then it has a maximum and a minimum there, and each one is at a <b>critical point</b> or at an <b>end</b> <m>a</m>, <m>b</m>.
+  <span style="font-size:14px;color:var(--dim)">Closed means the two ends belong to the interval.</span>
+ </div></div>
+ <svg class="fig" viewBox="0 0 360 180" id="kinds"></svg>
+ <div class="board"><h4>The plan</h4>
+  <small>① Draw and name the letters.</small><br>
+  <small>② Write the thing to make best.</small><br>
+  <small>③ Use the <b>constraint</b> (the fact that limits you) to keep one letter.</small><br>
+  <small>④ Solve slope <m>= 0</m>.</small><br>
+  <small>⑤ Compare with the ends. Answer the question asked.</small>
+ </div>
+</section>
+
+<!-- 19 why -->
+<section class="pg" data-t="03 Why the slope is 0" data-ep="3">
+ <h2 class="sec">Why the top is flat</h2>
+ <p style="font-size:15px">Suppose <m>c</m> is inside the interval and <m>f′(c) &gt; 0</m>. The curve goes up there, so a tiny step <b>right</b> gives a higher value. Then <m>c</m> was not the top. If <m>f′(c) &lt; 0</m>, a tiny step <b>left</b> is higher. So at a top only <m>f′(c) = 0</m> is left (or no slope at all). The bottom works the same way.</p>
+ <svg class="fig" viewBox="0 0 360 190" id="flatTop"></svg>
+ <div class="see"><b>See</b><div style="font-size:14.5px">A ball: <m>h = 20t − 5t^2</m>. <m>h(1.9) = 19.95</m>, <m>h(2) = 20</m>, <m>h(2.1) = 19.95</m>. And <m>h′ = 20 − 10t</m> is 0 at <m>t = 2</m>.</div></div>
+ <h2 class="sec">Top or bottom?</h2>
+ <p style="font-size:15px">If <m>f′(c) = 0</m> and <m>f″(c) &lt; 0</m>, the slope is falling: it goes from + to 0 to −. So the curve goes up, then down: a <b>top</b>. If <m>f″(c) &gt; 0</m>, it is a <b>bottom</b>.</p>
+ <svg class="fig" viewBox="0 0 360 110" id="cups"></svg>
+ <div class="side tip"><b>Note</b><span>A flat point need not be a top or bottom. <m>y = x^3</m> at 0 is flat, but keeps rising.</span></div>
+</section>
+
+<!-- 20 examples 13-14 -->
+<section class="pg" data-t="03 Examples 13–14" data-ep="3">
+ <div class="ex"><h4><span>Example 13</span>40 m of fence. Largest rectangle? <em class="on">on-ramp</em></h4><div class="sol">
+  <b>Solution</b>One letter: <m>A(x) = x(20 − x) = 20x − x^2</m> with <m>0 ≤ x ≤ 20</m>.
+  <div class="al"><span><m>A′</m></span><span><m>= 20 − 2x = 0</m>, so <m>x = 10</m></span><span><m>A″</m></span><span><m>= −2 &lt; 0</m>: a top</span></div>
+  <span class="why">Ends: <m>A(0) = 0</m> and <m>A(20) = 0</m>. So 100 wins.</span>
+  <div class="ans">10 m by 10 m, area 100 m²</div>
+ </div></div>
+ <svg class="fig" viewBox="0 0 360 180" id="fencePlot"></svg>
+ <div class="ex"><h4><span>Example 14</span>Cut squares of side <m>x</m> from the corners of a 12 cm square and fold up a box. Biggest volume? <em>standard</em></h4><div class="sol">
+  <svg class="fig" viewBox="0 0 360 170" id="boxNet"></svg>
+  <b>Solution</b>Base side <m>12 − 2x</m>, height <m>x</m>:
+  <span class="m eq">V = x(12 − 2x)^2, 0 ≤ x ≤ 6</span>
+  Product and chain rules:
+  <div class="al"><span><m>V′</m></span><span><m>= (12 − 2x)^2 + x · 2(12 − 2x)(−2)</m></span><span></span><span><m>= (12 − 2x)(12 − 6x)</m></span></div>
+  <span class="why"><m>V′ = 0</m> at <m>x = 6</m> or <m>x = 2</m>. <m>V(0) = 0</m>, <m>V(6) = 0</m>, <m>V(2) = 2 · 64 = 128</m>.</span>
+  <div class="ans"><m>x = 2</m> cm, <m>V = 128</m> cm³</div>
+ </div></div>
+</section>
+
+<!-- 21 examples 15-16 -->
+<section class="pg" data-t="03 Examples 15–16" data-ep="3">
+ <div class="ex"><h4><span>Example 15</span>Which point of <m>y = \sqrt{x}</m> is closest to <m>(3, 0)</m>? <em>Detailed</em></h4><div class="sol">
+  <b>Solution</b>Distance squared to <m>(x, \sqrt{x})</m>:
+  <span class="m eq">D = (x − 3)^2 + x = x^2 − 5x + 9</span>
+  <div class="al"><span><m>D′</m></span><span><m>= 2x − 5 = 0</m>, so <m>x = 2.5</m></span><span><m>D″</m></span><span><m>= 2 &gt; 0</m>: a bottom</span></div>
+  <span class="why">The smallest distance has the smallest distance squared, so we may skip the root. The point is <m>(2.5, \sqrt{2.5})</m>, and <m>D = 2.75</m>.</span>
+  <div class="ans"><m>x = 2.5</m>, distance <m>≈ 1.66</m></div>
+ </div></div>
+ <svg class="fig" viewBox="0 0 360 170" id="closest"></svg>
+ <div class="ex"><h4><span>Example 16</span>Max and min of <m>f(x) = x^3 − 3x</m> on <m>[0, 3]</m> <em class="tr">trap</em></h4><div class="sol">
+  <b>Solution</b><m>f′ = 3x^2 − 3 = 0</m> at <m>x = 1</m> (<m>x = −1</m> is outside).
+  <table class="tbl tblx"><tr><th><i>x</i></th><th>0</th><th>1</th><th>3</th></tr><tr><th><i>f</i></th><td>0</td><td class="hot">−2</td><td class="hot">18</td></tr></table>
+  <span class="why">The maximum is at an end, where the slope is <b>not</b> 0.</span>
+  <div class="ans">max 18, min −2</div>
+ </div></div>
+ <svg class="fig" viewBox="0 0 360 170" id="endGraph"></svg>
+</section>
+
+<!-- 22 practice -->
+<section class="pg" data-t="03 Practice" data-ep="3">
+ <div class="prob"><div class="goalmini">You can set slope 0.</div>
+  <h4>Problem 5 &nbsp;Warm up <span class="stars" data-ep="3"></span></h4>
+  <div class="parts">
+   <div class="part">(1) Two numbers add to 30. Largest product? <button class="reveal" data-a="#P = x(30 − x)#, #P′ = 30 − 2x = 0#, #x = 15#, product 225.">Answer</button></div>
+   <div class="part">(2) Ball: <m>h = 20t − 5t^2</m>. Highest point? <button class="reveal" data-a="#h′ = 20 − 10t = 0#, #t = 2#, height 20 m.">Answer</button></div>
+   <div class="part">(3) Smallest value of <m>x + \frac{16}{x}</m> for <m>x &gt; 0</m>. <button class="reveal" data-a="#1 − \frac{16}{x^2} = 0#, #x = 4#, value 8. #f″ = \frac{32}{x^3} > 0#: a bottom.">Answer</button></div>
+   <div class="part">(4) Max of <m>x^2 − 4x</m> on <m>[0, 5]</m>. <button class="reveal" data-a="Check #0#, #2#, #5#: values 0, −4, 5. Maximum 5, at an end.">Answer</button></div>
+  </div>
+ </div>
+ <div class="prob"><div class="goalmini">You can build the function yourself.</div>
+  <h4>Problem 6 &nbsp;Stories</h4>
+  <div class="parts">
+   <div class="part">(1) 40 m of fence, three sides only (a wall is the fourth). Largest area? <button class="reveal" data-a="#A = x(40 − 2x)#, #A′ = 40 − 4x = 0#, #x = 10#: 10 by 20, area 200 m².">Answer</button></div>
+   <div class="part">(2) Area 36 m², least fence all round? <button class="reveal" data-a="#F = 2x + \frac{72}{x}#, #2 − \frac{72}{x^2} = 0#, #x = 6#: a 6 by 6 square, 24 m.">Answer</button></div>
+   <div class="part">(3) 18 cm square sheet, corners <m>x</m> cut. Best <m>x</m>? <button class="reveal" data-a="#V = x(18 − 2x)^2#, #V′ = (18 − 2x)(18 − 6x) = 0#, #x = 3#, volume 432 cm³.">Answer</button></div>
+   <div class="part">(4) Open box, square base, volume 32. Least material? <button class="reveal" data-a="Height #32 / x^2#. #S = x^2 + \frac{128}{x}#, #2x = \frac{128}{x^2}#, #x = 4#, height 2, area 48.">Answer</button></div>
+   <div class="part">(5) Point of <m>y = x</m> closest to <m>(2, 0)</m>? <button class="reveal" data-a="#D = (x − 2)^2 + x^2#, #D′ = 4x − 4 = 0#: the point #(1, 1)#.">Answer</button></div>
+  </div>
+ </div>
+</section>
+
+<!-- 23 together, mistake -->
+<section class="pg" data-t="03 Together and mistakes" data-ep="3">
+ <div class="together">
+  <div class="tag">Together</div>
+  <p>Two numbers add to 20. Make the sum of their squares as small as you can. Tap a tile, then a box.</p>
+  <p style="margin-top:8px"><b>1</b> <m>S = x^2 +</m> <span class="blank" data-k="(20 − x)²"></span></p>
+  <p><b>2</b> <m>S′ =</m> <span class="blank" data-k="4x − 40"></span></p>
+  <p><b>3</b> <m>S′ = 0</m> gives <m>x =</m> <span class="blank" data-k="10"></span></p>
+  <p><b>4</b> Smallest <m>S =</m> <span class="blank" data-k="200"></span></p>
+  <div class="picks"><button>10</button><button>4x − 40</button><button>(20 − x)²</button><button>100</button><button>200</button><button>2x</button></div>
+  <p class="done">10² + 10² = 200. Equal numbers win.</p>
+ </div>
+ <div class="cm">
+  <div class="say j" data-mood="happy"><div>Box problem: the slope is 0 at <m>x = 6</m>. Answer: cut 6 cm!</div></div>
+  <div class="say d shout" data-mood="wow"><div><span class="sfx">Snip!</span> 6 + 6 = 12. You cut the whole sheet away.</div></div>
+ </div>
+ <div class="warn"><h4>Common mistake: taking the first zero</h4>
+  <p class="no">slope 0, so it is the best</p>
+  <p class="yes">check top or bottom, check the ends</p>
+  <p style="font-size:14.5px"><m>V(6) = 0</m> is a minimum. <m>V(2) = 128</m> is the maximum. <b>Rule:</b> compare every candidate, then answer what was asked (<m>x</m>, or the value?).</p>
+ </div>
+ <div class="further"><div class="tag">Think further</div>
+  <p>With a fixed fence of length <m>P</m>, why is the best rectangle always a square?</p>
+  <div class="part"><button class="reveal" data-a="#A = x(\frac{P}{2} − x)#, #A′ = \frac{P}{2} − 2x = 0#, so #x = \frac{P}{4}#. The other side is #\frac{P}{4}# too.">Show idea</button></div>
+ </div>
+</section>
+
+<!-- 24 episode 4 -->
+<section class="pg" data-t="04 Newton's method" data-day="d44" data-ep="4">
+ <div class="strip"><div class="n">04</div><div><small>Episode 4 <span class="stars" data-ep="4"></span></small><h1>Newton's method</h1></div></div>
+ <a class="les" href="../lesson.html#d44"><b>Lesson</b>Day 44: better and better guesses ›</a>
+ <div class="goal"><b>Learning<br>goal</b><div>Improve a guess for <m>f(x) = 0</m> with tangent lines, and know when this fails.</div></div>
+ <p class="lead">Many equations have no easy formula. Calculators and computers solve them by improving a guess, again and again.</p>
+ <div class="cm">
+  <span class="nar">No square-root button</span>
+  <div class="say j" data-mood="sad"><div>My calculator broke. Only + − × ÷ work. What is <m>\sqrt{2}</m>?</div></div>
+  <div class="say d" data-mood="proud"><div><m>\sqrt{2}</m> is where <m>x^2 − 2 = 0</m>. Guess, then let a straight line fix the guess.</div></div>
+ </div>
+ <div class="box"><h4>Definition: root</h4><div style="font-size:15px">
+  A <b>root</b> of <m>f</m> is a number <m>r</m> with <m>f(r) = 0</m>. The graph meets the <m>x</m>-axis there.
+ </div></div>
+ <div class="think">
+  <div class="tag">Think first</div>
+  <svg class="fig" viewBox="0 0 360 190" id="newtThink"></svg>
+  <div class="q"><b>1</b><div><m>f(1) = −1</m> and <m>f(2) = 2</m> for <m>f = x^2 − 2</m>. Where is the root? <button class="reveal" data-a="Between 1 and 2: the sign changes, so the curve crosses the axis. This is the Intermediate Value Theorem (IVT).">Answer</button><br><small>Recall the IVT: <a href="w4.html#p11">Chapter 4, page 11</a> · <a href="../lesson.html#d17">Day 17</a></small></div></div>
+  <div class="q"><b>2</b><div>The red tangent at <m>x = 1</m> has slope 2. Where does it hit the axis? <button class="reveal" data-a="It must rise 1 from −1. Slope 2 means it needs run 0.5: it hits at #x = 1.5#.">Answer</button></div></div>
+ </div>
+</section>
+
+<!-- 25 formula and why -->
+<section class="pg" data-t="04 The step and why" data-ep="4">
+ <div class="thm"><h4>Newton's step</h4><div>
+  From a guess <m>x_n</m> with <m>f′(x_n) ≠ 0</m>, the next guess is
+  <span class="m eq">x_{n + 1} = x_n − \frac{f(x_n)}{f′(x_n)}</span>
+  <span style="font-size:14px;color:var(--dim)">The little <m>n</m> only counts: first guess <m>x_0</m>, then <m>x_1</m>, <m>x_2</m>…</span>
+ </div></div>
+ <h2 class="sec">Why it is true</h2>
+ <p style="font-size:15px">A curve is hard. A line is easy. Near the guess, the curve looks like its tangent line, so we find where the <b>tangent</b> is 0.</p>
+ <div class="proof"><h4>Deriving the step</h4>
+  <ol>
+   <li>Tangent at <m>x_n</m>: <m>y = f(x_n) + f′(x_n)(x − x_n)</m>.</li>
+   <li>Set <m>y = 0</m>: <m>f′(x_n)(x − x_n) = −f(x_n)</m>.</li>
+   <li>Divide by <m>f′(x_n)</m> (not 0): <m>x − x_n = −\frac{f(x_n)}{f′(x_n)}</m>.</li>
+   <li>Add <m>x_n</m>. That <m>x</m> is the next guess.</li>
+  </ol>
+  <div class="qed">∎</div>
+ </div>
+ <div class="see"><b>See</b><div style="font-size:14.5px"><m>f = x^2 − 2</m>, <m>f′ = 2x</m>, start <m>x_0 = 1</m>:
+  <table class="tbl tblx"><tr><th><i>n</i></th><th>guess</th><th><i>f</i>(guess)</th></tr>
+  <tr><td>0</td><td>1</td><td>−1</td></tr><tr><td>1</td><td>1.5</td><td>0.25</td></tr>
+  <tr><td>2</td><td>1.41667</td><td>0.00694</td></tr><tr><td>3</td><td>1.41422</td><td>0.000006</td></tr></table>
+  <m>\sqrt{2} = 1.414213…</m>. Three steps give five correct decimals.
+ </div></div>
+ <svg class="fig" viewBox="0 0 360 180" id="zoomN"></svg>
+ <div class="cap">Zoomed in near the root: step 1 from 1 lands at 1.5, step 2 lands at 1.4167.</div>
+</section>
+
+<!-- 26 examples 17-19 -->
+<section class="pg" data-t="04 Examples 17–19" data-ep="4">
+ <div class="ex"><h4><span>Example 17</span>Two steps for <m>\sqrt{10}</m>, start 3 <em class="on">on-ramp</em></h4><div class="sol">
+  <b>Solution</b><m>f = x^2 − 10</m>, <m>f′ = 2x</m>.
+  <div class="al"><span><m>x_1</m></span><span><m>= 3 − \frac{−1}{6} = 3.16667</m></span><span><m>x_2</m></span><span><m>= 3.16667 − \frac{0.02778}{6.33333} = 3.16228</m></span></div>
+  <span class="why"><m>f(3) = −1</m>: minus a negative moves right. <m>\sqrt{10} = 3.162277…</m></span>
+  <div class="ans"><m>≈ 3.16228</m></div>
+ </div></div>
+ <div class="ex"><h4><span>Example 18</span>The cube root of 10, start 2 <em>standard</em></h4><div class="sol">
+  <b>Solution</b><m>f = x^3 − 10</m>, <m>f′ = 3x^2</m>.
+  <div class="al"><span><m>x_1</m></span><span><m>= 2 − \frac{−2}{12} = 2.16667</m></span><span><m>x_2</m></span><span><m>= 2.16667 − \frac{0.17130}{14.08333} = 2.15450</m></span></div>
+  <span class="why">Check: <m>2.1545^3 ≈ 10.001</m>.</span>
+  <div class="ans"><m>≈ 2.1545</m></div>
+ </div></div>
+ <div class="ex"><h4><span>Example 19</span>Solve <m>x^3 + x − 1 = 0</m>, start 1 <em>Detailed</em></h4><div class="sol">
+  <b>Solution</b><m>f′ = 3x^2 + 1</m>, never 0.
+  <div class="al"><span><m>x_1</m></span><span><m>= 1 − \frac{1}{4} = 0.75</m></span><span><m>x_2</m></span><span><m>= 0.75 − \frac{0.17188}{2.68750} = 0.68605</m></span></div>
+  <span class="why">The true root is 0.68233… One more step gets very close.</span>
+  <div class="ans"><m>x_2 ≈ 0.686</m></div>
+ </div></div>
+ <svg class="fig" viewBox="0 0 360 170" id="cubicN"></svg>
+ <div class="cap">Example 19: the curve <m>y = x^3 + x − 1</m> and the first tangent.</div>
+ <div class="side tip"><b>Tip</b><span>Keep the unrounded value in your calculator memory. Round only the final answer.</span></div>
+</section>
+
+<!-- 27 failures -->
+<section class="pg" data-t="04 When it fails" data-ep="4">
+ <h2 class="sec">Failure 1: a flat tangent</h2>
+ <svg class="fig" viewBox="0 0 360 160" id="failFlat"></svg>
+ <p style="font-size:15px">For <m>f = x^2 − 2</m> start at <m>x = 0</m>: <m>f′(0) = 0</m>. The tangent is level and never meets the axis. The formula divides by 0.</p>
+ <h2 class="sec">Failure 2: going in circles</h2>
+ <svg class="fig" viewBox="0 0 360 180" id="loop"></svg>
+ <div class="see"><b>See</b><div style="font-size:14.5px"><m>f = x^3 − 2x + 2</m>, <m>f′ = 3x^2 − 2</m>.
+  <div class="row"><m>x = 0</m><small><m>0 − \frac{2}{−2} = 1</m></small></div>
+  <div class="row"><m>x = 1</m><small><m>1 − \frac{1}{1} = 0</m>: back to the start!</small></div>
+ </div></div>
+ <div class="cm">
+  <div class="say j" data-mood="wow"><div>0, 1, 0, 1, 0… it is a merry-go-round!</div></div>
+  <div class="say d" data-mood="point"><div>So pick a start near the root, and always check that <m>f</m> is heading to 0.</div></div>
+ </div>
+ <div class="box"><h4>When it works for sure</h4><div style="font-size:15px">Let <m>r</m> be a root, with <m>f′(r) ≠ 0</m> and <m>f″</m> continuous near <m>r</m>. Then every start close enough to <m>r</m> gives guesses that approach <m>r</m>. The theorem does not say how close: a far start can loop, like the one above.</div></div>
+ <h2 class="sec">Why it is so fast</h2>
+ <p style="font-size:15px">For <m>x^2 − 2</m>, call the error <m>e_n = x_n − \sqrt{2}</m>. The step is <m>x_{n + 1} = \frac{x_n^2 + 2}{2x_n}</m>, so</p>
+ <span class="m eq">e_{n + 1} = \frac{x_n^2 + 2}{2x_n} − \sqrt{2}</span>
+ <span class="m eq">= \frac{x_n^2 − 2\sqrt{2} x_n + 2}{2x_n}</span>
+ <span class="m eq">= \frac{(x_n − \sqrt{2})^2}{2x_n} = \frac{e_n^2}{2x_n}</span>
+ <p style="font-size:15px">The new error is the old error <b>squared</b>, divided by <m>2x_n ≈ 2.8</m>. Check with the table on page 25: <m>e_1 = 1.5 − 1.41421 = 0.0858</m>, and <m>\frac{0.0858^2}{3} = 0.00245</m>, the true <m>e_2</m>. So the number of correct decimals roughly doubles each step.</p>
+</section>
+
+<!-- 28 practice, together, mistake -->
+<section class="pg" data-t="04 Practice and mistakes" data-ep="4">
+ <div class="prob"><div class="goalmini">You can take Newton steps.</div>
+  <h4>Problem 7 &nbsp;One step <span class="stars" data-ep="4"></span></h4>
+  <div class="parts">
+   <div class="part">(1) <m>x^2 − 5</m>, start 2 <button class="reveal" data-a="#2 − \frac{−1}{4} = 2.25#">Answer</button></div>
+   <div class="part">(2) <m>x^2 − 3</m>, start 2 <button class="reveal" data-a="#2 − \frac{1}{4} = 1.75#">Answer</button></div>
+   <div class="part">(3) <m>x^2 + x − 3</m>, start 1 <button class="reveal" data-a="#f = −1#, #f′ = 3#: #1 + \frac{1}{3} = \frac{4}{3}#">Answer</button></div>
+   <div class="part">(4) <m>x^2 − 2</m>, start −1 <button class="reveal" data-a="#−1 − \frac{−1}{−2} = −1.5#: it heads to #−\sqrt{2}#.">Answer</button></div>
+  </div>
+ </div>
+ <div class="prob"><div class="goalmini">You can spot trouble.</div>
+  <h4>Problem 8 &nbsp;Think</h4>
+  <div class="parts">
+   <div class="part">(1) Take a second step for <m>x^2 − 5</m> from 2.25. <button class="reveal" data-a="#2.25 − \frac{0.0625}{4.5} = 2.23611#, and #\sqrt{5} = 2.23607#.">Answer</button></div>
+   <div class="part">(2) <m>2x − 6</m>, start 10. <button class="reveal" data-a="#10 − \frac{14}{2} = 3#: exact in one step, because the curve is its own tangent.">Answer</button></div>
+   <div class="part">(3) Which start fails for <m>x^2 − 4</m>? <button class="reveal" data-a="#x = 0#: the slope #2x# is 0 there.">Answer</button></div>
+   <div class="part">(4) <m>x^3 − 8</m>, start 1. <button class="reveal" data-a="#1 − \frac{−7}{3} = \frac{10}{3}#. It jumps past the root 2, then comes back.">Answer</button></div>
+  </div>
+ </div>
+ <div class="together">
+  <div class="tag">Together</div>
+  <p>One step for <m>\sqrt{7}</m> from 3. Tap a tile, then a box.</p>
+  <p style="margin-top:8px"><b>1</b> <m>f(3) = 9 − 7 =</m> <span class="blank" data-k="2"></span></p>
+  <p><b>2</b> <m>f′(3) =</m> <span class="blank" data-k="6"></span></p>
+  <p><b>3</b> <m>x_1 = 3 − \frac{2}{6} =</m> <span class="blank" data-k="8/3"></span></p>
+  <div class="picks"><button>6</button><button>8/3</button><button>0</button><button>2</button><button>10/3</button></div>
+  <p class="done">8/3 ≈ 2.667, near √7 ≈ 2.646.</p>
+ </div>
+ <div class="warn"><h4>Common mistake: sign or fraction upside down</h4>
+  <p class="no"><m>x + \frac{f}{f′}</m> &nbsp;or&nbsp; <m>x − \frac{f′}{f}</m></p>
+  <p class="yes"><m>x − \frac{f}{f′}</m></p>
+  <p style="font-size:14.5px">For <m>\sqrt{7}</m> from 3, a plus gives 3.33, further away. <b>Rule:</b> old guess minus height over slope.</p>
+ </div>
+ <div class="further"><div class="tag">Think further</div>
+  <p>Show that for <m>x^2 − 2</m> one step is the average of <m>x</m> and <m>\frac{2}{x}</m>.</p>
+  <div class="part"><button class="reveal" data-a="#x − \frac{x^2 − 2}{2x} = \frac{x^2 + 2}{2x} = \frac{1}{2}(x + \frac{2}{x})#. People used this long ago.">Show idea</button></div>
+ </div>
+</section>
+
+<!-- 29 explore -->
+<section class="pg explore" data-t="Explore: the soda can">
+ <div class="strip"><div class="n">✦</div><div><small>Explore &amp; connect · Design</small><h1>The soda can</h1></div></div>
+ <div class="cm">
+  <span class="nar">At the recycling bin</span>
+  <svg class="fig" viewBox="0 0 360 180" id="cans"></svg>
+  <div class="say j" data-mood="think"><div>A can holds 355 cm³. Which shape uses the least metal?</div></div>
+  <div class="say d" data-mood="point"><div>Constraint: the volume. To make best: the surface. You know the plan.</div></div>
+ </div>
+ <div class="board"><h4>Build and solve</h4>
+  <small>Volume: <m>π r^2 h = 355</m>, so <m>h = \frac{355}{π r^2}</m>.</small><br>
+  <small>Metal: two circles and the side.</small>
+  <span class="m eq">S = 2π r^2 + 2π r h = 2π r^2 + \frac{710}{r}</span>
+  <small><m>S′ = 4π r − \frac{710}{r^2} = 0</m>, so <m>r^3 = \frac{710}{4π} ≈ 56.5</m> and <m>r ≈ 3.84</m> cm.</small><br>
+  <small>Then <m>h ≈ 7.67</m> cm <m>= 2r</m>, and <m>S ≈ 277.5</m> cm². <m>S″ &gt; 0</m>: a bottom.</small>
+ </div>
+ <svg class="fig" viewBox="0 0 360 180" id="canPlot"></svg>
+ <div class="see"><b>See</b><div style="font-size:14.5px">No cube-root button? Newton on <m>r^3 − 56.5</m> from 4: <m>4 − \frac{7.5}{48} = 3.844</m>. One step!</div></div>
+ <div class="further"><div class="tag">Explore</div><p>A thin can with <m>r = 3.1</m> cm needs about 289 cm². Why do shops still sell thin cans?</p>
+  <div class="part"><button class="reveal" data-a="Maths found the least metal. Real makers also care about how it fits a hand, a shelf or a box, and how thick the lids are. A model answers only what you ask it.">Show idea</button></div></div>
+</section>
+
+<!-- 30 tech tool -->
+<section class="pg tool" data-t="Tech tool: Newton steps">
+ <div class="strip"><div class="n">⚙</div><div><small>Tech tool</small><h1>Watch Newton find <m>\sqrt{2}</m></h1></div></div>
+ <p style="font-size:15px">Choose a start and a number of steps. Each red dashed line is one tangent. Try the start <b>0</b>, and a negative start.</p>
+ <svg class="fig" viewBox="0 0 360 240" id="tool"></svg>
+ <label>start <m>x_0</m> = <span id="w9sv">3</span></label><input type="range" id="w9s" min="-3" max="3" step="0.5" value="3">
+ <label>steps = <span id="w9nv">1</span></label><input type="range" id="w9n" min="0" max="5" step="1" value="1">
+ <div class="read">
+  <div>current guess<b id="w9x">1.83333</b></div>
+  <div><m>f</m>(guess)<b id="w9f">1.36111</b></div>
+  <div>distance from the root<b id="w9e">0.41912</b></div>
+ </div>
+ <div class="cm"><div class="say j" data-mood="wow"><div>Negative starts find <m>−\sqrt{2}</m>! The start picks which root you get.</div></div>
+ <div class="say d" data-mood="proud"><div>And near the root, the correct digits pile up fast.</div></div></div>
+</section>
+
+<!-- 31 review summary -->
+<section class="pg review" data-t="Review: summary" data-day="d45">
+ <div class="strip"><div class="n">✔</div><div><small>Chapter 9 · Rates and best values</small><h1>Review</h1></div></div>
+ <a class="les" href="../lesson.html#d45"><b>Lesson</b>Day 45: midterm test, weeks 1 to 9 ›</a>
+ <div class="board"><h4>Delta's summary</h4>
+  <small>❶ Related rates: link, differentiate in <m>t</m>, numbers last.</small>
+  <span class="m eq">\frac{dA}{dt} = \frac{dA}{ds} · \frac{ds}{dt}</span>
+  <small>❷ Shapes give extra links: Pythagoras, similar triangles.</small><br>
+  <small>❸ Best value: check <m>f′ = 0</m> <b>and</b> the ends.</small><br>
+  <small>❹ Newton:</small>
+  <span class="m eq">x_{n + 1} = x_n − \frac{f(x_n)}{f′(x_n)}</span>
+ </div>
+ <div class="sum"><h4>Day by day: the trap to dodge</h4>
+  <p style="font-size:14.5px"><b>41</b> <span class="hl">every changing letter brings its rate</span>.</p>
+  <p style="font-size:14.5px"><b>42</b> <span class="hl">plug in numbers last</span>; minus for shrinking.</p>
+  <p style="font-size:14.5px"><b>43</b> <span class="hl">compare flat points and ends</span>.</p>
+  <p style="font-size:14.5px"><b>44</b> <span class="hl">minus, height over slope</span>; a flat tangent fails.</p>
+ </div>
+ <svg class="fig" viewBox="0 0 360 120" id="sumMap"></svg>
+ <div class="cm"><div class="say d" data-mood="point"><div>Next page: the midterm map. Then 10 Basic, 10 Standard and the <b>Boss</b>.</div></div></div>
+</section>
+
+<!-- 32 midterm map -->
+<section class="pg review" data-t="Review: midterm map">
+ <h2 class="sec">Midterm map: nine weeks</h2>
+ <p style="font-size:15px">The midterm covers weeks 1 to 9. Say each rule aloud. If one feels shaky, tap its week.</p>
+ <table class="tbl"><tr><th>week</th><th>keep this</th></tr>
+  <tr><td><a href="../lesson.html#d4">1</a></td><td><m>x^{−n} = \frac{1}{x^n}</m>, <m>x^{1/2} = \sqrt{x}</m></td></tr>
+  <tr><td><a href="../lesson.html#d9">2</a></td><td><m>ln(ab) = ln a + ln b</m> (a, b positive)</td></tr>
+  <tr><td><a href="../lesson.html#d13">3</a></td><td>limit: where you are heading</td></tr>
+  <tr><td><a href="../lesson.html#d19">4</a></td><td>slope from the definition</td></tr>
+  <tr><td><a href="../lesson.html#d21">5</a></td><td><m>(x^n)′ = n x^{n − 1}</m>, product, quotient</td></tr>
+  <tr><td><a href="../lesson.html#d26">6</a></td><td><m>(f(g))′ = f′(g) · g′</m></td></tr>
+  <tr><td><a href="../lesson.html#d31">7</a></td><td><m>(e^x)′ = e^x</m>, <m>(ln x)′ = \frac{1}{x}</m></td></tr>
+  <tr><td><a href="../lesson.html#d36">8</a></td><td><m>f′</m>: rising. <m>f″</m>: bending.</td></tr>
+  <tr><td><a href="#p3">9</a></td><td>rates, best values, Newton</td></tr></table>
+ <svg class="fig" viewBox="0 0 360 150" id="midMap"></svg>
+ <div class="prob"><h4>Quick mix from earlier weeks</h4>
+  <div class="parts">
+   <div class="part">(1) <m>log_2 32</m> <button class="reveal" data-a="5, because #2^5 = 32#.">Answer</button></div>
+   <div class="part">(2) <m>\frac{d}{dx} ln(x^2 + 1)</m> <button class="reveal" data-a="#\frac{2x}{x^2 + 1}#">Answer</button></div>
+   <div class="part">(3) <m>\frac{d}{dx} e^{3x}</m> <button class="reveal" data-a="#3e^{3x}#">Answer</button></div>
+   <div class="part">(4) <m>\lim_{x->2} \frac{x^2 − 4}{x − 2}</m> <button class="reveal" data-a="#x + 2 → 4#">Answer</button></div>
+  </div>
+ </div>
+</section>
+
+<!-- 33 basic -->
+<section class="pg review" data-t="Review: Basic 01–10">
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>01 &nbsp;<m>A = s^2</m>. What is <m>\frac{dA}{dt}</m>?</h4>
+  <div class="mc">
+   <button data-w="The side rate is missing. With s = 3 moving 2 per second, #2s = 6#, but the area really grows 12 per second. Rule: a changing letter brings its own rate.">2s</button>
+   <button data-r="Power rule outside, times the rate of the inside: #2s · \frac{ds}{dt}#. With s = 3, rate 2: 12.">2s · ds/dt</button>
+   <button data-w="The power did not come down. With s = 3, rate 2 this gives #9 · 2 = 18#, but the true rate is 12. Rule: #(s^2)′ = 2s · s′#.">s² · ds/dt</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>02 &nbsp;Side 7 cm, growing 2 cm/s. Area rate?</h4>
+  <div class="part"><button class="reveal" data-a="Link: #A = s^2#.&lt;br&gt;In time: #\frac{dA}{dt} = 2s · \frac{ds}{dt}#.&lt;br&gt;Numbers last: #2(7)(2) = 28#.&lt;br&gt;Check: in 0.01 s, #7.02^2 − 49 = 0.2804#, about 28 per second. Answer: 28 cm²/s.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>03 &nbsp;A circle has <m>r = 3</m>, growing 2. Area rate?</h4>
+  <div class="mc">
+   <button data-w="You dropped the 2 from the power: #π · 3 · 2 = 6π#. From r = 3 to 3.02 the area gains about 0.38 in 0.01 s, that is #12π#. Rule: #(π r^2)′ = 2π r · r′#.">6π</button>
+   <button data-r="#2π r · r′ = 2π(3)(2) = 12π#.">12π</button>
+   <button data-w="That is the area #π · 3^2 = 9π#, not its rate. The rate is #2π(3)(2) = 12π#. Rule: differentiate before putting numbers in.">9π</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>04 &nbsp;A cube: <m>s = 3</m> cm, growing 0.5 cm/s. Volume rate?</h4>
+  <div class="part"><button class="reveal" data-a="Link: #V = s^3#.&lt;br&gt;In time: #\frac{dV}{dt} = 3s^2 · \frac{ds}{dt}# (power rule, then the side rate).&lt;br&gt;Numbers last: #3(3^2)(0.5) = 3(9)(0.5) = 13.5#.&lt;br&gt;Answer: 13.5 cm³/s, growing.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>05 &nbsp;Two numbers add to 12. Largest product?</h4>
+  <div class="mc">
+   <button data-w="That is the x that wins, not the product. The question asks for #6 · 6 = 36#. Rule: answer what was asked.">6</button>
+   <button data-r="#P = x(12 − x)#, #P′ = 12 − 2x = 0#, x = 6, product 36.">36</button>
+   <button data-w="You guessed the pair 4 and 8: #4 · 8 = 32#. But #6 · 6 = 36# is bigger, and the slope #12 − 2x# is 0 only at 6. Rule: solve slope = 0.">32</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>06 &nbsp;Find the lowest value of <m>x^2 − 6x + 11</m>.</h4>
+  <div class="part"><button class="reveal" data-a="#f′ = 2x − 6 = 0# gives #x = 3#.&lt;br&gt;#f″ = 2 > 0#: a bottom, and the only flat point, so it is the lowest of all.&lt;br&gt;Value: #f(3) = 9 − 18 + 11 = 2#.&lt;br&gt;Check: #f(2) = 3#, #f(4) = 3#, both higher. Lowest value 2.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>07 &nbsp;<m>f′(c) = 0</m> and <m>f″(c) &lt; 0</m>. The point is a</h4>
+  <div class="mc">
+   <button data-w="Signs are swapped. For #−x^2# we have #f″ = −2 < 0#, and 0 is the highest point: #f(1) = −1 < f(0) = 0#. Rule: negative second derivative means a top.">bottom</button>
+   <button data-r="The slope falls through 0, so the curve goes up then down: a top.">top</button>
+   <button data-w="That would need #f″ = 0# and no change of bend. Here #f″ < 0#: for #−x^2#, 0 is a top, #−1 < 0# on both sides. Rule: f″ &lt; 0 at a flat point means a top.">flat but neither</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>08 &nbsp;One Newton step for <m>x^2 − 6</m> from 2.</h4>
+  <div class="part"><button class="reveal" data-a="#f(2) = 4 − 6 = −2#, #f′ = 2x#, so #f′(2) = 4#.&lt;br&gt;#x_1 = 2 − \frac{−2}{4} = 2 + 0.5 = 2.5#.&lt;br&gt;Check: #2.5^2 = 6.25#, close to 6 (#\sqrt{6} ≈ 2.449#).">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>09 &nbsp;When does a Newton step fail?</h4>
+  <div class="mc">
+   <button data-w="If #f(x_n) = 0# you are already at a root: the step is #x − 0 = x#. For #x^2 − 4# at 2 nothing moves. Rule: the trouble is a zero slope, not a zero height.">when f = 0</button>
+   <button data-r="The formula divides by f′, and a level tangent never meets the axis.">when f′ = 0</button>
+   <button data-w="A negative slope works: #x^2 − 2# at −1 has f′ = −2 and gives −1.5, near #−\sqrt{2}#. Rule: only slope 0 stops the step.">when f′ &lt; 0</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>10 &nbsp;Water drains from a tank. What sign is <m>\frac{dV}{dt}</m>, and why?</h4>
+  <div class="part"><button class="reveal" data-a="Negative. The rate is change in V ÷ time. Draining means V gets smaller, so the change is negative while the time step is positive.&lt;br&gt;Example: 500 L to 498 L in 1 min gives #\frac{498 − 500}{1} = −2# L/min.">Show solution</button></div></div>
+</section>
+
+<!-- 34 standard -->
+<section class="pg review" data-t="Review: Standard 11–20">
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>11 &nbsp;A 10 m ladder, bottom 6 m out, sliding 1 m/s. Top rate (m/s)?</h4>
+  <div class="mc">
+   <button data-w="Fraction flipped: #−\frac{8}{6}#. From #2x x′ + 2y y′ = 0#: #y′ = −\frac{6}{8}#. Check x = 6.01: y = 7.9925, down 0.0075 in 0.01 s. Rule: #y′ = −\frac{x}{y} x′#.">−4/3</button>
+   <button data-r="y = 8. #2(6)(1) + 2(8) y′ = 0#, so #y′ = −0.75#.">−3/4</button>
+   <button data-w="Sign lost: the top goes down, y drops from 8 to 7.9925 in 0.01 s. So the rate is −0.75. Rule: a shrinking length has a negative rate.">3/4</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>12 &nbsp;A balloon gains <m>64π</m> cm³/s. How fast is <m>r</m> growing when <m>r = 4</m>?</h4>
+  <div class="part"><button class="reveal" data-a="Link: #V = \frac{4}{3}π r^3#.&lt;br&gt;In time: #\frac{dV}{dt} = 4π r^2 · \frac{dr}{dt}#.&lt;br&gt;Numbers last: #64π = 4π(16) · r′ = 64π · r′#.&lt;br&gt;So #r′ = 1# cm/s.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>13 &nbsp;Cone tank (<m>r = h/2</m>), <m>\frac{dV}{dt} = 9π</m>. Find <m>\frac{dh}{dt}</m> at <m>h = 6</m>.</h4>
+  <div class="mc">
+   <button data-w="Kept r fixed at #\frac{h}{2} = 3#: #V = 3π h# gives #h′ = 3#. But r grows with h: #V = \frac{π}{12} h^3#, slope #9π h′#. Rule: swap r for h before differentiating.">3</button>
+   <button data-r="#\frac{π}{4}(36) h′ = 9π h′ = 9π#, so #h′ = 1#.">1</button>
+   <button data-w="Used r = h: #π h^2 = 36π#, so #\frac{1}{4}#. But r is half of h: #\frac{π}{4} h^2 = 9π#, giving 1. Rule: take the shape fact from the drawing.">1/4</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>14 &nbsp;Cars: <m>x = 9</m> growing 30, <m>y = 12</m> growing 45. How fast is <m>D</m> growing?</h4>
+  <div class="part"><button class="reveal" data-a="Link: #D^2 = x^2 + y^2#. Now #D = \sqrt{81 + 144} = 15#.&lt;br&gt;In time, divided by 2: #D D′ = x x′ + y y′#.&lt;br&gt;Numbers last: #15 D′ = 9(30) + 12(45) = 270 + 540 = 810#.&lt;br&gt;So #D′ = 54#: the gap grows 54 km/h.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>15 &nbsp;Lamp 6 m, person 2 m walking away at 2 m/s. Shadow rate?</h4>
+  <div class="mc">
+   <button data-w="Used #\frac{s}{2} = \frac{x}{6}#, so #s = \frac{x}{3}#. The big base is x + s: #s = \frac{x}{2}#, rate 1. Rule: go to the shadow tip.">2/3 m/s</button>
+   <button data-r="#s = \frac{x}{2}#, so #s′ = \frac{1}{2}(2) = 1#.">1 m/s</button>
+   <button data-w="That is the tip: #x + s = \frac{3}{2}x#, rate 3. The shadow alone is #\frac{x}{2}#, rate 1. Rule: read which length is asked.">3 m/s</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>16 &nbsp;Three-sided fence of 60 m against a wall. Largest area?</h4>
+  <div class="part"><button class="reveal" data-a="Two sides #x# (away from the wall) and one side #60 − 2x#.&lt;br&gt;#A = x(60 − 2x) = 60x − 2x^2#, with #0 ≤ x ≤ 30#.&lt;br&gt;#A′ = 60 − 4x = 0# gives #x = 15#. #A″ = −4 &lt; 0#: a top.&lt;br&gt;Ends: #A(0) = A(30) = 0#. So 15 m by 30 m, area 450 m².">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>17 &nbsp;Max of <m>f(x) = x^3 − 12x</m> on <m>[0, 5]</m>.</h4>
+  <div class="mc">
+   <button data-w="That is the value at the flat point: #f(2) = −16#, which is a minimum. The end gives #f(5) = 65#. Rule: compare flat points and ends.">−16</button>
+   <button data-r="#3x^2 − 12 = 0# at x = 2. Values #f(0) = 0#, #f(2) = −16#, #f(5) = 65#.">65</button>
+   <button data-w="Took x = −2, which is outside [0, 5]: #f(−2) = 16#. Inside, the largest is #f(5) = 65#. Rule: only use points in the interval.">16</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>18 &nbsp;Smallest <m>x + \frac{25}{x}</m> for <m>x &gt; 0</m>.</h4>
+  <div class="part"><button class="reveal" data-a="#f′ = 1 − \frac{25}{x^2} = 0# gives #x^2 = 25#, so #x = 5# (#x > 0#).&lt;br&gt;#f″ = \frac{50}{x^3} > 0#: a bottom, and the only flat point.&lt;br&gt;Value: #5 + \frac{25}{5} = 10#.&lt;br&gt;Check: #f(4) = 10.25#, #f(6) ≈ 10.17#, both higher.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>19 &nbsp;Newton for <m>x^3 − 2</m> from 1 gives <m>x_1</m> =</h4>
+  <div class="mc">
+   <button data-w="You added f over f′: #1 + \frac{−1}{3} = \frac{2}{3}#. Here #f = −1#, and #1 − \frac{−1}{3} = \frac{4}{3}#. Rule: old guess minus f over f′.">2/3</button>
+   <button data-r="#f = −1#, #f′ = 3#: #1 − \frac{−1}{3} = \frac{4}{3}#.">4/3</button>
+   <button data-w="Fraction upside down: #1 − \frac{3}{−1} = 4#, but #4^3 = 64#, far from 2. The step is #1 − \frac{−1}{3}#. Rule: height over slope.">4</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>20 &nbsp;<m>x^2 + y^2 = 100</m>, <m>x = 8</m>, <m>\frac{dx}{dt} = 3</m>, <m>y &gt; 0</m>. Find <m>\frac{dy}{dt}</m>.</h4>
+  <div class="part"><button class="reveal" data-a="First #y#: #64 + y^2 = 100#, so #y = 6#.&lt;br&gt;In time: #2x · x′ + 2y · y′ = 0#.&lt;br&gt;Numbers last: #2(8)(3) + 2(6) y′ = 48 + 12 y′ = 0#.&lt;br&gt;So #y′ = −4#: y shrinks while x grows.">Show solution</button></div></div>
+</section>
+
+<!-- 35 boss -->
+<section class="pg review boss" data-t="Boss battle and chapter clear">
+ <div class="strip"><div class="n">☠</div><div><small>Challenge 21–25</small><h1>Boss battle!</h1></div></div>
+ <div class="cm">
+  <svg class="fig" viewBox="0 0 360 150" id="bossArt"></svg>
+  <div class="hp">BOSS HP <i></i></div>
+  <div class="say d" data-mood="point"><div>Captain Freeze! He puts numbers in too early. Each problem you crack takes one fifth of his HP.</div></div>
+ </div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>21 &nbsp;Explain why numbers go in after differentiating.</h4>
+  <div class="part"><button class="reveal" data-a="Differentiating asks how the link changes over moments near now. A link like #x^2 + y^2 = 25# is true at every moment, so both sides may be differentiated.&lt;br&gt;A number such as #x = 3# is true at one moment only. Put in early, #3^2 + y^2 = 25# says x never changes, so its rate becomes 0.&lt;br&gt;Example: the ladder would give #2y · y′ = 0#, so #y′ = 0#, but the true rate is −1.5 m/s.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>22 &nbsp;A 5 m ladder slides out at 1 m/s. At what <m>x</m> do the top and bottom move equally fast?</h4>
+  <div class="mc">
+   <button data-w="Half the ladder is not the point. At x = 2.5, y = 4.33 and #y′ = −\frac{2.5}{4.33} ≈ −0.58#, not −1. Rule: speeds match when x = y.">2.5</button>
+   <button data-r="#y′ = −\frac{x}{y}# has size 1 when x = y, so #2x^2 = 25#, #x = \frac{5}{\sqrt{2}} ≈ 3.54#.">5/√2</button>
+   <button data-w="At x = 4, y = 3 and #y′ = −\frac{4}{3}#: the top is already faster. Equal speed needs x = y: #2x^2 = 25#. Rule: set #\frac{x}{y} = 1#.">4</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>23 &nbsp;Biggest rectangle under <m>y = 12 − x^2</m>, with its base on the <m>x</m>-axis, centred.</h4>
+  <svg class="fig" viewBox="0 0 360 160" id="parab"></svg>
+  <div class="part"><button class="reveal" data-a="Put the corner at #(x, 12 − x^2)#. Width #2x#, height #12 − x^2#, with #0 ≤ x ≤ \sqrt{12}#.&lt;br&gt;#A = 2x(12 − x^2) = 24x − 2x^3#.&lt;br&gt;#A′ = 24 − 6x^2 = 0# gives #x^2 = 4#, #x = 2#. #A″ = −12x = −24 &lt; 0#: a top.&lt;br&gt;Ends give area 0. So 4 wide, 8 high, area 32.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>24 &nbsp;Open box, square base, 108 cm² of material. Biggest volume?</h4>
+  <div class="mc">
+   <button data-w="That is the best base side x = 6, not the volume. Height is #\frac{108 − 36}{24} = 3#, so #V = 36 · 3 = 108#. Rule: answer what was asked.">6</button>
+   <button data-r="#x^2 + 4xh = 108#, #V = 27x − \frac{x^3}{4}#, #V′ = 27 − \frac{3x^2}{4} = 0#, x = 6, h = 3, V = 108.">108</button>
+   <button data-w="Used a cube, all sides #\sqrt{21.6} ≈ 4.65#: #V ≈ 100#. An open box does better with x = 6, h = 3: 108. Rule: set V′ = 0, do not guess the shape.">100</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>25 &nbsp;Two Newton steps for <m>x^3 − 3x + 3</m> from <m>x = 0</m>. What happens if you start at 1?</h4>
+  <div class="part"><button class="reveal" data-a="#f′ = 3x^2 − 3#.&lt;br&gt;From 0: #f(0) = 3#, #f′(0) = −3#, so #x_1 = 0 − \frac{3}{−3} = 1#.&lt;br&gt;Step 2: #f′(1) = 3 − 3 = 0#. The tangent at 1 is level, so #x_2# would divide by 0: the method fails.&lt;br&gt;Start at 1: it fails at once, for the same reason. Pick another start, e.g. #−2#: #−2 − \frac{1}{9} ≈ −2.11#, near the true root #−2.1038#.">Show solution</button></div></div>
+ <div class="cm clear">
+  <span class="sfx">Chapter clear!</span>
+  <svg class="fig" viewBox="0 0 360 122" id="clearArt"></svg>
+  <p style="font-weight:700">Stars this chapter: <span class="startotal">0</span></p>
+  <div class="say j" data-mood="proud"><div>Draw, link, differentiate, then numbers. Word problems are not scary now!</div></div>
+  <div class="say d" data-mood="laugh"><div>Good luck on the midterm. Next, Chapter 10: going backwards, the integral.</div></div>
+ </div>
+</section>
+
+</div>
+
+<nav id="bar"><button id="prev">‹</button><button id="cbtn">Contents</button><span id="pno"></span><button class="nx" id="next">Next ›</button></nav>
+<div id="toc"><div><h3>Contents</h3><div id="tocl"></div></div></div>
+<script src="book.js"></script>
+<script src="toon.js"></script>
+<script>
+/* pictures */
+{const T=(x,y,t,c=INK,a='middle',s=13)=>label(x,y,t,{c,a,s});
+const box=(x,y,w,h,f,s=INK,sw=2,r=0)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${f}" stroke="${s}" stroke-width="${sw}"/>`;
+const ci=(x,y,r,f,s=INK,sw=2,x2='')=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" stroke="${s}" stroke-width="${sw}" ${x2}/>`;
+const poly=(p,f,s=INK,sw=2)=>`<path d="M${p}Z" fill="${f}" stroke="${s}" stroke-width="${sw}" stroke-linejoin="round"/>`;
+const W9R='#ef5f6b',W9B='#2f7de1',W9Y='#ffc93c',W9D='#5b6576',W9G='#0e7c75';
+
+S('coverArt',`${stroke('M40 20V180H200',INK,5)}${stroke('M40 52L140 180',W9R,9)}${[0,1,2,3,4].map(k=>stroke(`M${48+k*20} ${66+k*25.6}l-8 6`,INK,3)).join('')}${arrow(148,166,192,166,W9B,4)}${arrow(56,30,56,62,W9B,4)}${T(172,152,'2 m/s',W9B,'middle',15)}${T(80,30,'? m/s',W9B,'middle',15)}${toonAt('j','wow',92,46,.85)}${toonAt('d','point',232,62,1.45)}`);
+
+S('ripple',bg(170,'#e8f6fb',10)+[58,44,28,12].map((r,k)=>`<ellipse cx="120" cy="92" rx="${r*1.7}" ry="${r}" fill="${k?'none':'#cdeefa'}" stroke="${W9B}" stroke-width="${3-k*.5}"/>`).join('')+ci(120,92,6,'#8a8f99')+arrow(120,92,218,92,INK,2)+T(168,84,'r')+arrow(222,92,252,92,W9R,3)+T(290,88,'+0.5 m',W9R)+T(290,106,'each second',W9R,'middle',11)+T(120,24,'area = π r²'));
+
+S('sqThink',bg(140,'#f4f6f9',10)+box(70,30,84,84,'#bfe6ff')+T(112,126,'3')+T(112,78,'area 9')+box(208,14,100,100,'#fff6d9',W9R,2)+box(208,30,84,84,'#bfe6ff')+T(258,128,'side 3 + a bit',W9R,'middle',11)+arrow(164,72,198,72,W9R,3));
+
+S('flow',AR+[['time t','#f4f6f9',INK],['side s','#e8f1fd',W9B],['area A','#fdecee',W9R]].map(([t,c,f],k)=>box(6+k*128,22,92,44,c,INK,2,12)+T(52+k*128,50,t,f,'middle',14)).join('')+arrow(101,44,131,44)+arrow(229,44,259,44)+T(116,86,'ds/dt = 2',W9D)+T(244,86,'dA/ds = 6',W9D));
+
+S('strips',bg(200,'#fff',10)+box(80,44,130,130,'#bfe6ff')+box(210,44,30,130,'#fff1b8')+box(80,14,130,30,'#fff1b8')+box(210,14,30,30,'#fdc2c7')+T(145,115,'s²','#1d2433','middle',20)+T(145,192,'s')+T(68,114,'s')+T(225,192,'Δs',W9R)+T(68,33,'Δs',W9R)+T(225,115,'sΔs')+T(145,34,'sΔs')+stroke('M242 24L268 24',W9R,1.5)+T(270,28,'(Δs)²: tiny',W9R,'start',12));
+
+S('balloon',bg(140,'#fdecee',10)+`<ellipse cx="120" cy="66" rx="52" ry="56" fill="${W9R}" stroke="${INK}" stroke-width="2.5"/><ellipse cx="102" cy="42" rx="9" ry="14" fill="#fff" opacity=".4"/>`+poly('114 121L126 121L120 130','#c9414c')+stroke('M120 66H172','#fff',2.5)+label(146,58,'r = 5',{c:'#fff',s:13})+arrow(232,100,190,86,W9B,4)+T(268,104,'air: 100π',W9B)+T(268,122,'cm³ each second',W9B,'middle',11)+T(268,50,'dr/dt = ?',INK,'middle',15));
+
+S('ladder',bg(170,'#f4f6f9',10)+stroke('M90 14V144H330',INK,4)+stroke('M90 48L162 144',W9R,6)+ci(90,48,5,W9Y)+ci(162,144,5,W9Y)+T(126,162,'x = 3')+T(80,100,'y = 4',INK,'end')+T(140,90,'5 m',W9R,'start')+arrow(174,132,224,132,W9B,3.5)+T(206,120,'2 m/s',W9B)+arrow(68,48,68,80,W9B,3.5)+T(60,42,'? m/s',W9B));
+
+S('cone',bg(200,'#f4f6f9',10)+poly('90 30L230 30L160 180','#fff')+poly('128 111L192 111L160 180','#8fd8f2')+stroke('M160 30H230',W9D,2,'stroke-dasharray="4 3"')+T(196,23,'5')+stroke('M160 111H192',W9R,3)+T(177,104,'r',W9R)+stroke('M260 30V180M252 30h16M252 180h16',W9D,2)+T(274,110,'10',INK,'start')+stroke('M112 111V180M106 111h12M106 180h12',W9B,2)+T(100,150,'h',W9B,'end',15));
+
+S('steps',AR+['Draw','Link','d/dt','Numbers','Solve'].map((t,k)=>box(3+k*73,24,62,48,['#f4f6f9','#e8f1fd','#f0ebff','#fff6d9','#fdecee'][k],INK,2,10)+T(34+k*73,44,String(k+1),W9D)+T(34+k*73,63,t,INK,'middle',12)).join('')+[0,1,2,3].map(k=>arrow(66+k*73,48,75+k*73,48,INK,2)).join(''));
+
+/* lamp 6 m, person 2 m at x = 3 m, shadow 1.5 m: scale 56 px/m across, 24 px/m up */
+S('similar',bg(190,'#1f2a44',10)+stroke('M20 160H340','#cfd6e2',3)+stroke('M40 160V16','#cfd6e2',5)+ci(40,16,9,W9Y)+poly('40 16L292 160L40 160','rgba(255,228,138,.16)','none',0)+stroke('M40 16L292 160',W9Y,2)+ci(208,104,8,'#ffd9b8')+stroke('M208 112V140L198 160M208 140L218 160M196 126H220','#7cc4ff',4)+stroke('M208 160H292',W9R,5)+label(30,92,'6 m',{c:'#fff',a:'end',s:12})+label(230,108,'2 m',{c:'#fff',a:'start'})+label(124,178,'x',{c:'#fff',s:15})+label(250,178,'s',{c:'#ff9aa2',s:15})+label(316,152,'tip',{c:'#ffe48a'}));
+
+S('sand',bg(130,'#fff7e0',10)+poly('80 112L220 112L150 42','#e8c95a')+stroke('M150 6V38',W9Y,4,'stroke-dasharray="3 4"')+stroke('M150 42V112',INK,1.5,'stroke-dasharray="4 3"')+T(158,82,'h',INK,'start')+T(186,126,'r = h')+T(286,62,'18π m³',W9R,'middle',15)+T(286,82,'each minute',W9D,'middle',12));
+
+S('cars',bg(190,'#eef3e8',10)+box(10,142,340,30,'#c9ced8','none',0)+box(52,10,30,162,'#c9ced8','none',0)+stroke('M10 157H350M67 10V172','#fff',2,'stroke-dasharray="10 8"')+stroke('M67 157L235 157L67 52Z','none',0)+stroke('M250 157L67 46',W9R,2.5,'stroke-dasharray="6 4"')+box(235,146,40,20,W9B,INK,2,6)+box(57,28,20,40,W9R,INK,2,6)+arrow(280,156,326,156,W9B,3.5)+arrow(92,56,92,16,W9R,3.5)+T(255,136,'A: 60 km/h',W9B)+T(104,26,'B: 80 km/h',W9R,'start')+T(160,188,'x = 3',INK)+T(42,108,'y = 4',INK,'end',12)+T(182,94,'D = 5',W9R,'start',14));
+
+S('garden',bg(170,'#dff1d6',10)+box(100,34,160,110,'#c8a77a',W9R,4)+stroke('M100 34H260V144H100Z','#7a4b22',4,'stroke-dasharray="2 14"')+[0,1,2].map(r=>[0,1,2,3,4].map(k=>poly(`${122+k*29} ${62+r*30}l7 0l-3.5 14`,'#f2872b',INK,1)+stroke(`M${125.5+k*29} ${62+r*30}l-4-7M${125.5+k*29} ${62+r*30}l4-7`,'#3c8d3c',2)).join('')).join('')+T(180,24,'20 − x')+T(88,94,'x',INK,'end',16)+T(310,90,'40 m',W9R,'middle',15)+T(310,108,'of fence',W9R,'middle',12));
+
+{const f=x=>x<1?2*x:x<2?2+0*x:x,p=plot('kinds',x=>-(x-1)*(x-3)*(x-4.4)/2.2+2,.2,5,-.6,7.4),g=x=>-(x-1)*(x-3)*(x-4.4)/2.2+2;
+ const d=x=>(g(x+1e-4)-g(x-1e-4))/2e-4;let c=[];for(let x=.3;x<4.9;x+=.01)if(d(x)*d(x+.01)<=0)c.push(x+.005);
+ S('kinds',p.svg+c.map(x=>plotSeg(p,x-.4,g(x),x+.4,g(x),W9R,3)+plotDot(p,x,g(x),W9Y)).join('')+plotDot(p,.2,g(.2),W9B)+plotDot(p,5,g(5),W9B)+label(p.X(.2)+9,p.Y(g(.2))+4,'end a',{c:W9B,a:'start'})+label(p.X(5)-9,p.Y(g(5))+8,'end b',{c:W9B,a:'end'})+label(p.X(c[0]),p.Y(g(c[0]))+22,'critical',{c:W9R})+label(p.X(c[1]),p.Y(g(c[1]))-14,'critical',{c:W9R}))}
+
+{const p=plot('flatTop',x=>4-(x-2)**2,-.2,4.2,-.6,5.4),f=x=>4-(x-2)**2,tg=(a,c)=>plotSeg(p,a-.55,f(a)+2*(a-2)*.55,a+.55,f(a)-2*(a-2)*.55,c,3)+plotDot(p,a,f(a),c);
+ S('flatTop',p.svg+tg(.8,W9R)+tg(2,W9Y)+tg(3.2,'#7a5cd6')+label(p.X(.5),p.Y(3.6),'slope +',{c:W9R})+label(p.X(.5),p.Y(3.6)+15,'go right',{c:W9R,s:11})+label(p.X(2),p.Y(4)-14,'slope 0: top')+label(p.X(3.55),p.Y(3.6),'slope −',{c:'#7a5cd6'})+label(p.X(3.55),p.Y(3.6)+15,'go left',{c:'#7a5cd6',s:11}))}
+
+S('cups',bg(110,'#f4f6f9',10)+stroke('M40 20Q90 120 140 20',W9B,4)+stroke('M62 70H118',W9R,2.5,'stroke-dasharray="5 3"')+stroke('M220 80Q270-20 320 80',W9B,4)+stroke('M242 30H298',W9R,2.5,'stroke-dasharray="5 3"')+T(90,98,'f″ > 0 : bottom')+T(270,98,'f″ < 0 : top'));
+
+{const p=plot('fencePlot',x=>x*(20-x),-1,21,-14,125);S('fencePlot',p.svg+plotSeg(p,6.5,100,13.5,100,W9R,3)+plotDot(p,10,100)+plotDot(p,6,84,W9Y)+plotTicks(p,180,[[10,'10'],[20,'20']],[[50,'50'],[100,'100']])+label(p.X(10),p.Y(100)-10,'top (10, 100)')+label(p.X(6)-8,p.Y(84)+4,'(6, 84)',{a:'end'})+label(p.X(17),p.Y(95),'A = x(20 − x)',{c:W9B}))}
+
+{const u=11,x0=34,y0=18,W=12*u,c=2*u;S('boxNet',bg(170,'#f4f6f9',10)+box(x0,y0,W,W,'#bfe6ff')+[[0,0],[1,0],[0,1],[1,1]].map(([i,j])=>box(x0+i*(W-c),y0+j*(W-c),c,c,'#fff',W9R,2)).join('')+T(x0+c/2,y0+c/2+5,'x',W9R)+T(x0+W/2,y0+W/2+5,'12 − 2x')+T(x0+W/2,y0+W+16,'12')+arrow(180,82,212,82,W9R,3)+poly('232 80L292 100L292 122L232 102','#8fd8f2')+poly('292 100L338 78L338 100L292 122','#5fc4e8')+poly('232 80L278 58L338 78L292 100','#e3f6fb')+T(224,96,'x',W9R)+T(285,144,'fold up: a box'))}
+
+{const p=plot('closest',x=>x<0?NaN:Math.sqrt(x),0,6,-.6,3.2);
+ const c=p.svg.replace(/d="M[^"]*"(?= fill="none" stroke="#2f7de1")/,()=>{let d='';for(let k=0;k<=120;k++){const x=6*k/120;d+=(k?'L':'M')+p.X(x).toFixed(1)+' '+p.Y(Math.sqrt(x)).toFixed(1)}return `d="${d}"`});
+ S('closest',c+plotSeg(p,2.5,Math.sqrt(2.5),3,0,W9R,2.5,'5 3')+plotDot(p,2.5,Math.sqrt(2.5))+plotDot(p,3,0,W9Y)+label(p.X(3),p.Y(0)+18,'(3, 0)')+label(p.X(2.5)-6,p.Y(Math.sqrt(2.5))-10,'closest point',{a:'end'})+label(p.X(3.1),p.Y(.8),'1.66',{c:W9R,a:'start'})+label(p.X(5.3),p.Y(2.8),'y = √x',{c:W9B}))}
+
+{const f=x=>x**3-3*x,p=plot('endGraph',f,0,3,-4,21);S('endGraph',p.svg+plotSeg(p,.65,-2,1.35,-2,W9R,3)+plotDot(p,0,0,W9Y)+plotDot(p,1,-2)+plotDot(p,3,18)+label(p.X(3)-10,p.Y(18)+4,'max (3, 18)',{a:'end'})+label(p.X(1),p.Y(-2)-12,'min (1, −2)')+label(p.X(0)+8,p.Y(0)-10,'end (0, 0)',{a:'start'}))}
+
+{const f=x=>x*x-2,p=plot('newtThink',f,0,2.3,-2.4,3.4);S('newtThink',p.svg+plotSeg(p,.6,-1.8,2.1,1.2,W9R,2.5)+plotDot(p,1,-1)+plotTicks(p,190,[[1,'1'],[2,'2']],[[-1,'−1'],[2,'2']])+plotDot(p,1.5,0,W9Y)+label(p.X(1.5),p.Y(0)-12,'?',{s:18,c:W9R})+label(p.X(2),p.Y(3),'y = x² − 2',{c:W9B,a:'end'}))}
+
+{const f=x=>x*x-2,p=plot('zoomN',f,.9,1.65,-1.3,.8),t=(a,c)=>plotSeg(p,a,f(a),a-f(a)/(2*a),0,c,2.5)+plotSeg(p,a,f(a),a,0,W9D,1.2,'3 3')+plotDot(p,a,f(a),c);
+ S('zoomN',p.svg+t(1,W9R)+t(1.5,'#7a5cd6')+plotTicks(p,180,[[1,'1'],[1.5,'1.5']],[[-1,'−1']])+label(p.X(1.22),p.Y(-.85),'step 1',{c:W9R,a:'start'})+label(p.X(1.47),p.Y(.45),'step 2',{c:'#7a5cd6',a:'end'})+label(p.X(1.4167)-4,p.Y(0)-8,'1.4167',{a:'end',s:11}))}
+
+{const f=x=>x**3+x-1,p=plot('cubicN',f,0,1.25,-1.3,2.3);S('cubicN',p.svg+plotSeg(p,.6,f(1)-4*.4,1.15,1.6,W9R,2.5)+plotDot(p,1,1)+plotDot(p,.75,0,W9Y)+plotTicks(p,170,[[1,'1']],[[1,'1']])+label(p.X(1)+7,p.Y(1)+8,'x₀ = 1',{a:'start'})+label(p.X(.75),p.Y(0)-10,'x₁ = 0.75',{a:'end'}))}
+
+{const p=plot('failFlat',x=>x*x-2,-2.4,2.4,-3.2,3);S('failFlat',p.svg+plotSeg(p,-1.7,-2,1.7,-2,W9R,3)+plotDot(p,0,-2)+label(p.X(1.75),p.Y(-2)+4,'level!',{c:W9R,a:'start'})+label(p.X(0),p.Y(-2)+20,'start x = 0'))}
+
+{const f=x=>x**3-2*x+2,p=plot('loop',f,-2.1,1.7,-.8,3.6);S('loop',p.svg+plotSeg(p,0,2,1,0,W9R,2.5)+plotSeg(p,1,1,0,0,'#7a5cd6',2.5)+plotSeg(p,1,0,1,1,W9D,1.5,'3 3')+plotSeg(p,0,0,0,2,W9D,1.5,'3 3')+plotDot(p,0,2)+plotDot(p,1,1,'#7a5cd6')+plotTicks(p,180,[[-1,'−1'],[1,'1']],[])+label(p.X(0)+8,p.Y(2)-10,'from 0 → 1',{c:W9R,a:'start'})+label(p.X(1)+4,p.Y(1)+18,'from 1 → 0',{c:'#7a5cd6',a:'start'}))}
+
+{const can=(x,r,h,c,t,s)=>{const y=146-h;return `<path d="M${x-r} ${y}V146A${r} ${r*.3} 0 0 0 ${x+r} 146V${y}" fill="${c}" stroke="${INK}" stroke-width="2"/><ellipse cx="${x}" cy="${y}" rx="${r}" ry="${r*.3}" fill="#e3e7ee" stroke="${INK}" stroke-width="2"/>`+T(x,176,t,INK,'middle',12)+T(x,y-r*.3-8,s,W9D,'middle',11)};
+ S('cans',bg(180,'#f4f6f9',10)+can(62,31,118,'#ef5f6b','thin','289 cm²')+can(180,38,77,'#7fd18b','best: h = 2r','277.5 cm²')+can(296,55,37,'#ffc93c','wide','about 319 cm²'))}
+
+{const f=r=>2*Math.PI*r*r+710/r,p=plot('canPlot',f,2,6.5,230,420);const c=p.svg.replace(/M20 [-\d.]+H340M[^"]*/,`M20 164H340M24 10V170`);
+ S('canPlot',c+plotDot(p,3.84,277.5)+plotSeg(p,3.84,277.5,3.84,230,W9D,1.2,'4 3')+label(p.X(3.84)+8,p.Y(277.5)+20,'(3.84, 277.5)',{a:'start'})+label(p.X(3.84),178,'3.84',{s:11})+label(p.X(5.6),p.Y(390),'S(r)',{c:W9B})+label(34,22,'metal',{c:W9D,a:'start'})+label(336,158,'radius r',{c:W9D,a:'end'}))}
+
+S('sumMap',bg(120,'#f4f6f9',10)+AR+[['41','link','d/dt','#ffe48a'],['42','shapes','△','#e8f1fd'],['43','best','f′ = 0','#f0ebff'],['44','Newton','f/f′','#fdecee']].map(([d,t,s,c],k)=>`<g transform="translate(${10+k*88} 18)">${box(0,0,74,80,c,INK,2,12)}${T(37,22,'Day '+d,W9D,'middle',12)}<text x="37" y="50" text-anchor="middle" font-family="STIX Two Text,serif" font-size="20" font-style="italic">${s}</text>${T(37,70,t,INK,'middle',11.5)}</g>`).join('')+[0,1,2].map(k=>arrow(85+k*88,58,97+k*88,58,INK,2)).join(''));
+
+S('midMap',bg(150,'#fff6d9',10)+stroke('M24 118C80 118 60 40 130 50S200 130 250 90S300 40 330 34','#c9a24a',10)+[[24,118],[60,92],[92,56],[136,52],[176,82],[214,108],[252,89],[290,55],[328,35]].map(([x,y],k)=>ci(x,y,13,k===8?W9R:'#fff')+T(x,y+5,String(k+1),k===8?'#fff':INK)).join('')+T(352,14,'midterm',W9R,'end',12)+toonAt('j','cheer',270,86,.75));
+
+S('bossArt',bg(150,'#12324a',10)+[[30,20],[330,30],[300,130],[60,120],[180,12],[214,70]].map(([x,y])=>stroke(`M${x-6} ${y}h12M${x} ${y-6}v12M${x-4} ${y-4}l8 8M${x+4} ${y-4}l-8 8`,'#bfe9ff',1.5)).join('')+`<g transform="translate(270 82)">${poly('-40 44L-48-14L-24-30L-16-58L0-34L16-58L24-30L48-14L40 44L0 62','#8fd8f2')}${ci(-14,-6,8,'#fff')}${ci(14,-6,8,'#fff')}${ci(-12,-4,3.5,INK,INK,0)}${ci(16,-4,3.5,INK,INK,0)}${stroke('M-26-20l18 8M26-20l-18 8',INK,3)}${stroke('M-16 26q16-14 32 0',INK,3)}</g>`+toonAt('j','wow',14,64,.95)+toonAt('d','point',84,62,1)+`<text x="16" y="34" font-family="Bangers,Impact,sans-serif" font-size="24" fill="#bfe9ff" letter-spacing="1">CAPTAIN FREEZE</text>`);
+
+S('clearArt',`${toonAt('j','cheer',84,14,1.3)}${toonAt('d','cheer',176,14,1.3)}<g fill="#ffc93c" stroke="#1d2433" stroke-width="1.2">${[[40,30,1],[320,40,1.2],[300,110,.8],[30,110,.9],[180,14,.7]].map(([x,y,s])=>`<path transform="translate(${x} ${y}) scale(${s})" d="M0-12l3.5 7.5 8 1-6 5.5 1.5 8-7-4-7 4 1.5-8-6-5.5 8-1z"/>`).join('')}</g>`);
+
+{const p=plot('parab',x=>12-x*x,-4,4,-1.5,13.5);S('parab',p.svg+`<rect x="${p.X(-2)}" y="${p.Y(8)}" width="${p.X(2)-p.X(-2)}" height="${p.Y(0)-p.Y(8)}" fill="rgba(122,92,214,.22)" stroke="#7a5cd6" stroke-width="2"/>`+plotDot(p,2,8)+label(p.X(2)+8,p.Y(8),'(x, 12 − x²)',{a:'start'})+label(p.X(0),p.Y(0)-10,'width 2x',{c:'#7a5cd6'}))}
+}
+/* tech tool: Newton steps for x² − 2 */
+{const f=x=>x*x-2,n=v=>(Math.round(v*1e5)/1e5).toString().replace('-','−');
+ const draw=()=>{const s=+w9s.value,k=+w9n.value,p=plot('tool',f,-3.4,3.4,-3,9);let x=s,lines=plotDot(p,s,f(s),'#ffc93c'),stuck=false;
+  for(let i=0;i<k;i++){if(x===0){stuck=true;break}const nx=x-f(x)/(2*x);lines+=plotSeg(p,x,f(x),nx,0,'#ef5f6b',2,'5 3')+plotSeg(p,nx,0,nx,f(nx),'#9aa3b2',1.2,'3 3')+plotDot(p,nx,f(nx));x=nx}
+  S('tool',p.svg.replace('<path',`<clipPath id="w9c"><rect width="360" height="240" rx="14"/></clipPath><path clip-path="url(#w9c)"`)+`<g clip-path="url(#w9c)">${lines}</g>`+plotTicks(p,240,[[-2,'−2'],[-1,'−1'],[1,'1'],[2,'2']],[[2,'2'],[6,'6']])+label(180,24,stuck?'flat tangent: no next guess!':'y = x² − 2',{c:stuck?'#ef5f6b':'#2f7de1'}));
+  w9sv.textContent=n(s);w9nv.textContent=k;w9x.textContent=stuck?'stuck':n(x);w9f.textContent=n(f(x));w9e.textContent=n(Math.abs(Math.abs(x)-Math.SQRT2))};
+ w9s.oninput=draw;w9n.oninput=draw;draw()}
+</script>
+</body>
+</html>
