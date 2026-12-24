@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Chemistry U2: Bonding and shape</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=STIX+Two+Text:ital,wght@0,500;1,500&family=Bangers&display=swap">
+<link rel="stylesheet" href="book.css">
+<style>
+/* this chapter only (shared look: book.css) */
+.ex h4 .m,.ex h4 .m span{color:inherit;font-weight:inherit;margin:0}
+.chemu2p{font-size:15px}
+.chemu2go{display:block;margin-top:6px;font-size:13px;font-weight:700;color:var(--teal2)}
+.tbl td,.tbl th{font-size:13px;padding-left:4px;padding-right:4px}
+.ex .sol>b:not(:first-child){color:inherit;margin-right:0}
+.cover .ep{font-size:13px}
+.mapc em{margin-left:auto;color:var(--dim);font-style:normal;white-space:nowrap}
+</style>
+</head>
+<body>
+<div id="book">
+
+<!-- 1 -->
+<section class="pg" data-t="Cover">
+ <div class="cm cover">
+  <span class="six">U2</span>
+  <span class="ep">CHEMISTRY · UNIVERSITY YEAR 1</span>
+  <h1>Bonding<br>and shape</h1>
+  <p style="color:#1d2433;font-weight:700">Why water is bent and CO₂ is straight</p>
+  <svg class="fig" viewBox="0 0 360 180" id="chemu2_cover"></svg>
+ </div>
+ <div class="quote"><b>CO₂</b> and <b>H₂O</b> both have three atoms. One is a straight line. The other is bent like an elbow. Who decides?<small>You will answer this on page 4.</small></div>
+ <div class="cast">
+  <div><svg viewBox="0 0 80 80" data-who="j" data-mood="happy"></svg><span><b>Jun</b><br>First year. Draws every molecule flat.</span></div>
+  <div><svg viewBox="0 0 80 80" data-who="d" data-mood="point"></svg><span><b>Professor Delta</b><br>A cat shaped like Δ, the sign for “change”.</span></div>
+ </div>
+ <div class="mapc">
+  <div><b>?</b>Get ready<em>p. 2</em></div>
+  <div><b>01</b>VSEPR shapes<em>p. 3</em></div>
+  <div><b>02</b>Polarity<em>p. 9</em></div>
+  <div><b>03</b>Hybrid orbitals<em>p. 14</em></div>
+  <div><b style="color:var(--teal)">✎</b>Together<em>p. 20</em></div>
+  <div><b style="color:var(--coral)">✦</b>Explore: heat and CO₂<em>p. 21</em></div>
+  <div><b style="color:var(--blue)">⚙</b>Tech tool: shape lab<em>p. 22</em></div>
+  <div><b style="color:var(--violet)">✔</b>Review and boss battle<em>p. 23</em></div>
+  <div><b style="color:var(--violet)">⚑</b>Milestone check<em>p. 26</em></div>
+ </div>
+ <div class="hint">Swipe left or tap Next to turn the page →</div>
+</section>
+
+<!-- 2 -->
+<section class="pg" data-t="Get ready">
+ <div class="cm"><span class="nar">Warm-up</span>
+  <div class="say j" data-mood="happy"><div>Shapes! I am great at shapes. Circle, square, triangle.</div></div>
+  <div class="say d" data-mood="think"><div>Good. Molecules use a few more. Six checks first. Think, then tap.</div></div></div>
+ <div class="ready"><div class="from">Chemistry F2 · Shells</div>
+  <h4>1 &nbsp;How many outer-shell (valence) electrons do <b>C</b>, <b>N</b> and <b>O</b> have?</h4>
+  <div class="part"><button class="reveal" data-a="C has 4, N has 5, O has 6.">Show answer</button></div>
+  <a class="chemu2go" href="chemf2.html#p7">Rusty? Chemistry F2 ›</a></div>
+ <div class="ready"><div class="from">Chemistry F3 · Covalent bonds</div>
+  <h4>2 &nbsp;What is a single covalent bond?</h4>
+  <div class="part"><button class="reveal" data-a="One pair of electrons shared by two atoms.">Show answer</button></div>
+  <a class="chemu2go" href="chemf3.html#p8">Rusty? Chemistry F3 ›</a></div>
+ <div class="ready"><div class="from">Chemistry F3 · Lewis structures</div>
+  <h4>3 &nbsp;In the Lewis structure of <b>NH₃</b>, how many lone pairs sit on <b>N</b>?</h4>
+  <div class="part"><button class="reveal" data-a="One. N has 5 valence electrons: 3 are used in bonds, 2 stay as a lone pair.">Show answer</button></div>
+  <a class="chemu2go" href="chemf3.html#p13">Rusty? Chemistry F3 ›</a></div>
+ <div class="ready"><div class="from">Physics F2 · Vectors</div>
+  <h4>4 &nbsp;Two equal arrows point in exactly opposite directions. Their sum?</h4>
+  <div class="part"><button class="reveal" data-a="Zero. They cancel.">Show answer</button></div>
+  <a class="chemu2go" href="physf2.html#p9">Rusty? Physics F2 ›</a></div>
+ <div class="ready"><div class="from">Maths · Cosine</div>
+  <h4>5 &nbsp;Find <m>cos 60°</m> and <m>cos 180°</m>.</h4>
+  <div class="part"><button class="reveal" data-a="#cos 60° = 0.5# and #cos 180° = −1#.">Show answer</button></div></div>
+ <div class="ready"><div class="from">Chemistry 12 · Collision theory</div>
+  <h4>6 &nbsp;Why can two molecules hit hard and still not react?</h4>
+  <div class="part"><button class="reveal" data-a="They may hit the wrong way round. Their shape decides which parts can touch.">Show answer</button></div>
+  <a class="chemu2go" href="chem2.html#p3">Rusty? Chemistry 12, chapter 2 ›</a></div>
+</section>
+
+<!-- 3 -->
+<section class="pg" data-ep="1" data-t="01 The flat drawing trap">
+ <div class="strip"><div class="n">01</div><div><small>Episode 1 <span class="stars" data-ep="1"></span></small><h1>VSEPR shapes</h1></div></div>
+ <div class="goal"><b>Learning<br>goal</b><div>Predict the 3D shape of a small molecule from its Lewis structure.</div></div>
+ <div class="cm"><span class="nar">Study night on the SkyTrain</span>
+  <svg class="fig" viewBox="0 0 360 150" id="chemu2_flat"></svg>
+  <div class="say j" data-mood="proud"><div>I drew water: <b>H–O–H</b>, a straight line. Neat and tidy.</div></div>
+  <div class="say d shout" data-mood="wow"><div><span class="sfx s">Wait!</span> A Lewis drawing counts electrons. It does <b>not</b> show the shape.</div></div>
+  <div class="say j" data-mood="confused"><div>Then where do the atoms really go?</div></div></div>
+ <div class="think"><div class="tag">Think first</div>
+  <p class="chemu2p">Tie balloons together at their necks. Each balloon pushes the others away.</p>
+  <svg class="fig" viewBox="0 0 360 130" id="chemu2_balloons"></svg>
+  <div class="q"><b>1</b><div>Two balloons: how do they settle? <button class="reveal" data-a="In a straight line, 180° apart.">Answer</button></div></div>
+  <div class="q"><b>2</b><div>Three balloons? <button class="reveal" data-a="A flat triangle, 120° apart.">Answer</button></div></div>
+  <div class="q"><b>3</b><div>Four balloons: a flat cross? <button class="reveal" data-a="No. They leave the flat page and make a tetrahedron. The angle is about 109.5°, more room than 90°.">Answer</button></div></div></div>
+</section>
+
+<!-- 4 -->
+<section class="pg" data-ep="1" data-t="01 The VSEPR rule">
+ <div class="board"><h4>VSEPR rule</h4>
+  <p><b>V</b>alence <b>S</b>hell <b>E</b>lectron <b>P</b>air <b>R</b>epulsion: the groups of electrons around a central atom sit <b>as far apart as they can</b>.</p>
+  <small><br>One <b>electron domain</b> = one single bond, one double bond, one triple bond, or one lone pair. A double bond counts <b>once</b>.</small></div>
+ <p class="chemu2p"><b>Steps.</b> ① Draw the <a href="chemf3.html#p14">Lewis structure</a>. ② Count domains on the central atom. ③ Spread them out. ④ Name the shape from the <b>atoms only</b>.</p>
+ <table class="tbl"><tr><th>domains</th><th>lone pairs</th><th>shape</th><th>angle</th></tr>
+  <tr><td>2</td><td>0</td><td>linear</td><td>180°</td></tr>
+  <tr><td>3</td><td>0</td><td>trigonal planar</td><td>120°</td></tr>
+  <tr><td>3</td><td>1</td><td>bent</td><td>a bit under 120°</td></tr>
+  <tr><td>4</td><td>0</td><td>tetrahedral</td><td>109.5°</td></tr>
+  <tr><td>4</td><td>1</td><td>trigonal pyramidal</td><td>107° (NH₃)</td></tr>
+  <tr><td>4</td><td>2</td><td>bent</td><td>104.5° (H₂O)</td></tr></table>
+ <svg class="fig" viewBox="0 0 360 170" id="chemu2_three"></svg>
+ <div class="cap">Four domains each. Purple clouds are lone pairs.</div>
+ <div class="see"><b>See</b><div class="chemu2p">A lone pair is held by one nucleus only, so its cloud is fatter. It squeezes the bonds closer: 109.5° → 107° → 104.5°.</div></div>
+ <div class="cm"><div class="say j" data-mood="wow"><div>So <b>CO₂</b> has 2 domains: straight. <b>H₂O</b> has 4, two of them invisible lone pairs: bent!</div></div></div>
+</section>
+
+<!-- 5 -->
+<section class="pg" data-ep="1" data-t="01 Why those angles">
+ <h2 class="sec">How we know 1: two domains</h2>
+ <p class="chemu2p">Model: two like charges on a circle of radius <m>r</m>, an angle <m>θ</m> apart. Their distance is <m>d = 2r sin(θ/2)</m>. Repulsion energy goes as <m>1/d</m>, so <m>U = \frac{C}{sin(θ/2)}</m>, with <m>C</m> a positive constant. The lowest energy wins.</p>
+ <svg class="fig" viewBox="0 0 360 200" id="chemu2_U"></svg>
+ <div class="proof"><h4>Find the minimum</h4><ol>
+  <li><m>\frac{dU}{dθ} = −\frac{C cos(θ/2)}{2 sin^2(θ/2)}</m> (<a href="w6.html#p5">chain rule</a>)</li>
+  <li>This is zero when <m>cos(θ/2) = 0</m>, so <m>θ = 180°</m>.</li>
+  <li>Below 180° the slope is negative, above it positive: a <b>minimum</b>.</li></ol><div class="qed">∎</div></div>
+ <h2 class="sec">How we know 2: four domains</h2>
+ <p class="chemu2p">Four arrows of length 1, all alike, spread evenly: by symmetry their sum is zero. Square the sum. There are 4 “arrow with itself” terms, each 1, and 12 “arrow with another” terms, each <m>cos θ</m>.</p>
+ <span class="m eq">4 + 12 cos θ = 0</span>
+ <span class="m eq">cos θ = −\frac{1}{3}, θ = 109.47°</span>
+ <div class="side tip"><b>Measured</b><span>Spectroscopy and diffraction experiments give real angles: <b>CH₄</b> 109.5°, <b>NH₃</b> 107°, <b>H₂O</b> 104.5°. The model is simple; in real atoms quantum rules do much of the pushing. The shapes still come out right.</span></div>
+</section>
+
+<!-- 6 -->
+<section class="pg" data-ep="1" data-t="01 Five and six domains">
+ <p class="chemu2p">Atoms from period 3 and below can hold 5 or 6 domains.</p>
+ <svg class="fig" viewBox="0 0 360 424" id="chemu2_big"></svg>
+ <div class="board"><h4>Where lone pairs go</h4>
+  <p><b>Five domains</b> (trigonal bipyramid): lone pairs take the <b>middle ring</b> (equatorial). There they have fewer close neighbours at 90°.</p>
+  <p style="margin-top:8px"><b>Six domains</b> (octahedron): all places are alike. A second lone pair goes <b>opposite</b> the first.</p></div>
+ <table class="tbl"><tr><th>lone pairs</th><th>5 domains</th><th>6 domains</th></tr>
+  <tr><td>0</td><td>trigonal bipyramidal</td><td>octahedral</td></tr>
+  <tr><td>1</td><td>seesaw</td><td>square pyramidal</td></tr>
+  <tr><td>2</td><td>T-shaped</td><td>square planar</td></tr>
+  <tr><td>3</td><td>linear</td><td>—</td></tr></table>
+</section>
+
+<!-- 7 -->
+<section class="pg" data-ep="1" data-t="01 Worked examples">
+ <div class="ex"><h4><span>Example 1</span>Shapes of <b>CO₂</b> and formaldehyde <b>CH₂O</b>.</h4><div class="sol"><b>Solution</b>
+  <b>CO₂</b>: O=C=O, carbon has 2 domains<span class="why">Two double bonds, each counts once.</span>
+  linear, 180°<br>
+  <b>CH₂O</b>: C has one C=O and two C–H, so 3 domains<span class="why">No lone pair on C.</span>
+  trigonal planar. H–C–H is about 116°<span class="why">The fat double bond pushes the H atoms together.</span>
+  <div class="ans">CO₂ linear; CH₂O trigonal planar</div></div></div>
+ <svg class="fig" viewBox="0 0 360 140" id="chemu2_ex1"></svg>
+ <div class="ex"><h4><span>Example 2</span>Compare <b>NH₃</b> and <b>NH₄⁺</b>.</h4><div class="sol"><b>Solution</b>
+  <b>NH₃</b>: 3 bonds + 1 lone pair = 4 domains<span class="why">5 valence electrons, 3 used in bonds.</span>
+  trigonal pyramidal, 107°<br>
+  <b>NH₄⁺</b>: H⁺ joins the lone pair, so 4 bonds, 0 lone pairs<span class="why">The lone pair becomes a bond.</span>
+  <div class="ans">NH₄⁺ is tetrahedral, 109.5°: the angle opens up</div></div></div>
+ <div class="ex"><h4><span>Example 3</span>Shape of <b>SF₄</b>.</h4><div class="sol"><b>Solution</b>
+  valence electrons: <m>6 + 4 × 7 = 34</m><span class="why">S gives 6, each F gives 7.</span>
+  4 bonds use 8; 12 lone pairs on F use 24; 2 are left<span class="why">8 + 24 + 2 = 34.</span>
+  S has 4 bonds + 1 lone pair = 5 domains<span class="why">The lone pair goes in the middle ring.</span>
+  <div class="ans">seesaw</div></div></div>
+</section>
+
+<!-- 8 -->
+<section class="pg" data-ep="1" data-t="01 Practice and mistakes">
+ <div class="prob"><div class="goalmini">You can name shapes.</div><h4>Problem set 1</h4>
+  <div class="parts">
+   <div class="part">(1) <b>BF₃</b> (B has no lone pair). Shape and angle? <button class="reveal" data-a="3 domains: trigonal planar, 120°.">Answer</button></div>
+   <div class="part">(2) <b>PH₃</b>: how many domains, what shape? <button class="reveal" data-a="4 domains, 1 lone pair: trigonal pyramidal. The measured angle is only about 93.5°. VSEPR gets the shape, not every exact angle.">Answer</button></div>
+   <div class="part">(3) <b>SO₂</b> (S keeps one lone pair). Shape? <button class="reveal" data-a="3 domains: bent, close to 120° (measured about 119°).">Answer</button></div>
+   <div class="part">(4) Hydronium, <b>H₃O⁺</b>. Shape? <button class="reveal" data-a="3 bonds + 1 lone pair: trigonal pyramidal, like NH₃.">Answer</button></div>
+   <div class="part">(5) <b>XeF₂</b> has 3 lone pairs on Xe. Shape? <button class="reveal" data-a="5 domains. The 3 lone pairs fill the middle ring, so F–Xe–F is linear.">Answer</button></div>
+  </div></div>
+ <div class="cm"><span class="nar">Jun's homework</span>
+  <div class="say j" data-mood="proud"><div>“Water: O holds two atoms. Two things, so linear, 180°.”</div></div>
+  <div class="say d" data-mood="point"><div>You counted atoms. Count <b>domains</b>: 2 bonds <b>and</b> 2 lone pairs. Four.</div></div>
+  <div class="say j" data-mood="facepalm"><div>I forgot the invisible ones.</div></div></div>
+ <div class="warn"><h4>Common mistake</h4>
+  <p class="no">H₂O has 2 atoms on O, so it is linear.</p>
+  <p class="yes">H₂O has 4 domains on O, so it is bent (104.5°).</p></div>
+ <div class="further"><div class="tag">Think further</div><p class="chemu2p">“Domain geometry” and “molecular shape” are different names. What are both for water?</p>
+  <div class="part"><button class="reveal" data-a="Domain geometry: tetrahedral (all 4 clouds). Molecular shape: bent (atoms only).">Show answer</button></div></div>
+</section>
+
+<!-- 9 -->
+<section class="pg" data-ep="2" data-t="02 The microwave mystery">
+ <div class="strip"><div class="n">02</div><div><small>Episode 2 <span class="stars" data-ep="2"></span></small><h1>Polarity</h1></div></div>
+ <div class="goal"><b>Learning<br>goal</b><div>Add bond dipoles as vectors to decide whether a molecule is polar.</div></div>
+ <div class="cm"><span class="nar">Residence kitchen, a rainy Vancouver evening</span>
+  <svg class="fig" viewBox="0 0 360 160" id="chemu2_micro"></svg>
+  <div class="say j" data-mood="confused"><div>My soup is boiling but a dry plate stays much cooler. Same oven!</div></div>
+  <div class="say d" data-mood="happy"><div>A water molecule has a <b>+ end</b> and a <b>− end</b>. The oven's changing electric field keeps twisting it, and that motion becomes heat.</div></div></div>
+ <div class="think"><div class="tag">Think first</div>
+  <div class="q"><b>1</b><div>In <b>H–Cl</b>, chlorine pulls the shared pair harder. Which end is negative? <button class="reveal" data-a="The Cl end. The electrons spend more time there.">Answer</button></div></div>
+  <div class="q"><b>2</b><div><b>CO₂</b> has two strongly pulling O atoms. Does the whole molecule have a + end? <button class="reveal" data-a="No. The two pulls are equal and opposite, so they cancel.">Answer</button></div></div></div>
+</section>
+
+<!-- 10 -->
+<section class="pg" data-ep="2" data-t="02 Dipole moments">
+ <p class="chemu2p"><b>Electronegativity</b> is how strongly an atom pulls shared electrons (Pauling scale).</p>
+ <table class="tbl"><tr><th>H</th><th>B</th><th>C</th><th>N</th><th>O</th><th>F</th><th>S</th><th>Cl</th></tr>
+  <tr><td>2.20</td><td>2.04</td><td>2.55</td><td>3.04</td><td>3.44</td><td>3.98</td><td>2.58</td><td>3.16</td></tr></table>
+ <div class="board"><h4>Dipole moment</h4>
+  <span class="m eq">μ = q d</span>
+  <small><br>Two charges <m>+q</m> and <m>−q</m> a distance <m>d</m> apart. Unit: debye, 1 D = 3.336 × 10⁻³⁰ C·m. For a whole cloud of charge density <m>ρ</m>:</small>
+  <span class="m eq">μ = ∫ρ r dV</span>
+  <small><br><m>r</m> is the position of each tiny volume <m>dV</m>. A molecule's dipole is (nearly) the <b>vector sum</b> of its bond dipoles and lone-pair parts.</small></div>
+ <svg class="fig" viewBox="0 0 360 180" id="chemu2_arrows"></svg>
+ <div class="cap">Arrows here point from δ+ toward δ− (the chemistry habit; physics draws them the other way).</div>
+ <div class="side tip"><b>Words</b><span><b>δ+</b> and <b>δ−</b> mean “a bit positive” and “a bit negative”. <b>Polar molecule</b>: <m>μ</m> is not zero.</span></div>
+</section>
+
+<!-- 11 -->
+<section class="pg" data-ep="2" data-t="02 How we know">
+ <h2 class="sec">How we know: molecules turn</h2>
+ <p class="chemu2p">Put a gas between two charged plates. Polar molecules tend to turn to line up, so the plates can store more charge at the same voltage. Measuring this at several temperatures gives <m>μ</m>.</p>
+ <svg class="fig" viewBox="0 0 360 150" id="chemu2_plates"></svg>
+ <p class="chemu2p">Result: water has <m>μ = 1.85</m> D. A straight water molecule would have zero. So water is <b>bent</b>.</p>
+ <div class="proof"><h4>Water's bond dipole</h4><ol>
+  <li>Two equal bond arrows <m>μ_b</m> with angle <m>θ</m> between them.</li>
+  <li>Sideways parts cancel. Parts along the middle add: <m>μ = 2 μ_b cos(θ/2)</m></li>
+  <li><m>1.85 = 2 μ_b cos 52.25°</m> gives <m>μ_b = 1.51</m> D per O–H (model).</li></ol><div class="qed">∎</div></div>
+ <svg class="fig" viewBox="0 0 360 200" id="chemu2_mu"></svg>
+ <div class="cap">The model with <m>μ_b</m> fixed: a wider angle means more cancelling.</div>
+ <div class="see"><b>See</b><div class="chemu2p">Equal arrows at 120° (three of them) or toward the corners of a tetrahedron (four) sum to <b>zero</b>. That is the sum you squared on page 5.</div></div>
+</section>
+
+<!-- 12 -->
+<section class="pg" data-ep="2" data-t="02 Worked examples">
+ <div class="ex"><h4><span>Example 4</span><b>HCl</b>: <m>μ = 1.08</m> D, bond length 127 pm. How big is δ, as a part of one electron charge?</h4><div class="sol"><b>Solution</b>
+  full charge: <m>μ = 1.602×10^{−19} × 1.27×10^{−10} = 2.03×10^{−29}</m> C·m<span class="why">If one electron moved all the way.</span>
+  <m>= 6.10</m> D<span class="why">Divide by 3.336×10⁻³⁰.</span>
+  <m>\frac{1.08}{6.10} = 0.18</m>
+  <div class="ans">δ is about 0.18 of an electron charge (18% ionic)</div></div></div>
+ <div class="ex"><h4><span>Example 5</span>Which are polar: <b>CO₂</b>, <b>CCl₄</b>, <b>CHCl₃</b>?</h4><div class="sol"><b>Solution</b>
+  <b>CO₂</b>: two equal arrows at 180°, sum 0<span class="why">Nonpolar.</span>
+  <b>CCl₄</b>: four equal arrows, tetrahedron, sum 0<span class="why">Nonpolar, though every bond is polar.</span>
+  <b>CHCl₃</b>: one corner is different, so no full cancel<span class="why">Measured 1.04 D.</span>
+  <div class="ans">only CHCl₃ is polar</div></div></div>
+ <div class="ex"><h4><span>Example 6</span>Two molecules, both <b>C₂H₂Cl₂</b>. Which is polar?</h4><div class="sol"><b>Solution</b>
+  <svg class="fig" viewBox="0 0 360 150" id="chemu2_cis"></svg>
+  cis: both Cl on one side, arrows add<span class="why">Measured 1.90 D.</span>
+  trans: Cl on opposite sides, arrows cancel<span class="why">0 D.</span>
+  <div class="ans">cis is polar, trans is not. cis boils at 60 °C, trans at 48 °C.</div></div></div>
+</section>
+
+<!-- 13 -->
+<section class="pg" data-ep="2" data-t="02 Practice and mistakes">
+ <div class="prob"><div class="goalmini">You can judge polarity.</div><h4>Problem set 2</h4>
+  <div class="parts">
+   <div class="part">(1) Is <b>BF₃</b> polar? <button class="reveal" data-a="No. Three equal arrows at 120° sum to zero.">Answer</button></div>
+   <div class="part">(2) Is <b>SO₂</b> polar? <button class="reveal" data-a="Yes. It is bent, so the two arrows do not cancel (1.63 D).">Answer</button></div>
+   <div class="part">(3) Is <b>CH₃Cl</b> polar? <button class="reveal" data-a="Yes. One corner differs; the C–Cl arrow is not cancelled (1.87 D).">Answer</button></div>
+   <div class="part">(4) Is <b>XeF₄</b> polar? <button class="reveal" data-a="No. Square planar: the four arrows cancel in two opposite pairs.">Answer</button></div>
+   <div class="part">(5) Two bond arrows of 1.0 D at 120°. Size of the sum? <button class="reveal" data-a="#2 × 1.0 × cos 60° = 1.0# D.">Answer</button></div>
+  </div></div>
+ <div class="cm"><span class="nar">Jun's lab report</span>
+  <div class="say j" data-mood="proud"><div>“C–Cl bonds are polar, so <b>CCl₄</b> is a polar molecule.”</div></div>
+  <div class="say d" data-mood="point"><div>Four tug-of-war ropes, evenly spaced, all pulling equally. Does the knot move?</div></div>
+  <div class="say j" data-mood="think"><div>No… they cancel.</div></div></div>
+ <div class="warn"><h4>Common mistake</h4>
+  <p class="no">Polar bonds always make a polar molecule.</p>
+  <p class="yes">Add the arrows <b>with their directions</b>. Shape first, polarity second.</p></div>
+ <div class="further"><div class="tag">Think further</div><p class="chemu2p"><b>NH₃</b> has 1.47 D but <b>NF₃</b> only 0.23 D, although N–F bonds are very polar. Why?</p>
+  <div class="part"><button class="reveal" data-a="The lone pair's part points away from the three atoms. In NH₃ the bond arrows point toward N, the same way as the lone pair: they add. In NF₃ they point toward F, against it: they nearly cancel.">Show idea</button></div></div>
+</section>
+
+<!-- 14 -->
+<section class="pg" data-ep="3" data-t="03 Carbon's puzzle">
+ <div class="strip"><div class="n">03</div><div><small>Episode 3 <span class="stars" data-ep="3"></span></small><h1>Hybrid orbitals</h1></div></div>
+ <div class="goal"><b>Learning<br>goal</b><div>Explain molecular shapes with mixed s and p orbitals, and σ and π bonds.</div></div>
+ <p class="lead">An <b>orbital</b> is the wave pattern of one electron; it holds at most 2 electrons (<a href="chemu1.html#p10">chapter U1</a>).</p>
+ <div class="cm"><span class="nar">Chemistry building, office hour</span>
+  <svg class="fig" viewBox="0 0 360 180" id="chemu2_boxes"></svg>
+  <div class="say j" data-mood="confused"><div>Carbon is 1s² 2s² 2p². Only <b>two</b> single electrons. So why <b>CH₄</b>, not CH₂?</div></div>
+  <div class="say j" data-mood="wow"><div>And p orbitals sit at <b>90°</b>. Methane has 109.5°!</div></div>
+  <div class="say d" data-mood="happy"><div>Atomic orbitals describe a lonely atom. In a molecule the atom can <b>mix</b> them.</div></div></div>
+ <div class="think"><div class="tag">Think first</div>
+  <div class="q"><b>1</b><div>Move one 2s electron up to the empty 2p box. How many single electrons now? <button class="reveal" data-a="Four, enough for four bonds. Making two extra bonds releases much more energy than the move costs.">Answer</button></div></div>
+  <div class="q"><b>2</b><div>But one s and three p orbitals: would the four bonds be alike? <button class="reveal" data-a="Not yet. Yet experiments show four identical C–H bonds. We need to mix the four orbitals.">Answer</button></div></div></div>
+</section>
+
+<!-- 15 -->
+<section class="pg" data-ep="3" data-t="03 sp, sp², sp³">
+ <div class="board"><h4>Hybridization</h4>
+  <p>Mix orbitals of the <b>same atom</b>. You get the <b>same number</b> of new, hybrid orbitals.</p>
+  <small><br>Count the electron domains. That many orbitals are mixed. Hybrids hold σ bonds and lone pairs.</small></div>
+ <table class="tbl"><tr><th>domains</th><th>mix</th><th>angle</th><th>p left</th></tr>
+  <tr><td>2</td><td>s + p → 2 sp</td><td>180°</td><td>2</td></tr>
+  <tr><td>3</td><td>s + 2p → 3 sp²</td><td>120°</td><td>1</td></tr>
+  <tr><td>4</td><td>s + 3p → 4 sp³</td><td>109.5°</td><td>0</td></tr></table>
+ <svg class="fig" viewBox="0 0 360 190" id="chemu2_mix"></svg>
+ <div class="cap">Carbon in methane: four equal sp³ orbitals, one electron each.</div>
+ <svg class="fig" viewBox="0 0 360 190" id="chemu2_ch4"></svg>
+ <div class="cap">Each sp³ orbital overlaps one H 1s orbital: four equal C–H bonds.</div>
+ <div class="see"><b>See</b><div class="chemu2p">Water's O is also sp³ in this model: 2 hybrids make O–H bonds, 2 hold lone pairs.</div></div>
+</section>
+
+<!-- 16 -->
+<section class="pg" data-ep="3" data-t="03 Why mixing works">
+ <h2 class="sec">Why it is true: waves add</h2>
+ <p class="chemu2p">An orbital is a wave function <m>ψ</m>. The equation for electron waves (Schrödinger's) is <b>linear</b>, so sums of solutions of equal energy also solve it. Within one atom, 2s and 2p are close in energy, and bonding can pay the difference.</p>
+ <svg class="fig" viewBox="0 0 360 180" id="chemu2_sp"></svg>
+ <div class="cap">Angle part of <m>s</m>, <m>p</m> and one sp hybrid. Red is plus, blue is minus. Same signs add, opposite signs cancel.</div>
+ <div class="proof"><h4>The angle from calculus</h4><ol>
+  <li>Hybrid with s share <m>f</m>: <m>ψ = \sqrt{f} s + \sqrt{1 − f} p</m></li>
+  <li>Two different hybrids must be <b>orthogonal</b>: <m>∫ψ_1 ψ_2 dV = 0</m></li>
+  <li><m>∫s s dV = 1</m>, <m>∫s p dV = 0</m>, <m>∫p_1 p_2 dV = cos θ</m> (<m>θ</m>: angle between the p directions)</li>
+  <li>So <m>f + (1 − f) cos θ = 0</m>, giving <m>cos θ = −\frac{f}{1 − f}</m></li></ol><div class="qed">∎</div></div>
+ <table class="tbl"><tr><th>hybrid</th><th>s share f</th><th>cos θ</th><th>θ</th></tr>
+  <tr><td>sp</td><td>1/2</td><td>−1</td><td>180°</td></tr><tr><td>sp²</td><td>1/3</td><td>−1/2</td><td>120°</td></tr><tr><td>sp³</td><td>1/4</td><td>−1/3</td><td>109.5°</td></tr></table>
+ <div class="cm"><div class="say j" data-mood="wow"><div>The same 109.5° as the arrows on page 5. Two roads, one answer!</div></div></div>
+</section>
+
+<!-- 17 -->
+<section class="pg" data-ep="3" data-t="03 Sigma and pi bonds">
+ <div class="board"><h4>Two kinds of bond</h4>
+  <p><b>σ (sigma)</b>: orbitals overlap <b>head-on</b>, on the line between the nuclei.</p>
+  <p style="margin-top:8px"><b>π (pi)</b>: leftover p orbitals overlap <b>side by side</b>, above and below that line.</p>
+  <small><br>single = σ &nbsp; double = σ + π &nbsp; triple = σ + 2π</small></div>
+ <svg class="fig" viewBox="0 0 360 200" id="chemu2_pi"></svg>
+ <div class="cap">Ethene <b>C₂H₄</b>: flat σ frame from sp² carbons. The two p lobes make <b>one</b> π bond.</div>
+ <table class="tbl"><tr><th>bond</th><th>length (pm)</th><th>energy (kJ/mol)</th></tr>
+  <tr><td>C–C</td><td>154</td><td>347</td></tr><tr><td>C=C</td><td>134</td><td>614</td></tr><tr><td>C≡C</td><td>120</td><td>839</td></tr></table>
+ <p class="chemu2p">Typical values. The π part adds about <m>614 − 347 = 267</m> kJ/mol, less than the σ bond. Twisting a double bond would break the π overlap. That is why cis and trans (page 12) stay different.</p>
+</section>
+
+<!-- 18 -->
+<section class="pg" data-ep="3" data-t="03 Worked examples">
+ <div class="ex"><h4><span>Example 7</span>Hybridization of the central atom in <b>CH₄</b>, <b>NH₃</b> and <b>CO₂</b>.</h4><div class="sol"><b>Solution</b>
+  <b>CH₄</b>: 4 domains → sp³<span class="why">4 bonds.</span>
+  <b>NH₃</b>: 4 domains → sp³<span class="why">3 bonds + 1 lone pair.</span>
+  <b>CO₂</b>: 2 domains → sp<span class="why">The two left-over p orbitals make the two π bonds.</span>
+  <div class="ans">sp³, sp³, sp</div></div></div>
+ <div class="ex"><h4><span>Example 8</span>Count σ and π bonds in acrylonitrile, <b>CH₂=CH–C≡N</b>.</h4><div class="sol"><b>Solution</b>
+  <svg class="fig" viewBox="0 0 360 150" id="chemu2_acn"></svg>
+  σ: 3 C–H + C=C + C–C + C≡N = 6<span class="why">Every bond has exactly one σ.</span>
+  π: 1 (in C=C) + 2 (in C≡N) = 3<br>
+  carbons left to right: sp², sp², sp<span class="why">3, 3 and 2 domains.</span>
+  <div class="ans">6 σ, 3 π</div></div></div>
+ <div class="ex"><h4><span>Example 9</span>Water's angle is 104.5°, not 109.5°. What s share do the O–H hybrids have? <em class="tr">stretch</em></h4><div class="sol"><b>Solution</b>
+  <m>cos 104.5° = −0.250 = −\frac{f}{1 − f}</m><span class="why">The formula from page 16.</span>
+  <m>f = \frac{0.250}{1.250} = 0.20</m><span class="why">Solve for f.</span>
+  the one s orbital is shared: <m>\frac{1 − 2 × 0.20}{2} = 0.30</m> for each lone pair
+  <div class="ans">bonds 20% s, lone pairs 30% s each (model)</div></div></div>
+</section>
+
+<!-- 19 -->
+<section class="pg" data-ep="3" data-t="03 Practice and mistakes">
+ <div class="prob"><div class="goalmini">You can assign hybrids.</div><h4>Problem set 3</h4>
+  <div class="parts">
+   <div class="part">(1) Hybridization of B in <b>BF₃</b>? <button class="reveal" data-a="3 domains: sp².">Answer</button></div>
+   <div class="part">(2) N in <b>NH₄⁺</b>? <button class="reveal" data-a="4 domains: sp³.">Answer</button></div>
+   <div class="part">(3) C and O in formaldehyde <b>CH₂O</b>? <button class="reveal" data-a="C: 3 domains, sp². O: 1 bond + 2 lone pairs = 3 domains, sp².">Answer</button></div>
+   <div class="part">(4) σ and π bonds in <b>H–C≡N</b>? <button class="reveal" data-a="2 σ (H–C and C–N) and 2 π.">Answer</button></div>
+   <div class="part">(5) A hybrid has <m>f = \frac{1}{3}</m>. Check the angle. <button class="reveal" data-a="#cos θ = −\frac{1/3}{2/3} = −0.5#, so #θ = 120°#.">Answer</button></div>
+  </div></div>
+ <div class="cm"><span class="nar">Jun's quiz</span>
+  <div class="say j" data-mood="proud"><div>“<b>CO₂</b>: two double bonds, that is four pairs. So C is sp³ and it is tetrahedral.”</div></div>
+  <div class="say d shout" data-mood="wow"><div><span class="sfx s">Three atoms</span> cannot make a tetrahedron around C! A double bond is <b>one</b> domain.</div></div></div>
+ <div class="warn"><h4>Common mistake</h4>
+  <p class="no">Each pair in a double bond is its own domain.</p>
+  <p class="yes">Both pairs point the same way: one domain. <b>CO₂</b> carbon is sp.</p></div>
+ <div class="further"><div class="tag">Think further</div><p class="chemu2p">Many first-year books call <b>PCl₅</b> sp³d and <b>SF₆</b> sp³d². What is the catch?</p>
+  <div class="part"><button class="reveal" data-a="Modern calculations show that d orbitals play only a small part. The labels are a handy count, not a true picture. VSEPR still gives the shapes.">Show answer</button></div></div>
+</section>
+
+<!-- 20 -->
+<section class="pg" data-t="Together">
+ <div class="together"><div class="tag">Together</div>
+  <p class="chemu2p">Acetone, <b>(CH₃)₂CO</b>, is in many nail polish removers. Study the middle carbon. Tap a tile, then its box.</p>
+  <svg class="fig" viewBox="0 0 360 160" id="chemu2_acetone"></svg>
+  <p class="chemu2p">Step 1. Domains on the middle C: <span class="blank" data-k="3"></span></p>
+  <p class="chemu2p">Step 2. Shape there: <span class="blank" data-k="trigonal planar"></span></p>
+  <p class="chemu2p">Step 3. Its hybridization: <span class="blank" data-k="sp²"></span></p>
+  <p class="chemu2p">Step 4. π bonds in the molecule: <span class="blank" data-k="1"></span></p>
+  <p class="chemu2p">Step 5. The big C=O arrow is not cancelled, so acetone is <span class="blank" data-k="polar"></span></p>
+  <div class="picks"><button>polar</button><button>sp²</button><button>1</button><button>trigonal planar</button><button>3</button><button>sp³</button><button>nonpolar</button><button>tetrahedral</button><button>2</button></div>
+  <p class="done">Done! Lewis → domains → shape → hybrid → polarity.</p></div>
+ <div class="cm"><div class="say j" data-mood="happy"><div>Same five steps every time. I can do that.</div></div>
+  <div class="say d" data-mood="happy"><div>Measured: acetone has 2.9 D. Very polar, and it mixes with water.</div></div></div>
+</section>
+
+<!-- 21 -->
+<section class="pg explore" data-t="Explore: heat and CO2">
+ <div class="strip"><div class="n">✦</div><div><small>Explore &amp; connect</small><h1>Why CO₂ traps heat</h1></div></div>
+ <p class="chemu2p">The warm ground sends out infrared light. A molecule can absorb it if a vibration <b>changes its dipole</b>: <m>\frac{dμ}{dx} ≠ 0</m>, where <m>x</m> measures how far the atoms have moved.</p>
+ <svg class="fig" viewBox="0 0 360 270" id="chemu2_vib"></svg>
+ <p class="chemu2p">The bend absorbs at 667 waves per cm. Its wavelength is <m>\frac{1}{667}</m> cm = <b>15 μm</b>, inside the range of infrared that Earth gives off.</p>
+ <div class="side tip"><b>Air</b><span><b>N₂</b> and <b>O₂</b> are two equal atoms: stretching them never makes a dipole. They are most of the air, yet barely absorb this light.</span></div>
+ <div class="cm"><div class="say j" data-mood="wow"><div>So a straight, nonpolar molecule can still become a bit polar while it wiggles!</div></div></div>
+ <div class="further"><div class="tag">Try it</div><p class="chemu2p">Water vapour is a greenhouse gas too. Why is it no surprise?</p>
+  <div class="part"><button class="reveal" data-a="Water is bent and already polar. Its bends and stretches change the dipole, so it absorbs infrared strongly.">Show idea</button></div></div>
+</section>
+
+<!-- 22 -->
+<section class="pg tool" data-t="Tech tool: shape lab">
+ <div class="strip"><div class="n">⚙</div><div><small>Tech tool</small><h1>The shape lab</h1></div></div>
+ <div class="cm"><svg class="fig" viewBox="0 0 360 250" id="chemu2_sim"></svg>
+  <label>Electron domains: <span id="chemu2_on"></span><input type="range" id="chemu2_n" min="2" max="6" value="4"></label>
+  <label>Lone pairs: <span id="chemu2_oe"></span><input type="range" id="chemu2_e" min="0" max="2" value="2"></label>
+  <label>Turn it: <span id="chemu2_ot"></span><input type="range" id="chemu2_t" min="0" max="360" value="0"></label>
+  <div class="read"><div>shape<b id="chemu2_rs"></b></div><div>ideal angles<b id="chemu2_ra"></b></div><div>hybrid label<b id="chemu2_rh"></b></div><div>if outer atoms match<b id="chemu2_rp"></b></div><div>example<b id="chemu2_rx"></b></div></div></div>
+ <div class="cm"><svg class="fig" viewBox="0 0 360 170" id="chemu2_sim2"></svg>
+  <label>What if water had angle: <span id="chemu2_ow"></span><input type="range" id="chemu2_w" min="90" max="180" step="0.5" value="104.5"></label>
+  <div class="read"><div>model dipole μ<b id="chemu2_rm"></b></div></div></div>
+ <div class="think"><div class="tag">Try these</div>
+  <div class="q"><b>1</b><div>5 domains: add lone pairs one by one. Which shape is nonpolar at the end? <button class="reveal" data-a="3 lone pairs: linear. The two bonds are opposite.">Answer</button></div></div>
+  <div class="q"><b>2</b><div>6 domains, 2 lone pairs: turn it. Do the atoms stay in one plane? <button class="reveal" data-a="Yes: square planar, like XeF₄.">Answer</button></div></div></div>
+ <div class="side"><b>Model</b><span>Ideal angles only. Real lone pairs squeeze them a little. The red arrow is the sum of equal bond arrows (δ+ to δ−, using the example’s atoms); lone-pair parts are left out.</span></div>
+</section>
+
+<!-- 23 -->
+<section class="pg review" data-t="Review: summary">
+ <div class="strip"><div class="n">✔</div><div><small>Chapter review</small><h1>The whole chapter</h1></div></div>
+ <div class="board"><h4>Delta's summary</h4>
+  <p>❶ Domains spread as far apart as they can. A multiple bond is one domain.</p>
+  <p>❷ Shape is named from the atoms only.</p>
+  <p>❸ <m>μ = q d</m>. Add bond arrows as vectors.</p>
+  <p>❹ 2, 3, 4 domains: sp, sp², sp³.</p>
+  <p>❺ <m>cos θ = −\frac{f}{1 − f}</m> for equal hybrids with s share <m>f</m>.</p>
+  <p>❻ double = σ + π, triple = σ + 2π.</p></div>
+ <svg class="fig" viewBox="0 0 360 100" id="chemu2_flow"></svg>
+ <table class="tbl"><tr><th>example</th><th>domains / lone</th><th>shape</th><th>polar?</th></tr>
+  <tr><td><b>CO₂</b></td><td>2 / 0</td><td>linear</td><td>no</td></tr>
+  <tr><td><b>BF₃</b></td><td>3 / 0</td><td>trigonal planar</td><td>no</td></tr>
+  <tr><td><b>SO₂</b></td><td>3 / 1</td><td>bent</td><td>yes</td></tr>
+  <tr><td><b>CH₄</b></td><td>4 / 0</td><td>tetrahedral</td><td>no</td></tr>
+  <tr><td><b>NH₃</b></td><td>4 / 1</td><td>trig. pyramidal</td><td>yes</td></tr>
+  <tr><td><b>H₂O</b></td><td>4 / 2</td><td>bent</td><td>yes</td></tr>
+  <tr><td><b>SF₆</b></td><td>6 / 0</td><td>octahedral</td><td>no</td></tr></table>
+</section>
+
+<!-- 24 -->
+<section class="pg review" data-t="Review: 1–7">
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>1 &nbsp;The shape of <b>NH₃</b> is…</h4>
+  <div class="mc">
+   <button data-w="You left out the lone pair. With only 3 domains the angle would be 120°, but NH₃ measures 107°. Rule: count lone pairs as domains.">trigonal planar</button>
+   <button data-r="4 domains, 1 lone pair.">trigonal pyramidal</button>
+   <button data-w="That is the domain geometry: 4 clouds. Only 3 of them end in atoms (3 + 1 = 4). Rule: name the shape from the atoms only.">tetrahedral</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>2 &nbsp;Shapes of <b>CS₂</b> and <b>SO₃</b> (no lone pair on C or S).</h4>
+  <div class="part"><button class="reveal" data-a="CS₂: 2 domains, linear, 180°. SO₃: 3 domains, trigonal planar, 120°.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>3 &nbsp;Which molecule is nonpolar?</h4>
+  <div class="mc">
+   <button data-w="Water is bent: #2 × 1.51 × cos 52.25° = 1.85# D, not 0. Rule: arrows cancel only if their sum is zero.">H₂O</button>
+   <button data-w="SO₂ is bent (about 119°) because S has a lone pair, so the sum is about as long as one whole bond arrow: #2 × cos 59.5° = 1.0# arrows. Rule: check the lone pairs first.">SO₂</button>
+   <button data-r="Linear: two equal arrows at 180° cancel.">CO₂</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>4 &nbsp;Propene <b>CH₃–CH=CH₂</b>: hybridization of each C, and number of σ and π bonds.</h4>
+  <div class="part"><button class="reveal" data-a="sp³, sp², sp². σ: 6 C–H + 2 C–C = 8. π: 1.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>5 &nbsp;The O–C–O angle in <b>CO₂</b> is…</h4>
+  <div class="mc">
+   <button data-w="You counted each double bond twice (4 domains). C has only 2 domains: #360° ÷ 2 = 180°#. Rule: a multiple bond is one domain.">109.5°</button>
+   <button data-r="2 domains on C.">180°</button>
+   <button data-w="You counted something on O too. Only C's domains set the angle at C: 2, so #360° ÷ 2 = 180°#, not 120°. Rule: count around the central atom.">120°</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>6 &nbsp;<b>HF</b>: <m>μ = 1.83</m> D, bond length 91.7 pm. Percent ionic character? (One electron charge at 100 pm = 4.80 D.)</h4>
+  <div class="part"><button class="reveal" data-a="Full charge: #4.80 × 0.917 = 4.40# D. #\frac{1.83}{4.40} = 0.42#, so about 42%.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>7 &nbsp;Hybridization of N in <b>NH₃</b>?</h4>
+  <div class="mc">
+   <button data-w="sp² goes with 3 domains and 120°. N has 3 bonds + 1 lone pair = 4. Rule: lone pairs use hybrids too.">sp²</button>
+   <button data-r="4 domains: sp³.">sp³</button>
+   <button data-w="Pure p orbitals are at 90°, but NH₃ measures 107°, much nearer 109.5°. Rule: count domains, then mix that many orbitals.">no mixing, just p</button>
+  </div></div>
+</section>
+
+<!-- 25 -->
+<section class="pg review boss" data-t="Review: 8–14 boss battle">
+ <div class="strip"><div class="n">☠</div><div><small>Problems 8–14</small><h1>Boss battle!</h1></div></div>
+ <div class="hp">BOSS HP <i></i></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>8 &nbsp;Two bond dipoles of 1.5 D make an angle of 100° (made-up). Molecular dipole?</h4>
+  <div class="part"><button class="reveal" data-a="#2 × 1.5 × cos 50° = 1.9# D.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>9 &nbsp;<b>XeF₄</b> has 2 lone pairs on Xe. Its shape?</h4>
+  <div class="mc">
+   <button data-w="Tetrahedral needs 4 domains. Xe has #4 + 2 = 6#. Rule: add bonds and lone pairs first.">tetrahedral</button>
+   <button data-r="Octahedron with the 2 lone pairs opposite.">square planar</button>
+   <button data-w="Seesaw is 5 domains with 1 lone pair. Here #4 + 2 = 6#. Rule: six domains start from an octahedron.">seesaw</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>10 &nbsp;Show that four equal unit arrows with equal angles and zero sum must be at <m>cos θ = −1/3</m>.</h4>
+  <div class="part"><button class="reveal" data-a="Sum squared: each arrow with itself gives 4 × 1; the 12 ordered pairs give #12 cos θ#. Zero sum: #4 + 12 cos θ = 0#, so #cos θ = −\frac{1}{3}#.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>11 &nbsp;Two equal hybrids each have s share <m>f = 0.20</m>. Angle between them?</h4>
+  <div class="mc">
+   <button data-w="You lost the minus sign: #cos 75.5° = +0.25#, but orthogonality needs #0.20 + 0.80 × 0.25 = 0.40#, not 0. Rule: hybrid angles here are over 90°.">75.5°</button>
+   <button data-w="You used cos θ = −f. Check: #0.20 + 0.80 × (−0.20) = 0.04#, not 0. Rule: cos θ = −f/(1 − f).">101.5°</button>
+   <button data-r="#cos θ = −\frac{0.20}{0.80} = −0.25#.">104.5°</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>12 &nbsp;With <m>μ_b = 1.51</m> D, what would water's dipole be at 90°?</h4>
+  <div class="part"><button class="reveal" data-a="#2 × 1.51 × cos 45° = 2.1# D, more than the real 1.85 D.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>13 &nbsp;Why is trans-<b>C₂H₂Cl₂</b> nonpolar?</h4>
+  <div class="mc">
+   <button data-w="C–Cl is polar: the difference is #3.16 − 2.55 = 0.61#. Rule: polar bonds can still cancel.">it has no polar bonds</button>
+   <button data-r="The two C–Cl arrows are equal and opposite, and so are the two C–H arrows.">its bond arrows cancel in pairs</button>
+   <button data-w="cis also has a double bond and has 1.90 D, not 0. Rule: arrow directions decide, not the double bond.">double bonds are never polar</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Boss</span>14 &nbsp;Two gases: <b>BF₃</b> and <b>NF₃</b>. One has zero dipole. Which, and why? Give each central atom's hybridization.</h4>
+  <div class="part"><button class="reveal" data-a="BF₃: 3 domains, sp², flat triangle, three arrows cancel: 0 D. NF₃: 3 bonds + 1 lone pair, sp³, pyramid, no full cancel: 0.23 D.">Show solution</button></div></div>
+ <div class="cm clear"><span class="sfx">Chapter clear!</span>
+  <div class="say j" data-mood="cheer"><div>My molecules are not flat any more!</div></div></div>
+</section>
+
+<!-- 26 -->
+<section class="pg" data-t="Milestone check">
+ <h2 class="sec">Milestone check</h2>
+ <div class="cm"><svg class="fig" viewBox="0 0 360 130" id="chemu2_mile"></svg>
+  <div class="say d" data-mood="point"><div>Milestone 3 is general chemistry 1. One of its goals is to predict shape and polarity. Try these without looking back.</div></div></div>
+ <div class="prob"><h4>I can predict a shape.</h4>
+  <div class="part">Shape of <b>PF₃</b>? <button class="reveal" data-a="3 bonds + 1 lone pair: trigonal pyramidal.">Check</button></div>
+  <a class="chemu2go" href="#p4">Not yet? Page 4 ›</a></div>
+ <div class="prob"><h4>I can predict polarity.</h4>
+  <div class="part"><b>O=C=S</b> is linear. Polar? <button class="reveal" data-a="Yes. The two arrows are opposite but not equal (O and S pull differently), so they do not cancel fully. Measured 0.71 D.">Check</button></div>
+  <a class="chemu2go" href="#p10">Not yet? Page 10 ›</a></div>
+ <div class="prob"><h4>I can assign hybrids.</h4>
+  <div class="part">Hybridization of C in <b>O=C=S</b>, and number of π bonds? <button class="reveal" data-a="sp, with 2 π bonds.">Check</button></div>
+  <a class="chemu2go" href="#p15">Not yet? Page 15 ›</a></div>
+ <div class="cm"><div class="say j" data-mood="wow"><div>Next question: if molecules are polar, do they stick to each other?</div></div>
+  <div class="say d" data-mood="happy"><div>Yes, and that is why ice floats. That is the next chapter.</div></div></div>
+ <a class="chemu2go" href="chemu1.html">Back to U1: Atoms and quantum numbers ›</a>
+</section>
+</div>
+
+<nav id="bar"><button id="prev">‹</button><button id="cbtn">Contents</button><span id="pno"></span><button class="nx" id="next">Next ›</button></nav>
+<div id="toc"><div><h3>Contents</h3><div id="tocl"></div></div></div>
+<script src="book.js"></script>
+<script src="toon.js"></script>
+<script>
+toonFeedback.right=['j','happy'];
+const chemu2_K='#1d2433',chemu2_B='#2f7de1',chemu2_R='#d23c4a',chemu2_G='#0e7c75',chemu2_V='#7a5cd6';
+const chemu2_t=(x,y,t,c=chemu2_K,s=12,a='middle')=>label(x,y,t,{c,s,a});
+const chemu2_r=(x,y,w,h,f,o='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}" ${o}/>`;
+const chemu2_c=(x,y,r,f,o='')=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" stroke="${chemu2_K}" stroke-width="1.5" ${o}/>`;
+const chemu2_el={H:['#fff',chemu2_K],C:['#5b6576','#fff'],N:['#2f7de1','#fff'],O:['#ef5f6b','#fff'],F:['#8fe0b0',chemu2_K],Cl:['#8fe0b0',chemu2_K],S:['#ffc93c',chemu2_K],P:['#ffb066',chemu2_K],B:['#ffd9b8',chemu2_K],Xe:['#b9a8f0',chemu2_K]};
+const chemu2_atom=(x,y,e,r=13)=>{const [f,c]=chemu2_el[e]||['#cfd6e2',chemu2_K];return chemu2_c(x.toFixed(1),y.toFixed(1),r,f)+chemu2_t(x.toFixed(1),(y+r*.34).toFixed(1),e,c,Math.round(r*.95))};
+
+/* ideal electron-domain directions; y is up, z comes toward the reader */
+const chemu2_d=(deg,y=0,k=1)=>{const a=deg*Math.PI/180;return [k*Math.cos(a),y,k*Math.sin(a)]};
+/* returns {b: bond directions, l: lone-pair directions} for n domains with e lone pairs */
+function chemu2_dirs(n,e){
+ let all,lone;
+ if(n===2){all=[[-1,0,0],[1,0,0]];lone=[]}
+ else if(n===3){all=[[0,1,0],[-.866,-.5,0],[.866,-.5,0]];lone=[0]}
+ else if(n===4){const k=Math.sqrt(8)/3;all=[[0,1,0],...(e<2?[90,210,330]:[270,150,30]).map(a=>chemu2_d(a,-1/3,k))];lone=[0,1]}
+ else if(n===5){all=[chemu2_d(180),chemu2_d(300),chemu2_d(60),[0,1,0],[0,-1,0]];lone=[0,1,2]}
+ else{all=[[0,-1,0],[0,1,0],chemu2_d(35),chemu2_d(125),chemu2_d(215),chemu2_d(305)];lone=[0,1]}
+ lone=lone.slice(0,e);
+ return {b:all.filter((_,i)=>!lone.includes(i)),l:lone.map(i=>all[i])}}
+/* draw a molecule: centre (cx,cy), bond length R, turn yaw and tilt in degrees. bonds: [direction, element] */
+function chemu2_mol(cx,cy,R,cen,bonds,lone=[],yaw=0,tilt=14,r=12){
+ const a=yaw*Math.PI/180,p=tilt*Math.PI/180;
+ const pr=([x,y,z])=>{const x1=x*Math.cos(a)+z*Math.sin(a),z1=-x*Math.sin(a)+z*Math.cos(a);return [cx+R*x1,cy-R*(y*Math.cos(p)-z1*Math.sin(p)),y*Math.sin(p)+z1*Math.cos(p)]};
+ const items=[];
+ bonds.forEach(([v,e])=>{const [x,y,z]=pr(v),k=1+z*.12;items.push([z,stroke(`M${cx} ${cy}L${x.toFixed(1)} ${y.toFixed(1)}`,chemu2_K,4*k)+chemu2_atom(x,y,e,r*k)])});
+ lone.forEach(v=>{const [x,y,z]=pr(v),dx=x-cx,dy=y-cy,len=Math.hypot(dx,dy),ang=Math.atan2(dy,dx)*180/Math.PI,rx=Math.max(len*.42,R*.2),mx=cx+dx*.55,my=cy+dy*.55;
+  items.push([z,`<ellipse cx="${mx.toFixed(1)}" cy="${my.toFixed(1)}" rx="${rx.toFixed(1)}" ry="${(R*.24).toFixed(1)}" transform="rotate(${ang.toFixed(1)} ${mx.toFixed(1)} ${my.toFixed(1)})" fill="#cbbcf5" fill-opacity=".85" stroke="${chemu2_V}" stroke-width="1.5"/>`+[-4,4].map(o=>`<circle cx="${(mx-(len>4?dy/len:0)*o+(len>4?0:o)).toFixed(1)}" cy="${(my+(len>4?dx/len:0)*o).toFixed(1)}" r="2.4" fill="${chemu2_K}"/>`).join('')])});
+ items.push([0,chemu2_atom(cx,cy,cen,r*1.15)]);
+ /* things behind the centre first */
+ return items.sort((u,v)=>u[0]-v[0]).map(i=>i[1]).join('')}
+const chemu2_shape=(cx,cy,R,cen,out,n,e,yaw,tilt,r)=>{const d=chemu2_dirs(n,e);return chemu2_mol(cx,cy,R,cen,d.b.map(v=>[v,out]),d.l,yaw,tilt,r)};
+/* a flat molecule: atoms [x,y,el], bonds [i,j,order] */
+function chemu2_flatmol(atoms,bonds,r=12){
+ let s='';bonds.forEach(([i,j,o=1])=>{const [x1,y1]=atoms[i],[x2,y2]=atoms[j],l=Math.hypot(x2-x1,y2-y1),nx=-(y2-y1)/l,ny=(x2-x1)/l;
+  (o===1?[0]:o===2?[-3.5,3.5]:[-6,0,6]).forEach(k=>s+=stroke(`M${x1+nx*k} ${y1+ny*k}L${x2+nx*k} ${y2+ny*k}`,chemu2_K,2.5))});
+ return s+atoms.map(([x,y,e])=>chemu2_atom(x,y,e,r)).join('')}
+
+/* cover */
+S('chemu2_cover',chemu2_r(0,0,360,180,'#eaf6ff','rx="12"')+chemu2_shape(92,88,52,'O','H',4,2,45,14,14)+chemu2_shape(262,76,56,'C','O',2,0,0,0,14)
+ +chemu2_t(92,170,'H₂O: bent',chemu2_R,15)+chemu2_t(262,118,'CO₂: straight',chemu2_B,15)+toonAt('j','wow',190,120,.72)+toonAt('d','point',290,120,.72));
+
+/* page 3: the flat drawing */
+S('chemu2_flat',bg(150,'#fff6d9')+chemu2_r(30,16,170,92,'#fff',`stroke="${chemu2_K}" stroke-width="2" rx="6"`)+chemu2_flatmol([[65,62,'H'],[115,62,'O'],[165,62,'H']],[[0,1],[1,2]])
+ +chemu2_t(115,34,"Jun's drawing")+stroke('M58 96L172 28',chemu2_R,4)+chemu2_t(115,132,'electron count: yes, shape: no',chemu2_R)+toonAt('j','proud',206,50,1)+toonAt('d','wow',280,36,1));
+
+/* balloons */
+{const D=Math.PI/180;
+ const ball=(x,y,a,l,c,f=1)=>{const mx=(x+Math.cos(a*D)*l*.55).toFixed(1),my=(y+Math.sin(a*D)*l*.55).toFixed(1);return `<ellipse cx="${mx}" cy="${my}" rx="${l*.55}" ry="${l*.34*f}" transform="rotate(${a} ${mx} ${my})" fill="${c}" fill-opacity=".9" stroke="${chemu2_K}" stroke-width="1.5"/>`};
+ S('chemu2_balloons',bg(130)+[180,0].map(a=>ball(62,58,a,46,'#8fc7ee')).join('')+chemu2_c(62,58,4,chemu2_K)
+ +[270,30,150].map(a=>ball(180,62,a,44,'#ffb3a1')).join('')+chemu2_c(180,62,4,chemu2_K)
+ /* four: three lean back, one points at the reader */
+ +[270,160,20].map(a=>ball(298,60,a,44,'#a9dcc6')).join('')+ball(298,60,90,28,'#e3f6f4',1.5)+chemu2_c(298,60,4,chemu2_K)
+ +chemu2_t(62,122,'2 balloons')+chemu2_t(180,122,'3 balloons')+chemu2_t(298,122,'4: one faces you'))}
+
+/* page 4: CH4, NH3, H2O */
+{const H=(x)=>x.map(v=>[v,'H']);
+ const c=chemu2_dirs(4,0),n=chemu2_dirs(4,1),w=chemu2_dirs(4,2);
+ S('chemu2_three',bg(170)+chemu2_mol(62,74,46,'C',H(c.b),[],0,14,11)+chemu2_mol(180,74,46,'N',H(n.b),n.l,0,14,11)+chemu2_mol(298,74,46,'O',H(w.b),w.l,45,14,11)
+ +[[62,'CH₄','109.5°'],[180,'NH₃','107°'],[298,'H₂O','104.5°']].map(([x,f,a])=>chemu2_t(x,148,f,chemu2_K,14)+chemu2_t(x,164,a,chemu2_R,13)).join(''))}
+
+/* page 5: U(theta)/Umin = 1/sin(theta/2) */
+{const f=t=>1/Math.sin(t*Math.PI/360),p=plot('chemu2_U',f,20,340,0,3.4);
+ let d='';for(let t=40;t<=320;t+=2)d+=(t>40?'L':'M')+p.X(t).toFixed(1)+' '+p.Y(f(t)).toFixed(1);
+ S('chemu2_U',bg(200)+stroke(`M${p.X(30)} ${p.Y(0)}H344M${p.X(30)} 10V${p.Y(0)}`,'#9aa3b2',1.2)+stroke(d,chemu2_B,3)
+ +[60,120,180,240,300].map(v=>stroke(`M${p.X(v)} ${p.Y(0)-4}v8`,'#5b6576',1.5)+chemu2_t(p.X(v),p.Y(0)+15,v+'°','#5b6576',11)).join('')
+ +[1,2,3].map(v=>stroke(`M${p.X(30)-4} ${p.Y(v)}h8`,'#5b6576',1.5)+chemu2_t(p.X(30)-6,p.Y(v)+4,v,'#5b6576',11,'end')).join('')
+ +plotDot(p,180,1)+chemu2_t(p.X(180),p.Y(1)-12,'minimum at 180°',chemu2_R)+chemu2_t(180,24,'U ÷ lowest U, against θ',chemu2_B))}
+
+/* page 6: gallery */
+{const list=[['PCl₅','trig. bipyramidal','P','Cl',5,0],['SF₄','seesaw','S','F',5,1],['ClF₃','T-shaped','Cl','F',5,2],['XeF₂','linear','Xe','F',5,3],['SF₆','octahedral','S','F',6,0],['BrF₅','square pyramidal','Br','F',6,1],['XeF₄','square planar','Xe','F',6,2]];
+ S('chemu2_big',bg(424)+list.map(([f,name,c,o,n,e],i)=>{const x=i%2?270:90,y=56+Math.floor(i/2)*102,d=chemu2_dirs(n,e);
+  return chemu2_mol(x,y,36,c,d.b.map(v=>[v,o]),d.l,0,n>4?24:16,8.5)+chemu2_t(x,y+50,f+' · '+name,chemu2_K,11.5)}).join('')
+ +toonAt('d','point',232,330,.9))}
+
+/* example 1 */
+S('chemu2_ex1',bg(140)+chemu2_flatmol([[45,62,'O'],[95,62,'C'],[145,62,'O']],[[0,1,2],[1,2,2]])+chemu2_t(95,120,'CO₂: 180°')
+ +chemu2_flatmol([[260,62,'C'],[260,20,'O'],[223,85,'H'],[297,85,'H']],[[0,1,2],[0,2],[0,3]])+chemu2_t(260,95,'116°',chemu2_R)+chemu2_t(260,126,'CH₂O: flat triangle'));
+
+/* microwave */
+S('chemu2_micro',bg(160,'#eef1f7')+chemu2_r(14,18,240,122,'#d8dee8',`rx="12" stroke="${chemu2_K}" stroke-width="2"`)+chemu2_r(26,30,168,98,'#fff6d9',`rx="6" stroke="${chemu2_K}"`)
+ +[44,70,96].map(y=>chemu2_c(228,y,8,'#fff')).join('')+stroke('M44 50q8-8 16 0t16 0t16 0M118 50q8-8 16 0t16 0t16 0','#ef5f6b',2)
+ +`<path d="M45 88h70q-5 30-35 30t-35-30z" fill="#ffb066" stroke="${chemu2_K}" stroke-width="2"/>`+stroke('M62 82q-6-8 0-14M80 82q-6-8 0-14M98 82q-6-8 0-14','#9aa3b2',2)
+ +`<ellipse cx="156" cy="112" rx="28" ry="7" fill="#fff" stroke="${chemu2_K}" stroke-width="2"/>`+chemu2_t(80,155,'soup: hot',chemu2_R)+chemu2_t(164,155,'dry plate: cooler',chemu2_B)+toonAt('j','confused',268,62,1.1));
+
+/* bond arrows: HCl, CO2, H2O */
+{const w=Math.PI*52.25/180,ox=300,oy=58,hx=34*Math.sin(w)*1.3,hy=34*Math.cos(w)*1.3;
+ S('chemu2_arrows',bg(180)+chemu2_flatmol([[28,62,'H'],[82,62,'Cl']],[[0,1]])+arrow(30,98,80,98,chemu2_R,3.5)+chemu2_t(26,40,'δ+',chemu2_R)+chemu2_t(84,40,'δ−',chemu2_B)+chemu2_t(55,160,'HCl: polar')
+ +chemu2_flatmol([[132,62,'O'],[180,62,'C'],[228,62,'O']],[[0,1,2],[1,2,2]])+arrow(174,98,134,98,chemu2_R,3.5)+arrow(186,98,226,98,chemu2_R,3.5)+chemu2_t(180,132,'sum = 0','#5b6576')+chemu2_t(180,160,'CO₂: nonpolar')
+ +chemu2_flatmol([[ox,oy,'O'],[ox-hx,oy+hy,'H'],[ox+hx,oy+hy,'H']],[[0,1],[0,2]])+arrow(ox-hx-2,oy+hy-20,ox-18,oy-4,chemu2_R,3)+arrow(ox+hx+2,oy+hy-20,ox+18,oy-4,chemu2_R,3)
+ +arrow(ox,oy+56,ox,oy+18,chemu2_G,4.5)+chemu2_t(ox,oy+72,'sum',chemu2_G)+chemu2_t(300,160,'H₂O: polar')+chemu2_t(ox,24,'δ−',chemu2_B))}
+
+/* capacitor plates */
+{const mol=(x,y,a)=>`<g transform="translate(${x} ${y}) rotate(${a})"><ellipse rx="17" ry="9" fill="#fff" stroke="${chemu2_K}" stroke-width="1.5"/>${chemu2_t(-8,4,'−',chemu2_B,13)}${chemu2_t(8,4,'+',chemu2_R,13)}</g>`;
+ const side=(x0,angs,cap)=>chemu2_r(x0,18,10,100,'#ef5f6b',`stroke="${chemu2_K}"`)+chemu2_r(x0+140,18,10,100,'#2f7de1',`stroke="${chemu2_K}"`)+chemu2_t(x0+5,14,'+',chemu2_R,15)+chemu2_t(x0+145,14,'−',chemu2_B,15)
+  +angs.map((a,i)=>mol(x0+45+(i%2)*60,36+i*22,a)).join('')+chemu2_t(x0+75,140,cap);
+ S('chemu2_plates',bg(150)+side(14,[70,-130,160,-30],'field off: any way')+side(196,[8,-12,14,-6],'field on: tend to line up'))}
+
+/* water dipole against angle */
+{const f=t=>2*1.51*Math.cos(t*Math.PI/360),p=plot('chemu2_mu',f,78,188,-.45,2.7);
+ let d='';for(let t=90;t<=180;t++)d+=(t>90?'L':'M')+p.X(t).toFixed(1)+' '+p.Y(f(t)).toFixed(1);
+ S('chemu2_mu',bg(200)+stroke(`M${p.X(86)} ${p.Y(0)}H344M${p.X(86)} 10V${p.Y(0)}`,'#9aa3b2',1.2)+stroke(d,chemu2_B,3)
+ +[90,120,150,180].map(v=>stroke(`M${p.X(v)} ${p.Y(0)-4}v8`,'#5b6576',1.5)+chemu2_t(p.X(v),p.Y(0)+15,v+'°','#5b6576',11)).join('')
+ +[1,2].map(v=>stroke(`M${p.X(86)-4} ${p.Y(v)}h8`,'#5b6576',1.5)+chemu2_t(p.X(86)-6,p.Y(v)+4,v,'#5b6576',11,'end')).join('')
+ +plotDot(p,104.5,f(104.5))+chemu2_t(p.X(104.5)+8,p.Y(f(104.5))-8,'water: 104.5°, 1.85 D',chemu2_R,12,'start')+plotDot(p,180,0,'#8fe0b0')+chemu2_t(326,p.Y(0)-8,'straight: 0',chemu2_G,12,'end')+chemu2_t(348,20,'μ (D) against θ',chemu2_B,12,'end'))}
+
+/* cis and trans */
+{const pair=(x,cis)=>chemu2_flatmol([[x-22,70,'C'],[x+22,70,'C'],[x-52,36,'Cl'],[x+52,cis?36:104,'Cl'],[x-52,104,'H'],[x+52,cis?104:36,'H']],[[0,1,2],[0,2],[1,3],[0,4],[1,5]],11)
+  +(cis?arrow(x,62,x,20,chemu2_G,4)+chemu2_t(x,16,'sum',chemu2_G,11):chemu2_t(x,50,'sum = 0','#5b6576',11));
+ S('chemu2_cis',bg(150)+pair(90,true)+pair(270,false)+chemu2_t(90,140,'cis: 1.90 D',chemu2_R,13)+chemu2_t(270,140,'trans: 0 D',chemu2_B,13))}
+
+/* orbital boxes of carbon */
+{const box=(x,y,n)=>chemu2_r(x,y,34,34,'#fff',`stroke="${chemu2_K}" stroke-width="2"`)+(n?arrow(x+(n>1?12:17),y+28,x+(n>1?12:17),y+6,chemu2_R,2.5):'')+(n>1?arrow(x+23,y+6,x+23,y+28,chemu2_B,2.5):'');
+ S('chemu2_boxes',bg(180,'#fff6d9')+chemu2_t(20,37,'2p',chemu2_K,13)+box(36,16,1)+box(76,16,1)+box(116,16,0)+chemu2_t(20,89,'2s',chemu2_K,13)+box(36,68,2)+chemu2_t(20,141,'1s',chemu2_K,13)+box(36,120,2)
+ +chemu2_t(108,89,'carbon atom','#5b6576',12,'start')+chemu2_t(108,142,'higher = more energy','#5b6576',11,'start')
+ +arrow(290,110,290,40,chemu2_K)+arrow(290,110,346,110,chemu2_K)+arrow(290,110,250,142,chemu2_K)+chemu2_t(300,44,'p','#1d2433',12,'start')+chemu2_t(346,126,'p')+chemu2_t(240,150,'p')+stroke('M290 94h16v16',chemu2_R,2)+chemu2_t(324,88,'90°',chemu2_R)+chemu2_t(296,170,'the three p directions','#5b6576',11))}
+
+/* mixing diagram */
+{const box=(x,y,n)=>chemu2_r(x,y,30,30,'#fff',`stroke="${chemu2_K}" stroke-width="2"`)+(n?arrow(x+15,y+25,x+15,y+5,chemu2_R,2.5):'');
+ S('chemu2_mix',bg(190)+[0,1,2].map(i=>box(30+i*34,34,i<2?1:0)).join('')+chemu2_t(80,26,'2p')+box(64,120,0)+arrow(73,145,73,125,chemu2_R,2)+arrow(85,125,85,145,chemu2_B,2)+chemu2_t(80,168,'2s')
+ +arrow(146,95,196,95,chemu2_K,3)+chemu2_t(171,84,'mix')+[0,1,2,3].map(i=>box(212+i*34,70,1)).join('')+chemu2_t(279,126,'four sp³',chemu2_G,14)+chemu2_t(279,144,'same energy, between','#5b6576',11)+chemu2_t(180,16,'energy goes up the page','#5b6576',11))}
+
+/* methane */
+{const d=chemu2_dirs(4,0),cx=180,cy=104,a=14*Math.PI/180;
+ const items=d.b.map(([x,y,z])=>{const sx=cx+74*x,sy=cy-74*(y*Math.cos(a)-z*Math.sin(a)),z1=y*Math.sin(a)+z*Math.cos(a),ang=Math.atan2(sy-cy,sx-cx)*180/Math.PI,l=Math.hypot(sx-cx,sy-cy),mx=(cx+sx)/2,my=(cy+sy)/2;
+  return [z1,`<ellipse cx="${mx}" cy="${my}" rx="${l/2}" ry="14" transform="rotate(${ang} ${mx} ${my})" fill="#9fdcd2" fill-opacity=".85" stroke="${chemu2_G}" stroke-width="1.5"/>`+chemu2_atom(sx,sy,'H',12)]});
+ items.push([0,chemu2_atom(cx,cy,'C',14)]);
+ S('chemu2_ch4',bg(190)+items.sort((u,v)=>u[0]-v[0]).map(i=>i[1]).join('')+chemu2_t(20,26,'sp³ + 1s',chemu2_G,13,'start')+chemu2_t(340,26,'CH₄',chemu2_K,15,'end'))}
+
+/* sp hybrid: polar plots of the angle parts, s = 1, p = √3 cos φ. Radius = size of ψ in that direction */
+{const lobe=(cx,cy,fn,k)=>[[1,'#f7a5ac',-180],[-1,'#a9ccf5',0]].map(([sg,col,from])=>{const P=[];for(let i=from;i<=from+360;i++){const ph=i*Math.PI/180,v=fn(ph)*sg;if(v>0)P.push((cx+v*k*Math.cos(ph)).toFixed(1)+' '+(cy-v*k*Math.sin(ph)).toFixed(1))}
+   return P.length?`<path d="M${P.join('L')}Z" fill="${col}" stroke="${chemu2_K}" stroke-width="1.5"/>`:''}).join('')+chemu2_c(cx,cy,2.5,chemu2_K);
+ S('chemu2_sp',bg(180)+lobe(42,82,()=>1,30)+chemu2_t(90,89,'+',chemu2_K,22)+lobe(146,82,p=>Math.sqrt(3)*Math.cos(p),24)+chemu2_t(211,89,'→',chemu2_K,22)+lobe(266,82,p=>(1+Math.sqrt(3)*Math.cos(p))/Math.SQRT2,42)
+ +chemu2_t(42,152,'s')+chemu2_t(146,152,'p')+chemu2_t(288,152,'sp hybrid')+chemu2_t(288,170,'big lobe on one side','#5b6576',11))}
+
+/* ethene: flat frame and pi lobes */
+{const lobe=(x,y,up)=>`<ellipse cx="${x}" cy="${y+(up?-36:36)}" rx="19" ry="30" fill="${up?'#f7a5ac':'#a9ccf5'}" fill-opacity=".9" stroke="${chemu2_K}" stroke-width="1.5"/>`;
+ const bridge=(y)=>`<path d="M130 ${y}H230" stroke="${chemu2_V}" stroke-width="3" stroke-dasharray="5 5" fill="none"/>`;
+ S('chemu2_pi',bg(200)+lobe(130,100,1)+lobe(130,100,0)+lobe(230,100,1)+lobe(230,100,0)+bridge(52)+bridge(148)+chemu2_flatmol([[130,100,'C'],[230,100,'C'],[66,74,'H'],[66,126,'H'],[294,74,'H'],[294,126,'H']],[[0,1],[0,2],[0,3],[1,4],[1,5]],13)
+ +chemu2_t(180,40,'π (above)',chemu2_V)+chemu2_t(180,170,'π (below)',chemu2_V)+chemu2_t(180,93,'σ')+chemu2_t(34,30,'p',chemu2_K,13)+arrow(42,30,108,48,chemu2_K,1.5)+chemu2_t(180,193,'both halves together = one π bond','#5b6576',11))}
+
+/* acrylonitrile */
+S('chemu2_acn',bg(150)+chemu2_flatmol([[80,92,'C'],[135,92,'C'],[183,66,'C'],[237,36.75,'N'],[46,62,'H'],[46,122,'H'],[135,134,'H']],[[0,1,2],[1,2],[2,3,3],[0,4],[0,5],[1,6]],11));
+
+/* acetone */
+S('chemu2_acetone',bg(160)+chemu2_flatmol([[180,84,'C'],[180,30,'O'],[126,114,'C'],[234,114,'C'],[86,96,'H'],[112,148,'H'],[146,146,'H'],[274,96,'H'],[248,148,'H'],[214,146,'H']],[[0,1,2],[0,2],[0,3],[2,4],[2,5],[2,6],[3,7],[3,8],[3,9]],11)
+ +chemu2_t(214,66,'≈120°',chemu2_R)+arrow(152,78,152,30,chemu2_G,4)+chemu2_t(146,58,'δ−',chemu2_B,12,'end'));
+
+/* CO2 vibrations */
+{const row=(y,name,arr,note,col)=>chemu2_t(14,y-30,name,chemu2_K,13,'start')+chemu2_flatmol([[110,y,'O'],[180,y,'C'],[250,y,'O']],[[0,1,2],[1,2,2]],13)+arr+chemu2_t(346,y+34,note,col,12,'end');
+ S('chemu2_vib',bg(270)+row(46,'symmetric stretch',arrow(92,46,62,46,chemu2_R,3.5)+arrow(268,46,298,46,chemu2_R,3.5),'μ stays 0: no absorbing','#5b6576')
+ +row(136,'asymmetric stretch',arrow(66,136,92,136,chemu2_R,3.5)+arrow(198,112,172,112,chemu2_R,3.5)+arrow(268,136,296,136,chemu2_R,3.5),'μ changes: absorbs (2349 per cm)',chemu2_G)
+ +row(226,'bend',arrow(110,209,110,189,chemu2_R,3.5)+arrow(250,209,250,189,chemu2_R,3.5)+arrow(180,243,180,264,chemu2_R,3.5),'μ changes: absorbs (667)',chemu2_G))}
+
+/* summary flow */
+S('chemu2_flow',bg(100,'#eef7f2')+['Lewis','domains','shape','polarity'].map((n,i)=>chemu2_r(8+i*90,30,74,38,'#fff',`rx="10" stroke="${chemu2_K}" stroke-width="2"`)+chemu2_t(45+i*90,54,n,chemu2_K,13)+(i<3?arrow(83+i*90,49,97+i*90,49,chemu2_R,2.5):'')).join('')
+ +chemu2_t(135,88,'↓ hybrids',chemu2_G)+chemu2_t(225,18,'atoms only','#5b6576',11)+chemu2_t(315,18,'add arrows','#5b6576',11));
+
+/* milestone path */
+S('chemu2_mile',bg(130,'#eef7f2')+stroke('M30 100C100 100 90 45 180 62S270 35 330 40',chemu2_K,3,'stroke-dasharray="7 6"')
+ +chemu2_c(30,100,9,'#27b3a7')+chemu2_c(180,62,9,'#ffc93c')+chemu2_c(330,40,9,'#fff')+chemu2_t(42,121,'Chemistry 12')+chemu2_t(180,90,'U2: shape')+chemu2_t(350,68,'Milestone 3',chemu2_K,12,'end')
+ +stroke('M330 40V12',chemu2_K,2)+`<path d="M330 12h22l-6 7 6 7h-22z" fill="${chemu2_R}"/>`+toonAt('j','happy',172,0,.55));
+
+/* shape lab */
+{const $=i=>document.getElementById('chemu2_'+i);
+ /* [shape, angles, example formula, centre, outer] */
+ const T={'2,0':['linear','180°','CO₂','C','O'],'3,0':['trigonal planar','120°','BF₃','B','F'],'3,1':['bent','under 120°','SO₂','S','O'],'4,0':['tetrahedral','109.5°','CH₄','C','H'],'4,1':['trigonal pyramidal','under 109.5°','NH₃','N','H'],'4,2':['bent','under 109.5°','H₂O','O','H'],
+  '5,0':['trigonal bipyramidal','90°, 120°','PCl₅','P','Cl'],'5,1':['seesaw','about 90°, 120°','SF₄','S','F'],'5,2':['T-shaped','about 90°','ClF₃','Cl','F'],'5,3':['linear','180°','XeF₂','Xe','F'],'6,0':['octahedral','90°','SF₆','S','F'],'6,1':['square pyramidal','about 90°','BrF₅','Br','F'],'6,2':['square planar','90°','XeF₄','Xe','F']};
+ const MAX={2:0,3:1,4:2,5:3,6:2},HY={2:'sp',3:'sp²',4:'sp³',5:'sp³d',6:'sp³d²'};
+ const draw=()=>{const n=+$('n').value;$('e').max=MAX[n];$('e').disabled=!MAX[n];const e=Math.min(+$('e').value,MAX[n]),yaw=+$('t').value,[shape,ang,ex,cen,out]=T[n+','+e],d=chemu2_dirs(n,e);
+  const view=yaw+(n===4&&e===2?45:0),tilt=n>4?24:18;
+  const sum=d.b.reduce((s,v)=>s.map((x,i)=>x+v[i]),[0,0,0]),mag=Math.hypot(...sum),polar=mag>.01;
+  let s=bg(250)+chemu2_mol(150,128,82,cen,d.b.map(v=>[v,out]),d.l,view,tilt,15);
+  if(polar){const a=view*Math.PI/180,p=tilt*Math.PI/180,[x,y,z]=sum.map(v=>v/(out==='H'?-mag:mag)),x1=x*Math.cos(a)+z*Math.sin(a),z1=-x*Math.sin(a)+z*Math.cos(a),dx=x1,dy=-(y*Math.cos(p)-z1*Math.sin(p));
+   /* net arrow drawn beside the molecule so it never hides atoms */
+   s+=(Math.hypot(dx,dy)>.3?arrow(308-dx*30,128-dy*30,308+dx*30,128+dy*30,chemu2_R,5):chemu2_c(308,128,7,chemu2_R))+chemu2_t(308,180,'arrow sum',chemu2_R)+chemu2_t(308,196,'δ+ to δ−','#5b6576',11)}
+  else s+=chemu2_t(308,132,'sum = 0',chemu2_G,14);
+  s+=chemu2_t(12,20,`${n} domains, ${e} lone pair${e===1?'':'s'}`,chemu2_K,13,'start');
+  S('chemu2_sim',s);
+  $('on').textContent=n;$('oe').textContent=e;$('ot').textContent=yaw+'°';$('rs').textContent=shape;$('ra').textContent=ang;$('rh').textContent=HY[n];$('rp').textContent=polar?'polar':'nonpolar';$('rx').textContent=ex};
+ ['n','e','t'].forEach(i=>$(i).oninput=draw);draw();
+ const water=()=>{const th=+$('w').value,h=th*Math.PI/360,mu=2*1.51*Math.cos(h),ox=180,oy=34,L=78,hx=L*Math.sin(h),hy=L*Math.cos(h),m=Math.abs(mu)<.005?0:mu;
+  S('chemu2_sim2',bg(170)+chemu2_flatmol([[ox,oy,'O'],[ox-hx,oy+hy,'H'],[ox+hx,oy+hy,'H']],[[0,1],[0,2]],14)+(m>.1?arrow(ox,oy+22+m*40,ox,oy+22,chemu2_R,5):'')
+  +chemu2_t(12,20,'angle '+th+'°',chemu2_K,13,'start')+chemu2_t(348,160,'sum: '+m.toFixed(2)+' D',chemu2_R,13,'end'));
+  $('ow').textContent=th+'°';$('rm').textContent=m.toFixed(2)+' D'};
+ $('w').oninput=water;water()}
+</script>
+</body>
+</html>

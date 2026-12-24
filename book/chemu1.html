@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Chemistry U1: Atoms and quantum numbers</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=STIX+Two+Text:ital,wght@0,500;1,500&family=Bangers&display=swap">
+<link rel="stylesheet" href="book.css">
+<style>
+/* this chapter only (shared look: book.css) */
+.chemu1p{font-size:15px}
+.chemu1go{display:block;margin-top:6px;font-size:13px;font-weight:700;color:var(--teal2)}
+.ex h4 .m,.ex h4 .m span{color:inherit;font-weight:inherit;margin:0}
+.mapc em{margin-left:auto;color:var(--dim);font-style:normal;white-space:nowrap}
+.mapc b i{font-style:normal}
+.board p{margin-top:8px}
+</style>
+</head>
+<body>
+<div id="book">
+
+<!-- 1 -->
+<section class="pg" data-t="Cover">
+<div class="cm cover">
+ <span class="six">U1</span>
+ <span class="ep">CHEMISTRY · UNIVERSITY YEAR 1</span>
+ <h1>Atoms and<br>quantum numbers</h1>
+ <p style="color:#1d2433;font-weight:700">Why the periodic table has its shape</p>
+ <svg class="fig" viewBox="0 0 360 190" id="chemu1_cover"></svg>
+</div>
+<div class="quote">Heat a little salt in a flame and it glows yellow. Never green, never blue. How does an atom “know” which colour it is allowed to make?<small>You will answer this on page 5.</small></div>
+<div class="cast">
+ <div><svg viewBox="0 0 80 80" data-who="j" data-mood="happy"></svg><span><b>Jun</b><br>Finished Chemistry 12. Pictures electrons as tiny moons.</span></div>
+ <div><svg viewBox="0 0 80 80" data-who="d" data-mood="point"></svg><span><b>Professor Delta</b><br>A cat shaped like Δ, the sign for “change”.</span></div>
+</div>
+<div class="mapc">
+ <div><b>?</b><span>Get ready</span><em>p. 2</em></div>
+ <div><b>01</b><span>Light and energy levels</span><em>p. 3</em></div>
+ <div><b>02</b><span>Quantum numbers</span><em>p. 9</em></div>
+ <div><b>03</b><span>Electron configurations</span><em>p. 15</em></div>
+ <div><b><i style="color:var(--teal)">✎</i></b><span>Together: meet phosphorus</span><em>p. 20</em></div>
+ <div><b><i style="color:var(--coral)">✦</i></b><span>Explore: colours in the sky</span><em>p. 21</em></div>
+ <div><b><i style="color:var(--blue)">⚙</i></b><span>Tech tools: jump lab, build an atom</span><em>p. 22</em></div>
+ <div><b><i style="color:var(--violet)">✔</i></b><span>Review and boss battle</span><em>p. 23</em></div>
+ <div><b><i style="color:var(--violet)">⚑</i></b><span>Milestone check</span><em>p. 26</em></div>
+</div>
+<div class="hint">Swipe left or tap Next to turn the page →</div>
+</section>
+
+<!-- 2 -->
+<section class="pg" data-t="Get ready">
+<div class="cm"><span class="nar">Warm-up</span>
+<div class="say j" data-mood="think"><div>Atoms again? I know this. Nucleus in the middle, electrons going round.</div></div><div class="say d" data-mood="happy"><div>That picture was a good first try. Today it gets an upgrade. Six checks first.</div></div></div>
+<div class="ready"><div class="from">Chemistry F2 · Counting and shells</div>
+<h4>1 &nbsp;A sodium atom has atomic number 11. How many protons and electrons are in <b>Na</b>, and in <b>Na⁺</b>?</h4>
+<div class="part"><button class="reveal" data-a="Na: 11 protons, 11 electrons. Na⁺: 11 protons, 10 electrons. The nucleus does not change.">Show answer</button></div>
+<a class="chemu1go" href="chemf2.html#p7">Rusty? Open that page ›</a></div>
+<div class="ready"><div class="from">Physics F7 · The wave equation</div>
+<h4>2 &nbsp;A sound wave moves at 340 m/s with frequency 170 Hz. Wavelength?</h4>
+<div class="part"><button class="reveal" data-a="#λ = \frac{v}{f} = \frac{340}{170} = 2.0# m.">Show answer</button></div>
+<a class="chemu1go" href="physf7.html#p10">Rusty? Open that page ›</a></div>
+<div class="ready"><div class="from">Physics 12 · Coulomb’s law</div>
+<h4>3 &nbsp;Two charges move twice as far apart. What happens to the force?</h4>
+<div class="part"><button class="reveal" data-a="It drops to one quarter, because the force goes as #\frac{1}{r^2}#.">Show answer</button></div>
+<a class="chemu1go" href="phys9.html#p4">Rusty? Open that page ›</a></div>
+<div class="ready"><div class="from">Chemistry 12, chapter 2 · Enthalpy</div>
+<h4>4 &nbsp;A change releases energy. Is <m>ΔE</m> positive or negative?</h4>
+<div class="part"><button class="reveal" data-a="Negative. The system ends with less energy than it started with.">Show answer</button></div>
+<a class="chemu1go" href="chem2.html#p16">Rusty? Open that page ›</a></div>
+<div class="ready"><div class="from">Chemistry 12, chapter 10 · Oxidation numbers</div>
+<h4>5 &nbsp;What is the oxidation number of iron in <b>FeCl₃</b>?</h4>
+<div class="part"><button class="reveal" data-a="+3. Three Cl at −1 each must be balanced by one Fe at +3.">Show answer</button></div>
+<a class="chemu1go" href="chem10.html#p5">Rusty? Open that page ›</a></div>
+<div class="ready"><div class="from">Maths chapter 7 · e to the inside</div>
+<h4>6 &nbsp;Differentiate <m>f(r) = e^{−2r}</m>.</h4>
+<div class="part"><button class="reveal" data-a="#f′(r) = −2e^{−2r}#. The inside, −2r, has slope −2.">Show answer</button></div>
+<a class="chemu1go" href="w7.html#p5">Rusty? Open that page ›</a></div>
+</section>
+
+<!-- 3 -->
+<section class="pg" data-t="01 The neon puzzle" data-ep="1">
+<div class="strip"><div class="n">01</div><div><small>Episode 1 <span class="stars" data-ep="1"></span></small><h1>Light and energy levels</h1></div></div><div class="goal"><b>Learning<br>goal</b><div>Link the colour of light to the energy an electron gains or loses.</div></div><p class="chemu1p">Neon signs, street lamps and fireworks all glow because electrons move between energies inside atoms. The same colours tell astronomers what stars are made of.</p><div class="cm"><span class="nar">A rainy evening on Granville Street</span>
+<svg class="fig" viewBox="0 0 360 150" id="chemu1_neon"></svg><div class="say j" data-mood="wow"><div>That sign is orange-red, that lamp is yellow. Is the glass painted?</div></div><div class="say d" data-mood="point"><div>Some are. But real neon gas glows orange-red by itself. Each element has its own set of colours.</div></div><div class="say j" data-mood="confused"><div>Why not every colour?</div></div></div>
+<div class="think"><div class="tag">Think first</div>
+<svg class="fig" viewBox="0 0 360 120" id="chemu1_lines"></svg>
+<div class="cap">Top: white light. Bottom: the four visible lines of hydrogen.</div><div class="q"><b>1</b><div>White sunlight through a prism gives a full rainbow. A tube of hydrogen gas gives only a few thin lines. What does that suggest? <button class="reveal" data-a="The hydrogen atom can only give out certain amounts of energy.">Answer</button></div></div>
+<div class="q"><b>2</b><div>Which carries more energy in one packet: red light or violet light? <button class="reveal" data-a="Violet. It has the higher frequency. Page 4 gives the formula.">Answer</button></div></div></div>
+</section>
+
+<!-- 4 -->
+<section class="pg" data-t="01 Light comes in packets" data-ep="1">
+<div class="cm"><div class="say d" data-mood="point"><div>Light is a wave. It also arrives in small packets of energy, called <b>photons</b>. We need both ideas.</div></div></div>
+<svg class="fig" viewBox="0 0 360 120" id="chemu1_wave"></svg>
+<div class="cap">Wavelength <m>λ</m>: the length of one full wave.</div><div class="board"><h4>Light</h4>
+<span class="m eq">c = λν</span>
+<span class="m eq">E = hν = \frac{hc}{λ}</span>
+<small><br><m>c = 2.998 × 10^8</m> m/s, the speed of light. <m>λ</m> (lambda): wavelength in m. <m>ν</m> (nu): frequency in Hz (waves each second). <m>E</m>: energy of one photon in J. <m>h = 6.626 × 10^{−34}</m> J·s, <b>Planck’s constant</b>.</small></div><p class="chemu1p">1 nm (nanometre) is <m>10^{−9}</m> m. Our eyes see about 380 nm (violet) to 750 nm (red). Shorter than that is <b>ultraviolet</b>; longer is <b>infrared</b>.</p><div class="tbl-wrap"><table class="tbl"><tr><th>light</th><th>λ (nm)</th><th>E of one photon (J)</th></tr>
+<tr><td>red</td><td>700</td><td><m>2.84 × 10^{−19}</m></td></tr><tr><td>green</td><td>550</td><td><m>3.61 × 10^{−19}</m></td></tr><tr><td>violet</td><td>400</td><td><m>4.97 × 10^{−19}</m></td></tr></table></div><div class="side tip"><b>Trend</b><span>Shorter wave, higher frequency, <b>more</b> energy in each photon. Brighter light means <b>more photons</b>, not bigger ones.</span></div>
+</section>
+
+<!-- 5 -->
+<section class="pg" data-t="01 Energy levels" data-ep="1">
+<div class="board"><h4>Hydrogen energy levels</h4>
+<span class="m eq">E_n = − \frac{2.179 × 10^{−18}}{n^2}</span>
+<span class="m eq">ΔE = E_{final} − E_{start}</span>
+<small><br><m>E_n</m> is in joules, <m>n = 1, 2, 3, …</m> A photon carries the size of the change: <m>hν = |ΔE|</m>. For any one-electron ion with <m>Z</m> protons (<b>He⁺</b>, <b>Li²⁺</b>), multiply by <m>Z^2</m>.</small></div><p class="chemu1p">An electron in hydrogen may only have these energies. <m>n = 1</m> is the <b>ground state</b> (lowest). Any higher level is an <b>excited state</b>. Falling down <b>emits</b> a photon; jumping up <b>absorbs</b> one.</p><svg class="fig" viewBox="0 0 360 250" id="chemu1_levels"></svg>
+<div class="cap">Gaps are not to scale. The four arrows into n = 2 are the visible lines.</div><div class="cm"><div class="say j" data-mood="confused"><div>Why is the energy negative?</div></div><div class="say d" data-mood="happy"><div>Zero means “electron just free and at rest”. A bound electron has less than that, so below zero.</div></div><div class="say j" data-mood="wow"><div>So salt glows yellow because one jump in sodium is exactly that size!</div></div><div class="say d" data-mood="point"><div>Yes: about 589 nm. That answers the cover. Atoms have fixed steps, so fixed colours.</div></div></div>
+</section>
+
+<!-- 6 -->
+<section class="pg" data-t="01 Why only some energies" data-ep="1">
+<h2 class="sec">How we know, and why</h2>
+<div class="cm"><span class="nar">The experiment: a spectroscope</span>
+<svg class="fig" viewBox="0 0 360 130" id="chemu1_scope"></svg><p class="chemu1p">Pass high voltage through hydrogen gas. Send its glow through a slit and a prism. You see sharp lines, not a smear. The same lines every time, in every lab.</p></div>
+<p class="chemu1p"><b>Where the energy formula comes from.</b> In 1924 de Broglie proposed that an electron also behaves as a wave, with <m>λ = \frac{h}{mv}</m>. A wave wrapped round a circle only survives if it joins up with itself: a whole number of waves. (Bohr simply assumed this rule in 1913; de Broglie’s waves explained it.)</p><svg class="fig" viewBox="0 0 360 150" id="chemu1_ring"></svg>
+<div class="cap">Left: 4 whole waves fit. Right: 3½ waves clash and cancel.</div><div class="proof"><h4>Bohr’s model in five lines</h4><ol>
+<li>Fit: <m>2πr = nλ = \frac{nh}{mv}</m></li>
+<li>Coulomb force turns the electron: <m>\frac{ke^2}{r^2} = \frac{mv^2}{r}</m></li>
+<li>Solve both: <m>r = n^2 a_0</m>, with <m>a_0 = 52.9</m> pm</li>
+<li>Potential energy (work done by the force, from far away): <m>U = −∫_r^∞ \frac{ke^2}{s^2} ds = −\frac{ke^2}{r}</m></li>
+<li>Add <m>\frac{1}{2}mv^2 = \frac{ke^2}{2r}</m>: <m>E = −\frac{ke^2}{2r}</m>, which is <m>−\frac{2.18 × 10^{−18}}{n^2}</m> J</li></ol><div class="qed">∎</div></div><p class="chemu1p">Line 4 is an integral to infinity, an improper integral: <a href="u4.html#p15">maths U4</a>. The force is <a href="phys9.html#p4">Coulomb’s law</a>; 1 pm is <m>10^{−12}</m> m.</p><div class="side"><b>Honest note</b><span>Bohr’s circles give the right hydrogen energies, but electrons do <b>not</b> really travel on tracks. Episode 2 fixes the picture.</span></div>
+</section>
+
+<!-- 7 -->
+<section class="pg" data-t="01 Worked examples" data-ep="1">
+<div class="ex"><h4><span>Example 1</span>The green of the northern lights has <m>λ = 557.7</m> nm. Find the frequency, the photon energy, and the energy of one mole of these photons.</h4><div class="sol"><b>Solution</b>
+<m>ν = \frac{c}{λ} = \frac{2.998 × 10^8}{557.7 × 10^{−9}} = 5.376 × 10^{14}</m> Hz<span class="why">Change nm to m first.</span><m>E = hν = (6.626 × 10^{−34})(5.376 × 10^{14})</m><br><m>= 3.562 × 10^{−19}</m> J<span class="why">Energy of one photon.</span><m>E × 6.022 × 10^{23} = 2.145 × 10^5</m> J<span class="why">Avogadro’s number of photons.</span>
+<div class="ans">5.376 × 10¹⁴ Hz; 3.562 × 10⁻¹⁹ J; about 214.5 kJ/mol</div></div></div><div class="ex"><h4><span>Example 2</span>An H electron falls from <m>n = 4</m> to <m>n = 2</m>. What light comes out?</h4><div class="sol"><b>Solution</b>
+<m>ΔE = E_2 − E_4</m><br><m>= −2.179 × 10^{−18}(\frac{1}{4} − \frac{1}{16})</m><br><m>= −4.086 × 10^{−19}</m> J<span class="why">Final minus start. Negative: energy leaves.</span><m>λ = \frac{hc}{|ΔE|} = \frac{1.986 × 10^{−25}}{4.086 × 10^{−19}}</m><br><m>= 4.86 × 10^{−7}</m> m<span class="why">Here hc = 1.986 × 10⁻²⁵ J·m.</span>
+<div class="ans">486 nm, a blue-green line</div></div></div><div class="ex"><h4><span>Example 3</span>How much energy removes the electron from ground-state hydrogen? What is the longest wavelength that can do it?</h4><div class="sol"><b>Solution</b>
+<m>ΔE = 0 − (−2.179 × 10^{−18}) = 2.179 × 10^{−18}</m> J<span class="why">Free means n goes to ∞, where E = 0.</span>per mole: <m>(2.179 × 10^{−18})(6.022 × 10^{23})</m><br><m>= 1.312 × 10^6</m> J<span class="why">This is the ionization energy.</span><m>λ = \frac{1.986 × 10^{−25}}{2.179 × 10^{−18}} = 9.11 × 10^{−8}</m> m
+<div class="ans">1312 kJ/mol; 91.1 nm (ultraviolet) or shorter</div></div></div>
+</section>
+
+<!-- 8 -->
+<section class="pg" data-t="01 Practice and mistakes" data-ep="1">
+<div class="prob"><div class="goalmini">You can move between wavelength, frequency, energy and levels.</div><h4>Problem set 1</h4>
+<div class="parts">
+<div class="part">(1) A Vancouver radio station broadcasts at 88.1 MHz. Wavelength? <button class="reveal" data-a="#λ = \frac{2.998 × 10^8}{88.1 × 10^6} = 3.40# m.">Answer</button></div>
+<div class="part">(2) Energy of one sodium-lamp photon, 589 nm? <button class="reveal" data-a="#\frac{1.986 × 10^{−25}}{5.89 × 10^{−7}} = 3.37 × 10^{−19}# J.">Answer</button></div>
+<div class="part">(3) Energy of the <m>n = 3</m> level of hydrogen? <button class="reveal" data-a="#−\frac{2.179 × 10^{−18}}{9} = −2.42 × 10^{−19}# J.">Answer</button></div>
+<div class="part">(4) Which photon has more energy: <m>5 → 2</m> or <m>2 → 1</m>? <button class="reveal" data-a="2 → 1: #1.63 × 10^{−18}# J against #4.58 × 10^{−19}# J. The bottom gap is huge.">Answer</button></div>
+<div class="part">(5) Many H atoms start at <m>n = 4</m>. How many different lines can appear as they fall? <button class="reveal" data-a="Six: 4→3, 4→2, 4→1, 3→2, 3→1, 2→1.">Answer</button></div>
+<div class="part">(6) Wavelength for <m>4 → 3</m>? Can you see it? <button class="reveal" data-a="#ΔE = 1.059 × 10^{−19}# J, so #λ = 1875# nm. Infrared: invisible.">Answer</button></div>
+</div></div><div class="cm"><span class="nar">Jun’s homework: the 4 → 2 jump</span>
+<div class="say j" data-mood="proud"><div>“The jump is 2 steps:<br><m>ΔE = \frac{2.179 × 10^{−18}}{2^2}</m><br><m>= 5.45 × 10^{−19}</m> J.”</div></div><div class="say d shout" data-mood="wow"><div><span class="sfx s">Oops!</span> Energy levels are not evenly spaced. Work out <b>each level</b>, then subtract: <m>4.09 × 10^{−19}</m> J.</div></div></div>
+<div class="warn"><h4>Common mistake</h4>
+<p class="no"><m>\frac{1}{(4 − 2)^2}</m></p>
+<p class="yes"><m>\frac{1}{2^2} − \frac{1}{4^2}</m>. Subtract two level energies; never subtract the n values first.</p></div><div class="further"><div class="tag">Think further</div><p class="chemu1p">A dim violet lamp and a very bright red lamp shine on a metal. One violet photon can knock out an electron, one red photon cannot. Would a brighter red lamp help?</p>
+<div class="part"><button class="reveal" data-a="No. In ordinary light each electron takes one photon at a time. More red photons, each too small, still do nothing. This is the photoelectric effect.">Your answer?</button></div></div>
+</section>
+
+<!-- 9 -->
+<section class="pg" data-t="02 The electron’s address" data-ep="2">
+<div class="strip"><div class="n">02</div><div><small>Episode 2 <span class="stars" data-ep="2"></span></small><h1>Quantum numbers</h1></div></div><div class="goal"><b>Learning<br>goal</b><div>Describe every electron in an atom with four numbers.</div></div><p class="chemu1p">Chemists need to know where electrons are likely to be, because the outer ones make bonds. This is the start of the next chapter, on shapes of molecules.</p><div class="cm"><span class="nar">On the SeaBus, watching the gulls</span>
+<svg class="fig" viewBox="0 0 360 150" id="chemu1_gull"></svg><div class="say j" data-mood="happy"><div>Easy. The electron goes round the nucleus like a gull round the mast. I just need its path.</div></div><div class="say d" data-mood="point"><div>There is no path. We can only say where it is <b>likely</b> to be found.</div></div><div class="say j" data-mood="sad"><div>So you lost it?</div></div><div class="say d" data-mood="happy"><div>No. We describe a <b>cloud of chances</b>, and give it an address.</div></div></div>
+<div class="think"><div class="tag">Think first</div>
+<div class="q"><b>1</b><div>A long photo of a porch light shows moths as a blur, thick near the light and thin far away. What does the thickness tell you? <button class="reveal" data-a="Where a moth is more likely to be. It does not tell you the path.">Answer</button></div></div>
+<div class="q"><b>2</b><div>In Bohr’s model the radius is exactly <m>n^2 a_0</m>. Can a cloud have one exact radius? <button class="reveal" data-a="No. But it can have a most likely distance. Page 10 finds it with a derivative.">Answer</button></div></div></div>
+</section>
+
+<!-- 10 -->
+<section class="pg" data-t="02 The orbital" data-ep="2">
+<p class="chemu1p">Heisenberg’s <b>uncertainty principle</b>: you cannot know both the position and the momentum of an electron exactly. So Schrödinger’s equation gives a <b>wave function</b> <m>ψ</m> (psi) instead of a path.</p><div class="box"><h4>Orbital</h4><div>An <b>orbital</b> is one wave function of an electron in an atom. <m>ψ^2</m> gives the chance per unit volume of finding the electron at that place.</div></div>
+<p class="chemu1p">For the lowest hydrogen orbital, the chance of being at a distance <m>r</m> from the nucleus, per unit distance, is</p><div class="board"><h4>Hydrogen 1s</h4><span class="m eq">P(r) = \frac{4r^2}{a_0^3} e^{−2r/a_0}</span><small><br>Surface of a sphere (grows like <m>r^2</m>) times a cloud that fades (like <m>e^{−2r/a_0}</m>). <m>a_0 = 52.9</m> pm.</small></div><svg class="fig" viewBox="0 0 360 210" id="chemu1_radial"></svg>
+<div class="cap"><m>a_0 P</m> against <m>r / a_0</m>. Shaded: inside one <m>a_0</m> (32% of the chance).</div><div class="proof"><h4>Where is the peak? Use calculus</h4><ol>
+<li>Product rule: <m>P′(r) = \frac{4}{a_0^3}(2r − \frac{2r^2}{a_0}) e^{−2r/a_0}</m></li>
+<li>Factor: <m>P′(r) = \frac{8r}{a_0^3}(1 − \frac{r}{a_0}) e^{−2r/a_0}</m></li>
+<li><m>P′ = 0</m> at <m>r = a_0</m> (rising before, falling after)</li></ol><div class="qed">∎</div></div><p class="chemu1p">The most likely distance is exactly Bohr’s radius. Tools: <a href="w5.html#p26">product rule</a>, <a href="w7.html#p5">e to the inside</a>, <a href="w8.html#p6">critical points</a>.</p><div class="cm"><div class="say j" data-mood="wow"><div>Bohr got the favourite distance right, just not the track!</div></div></div>
+</section>
+
+<!-- 11 -->
+<section class="pg" data-t="02 The four numbers" data-ep="2">
+<div class="cm"><div class="say d" data-mood="happy"><div>An address has city, street, house. An electron has four <b>quantum numbers</b>.</div></div></div>
+<div class="board"><h4>Quantum numbers</h4>
+<p><m>n = 1, 2, 3, …</m><br><small>shell: size and (mostly) energy</small></p>
+<p><m>l = 0, 1, …, n − 1</m><br><small>subshell: shape. 0 = s, 1 = p, 2 = d, 3 = f</small></p>
+<p>m<sub>l</sub> <m>= −l, …, 0, …, +l</m><br><small>orbital: which direction it points</small></p>
+<p>m<sub>s</sub> <m>= +\frac{1}{2}</m> or <m>−\frac{1}{2}</m><br><small>spin: “up” or “down”</small></p></div>
+<svg class="fig" viewBox="0 0 360 230" id="chemu1_tree"></svg>
+<div class="cap">Each small box is one orbital. It holds two electrons at most.</div><div class="tbl-wrap"><table class="tbl"><tr><th>shell n</th><th>subshells</th><th>orbitals <m>n^2</m></th><th>electrons <m>2n^2</m></th></tr>
+<tr><td>1</td><td>1s</td><td>1</td><td>2</td></tr><tr><td>2</td><td>2s 2p</td><td>4</td><td>8</td></tr><tr><td>3</td><td>3s 3p 3d</td><td>9</td><td>18</td></tr><tr><td>4</td><td>4s 4p 4d 4f</td><td>16</td><td>32</td></tr></table></div><div class="side"><b>How we know</b><span>Spin: in 1922 Stern and Gerlach sent silver atoms through an uneven magnet. The beam split into <b>two</b> spots, not a smear. Spin is not a real ball turning; it is a property with two values.</span></div>
+</section>
+
+<!-- 12 -->
+<section class="pg" data-t="02 Orbital shapes" data-ep="2">
+<h2 class="sec">What the orbitals look like</h2>
+<p class="chemu1p">We draw the surface that holds most of the chance, often 90%. It is a sketch of a cloud, not a shell you could touch.</p><svg class="fig" viewBox="0 0 360 290" id="chemu1_shapes"></svg>
+<div class="cap">s is a ball. p has two lobes. Most d orbitals have four lobes. The two colours are the sign of ψ (+ or −), not charge.</div><div class="box"><h4>Nodes</h4><div>A <b>node</b> is a surface where the chance is zero. An orbital has <m>n − 1</m> nodes: <m>l</m> flat or cone-shaped ones and <m>n − l − 1</m> ball-shaped (radial) ones.</div></div>
+<p class="chemu1p">A p orbital has a flat node through the nucleus. A 2s orbital has a ball-shaped node: a gap between an inner and an outer cloud.</p><svg class="fig" viewBox="0 0 360 180" id="chemu1_2s"></svg>
+<div class="cap">Radial chance for 1s and 2s. The 2s curve touches zero at <m>r = 2a_0</m>.</div><div class="cm"><div class="say j" data-mood="confused"><div>How does the electron cross a place where it can never be?</div></div><div class="say d" data-mood="think"><div>It is not a little ball travelling. A standing wave on a guitar string also has still points, with motion on both sides.</div></div></div>
+</section>
+
+<!-- 13 -->
+<section class="pg" data-t="02 Worked examples" data-ep="2">
+<div class="ex"><h4><span>Example 4</span>List every subshell and orbital for <m>n = 3</m>.</h4><div class="sol"><b>Solution</b>
+<m>l = 0, 1, 2</m><span class="why">l stops at n − 1.</span>3s: m<sub>l</sub> = 0 (1 orbital)<br>3p: m<sub>l</sub> = −1, 0, +1 (3)<br>3d: m<sub>l</sub> = −2, −1, 0, +1, +2 (5)<span class="why">There are 2l + 1 orbitals in a subshell.</span><m>1 + 3 + 5 = 9</m> orbitals, two electrons each
+<div class="ans">9 orbitals, 18 electrons</div></div></div><div class="ex"><h4><span>Example 5</span>Which sets <m>(n, l, m_l, m_s)</m> are allowed? <br>A (2, 2, 0, +½) &nbsp;B (3, 1, −1, −½) &nbsp;C (4, 0, 1, +½)</h4><div class="sol"><b>Solution</b>
+A: <m>l = 2</m> needs <m>n ≥ 3</m><span class="why">l is at most n − 1.</span>B: <m>l = 1 ≤ 2</m>, <m>m_l</m> between −1 and 1<span class="why">All four fit: a 3p electron.</span>C: <m>l = 0</m> allows only <m>m_l = 0</m><span class="why">m<sub>l</sub> runs from −l to l.</span>
+<div class="ans">only B</div></div></div><div class="ex"><h4><span>Example 6</span>What is the chance that a hydrogen 1s electron is closer than <m>a_0</m> to the nucleus?</h4><div class="sol"><b>Solution</b>
+Let <m>x = r/a_0</m>. Chance <m>= ∫_0^1 4x^2 e^{−2x} dx</m><span class="why">Add up P over distance.</span>By parts, twice: antiderivative <m>= −(2x^2 + 2x + 1) e^{−2x}</m><span class="why">Check: differentiate it and you get <m>4x^2 e^{−2x}</m>.</span><m>= −5e^{−2} − (−1) = 1 − 0.677 = 0.323</m>
+<div class="ans">about 32%, so it is usually farther than a₀</div></div></div><p class="chemu1p">Integration by parts: <a href="w11.html#p16">maths chapter 11</a>.</p>
+</section>
+
+<!-- 14 -->
+<section class="pg" data-t="02 Practice and mistakes" data-ep="2">
+<div class="prob"><div class="goalmini">You can read and write an electron’s address.</div><h4>Problem set 2</h4>
+<div class="parts">
+<div class="part">(1) Name the subshell with <m>n = 4</m>, <m>l = 2</m>. <button class="reveal" data-a="4d.">Answer</button></div>
+<div class="part">(2) How many orbitals are in an f subshell? <button class="reveal" data-a="#2(3) + 1 = 7#. They hold 14 electrons.">Answer</button></div>
+<div class="part">(3) Which values can m<sub>l</sub> take in a d subshell? <button class="reveal" data-a="−2, −1, 0, +1, +2.">Answer</button></div>
+<div class="part">(4) Most electrons with <m>n = 4</m>? <button class="reveal" data-a="#2(4)^2 = 32#.">Answer</button></div>
+<div class="part">(5) How many radial and flat nodes has a 3p orbital? <button class="reveal" data-a="Flat: #l = 1#. Radial: #3 − 1 − 1 = 1#. Total 2.">Answer</button></div>
+<div class="part">(6) Give one set of four numbers for a 2p electron. <button class="reveal" data-a="For example (2, 1, 0, +½). m<sub>l</sub> may be −1, 0 or 1, and m<sub>s</sub> +½ or −½.">Answer</button></div>
+</div></div><div class="cm"><span class="nar">Jun’s quiz</span>
+<div class="say j" data-mood="proud"><div>“Shell 2 has 2s, 2p and 2d, because l goes up to n.”</div></div><div class="say d" data-mood="facepalm"><div>l goes up to <m>n − 1</m>. There is no 2d, the same way there is no 1p.</div></div></div>
+<div class="warn"><h4>Common mistake</h4>
+<p class="no"><m>l = 0, …, n</m></p>
+<p class="yes"><m>l = 0, …, n − 1</m>. So the first d subshell is 3d and the first f is 4f.</p></div><div class="further"><div class="tag">Think further</div><p class="chemu1p">For a 1s electron the most likely distance is <m>a_0</m>. Is the average distance also <m>a_0</m>?</p>
+<div class="part"><button class="reveal" data-a="No. The long tail pulls the average out to #1.5a_0#. Problem 12 in the review shows it.">Guess, then check</button></div></div>
+</section>
+
+<!-- 15 -->
+<section class="pg" data-t="03 The lodge with strict rules" data-ep="3">
+<div class="strip"><div class="n">03</div><div><small>Episode 3 <span class="stars" data-ep="3"></span></small><h1>Electron configurations</h1></div></div><div class="goal"><b>Learning<br>goal</b><div>Fill orbitals in the right order and read the result from the periodic table.</div></div><p class="chemu1p">An atom’s <b>electron configuration</b> is the list of which subshells its electrons sit in. It explains ion charges, magnets and the shape of the periodic table.</p><div class="cm"><span class="nar">A made-up ski lodge at Whistler</span>
+<svg class="fig" viewBox="0 0 360 210" id="chemu1_lodge"></svg><div class="say d" data-mood="point"><div>Imagine a lodge. Lower floors are cheaper. Every room has two bunks.</div></div><div class="say j" data-mood="happy"><div>Guests are lazy and broke. So they fill the lowest floor first.</div></div><div class="say d" data-mood="happy"><div>And nobody shares a room while an equal room on that floor is empty.</div></div></div>
+<div class="think"><div class="tag">Think first</div>
+<div class="q"><b>1</b><div>Three guests arrive on a floor with three equal rooms. Who sleeps where? <button class="reveal" data-a="One in each room. Nobody shares yet.">Answer</button></div></div>
+<div class="q"><b>2</b><div>Two guests share one room. One lies head-north. What must the other do? <button class="reveal" data-a="Lie the other way. Two electrons in one orbital need opposite spins.">Answer</button></div></div></div>
+</section>
+
+<!-- 16 -->
+<section class="pg" data-t="03 The three rules" data-ep="3">
+<div class="board"><h4>Ground-state filling</h4>
+<p><b>1 Aufbau</b> (building up): fill the lowest-energy subshell first.</p>
+<p><b>2 Pauli exclusion</b>: no two electrons in an atom have the same four quantum numbers. So one orbital holds two, with opposite spins.</p>
+<p><b>3 Hund</b>: in equal orbitals, put one electron in each, spins parallel, before pairing.</p></div>
+<svg class="fig" viewBox="0 0 360 260" id="chemu1_order"></svg>
+<div class="cap">Read the diagonal arrows from the top: 1s, 2s, 2p, 3s, 3p, 4s, 3d, 4p, 5s…</div><p class="chemu1p">Writing it: <b>1s² 2s² 2p²</b> is carbon. The raised number counts electrons. A noble gas in brackets stands for the full inner part: sodium is <b>[Ne] 3s¹</b>.</p><svg class="fig" viewBox="0 0 360 130" id="chemu1_hund"></svg>
+<div class="cap">Carbon, nitrogen, oxygen: the 2p boxes. Each arrow is one electron.</div><div class="side tip"><b>Why 2s before 2p?</b><span>In hydrogen they are equal. With more electrons, inner ones <b>shield</b> the nucleus. A 2s cloud has a small inner part that gets close to the nucleus, so it feels more pull and sits lower.</span></div>
+</section>
+
+<!-- 17 -->
+<section class="pg" data-t="03 How we know" data-ep="3">
+<h2 class="sec">How we know: pulling one electron off</h2>
+<p class="chemu1p">The <b>first ionization energy</b> is the energy to remove the easiest electron from each atom of a gas. Chemists have measured it for the elements (kJ/mol).</p><svg class="fig" viewBox="0 0 360 240" id="chemu1_ie"></svg>
+<div class="cap">Measured first ionization energies, H (1) to Ca (20).</div><div class="think"><div class="tag">Read the graph</div>
+<div class="q"><b>1</b><div>After He, Ne and Ar the graph crashes. Why? <button class="reveal" data-a="The next electron starts a new shell, farther out and better shielded.">Answer</button></div></div><div class="q"><b>2</b><div>B (801) is below Be (899). Why? <button class="reveal" data-a="Boron’s last electron is in 2p, higher than 2s, so easier to remove.">Answer</button></div></div><div class="q"><b>3</b><div>O (1314) is below N (1402). Why? <button class="reveal" data-a="Oxygen must pair two electrons in one 2p box. They repel, so one leaves more easily. See <a href='chemf2.html#p17'>Holding electrons</a>.">Answer</button></div></div></div>
+<h2 class="sec">The table is a map of subshells</h2>
+<svg class="fig" viewBox="0 0 360 190" id="chemu1_blocks"></svg>
+<div class="cap">Widths 2, 6, 10, 14 are the sizes of s, p, d, f. He is a 1s element but sits with the noble gases.</div><div class="cm"><div class="say j" data-mood="wow"><div>So the table has that odd shape because of 2, 6, 10 and 14!</div></div><div class="say d" data-mood="happy"><div>That is the answer to the chapter’s big question.</div></div></div>
+</section>
+
+<!-- 18 -->
+<section class="pg" data-t="03 Worked examples" data-ep="3">
+<div class="ex"><h4><span>Example 7</span>Write the configuration of oxygen (Z = 8). How many unpaired electrons?</h4><div class="sol"><b>Solution</b>
+<b>1s² 2s² 2p⁴</b><span class="why">Fill in order: 2 + 2 + 4 = 8.</span>2p boxes: ↑↓ &nbsp;↑ &nbsp;↑<span class="why">Hund first, then pair the fourth.</span>
+<div class="ans">[He] 2s² 2p⁴, 2 unpaired</div></div></div><div class="ex"><h4><span>Example 8</span>Write iron (Z = 26), <b>Fe²⁺</b> and <b>Fe³⁺</b>.</h4><div class="sol"><b>Solution</b>
+Fe: <b>[Ar] 4s² 3d⁶</b><span class="why">18 + 2 + 6 = 26. 4s fills before 3d.</span>Fe²⁺: <b>[Ar] 3d⁶</b><span class="why">To make an ion, remove the largest n first: 4s leaves before 3d.</span>Fe³⁺: <b>[Ar] 3d⁵</b><span class="why">Now every d box has one electron.</span>
+<div class="ans">unpaired: Fe 4, Fe²⁺ 4, Fe³⁺ 5</div></div></div><p class="chemu1p">These are the +2 and +3 oxidation states from <a href="chem10.html#p3">chapter 10</a>.</p><div class="ex"><h4><span>Example 9</span>Chromium (24) and copper (29) break the simple pattern. Write them.</h4><div class="sol"><b>Solution</b>
+Cr: <b>[Ar] 4s¹ 3d⁵</b>, not 4s² 3d⁴<span class="why">4s and 3d are very close. Two half-filled sets give less repulsion.</span>Cu: <b>[Ar] 4s¹ 3d¹⁰</b>, not 4s² 3d⁹<span class="why">A full d subshell wins here.</span>
+<div class="ans">Cr has 6 unpaired, Cu has 1</div></div></div>
+</section>
+
+<!-- 19 -->
+<section class="pg" data-t="03 Practice and mistakes" data-ep="3">
+<div class="prob"><div class="goalmini">You can write configurations for atoms and ions.</div><h4>Problem set 3</h4>
+<div class="parts">
+<div class="part">(1) Sodium, Z = 11. <button class="reveal" data-a="[Ne] 3s¹.">Answer</button></div>
+<div class="part">(2) The ion <b>Cl⁻</b>. <button class="reveal" data-a="1s² 2s² 2p⁶ 3s² 3p⁶, the same as argon.">Answer</button></div>
+<div class="part">(3) Unpaired electrons in a nitrogen atom? <button class="reveal" data-a="Three: one in each 2p box.">Answer</button></div>
+<div class="part">(4) Which element is [Ar] 4s² 3d¹⁰ 4p³? <button class="reveal" data-a="#18 + 2 + 10 + 3 = 33#: arsenic, As.">Answer</button></div>
+<div class="part">(5) The ion <b>Ca²⁺</b>. <button class="reveal" data-a="[Ar]: calcium loses both 4s electrons.">Answer</button></div>
+<div class="part">(6) Which block and period is the element ending 3p⁴? <button class="reveal" data-a="p block, period 3: sulfur.">Answer</button></div>
+</div></div><div class="cm"><span class="nar">Jun’s homework: Fe²⁺</span>
+<div class="say j" data-mood="proud"><div>“3d filled last, so it empties first: <b>[Ar] 4s² 3d⁴</b>.”</div></div><div class="say d shout" data-mood="wow"><div><span class="sfx s">Nope!</span> Once 3d holds electrons, it sits below 4s. The outer shell, n = 4, leaves first.</div></div></div>
+<div class="warn"><h4>Common mistake</h4>
+<p class="no">Fe²⁺ = [Ar] 4s² 3d⁴</p>
+<p class="yes">Fe²⁺ = [Ar] 3d⁶. Ions of d-block metals lose their s electrons first.</p></div><div class="further"><div class="tag">Think further</div><p class="chemu1p">Unpaired electrons make an atom or ion act like a tiny magnet (<b>paramagnetic</b>). Which is more strongly attracted to a magnet: <b>Fe³⁺</b> or <b>Zn²⁺</b>?</p>
+<div class="part"><button class="reveal" data-a="Fe³⁺: [Ar] 3d⁵ has five unpaired electrons. Zn²⁺: [Ar] 3d¹⁰ has none, so it is not attracted.">Decide</button></div></div>
+</section>
+
+<!-- 20 -->
+<section class="pg" data-t="Together">
+<div class="strip"><div class="n">✎</div><div><small>Put it all together</small><h1>Meet phosphorus</h1></div></div><div class="cm"><div class="say d" data-mood="happy"><div>Phosphorus, Z = 15. It is in your DNA. Let us find its address book.</div></div><svg class="fig" viewBox="0 0 360 150" id="chemu1_phos"></svg></div>
+<div class="together"><div class="tag">Together</div>
+<p>Tap a tile, then a box.</p>
+<p style="margin-top:8px"><b>1</b> A neutral P atom has <span class="blank" data-k="15"></span> electrons.</p>
+<p><b>2</b> The full inner part is <span class="blank" data-k="[Ne]"></span></p>
+<p><b>3</b> Outside it: 3s² and <span class="blank" data-k="3p³"></span></p>
+<p><b>4</b> Unpaired electrons: <span class="blank" data-k="3"></span></p>
+<p><b>5</b> The last electron has <m>l</m> = <span class="blank" data-k="1"></span></p>
+<p><b>6</b> P gains electrons to match argon: the ion <span class="blank" data-k="P³⁻"></span></p>
+<div class="picks"><button>[Ne]</button><button>3</button><button>P³⁻</button><button>15</button><button>[Ar]</button><button>1</button><button>3p³</button><button>P³⁺</button></div>
+<p class="done">All correct. Check: 10 in [Ne] + 2 + 3 = 15.</p></div>
+<div class="side"><b>Routine</b><span>Count electrons → fill in order → Hund in the last subshell → for ions, add to the lowest empty place or remove from the largest n.</span></div>
+</section>
+
+<!-- 21 -->
+<section class="pg" data-t="Explore: colours in the sky">
+<div class="strip"><div class="n">✦</div><div><small>Explore and connect</small><h1>Colours in the sky</h1></div></div><div class="cm"><span class="nar">A clear winter night in northern BC</span>
+<svg class="fig" viewBox="0 0 360 190" id="chemu1_aurora"></svg><div class="say j" data-mood="wow"><div>Green and red curtains! Who is painting the sky?</div></div><div class="say d" data-mood="point"><div>Fast particles guided by Earth’s magnetic field hit oxygen high up. The oxygen is excited, then falls back and emits.</div></div></div>
+<div class="tbl-wrap"><table class="tbl"><tr><th>light source</th><th>atom</th><th>λ (nm)</th></tr>
+<tr><td>aurora green</td><td>O</td><td>557.7</td></tr><tr><td>aurora red</td><td>O</td><td>630.0</td></tr><tr><td>street lamp yellow</td><td>Na</td><td>589</td></tr><tr><td>hydrogen red</td><td>H</td><td>656</td></tr></table></div><p class="chemu1p"><b>Fireworks</b> over English Bay use the same trick: strontium compounds glow red, barium compounds green, copper compounds blue-green.</p><p class="chemu1p"><b>Starlight</b> has dark lines: cool gas outside a star absorbs exactly the colours it could emit. Astronomers at the Dominion Astrophysical Observatory near Victoria split starlight into spectra to learn what stars are made of and how they move.</p><svg class="fig" viewBox="0 0 360 70" id="chemu1_dark"></svg>
+<div class="cap">Dark absorption lines of hydrogen at the same places as its bright lines.</div><div class="think"><div class="tag">Try</div>
+<div class="q"><b>1</b><div>Why are the dark lines at the same wavelengths as the bright ones? <button class="reveal" data-a="The same two energy levels are involved. Going up absorbs exactly what coming down emits.">Answer</button></div></div><div class="q"><b>2</b><div>A far star shows lines at 656 nm and 486 nm in the dark pattern. Which element is there? <button class="reveal" data-a="Hydrogen: these are its 3→2 and 4→2 lines.">Answer</button></div></div></div>
+</section>
+
+<!-- 22 -->
+<section class="pg tool" data-t="Tech tools: jump lab and build an atom">
+<div class="strip"><div class="n">⚙</div><div><small>Tech tools</small><h1>Jump lab and build an atom</h1></div></div><h2 class="sec">Tool 1: the jump lab</h2><p class="chemu1p">Move a hydrogen electron from one level to another.</p><svg class="fig" viewBox="0 0 360 260" id="chemu1_jump"></svg><label>start level n = <span id="chemu1_av"></span></label><input type="range" id="chemu1_a" min="1" max="7" step="1" value="3">
+<label>end level n = <span id="chemu1_bv"></span></label><input type="range" id="chemu1_b" min="1" max="7" step="1" value="2">
+<div class="read"><div>the atom<b id="chemu1_kind"></b></div><div>|ΔE| (J)<b id="chemu1_de"></b></div><div>wavelength<b id="chemu1_wl"></b></div><div>region<b id="chemu1_reg"></b></div></div>
+<div class="think"><div class="tag">Try</div>
+<div class="q"><b>1</b><div>End at n = 1 and try every start. Can any line be seen? <button class="reveal" data-a="No. All are ultraviolet (the Lyman series).">Answer</button></div></div><div class="q"><b>2</b><div>Keep end = 2. What happens to λ as the start level rises? <button class="reveal" data-a="It gets shorter and crowds toward about 365 nm, the limit for n = ∞.">Answer</button></div></div></div>
+<h2 class="sec">Tool 2: build an atom</h2><p class="chemu1p">Slide the atomic number from 1 to 36. Watch the boxes fill.</p><svg class="fig" viewBox="0 0 360 330" id="chemu1_boxes"></svg><label>atomic number Z = <span id="chemu1_zv"></span></label><input type="range" id="chemu1_z" min="1" max="36" step="1" value="6">
+<div class="read"><div>element<b id="chemu1_el"></b></div><div>unpaired<b id="chemu1_un"></b></div><div style="grid-column:1/-1">configuration<b id="chemu1_cf" style="font-size:14px"></b></div></div>
+<div class="think"><div class="tag">Try</div>
+<div class="q"><b>1</b><div>Go from Z = 23 to 24. What is surprising? <button class="reveal" data-a="Chromium takes one from 4s: two new d arrows, 6 unpaired.">Answer</button></div></div><div class="q"><b>2</b><div>Which Z up to 36 have zero unpaired electrons? <button class="reveal" data-a="2, 4, 10, 12, 18, 20, 30 and 36: every occupied subshell is full.">Answer</button></div></div></div>
+</section>
+
+<!-- 23 -->
+<section class="pg review" data-t="Review: summary and Basic">
+<div class="strip"><div class="n">✔</div><div><small>Chapter U1 · Atoms and quantum numbers</small><h1>Review</h1></div></div><div class="board"><h4>Delta’s summary</h4>
+<p><m>c = λν</m>, <m>E = hν = \frac{hc}{λ}</m></p>
+<p>H: <m>E_n = −\frac{2.179 × 10^{−18}}{n^2}</m> J; a photon carries <m>|ΔE|</m>.</p>
+<p><m>n</m>; <m>l = 0…n − 1</m>; m<sub>l</sub> <m>= −l…l</m>; m<sub>s</sub> <m>= ±\frac{1}{2}</m></p>
+<p>Fill: Aufbau, Pauli, Hund.</p></div>
+<div class="sum"><h4>Three things to keep</h4><p class="chemu1p"><span class="hl">levels are not evenly spaced</span>, <span class="hl">an orbital is a cloud, not a track</span>, <span class="hl">ions lose the largest n first</span>.</p></div>
+<div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>01 &nbsp;Which photon has the most energy?</h4>
+<div class="mc">
+<button data-w="Red has the longest wavelength: 700 nm gives 2.84 × 10⁻¹⁹ J, less than violet’s 4.97 × 10⁻¹⁹ J. Rule: energy goes as 1/λ.">red, 700 nm</button>
+<button data-w="Middle wavelength, middle energy: 550 nm gives 3.61 × 10⁻¹⁹ J. Rule: shorter wavelength, more energy.">green, 550 nm</button>
+<button data-r="Shortest wavelength, so most energy: 4.97 × 10⁻¹⁹ J.">violet, 400 nm</button>
+</div></div><div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>02 &nbsp;The red aurora line is 630.0 nm. Find its frequency and photon energy.</h4>
+<div class="part"><button class="reveal" data-a="#ν = \frac{2.998 × 10^8}{630.0 × 10^{−9}} = 4.759 × 10^{14}# Hz. #E = hν = 3.153 × 10^{−19}# J.">Show solution</button></div></div><div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>03 &nbsp;How many electrons can shell <m>n = 3</m> hold?</h4>
+<div class="mc">
+<button data-w="That is only 3s and 3p: 2 + 6 = 8. 3d holds 10 more. Rule: a shell holds 2n².">8</button>
+<button data-w="9 is the number of orbitals: 1 + 3 + 5. Each takes two, 18. Rule: electrons = 2 × orbitals.">9</button>
+<button data-r="2(3)² = 18.">18</button>
+</div></div><div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>04 &nbsp;Give <m>n</m> and <m>l</m> for 3d and for 4s. Which fills first?</h4>
+<div class="part"><button class="reveal" data-a="3d: n = 3, l = 2. 4s: n = 4, l = 0. In a neutral atom 4s fills first (see K and Ca).">Show solution</button></div></div><div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>05 &nbsp;The ground state of sulfur (Z = 16) is…</h4>
+<div class="mc">
+<button data-r="10 + 2 + 4 = 16 electrons, filled in order.">[Ne] 3s² 3p⁴</button>
+<button data-w="That has 10 + 2 + 6 = 18 electrons: argon, or S²⁻. Rule: a neutral atom has Z electrons.">[Ne] 3s² 3p⁶</button>
+<button data-w="16 electrons, but 3s is skipped while 3p, higher in energy, is filled. Rule: Aufbau, lowest first.">[Ne] 3p⁶</button>
+</div></div>
+</section>
+
+<!-- 24 -->
+<section class="pg review" data-t="Review: Standard 06–10">
+<div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>06 &nbsp;Find the wavelength of the hydrogen <m>5 → 2</m> line.</h4>
+<div class="part"><button class="reveal" data-a="#|ΔE| = 2.179 × 10^{−18}(\frac{1}{4} − \frac{1}{25}) = 4.576 × 10^{−19}# J. #λ = \frac{1.986 × 10^{−25}}{4.576 × 10^{−19}} = 434# nm (violet).">Show solution</button></div></div><div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>07 &nbsp;Which set <m>(n, l, m_l, m_s)</m> is impossible?</h4>
+<div class="mc">
+<button data-w="Allowed: l = 2 is below n = 3, and m<sub>l</sub> = −2 is within −2 to 2. A 3d electron. Rule: l ≤ n − 1.">(3, 2, −2, +½)</button>
+<button data-r="l = 3 needs n of at least 4.">(3, 3, 1, +½)</button>
+<button data-w="Allowed: l = 0 is below n = 4, and m<sub>l</sub> = 0 is the only s value. A 4s electron. Rule: m<sub>l</sub> runs from −l to l.">(4, 0, 0, −½)</button>
+</div></div><div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>08 &nbsp;Write <b>Fe³⁺</b> and count its unpaired electrons.</h4>
+<div class="part"><button class="reveal" data-a="Fe is [Ar] 4s² 3d⁶. Remove two 4s, then one 3d: [Ar] 3d⁵. Five unpaired.">Show solution</button></div></div><div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>09 &nbsp;Why is the ionization energy of O lower than that of N?</h4>
+<div class="mc">
+<button data-w="O has more protons (8 against 7), which alone would make it higher. Rule: look at where the electron sits.">O has a smaller nuclear charge</button>
+<button data-r="O has a paired 2p electron; the pair repels, so one leaves more easily.">O has a paired 2p electron</button>
+<button data-w="Oxygen’s 8 electrons fill 2 + 2 + 4: nothing is in shell 3. Rule: write the configuration first.">O’s outer electron is in 3s</button>
+</div></div><div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>10 &nbsp;<b>He⁺</b> has one electron and Z = 2. Wavelength of its <m>2 → 1</m> photon?</h4>
+<div class="part"><button class="reveal" data-a="#Z^2 = 4#, so<br>#|ΔE| = 4(2.179 × 10^{−18})(1 − \frac{1}{4})#<br>#= 6.537 × 10^{−18}# J.<br>#λ = 30.4# nm, ultraviolet.">Show solution</button></div></div>
+</section>
+
+<!-- 25 -->
+<section class="pg review boss" data-t="Boss battle and chapter clear">
+<div class="strip"><div class="n">☠</div><div><small>Problems 11–14</small><h1>Boss battle!</h1></div></div><div class="hp">BOSS HP <i></i></div>
+<div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>11 &nbsp;A ground-state H atom meets a photon of <m>1.50 × 10^{−18}</m> J. What happens?</h4>
+<div class="mc">
+<button data-w="Reaching n = 2 needs exactly 1.63 × 10⁻¹⁸ J; 1.50 × 10⁻¹⁸ J is too small. Rule: a photon must match a gap.">it jumps to n = 2</button>
+<button data-r="No level lies 1.50 × 10⁻¹⁸ J above n = 1, so the photon is not absorbed.">the photon is not absorbed</button>
+<button data-w="Freeing it needs 2.18 × 10⁻¹⁸ J, more than 1.50 × 10⁻¹⁸ J. Rule: ionizing needs at least |E₁|.">the electron is set free</button>
+</div></div><div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>12 &nbsp;Find the average distance of a 1s electron, <m>∫_0^∞ r P(r) dr</m>. Use <m>∫_0^∞ r^3 e^{−br} dr = \frac{6}{b^4}</m>.</h4>
+<div class="part"><button class="reveal" data-a="#\frac{4}{a_0^3} ∫_0^∞ r^3 e^{−2r/a_0} dr = \frac{4}{a_0^3} × \frac{6 a_0^4}{16} = 1.5a_0#, about 79 pm.">Show solution</button></div></div><div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>13 &nbsp;Which ion has the configuration of argon?</h4>
+<div class="mc">
+<button data-w="Na⁺ has 11 − 1 = 10 electrons: neon. Rule: count Z minus the charge.">Na⁺</button>
+<button data-r="19 − 1 = 18 electrons, exactly argon.">K⁺</button>
+<button data-w="Ca⁺ has 20 − 1 = 19 electrons, one too many: [Ar] 4s¹. Rule: argon has 18.">Ca⁺</button>
+</div></div><div class="prob"><h4><span class="lvl" style="background:var(--violet)">Boss</span>14 &nbsp;A metal ion <b>X³⁺</b> is [Ar] 3d³. Name X, write the atom, and count unpaired electrons in ion and atom.</h4>
+<div class="part"><button class="reveal" data-a="18 + 3 + 3 = 24: chromium. Atom: [Ar] 4s¹ 3d⁵, 6 unpaired. Cr³⁺: [Ar] 3d³, 3 unpaired.">Show solution</button></div></div><div class="cm clear"><span class="sfx">Chapter clear!</span>
+<div class="say j" data-mood="proud"><div>No more moons. Clouds, four numbers, and a table that finally makes sense.</div></div></div>
+</section>
+
+<!-- 26 -->
+<section class="pg" data-t="Milestone check">
+<h2 class="sec">Milestone check</h2>
+<div class="cm"><svg class="fig" viewBox="0 0 360 120" id="chemu1_mile"></svg><div class="say d" data-mood="point"><div>Milestone 3 is general chemistry 1. Its first goal: write electron configurations. Try these without looking back.</div></div></div>
+<div class="prob"><h4>I can link light and energy levels.</h4>
+<div class="part">Photon energy and wavelength for hydrogen <m>6 → 2</m>? <button class="reveal" data-a="#4.84 × 10^{−19}# J and 410 nm.">Check</button></div>
+<a class="chemu1go" href="#p7">Not yet? Page 7 ›</a></div><div class="prob"><h4>I can use quantum numbers.</h4>
+<div class="part">How many electrons in an atom can have <m>n = 4</m>, <m>l = 1</m>? <button class="reveal" data-a="Three 4p orbitals × 2 = 6.">Check</button></div>
+<a class="chemu1go" href="#p11">Not yet? Page 11 ›</a></div><div class="prob"><h4>I can write configurations.</h4>
+<div class="part">Write bromine (Z = 35) and the ion <b>Br⁻</b>. <button class="reveal" data-a="Br: [Ar] 4s² 3d¹⁰ 4p⁵. Br⁻: [Ar] 4s² 3d¹⁰ 4p⁶, same as krypton.">Check</button></div>
+<a class="chemu1go" href="#p16">Not yet? Page 16 ›</a></div><div class="cm"><div class="say j" data-mood="wow"><div>Next: do these clouds decide the shapes of molecules?</div></div><div class="say d" data-mood="happy"><div>Exactly. Outer electrons push each other apart. That is why water is bent.</div></div></div>
+<a class="chemu1go" href="chemu2.html">Next chapter: U2 Bonding and shape ›</a>
+</section>
+</div>
+
+<nav id="bar"><button id="prev">‹</button><button id="cbtn">Contents</button><span id="pno"></span><button class="nx" id="next">Next ›</button></nav>
+<div id="toc"><div><h3>Contents</h3><div id="tocl"></div></div></div>
+<script src="book.js"></script>
+<script src="toon.js"></script>
+<script>
+toonFeedback.right=['j','happy'];
+
+const chemu1_K='#1d2433',chemu1_B='#2f7de1',chemu1_R='#d23c4a',chemu1_G='#0e7c75',chemu1_V='#7a5cd6',chemu1_D='#5b6576';
+const chemu1_S=(id,h)=>S('chemu1_'+id,h);
+const chemu1_r=(x,y,w,h,f,o='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}" ${o}/>`;
+const chemu1_t=(x,y,t,c=chemu1_K,a='middle',s=12)=>label(x,y,t,{c,a,s});
+const chemu1_c=(x,y,r,f,o='')=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" ${o}/>`;
+const chemu1_line=`stroke="${chemu1_K}" stroke-width="2"`;
+/* colour of a visible wavelength in nm */
+function chemu1_rgb(w){return w<380||w>750?'#9aa3b2':w<450?'#7a3ff0':w<495?'#2f7de1':w<520?'#12b5b0':w<570?'#35b34a':w<590?'#e8c21a':w<620?'#f08a1d':'#e0303a'}
+const chemu1_X=w=>20+(w-380)/(700-380)*320;
+const chemu1_H=[410,434,486,656];
+
+/* cover: nucleus, cloud, photon */
+{let dots='';for(let i=0;i<150;i++){const a=i*2.39996,r=6+Math.sqrt(i)*5.2;dots+=chemu1_c((180+r*Math.cos(a)).toFixed(1),(112+r*.8*Math.sin(a)).toFixed(1),1.8,chemu1_B,`opacity="${(1-i/190).toFixed(2)}"`)}
+let w='';for(let k=0;k<=60;k++){const x=232+k;w+=(k?'L':'M')+x+' '+(78-k*.45+7*Math.sin(k/3)).toFixed(1)}
+chemu1_S('cover',chemu1_r(0,0,360,190,'#eaf2ff','rx="12"')+dots+chemu1_c(180,112,8,chemu1_R,chemu1_line)+stroke(w,'#f08a1d',3)+arrow(284,54,298,48,'#f08a1d',3)+chemu1_t(300,40,'photon','#b05e00')
++toonAt('j','wow',6,92,1.15)+toonAt('d','point',264,90,1.2)+`<text x="180" y="30" text-anchor="middle" font-family="Bangers,Impact,sans-serif" font-size="24" fill="${chemu1_K}">FIXED STEPS, FIXED COLOURS!</text>`)}
+
+/* neon street */
+{let rain='';for(let i=0;i<26;i++){const x=(i*47)%350+5,y=(i*29)%100+8;rain+=stroke(`M${x} ${y}l-4 10`,'#7d93b8',1.5)}
+chemu1_S('neon',chemu1_r(0,0,360,150,'#27304a','rx="10"')+rain+chemu1_r(0,128,360,22,'#151b2b')
++chemu1_r(26,26,150,58,'#151b2b','rx="12" stroke="#ff6a3d" stroke-width="4"')+`<text x="101" y="66" text-anchor="middle" font-family="Bangers,Impact,sans-serif" font-size="34" fill="#ff7a45">NOODLES</text>`+stroke('M101 84V128','#7d93b8',4)
++stroke('M280 128V30H252','#7d93b8',4)+chemu1_c(250,36,20,'#ffd23d','opacity=".35"')+chemu1_c(250,34,8,'#ffd23d')
++chemu1_t(101,102,'neon gas','#ffb08f')+chemu1_t(246,72,'sodium lamp','#ffe48a')+toonAt('j','wow',292,76,.75))}
+
+/* white spectrum and hydrogen lines */
+{let band='';for(let w=380;w<700;w+=4)band+=chemu1_r(chemu1_X(w).toFixed(1),14,4.4,30,chemu1_rgb(w+2));
+chemu1_S('lines',bg(120)+band+chemu1_r(20,62,320,30,chemu1_K)+chemu1_H.map(w=>chemu1_r((chemu1_X(w)-2).toFixed(1),62,4,30,chemu1_rgb(w))+chemu1_t(chemu1_X(w).toFixed(1),108,w,chemu1_K,'middle',11)).join('')+chemu1_t(354,108,'nm',chemu1_D,'end',11))}
+
+/* a wave with its wavelength */
+{let d='';for(let k=0;k<=300;k++){const x=30+k;d+=(k?'L':'M')+x+' '+(68-30*Math.sin((k/100)*2*Math.PI)).toFixed(1)}
+chemu1_S('wave',bg(120)+stroke('M30 68H330','#9aa3b2',1)+stroke(d,chemu1_B,3)+arrow(105,24,155,24,chemu1_R,2.5)+arrow(105,24,55,24,chemu1_R,2.5)+stroke('M55 18V38M155 18V38',chemu1_R,1.5)+chemu1_t(105,17,'λ',chemu1_R,'middle',15)+arrow(250,108,310,108,chemu1_K,2)+chemu1_t(244,112,'moves at c',chemu1_K,'end'))}
+
+/* hydrogen levels, schematic heights */
+const chemu1_Y=[0,222,128,88,65,49,34,26];
+const chemu1_lv=(x1,x2,names)=>[1,2,3,4,5,6,7].filter(n=>names.includes(n)).map(n=>stroke(`M${x1} ${chemu1_Y[n]}H${x2}`,chemu1_K,2)+chemu1_t(x1-6,chemu1_Y[n]+4,'n='+n,chemu1_K,'end',11)).join('');
+chemu1_S('levels',bg(250)+chemu1_lv(52,262,[1,2,3,4,5,6])+stroke('M52 13H262','#9aa3b2',2,'stroke-dasharray="5 4"')+chemu1_t(46,17,'n=∞',chemu1_K,'end',11)
++[[3,95,'656'],[4,135,'486'],[5,175,'434'],[6,215,'410']].map(([n,x,w])=>arrow(x,chemu1_Y[n],x,chemu1_Y[2],chemu1_rgb(+w),3)+chemu1_t(x+4,chemu1_Y[2]+16,w,chemu1_K,'middle',11)).join('')
++chemu1_t(236,chemu1_Y[2]+16,'nm',chemu1_D,'start',11)
++[[1,'−2.18'],[2,'−0.545'],[3,'−0.242'],[4,'−0.136']].map(([n,v])=>chemu1_t(268,chemu1_Y[n]+4,v,chemu1_B,'start',11)).join('')+chemu1_t(268,17,'0',chemu1_B,'start',11)
++chemu1_t(352,240,'E in 10⁻¹⁸ J',chemu1_B,'end',11)+arrow(20,210,20,40,chemu1_D,2)+chemu1_t(20,228,'E',chemu1_D))
+
+/* spectroscope flow */
+chemu1_S('scope',bg(130)+chemu1_r(14,48,62,30,'#ffd9f0',`rx="15" ${chemu1_line}`)+chemu1_t(45,100,'gas tube')+arrow(80,63,110,63,chemu1_K)+chemu1_r(116,30,8,28,chemu1_K)+chemu1_r(116,68,8,28,chemu1_K)+chemu1_t(120,114,'slit')
++arrow(130,63,166,63,chemu1_K)+`<path d="M172 92L202 34L232 92Z" fill="#cfe9ff" ${chemu1_line}/>`+chemu1_t(202,114,'prism')
++[[656,40],[486,66],[434,80],[410,90]].map(([w,y])=>stroke(`M220 68L298 ${y}`,chemu1_rgb(w),2.5)).join('')+chemu1_r(298,24,44,80,chemu1_K,'rx="4"')+[[656,40],[486,66],[434,80],[410,90]].map(([w,y])=>chemu1_r(302,y-2,36,4,chemu1_rgb(w))).join('')+chemu1_t(320,120,'screen'))
+
+/* standing waves on rings */
+{const ring=(cx,n,col)=>{let d='';for(let k=0;k<=240;k++){const a=k/240*2*Math.PI,r=44+10*Math.sin(n*a);d+=(k?'L':'M')+(cx+r*Math.cos(a)).toFixed(1)+' '+(68+r*Math.sin(a)).toFixed(1)}return chemu1_c(cx,68,44,'none','stroke="#9aa3b2" stroke-dasharray="4 4"')+stroke(d,col,2.5)+chemu1_c(cx,68,6,chemu1_R)};
+chemu1_S('ring',bg(150)+ring(95,4,chemu1_G)+ring(265,3.5,chemu1_R)+chemu1_t(95,142,'n = 4: fits',chemu1_G)+chemu1_t(265,142,'3.5 waves: no',chemu1_R))}
+
+/* gull and electron cloud */
+{let dots='';for(let i=0;i<120;i++){const a=i*2.39996,r=4+Math.sqrt(i)*4.6;dots+=chemu1_c((262+r*Math.cos(a)).toFixed(1),(72+r*Math.sin(a)).toFixed(1),1.6,chemu1_B,`opacity="${(1-i/150).toFixed(2)}"`)}
+const gull=(x,y)=>stroke(`M${x-12} ${y}q6 -8 12 0q6 -8 12 0`,chemu1_K,2.5);
+chemu1_S('gull',chemu1_r(0,0,360,150,'#eaf6ff','rx="10"')+chemu1_r(0,126,180,24,'#8fc7ee')+chemu1_c(80,70,40,'none',`stroke="${chemu1_R}" stroke-width="2" stroke-dasharray="6 5"`)+stroke('M80 126V60',chemu1_K,4)+gull(120,70)+gull(56,38)+chemu1_t(80,142,'a path?')
++stroke('M180 14V136','#9aa3b2',1.5)+dots+chemu1_c(262,72,6,chemu1_R,chemu1_line)+chemu1_t(262,142,'a cloud of chances'))}
+
+/* radial probability for 1s */
+{const f=x=>x<0?0:4*x*x*Math.exp(-2*x),id='chemu1_radial',pl=plot(id,f,-.5,5.3,-.09,.66);
+let a=`M${pl.X(0)} ${pl.Y(0)}`;for(let k=0;k<=40;k++)a+=`L${pl.X(k/40)} ${pl.Y(f(k/40))}`;
+const i=pl.svg.indexOf('<path d="M',pl.svg.indexOf('stroke-width="1.2"'));
+S(id,pl.svg.slice(0,i)+`<path d="${a}L${pl.X(1)} ${pl.Y(0)}Z" fill="#cfe3fb"/>`+pl.svg.slice(i)+plotTicks(pl,210,[[1,'1'],[2,'2'],[3,'3'],[4,'4'],[5,'5']],[[.2,'0.2'],[.4,'0.4'],[.6,'0.6']])
++plotSeg(pl,1,0,1,f(1),chemu1_R,2,'5 4')+plotDot(pl,1,f(1))+chemu1_t(pl.X(1)+10,pl.Y(f(1))-4,'peak at r = a₀ (0.54)',chemu1_R,'start')+chemu1_t(344,pl.Y(0)-10,'r / a₀',chemu1_D,'end',11))}
+
+/* quantum number tree */
+{const row=(y,n,subs)=>{let s=chemu1_t(10,y+15,'n = '+n,chemu1_K,'start',13),x=62;subs.forEach(([name,k,col])=>{for(let i=0;i<k;i++)s+=chemu1_r(x+i*22,y,20,22,col,`rx="4" ${chemu1_line}`);s+=chemu1_t(x+k*11-1,y+38,name);x+=k*22+16});return s};
+chemu1_S('tree',bg(230)+row(12,1,[['1s',1,'#fff0b8']])+row(62,2,[['2s',1,'#fff0b8'],['2p',3,'#cfe3fb']])+row(112,3,[['3s',1,'#fff0b8'],['3p',3,'#cfe3fb'],['3d',5,'#d8f1ec']])
++row(162,4,[['4s',1,'#fff0b8'],['4p',3,'#cfe3fb'],['4d',5,'#d8f1ec']])+chemu1_t(350,218,'+ 4f: 7 more boxes',chemu1_D,'end',11))}
+
+/* orbital shapes */
+{const A='#5b9cf0',Z='#ff9d8a';
+const lobe=(cx,cy,ang,len,wid,col)=>`<path d="M0 0C${len*.35} ${-wid} ${len} ${-wid} ${len} 0C${len} ${wid} ${len*.35} ${wid} 0 0Z" transform="translate(${cx} ${cy}) rotate(${ang})" fill="${col}" ${chemu1_line}/>`;
+const axes=(cx,cy)=>stroke(`M${cx-50} ${cy}H${cx+50}M${cx} ${cy-50}V${cy+50}`,'#9aa3b2',1);
+const p=(cx,cy,a)=>axes(cx,cy)+lobe(cx,cy,a,46,24,A)+lobe(cx,cy,a+180,46,24,Z);
+const d4=(cx,cy,a)=>axes(cx,cy)+[0,1,2,3].map(i=>lobe(cx,cy,a+90*i,46,19,i%2?Z:A)).join('');
+chemu1_S('shapes',bg(290)+axes(60,68)+chemu1_c(60,68,34,A,chemu1_line)+chemu1_t(60,135,'s')+p(180,68,0)+chemu1_t(180,135,'pₓ')+p(300,68,-90)+chemu1_t(318,135,'p (up)')
++d4(95,210,-45)+chemu1_t(95,279,'d: lobes between axes')+d4(265,210,0)+chemu1_t(265,279,'d: lobes on axes'))}
+
+/* 1s and 2s radial curves */
+{const f=x=>x<0?0:4*x*x*Math.exp(-2*x),g=x=>x<0?0:x*x*(2-x)*(2-x)*Math.exp(-x)/8,id='chemu1_2s',pl=plot(id,f,-.8,12,-.09,.66);
+let d='';for(let k=0;k<=240;k++){const x=12*k/240;d+=(k?'L':'M')+pl.X(x).toFixed(1)+' '+pl.Y(g(x)).toFixed(1)}
+S(id,pl.svg+stroke(d,chemu1_R,3)+plotTicks(pl,180,[[2,'2'],[4,'4'],[6,'6'],[8,'8'],[10,'10']],[[.2,'0.2'],[.4,'0.4']])+plotDot(pl,2,0)+chemu1_t(pl.X(1.5),pl.Y(.54),'1s',chemu1_B,'start',13)+chemu1_t(pl.X(5.6),pl.Y(.23),'2s',chemu1_R,'start',13)+chemu1_t(pl.X(2),pl.Y(0)-10,'node',chemu1_K,'middle',11)+chemu1_t(344,pl.Y(0)-10,'r / a₀',chemu1_D,'end',11))}
+
+/* boxes with arrows: n electrons into k equal orbitals, Hund then pair */
+function chemu1_box(x,y,k,n,w=24){let s='';for(let i=0;i<k;i++){const up=n>i,dn=n>k+i,bx=x+i*(w+2);s+=chemu1_r(bx,y,w,26,'#fff',`rx="3" ${chemu1_line}`);
+ if(up)s+=dn?arrow(bx+w*.34,y+22,bx+w*.34,y+4,chemu1_B,2)+arrow(bx+w*.68,y+4,bx+w*.68,y+22,chemu1_R,2):arrow(bx+w/2,y+22,bx+w/2,y+4,chemu1_B,2)}return s}
+
+/* ski lodge: floors = energy */
+{const floor=(y,name,k,n)=>chemu1_t(70,y+18,name,chemu1_K,'end',13)+chemu1_box(84,y,k,n,32)+stroke(`M84 ${y+32}H300`,'#8a6a3d',4);
+chemu1_S('lodge',chemu1_r(0,0,360,210,'#eaf6ff','rx="10"')+`<path d="M62 40L190 6L318 40Z" fill="#d23c4a" ${chemu1_line}/>`+chemu1_t(190,32,'LODGE','#fff')
++floor(52,'2p',3,3)+floor(104,'2s',1,2)+floor(156,'1s',1,2)+arrow(330,180,330,60,chemu1_D,2.5)+chemu1_t(330,198,'price = energy',chemu1_D,'end',11)+toonAt('j','happy',230,118,.7))}
+
+/* diagonal filling order */
+{const col={s:0,p:1,d:2,f:3};let s='',arrows='';const pos=(n,l)=>[96+col[l]*58,34+(n-1)*38];
+[['1s'],['2s','2p'],['3s','3p','3d'],['4s','4p','4d','4f'],['5s','5p'],['6s']].forEach(row=>row.forEach(o=>{const[x,y]=pos(+o[0],o[1]);s+=chemu1_r(x-18,y-13,36,24,'#fff',`rx="6" ${chemu1_line}`)+chemu1_t(x,y+4,o,chemu1_K,'middle',13)}));
+/* each diagonal has the same n + l; arrow runs down-left */
+const diag=(a,b)=>{const[x1,y1]=a,[x2,y2]=b,dx=x2-x1,dy=y2-y1,L=Math.hypot(dx,dy)||1,ux=L>1?dx/L:-.83,uy=L>1?dy/L:.55;return arrow(x1-ux*30,y1-uy*30,x2+ux*30,y2+uy*30,chemu1_R,2)};
+[[[1,'s'],[1,'s']],[[2,'s'],[2,'s']],[[2,'p'],[3,'s']],[[3,'p'],[4,'s']],[[3,'d'],[5,'s']],[[4,'d'],[6,'s']]].forEach(([a,b])=>arrows+=diag(pos(...a),pos(...b)));
+chemu1_S('order',bg(260)+arrows+s+chemu1_t(44,38,'start',chemu1_R))}
+
+/* Hund in C, N, O */
+chemu1_S('hund',bg(130)+[['C  2p²',2],['N  2p³',3],['O  2p⁴',4]].map(([n,e],i)=>{const x=22+i*116;return chemu1_box(x,40,3,e,26)+chemu1_t(x+41,26,n,chemu1_K,'middle',13)+chemu1_t(x+41,92,[2,3,2][i]+' unpaired',chemu1_D)}).join('')+chemu1_t(180,118,'one each first, then pair',chemu1_R))
+
+/* ionization energies */
+{const v=[1312,2372,520,899,801,1086,1402,1314,1681,2081,496,738,578,787,1012,1000,1251,1521,419,590],sym='H He Li Be B C N O F Ne Na Mg Al Si P S Cl Ar K Ca'.split(' ');
+const X=i=>52+i*15.3,Y=e=>200-e/2500*180;let s=stroke('M44 12V200H352','#9aa3b2',1.2);
+[500,1000,1500,2000,2500].forEach(e=>s+=stroke(`M40 ${Y(e)}h8`,chemu1_D,1.5)+chemu1_t(36,Y(e)+4,e,chemu1_D,'end',10));
+s+=stroke(v.map((e,i)=>(i?'L':'M')+X(i).toFixed(1)+' '+Y(e).toFixed(1)).join(''),chemu1_B,2);
+v.forEach((e,i)=>{const z=i+1,hot=[2,10,18].includes(z);s+=chemu1_c(X(i).toFixed(1),Y(e).toFixed(1),3.5,hot?chemu1_R:chemu1_K);if([1,2,3,10,11,18,19].includes(z))s+=z===1?chemu1_t(X(i)-6,Y(e)+4,sym[i],chemu1_K,'end',11):chemu1_t(X(i),Y(e)+(hot?-8:14),sym[i],hot?chemu1_R:chemu1_K,'middle',11)});
+[1,5,10,15,20].forEach(z=>s+=stroke(`M${X(z-1)} 196v8`,chemu1_D,1.5)+chemu1_t(X(z-1),217,z,chemu1_D,'middle',10));
+chemu1_S('ie',bg(240)+s+chemu1_t(200,234,'atomic number',chemu1_D,'middle',11)+chemu1_t(4,11,'kJ/mol',chemu1_D,'start',10))}
+
+/* periodic table blocks, 18 columns wide */
+{const w=18.5,X=c=>14+c*w,cell=(c,y,col)=>chemu1_r(X(c),y,w-1,17,col,`stroke="${chemu1_K}" stroke-width=".8"`);let s='';
+const rows=[[0,17],[0,1,12,13,14,15,16,17],[0,1,12,13,14,15,16,17]];for(let r=3;r<7;r++)rows.push([...Array(18).keys()]);
+rows.forEach((cs,r)=>cs.forEach(c=>s+=cell(c,24+r*17,c<2||(r===0)?'#fff0b8':c>=12?'#cfe3fb':'#d8f1ec')));
+for(let r=0;r<2;r++)for(let c=0;c<14;c++)s+=cell(c+3,150+r*17,'#eaddff');
+chemu1_S('blocks',bg(190)+s+chemu1_t(X(1),16,'s: 2')+chemu1_t(X(7),66,'d: 10 wide')+chemu1_t(X(15),16,'p: 6')+chemu1_t(X(3)-4,168,'f: 14',chemu1_K,'end',11))}
+
+/* phosphorus */
+chemu1_S('phos',bg(150)+chemu1_t(14,29,'P, Z = 15',chemu1_K,'start',14)+[['1s',1,2,14,52],['2s',1,2,62,52],['2p',3,6,110,52],['3s',1,2,110,112],['3p',3,3,160,112]].map(([n,k,e,x,y])=>chemu1_box(x,y,k,e,26)+chemu1_t(x+k*14-1,y-7,n)).join('')+chemu1_t(264,70,'inner: full',chemu1_D,'start')+chemu1_t(264,130,'outer',chemu1_R,'start'))
+
+/* aurora */
+{let s='';for(let i=0;i<34;i++){const x=20+i*10,y=52+22*Math.sin(i/4.5);s+=stroke(`M${x} ${(y-34).toFixed(1)}V${y.toFixed(1)}`,'#ff5d6c',5,'opacity=".55"')+stroke(`M${x} ${y.toFixed(1)}v${(40+10*Math.sin(i)).toFixed(1)}`,'#4ee08a',6,'opacity=".7"')}
+let stars='';for(let i=0;i<30;i++)stars+=chemu1_c((i*83)%350+5,(i*37)%90+6,1.2,'#fff');
+chemu1_S('aurora',chemu1_r(0,0,360,190,'#121a33','rx="10"')+stars+s+`<path d="M0 190V158L60 126L104 156L166 116L232 160L292 132L360 164V190Z" fill="#e8eef8"/>`+chemu1_t(350,22,'red 630 nm','#ff9aa4','end')+chemu1_t(10,180,'green 557.7 nm','#0b6b3c','start')+toonAt('j','wow',300,128,.75))}
+
+/* absorption lines */
+{let band='';for(let w=380;w<700;w+=4)band+=chemu1_r(chemu1_X(w).toFixed(1),10,4.4,34,chemu1_rgb(w+2));
+chemu1_S('dark',bg(70)+band+chemu1_H.map(w=>chemu1_r((chemu1_X(w)-2).toFixed(1),10,4,34,'#000')+chemu1_t(chemu1_X(w).toFixed(1),60,w,chemu1_K,'middle',11)).join(''))}
+
+/* milestone path */
+chemu1_S('mile',bg(120,'#eef7f2')+stroke('M30 88C100 88 90 36 180 52S270 30 328 36',chemu1_K,3,'stroke-dasharray="7 6"')
++chemu1_c(30,88,9,'#27b3a7',chemu1_line)+chemu1_c(180,52,9,'#ffc93c',chemu1_line)+chemu1_c(328,36,9,'#fff',chemu1_line)
++chemu1_t(18,110,'Chemistry 12',chemu1_K,'start')+chemu1_t(180,78,'U1: atoms')+chemu1_t(350,66,'Milestone 3',chemu1_K,'end')+stroke('M328 27V8',chemu1_K,2)+`<path d="M328 8h22l-6 6 6 6h-22z" fill="${chemu1_R}"/>`)
+
+/* jump lab */
+{const $=i=>document.getElementById('chemu1_'+i),E=n=>-2.179e-18/(n*n);
+const sup=n=>String(n).replace(/./g,c=>({'-':'⁻',0:'⁰',1:'¹',2:'²',3:'³',4:'⁴',5:'⁵',6:'⁶',7:'⁷',8:'⁸',9:'⁹'})[c]);
+const sci=v=>{const e=Math.floor(Math.log10(v));return (v/10**e).toFixed(2)+' × 10'+sup(e)};
+const draw=()=>{const a=+$('a').value,b=+$('b').value,dE=Math.abs(E(b)-E(a)),wl=a===b?0:1.986e-25/dE*1e9,col=chemu1_rgb(wl);
+ const Y=[0,206,122,86,64,48,35,22];
+ let s=bg(260)+[1,2,3,4,5,6,7].map(n=>stroke(`M52 ${Y[n]}H300`,n===a||n===b?chemu1_K:'#9aa3b2',n===a||n===b?2.5:1.5)+chemu1_t(44,Y[n]+4,'n='+n,chemu1_K,'end',11)).join('');
+ if(a!==b){s+=arrow(150,Y[a],150,Y[b],a>b?chemu1_R:chemu1_G,3.5);
+  const y=(Y[a]+Y[b])/2;let d='';for(let k=0;k<=50;k++){const x=a>b?168+k*2:268-k*2;d+=(k?'L':'M')+x+' '+(y+5*Math.sin(k/2.5)).toFixed(1)}
+  s+=stroke(d,col,3)+(a>b?arrow(266,y,286,y,col,3):arrow(170,y,156,y,col,3))+label(226,y-9,a>b?'photon out':'photon in',{s:11,halo:true})}
+ /* visible strip */
+ for(let w=380;w<750;w+=5)s+=chemu1_r((40+(w-380)*.76).toFixed(1),226,4.4,14,chemu1_rgb(w+2));
+ if(wl>=380&&wl<=750){const x=40+(wl-380)*.76;s+=stroke(`M${x.toFixed(1)} 221V245`,chemu1_K,3)}
+ s+=chemu1_t(34,237,'UV',chemu1_D,'end',11)+chemu1_t(328,237,'IR',chemu1_D,'start',11)+chemu1_t(180,255,'visible: 380 to 750 nm',chemu1_D,'middle',10);
+ chemu1_S('jump',s);
+ $('av').textContent=a;$('bv').textContent=b;
+ $('kind').textContent=a>b?'emits':a<b?'absorbs':'no change';
+ $('de').textContent=a===b?'0':sci(dE);
+ $('wl').textContent=a===b?'none':(wl<1000?wl.toFixed(0):Math.round(wl/10)*10)+' nm';
+ $('reg').textContent=a===b?'none':wl<380?'ultraviolet':wl<=750?'visible':'infrared'};
+$('a').oninput=$('b').oninput=draw;draw()}
+
+/* build an atom */
+{const $=i=>document.getElementById('chemu1_'+i);
+const sym='H He Li Be B C N O F Ne Na Mg Al Si P S Cl Ar K Ca Sc Ti V Cr Mn Fe Co Ni Cu Zn Ga Ge As Se Br Kr'.split(' ');
+const names='hydrogen helium lithium beryllium boron carbon nitrogen oxygen fluorine neon sodium magnesium aluminium silicon phosphorus sulfur chlorine argon potassium calcium scandium titanium vanadium chromium manganese iron cobalt nickel copper zinc gallium germanium arsenic selenium bromine krypton'.split(' ');
+const subs=[['1s',1],['2s',1],['2p',3],['3s',1],['3p',3],['4s',1],['3d',5],['4p',3]],up='⁰¹²³⁴⁵⁶⁷⁸⁹',sup=n=>String(n).replace(/\d/g,c=>up[c]);
+const draw=()=>{const z=+$('z').value;let left=z;const n=subs.map(([,k])=>{const e=Math.min(left,2*k);left-=e;return e});
+ if(z===24||z===29){n[5]--;n[6]++}
+ const pos=[[50,268],[50,226],[120,226],[50,184],[120,184],[50,142],[120,100],[120,58]];
+ let s=bg(330)+arrow(20,300,20,40,chemu1_D,2)+chemu1_t(20,318,'energy',chemu1_D,'middle',10)+chemu1_t(180,24,sym[z-1]+'  (Z = '+z+')',chemu1_K,'middle',17);
+ subs.forEach(([nm,k],i)=>{const[x,y]=pos[i];s+=chemu1_box(x,y,k,n[i],30)+chemu1_t(x-6,y+18,nm,n[i]?chemu1_K:chemu1_D,'end',13)});
+ chemu1_S('boxes',s+chemu1_t(350,318,'boxes fill from the bottom',chemu1_D,'end',10));
+ const un=subs.reduce((t,[,k],i)=>t+(n[i]<=k?n[i]:2*k-n[i]),0);
+ const core=z>18?['[Ar]',5]:z>10?['[Ne]',3]:z>2?['[He]',1]:['',0];
+ $('zv').textContent=z;$('el').textContent=names[z-1];$('un').textContent=un;
+ $('cf').textContent=(core[0]+' '+subs.map(([nm],i)=>i>=core[1]&&n[i]?nm+sup(n[i]):'').filter(Boolean).join(' ')).trim()};
+$('z').oninput=draw;draw()}
+</script>
+</body>
+</html>
