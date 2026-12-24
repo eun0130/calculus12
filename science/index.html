@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Science 12 textbooks</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=Bangers&display=swap">
+<style>
+:root{--ink:#1d2433;--dim:#5b6576;--line:#d8dee8;--card:#f4f6f9;--c:#2f7de1}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:16px/1.55 Inter,system-ui,sans-serif;color:var(--ink);background:radial-gradient(#e9eef5 1px,transparent 1.2px) 0 0/12px 12px,#fff;padding:14px 16px 40px;max-width:640px;margin:0 auto}
+a{color:inherit}
+.top{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.top a{font-size:13px;font-weight:700;text-decoration:none;border:1.5px solid var(--line);border-radius:10px;padding:5px 10px;background:#fff}
+.top a.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+h1{font-family:Bangers,Impact,sans-serif;font-weight:400;letter-spacing:1.5px;font-size:40px;line-height:1}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.chips button{font:inherit;font-size:14px;font-weight:800;border:2px solid var(--ink);border-radius:99px;padding:4px 12px;background:#fff;cursor:pointer}
+.chips button.on{background:var(--c);color:#fff}
+.hook{border:2.5px solid var(--ink);border-radius:12px;box-shadow:3px 3px 0 var(--ink);background:#fff;padding:10px 12px;display:flex;gap:10px;align-items:center}
+.hook svg{flex:none;width:64px;height:64px}
+.hook b{display:block;font-size:12px;color:var(--dim);letter-spacing:.04em}
+.ch{margin-top:12px;border:2.5px solid var(--ink);border-radius:12px;background:#fff;box-shadow:3px 3px 0 var(--ink);overflow:hidden}
+.ch>div:first-child{display:flex;gap:10px;align-items:center;padding:10px 12px;background:color-mix(in srgb,var(--c) 12%,#fff)}
+.ch .n{font-family:Bangers,Impact,sans-serif;font-size:34px;color:var(--c);line-height:1;min-width:38px;-webkit-text-stroke:1px var(--ink)}
+.ch h3{font-size:17px;line-height:1.25}
+.ch small{display:block;color:var(--dim);font-size:13px}
+.ch ol{padding:8px 12px 4px 34px;font-size:14.5px}
+.ch .go{display:flex;justify-content:flex-end;padding:0 12px 10px}
+.ch .go a,.ch .go span{font-size:13px;font-weight:800;border-radius:10px;padding:5px 12px;text-decoration:none}
+.ch .go a{background:var(--c);color:#fff;border:2px solid var(--ink)}
+.ch .go span{color:var(--dim);background:var(--card)}
+.road{margin:12px 0 4px;border:2.5px solid var(--ink);border-radius:12px;background:#fff;box-shadow:3px 3px 0 var(--ink);padding:8px 6px 4px}
+.road svg{display:block;width:100%;height:auto}
+.road button{all:unset;cursor:pointer}
+.stg{display:flex;gap:6px;overflow-x:auto;margin:10px 0 2px;padding-bottom:4px}
+.stg button{flex:none;font:inherit;font-size:13px;font-weight:800;border:2px solid var(--ink);border-radius:10px;padding:4px 10px;background:#fff;cursor:pointer}
+.stg button.on{background:var(--ink);color:#fff}
+.sub{font-size:13.5px;color:var(--dim);margin-top:6px}
+.ms{margin-top:14px;border:2.5px dashed var(--ink);border-radius:12px;background:#fff7e0;padding:10px 12px}
+.ms b{font-family:Bangers,Impact,sans-serif;font-weight:400;letter-spacing:1px;font-size:20px;display:block}
+.ms ul{padding-left:20px;font-size:14.5px}
+.ms span{display:inline-block;margin-top:6px;font-size:12.5px;font-weight:800;color:var(--dim);background:var(--card);border-radius:8px;padding:3px 9px}
+.note{margin-top:16px;font-size:12.5px;color:var(--dim)}
+</style>
+</head>
+<body>
+<div class="top"><a href="../index.html">Calculus 12</a><a href="../index.html#u">University prep</a><a href="../essay/">Essay</a><a href="#phys" id="tPhys">Physics</a><a href="#chem" id="tSci">Science</a></div>
+<h1 id="ttl">Science 12</h1>
+<div class="chips" id="chips"></div>
+<div class="hook" id="hook"></div>
+<div class="road" id="road"></div>
+<div class="stg" id="stg"></div>
+<p class="sub" id="sub"></p>
+<div id="list"></div>
+<p class="note">Comic textbooks built on the BC curriculum (curriculum.gov.bc.ca). Each chapter opens with Jun and Professor Delta, then real textbook pages: examples, problems, a review with every answer explained.</p>
+<script src="../book/toon.js"></script>
+<script src="data.js"></script>
+<script>
+/* chapter files that exist: ../book/<subject id><prefix><n>.html (see data.js) */
+const OPEN=[];
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const pre=k=>k==='g'?'':k==='f'?'f':'u', lab=k=>k==='g'?'':k==='f'?'F':'U';
+function show(){
+ const [id,sk]=(location.hash.slice(1)||'phys').split('-'),s=SUBJ.find(q=>q.id===id)||SUBJ[0],k=s.st.some(t=>t.k===sk)?sk:'g',st=s.st.find(t=>t.k===k);
+ document.documentElement.style.setProperty('--c',s.c);
+ tPhys.className=s.id==='phys'?'on':'';tSci.className=s.id!=='phys'?'on':'';
+ ttl.textContent=s.id==='phys'?'Physics 12':'Science';
+ chips.innerHTML=SUBJ.filter(q=>s.id==='phys'?q.id==='phys':q.id!=='phys').map(q=>`<button data-s="${q.id}" class="${q.id===s.id?'on':''}" style="--c:${q.c}">${esc(q.n)}</button>`).join('');
+ hook.innerHTML=`<svg viewBox="0 0 80 80">${typeof toon==='function'?toon('j','think'):''}</svg><div><b>${esc(s.n.toUpperCase())}</b>${esc(s.hook)}</div>`;
+ /* the road: one flag per milestone, the chosen stage is lit */
+ const n=s.st.length,W=348,x=i=>36+i*(W-72)/(n-1||1);
+ road.innerHTML=`<svg viewBox="0 0 ${W} 96"><path d="M${x(0)} 52${s.st.map((t,i)=>i?` Q${(x(i-1)+x(i))/2} ${i%2?22:82} ${x(i)} 52`:'').join('')}" fill="none" stroke="#cfd6e2" stroke-width="10" stroke-linecap="round"/>${s.st.map((t,i)=>`<g data-k="${t.k}" style="cursor:pointer"><circle cx="${x(i)}" cy="52" r="${t.k===k?15:12}" fill="${t.k===k?s.c:'#fff'}" stroke="#1d2433" stroke-width="2.5"/><text x="${x(i)}" y="57" text-anchor="middle" font-size="13" font-weight="900" fill="${t.k===k?'#fff':'#1d2433'}">${i+1}</text><path d="M${x(i)} 37V14l14 6-14 6" fill="${t.k===k?'#ffc93c':'#e9eef5'}" stroke="#1d2433" stroke-width="2"/><text x="${x(i)}" y="90" text-anchor="middle" font-size="10.5" font-weight="800" fill="#1d2433">${esc(STAGE[t.k])}</text></g>`).join('')}</svg>`;
+ stg.innerHTML=s.st.map(t=>`<button data-k="${t.k}" class="${t.k===k?'on':''}">${esc(STAGE[t.k])}</button>`).join('');
+ sub.textContent=st.sub;
+ let base=0;if(k[0]==='u')for(const t of s.st){if(t.k===k)break;if(t.k[0]==='u')base+=t.ch.length}
+ list.innerHTML=st.ch.map((c,i)=>{const no=base+i+1,f=s.id+pre(k)+no;return `<div class="ch"><div><span class="n">${lab(k)}${no}</span><div><h3>${esc(c[0])}</h3><small>${esc(c[1])}</small></div></div><ol>${c[2].map(e=>`<li>${esc(e)}</li>`).join('')}</ol><div class="go">${OPEN.includes(f)?`<a href="../book/${f}.html">Open chapter ›</a>`:'<span>Coming soon</span>'}</div></div>`}).join('')
+  +`<div class="ms"><b>🏁 ${esc(st.ms[0])}</b>You can:<ul>${st.ms[1].map(c=>`<li>${esc(c)}</li>`).join('')}</ul><span>Milestone check: coming soon</span></div>`;
+}
+chips.onclick=e=>{const b=e.target.closest('[data-s]');if(b)location.hash=b.dataset.s};
+const pick=e=>{const b=e.target.closest('[data-k]');if(b)location.hash=(location.hash.slice(1).split('-')[0]||'phys')+'-'+b.dataset.k};
+stg.onclick=pick;road.onclick=pick;
+addEventListener('hashchange',show);show();
+</script>
+</body>
+</html>
