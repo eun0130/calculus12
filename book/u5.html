@@ -7,10 +7,6 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=STIX+Two+Text:ital,wght@0,500;1,500&family=Bangers&display=swap">
 <link rel="stylesheet" href="book.css">
 <style>
-/* sigma with its limits stacked: <span class="sg" data-a="n = 1"></span> */
-.sg{display:inline-grid;vertical-align:middle;justify-items:center;line-height:1;margin:0 3px;font-family:"STIX Two Text",Georgia,serif}
-.sg b{font-size:1.45em;font-weight:500;line-height:1}
-.sg small{font-size:.62em;line-height:1.1;white-space:nowrap}
 .u5sum{display:block;text-align:center;margin:8px 0;font-size:1.15em}
 </style>
 </head>
@@ -291,7 +287,7 @@
 <section class="pg" data-t="02 Series and partial sums" data-ep="2">
  <div class="box"><h4>Definition: series and partial sum</h4><div style="font-size:15px">
   A <b>series</b> is the sum of a sequence, written with <b>sigma</b> <m>Σ</m> (“add up”):
-  <span class="u5sum"><span class="sg" data-a="n = 1"></span><m>a_n = a_1 + a_2 + a_3 + …</m></span>
+  <span class="u5sum"><m>Σ_{n=1}^∞</m><m>a_n = a_1 + a_2 + a_3 + …</m></span>
   The <b>partial sum</b> <m>S_N</m> adds only the first <m>N</m> terms. If <m>S_N → S</m>, the series <b>converges</b> and its sum is <m>S</m>. Otherwise it <b>diverges</b>.
  </div></div>
  <div class="side"><b>Read it</b><span>Below <m>Σ</m> is where <m>n</m> starts. Above is where it stops. <m>∞</m> means it never stops.</span></div>
@@ -371,7 +367,7 @@
  <h2 class="sec">With x inside</h2>
  <div class="box"><h4>A range of x</h4><div style="font-size:15px">
   Here <m>r = x</m>, so
-  <span class="u5sum"><span class="sg" data-a="n = 0"></span><m>x^n = \frac{1}{1 − x}</m></span>
+  <span class="u5sum"><m>Σ_{n=0}^∞</m><m>x^n = \frac{1}{1 − x}</m></span>
   only when <m>−1 < x < 1</m>.
  </div></div>
  <div class="see"><b>See</b><div style="font-size:14.5px">Sum from <m>n = 2</m> of <m>(\frac{2}{3})^n</m>: first term <m>\frac{4}{9}</m>, so <m>\frac{4/9}{1 − 2/3} = \frac{4}{3}</m>. Safe form: <b>first term ÷ (1 − r)</b>, whatever <m>n</m> starts at.</div></div>
@@ -442,7 +438,7 @@
  <div class="side tip"><b>Slow</b><span>After 1000 terms the true total is only about 7.5. Endless does not mean fast.</span></div>
  <div class="box"><h4>The p-series rule</h4><div style="font-size:15px">
   A <b>p-series</b> is
-  <span class="u5sum"><span class="sg" data-a="n = 1"></span><m>\frac{1}{n^p}</m></span>
+  <span class="u5sum"><m>Σ_{n=1}^∞</m><m>\frac{1}{n^p}</m></span>
   It <b>converges if <m>p > 1</m></b> and <b>diverges if <m>p <= 1</m></b>. With <m>p = 1</m> it is the <b>harmonic series</b>.
  </div></div>
  <div class="see"><b>See</b><div style="font-size:14.5px">
@@ -893,7 +889,7 @@
    <button data-w="Took #1 − r = \frac{3}{4}# as r. Check: #6 ÷ \frac{1}{4} = 24#, not 8. Rule: subtract from 1 at the end.">3/4</button>
   </div></div>
  <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>23 &nbsp;<m>a_1 = 1</m>, <m>a_{n+1} = \sqrt{6 + a_n}</m>. Prove it converges and find the limit.</h4>
-  <div class="part"><button class="reveal" data-a="Step 1 (ceiling): #a_1 = 1 &lt; 3#. If #a_n &lt; 3#, then #a_{n+1} = \sqrt{6 + a_n} &lt; \sqrt{9} = 3#. So every term is below 3.&lt;br&gt;Step 2 (rising): #a_{n+1}^2 − a_n^2 = 6 + a_n − a_n^2 = (3 − a_n)(a_n + 2) > 0#, since #a_n &lt; 3# and #a_n > 0#.&lt;br&gt;Step 3: rising with a ceiling, so it converges to some #L#.&lt;br&gt;Step 4: let #n → ∞# in #a_{n+1} = \sqrt{6 + a_n}#: #L = \sqrt{6 + L}#, so #L^2 − L − 6 = 0#, #(L − 3)(L + 2) = 0#.&lt;br&gt;Step 5: all terms are positive, so #L = 3#. Terms: 1, 2.65, 2.94, 2.99, …">Show solution</button></div></div>
+  <div class="part"><button class="reveal" data-a="Step 1 (ceiling): #a_1 = 1 &lt; 3#. If #a_n &lt; 3#, then #a_{n+1} = \sqrt{6 + a_n} &lt; \sqrt{9} = 3#. So every term is below 3.&lt;br&gt;Step 2 (rising): #a_{n+1}^2 − a_n^2#&lt;br&gt;#= 6 + a_n − a_n^2#&lt;br&gt;#= (3 − a_n)(a_n + 2) > 0#, since #a_n &lt; 3# and #a_n > 0#.&lt;br&gt;Step 3: rising with a ceiling, so it converges to some #L#.&lt;br&gt;Step 4: let #n → ∞# in #a_{n+1} = \sqrt{6 + a_n}#: #L = \sqrt{6 + L}#, so #L^2 − L − 6 = 0#, #(L − 3)(L + 2) = 0#.&lt;br&gt;Step 5: all terms are positive, so #L = 3#. Terms: 1, 2.65, 2.94, 2.99, …">Show solution</button></div></div>
  <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>24 &nbsp;Sum from <m>n = 2</m> of <m>\frac{1}{n (ln n)^2}</m></h4>
   <div class="mc">
    <button data-w="Copied #\frac{1}{n ln n}#. With the square, #u = ln x# gives #∫ \frac{du}{u^2}#, which is finite. Rule: integrate the whole term.">diverges like 1/(n ln n)</button>
@@ -922,7 +918,6 @@
 <script src="toon.js"></script>
 <script>
 /* stacked sigma */
-document.querySelectorAll('.sg').forEach(e=>e.innerHTML=`<small>${e.dataset.b||'∞'}</small><b>Σ</b><small>${e.dataset.a}</small>`);
 /* pictures */
 const u5_T=(x,y,t,c=INK,s=12,a='middle')=>label(x,y,t,{c,s,a});
 const u5_box=(x,y,w,h,f,r=6,sw=2)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${f}" stroke="#1d2433" stroke-width="${sw}"/>`;

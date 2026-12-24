@@ -7,9 +7,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=STIX+Two+Text:ital,wght@0,500;1,500&family=Bangers&display=swap">
 <link rel="stylesheet" href="book.css">
 <style>
-/* this chapter only: a sum sign with its limits above and below, and the tool's function buttons */
-.u6s{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1;margin:0 4px;font-family:"STIX Two Text",Georgia,serif}
-.u6s small{font-size:11px}.u6s b{font-size:25px;font-weight:500;line-height:1}
+/* this chapter only: the tool's function buttons */
 .u6fn{display:flex;flex-wrap:wrap;gap:6px}.u6fn button{border:2px solid var(--ink);border-radius:10px;background:#fff;padding:3px 10px;font-weight:700;font-size:14px}.u6fn button.on{background:var(--blue);color:#fff}
 </style>
 </head>
@@ -101,7 +99,7 @@
  <div class="box"><h4>Definition: power series</h4><div>
   A <b>power series centred at</b> <m>a</m> is
   <span class="m eq">c_0 + c_1 (x − a) + c_2 (x − a)^2 + ...</span>
-  In short: <span class="u6s"><small>∞</small><b>Σ</b><small>n = 0</small></span> <m>c_n (x − a)^n</m>
+  In short: <m>Σ_{n=0}^∞</m> <m>c_n (x − a)^n</m>
   <p style="font-size:14px;color:var(--dim)">The <b>coefficients</b> <m>c_n</m> are fixed numbers. The <b>centre</b> <m>a</m> is fixed. You choose <m>x</m>. The sign <b>Σ</b> (“sigma”) means “add them all”; the small numbers say where <m>n</m> starts and ends.</p>
  </div></div>
  <div class="box"><h4>Definition: converge</h4><div>
@@ -163,7 +161,7 @@
 
 <!-- 7 examples 1-4 -->
 <section class="pg" data-t="01 Examples 1–4" data-ep="1">
- <div class="ex"><h4><span>Example 1</span>Sum <span class="u6s"><small>∞</small><b>Σ</b><small>n = 0</small></span> <m>x^n</m> at <m>x = \frac{1}{3}</m> <em class="on">on-ramp</em></h4><div class="sol">
+ <div class="ex"><h4><span>Example 1</span>Sum <m>Σ_{n=0}^∞</m> <m>x^n</m> at <m>x = \frac{1}{3}</m> <em class="on">on-ramp</em></h4><div class="sol">
   <b>Solution</b><m>1 + \frac{1}{3} + \frac{1}{9} + ...</m>. First check: <m>|\frac{1}{3}| &lt; 1</m>. So the formula is allowed.
   <span class="m eq">\frac{1}{1 − 1/3} = \frac{3}{2}</span>
   <span class="why">Check: <m>1 + 0.333 + 0.111 + 0.037 = 1.481</m>, heading to 1.5.</span>
@@ -174,11 +172,11 @@
   <span class="why">The whole box is squared: <m>(2x)^2 = 4x^2</m>. The condition is <m>|2x| &lt; 1</m>, so <m>|x| &lt; \frac{1}{2}</m>.</span>
   <span class="why">At <m>x = 0.1</m>: <m>\frac{1}{0.8} = 1.25</m>, and four terms give <m>1.248</m>.</span>
   <div class="ans"><m>1 + 2x + 4x^2 + ...</m></div></div></div>
- <div class="ex"><h4><span>Example 3</span>Find <m>R</m> for <span class="u6s"><small>∞</small><b>Σ</b><small>n = 0</small></span> <m>\frac{x^n}{3^n}</m> <em>standard</em></h4><div class="sol">
+ <div class="ex"><h4><span>Example 3</span>Find <m>R</m> for <m>Σ_{n=0}^∞</m> <m>\frac{x^n}{3^n}</m> <em>standard</em></h4><div class="sol">
   <b>Solution</b>Next term over this term is <m>\frac{x}{3}</m>. We need <m>\frac{|x|}{3} &lt; 1</m>.
   <span class="why">So <m>|x| &lt; 3</m>. At <m>x = 3</m> the terms are all 1; at <m>x = −3</m> they are 1, −1, 1, … Neither end works.</span>
   <div class="ans"><m>R = 3</m>, interval <m>−3 &lt; x &lt; 3</m></div></div></div>
- <div class="ex"><h4><span>Example 4</span>Interval of <span class="u6s"><small>∞</small><b>Σ</b><small>n = 1</small></span> <m>\frac{x^n}{n}</m> <em class="tr">trap</em></h4><div class="sol">
+ <div class="ex"><h4><span>Example 4</span>Interval of <m>Σ_{n=1}^∞</m> <m>\frac{x^n}{n}</m> <em class="tr">trap</em></h4><div class="sol">
   <b>Solution</b>The ratio is <m>\frac{n}{n + 1}|x| → |x|</m>, so <m>R = 1</m>. Now test each end.
   <span class="why"><m>x = 1</m>: <m>1 + \frac{1}{2} + \frac{1}{3} + ...</m>, the harmonic series. It diverges.</span>
   <span class="why"><m>x = −1</m>: <m>−1 + \frac{1}{2} − \frac{1}{3} + ...</m>, alternating and shrinking. It converges.</span>
@@ -193,7 +191,7 @@
   <h4>Problem 1 &nbsp;Warm up <span class="stars" data-ep="1"></span></h4>
   <div class="parts">
    <div class="part">(1) Sum of <m>1 + \frac{1}{4} + \frac{1}{16} + ...</m> <button class="reveal" data-a="#\frac{1}{1 − 1/4} = \frac{4}{3}#">Answer</button></div>
-   <div class="part">(2) The <m>x^2</m> term of <span class="u6s"><small>∞</small><b>Σ</b><small>n = 0</small></span> <m>\frac{2^n x^n}{n + 1}</m> <button class="reveal" data-a="Put #n = 2# everywhere: #\frac{4x^2}{3}#.">Answer</button></div>
+   <div class="part">(2) The <m>x^2</m> term of <m>Σ_{n=0}^∞</m> <m>\frac{2^n x^n}{n + 1}</m> <button class="reveal" data-a="Put #n = 2# everywhere: #\frac{4x^2}{3}#.">Answer</button></div>
    <div class="part">(3) Write <m>\frac{1}{1 + x}</m> as a series. <button class="reveal" data-a="Box #−x#: #1 − x + x^2 − x^3 + ...# for #|x| &lt; 1#.">Answer</button></div>
    <div class="part">(4) <m>R</m> for <m>1 + \frac{x}{5} + \frac{x^2}{25} + ...</m> <button class="reveal" data-a="#|\frac{x}{5}| &lt; 1#, so #R = 5#.">Answer</button></div>
    <div class="part">(5) Which <m>x</m> make <m>1 + (x − 2) + (x − 2)^2 + ...</m> converge? <button class="reveal" data-a="#|x − 2| &lt; 1#, so #1 &lt; x &lt; 3#. The centre is 2.">Answer</button></div>
@@ -214,7 +212,7 @@
 <section class="pg" data-t="01 Together and mistakes" data-ep="1">
  <div class="together">
   <div class="tag">Together</div>
-  <p>Find the interval of <span class="u6s"><small>∞</small><b>Σ</b><small>n = 0</small></span> <m>\frac{(x − 1)^n}{2^n}</m>. Tap a tile, then a box.</p>
+  <p>Find the interval of <m>Σ_{n=0}^∞</m> <m>\frac{(x − 1)^n}{2^n}</m>. Tap a tile, then a box.</p>
   <p style="margin-top:8px"><b>1</b> The centre is <span class="blank" data-k="1"></span></p>
   <p><b>2</b> The ratio is <span class="blank" data-k="(x − 1)/2"></span>, so <m>R =</m> <span class="blank" data-k="2"></span></p>
   <p><b>3</b> Interval: <span class="blank" data-k="−1 &lt; x &lt; 3"></span></p>

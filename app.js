@@ -11,6 +11,11 @@ function M(s){
  const seq=end=>{let o='';while(i<s.length&&s[i]!==end)o+=tok();i++;return o};
  const arg=()=>{if(s[i]==='{'){i++;return seq('}')}return tok()};
  const sup=()=>{let o='';while(s[i]==='^'||s[i]==='_'){const t=s[i++]==='^'?'sup':'sub';o+=`<${t}>${arg()}</${t}>`}return o};
+ /* sum and integral signs: limits stacked (sum: over and under; integral: one above the other, right of the sign) */
+ const big=c=>{let lo,hi;while(s[i]==='^'||s[i]==='_'){if(s[i++]==='^')hi=arg();else lo=arg()}
+  const u=hi===undefined?'':`<sup>${hi}</sup>`,d=lo===undefined?'':`<sub>${lo}</sub>`;
+  if(c==='∫')return u&&d?`<m-op class="int"><m-s>∫</m-s><m-l>${u}${d}</m-l></m-op>`:c+d+u;
+  return u||d?`<m-op>${u||'<sup></sup>'}<m-s>${c}</m-s>${d||'<sub></sub>'}</m-op>`:c};
  function tok(){
   const r=s.slice(i);let q;
   if(q=/^\\([a-z]+)/.exec(r)){i+=q[0].length;
@@ -24,6 +29,7 @@ function M(s){
   if(q=/^[a-zA-Z]+/.exec(r)){i+=q[0].length;return UP.has(q[0])?q[0]:[...q[0]].map(c=>`<i>${c}</i>`).join('')}
   if(q=/^(<=|>=|!=|->)/.exec(r)){i+=2;return {'<=':'≤','>=':'≥','!=':'≠','->':'→'}[q[0]]}
   if(q=/^\d+(\.\d+)?/.exec(r)){i+=q[0].length;return q[0]}
+  if('∑Σ∫'.includes(s[i]))return big(s[i++]);
   const c=s[i++];return c==='{'?seq('}'):({'-':'−',"'":PR,'′':PR,'<':'&lt;','>':'&gt;','θ':'<i>θ</i>'})[c]??c;
  }
  return seq(null);
