@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Chemistry 12, Chapter 6: Solubility</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=STIX+Two+Text:ital,wght@0,500;1,500&family=Bangers&display=swap">
+<link rel="stylesheet" href="book.css">
+<style>
+/* this chapter only (shared look: book.css) */
+.chem6eq{display:block;text-align:center;font-weight:800;font-size:15.5px;margin:6px 0;line-height:1.7}
+.board .chem6eq{color:#fff;font-size:16.5px}
+.board p{margin-top:6px}
+.tbl td{font-size:13.5px}
+.tbl .blank{min-width:52px;height:26px;font-size:15px}
+.mapc em{white-space:nowrap;margin-left:auto;color:var(--dim);font-style:normal}
+</style>
+</head>
+<body>
+<div id="book">
+
+<!-- 1 -->
+<section class="pg" data-t="Cover">
+ <div class="cm cover">
+  <span class="six">6</span>
+  <span class="ep">CHEMISTRY 12 · CHAPTER 6</span>
+  <h1>Solubility</h1>
+  <p style="color:#1d2433;font-weight:700">Kidney stones and hard water</p>
+  <svg class="fig" viewBox="0 0 360 160" id="chem6cover"></svg>
+ </div>
+ <div class="quote">Barium ions are poisonous. Yet hospital patients drink a whole cup of barium sulfate. Why are they fine?<small>You will answer this on page 9.</small></div>
+ <div class="cast">
+  <div><svg viewBox="0 0 80 80" data-who="j" data-mood="happy"></svg><span><b>Jun</b><br>Grade 12. Thinks things either dissolve or they don’t.</span></div>
+  <div><svg viewBox="0 0 80 80" data-who="d" data-mood="point"></svg><span><b>Professor Delta</b><br>A cat shaped like Δ, the sign for “change”.</span></div>
+ </div>
+ <div class="mapc">
+  <div><b>01</b>Saturated solutions<em>p. 3</em></div>
+  <div><b>02</b><span>K<sub>sp</sub></span><em>p. 9</em></div>
+  <div><b>03</b>Will a precipitate form?<em>p. 16</em></div>
+  <div><b style="color:var(--coral)">✦</b>Explore: Britannia Mine<em>p. 22</em></div>
+  <div><b style="color:var(--blue)">⚙</b>Tech tool: the mixer<em>p. 23</em></div>
+  <div><b style="color:var(--violet)">✔</b>Review and boss battle<em>p. 24</em></div>
+ </div>
+ <div class="hint">Swipe left or tap Next to turn the page →</div>
+</section>
+
+<!-- 2 -->
+<section class="pg" data-t="Get ready">
+ <div class="cm">
+  <span class="nar">Before we start</span>
+  <div class="say j" data-mood="happy"><div>Easy. Salt dissolves. Rocks don’t. Done!</div></div>
+  <div class="say d" data-mood="point"><div>Even “rocks” dissolve a tiny bit. Six warm-ups first.</div></div>
+ </div>
+ <div class="ready">
+  <div class="from"><a href="chemf7.html">Foundations · Solutions</a></div>
+  <h4>1 &nbsp;What is a saturated solution?</h4>
+  <div class="part"><button class="reveal" data-a="One that holds the most solute it can at that temperature. Extra solid stays on the bottom.">Show answer</button></div>
+ </div>
+ <div class="ready">
+  <div class="from"><a href="chemf7.html#p11">Foundations · Molarity</a></div>
+  <h4>2 &nbsp;0.020 mol of NaCl is in 0.50 L of solution. Find the concentration.</h4>
+  <div class="part"><button class="reveal" data-a="0.020 mol ÷ 0.50 L = 0.040 mol/L = 0.040 M.">Show answer</button></div>
+ </div>
+ <div class="ready">
+  <div class="from"><a href="chemf7.html#p16">Foundations · Dilution</a></div>
+  <h4>3 &nbsp;You mix 100 mL of 0.20 M salt with 100 mL of water. New concentration?</h4>
+  <div class="part"><button class="reveal" data-a="The volume doubles, so the concentration halves: 0.10 M.">Show answer</button></div>
+ </div>
+ <div class="ready">
+  <div class="from"><a href="chem4.html">Chapter 4 · Dynamic equilibrium</a></div>
+  <h4>4 &nbsp;At equilibrium, which two things are equal?</h4>
+  <div class="part"><button class="reveal" data-a="The forward rate and the reverse rate.">Show answer</button></div>
+ </div>
+ <div class="ready">
+  <div class="from"><a href="chem5.html#p9">Chapter 5 · Solids in K</a></div>
+  <h4>5 &nbsp;What goes into K for CaCO₃(s) ⇌ CaO(s) + CO₂(g)?</h4>
+  <div class="part"><button class="reveal" data-a="Only CO₂: K = [CO₂]. Pure solids are left out.">Show answer</button></div>
+ </div>
+ <div class="ready">
+  <div class="from"><a href="chem5.html#p15">Chapter 5 · Trial value</a></div>
+  <h4>6 &nbsp;The trial value is bigger than K. Which way does the reaction shift?</h4>
+  <div class="part"><button class="reveal" data-a="Left, toward the reactants, until the trial value equals K.">Show answer</button></div>
+ </div>
+</section>
+
+<!-- 3 -->
+<section class="pg" data-t="01 Saturated solutions" data-ep="1">
+ <div class="strip"><div class="n">01</div><div><small>Episode 1 <span class="stars" data-ep="1"></span></small><h1>Saturated solutions</h1></div></div>
+ <div class="goal"><b>Learning<br>goal</b><div>Explain a saturated solution as an equilibrium, and predict which ionic compounds barely dissolve.</div></div>
+ <p class="lead">This explains scale in kettles, stones in kidneys, and how dirty water gets cleaned.</p>
+ <div class="cm">
+  <span class="nar">Jun’s kitchen, making pickles</span>
+  <svg class="fig" viewBox="0 0 360 170" id="chem6jar"></svg>
+  <div class="say j" data-mood="sad"><div>I keep stirring, but this salt at the bottom will not go!</div></div>
+  <div class="say d" data-mood="point"><div>The water is full. It is <b>saturated</b>. But the particles are not resting.</div></div>
+ </div>
+ <div class="think">
+  <div class="tag">Think first</div>
+  <div class="q"><b>1</b><div>You add one more spoon of salt. Does the water get saltier? <button class="reveal" data-a="No. It is already saturated. The new salt just joins the pile.">Answer</button></div></div>
+  <div class="q"><b>2</b><div>Leave the jar for a month, closed. The crystals change shape but the pile weighs the same. What could be happening? <button class="reveal" data-a="Ions keep leaving some crystals and settling on others, at the same rate.">Answer</button></div></div>
+ </div>
+</section>
+
+<!-- 4 -->
+<section class="pg" data-t="01 A two-way street" data-ep="1">
+ <div class="cm">
+  <span class="nar">Inside a saturated solution of silver chloride</span>
+  <svg class="fig" viewBox="0 0 360 210" id="chem6beaker"></svg>
+  <span class="chem6eq">AgCl(s) ⇌ Ag⁺(aq) + Cl⁻(aq)</span>
+  <div class="say j" data-mood="wow"><div>Dissolving and crystallizing at the same time!</div></div>
+ </div>
+ <div class="board"><h4>Definitions</h4>
+  <p><b>Saturated solution</b>: undissolved solid is in dynamic equilibrium with its dissolved particles. Rate of dissolving = rate of crystallizing.</p>
+  <p><b>Solubility</b>: the concentration of solute in a saturated solution, at a stated temperature. Units: mol/L or g/L.</p>
+ </div>
+ <p><b>How we know:</b> chemists put a solid with a traceable isotope into an already saturated solution of the same compound. Soon the traceable ions are found in the water, yet the concentration has not changed. So ions went both ways.</p>
+ <div class="side tip"><b>Also</b><span>Pure water barely conducts electricity. Shake it with AgCl and it conducts a little more: a few ions really did dissolve.</span></div>
+ <div class="warn"><h4>Three kinds of solution</h4>
+  <p style="font-size:14.5px"><b>Unsaturated</b>: more solid could dissolve. <b>Saturated</b>: balanced. <b>Supersaturated</b>: holds more than balance allows, for now; crystals can suddenly appear.</p>
+ </div>
+</section>
+
+<!-- 5 -->
+<section class="pg" data-t="01 Ions and the solubility table" data-ep="1">
+ <h2 class="sec">Ionic compounds split into ions</h2>
+ <p>An ionic solid that dissolves breaks into its ions. Molecular solids such as sugar stay as whole molecules (<a href="chemf7.html#p6">Foundations</a>).</p>
+ <div class="box"><h4>Count the ions</h4><div style="font-size:15px">
+  <span class="chem6eq">CaCl₂(s) → Ca²⁺(aq) + 2Cl⁻(aq)</span>
+  So 0.10 M CaCl₂ gives [Ca²⁺] = 0.10 M and [Cl⁻] = <b>0.20 M</b>.
+ </div></div>
+ <h2 class="sec">The solubility table</h2>
+ <p>At 25 °C we call a compound <b>soluble</b> if more than 0.1 mol/L dissolves, and <b>low solubility</b> if less. Exams give you a table like this.</p>
+ <table class="tbl"><tr><th>Negative ion</th><th>Soluble with</th><th>Low solubility with</th></tr>
+  <tr><td>NO₃⁻</td><td>all</td><td>none</td></tr>
+  <tr><td>Cl⁻, Br⁻, I⁻</td><td>most</td><td>Ag⁺, Pb²⁺, Cu⁺</td></tr>
+  <tr><td>SO₄²⁻</td><td>most</td><td>Ag⁺, Pb²⁺, Ca²⁺, Sr²⁺, Ba²⁺</td></tr>
+  <tr><td>OH⁻</td><td>Group 1, NH₄⁺, H⁺, Sr²⁺, Ba²⁺</td><td>most others</td></tr>
+  <tr><td>CO₃²⁻, PO₄³⁻, SO₃²⁻</td><td>Group 1, NH₄⁺, H⁺</td><td>most others</td></tr>
+  <tr><td>S²⁻</td><td>Group 1, Group 2, NH₄⁺, H⁺</td><td>most others</td></tr></table>
+ <div class="side tip"><b>Shortcut</b><span>Compounds of Na⁺, K⁺, NH₄⁺ and NO₃⁻ are always soluble.</span></div>
+</section>
+
+<!-- 6 -->
+<section class="pg" data-t="01 Precipitates and net ionic equations" data-ep="1">
+ <p>Mix two clear solutions. If two of the ions make a low-solubility pair, a solid drops out: a <b>precipitate</b>.</p>
+ <div class="cm">
+  <svg class="fig" viewBox="0 0 360 180" id="chem6yellow"></svg>
+  <div class="cap">Lead(II) nitrate + potassium iodide: bright yellow PbI₂ appears</div>
+ </div>
+ <div class="board"><h4>Three ways to write it</h4>
+  <p><b>Formula equation</b></p>
+  <span class="chem6eq">Pb(NO₃)₂(aq) + 2KI(aq) → PbI₂(s) + 2KNO₃(aq)</span>
+  <p><b>Complete ionic</b> (split everything dissolved)</p>
+  <span class="chem6eq">Pb²⁺ + 2NO₃⁻ + 2K⁺ + 2I⁻ → PbI₂(s) + 2K⁺ + 2NO₃⁻</span>
+  <p><b>Net ionic</b> (cancel the watchers)</p>
+  <span class="chem6eq">Pb²⁺(aq) + 2I⁻(aq) → PbI₂(s)</span>
+ </div>
+ <p>The ions that do not change (K⁺ and NO₃⁻) are <b>spectator ions</b>: they watch from the water.</p>
+</section>
+
+<!-- 7 -->
+<section class="pg" data-t="01 Examples 1–3" data-ep="1">
+ <div class="ex"><h4><span>Example 1</span>Ion concentrations <em class="on">on-ramp</em></h4>
+  <div class="sol"><b>Q</b>Find the ion concentrations in 0.20 M Al₂(SO₄)₃.<br>
+  Al₂(SO₄)₃(s) → 2Al³⁺(aq) + 3SO₄²⁻(aq)<span class="why">Write the split first.</span>
+  [Al³⁺] = 2 × 0.20 = 0.40 M<br>[SO₄²⁻] = 3 × 0.20 = 0.60 M<span class="why">Use the coefficients.</span>
+  <div class="ans">0.40 M Al³⁺ and 0.60 M SO₄²⁻</div></div></div>
+ <div class="ex"><h4><span>Example 2</span>Soluble or not?</h4>
+  <div class="sol"><b>Q</b>NH₄Cl, PbSO₄, K₂CO₃, Fe(OH)₃.<br>
+  NH₄Cl: soluble<span class="why">Every NH₄⁺ compound is.</span>
+  PbSO₄: low<span class="why">Pb²⁺ is an exception for sulfate.</span>
+  K₂CO₃: soluble<span class="why">K⁺ is in Group 1.</span>
+  Fe(OH)₃: low<span class="why">Most hydroxides are.</span>
+  <div class="ans">soluble, low, soluble, low</div></div></div>
+ <div class="ex"><h4><span>Example 3</span>Net ionic equation</h4>
+  <div class="sol"><b>Q</b>AgNO₃(aq) is mixed with Na₂CrO₄(aq). A brick-red solid forms.<br>
+  Ions present: Ag⁺, NO₃⁻, Na⁺, CrO₄²⁻.
+  New pairs: NaNO₃ (soluble) and Ag₂CrO₄ (low).<span class="why">Only the low pair can be the solid.</span>
+  2Ag⁺(aq) + CrO₄²⁻(aq) → Ag₂CrO₄(s)<span class="why">Two Ag⁺ balance the 2− charge.</span>
+  <div class="ans">spectators: Na⁺ and NO₃⁻</div></div></div>
+</section>
+
+<!-- 8 -->
+<section class="pg" data-t="01 Practice and mistakes" data-ep="1">
+ <div class="prob"><h4>Problem set 1</h4>
+  <div class="parts">
+   <div class="part">(1) [Na⁺] in 0.050 M Na₂SO₄? <button class="reveal" data-a="2 × 0.050 = 0.10 M.">Answer</button></div>
+   <div class="part">(2) Is BaSO₄ soluble? Is Ba(NO₃)₂? <button class="reveal" data-a="BaSO₄ has low solubility. Ba(NO₃)₂ is soluble, like all nitrates.">Answer</button></div>
+   <div class="part">(3) Mix CaCl₂(aq) and Na₂CO₃(aq). Net ionic equation? <button class="reveal" data-a="Ca²⁺(aq) + CO₃²⁻(aq) → CaCO₃(s).">Answer</button></div>
+   <div class="part">(4) Mix KNO₃(aq) and NaCl(aq). Any precipitate? <button class="reveal" data-a="No. Every new pair (KCl, NaNO₃) is soluble. All the ions just stay.">Answer</button></div>
+   <div class="part">(5) In a saturated solution with solid on the bottom, what stays constant? <button class="reveal" data-a="The ion concentrations and the mass of solid. Ions still swap both ways.">Answer</button></div>
+  </div>
+ </div>
+ <div class="cm">
+  <div class="say j" data-mood="proud"><div>AgCl is “low solubility”, so zero Ag⁺ gets into the water.</div></div>
+  <div class="say d shout" data-mood="facepalm"><div><span class="sfx">Plink!</span> Low is not none.</div></div>
+ </div>
+ <div class="warn"><h4>Common mistake: “insoluble = nothing dissolves”</h4>
+  <p style="font-size:14.5px"><span class="no">[Ag⁺] = 0</span><br><span class="yes">[Ag⁺] is about 0.000013 M: small, but real, and in equilibrium.</span></p>
+ </div>
+ <div class="further"><div class="tag">Think further</div>
+  <p>Sea water holds lots of Cl⁻. A lab pours a silver waste solution into salt water. Why might that be a way to catch the silver?</p>
+  <div class="part"><button class="reveal" data-a="Ag⁺ meets Cl⁻ and settles as AgCl(s), which can be filtered out. Very little Ag⁺ stays dissolved.">Show idea</button></div>
+ </div>
+</section>
+
+<!-- 9 -->
+<section class="pg" data-t="02 Ksp" data-ep="2">
+ <div class="strip"><div class="n">02</div><div><small>Episode 2 <span class="stars" data-ep="2"></span></small><h1>K<sub>sp</sub></h1></div></div>
+ <div class="goal"><b>Learning<br>goal</b><div>Write K<sub>sp</sub>, turn it into a solubility and back, and see what a common ion does.</div></div>
+ <div class="cm">
+  <span class="nar">Hospital X-ray room (story)</span>
+  <svg class="fig" viewBox="0 0 360 170" id="chem6xray"></svg>
+  <div class="say j" data-mood="wow"><div>He is drinking a barium drink! Isn’t barium poison?</div></div>
+  <div class="say d" data-mood="point"><div>Dissolved Ba²⁺ is. But BaSO₄ lets go of so little Ba²⁺ that it passes through. And it shows up white on the X-ray.</div></div>
+ </div>
+ <div class="think">
+  <div class="tag">Think first</div>
+  <div class="q"><b>1</b><div>Write K for BaSO₄(s) ⇌ Ba²⁺(aq) + SO₄²⁻(aq). What do you leave out? <button class="reveal" data-a="K = [Ba²⁺][SO₄²⁻]. The solid is left out, so there is no bottom to the fraction.">Answer</button></div></div>
+ </div>
+</section>
+
+<!-- 10 -->
+<section class="pg" data-t="02 The solubility product" data-ep="2">
+ <div class="board"><h4>Solubility product constant, K<sub>sp</sub></h4>
+  <p>For <b>A<sub>m</sub>B<sub>n</sub>(s) ⇌ mAⁿ⁺(aq) + nBᵐ⁻(aq)</b></p>
+  <span class="chem6eq">K<sub>sp</sub> = [Aⁿ⁺]<sup>m</sup>[Bᵐ⁻]<sup>n</sup></span>
+  <p>Use the concentrations in a <b>saturated</b> solution. Each coefficient becomes a power. The solid is left out.</p>
+  <p><small>Fixed for one compound at one temperature.</small></p>
+ </div>
+ <div class="cm">
+  <svg class="fig" viewBox="0 0 360 230" id="chem6curve"></svg>
+  <div class="cap">Every saturated AgCl solution at 25 °C sits on this curve: [Ag⁺][Cl⁻] = 1.8 × 10⁻¹⁰ (axes in 10⁻⁵ M)</div>
+ </div>
+ <p><b>Why it is true:</b> the rate of crystallizing grows when more ions bump into the crystal. Equilibrium is where that rate matches the rate of dissolving. So if one ion goes up, the other must come down. For AgCl the product stays fixed.</p>
+ <table class="tbl"><tr><th>Compound (25 °C)</th><th>K<sub>sp</sub></th></tr>
+  <tr><td>CaSO₄</td><td>7.1 × 10⁻⁵</td></tr>
+  <tr><td>PbCl₂</td><td>1.2 × 10⁻⁵</td></tr>
+  <tr><td>PbI₂</td><td>8.5 × 10⁻⁹</td></tr>
+  <tr><td>CaCO₃</td><td>5.0 × 10⁻⁹</td></tr>
+  <tr><td>CaC₂O₄</td><td>2.3 × 10⁻⁹</td></tr>
+  <tr><td>AgCl</td><td>1.8 × 10⁻¹⁰</td></tr>
+  <tr><td>BaSO₄</td><td>1.1 × 10⁻¹⁰</td></tr>
+  <tr><td>CaF₂</td><td>3.5 × 10⁻¹¹</td></tr>
+  <tr><td>Mg(OH)₂</td><td>5.6 × 10⁻¹²</td></tr>
+  <tr><td>Ag₂CrO₄</td><td>1.1 × 10⁻¹²</td></tr></table>
+ <p style="font-size:13px">Values from the data table (25 °C), rounded. This chapter uses these numbers.</p>
+</section>
+
+<!-- 11 -->
+<section class="pg" data-t="02 From Ksp to solubility" data-ep="2">
+ <p>Call the solubility <b>s</b>: the moles of solid that dissolve in each litre. The equation tells you each ion.</p>
+ <div class="cm">
+  <svg class="fig" viewBox="0 0 360 200" id="chem6types"></svg>
+  <div class="cap">One formula unit that dissolves gives these ions</div>
+ </div>
+ <table class="tbl"><tr><th>Type</th><th>Ions</th><th>K<sub>sp</sub></th></tr>
+  <tr><td>AB (AgCl)</td><td>s and s</td><td>s²</td></tr>
+  <tr><td>AB₂ (CaF₂)</td><td>s and 2s</td><td>s(2s)² = 4s³</td></tr>
+  <tr><td>A₂B (Ag₂CrO₄)</td><td>2s and s</td><td>(2s)²s = 4s³</td></tr></table>
+ <div class="ex"><h4><span>Example 4</span>AgCl in pure water <em class="on">on-ramp</em></h4>
+  <div class="sol"><b>Q</b>Find its solubility in mol/L and g/L (143.4 g/mol).<br>
+  K<sub>sp</sub> = s² = 1.8 × 10⁻¹⁰<br>
+  s = √(1.8 × 10⁻¹⁰) = 1.3 × 10⁻⁵ M<span class="why">One Ag⁺ and one Cl⁻ per unit.</span>
+  1.34 × 10⁻⁵ × 143.4 = 1.9 × 10⁻³ g/L<span class="why">mol/L × g/mol = g/L.</span>
+  <div class="ans">1.3 × 10⁻⁵ M, about 2 mg per litre</div></div></div>
+ <div class="ex"><h4><span>Example 5</span>From g/L to K<sub>sp</sub></h4>
+  <div class="sol"><b>Q</b>A saturated PbI₂ solution holds 0.59 g/L (461.0 g/mol). Find K<sub>sp</sub>.<br>
+  s = 0.59 ÷ 461.0 = 1.28 × 10⁻³ M<span class="why">Always change grams to moles first.</span>
+  [Pb²⁺] = s, [I⁻] = 2s = 2.56 × 10⁻³ M<br>
+  K<sub>sp</sub> = (1.28 × 10⁻³)(2.56 × 10⁻³)² = 8.4 × 10⁻⁹
+  <div class="ans"><span>K<sub>sp</sub> = 8.4 × 10⁻⁹ (table: 8.5 × 10⁻⁹)</span></div></div></div>
+</section>
+
+<!-- 12 -->
+<section class="pg" data-t="02 The common ion effect" data-ep="2">
+ <p>What if the water already holds one of the ions? That is a <b>common ion</b>.</p>
+ <div class="cm">
+  <span class="nar">AgCl shaken with two liquids</span>
+  <svg class="fig" viewBox="0 0 360 200" id="chem6common"></svg>
+  <div class="say d" data-mood="point"><div>Extra Cl⁻ pushes AgCl(s) ⇌ Ag⁺ + Cl⁻ to the <b>left</b> (Le Châtelier, <a href="chem4.html#p9">chapter 4</a>). Less solid dissolves.</div></div>
+  <div class="say j" data-mood="think"><div>But K<sub>sp</sub> stays the same?</div></div>
+  <div class="say d" data-mood="happy"><div>Yes. Only temperature changes it (<a href="chem5.html#p19">chapter 5</a>).</div></div>
+ </div>
+ <div class="ex"><h4><span>Example 6</span>AgCl in 0.10 M NaCl</h4>
+  <div class="sol"><b>Q</b>Find the solubility of AgCl.<br>
+  [Cl⁻] = 0.10 + s ≈ 0.10 M<span class="why">s is tiny next to 0.10, so we may drop it.</span>
+  [Ag⁺] = s<br>
+  s × 0.10 = 1.8 × 10⁻¹⁰, so s = 1.8 × 10⁻⁹ M
+  <div class="ans">1.8 × 10⁻⁹ M: about 7000 times less than in pure water</div></div></div>
+ <div class="box"><h4>Change the other way</h4><div style="font-size:14.5px">Removing an ion pulls the equilibrium <b>right</b>. Acid removes CO₃²⁻ (it becomes HCO₃⁻, then CO₂), so CaCO₃ dissolves in acid. That is why vinegar clears kettle scale.</div></div>
+</section>
+
+<!-- 13 -->
+<section class="pg" data-t="02 Examples and Together" data-ep="2">
+ <div class="ex"><h4><span>Example 7</span>CaF₂ <em class="tr">cube root</em></h4>
+  <div class="sol"><b>Q</b>Find the solubility and [F⁻] in pure water.<br>
+  K<sub>sp</sub> = s(2s)² = 4s³ = 3.5 × 10⁻¹¹<br>
+  s³ = 8.75 × 10⁻¹²<span class="why">Divide by 4.</span>
+  s = 2.1 × 10⁻⁴ M<span class="why">Cube root key: ∛ or ^(1/3).</span>
+  [F⁻] = 2s = 4.1 × 10⁻⁴ M<span class="why">Use unrounded s: 2 × 2.06 × 10⁻⁴.</span>
+  <div class="ans">s = 2.1 × 10⁻⁴ M, [F⁻] = 4.1 × 10⁻⁴ M</div></div></div>
+ <div class="together">
+  <div class="tag">Together</div>
+  <p>Mg(OH)₂(s) ⇌ Mg²⁺ + 2OH⁻, K<sub>sp</sub> = 5.6 × 10⁻¹². Tap a tile, then a box.</p>
+  <p style="margin-top:8px"><b>1</b> [Mg²⁺] = <span class="blank" data-k="s"></span></p>
+  <p><b>2</b> [OH⁻] = <span class="blank" data-k="2s"></span></p>
+  <p><b>3</b> K<sub>sp</sub> = <span class="blank" data-k="4s³"></span></p>
+  <p><b>4</b> s = <span class="blank" data-k="1.1 × 10⁻⁴"></span> M</p>
+  <div class="picks"><button>2s</button><button>2s³</button><button>1.1 × 10⁻⁴</button><button>s</button><button>2.4 × 10⁻⁶</button><button>4s³</button></div>
+  <p class="done">s³ = 5.6 × 10⁻¹² ÷ 4 = 1.4 × 10⁻¹², so s = 1.1 × 10⁻⁴ M.</p>
+ </div>
+</section>
+
+<!-- 14 -->
+<section class="pg" data-t="02 Practice" data-ep="2">
+ <div class="prob"><h4>Problem set 2</h4>
+  <div class="parts">
+   <div class="part">(1) Write K<sub>sp</sub> for Ca₃(PO₄)₂. <button class="reveal" data-a="K<sub>sp</sub> = [Ca²⁺]³[PO₄³⁻]². Ca₃(PO₄)₂ ⇌ 3Ca²⁺ + 2PO₄³⁻.">Answer</button></div>
+   <div class="part">(2) Solubility of BaSO₄ in water? <button class="reveal" data-a="s = √(1.1 × 10⁻¹⁰) = 1.0 × 10⁻⁵ M. Hardly any Ba²⁺: safe to swallow.">Answer</button></div>
+   <div class="part">(3) A saturated SrSO₄ solution has [Sr²⁺] = 5.8 × 10⁻⁴ M. Find K<sub>sp</sub>. <button class="reveal" data-a="[SO₄²⁻] is the same. (5.8 × 10⁻⁴)² = 3.4 × 10⁻⁷.">Answer</button></div>
+   <div class="part">(4) Solubility of BaSO₄ in 0.010 M Na₂SO₄? <button class="reveal" data-a="s × 0.010 = 1.1 × 10⁻¹⁰, so s = 1.1 × 10⁻⁸ M.">Answer</button></div>
+   <div class="part">(5) Which dissolves more in water, AgCl or AgBr (K<sub>sp</sub> 5.4 × 10⁻¹³)? <button class="reveal" data-a="AgCl. Both are type AB, so the bigger K<sub>sp</sub> means the bigger solubility.">Answer</button></div>
+  </div>
+ </div>
+</section>
+
+<!-- 15 -->
+<section class="pg" data-t="02 The trap and think further" data-ep="2">
+ <div class="cm">
+  <span class="nar">Jun ranks two solids</span>
+  <div class="say j" data-mood="proud"><div>AgCl: 1.8 × 10⁻¹⁰. Ag₂CrO₄: 1.1 × 10⁻¹². Smaller K, so Ag₂CrO₄ dissolves less!</div></div>
+  <div class="say d shout" data-mood="sad"><div><span class="sfx">Not so fast!</span> Different types. Find s.</div></div>
+  <svg class="fig" viewBox="0 0 360 160" id="chem6rank"></svg>
+ </div>
+ <div class="warn"><h4>Common mistake: ranking by K<sub>sp</sub> alone</h4>
+  <p style="font-size:14.5px"><span class="no">smaller K<sub>sp</sub> always means less soluble</span><br><span class="yes">Only for the same type. AgCl: s = 1.3 × 10⁻⁵ M. Ag₂CrO₄: 4s³ = 1.1 × 10⁻¹², s = 6.5 × 10⁻⁵ M, about 5 times more.</span></p>
+ </div>
+ <div class="further"><div class="tag">Think further</div>
+  <p>Why do people say “the K<sub>sp</sub> table is only for slightly soluble salts”? (Try NaCl: about 6 mol/L dissolves.)</p>
+  <div class="part"><button class="reveal" data-a="In very concentrated solutions ions pull on each other, so the simple product of concentrations no longer stays constant. K<sub>sp</sub> works well when there are few ions.">Show idea</button></div>
+ </div>
+</section>
+
+<!-- 16 -->
+<section class="pg" data-t="03 Will a precipitate form?" data-ep="3">
+ <div class="strip"><div class="n">03</div><div><small>Episode 3 <span class="stars" data-ep="3"></span></small><h1>Will a precipitate form?</h1></div></div>
+ <div class="goal"><b>Learning<br>goal</b><div>Use a trial value to predict a precipitate, and separate ions one at a time.</div></div>
+ <div class="cm">
+  <span class="nar">A health class poster (made-up numbers)</span>
+  <svg class="fig" viewBox="0 0 360 180" id="chem6kidney"></svg>
+  <div class="say j" data-mood="sad"><div>A kidney stone is a rock? Inside a person?</div></div>
+  <div class="say d" data-mood="point"><div>Often calcium oxalate, CaC₂O₄. It forms when urine holds too much of both ions.</div></div>
+ </div>
+ <div class="think">
+  <div class="tag">Think first</div>
+  <div class="q"><b>1</b><div>Doctors say “drink more water”. What does that do to [Ca²⁺] and [C₂O₄²⁻]? <button class="reveal" data-a="Both get smaller, because the same ions are spread through more liquid.">Answer</button></div></div>
+ </div>
+</section>
+
+<!-- 17 -->
+<section class="pg" data-t="03 The trial Ksp" data-ep="3">
+ <p>Put the concentrations you have <b>right now</b> into the K<sub>sp</sub> expression. That is the <b>trial ion product</b> (trial K<sub>sp</sub>, also called Q), as in <a href="chem5.html#p15">chapter 5</a>.</p>
+ <div class="board"><h4>The precipitation test</h4>
+  <p><b>Q &gt; K<sub>sp</sub></b>: too many ions. A precipitate forms until Q = K<sub>sp</sub>.</p>
+  <p><b>Q = K<sub>sp</sub></b>: just saturated.</p>
+  <p><b>Q &lt; K<sub>sp</sub></b>: unsaturated. No precipitate.</p>
+ </div>
+ <div class="cm">
+  <svg class="fig" viewBox="0 0 360 156" id="chem6line"></svg>
+ </div>
+ <p><b>Why:</b> with Q above K<sub>sp</sub>, ions hit the crystal more often than in a saturated solution, so crystallizing beats dissolving. (A supersaturated solution may wait for a seed crystal, but it is not at equilibrium.)</p>
+ <h2 class="sec">Mixing also dilutes</h2>
+ <div class="cm">
+  <svg class="fig" viewBox="0 0 360 160" id="chem6mix"></svg>
+  <div class="cap">Find the new concentrations first: new M = old M × old V ÷ total V</div>
+ </div>
+</section>
+
+<!-- 18 -->
+<section class="pg" data-t="03 Examples 8–10" data-ep="3">
+ <div class="ex"><h4><span>Example 8</span>Silver meets chloride <em class="on">on-ramp</em></h4>
+  <div class="sol"><b>Q</b>50.0 mL of 2.0 × 10⁻³ M AgNO₃ + 50.0 mL of 2.0 × 10⁻³ M NaCl.<br>
+  [Ag⁺] = [Cl⁻] = 1.0 × 10⁻³ M<span class="why">Total volume doubles, so each halves.</span>
+  Q = (1.0 × 10⁻³)² = 1.0 × 10⁻⁶<br>
+  Q &gt; 1.8 × 10⁻¹⁰
+  <div class="ans">white AgCl precipitates</div></div></div>
+ <div class="ex"><h4><span>Example 9</span>Unequal volumes</h4>
+  <div class="sol"><b>Q</b>100 mL of 3.0 × 10⁻³ M Pb(NO₃)₂ + 300 mL of 4.0 × 10⁻⁴ M NaI.<br>
+  [Pb²⁺] = 3.0 × 10⁻³ × 100 ÷ 400 = 7.5 × 10⁻⁴ M<br>
+  [I⁻] = 4.0 × 10⁻⁴ × 300 ÷ 400 = 3.0 × 10⁻⁴ M<span class="why">Dilute each with the total, 400 mL.</span>
+  Q = (7.5 × 10⁻⁴)(3.0 × 10⁻⁴)² = 6.8 × 10⁻¹¹<span class="why">I⁻ is squared: PbI₂.</span>
+  Q &lt; 8.5 × 10⁻⁹
+  <div class="ans">no precipitate</div></div></div>
+ <div class="ex"><h4><span>Example 10</span>The kidney and the water glass</h4>
+  <div class="sol"><b>Q</b>(Made-up) urine: [Ca²⁺] = 4.0 × 10⁻³ M, [C₂O₄²⁻] = 3.0 × 10⁻⁵ M. Then twice as much water passes, same ions.<br>
+  Q = (4.0 × 10⁻³)(3.0 × 10⁻⁵) = 1.2 × 10⁻⁷<span class="why">About 50 times K<sub>sp</sub> = 2.3 × 10⁻⁹.</span>
+  Diluted: each halves, Q = 3.0 × 10⁻⁸<span class="why">A quarter of before, still about 13 times K<sub>sp</sub>.</span>
+  <div class="ans"><span>water lowers the risk, though Q is still above K<sub>sp</sub></span></div></div></div>
+ <p style="font-size:14px">Real urine is often supersaturated. Substances in it, such as citrate, slow crystal growth, which is why stones do not form in everyone.</p>
+</section>
+
+<!-- 19 -->
+<section class="pg" data-t="03 How much, and who goes first?" data-ep="3">
+ <div class="ex"><h4><span>Example 11</span>The most Cl⁻ allowed</h4>
+  <div class="sol"><b>Q</b>A solution has 0.010 M Pb²⁺. What [Cl⁻] starts a PbCl₂ precipitate?<br>
+  At the start of precipitation, Q = K<sub>sp</sub><br>
+  0.010 × [Cl⁻]² = 1.2 × 10⁻⁵<br>
+  [Cl⁻]² = 1.2 × 10⁻³, so [Cl⁻] = √(1.2 × 10⁻³) = 0.035 M
+  <div class="ans">[Cl⁻] above 0.035 M</div></div></div>
+ <div class="ex"><h4><span>Example 12</span>Ag⁺ or Pb²⁺ first? <em class="tr">exam style</em></h4>
+  <div class="sol"><b>Q</b>0.010 M Ag⁺ and 0.010 M Pb²⁺. Cl⁻ is added slowly (ignore the volume change).<br>
+  AgCl starts at [Cl⁻] = 1.8 × 10⁻¹⁰ ÷ 0.010 = 1.8 × 10⁻⁸ M<br>
+  PbCl₂ starts at 0.035 M<span class="why">Example 11. The smaller number is reached first: AgCl.</span>
+  When PbCl₂ starts: [Ag⁺] = 1.8 × 10⁻¹⁰ ÷ 0.0346 = 5.2 × 10⁻⁹ M<span class="why">AgCl is still in equilibrium.</span>
+  <div class="ans">almost all Ag⁺ is solid before any Pb²⁺ drops</div></div></div>
+ <div class="cm">
+  <svg class="fig" viewBox="0 0 360 190" id="chem6first"></svg>
+  <div class="cap">[Cl⁻] needed to start each solid (each step right is 10 times more)</div>
+ </div>
+</section>
+
+<!-- 20 -->
+<section class="pg" data-t="03 Separating ions and hard water" data-ep="3">
+ <h2 class="sec">Take ions out one at a time</h2>
+ <p>Add a reagent that traps <b>only one</b> ion, filter, then add the next.</p>
+ <div class="cm">
+  <svg class="fig" viewBox="0 0 360 330" id="chem6flow"></svg>
+  <div class="cap">Separating Ag⁺, Ba²⁺ and Mg²⁺ (add them as sodium salts)</div>
+ </div>
+ <h2 class="sec">Hard water</h2>
+ <p><b>Hard water</b> carries Ca²⁺ and Mg²⁺, picked up from rock such as limestone (<a href="chem5.html#p22">chapter 5</a>). Metro Vancouver tap water is very soft (<a href="chem7.html#p22">chapter 7</a>); many wells elsewhere are not.</p>
+ <div class="box"><h4>Two problems, one fix</h4><div style="font-size:14.5px">
+  <b>Scale</b>: heating drives off CO₂ and CaCO₃(s) settles in kettles.<br>
+  <b>Soap scum</b>: Ca²⁺ makes a solid with soap, so you get less lather.<br>
+  <b>Softening</b> with washing soda, Na₂CO₃:
+  <span class="chem6eq">Ca²⁺(aq) + CO₃²⁻(aq) → CaCO₃(s)</span>
+  Home softeners often swap Ca²⁺ for Na⁺ instead (ion exchange).
+ </div></div>
+</section>
+
+<!-- 21 -->
+<section class="pg" data-t="03 Practice and mistakes" data-ep="3">
+ <div class="prob"><h4>Problem set 3</h4>
+  <div class="parts">
+   <div class="part">(1) After mixing, [Ca²⁺] = [CO₃²⁻] = 1.0 × 10⁻⁴ M. Precipitate? <button class="reveal" data-a="Q = 1.0 × 10⁻⁸, above 5.0 × 10⁻⁹, so yes: CaCO₃.">Answer</button></div>
+   <div class="part">(2) Equal volumes of 0.0020 M Pb(NO₃)₂ and 0.0020 M NaCl. <button class="reveal" data-a="Each halves to 0.0010 M. Q = 0.0010 × 0.0010² = 1.0 × 10⁻⁹, far below 1.2 × 10⁻⁵: no precipitate.">Answer</button></div>
+   <div class="part">(3) [Ba²⁺] = 0.0010 M. What [SO₄²⁻] starts BaSO₄? <button class="reveal" data-a="1.1 × 10⁻¹⁰ ÷ 0.0010 = 1.1 × 10⁻⁷ M.">Answer</button></div>
+   <div class="part">(4) [Mg²⁺] = 0.010 M, [OH⁻] = 1.0 × 10⁻⁵ M. Precipitate? <button class="reveal" data-a="Q = 0.010 × (1.0 × 10⁻⁵)² = 1.0 × 10⁻¹², below 5.6 × 10⁻¹²: no.">Answer</button></div>
+   <div class="part">(5) Which reagent takes Ca²⁺ out of a mixture with Na⁺? <button class="reveal" data-a="A soluble carbonate such as Na₂CO₃. CaCO₃ drops; Na⁺ stays.">Answer</button></div>
+  </div>
+ </div>
+ <div class="cm">
+  <div class="say j" data-mood="happy"><div>I mixed them and used the bottle labels in Q. Precipitate!</div></div>
+  <div class="say d shout" data-mood="facepalm"><div><span class="sfx">Splash!</span> You forgot you just poured them together.</div></div>
+ </div>
+ <div class="warn"><h4>Common mistake: skipping the dilution</h4>
+  <p style="font-size:14.5px">Equal volumes of 2.0 × 10⁻⁵ M Ba²⁺ and SO₄²⁻:<br><span class="no">Q = (2.0 × 10⁻⁵)² = 4.0 × 10⁻¹⁰, precipitate</span><br><span class="yes">Q = (1.0 × 10⁻⁵)² = 1.0 × 10⁻¹⁰, below 1.1 × 10⁻¹⁰: none</span></p>
+ </div>
+ <div class="further"><div class="tag">Think further</div>
+  <p>A water plant wants to remove a toxic metal ion. It can add a little reagent or much more. Why add extra?</p>
+  <div class="part"><button class="reveal" data-a="Extra reagent is a common ion: the metal left dissolved is K<sub>sp</sub> divided by a bigger number, so less stays in the water.">Show idea</button></div>
+ </div>
+</section>
+
+<!-- 22 -->
+<section class="pg explore" data-t="Explore: Britannia Mine">
+ <div class="strip"><div class="n">✦</div><div><small>Explore &amp; connect</small><h1>Cleaning a mine’s water</h1></div></div>
+ <p>Britannia Mine, on Howe Sound beside the road to Whistler, produced copper until 1974. Rain and air in the old tunnels made <b>acidic water</b> carrying dissolved metals. It drained toward the sea for years.</p>
+ <div class="cm">
+  <span class="nar">The treatment plant, running since the mid-2000s</span>
+  <svg class="fig" viewBox="0 0 360 200" id="chem6mine"></svg>
+  <p style="font-size:14.5px">Operators stir in <b>lime</b>, which releases OH⁻. The pH rises from about 3.8 to about 9.3 (pH: <a href="chem7.html#p17">chapter 7</a>; higher means more OH⁻). Metal ions become solid hydroxides and settle as sludge:</p>
+  <span class="chem6eq">Cu²⁺(aq) + 2OH⁻(aq) → Cu(OH)₂(s)<br>Zn²⁺(aq) + 2OH⁻(aq) → Zn(OH)₂(s)</span>
+ </div>
+ <p>Copper harms the sense of smell that salmon use to find their way. Around 2011, after treatment began, pink salmon were found in lower Britannia Creek, the first salmon recorded there in decades.</p>
+ <div class="think"><div class="tag">Think</div>
+  <div class="q"><b>1</b><div>Model numbers: K<sub>sp</sub> of Cu(OH)₂ is about 2 × 10⁻²⁰ (data value 2.2 × 10⁻²⁰). With [OH⁻] = 1 × 10⁻⁵ M (about pH 9), how much Cu²⁺ can stay dissolved? <button class="reveal" data-a="2 × 10⁻²⁰ ÷ (1 × 10⁻⁵)² = 2 × 10⁻¹⁰ M. Nearly all the copper is removed.">Answer</button></div></div>
+  <div class="q"><b>2</b><div>The sludge must be stored carefully. What could acid rain water do to it? <button class="reveal" data-a="Acid removes OH⁻, so the equilibrium shifts to dissolving and the metal goes back into the water.">Answer</button></div></div>
+ </div>
+</section>
+
+<!-- 23 -->
+<section class="pg tool" data-t="Tech tool: the precipitate mixer">
+ <div class="strip"><div class="n">⚙</div><div><small>Tech tool</small><h1>The precipitate mixer</h1></div></div>
+ <p style="font-size:15px">Pick a solid. Set the ion concentrations <b>after mixing</b>. Sliders go up by factors of ten.</p>
+ <div class="picks"><button id="chem6s0">AgCl</button><button id="chem6s1">PbCl₂</button><button id="chem6s2">CaC₂O₄</button></div>
+ <svg class="fig" viewBox="0 0 360 250" id="chem6tool"></svg>
+ <label>[<span id="chem6an">Ag⁺</span>] = <span id="chem6av"></span></label><input type="range" id="chem6a" min="-7" max="-1" step="0.1" value="-3">
+ <label>[<span id="chem6bn">Cl⁻</span>] = <span id="chem6bv"></span></label><input type="range" id="chem6b" min="-7" max="-1" step="0.1" value="-3">
+ <div class="read">
+  <div>trial value Q<b id="chem6q"></b></div>
+  <div>K<sub>sp</sub><b id="chem6k"></b></div>
+  <div>result<b id="chem6v"></b></div>
+  <div><span id="chem6ln">Ag⁺</span> left in water<b id="chem6l"></b></div>
+ </div>
+ <div class="cm"><div class="say d" data-mood="point"><div>Missions: find the edge where a solid just appears. Then add lots of the second ion and watch the first one vanish from the water.</div></div></div>
+</section>
+
+<!-- 24 -->
+<section class="pg review" data-t="Review: summary and Basic">
+ <div class="strip"><div class="n">✔</div><div><small>Chapter 6 · Solubility</small><h1>Review</h1></div></div>
+ <div class="board"><h4>Delta’s summary</h4>
+  <p>❶ Saturated: dissolving rate = crystallizing rate.</p>
+  <p>❷ Net ionic equation: drop the spectator ions.</p>
+  <p>❸ K<sub>sp</sub> = ion concentrations with coefficients as powers.</p>
+  <p>❹ A common ion lowers solubility. K<sub>sp</sub> stays.</p>
+  <p>❺ Dilute first, then compare Q with K<sub>sp</sub>. Q bigger: precipitate.</p>
+ </div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>01 &nbsp;In a saturated AgCl solution with solid present…</h4>
+  <div class="mc">
+   <button data-w="Dissolving has not stopped: traceable ions still enter the water at a rate above 0. Rule: equilibrium is dynamic.">nothing dissolves any more</button>
+   <button data-r="Ions leave and rejoin the crystal at the same rate, so concentrations stay constant.">dissolving and crystallizing go at equal rates</button>
+   <button data-w="Mixed up equal rates with equal amounts. There is about 0.000013 M Ag⁺ but maybe grams of solid. Rule: rates are equal, not amounts.">solid and dissolved amounts are equal</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>02 &nbsp;Find both ion concentrations in 0.15 M Na₃PO₄.</h4>
+  <div class="part"><button class="reveal" data-a="Na₃PO₄ → 3Na⁺ + PO₄³⁻, so [Na⁺] = 0.45 M and [PO₄³⁻] = 0.15 M.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>03 &nbsp;Which has low solubility?</h4>
+  <div class="mc">
+   <button data-w="Na⁺ compounds are always soluble, far above 0.1 mol/L. Rule: Group 1 ions make soluble salts.">Na₂CO₃</button>
+   <button data-r="Carbonates are low except with Group 1, NH₄⁺ and H⁺. Ca²⁺ is none of these.">CaCO₃</button>
+   <button data-w="All nitrates are soluble: more than 0.1 mol/L dissolves. Rule: NO₃⁻ salts are always soluble.">Pb(NO₃)₂</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>04 &nbsp;K<sub>sp</sub> of Ag₂CrO₄ is…</h4>
+  <div class="mc">
+   <button data-w="Dropped the power. With [Ag⁺] = 2 and [CrO₄²⁻] = 1 this gives 2, but it should give 4. Rule: coefficients become powers.">[Ag⁺][CrO₄²⁻]</button>
+   <button data-w="Put the solid on the bottom. A pure solid has a constant concentration and is left out. Rule: K<sub>sp</sub> has no denominator.">[Ag⁺]²[CrO₄²⁻] ÷ [Ag₂CrO₄]</button>
+   <button data-r="Ag₂CrO₄(s) ⇌ 2Ag⁺ + CrO₄²⁻, so Ag⁺ is squared.">[Ag⁺]²[CrO₄²⁻]</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>05 &nbsp;Net ionic equation for BaCl₂(aq) + Na₂SO₄(aq).</h4>
+  <div class="part"><button class="reveal" data-a="Ba²⁺(aq) + SO₄²⁻(aq) → BaSO₄(s). Na⁺ and Cl⁻ are spectators.">Show solution</button></div></div>
+</section>
+
+<!-- 25 -->
+<section class="pg review" data-t="Review: Standard 06–09">
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>06 &nbsp;Find the solubility of BaSO₄ in mol/L and g/L (233.4 g/mol).</h4>
+  <div class="part"><button class="reveal" data-a="s = √(1.1 × 10⁻¹⁰) = 1.0 × 10⁻⁵ M. Then 1.05 × 10⁻⁵ × 233.4 = 2.4 × 10⁻³ g/L.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>07 &nbsp;CaF₂ has solubility 2.1 × 10⁻⁴ M. K<sub>sp</sub> = ?</h4>
+  <div class="mc">
+   <button data-w="Treated it like type AB: s² = 4.4 × 10⁻⁸. CaF₂ gives two F⁻, so [F⁻] = 4.2 × 10⁻⁴. Rule: AB₂ gives 4s³.">4.4 × 10⁻⁸</button>
+   <button data-r="[Ca²⁺] = 2.1 × 10⁻⁴, [F⁻] = 4.2 × 10⁻⁴. Product with F⁻ squared: 3.7 × 10⁻¹¹.">3.7 × 10⁻¹¹</button>
+   <button data-w="Forgot to double F⁻: s³ = 9.3 × 10⁻¹². Each CaF₂ gives 2 F⁻, so [F⁻] = 4.2 × 10⁻⁴. Rule: double first, then square.">9.3 × 10⁻¹²</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>08 &nbsp;Solubility of PbCl₂ in 0.10 M NaCl?</h4>
+  <div class="mc">
+   <button data-w="Forgot to square Cl⁻: 1.2 × 10⁻⁵ ÷ 0.10 = 1.2 × 10⁻⁴. [Cl⁻]² = 0.010. Rule: the common ion keeps its power.">1.2 × 10⁻⁴ M</button>
+   <button data-w="Used the pure water value: ∛(3.0 × 10⁻⁶) = 0.014. But 0.10 M Cl⁻ is already there. Rule: a common ion lowers solubility.">1.4 × 10⁻² M</button>
+   <button data-r="s × 0.10² = 1.2 × 10⁻⁵, so s = 1.2 × 10⁻³ M. (2s = 0.0024 is small next to 0.10.)">1.2 × 10⁻³ M</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>09 &nbsp;50 mL of 0.020 M CaCl₂ is mixed with 50 mL of 0.020 M Na₂SO₄. Precipitate?</h4>
+  <div class="part"><button class="reveal" data-a="Each halves to 0.010 M. Q = 1.0 × 10⁻⁴, above 7.1 × 10⁻⁵, so yes: a little CaSO₄.">Show solution</button></div></div>
+</section>
+
+<!-- 26 -->
+<section class="pg review boss" data-t="Boss battle and chapter clear">
+ <div class="strip"><div class="n">☠</div><div><small>Challenge 10–13</small><h1>Boss battle!</h1></div></div>
+ <div class="cm">
+  <svg class="fig" viewBox="0 0 360 140" id="chem6boss"></svg>
+  <div class="say d" data-mood="point"><div>Meet the Scale Golem, made of pure precipitate. Dissolve it with good answers.</div></div>
+  <div class="hp" data-hits="4">BOSS HP <i></i></div>
+ </div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>10 &nbsp;Which has the highest molar solubility in water?</h4>
+  <div class="mc">
+   <button data-r="Ag₂CrO₄: 4s³ = 1.1 × 10⁻¹², s = 6.5 × 10⁻⁵ M, more than the other two.">Ag₂CrO₄ (K = 1.1 × 10⁻¹²)</button>
+   <button data-w="Picked the biggest K. s = √(1.8 × 10⁻¹⁰) = 1.3 × 10⁻⁵ M, less than 6.5 × 10⁻⁵. Rule: compare s when the types differ.">AgCl (K = 1.8 × 10⁻¹⁰)</button>
+   <button data-w="s = √(1.1 × 10⁻¹⁰) = 1.0 × 10⁻⁵ M, the smallest of the three. Rule: find s for each before ranking.">BaSO₄ (K = 1.1 × 10⁻¹⁰)</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>11 &nbsp;0.010 M Ba²⁺ and 0.010 M Ca²⁺. SO₄²⁻ is added slowly. Which drops first, and how much of it is left when the second starts?</h4>
+  <div class="part"><button class="reveal" data-a="BaSO₄ needs 1.1 × 10⁻⁸ M SO₄²⁻; CaSO₄ needs 7.1 × 10⁻³ M. So Ba²⁺ first. At 7.1 × 10⁻³ M: [Ba²⁺] = 1.1 × 10⁻¹⁰ ÷ 7.1 × 10⁻³ = 1.5 × 10⁻⁸ M.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>12 &nbsp;Nitric acid is added to a saturated CaCO₃ solution with solid present.</h4>
+  <div class="mc">
+   <button data-w="NO₃⁻ is not an ion of CaCO₃, so it is no common ion. H⁺ takes CO₃²⁻ away, say from 7 × 10⁻⁵ M to almost 0. Rule: removing an ion dissolves more.">less CaCO₃ stays dissolved</button>
+   <button data-r="H⁺ turns CO₃²⁻ into HCO₃⁻ and CO₂, so Q drops below K<sub>sp</sub> and more solid dissolves.">more CaCO₃ dissolves</button>
+   <button data-w="H⁺ reacts with CO₃²⁻, so Q falls below 5.0 × 10⁻⁹. Rule: check what the added thing reacts with.">nothing changes</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>13 &nbsp;A solution holds Pb²⁺, Sr²⁺ and K⁺ nitrates. Design steps to get Pb²⁺ and Sr²⁺ out separately.</h4>
+  <div class="part"><button class="reveal" data-a="1: add NaI. PbI₂ (yellow) drops; SrI₂ is soluble. Filter. 2: add Na₂SO₄ (or Na₂CO₃). SrSO₄ drops. Filter. K⁺ stays in the water.">Show solution</button></div></div>
+ <div class="cm clear">
+  <span class="sfx">CHAPTER CLEAR!</span>
+  <svg viewBox="0 0 80 80" data-who="j" data-mood="cheer" style="width:90px;height:90px;display:block;margin:6px auto"></svg>
+  <p style="font-weight:800">Stars collected: <span class="startotal">0</span></p>
+  <p style="font-size:14px">Next: <a href="chem7.html"><b>Acids and bases</b></a>, where water itself makes ions.</p>
+ </div>
+</section>
+</div>
+
+<nav id="bar"><button id="prev">‹</button><button id="cbtn">Contents</button><span id="pno"></span><button class="nx" id="next">Next ›</button></nav>
+<div id="toc"><div><h3>Contents</h3><div id="tocl"></div></div></div>
+<script src="book.js"></script>
+<script src="toon.js"></script>
+<script>
+/* chapter 6 pictures and the precipitate mixer */
+const chem6_T='#16a39a',chem6_C='#ef5f6b',chem6_B='#2f7de1',chem6_V='#7a5cd6',chem6_N='#a4501c',chem6_Y='#ffc93c';
+const chem6_r=(x,y,w,h,f='#fff',r=8)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${f}" stroke="${INK}" stroke-width="2"/>`;
+const chem6_dot=(x,y,r,c)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" stroke="${INK}" stroke-width="1"/>`;
+const chem6_t=(x,y,t,s=12,c=INK,w=800)=>label(x,y,t,{s,c,w});
+/* an open beaker with water from height wy */
+const chem6_beaker=(x,y,w,h,wy,f='#d8ecfb')=>`<rect x="${x+2}" y="${wy}" width="${w-4}" height="${y+h-wy}" rx="8" fill="${f}"/>`+stroke(`M${x} ${y}V${y+h-10}q0 10 10 10H${x+w-10}q10 0 10-10V${y}`,INK,2.5);
+const chem6_pile=(cx,by,w,h,f='#fff')=>`<path d="M${cx-w/2} ${by}q${w/2} ${-2*h} ${w} 0z" fill="${f}" stroke="${INK}" stroke-width="2"/>`;
+const chem6_ion=(x,y,t,c)=>chem6_dot(x,y,12,c)+chem6_t(x,y+4,t,10,'#fff');
+
+{let s=chem6_beaker(118,20,124,130,44)+chem6_pile(180,146,100,22);
+ [[140,70],[196,62],[170,92],[222,86],[146,104],[206,112]].forEach(([x,y],i)=>s+=chem6_ion(x,y,i%2?'Cl⁻':'Ag⁺',i%2?chem6_T:chem6_V));
+ s+=toonAt('j','wow',12,62,1.05)+toonAt('d','point',260,62,1.05);S('chem6cover',s)}
+
+{let s=bg(170)+chem6_beaker(120,26,120,128,52)+chem6_pile(180,150,104,26);
+ for(let i=0;i<16;i++)s+=chem6_dot(134+(i*37)%92,62+(i*23)%54,4,i%2?chem6_T:chem6_V);
+ s+=stroke('M206 14L188 108',chem6_N,5)+`<ellipse cx="187" cy="112" rx="8" ry="12" fill="${chem6_N}"/>`+toonAt('j','sad',14,66,1.05)+toonAt('d','point',262,66,1.05)+chem6_t(180,166,'salt left over',11);S('chem6jar',s)}
+
+{let s=bg(210)+chem6_beaker(60,14,240,180,30);
+ for(let r=0;r<2;r++)for(let i=0;i<8;i++)s+=chem6_dot(110+i*20,162+r*18,9,(i+r)%2?chem6_T:chem6_V);
+ [[96,60],[252,52],[180,44]].forEach(([x,y])=>s+=chem6_ion(x,y,'Ag⁺',chem6_V));[[134,86],[226,92],[280,116]].forEach(([x,y])=>s+=chem6_ion(x,y,'Cl⁻',chem6_T));
+ s+=arrow(140,150,140,112,chem6_C,3)+arrow(214,112,214,150,chem6_B,3)+chem6_t(104,130,'dissolving',12,'#c0303c')+chem6_t(262,142,'crystallizing',12,'#1f5fb0')+chem6_t(180,207,'AgCl(s) crystal',11);S('chem6beaker',s)}
+
+{let s=bg(180)+chem6_beaker(14,50,80,90,74)+chem6_beaker(122,50,80,90,74)+chem6_beaker(262,40,84,100,62);
+ s+=chem6_t(54,30,'Pb(NO₃)₂',13)+chem6_t(162,30,'KI',13)+chem6_t(108,100,'+',22)+arrow(212,100,252,100,INK,3);
+ [[34,96],[62,112],[76,88]].forEach(([x,y])=>s+=chem6_dot(x,y,6,chem6_V));[[140,96],[170,114],[184,90]].forEach(([x,y])=>s+=chem6_dot(x,y,6,chem6_T));
+ s+=chem6_pile(304,137,76,22,chem6_Y);for(let i=0;i<14;i++)s+=chem6_dot(274+(i*19)%60,70+(i*13)%40,3,chem6_Y);
+ s+=chem6_t(54,162,'clear',11)+chem6_t(162,162,'clear',11)+chem6_t(304,162,'yellow PbI₂(s)',12,chem6_N);S('chem6yellow',s)}
+
+{let s=bg(170,'#2b3347')+chem6_r(212,14,120,142,'#111827',10);
+ s+=`<path d="M258 26q-6 30 14 36q40 8 30 44q-10 34-46 30q-30-6-20-30q10-8 20 4q18 14 24-4q4-14-20-18q-26-6-18-62z" fill="#f4f6f9"/>`+chem6_t(272,152,'X-ray: stomach',11,'#cfd6e2');
+ s+=toonAt('j','wow',8,70,1.1)+toonAt('d','point',118,78,1)+`<path d="M92 56h30l-4 40h-22z" fill="#fff" stroke="${INK}" stroke-width="2"/>`+chem6_t(107,44,'BaSO₄ drink',12,'#fff');S('chem6xray',s)}
+
+{const p=plot('chem6curve',()=>0,-.8,6.4,-.9,6.6);const k=1.8;let d='';for(let i=0;i<=100;i++){const x=.3+5.7*i/100;d+=(i?'L':'M')+p.X(x).toFixed(1)+' '+p.Y(k/x).toFixed(1)}
+ S('chem6curve',bg(230)+stroke(`M${p.X(0)} 10V${p.Y(0)}H344`,'#9aa3b2',1.5)+plotTicks(p,230,[[1,'1'],[2,'2'],[3,'3'],[4,'4'],[5,'5'],[6,'6']],[[1,'1'],[2,'2'],[3,'3'],[4,'4'],[5,'5'],[6,'6']])+stroke(d,chem6_B,3)+
+ plotDot(p,1.34,1.34)+label(p.X(1.34)+8,p.Y(1.34)-8,'pure water (1.3, 1.3)',{a:'start',s:11,halo:true})+plotDot(p,.6,3,chem6_V)+label(p.X(.6)+9,p.Y(3),'(0.6, 3.0)',{a:'start',s:11})+plotDot(p,3,.6,chem6_T)+label(p.X(3),p.Y(.6)-11,'(3.0, 0.6)',{s:11})+
+ label(p.X(3.9),p.Y(3.8),'above: precipitates',{s:11,c:'#c0303c'})+label(p.X(3.9),p.Y(2.4),'below: more dissolves',{s:11,c:'#0e7c75'})+label(p.X(0)+6,14,'[Cl⁻]',{a:'start',s:11})+label(344,p.Y(0)-8,'[Ag⁺]',{a:'end',s:11}))}
+
+{let s=bg(200);[[10,'AgCl',[['Ag⁺',chem6_V],['Cl⁻',chem6_T]],'s, s'],[127,'CaF₂',[['Ca²⁺',chem6_N],['F⁻',chem6_B],['F⁻',chem6_B]],'s, 2s'],[244,'Ag₂CrO₄',[['Ag⁺',chem6_V],['Ag⁺',chem6_V],['Cr',chem6_C]],'2s, s']].forEach(([x,n,ions,t])=>{
+  s+=chem6_r(x,14,106,30,'#fff')+chem6_t(x+53,34,n,14)+arrow(x+53,48,x+53,68,INK,3)+chem6_r(x,72,106,82,'#d8ecfb',14);
+  ions.forEach(([a,c],i)=>{const X=x+(ions.length===2?34+i*38:[28,78,53][i]),Y=ions.length===2?112:[96,96,130][i];s+=chem6_dot(X,Y,16,c)+chem6_t(X,Y+4,a,11,'#fff')});s+=chem6_t(x+53,174,t,15)});
+ s+=chem6_t(297,192,'Cr = CrO₄²⁻',11);S('chem6types',s)}
+
+{let s=bg(200);[[20,'pure water','1.3 × 10⁻⁵ M',96],[196,'0.10 M NaCl','1.8 × 10⁻⁹ M',2]].forEach(([x,n,v,h],i)=>{s+=chem6_beaker(x,30,144,120,48,'#d8ecfb')+chem6_pile(x+72,147,90,14);
+  for(let j=0;j<(i?0:8);j++)s+=chem6_dot(x+20+(j*41)%106,62+(j*23)%52,5,j%2?chem6_T:chem6_V);
+  if(i)for(let j=0;j<14;j++)s+=chem6_dot(x+16+(j*41)%114,58+(j*29)%66,5,chem6_T);
+  if(i)s+=chem6_dot(x+72,84,5,chem6_V);
+  s+=chem6_t(x+72,20,n,13)+chem6_t(x+72,170,'AgCl dissolved:',11)+chem6_t(x+72,188,v,14,chem6_V)});S('chem6common',s)}
+
+{let s=bg(160);const Y=v=>126-v*1.5;s+=stroke('M46 16V126H340','#5b6576',1.5);
+ [0,20,40,60].forEach(v=>s+=stroke(`M42 ${Y(v)}H46`,'#5b6576',1.5)+label(38,Y(v)+4,v,{a:'end',s:11}));
+ [[104,13,'AgCl',chem6_T],[232,65,'Ag₂CrO₄',chem6_C]].forEach(([x,v,n,c])=>s+=chem6_r(x,Y(v),60,v*1.5,c,3)+chem6_t(x+30,Y(v)-6,v,13)+chem6_t(x+30,143,n,13));
+ s+=label(8,12,'s (10⁻⁶ M)',{a:'start',s:11});S('chem6rank',s)}
+
+{let s=bg(180);s+=`<path d="M120 20q-80 10-70 74q8 62 66 56q40-8 30-40q-18-16 0-32q14-48-26-58z" fill="#d9786f" stroke="${INK}" stroke-width="2.5"/>`;
+ s+=`<path d="M104 92l12-12 14 4 2 16-12 10-14-6z" fill="#e8d3a2" stroke="${INK}" stroke-width="2"/>`+arrow(186,74,138,92,INK,2)+chem6_t(218,62,'stone: CaC₂O₄',13);
+ s+=toonAt('j','sad',196,92,.95)+toonAt('d','point',276,92,.95)+chem6_t(94,170,'kidney',12);S('chem6kidney',s)}
+
+{let s=bg(156);s+=chem6_r(16,62,164,20,'#bfeee6',9)+chem6_r(180,62,164,20,'#ffd0d4',9)+stroke('M180 46V96',INK,4)+chem6_t(180,36,'Q = K<tspan font-size="9" dy="3">sp</tspan>',14)+chem6_t(180,114,'saturated',12);
+ s+=chem6_t(92,50,'Q < K<tspan font-size="9" dy="3">sp</tspan>'.replace('<','&lt;'),13,'#0e7c75')+chem6_t(92,114,'all dissolved',11)+chem6_t(268,50,'Q > K<tspan font-size="9" dy="3">sp</tspan>',13,'#c0303c')+chem6_t(268,114,'precipitate',11)+arrow(150,130,30,130,chem6_T)+arrow(210,130,330,130,chem6_C)+chem6_t(180,148,'more ions →',11);S('chem6line',s)}
+
+{let s=bg(160)+chem6_beaker(14,40,76,90,70)+chem6_beaker(122,40,76,90,70)+chem6_beaker(252,30,94,100,44)+chem6_t(106,92,'+',22)+arrow(206,90,244,90,INK,3);
+ s+=chem6_t(52,26,'50 mL',13)+chem6_t(160,26,'50 mL',13)+chem6_t(299,20,'100 mL',13);
+ [[30,88],[58,108],[72,84],[44,120]].forEach(([x,y])=>s+=chem6_dot(x,y,6,chem6_V));[[138,88],[166,108],[180,84],[152,120]].forEach(([x,y])=>s+=chem6_dot(x,y,6,chem6_T));
+ [[268,62],[296,112],[332,70],[310,92]].forEach(([x,y])=>s+=chem6_dot(x,y,6,chem6_V));[[276,100],[316,56],[328,116],[286,82]].forEach(([x,y])=>s+=chem6_dot(x,y,6,chem6_T));
+ s+=chem6_t(52,150,'2.0 × 10⁻³ M',11)+chem6_t(160,150,'2.0 × 10⁻³ M',11)+chem6_t(299,150,'each 1.0 × 10⁻³ M',11);S('chem6mix',s)}
+
+{let s=bg(190);const X=e=>30+(e+9)/9*300;s+=stroke('M20 130H340','#5b6576',2);
+ for(let e=-9;e<=0;e+=1)s+=stroke(`M${X(e)} 126v9`,'#5b6576',1.5)+(e%3?'':chem6_t(X(e),150,e?'10'+{'-9':'⁻⁹','-6':'⁻⁶','-3':'⁻³'}[e]:'1',12));
+ [[Math.log10(1.8e-8),'AgCl','1.8 × 10⁻⁸ M',chem6_T],[Math.log10(.035),'PbCl₂','0.035 M',chem6_C]].forEach(([e,n,v,c])=>s+=stroke(`M${X(e)} 130V74`,c,3)+chem6_dot(X(e),130,6,c)+chem6_t(X(e),48,n,14,c)+chem6_t(X(e),66,v,12));
+ s+=arrow(60,172,300,172,INK,2.5)+chem6_t(180,186,'[Cl⁻] rising (M)',11)+chem6_t(180,20,'first reached: AgCl',13);S('chem6first',s)}
+
+{let s=bg(330);const box=(x,y,w,a,b,f)=>chem6_r(x,y,w,44,f)+chem6_t(x+w/2,y+19,a,13)+chem6_t(x+w/2,y+36,b,11,INK,600);
+ s+=box(10,8,200,'Ag⁺  Ba²⁺  Mg²⁺','one clear solution','#d8ecfb');
+ [[52,'add NaCl','AgCl(s)','white'],[134,'add Na₂SO₄','BaSO₄(s)','white'],[216,'add NaOH','Mg(OH)₂(s)','white']].forEach(([y,a,p,c],i)=>{
+  s+=arrow(90,y+2,90,y+36,INK,3)+chem6_t(100,y+22,a,12,chem6_B).replace('text-anchor="middle"','text-anchor="start"')+arrow(170,y+60,210,y+60,chem6_C,2.5)+box(212,y+38,138,p,'filter it out','#fff6d9');
+  s+=box(10,y+38,160,['Ba²⁺  Mg²⁺','Mg²⁺','Na⁺ and others'][i],'still dissolved','#d8ecfb')});
+ s+=chem6_t(180,318,'each reagent traps only one of the ions left',11);S('chem6flow',s)}
+
+{let s=bg(200,'#dff0fb')+`<path d="M0 200V60L60 30l70 60 40 40v70z" fill="#8d97a8" stroke="${INK}" stroke-width="2"/><path d="M262 140q30-8 98 0v60h-98z" fill="#4f95d6"/>`;
+ s+=`<path d="M62 112a18 20 0 0 1 36 0v18H62z" fill="#2b2b38"/>`+chem6_t(80,150,'old tunnel',11,'#fff');
+ s+=arrow(100,122,136,122,chem6_N,4)+label(104,88,'acid + metals',{s:12,c:chem6_N,halo:true});
+ s+=chem6_r(140,96,82,70,'#fff',8)+chem6_pile(181,162,62,14,'#8fd3c5')+chem6_t(181,114,'add lime',12)+chem6_t(181,130,'sludge settles',11)+arrow(181,66,181,92,INK,3)+chem6_t(181,58,'OH⁻',14);
+ s+=arrow(224,120,278,146,chem6_B,4)+chem6_t(270,108,'clean water',12)+chem6_t(316,186,'Howe Sound',12,'#fff')+`<path d="M292 162q14-12 30 0q-16 12-30 0zM322 162l10-8v16z" fill="#f4a3a8" stroke="${INK}" stroke-width="1.2"/>`;S('chem6mine',s)}
+
+{let s=bg(140,'#2b1d38')+toonAt('d','point',20,56)+toonAt('j','wow',266,60,1);
+ s+=`<path d="M138 132l-10-40 16-10-4-30 28-16 30 8 26 14-6 26 16 14-14 34z" fill="#cfd6e2" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"/>`+chem6_dot(164,70,9,'#fff')+chem6_dot(198,70,9,'#fff')+chem6_dot(166,72,4,INK)+chem6_dot(196,72,4,INK)+stroke('M160 100q20-10 42 0',INK,3)+chem6_t(180,26,'THE SCALE GOLEM',15,'#ffe48a');S('chem6boss',s)}
+
+/* ---- tech tool: solid + m cation and n anion; x = moles of solid per litre that drop out (bisection) ---- */
+{const $=id=>document.getElementById(id);
+ const SALTS=[{f:'AgCl',c:'Ag⁺',a:'Cl⁻',K:1.8e-10,m:1,n:1,col:'#fff'},{f:'PbCl₂',c:'Pb²⁺',a:'Cl⁻',K:1.2e-5,m:1,n:2,col:'#fff'},{f:'CaC₂O₄',c:'Ca²⁺',a:'C₂O₄²⁻',K:2.3e-9,m:1,n:1,col:'#e8d3a2'}];
+ let i=0;
+ const sup=n=>String(n).replace(/./g,d=>({'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'})[d]);
+ const sci=v=>{let e=Math.floor(Math.log10(v)),m=(v/10**e).toFixed(1);if(m==='10.0'){m='1.0';e++}return m+' × 10'+sup(e)};
+ const calc=()=>{const t=SALTS[i],c=10**+$('chem6a').value,a=10**+$('chem6b').value,Q=c**t.m*a**t.n;let x=0;
+  if(Q>t.K){let lo=0,hi=Math.min(c/t.m,a/t.n);for(let k=0;k<200;k++){const mid=(lo+hi)/2;if((c-t.m*mid)**t.m*(a-t.n*mid)**t.n>t.K)lo=mid;else hi=mid}x=lo}
+  const left=c-t.m*x,gone=x*t.m/c,same=Math.abs(Math.log10(Q/t.K))<.03;
+  $('chem6an').textContent=$('chem6ln').textContent=t.c;$('chem6bn').textContent=t.a;
+  $('chem6av').textContent=sci(c)+' M';$('chem6bv').textContent=sci(a)+' M';$('chem6q').textContent=sci(Q);$('chem6k').textContent=sci(t.K);
+  $('chem6v').textContent=same?'just saturated':Q>t.K?'precipitate!':'no solid';$('chem6l').textContent=sci(left)+' M';
+  [0,1,2].forEach(j=>$('chem6s'+j).style.outline=j===i?'3px solid #16a39a':'');
+  /* picture: beaker and a powers-of-ten line for Q */
+  const X=e=>26+(e+22)/20*308,q=Math.log10(Q);
+  let s=bg(250)+chem6_beaker(110,12,140,130,30);
+  const nc=Math.round(3+(Math.log10(left)+9)*1.6),na=Math.round(3+(Math.log10(a-t.n*x||1e-12)+9)*1.6);
+  for(let k=0;k<Math.max(1,Math.min(14,nc));k++)s+=chem6_dot((122+(k*.618+.1)%1*116).toFixed(1),(40+(k*.414+.2)%1*66).toFixed(1),5,chem6_V);
+  for(let k=0;k<Math.max(1,Math.min(14,na));k++)s+=chem6_dot((122+(k*.618+.55)%1*116).toFixed(1),(40+(k*.414+.7)%1*66).toFixed(1),5,chem6_T);
+  if(x>0)s+=chem6_pile(180,139,116,6+26*Math.min(1,gone),t.col)+chem6_t(306,128,t.f+'(s)',13);
+  s+=chem6_t(52,50,'● '+t.c,13,chem6_V)+chem6_t(52,72,'● '+t.a,13,chem6_T)+chem6_t(52,120,(Math.min(99.9,gone*100)).toFixed(gone>.99?1:0)+'%',18)+chem6_t(52,136,t.c+' removed',11);
+  s+=chem6_r(X(-22),188,X(Math.log10(t.K))-X(-22),14,'#bfeee6',3)+chem6_r(X(Math.log10(t.K)),188,X(-2)-X(Math.log10(t.K)),14,'#ffd0d4',3);
+  [-20,-15,-10,-5].forEach(e=>s+=stroke(`M${X(e)} 202v6`,'#5b6576',1.5)+chem6_t(X(e),222,'10'+sup(e),11));
+  s+=stroke(`M${X(Math.log10(t.K))} 178V206`,INK,3)+chem6_t(X(Math.log10(t.K)),172,'K<tspan font-size="9" dy="3">sp</tspan>',12)+`<path d="M${X(q)} 188l-7-14h14z" fill="${chem6_Y}" stroke="${INK}" stroke-width="1.5"/>`+chem6_t(180,242,'yellow arrow = Q (powers of ten)',11,INK,600);
+  S('chem6tool',s)};
+ [0,1,2].forEach(j=>$('chem6s'+j).onclick=()=>{i=j;calc()});
+ $('chem6a').oninput=$('chem6b').oninput=calc;calc()}
+</script>
+</body>
+</html>

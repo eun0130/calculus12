@@ -205,6 +205,6 @@ const SUBJ=[
   ms:['Milestone 3: your Grade 12 science chosen',['Know what each subject leads to','Start its Foundations stage']]}]}
 ];
 /* chapter files that exist: ../book/<id>.html */
-const OPEN=['physf5','phys7','chem4','anat7','geol9','sci8','physf1','physf7','physf2','physf3','physf4','physf6','physf8','phys1','phys2','phys3','phys5','phys6','phys8','phys9','phys10','phys11','phys12','phys4','phys13','physu1','physu2','physu3','physu4','physu5','physu6','physu7','physu8','physu9','physu10','physu11','physu12','physu13','physu16','physu17','chemf1','chemf2','chemf3','chemf4','chemf5','chemf6','physu14','physu15','chemf7','chemf8','chem3','chem5'];
+const OPEN=['physf5','phys7','chem4','anat7','geol9','sci8','physf1','physf7','physf2','physf3','physf4','physf6','physf8','phys1','phys2','phys3','phys5','phys6','phys8','phys9','phys10','phys11','phys12','phys4','phys13','physu1','physu2','physu3','physu4','physu5','physu6','physu7','physu8','physu9','physu10','physu11','physu12','physu13','physu16','physu17','chemf1','chemf2','chemf3','chemf4','chemf5','chemf6','physu14','physu15','chemf7','chemf8','chem3','chem5','chem6','chem7'];
 /* a subject's stages with each chapter's file id and label (the id rule above) */
 const chapters=s=>{let u=0;return s.st.map(t=>({...t,list:t.ch.map((c,i)=>{const p=t.k==='g'?'':t.k[0],n=p==='u'?++u:i+1;return {c,id:s.id+p+n,label:p.toUpperCase()+n}})}))};
