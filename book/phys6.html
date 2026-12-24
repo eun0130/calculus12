@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Physics 12 · Chapter 6: Equilibrium and torque</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=STIX+Two+Text:ital,wght@0,500;1,500&family=Bangers&display=swap">
+<link rel="stylesheet" href="book.css">
+<style>
+/* this chapter only (shared look: book.css) */
+.say>div{min-width:0}
+.ex h4 span:not(:first-child){color:inherit;margin-right:0;font-weight:inherit}
+.p{font-size:15px}
+.mapc em{margin-left:auto;color:var(--dim);font-style:normal;white-space:nowrap}
+</style>
+</head>
+<body>
+<div id="book">
+
+<!-- 1 -->
+<section class="pg" data-t="Cover">
+<div class="cm cover"><span class="six">6</span><span class="ep">PHYSICS 12 · CHAPTER 6</span><h1>Equilibrium<br>and torque</h1>
+<p style="color:#1d2433;font-weight:700">How to hold still on purpose</p><svg class="fig" viewBox="0 0 360 200" id="phys6_cover"></svg></div>
+<div class="quote">A crane holds a huge load far out on its arm. Why doesn't it tip over?<small>Keep reading. Torque has the answer.</small></div>
+<div class="cast"><div><svg viewBox="0 0 80 80" data-who="j" data-mood="happy"></svg><span><b>Jun</b><br>Grade 12. Has fallen off a seesaw twice.</span></div>
+<div><svg viewBox="0 0 80 80" data-who="d" data-mood="point"></svg><span><b>Professor Delta</b><br>A cat shaped like Δ. Very balanced.</span></div></div>
+<div class="mapc">
+<div><b>✓</b>Get ready<em>p. <span data-pg="ready"></span></em></div>
+<div><b>01</b>Forces that add to zero<em>p. <span data-pg="01"></span></em></div>
+<div><b>02</b>Torque: a turning push<em>p. <span data-pg="02"></span></em></div>
+<div><b>03</b>Centre of gravity<em>p. <span data-pg="03"></span></em></div>
+<div><b>04</b>Ladders, beams, First Peoples tools<em>p. <span data-pg="04"></span></em></div>
+<div><b>⚙</b>Plank simulator<em>p. <span data-pg="tool"></span></em></div>
+<div><b>✔</b>Review and boss battle<em>p. <span data-pg="review"></span></em></div></div>
+<div class="hint">Swipe left or tap Next to turn the page →</div>
+</section>
+
+<!-- 2 -->
+<section class="pg" data-t="Get ready">
+<div class="cm"><span class="nar">Monday, a building site in Surrey</span><div class="say j" data-mood="happy"><div><b class="who">JUN</b>Easy chapter. Things that don't move. I am great at not moving.</div></div><div class="say d" data-mood="point"><div><b class="who">PROF. DELTA</b>Good. Now explain why they don't move. Six quick checks first.</div></div></div>
+<div class="ready"><div class="from"><a href="physf5.html">Foundations · Forces and Newton's laws</a></div><h4>1 &nbsp;Find the weight of a 5.0 kg bag (<m>g = 9.8</m> m/s²).</h4><div class="part"><button class="reveal" data-a="#mg = 5.0 × 9.8 = 49# N, pointing down.">Show answer</button></div></div>
+<div class="ready"><div class="from"><a href="physf5.html">Foundations · Forces and Newton's laws</a></div><h4>2 &nbsp;A box sits still. What is the net force on it?</h4><div class="part"><button class="reveal" data-a="Zero. It has no acceleration, so by Newton's second law the forces add to zero.">Show answer</button></div></div>
+<div class="ready"><div class="from"><a href="physf2.html">Foundations · Vectors</a></div><h4>3 &nbsp;Split 10 N at 30° above horizontal into components.</h4><div class="part"><button class="reveal" data-a="Across: #10 cos 30° = 8.7# N. Up: #10 sin 30° = 5.0# N.">Show answer</button></div></div>
+<div class="ready"><div class="from"><a href="physf2.html">Foundations · Vectors</a></div><h4>4 &nbsp;Add 3.0 N east and 4.0 N north.</h4><div class="part"><button class="reveal" data-a="Size #\sqrt{3^2 + 4^2} = 5.0# N, at 53° north of east.">Show answer</button></div></div>
+<div class="ready"><div class="from"><a href="physf5.html">Foundations · Forces and Newton's laws</a></div><h4>5 &nbsp;A 2.0 kg book rests on a level table. What is the normal force?</h4><div class="part"><button class="reveal" data-a="#2.0 × 9.8 = 19.6# N, about 20 N, upward.">Show answer</button></div></div>
+<div class="ready"><div class="from"><a href="physf5.html">Foundations · Forces and Newton's laws</a></div><h4>6 &nbsp;<m>μ_s = 0.50</m> and the normal force is 40 N. What is the largest static friction?</h4><div class="part"><button class="reveal" data-a="#μ_s N = 0.50 × 40 = 20# N. It can be any value from 0 up to 20 N.">Show answer</button></div></div>
+</section>
+
+<!-- 3 -->
+<section class="pg" data-t="01 Forces that add to zero" data-ep="01">
+<div class="strip"><div class="n">01</div><div><small>Episode 1 <span class="stars" data-ep="01"></span></small><h1>Forces that add to zero</h1></div></div>
+<div class="goal"><b>Learning<br>goal</b><div>Use <m>ΣF_x = 0</m> and <m>ΣF_y = 0</m> to find unknown forces on a still object.</div></div>
+<div class="cm"><span class="nar">Richmond Night Market</span><div class="say j" data-mood="confused"><div><b class="who">JUN</b>That lantern hangs from two strings. Each string holds half of it, right?</div></div><div class="say d" data-mood="think"><div><b class="who">PROF. DELTA</b>Sometimes. Flatten those strings and each one may pull harder than the whole weight.</div></div><div class="say j" data-mood="wow"><div><b class="who">JUN</b>More than the whole thing?!</div></div></div>
+<div class="think"><div class="tag">Think first</div><svg class="fig" viewBox="0 0 360 170" id="phys6_think1"></svg><div class="q"><b>1</b><div>Same lantern, two ways. Which strings are under more tension? <button class="reveal" data-a="The flat ones (right). Only the upward part of each pull holds the lantern, and a flat string has a small upward part.">Answer</button></div></div></div>
+<div class="box"><h4>Law: first condition for equilibrium</h4><div><p class="p">An object in <b>static equilibrium</b> is at rest and stays at rest. Its acceleration is zero, so the forces on it add to zero in every direction. <m>Σ</m> means "add them all".</p><span class="m eq">ΣF_x = 0 \t{ and } ΣF_y = 0</span><p style="font-size:13.5px;color:var(--dim)">Choose right and up as +. Left and down are −.</p></div></div>
+</section>
+
+<!-- 4 -->
+<section class="pg" data-t="01 How we know" data-ep="01">
+<h2 class="sec">Why it is true</h2><p class="p">Newton's second law says <m>ΣF = ma</m>. A still object has <m>a = 0</m>, so <m>ΣF = 0</m>. A force is a vector, so this is true for the across parts and the up parts separately.</p>
+<h2 class="sec">How we know: two spring scales</h2><p class="p">Hang a 2.00 kg mass (weight 19.6 N) from two strings. Each string ends on a spring scale, and both make the same angle <m>θ</m> with the horizontal.</p>
+<svg class="fig" viewBox="0 0 360 180" id="phys6_fbd1"></svg><div class="cap">Free-body diagram of the knot.</div>
+<p class="p">Across: the two sideways pulls cancel. Up: <m>2T sin θ = mg</m>, so</p><span class="m eq">T = \frac{mg}{2 sin θ}</span>
+<table class="tbl"><tr><th>angle θ</th><th>90°</th><th>60°</th><th>30°</th><th>10°</th></tr><tr><th>each scale reads</th><td>9.8 N</td><td>11.3 N</td><td>19.6 N</td><td>56.4 N</td></tr></table>
+<svg class="fig" viewBox="0 0 360 210" id="phys6_graphT"></svg><div class="cap">Tension grows fast as the strings go flat. Dots are the table values.</div>
+<div class="side tip"><b>Check</b><span>At 30° each string pulls 19.6 N, the full weight. Up parts: <m>2 × 19.6 × 0.50 = 19.6</m> N.</span></div>
+</section>
+
+<!-- 5 -->
+<section class="pg" data-t="01 Examples 1–3" data-ep="01">
+<div class="ex"><h4><span>Example 1</span>A 15 kg sign hangs on two vertical chains. The left chain pulls 90 N. Find the right chain's pull. <em class="on">on-ramp</em></h4><div class="sol"><b>Solution</b><div class="al"><span>weight</span><span>= 15 × 9.8 = 147 N</span><span><m>ΣF_y</m></span><span>= <m>90 + T − 147 = 0</m></span></div><span class="why">Both chains pull up, the weight pulls down.</span><div class="ans"><span><m>T = 57</m> N</span></div></div></div>
+<div class="ex"><h4><span>Example 2</span>A 12 kg traffic light hangs in the middle of two cables, each 15° above horizontal. Find the tension. <em class="">standard</em></h4><div class="sol"><b>Solution</b><svg class="fig" viewBox="0 0 360 140" id="phys6_light"></svg><div class="al"><span><m>mg</m></span><span>= 12 × 9.8 = 117.6 N</span><span><m>ΣF_y</m></span><span><m>2T sin 15° − 117.6 = 0</m></span><span><m>T</m></span><span><m>= \frac{117.6}{2(0.2588)} = 227</m> N</span></div><span class="why">Symmetry: both cables have the same tension, and the across parts cancel.</span><div class="ans"><span><m>T = 2.3 × 10^2</m> N in each</span></div></div></div>
+<div class="ex"><h4><span>Example 3</span>A 4.0 kg lantern hangs from a rope at 40° above horizontal and a horizontal rope. Find both tensions. <em class="tr">stretch</em></h4><div class="sol"><b>Solution</b><svg class="fig" viewBox="0 0 360 170" id="phys6_lantern"></svg><div class="al"><span><m>ΣF_y</m></span><span><m>T sin 40° = 4.0 × 9.8 = 39.2</m></span><span><m>T</m></span><span><m>= \frac{39.2}{0.6428} = 61</m> N</span><span><m>ΣF_x</m></span><span><m>H − T cos 40° = 0</m></span><span><m>H</m></span><span><m>= 61.0 × 0.766 = 47</m> N</span></div><span class="why">Only the slanted rope can hold the lantern up, so do the up direction first.</span><div class="ans"><span>slanted 61 N, horizontal 47 N</span></div></div></div>
+</section>
+
+<!-- 6 -->
+<section class="pg" data-t="01 Practice" data-ep="01">
+<div class="prob"><div class="goalmini">Forces that add to zero</div><h4><span class="lvl" style="background:var(--teal)">Basic</span>A 20 kg crate hangs level on two vertical ropes that share it equally. Tension in each?</h4><div class="part"><button class="reveal" data-a="#20 × 9.8 = 196# N, so each rope pulls 98 N.">Show answer</button></div></div>
+<div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>A 10 kg sign hangs on two ropes, each 30° above horizontal. Each tension is:</h4><div class="mc"><button data-w="You halved the weight and ignored the angle. Up parts: #2 × 49 × sin 30° = 49# N, not 98 N. Rule: only the up part of a slanted pull holds the weight.">49 N</button><button data-r="#2T sin 30° = 98#, so #T = 98# N.">98 N</button><button data-w="You used cos: #98/(2 cos 30°) = 57#. Up parts: #2 × 57 × sin 30° = 57# N, not 98 N. Rule: with the angle from the horizontal, the up part is #T sin θ#.">57 N</button></div></div>
+<div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>A 30 kg box rests on a floor. You pull sideways with 60 N and it does not move. Friction is:</h4><div class="part"><button class="reveal" data-a="60 N, opposite to your pull. The box is in equilibrium, so #ΣF_x = 0#. Friction is only as big as needed.">Show answer</button></div></div>
+<div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>A 5.0 kg lamp hangs on a cord. A 30 N horizontal pull holds it to one side. Find the cord's angle from vertical and its tension.</h4><div class="part"><button class="reveal" data-a="#T cos θ = 49# and #T sin θ = 30#. Then #tan θ = 30/49#, #θ = 31°#, and #T = \sqrt{49^2 + 30^2} = 57# N.">Show solution</button></div></div>
+<div class="cm"><div class="say j" data-mood="proud"><div><b class="who">JUN</b>Two ropes, so each holds half the weight. Always.</div></div><div class="say d" data-mood="facepalm"><div><b class="who">PROF. DELTA</b>They share the <b>up parts</b>, not the tension.</div></div></div>
+<div class="warn"><h4>Common mistake</h4><p class="p"><span class="bad">T = mg ÷ 2 for any two ropes</span><br>Right: <m>2T sin θ = mg</m> for two matching ropes at <m>θ</m> from horizontal. Only at 90° is <m>T = mg/2</m>.</p></div>
+<div class="further"><div class="tag">Think further</div><p class="p">Can you pull a clothesline with one sock on it perfectly straight? <button class="reveal" data-a="No. A flat line has no up part, so it cannot hold any weight. As #θ# goes to 0, #T = mg/(2 sin θ)# grows without limit. The line stretches or breaks first.">Answer</button></p></div>
+</section>
+
+<!-- 7 -->
+<section class="pg" data-t="02 Torque" data-ep="02">
+<div class="strip"><div class="n">02</div><div><small>Episode 2 <span class="stars" data-ep="02"></span></small><h1>Torque: a turning push</h1></div></div>
+<div class="goal"><b>Learning<br>goal</b><div>Calculate torque and use <m>Στ = 0</m> to balance things.</div></div>
+<div class="cm"><span class="nar">The school gym door</span><div class="say j shout" data-mood="sad"><div><b class="who">JUN</b>I'm pushing as hard as I can and this door hates me!</div></div><div class="say d" data-mood="laugh"><div><b class="who">PROF. DELTA</b>You are pushing beside the hinge. Move your hand to the far edge.</div></div><span class="sfx">SWING!</span></div>
+<div class="think"><div class="tag">Think first</div><svg class="fig" viewBox="0 0 360 180" id="phys6_door"></svg><div class="q"><b>1</b><div>Door seen from above. The same push at A, B or C. Which turns it best, and which not at all? <button class="reveal" data-a="B turns it best: far from the hinge and at right angles to the door. C does nothing, because it points straight at the hinge.">Answer</button></div></div></div>
+<div class="box"><h4>Definition: torque</h4><div><p class="p"><b>Torque</b> <m>τ</m> (say "tau") measures how strongly a force turns an object about a <b>pivot</b> (the turning point).</p><span class="m eq">τ = rF sin θ</span><p class="p"><m>r</m> = distance from pivot to where the force acts. <m>θ</m> = angle between <m>r</m> and <m>F</m>. Unit: newton metre (N·m).</p><p class="p">Same thing another way: <m>τ = F × d</m>, where the <b>lever arm</b> <m>d = r sin θ</m> is the shortest distance from the pivot to the line of the force.</p><p style="font-size:13.5px;color:var(--dim)">Counterclockwise is +, clockwise is −.</p></div></div>
+</section>
+
+<!-- 8 -->
+<section class="pg" data-t="02 The lever law" data-ep="02">
+<h2 class="sec">How we know: a metre stick</h2><p class="p">Balance a metre stick on its middle. Hang weights on both sides and move them until it is level.</p>
+<svg class="fig" viewBox="0 0 360 150" id="phys6_lever"></svg><div class="cap">The first row of the table.</div>
+<table class="tbl"><tr><th>left F (N)</th><th>left d (m)</th><th>right F (N)</th><th>right d (m)</th><th>F × d each side</th></tr><tr><td>2.0</td><td>0.30</td><td>3.0</td><td>0.20</td><td>0.60 N·m</td></tr><tr><td>1.0</td><td>0.40</td><td>2.0</td><td>0.20</td><td>0.40 N·m</td></tr><tr><td>4.0</td><td>0.15</td><td>1.5</td><td>0.40</td><td>0.60 N·m</td></tr></table>
+<p class="p">Every time it balances, <m>F × d</m> matches on the two sides.</p>
+<h2 class="sec">Why it is true (energy)</h2><p class="p">Tip the balanced stick through a tiny angle <m>φ</m>. A point at distance <m>d</m> moves about <m>dφ</m> (with <m>φ</m> in radians). Balanced means no energy is gained or lost, so work in = work out:</p><span class="m eq">F_1 (d_1 φ) = F_2 (d_2 φ)</span><p class="p">Cancel <m>φ</m>: <m>F_1 d_1 = F_2 d_2</m>.</p>
+<div class="box"><h4>Law: second condition for equilibrium</h4><div><span class="m eq">Στ = 0</span><p class="p">About <b>any</b> pivot, the counterclockwise torques equal the clockwise torques. Static equilibrium needs <b>both</b>: <m>ΣF = 0</m> (no sliding) and <m>Στ = 0</m> (no turning).</p></div></div>
+<svg class="fig" viewBox="0 0 360 190" id="phys6_graphS"></svg><div class="cap">A 100 N push at the end of a 0.30 m wrench: torque against angle.</div>
+</section>
+
+<!-- 9 -->
+<section class="pg" data-t="02 Examples 4–6" data-ep="02">
+<div class="ex"><h4><span>Example 4</span>Jun pushes 80 N on a 0.25 m wrench. Find the torque at 90° and at 60°. <em class="on">on-ramp</em></h4><div class="sol"><b>Solution</b><svg class="fig" viewBox="0 0 360 140" id="phys6_wrench"></svg><div class="al"><span>90°:</span><span><m>τ = 0.25 × 80 × 1 = 20</m> N·m</span><span>60°:</span><span><m>τ = 0.25 × 80 × 0.866 = 17</m> N·m</span></div><span class="why">Only the part of the push at right angles to the handle turns the nut.</span><div class="ans"><span>20 N·m and 17 N·m</span></div></div></div>
+<div class="ex"><h4><span>Example 5</span>A door needs 24 N·m to open. What push is needed 0.80 m from the hinge? 0.10 m from the hinge? <em class="">standard</em></h4><div class="sol"><b>Solution</b><div class="al"><span>far:</span><span><m>F = \frac{24}{0.80} = 30</m> N</span><span>near:</span><span><m>F = \frac{24}{0.10} = 240</m> N</span></div><span class="why">Square push, so F = τ/r. 8 times closer needs 8 times the force.</span><div class="ans"><span>30 N, or 240 N</span></div></div></div>
+<div class="ex"><h4><span>Example 6</span>Jun (60 kg) sits 1.5 m left of a seesaw's middle. Where must his 30 kg cousin sit? What does the pivot push with? (Light board.) <em class="">standard</em></h4><div class="sol"><b>Solution</b><svg class="fig" viewBox="0 0 360 150" id="phys6_seesaw"></svg><div class="al"><span><m>Στ</m></span><span><m>(60)(9.8)(1.5) = (30)(9.8) d</m></span><span><m>d</m></span><span><m>= \frac{60 × 1.5}{30} = 3.0</m> m</span><span><m>ΣF_y</m></span><span><m>N = (60 + 30)(9.8) = 882</m> N</span></div><span class="why">Pivot at the middle, so the unknown pivot force has no torque.</span><div class="ans"><span>3.0 m to the right; <m>N = 8.8 × 10^2</m> N</span></div></div></div>
+</section>
+
+<!-- 10 -->
+<section class="pg" data-t="02 Practice" data-ep="02">
+<div class="prob"><div class="goalmini">Torque and balance</div><h4><span class="lvl" style="background:var(--teal)">Basic</span>50 N acts at the end of a 0.40 m bar, at 30° to the bar. The torque is:</h4><div class="mc"><button data-w="You left out the angle: #0.40 × 50 = 20#. At 30° only #50 sin 30° = 25# N is square to the bar, and #0.40 × 25 = 10#. Rule: #τ = rF sin θ#.">20 N·m</button><button data-r="#0.40 × 50 × 0.50 = 10# N·m.">10 N·m</button><button data-w="You used cos: #0.40 × 50 × 0.866 = 17#. The part square to the bar is #50 sin 30° = 25# N, giving 10. Rule: #θ# is between #r# and #F#, use sine.">17 N·m</button></div></div>
+<div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>A rider pushes straight down with 600 N on a 0.17 m bike crank. Find the torque when the crank is (a) horizontal (b) pointing straight down.</h4><div class="part"><button class="reveal" data-a="(a) #0.17 × 600 = 102# N·m, about #1.0 × 10^2#. (b) 0, the push points through the axle.">Show solution</button></div></div>
+<div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>A tight nut needs 25 N·m. You can push 100 N. What is the shortest wrench that works?</h4><div class="part"><button class="reveal" data-a="#r = τ/F = 25/100 = 0.25# m, pushing at 90°.">Show answer</button></div></div>
+<div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>A 40 kg child sits 2.0 m from the middle of a seesaw. Where must a 50 kg child sit to balance?</h4><div class="part"><button class="reveal" data-a="#40 × 2.0 = 50 × d# (g cancels), so #d = 1.6# m on the other side.">Show solution</button></div></div>
+<div class="cm"><div class="say j" data-mood="happy"><div><b class="who">JUN</b>Wrench is 0.30 m, push is 100 N at 30°, so torque is 30 N·m.</div></div><div class="say d" data-mood="point"><div><b class="who">PROF. DELTA</b>Your push is slanted. The lever arm is only <m>0.30 × sin 30° = 0.15</m> m. Answer: 15 N·m.</div></div></div>
+<div class="warn"><h4>Common mistake</h4><p class="p"><span class="bad">τ = (length along the object) × F</span><br>Use the lever arm: the distance at right angles to the force's line.</p></div>
+<div class="further"><div class="tag">Think further</div><p class="p">Why may we choose any pivot? <button class="reveal" data-a="A still object is not turning about any point. Moving the pivot changes the total torque by (shift) × #ΣF#, and #ΣF = 0#, so the total stays zero. So pick the point that removes an unknown force.">Answer</button></p></div>
+</section>
+
+<!-- 11 -->
+<section class="pg" data-t="03 Centre of gravity" data-ep="03">
+<div class="strip"><div class="n">03</div><div><small>Episode 3 <span class="stars" data-ep="03"></span></small><h1>Centre of gravity</h1></div></div>
+<div class="goal"><b>Learning<br>goal</b><div>Find where an object's weight acts, and predict when it tips.</div></div>
+<div class="cm"><span class="nar">Cafeteria, lunch rush</span><div class="say j" data-mood="wow"><div><b class="who">JUN</b>I can carry this full tray on one finger. Watch!</div></div><span class="sfx">CRASH!</span><div class="say d" data-mood="facepalm"><div><b class="who">PROF. DELTA</b>Your finger was not under the tray's centre of gravity. The soup made a torque.</div></div></div>
+<div class="think"><div class="tag">Think first</div><svg class="fig" viewBox="0 0 360 170" id="phys6_tray"></svg><div class="q"><b>1</b><div>Where should the finger go: under the middle of the tray, or nearer the soup? <button class="reveal" data-a="Nearer the soup. The heavy bowl pulls the balance point toward it.">Answer</button></div></div></div>
+<div class="box"><h4>Definition: centre of gravity</h4><div><p class="p">The <b>centre of gravity (CG)</b> is the single point where the whole weight can be taken to act. For a <b>uniform</b> object (same all through), it is at the middle of its shape.</p><p class="p">For masses on a line, measured from one chosen zero:</p><span class="m eq">x_{cg} = \frac{m_1 x_1 + m_2 x_2 + ...}{m_1 + m_2 + ...}</span></div></div>
+</section>
+
+<!-- 12 -->
+<section class="pg" data-t="03 How we know" data-ep="03">
+<h2 class="sec">Why it is true</h2><p class="p">Put the pivot at a point <m>x_{cg}</m>. Each weight makes torque <m>m_i g (x_i − x_{cg})</m>. It balances when these add to zero:</p><span class="m eq">m_1 g (x_1 − x_{cg}) + m_2 g (x_2 − x_{cg}) = 0</span><p class="p">Cancel <m>g</m> and solve for <m>x_{cg}</m>: you get the formula in the box. With 1.0 kg at 0 m and 3.0 kg at 2.0 m: <m>x_{cg} = 6.0/4.0 = 1.5</m> m. Torques: <m>1.0 × 1.5 = 3.0 × 0.5</m>. ✓</p>
+<h2 class="sec">How we know: the plumb line</h2><p class="p">Hang a flat shape from a pin. It swings until the CG is straight below the pin (only then is the torque zero). Draw that vertical line. Hang it from a second hole and draw again. The lines cross at the CG.</p>
+<svg class="fig" viewBox="0 0 360 190" id="phys6_plumb"></svg>
+<h2 class="sec">Tipping</h2><p class="p">An object on a flat base stays put while the vertical line down from its CG falls <b>inside the base</b>. Outside the base, gravity's torque tips it over.</p>
+<svg class="fig" viewBox="0 0 360 180" id="phys6_tip"></svg><div class="cap">Same box, tilted a little and tilted a lot.</div>
+</section>
+
+<!-- 13 -->
+<section class="pg" data-t="03 Examples 7–9" data-ep="03">
+<div class="ex"><h4><span>Example 7</span>A light rod has 2.0 kg at 0 m and 6.0 kg at 0.80 m. Where is the CG? <em class="on">on-ramp</em></h4><div class="sol"><b>Solution</b><div class="al"><span><m>x_{cg}</m></span><span><m>= \frac{(2.0)(0) + (6.0)(0.80)}{8.0} = 0.60</m> m</span></div><span class="why">Closer to the heavy end, as it should be.</span><div class="ans"><span>0.60 m from the 2.0 kg</span></div></div></div>
+<div class="ex"><h4><span>Example 8</span>A uniform 3.0 m, 8.0 kg shelf rests on supports at both ends. A 5.0 kg pot sits 0.50 m from the left end. Find both support forces. <em class="">standard</em></h4><div class="sol"><b>Solution</b><svg class="fig" viewBox="0 0 360 160" id="phys6_beam"></svg>Shelf weight 78.4 N acts at its middle, 1.5 m. Pot: 49 N. Pivot at the left support.<div class="al"><span><m>Στ</m></span><span><m>N_R (3.0) = 78.4(1.5) + 49(0.50) = 142.1</m></span><span><m>N_R</m></span><span>= 47 N</span><span><m>ΣF_y</m></span><span><m>N_L = 78.4 + 49 − 47.4 = 80</m> N</span></div><span class="why">Pivot on an unknown force and it drops out of the torque equation.</span><div class="ans"><span>left 80 N, right 47 N</span></div></div></div>
+<div class="ex"><h4><span>Example 9</span>A uniform cabinet is 0.60 m wide and 1.6 m tall. How far can it be tilted before it falls? <em class="tr">stretch</em></h4><div class="sol"><b>Solution</b><br>CG: 0.30 m in from the edge, 0.80 m up. It tips when the CG is straight above the edge.<div class="al"><span><m>tan θ</m></span><span><m>= \frac{0.30}{0.80} = 0.375</m></span><span><m>θ</m></span><span>= 21°</span></div><span class="why">A wide, low object has a bigger tipping angle. That is why sports cars sit low.</span><div class="ans"><span>about 21°</span></div></div></div>
+</section>
+
+<!-- 14 -->
+<section class="pg" data-t="03 Practice" data-ep="03">
+<div class="prob"><div class="goalmini">Centre of gravity</div><h4><span class="lvl" style="background:var(--teal)">Basic</span>One person carries a uniform 2.5 m, 12 kg pole level. Where should they hold it, and with what force?</h4><div class="part"><button class="reveal" data-a="At the middle, 1.25 m from either end, with #12 × 9.8 = 118# N (about #1.2 × 10^2# N).">Show answer</button></div></div>
+<div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>A uniform 100 cm stick of mass 150 g has a 100 g clay ball at the 0 cm end. The balance point is at:</h4><div class="mc"><button data-w="You took the middle of 0 and 50 cm. That needs equal masses: at 25 cm the torques are #100 × 25 = 2500# and #150 × 25 = 3750#. Rule: weight each position by its mass.">25 cm</button><button data-r="#(150 × 50 + 100 × 0)/250 = 30# cm.">30 cm</button><button data-w="You swapped the masses: #100 × 50/250 = 20#. At 20 cm the torques are #100 × 20 = 2000# and #150 × 30 = 4500#. Rule: each mass goes with its own position.">20 cm</button></div></div>
+<div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>3.0 kg is at 0 m and 1.0 kg at 2.0 m on a light rod. Find the CG.</h4><div class="part"><button class="reveal" data-a="#(3.0 × 0 + 1.0 × 2.0)/4.0 = 0.50# m from the 3.0 kg.">Show answer</button></div></div>
+<div class="cm"><div class="say j" data-mood="think"><div><b class="who">JUN</b>The shelf's own weight acts at its end. Or nowhere. It's just the shelf.</div></div><div class="say d" data-mood="point"><div><b class="who">PROF. DELTA</b>A uniform shelf's weight acts at its middle. Forget it and your supports are far too weak.</div></div></div>
+<div class="warn"><h4>Common mistake</h4><p class="p"><span class="bad">ignore the beam, or put its weight at an end</span><br>Draw <m>mg</m> at the CG: the middle, for a uniform beam.</p></div>
+<div class="further"><div class="tag">Think further</div><p class="p">Can a CG be outside the object? <button class="reveal" data-a="Yes. A ring's CG is in the empty middle. A high jumper arched backward can have a CG under their back, so the body goes over the bar while the CG passes lower.">Answer</button></p></div>
+</section>
+
+<!-- 15 -->
+<section class="pg" data-t="Together: the painter's plank">
+<div class="cm"><span class="nar">A house in Kitsilano</span><div class="say d" data-mood="happy"><div><b class="who">PROF. DELTA</b>Let's do one together. Tap a tile, then the box where it goes.</div></div></div>
+<svg class="fig" viewBox="0 0 360 160" id="phys6_painter"></svg>
+<div class="together"><div class="tag">Together</div><p class="p">A uniform 4.0 m, 20 kg plank rests on two ends. A 60 kg painter stands 1.0 m from the left end. Find <m>N_L</m> and <m>N_R</m>.</p>
+<p class="p">1. Plank weight <span class="blank" data-k="196 N"></span> acts <span class="blank" data-k="2.0 m"></span> from the left.</p>
+<p class="p">2. Painter weight <span class="blank" data-k="588 N"></span> acts 1.0 m from the left.</p>
+<p class="p">3. Pivot at the left end: <m>N_R (4.0) =</m> <span class="blank" data-k="980 N·m"></span></p>
+<p class="p">4. So <m>N_R =</m> <span class="blank" data-k="245 N"></span></p>
+<p class="p">5. Up = down: <m>N_L =</m> <span class="blank" data-k="539 N"></span></p>
+<div class="picks"><button>245 N</button><button>980 N·m</button><button>2.0 m</button><button>539 N</button><button>588 N</button><button>196 N</button></div>
+<p class="done" style="display:none;font-weight:700">Done! The left support carries more, because the painter is nearer to it.</p></div>
+</section>
+
+<!-- 16 -->
+<section class="pg" data-t="04 Ladders and beams" data-ep="04">
+<div class="strip"><div class="n">04</div><div><small>Episode 4 <span class="stars" data-ep="04"></span></small><h1>Ladders, beams and tools</h1></div></div>
+<div class="goal"><b>Learning<br>goal</b><div>Solve a ladder or a beam using both conditions.</div></div>
+<div class="cm"><span class="nar">Cleaning gutters, North Vancouver</span><div class="say j" data-mood="happy"><div><b class="who">JUN</b>Ladder up. I'll just climb to the top.</div></div><div class="say d" data-mood="point"><div><b class="who">PROF. DELTA</b>The higher you climb, the more friction the feet need. Let us find out how much before you go.</div></div></div>
+<div class="board"><h4>Delta's five steps</h4><p>1. Draw the object with every force, at the place where it acts.<br>2. Choose a pivot where an unknown force acts.<br>3. <m>Στ = 0</m>.<br>4. <m>ΣF_x = 0</m> and <m>ΣF_y = 0</m>.<br>5. Check: does the answer make sense?</p></div>
+<h2 class="sec">The ladder</h2><svg class="fig" viewBox="0 0 360 250" id="phys6_ladder"></svg><div class="cap">A smooth (frictionless) wall pushes only straight out. The floor pushes up and also has friction.</div>
+</section>
+
+<!-- 17 -->
+<section class="pg" data-t="04 Examples 10–11" data-ep="04">
+<div class="ex"><h4><span>Example 10</span>A uniform 5.0 m, 12 kg ladder leans on a smooth wall, feet 3.0 m from the wall, top 4.0 m high. Find all forces and the least <m>μ_s</m>. <em class="">standard</em></h4><div class="sol"><b>Solution</b><br>Weight <m>12 × 9.8 = 117.6</m> N at the middle, 1.5 m across from the feet. Pivot at the feet.<div class="al"><span><m>Στ</m></span><span><m>N_w (4.0) = 117.6(1.5)</m></span><span><m>N_w</m></span><span>= 44.1 N</span><span><m>ΣF_y</m></span><span>floor <m>N = 117.6</m> N</span><span><m>ΣF_x</m></span><span>friction <m>f = N_w = 44.1</m> N</span><span><m>μ_s ≥</m></span><span><m>\frac{44.1}{117.6} = 0.38</m></span></div><span class="why">Lever arms are measured at right angles to each force: height for the wall push, across for weights.</span><div class="ans"><span>wall 44 N, floor 118 N up, 44 N friction, <m>μ_s ≥ 0.38</m></span></div></div></div>
+<div class="ex"><h4><span>Example 11</span>Now Jun (60 kg) stands 4.0 m along that ladder. What <m>μ_s</m> is needed? <em class="tr">stretch</em></h4><div class="sol"><b>Solution</b><br>Jun is <m>4.0 × 3.0/5.0 = 2.4</m> m across from the feet. His weight: 588 N.<div class="al"><span><m>N_w (4.0)</m></span><span><m>= 117.6(1.5) + 588(2.4) = 1587.6</m></span><span><m>N_w</m></span><span>= 397 N</span><span>floor <m>N</m></span><span>= 117.6 + 588 = 706 N</span><span><m>μ_s ≥</m></span><span><m>\frac{397}{706} = 0.56</m></span></div><span class="why">Climbing moves your weight farther from the feet, so the wall must push harder, and friction must match it.</span><div class="ans"><span><m>μ_s ≥ 0.56</m></span></div></div></div>
+</section>
+
+<!-- 18 -->
+<section class="pg" data-t="04 Example 12: hinged beam" data-ep="04">
+<div class="ex"><h4><span>Example 12</span>A uniform 2.0 m, 10 kg beam is hinged to a wall. A 25 kg sign hangs at its far end. A cable from the far end makes 30° with the beam. Find the cable tension and the hinge force. <em class="tr">stretch</em></h4><div class="sol"><b>Solution</b><svg class="fig" viewBox="0 0 360 200" id="phys6_hinge"></svg>Beam 98 N at 1.0 m, sign 245 N at 2.0 m. Pivot at the hinge, so the hinge force drops out.<div class="al"><span><m>Στ</m></span><span><m>T sin 30° (2.0)</m><br><m>= 98(1.0) + 245(2.0) = 588</m></span><span><m>T</m></span><span>= 588 N</span><span><m>ΣF_x</m></span><span><m>H = T cos 30° = 509</m> N (out from wall)</span><span><m>ΣF_y</m></span><span><m>V = 98 + 245 − 294 = 49</m> N up</span></div><span class="why">The lever arm of the cable is 2.0 × sin 30° = 1.0 m, not 2.0 m.</span><div class="ans"><span><m>T = 5.9 × 10^2</m> N; hinge <m>5.1 × 10^2</m> N across, 49 N up</span></div></div></div>
+<div class="side tip"><b>Big idea</b><span>The cable pulls 588 N, far more than the 343 N of total weight. A flat cable pays for its small lever arm with extra tension.</span></div>
+<div class="see"><b>See</b><p class="p">A crane does the same with a <b>counterweight</b>. A 2000 N load 10 m out needs <m>2000 × 10 / 4.0 = 5000</m> N of counterweight 4.0 m back (arm's own weight ignored).</p></div>
+</section>
+
+<!-- 19 -->
+<section class="pg explore" data-t="Explore: First Peoples tools">
+<div class="strip"><div class="n">✦</div><div><small>Explore and connect</small><h1>Forces in traditional tools</h1></div></div>
+<p class="p">The BC Physics 12 curriculum lists First Peoples knowledge and uses of forces in traditional technologies, such as the salmon wheel, <b>canoe paddle</b> design and <b>deadfall traps</b>. Such designs were refined and passed on over many generations. The numbers below are made-up classroom models, not measurements of any real tool.</p>
+<h2 class="sec">The paddle: a lever</h2><svg class="fig" viewBox="0 0 360 200" id="phys6_paddle"></svg><div class="cap">A simple model: the top hand is the pivot.</div>
+<div class="ex"><h4><span>Example 13</span>The lower hand pulls with 120 N, 0.50 m below the top hand. The water acts 1.10 m below the top hand. Find the water's force on the blade. <em class="">standard</em></h4><div class="sol"><b>Solution</b><div class="al"><span><m>Στ</m></span><span><m>120(0.50) = F(1.10)</m></span><span><m>F</m></span><span>= 55 N</span></div><span class="why">The water pushes the blade forward, and that moves the canoe. The pull is slow and steady, so torques nearly balance.</span><div class="ans"><span>about 55 N</span></div></div></div>
+<h2 class="sec">The deadfall trap: a trigger</h2><svg class="fig" viewBox="0 0 360 180" id="phys6_trap"></svg><div class="cap">A simplified drawing.</div>
+<p class="p">A heavy log or stone is held up by small sticks in equilibrium. A light touch on the trigger stick breaks the balance, and gravity's torque does the rest. A small force can release a large one.</p>
+<div class="think"><div class="tag">Think first</div><div class="q"><b>1</b><div>On the paddle, what happens to the water force if the lower hand moves farther down, pulling the same? <button class="reveal" data-a="It grows: #F = 120 × d/1.10#. At d = 0.60 m it is 65 N. But the hand must then move farther on each stroke.">Answer</button></div></div></div>
+</section>
+
+<!-- 20 -->
+<section class="pg" data-t="04 Practice" data-ep="04">
+<div class="prob"><div class="goalmini">Ladders and beams</div><h4><span class="lvl" style="background:var(--teal)">Basic</span>A ladder leans on a smooth wall. What balances the wall's sideways push?</h4><div class="mc"><button data-w="The floor's normal force points straight up, so it has no sideways part: a 118 N normal gives 0 N across. Rule: only friction is sideways at the feet.">the floor's normal force</button><button data-r="Friction from the floor, equal and opposite to the wall push.">friction from the floor</button><button data-w="Weight points straight down: 118 N down gives 0 N across. Rule: a horizontal force is balanced only by a horizontal force.">the ladder's weight</button></div></div>
+<div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>Take the sign off the beam in Example 12. New cable tension?</h4><div class="part"><button class="reveal" data-a="#T sin 30° (2.0) = 98 × 1.0#, so #T = 98# N.">Show solution</button></div></div>
+<div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>Example 12 with the cable straight up (90°). Tension and hinge force?</h4><div class="part"><button class="reveal" data-a="#T(2.0) = 588#, #T = 294# N. Hinge: #H = 0#, #V = 343 − 294 = 49# N up.">Show solution</button></div></div>
+<div class="cm"><div class="say j" data-mood="proud"><div><b class="who">JUN</b>The ladder is 5.0 m, so the weight's lever arm is 2.5 m. Done!</div></div><div class="say d" data-mood="facepalm"><div><b class="who">PROF. DELTA</b>Weight points straight down. Its lever arm is the distance <b>across</b>: 1.5 m, not 2.5 m.</div></div></div>
+<div class="warn"><h4>Common mistake</h4><p class="p"><span class="bad">lever arm = distance along the ladder</span><br>Drop a line along the force, then measure to the pivot at right angles to it.</p></div>
+<div class="further"><div class="tag">Think further</div><p class="p">Why does a ladder slip when you are high up, but not when you are low? <button class="reveal" data-a="Higher up, your weight has a longer lever arm about the feet. The wall pushes harder, so more friction is needed, while the largest friction (#μ_s N#) does not change as you climb.">Answer</button></p></div>
+</section>
+
+<!-- 21 -->
+<section class="pg tool" data-t="Tech tool: plank simulator">
+<div class="strip"><div class="n">⚙</div><div><small>Tech tool</small><h1>Plank simulator</h1></div></div>
+<p class="p">A uniform 6.0 m, 20 kg plank rests on two supports, A at 1.0 m and B at 5.0 m. It is not bolted down. Walk someone along it.</p>
+<svg class="fig" viewBox="0 0 360 200" id="phys6_sim"></svg>
+<label>person's place = <span id="phys6_xv">2.00</span> m from the left end</label><input type="range" id="phys6_x" min="0" max="6" step="0.05" value="2">
+<label>person's mass = <span id="phys6_mv">60</span> kg</label><input type="range" id="phys6_m" min="20" max="120" step="5" value="60">
+<div class="read"><div>support A pushes (N)<b id="phys6_na"></b></div><div>support B pushes (N)<b id="phys6_nb"></b></div><div>person's torque about A (N·m)<b id="phys6_tq"></b></div><div>state<b id="phys6_st"></b></div></div>
+<div class="side tip"><b>Verdict</b><span id="phys6_msg"></span></div>
+<div class="side"><b>How it works</b><span>Pivot at A: <m>N_B (4.0) = 196(2.0) + mg(x − 1.0)</m>. Then <m>N_A = 196 + mg − N_B</m>. A support can push but not pull: if a value would be negative, the plank tips.</span></div>
+<div class="think"><div class="tag">Think first</div><div class="q"><b>1</b><div>A 60 kg person walks right. Where does the plank start to tip? <button class="reveal" data-a="When #N_A = 0#, torques about B balance: #588(x − 5.0) = 196(2.0)#, so #x = 5.67# m. Past that it tips.">Answer</button></div></div></div>
+</section>
+
+<!-- 22 -->
+<section class="pg review" data-t="Review: summary">
+<div class="strip"><div class="n">✔</div><div><small>Chapter 6 · Equilibrium and torque</small><h1>Review</h1></div></div>
+<div class="board"><h4>Delta's summary</h4><p>❶ Still object: forces add to zero.</p><span class="m eq">ΣF_x = 0 \t{,} ΣF_y = 0</span><p>❷ No turning: torques add to zero, about any pivot.</p><span class="m eq">τ = rF sin θ \t{,} Στ = 0</span><p>❸ Weight acts at the centre of gravity.</p><span class="m eq">x_{cg} = \frac{Σmx}{Σm}</span><p>❹ Tips when the CG passes outside the base.</p></div>
+<div class="sum"><h4>Traps to dodge</h4><p class="p"><span class="hl">slanted ropes do not each take half</span></p><p class="p"><span class="hl">lever arm is at right angles to the force</span></p><p class="p"><span class="hl">do not forget the beam's own weight</span></p><p class="p"><span class="hl">put the pivot on an unknown force</span></p></div>
+<svg class="fig" viewBox="0 0 360 210" id="phys6_flow"></svg><div class="cap">A problem-solving route.</div>
+<div class="cm"><div class="say d" data-mood="point"><div><b class="who">PROF. DELTA</b>Next: 5 Basic, 5 Standard, then the <b>Boss</b>. Write on paper first, then tap.</div></div></div>
+</section>
+
+<!-- 23 -->
+<section class="pg review" data-t="Review: Basic 01–05">
+<div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>01 &nbsp;An object is in static equilibrium. Which must be true?</h4><div class="mc"><button data-w="Forces can cancel while it still spins: two 10 N pushes, opposite, 1 m apart, give 0 N net but 10 N·m of torque. Rule: also need #Στ = 0#.">only the net force is zero</button><button data-r="No sliding (#ΣF = 0#) and no turning (#Στ = 0#).">net force and net torque are both zero</button><button data-w="A force can act right at the pivot: 10 N there gives 0 N·m but still pushes the object. Rule: also need #ΣF = 0#.">only the net torque is zero</button></div></div>
+<div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>02 &nbsp;A 9.0 kg lamp hangs on two vertical wires that share it equally. Tension in each?</h4><div class="part"><button class="reveal" data-a="#9.0 × 9.8 = 88.2# N, so each wire: 44 N.">Show solution</button></div></div>
+<div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>03 &nbsp;40 N pushes at right angles, 0.30 m from a hinge. The torque is:</h4><div class="mc"><button data-w="You divided: #40/0.30 = 133#, and the units would be N/m. Multiply: #0.30 × 40 = 12#. Rule: #τ = rF sin θ#.">133 N·m</button><button data-r="#0.30 × 40 = 12# N·m.">12 N·m</button><button data-w="You added #40 + 0.30#. Force and distance have different units and cannot be added. #0.30 × 40 = 12#. Rule: multiply distance by force.">40.3 N·m</button></div></div>
+<div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>04 &nbsp;Where is the CG of a uniform 30 cm ruler of mass 60 g, and how heavy is it in newtons?</h4><div class="part"><button class="reveal" data-a="At the 15 cm mark. Weight #0.060 × 9.8 = 0.59# N.">Show solution</button></div></div>
+<div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>05 &nbsp;Which push on a door gives zero torque about the hinge?</h4><div class="mc"><button data-r="Its line goes through the hinge, so the lever arm is 0.">a push along the door toward the hinge</button><button data-w="That gives the most torque: at 0.80 m, 10 N gives 8 N·m. Rule: #sin 90° = 1# is the largest.">a push square to the door at the handle</button><button data-w="At 45° the lever arm is #0.80 × 0.71 = 0.57# m, so 10 N gives 5.7 N·m, not 0. Rule: zero only when #sin θ = 0#.">a push at 45° at the handle</button></div></div>
+</section>
+
+<!-- 24 -->
+<section class="pg review" data-t="Review: Standard 06–10">
+<div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>06 &nbsp;A 7.0 kg mass hangs from a horizontal cord and a cord 55° above horizontal. Find both tensions.</h4><div class="part"><button class="reveal" data-a="#T sin 55° = 68.6#, #T = 84# N. Horizontal: #83.7 cos 55° = 48# N.">Show solution</button></div></div>
+<div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>07 &nbsp;A 200 N sign hangs on two cables, each 45° above horizontal. Each tension is:</h4><div class="mc"><button data-w="You halved the weight. Up parts: #2 × 100 × sin 45° = 141# N, less than 200. Rule: #2T sin θ = mg#.">100 N</button><button data-r="#2T sin 45° = 200#, #T = 141# N.">141 N</button><button data-w="You gave the whole weight to one cable: #200/sin 45° = 283#. With two, up parts would be 400 N, twice 200. Rule: count both cables.">283 N</button></div></div>
+<div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>08 &nbsp;A 30 kg child is 2.0 m from a seesaw's middle. Where must a 45 kg child sit?</h4><div class="part"><button class="reveal" data-a="#30 × 2.0 = 45 × d#, #d = 1.3# m on the other side.">Show solution</button></div></div>
+<div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>09 &nbsp;A uniform 4.0 m, 100 N beam rests on its ends. A 300 N box sits 1.0 m from the left end. The left support gives:</h4><div class="mc"><button data-w="You split 400 N equally. Torques about the right end: #200 × 4.0 = 800#, but loads give #100 × 2 + 300 × 3 = 1100#. Rule: use #Στ = 0#.">200 N</button><button data-r="About the right end: #N_L (4.0) = 100(2.0) + 300(3.0) = 1100#, #N_L = 275# N.">275 N</button><button data-w="That is the right support: #(100 × 2 + 300 × 1)/4 = 125#. The box is near the left, so left carries more: #400 − 125 = 275#. Rule: nearer support carries more.">125 N</button></div></div>
+<div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>10 &nbsp;A uniform metre stick on a pivot at the 30 cm mark balances with 200 g hung at 0 cm. Find the stick's mass.</h4><div class="part"><button class="reveal" data-a="Its weight acts at 50 cm, 20 cm from the pivot. #200 × 30 = M × 20#, #M = 300# g.">Show solution</button></div></div>
+</section>
+
+<!-- 25 -->
+<section class="pg review boss" data-t="Boss battle and chapter clear">
+<div class="strip"><div class="n">☠</div><div><small>Challenge 11–14</small><h1>Boss battle!</h1></div></div>
+<div class="cm"><svg class="fig" viewBox="0 0 360 150" id="phys6_boss"></svg><div class="hp" data-hits="4">BOSS HP <i></i></div><div class="say d" data-mood="point"><div><b class="who">PROF. DELTA</b>The Wobble Beast! Each problem you crack takes a quarter of its HP.</div></div></div>
+<div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>11 &nbsp;The ladder of Example 10 stands on a floor with <m>μ_s = 0.40</m>. How far <b>along the ladder</b> can 60 kg Jun climb before it slips?</h4><div class="mc"><button data-r="Largest friction #0.40 × 705.6 = 282# N #= N_w#. Then #282 × 4.0 = 176.4 + 588(0.60 s)#, #s = 2.7# m.">2.7 m</button><button data-w="You left out the ladder's own torque: #282 × 4.0 = 588(0.60s)# gives 3.2. With its 176 N·m, #588(0.60 × 3.2) + 176 = 1305#, above 1129. Rule: include every weight.">3.2 m</button><button data-w="That is the distance across the floor, #952/588 = 1.6# m. Along the ladder it is #1.62/0.60 = 2.7#. Rule: across #= s × 3.0/5.0#.">1.6 m</button></div></div>
+<div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>12 &nbsp;In Example 12 the cable breaks above 800 N. What is the heaviest sign allowed?</h4><div class="part"><button class="reveal" data-a="#800 sin 30° (2.0) = 98(1.0) + m(9.8)(2.0)#, so #800 = 98 + 19.6m# and #m = 35.8# kg at most.">Show solution</button></div></div>
+<div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>13 &nbsp;A uniform bookcase is 0.50 m deep and 1.8 m tall. It tips past about:</h4><div class="mc"><button data-r="#tan θ = 0.25/0.90#, #θ = 16°#.">16°</button><button data-w="You used the full depth: #0.50/0.90# gives 29°. The CG is only 0.25 m from the edge: #0.25/0.90# gives 16°. Rule: use half the base.">29°</button><button data-w="You flipped the ratio: #0.90/0.25 = 3.6# gives 74°. A tall thin case tips easily, not at 74°. Rule: #tan θ# = half the base ÷ CG height.">74°</button></div></div>
+<div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>14 &nbsp;A uniform 5.0 m, 30 kg plank lies on a dock with 2.0 m sticking out over the water. How far past the edge can 60 kg Jun walk?</h4><div class="part"><button class="reveal" data-a="The CG is 2.5 m from each end, so 0.50 m inside the edge. At tipping #60 d = 30 × 0.50#, #d = 0.25# m. Please do not try it.">Show solution</button></div></div>
+<div class="cm clear"><span class="sfx">Chapter clear!</span><svg class="fig" viewBox="0 0 360 122" id="phys6_clear"></svg><p style="font-weight:700">Stars this chapter: <span class="startotal">0</span></p><div class="say j" data-mood="happy"><div><b class="who">JUN</b>Still things are busy! Forces cancel, and torques cancel too.</div></div><div class="say d" data-mood="happy"><div><b class="who">PROF. DELTA</b>Next, chapter 7: what if the net force is not zero, and you go in circles?</div></div></div>
+</section>
+</div>
+<nav id="bar"><button id="prev">‹</button><button id="cbtn">Contents</button><span id="pno"></span><button class="nx" id="next">Next ›</button></nav>
+<div id="toc"><div><h3>Contents</h3><div id="tocl"></div></div></div>
+<script src="book.js"></script>
+<script src="toon.js"></script>
+<script>
+toonFeedback.right=['j','happy'];
+/* page numbers in the cover */
+document.querySelectorAll('[data-pg]').forEach(e=>{const k=e.dataset.pg,i=P.findIndex(p=>/^\d/.test(k)?p.dataset.ep===k:k==='tool'?p.classList.contains('tool'):k==='review'?p.classList.contains('review'):p.dataset.t==='Get ready');e.textContent=i+1});
+
+/* ---------- drawing helpers ---------- */
+const phys6_RED='#d23c4a',phys6_BLUE='#2f7de1',phys6_GRN='#0e7c75',phys6_VIO='#7a5cd6';
+const phys6_bg=(h,c)=>bg(h,c,10);
+const phys6_t=(x,y,s,o={})=>label(x,y,s,{s:o.z,w:o.w,c:o.c,a:o.a});
+const phys6_ln=(x1,y1,x2,y2,c=INK,w=2,d='')=>stroke(`M${x1} ${y1}L${x2} ${y2}`,c,w,d?`stroke-dasharray="${d}"`:'');
+function phys6_arr(x1,y1,x2,y2,c=phys6_RED,w=3.2){const a=Math.atan2(y2-y1,x2-x1),p=d=>`${(x2-10*Math.cos(a+d)).toFixed(1)},${(y2-10*Math.sin(a+d)).toFixed(1)}`;
+ return phys6_ln(x1,y1,(x2-6*Math.cos(a)).toFixed(1),(y2-6*Math.sin(a)).toFixed(1),c,w)+`<polygon points="${x2},${y2} ${p(.45)} ${p(-.45)}" fill="${c}"/>`}
+const phys6_c=(x,y,r,f='#fff',s=INK,w=2)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" stroke="${s}" stroke-width="${w}"/>`;
+const phys6_box=(x,y,w,h,f,r=4)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${f}" stroke="${INK}" stroke-width="2"/>`;
+/* pivot triangle with its tip at (x,y) */
+const phys6_piv=(x,y,h=20)=>`<path d="M${x} ${y}l${h*.7} ${h}h${-h*1.4}z" fill="#ffc93c" stroke="${INK}" stroke-width="2" stroke-linejoin="round"/>`;
+const phys6_lantern=(x,y)=>phys6_ln(x,y,x,y+10)+`<ellipse cx="${x}" cy="${y+28}" rx="22" ry="18" fill="#ef5f6b" stroke="${INK}" stroke-width="2"/>`+phys6_box(x-8,y+44,16,6,'#ffc93c',2);
+
+/* cover: tower crane */
+S('phys6_cover',phys6_bg(200,'#dff3ff')+`<path d="M0 182H360V200H0Z" fill="#c7b299"/>`+phys6_box(112,50,18,132,'#ffc93c',0)+[0,1,2,3].map(i=>phys6_ln(112,50+i*33,130,83+i*33,INK,1.5)).join('')+phys6_box(46,40,290,11,'#ffc93c',0)+phys6_box(52,51,44,28,'#7d8796')+phys6_ln(121,14,121,40)+phys6_ln(121,16,300,40,INK,1.2)+phys6_ln(121,16,58,40,INK,1.2)+phys6_ln(300,51,300,108)+phys6_box(278,108,44,30,'#ef5f6b')+phys6_t(68,96,'counterweight',{z:10})+phys6_t(300,156,'load',{z:11})+toonAt('j','wow',150,120,.8)+toonAt('d','point',210,122,.8));
+
+/* lanterns: steep and flat strings */
+S('phys6_think1',phys6_bg(170,'#eaf6ff')+phys6_ln(40,22,88,80)+phys6_ln(136,22,88,80)+phys6_lantern(88,80)+phys6_ln(30,20,146,20,INK,5)+phys6_ln(190,48,268,64)+phys6_ln(346,48,268,64)+phys6_lantern(268,64)+phys6_ln(190,28,190,48,INK,5)+phys6_ln(346,28,346,48,INK,5)+phys6_t(88,158,'steep strings')+phys6_t(268,158,'flat strings'));
+
+/* knot free-body diagram at 30 degrees */
+S('phys6_fbd1',phys6_bg(180)+phys6_ln(60,90,300,90,'#9aa3b2',1.5,'6 5')+phys6_arr(180,90,110,49.6,phys6_GRN)+phys6_arr(180,90,250,49.6,phys6_GRN)+phys6_arr(180,90,180,160,phys6_VIO)+phys6_c(180,90,6,INK)+phys6_t(96,42,'T',{c:phys6_GRN,z:15})+phys6_t(264,42,'T',{c:phys6_GRN,z:15})+phys6_t(192,156,'mg = 19.6 N',{c:phys6_VIO,a:'start'})+phys6_t(236,82,'θ')+phys6_t(124,82,'θ')+`<path d="M222 90A42 42 0 0 0 216 69M138 90A42 42 0 0 1 144 69" fill="none" stroke="${INK}" stroke-width="1.5"/>`+phys6_t(180,22,'knot: T = 19.6 N when θ = 30°',{z:11}));
+/* T against angle */
+{const X=a=>46+a*3.1,Y=t=>170-t*2.4;let g=phys6_bg(210);
+ for(const a of [0,30,60,90])g+=phys6_ln(X(a),170,X(a),175)+phys6_t(X(a),187,a+'°',{w:600});
+ for(const t of [0,20,40,60])g+=phys6_ln(41,Y(t),46,Y(t))+phys6_t(36,Y(t)+4,t,{a:'end',w:600})+(t?phys6_ln(46,Y(t),328,Y(t),'#dde3ec',1):'');
+ let d='';for(let a=9;a<=90;a++)d+=(a>9?'L':'M')+X(a).toFixed(1)+' '+Y(19.6/(2*Math.sin(a*Math.PI/180))).toFixed(1);
+ g+=phys6_ln(46,22,46,170)+phys6_ln(46,170,330,170)+stroke(d,phys6_BLUE,3)+[[90,9.8],[60,11.3],[30,19.6],[10,56.4]].map(([a,t])=>phys6_c(X(a),Y(t),5,phys6_RED)).join('');
+ S('phys6_graphT',g+phys6_t(52,16,'tension T (N)',{a:'start'})+phys6_t(188,204,'angle θ from horizontal'))}
+/* traffic light */
+S('phys6_light',phys6_bg(140,'#eaf6ff')+phys6_ln(20,10,20,130,INK,7)+phys6_ln(340,10,340,130,INK,7)+phys6_ln(20,30,180,73)+phys6_ln(340,30,180,73)+phys6_box(166,76,28,56,'#333',8)+[[86,'#ef5f6b'],[104,'#ffc93c'],[122,'#3fbf6f']].map(([y,c])=>phys6_c(180,y,7,c)).join('')+phys6_ln(20,30,100,30,'#9aa3b2',1.5,'5 4')+phys6_t(92,45,'15°')+phys6_ln(260,30,340,30,'#9aa3b2',1.5,'5 4')+phys6_t(268,45,'15°')+phys6_t(232,104,'12 kg',{a:'start'})+phys6_t(180,24,'T and T: equal'));
+/* lantern, two ropes */
+S('phys6_lantern',phys6_bg(170,'#fff6d9')+phys6_ln(20,10,20,160,INK,7)+phys6_ln(342,10,342,160,INK,7)+phys6_ln(180,92,268.7,17.6)+phys6_ln(20,92,180,92)+phys6_ln(180,92,300,92,'#9aa3b2',1.5,'5 4')+stroke('M220 92A40 40 0 0 0 210.6 66.3',INK,1.5)+phys6_t(236,76,'40°')+phys6_lantern(180,92)+phys6_c(180,92,5,INK)+phys6_ln(268,17.6,342,17.6,INK,3)+phys6_t(230,34,'T',{z:15,c:phys6_GRN})+phys6_t(90,84,'H',{z:15,c:phys6_GRN})+phys6_t(212,128,'4.0 kg',{a:'start'}));
+
+/* door from above */
+S('phys6_door',phys6_bg(180)+phys6_box(40,82,250,14,'#c98b4b')+phys6_c(40,89,9,INK)+phys6_t(40,118,'hinge')+phys6_arr(100,146,100,98)+phys6_t(100,163,'A (near hinge)')+phys6_arr(280,146,280,98)+phys6_t(274,163,'B (far edge)')+phys6_arr(348,89,292,89,phys6_BLUE)+phys6_t(322,74,'C',{c:phys6_BLUE,z:14})+phys6_t(180,36,'door seen from above'));
+/* lever: 2.0 N at 0.30 m, 3.0 N at 0.20 m; 400 px per metre */
+S('phys6_lever',phys6_bg(150)+phys6_box(20,48,320,10,'#e8c48a',2)+phys6_piv(180,58,32)+phys6_ln(60,58,60,80)+phys6_box(46,80,28,26,'#7cc4ff')+phys6_ln(260,58,260,76)+phys6_box(240,76,40,34,'#7cc4ff')+phys6_t(60,124,'2.0 N')+phys6_t(260,128,'3.0 N')+phys6_arr(176,28,60,28,phys6_GRN,2)+phys6_arr(184,28,260,28,phys6_GRN,2)+phys6_ln(180,20,180,48,'#9aa3b2',1.5,'4 4')+phys6_t(118,20,'0.30 m',{c:phys6_GRN})+phys6_t(222,20,'0.20 m',{c:phys6_GRN})+phys6_t(180,142,'0.60 N·m = 0.60 N·m'));
+/* torque against angle */
+{const X=a=>46+a*1.55,Y=t=>155-t*4;let g=phys6_bg(190);
+ for(const a of [0,30,60,90,120,150,180])g+=phys6_ln(X(a),155,X(a),160)+phys6_t(X(a),173,a+'°',{w:600,z:11});
+ for(const t of [0,10,20,30])g+=phys6_ln(41,Y(t),46,Y(t))+phys6_t(36,Y(t)+4,t,{a:'end',w:600})+(t?phys6_ln(46,Y(t),328,Y(t),'#dde3ec',1):'');
+ let d='';for(let a=0;a<=180;a+=2)d+=(a?'L':'M')+X(a).toFixed(1)+' '+Y(30*Math.sin(a*Math.PI/180)).toFixed(1);
+ S('phys6_graphS',g+phys6_ln(46,20,46,155)+phys6_ln(46,155,332,155)+stroke(d,phys6_BLUE,3)+phys6_c(X(30),Y(15),5,phys6_RED)+phys6_c(X(90),Y(30),5,phys6_RED)+phys6_t(52,14,'torque (N·m)',{a:'start'})+phys6_t(X(90),Y(30)-10,'max 30')+phys6_t(X(30)+10,Y(15)+10,'15',{a:'start'})+phys6_t(188,187,'angle θ between handle and push',{z:11}))}
+/* wrench: push at 60 degrees */
+S('phys6_wrench',phys6_bg(140)+phys6_box(70,82,210,16,'#9aa3b2',6)+phys6_c(70,90,22,'#cfd6e2')+phys6_c(70,90,9,INK)+phys6_ln(280,90,344,90,'#9aa3b2',1.5,'5 4')+phys6_arr(250,90,286,27.6)+stroke('M278 90A28 28 0 0 0 264 65.8',INK,1.5)+phys6_t(294,74,'60°')+phys6_t(298,26,'80 N',{a:'start',c:phys6_RED})+phys6_ln(70,122,250,122,phys6_GRN,2)+phys6_ln(70,116,70,128,phys6_GRN)+phys6_ln(250,116,250,128,phys6_GRN)+phys6_t(160,136,'r = 0.25 m',{c:phys6_GRN}));
+/* seesaw: 60 px per metre */
+S('phys6_seesaw',phys6_bg(150,'#eaf6ff')+phys6_box(5,90,350,9,'#e8c48a',2)+phys6_piv(180,99,28)+toonAt('j','happy',62,35,.7)+phys6_box(338,66,16,24,'#7cc4ff')+phys6_t(330,58,'30 kg')+phys6_t(90,28,'60 kg')+phys6_arr(180,116,90,116,phys6_GRN,2)+phys6_ln(90,108,90,124,phys6_GRN)+phys6_t(125,138,'1.5 m',{c:phys6_GRN})+phys6_ln(346,108,346,124,phys6_GRN)+phys6_arr(180,116,346,116,phys6_GRN,2)+phys6_t(263,138,'d = ?',{c:phys6_GRN}));
+/* tray */
+S('phys6_tray',phys6_bg(170,'#fff6d9')+phys6_box(50,82,260,12,'#7cc4ff',4)+`<path d="M236 82q4-34 32-34t32 34z" fill="#ef5f6b" stroke="${INK}" stroke-width="2"/>`+phys6_t(268,38,'hot soup')+phys6_box(76,68,44,14,'#e8c48a')+phys6_t(98,58,'bun')+phys6_ln(180,98,180,128,'#9aa3b2',1.5,'4 4')+phys6_t(180,146,'middle')+phys6_t(262,132,'finger where?',{z:13,c:phys6_RED})+phys6_arr(230,116,230,99)+toonAt('j','wow',8,96,.85));
+/* plumb line */
+S('phys6_plumb',phys6_bg(190)+[[90,false],[270,true]].map(([x,two])=>`<path d="M${x-52} 62L${x+30} 40L${x+58} 120L${x-30} 150Z" fill="#bfe8e3" stroke="${INK}" stroke-width="2" stroke-linejoin="round" ${two?`transform="rotate(62 ${x} 93)"`:''}/>`).join('')+phys6_c(90,58,4,INK)+phys6_ln(90,58,90,168,phys6_RED,2)+phys6_c(90,172,7,'#ffc93c')+phys6_ln(270,8,270,58,INK,1.5)+phys6_ln(90,8,90,58,INK,1.5)+phys6_ln(270,58,270,168,phys6_RED,2)+phys6_c(270,58,4,INK)+phys6_c(270,172,7,'#ffc93c')+phys6_ln(226,118,298,72,phys6_BLUE,2,'6 4')+phys6_c(270,90,6,phys6_VIO)+phys6_t(306,96,'CG',{c:phys6_VIO,z:14})+phys6_t(40,26,'hang once',{z:11})+phys6_t(214,26,'hang again',{z:11}));
+/* tipping box: 60 x 120, pivot at bottom-right edge */
+{const draw=(px,a,ok)=>{const t=a*Math.PI/180,cx=px+(-30*Math.cos(t)+60*Math.sin(t)),cy=145+(-30*Math.sin(t)-60*Math.cos(t));
+  return `<g transform="rotate(${a} ${px} 145)">${phys6_box(px-60,25,60,120,'#e8c48a')}</g>`+phys6_c(cx.toFixed(1),cy.toFixed(1),6,phys6_VIO)+phys6_arr(+cx.toFixed(1),+cy.toFixed(1),+cx.toFixed(1),+(cy+55).toFixed(1),ok?phys6_GRN:phys6_RED)+phys6_ln(px-60,145,px,145,phys6_BLUE,4)+phys6_c(px,145,4,INK)};
+ S('phys6_tip',phys6_bg(180)+draw(110,10,true)+draw(250,40,false)+phys6_t(90,168,'10°: falls back',{c:phys6_GRN})+phys6_t(272,168,'40°: tips over',{c:phys6_RED}))}
+/* shelf: 3.0 m = 270 px from x=45 */
+S('phys6_beam',phys6_bg(160)+phys6_box(45,70,270,10,'#e8c48a',2)+phys6_box(80,48,30,22,'#c9414c')+phys6_arr(45,80,45,26,phys6_GRN)+phys6_arr(315,80,315,44,phys6_GRN)+phys6_arr(180,75,180,128,phys6_VIO)+phys6_arr(95,75,95,108,phys6_VIO)+phys6_t(45,18,'N_L',{c:phys6_GRN})+phys6_t(315,36,'N_R',{c:phys6_GRN})+phys6_t(190,126,'78.4 N at 1.5 m',{c:phys6_VIO,a:'start'})+phys6_t(95,124,'49 N',{c:phys6_VIO})+phys6_t(95,38,'0.50 m',{z:11})+phys6_t(180,150,'length 3.0 m',{z:11}));
+/* painter's plank: 4.0 m = 280 px from x=40 */
+S('phys6_painter',phys6_bg(160,'#eaf6ff')+phys6_box(40,82,280,10,'#e8c48a',2)+phys6_piv(40,92,22)+phys6_piv(320,92,22)+toonAt('j','happy',82,26,.7)+phys6_arr(110,87,110,132,phys6_VIO)+phys6_arr(180,87,180,132,phys6_VIO)+phys6_t(106,148,'painter 60 kg',{c:phys6_VIO})+phys6_t(222,148,'plank 20 kg',{c:phys6_VIO})+phys6_t(40,140,'N_L',{c:phys6_GRN})+phys6_t(320,140,'N_R',{c:phys6_GRN})+phys6_t(75,18,'1.0 m')+phys6_ln(40,28,110,28,phys6_GRN,2)+phys6_ln(40,23,40,33,phys6_GRN)+phys6_ln(110,23,110,33,phys6_GRN)+phys6_t(230,66,'whole length 4.0 m'));
+/* ladder: 3.0 m x 4.0 m at 45 px per metre; feet at (110,215), top at (245,35) */
+S('phys6_ladder',phys6_bg(250)+phys6_box(245,20,16,195,'#c7b299',0)+phys6_ln(20,215,340,215,INK,4)+phys6_ln(110,215,245,35,'#8a5a2b',8)+phys6_arr(245,35,180,35,phys6_GRN)+phys6_t(176,30,'wall push',{a:'end',c:phys6_GRN})+phys6_arr(177.5,125,177.5,180,phys6_VIO)+phys6_t(186,178,'weight',{a:'start',c:phys6_VIO})+phys6_arr(110,215,110,150,phys6_GRN)+phys6_t(102,152,'normal',{a:'end',c:phys6_GRN})+phys6_arr(110,215,166,215,phys6_RED)+phys6_t(150,234,'friction',{c:phys6_RED})+phys6_t(304,125,'4.0 m')+phys6_ln(277,35,277,215,'#9aa3b2',1.5,'5 4')+phys6_t(208,244,'3.0 m across',{z:11})+phys6_t(132,110,'5.0 m')+phys6_c(110,215,5,'#ffc93c')+phys6_t(68,206,'pivot'));
+/* hinged beam: 2.0 m = 200 px; cable at 30 degrees meets the wall 115 px above the hinge */
+S('phys6_hinge',phys6_bg(200)+phys6_box(16,6,18,184,'#c7b299',0)+phys6_box(34,126,200,12,'#e8c48a',2)+phys6_ln(234,126,34,10.5,INK,2)+phys6_arr(234,126,182,96,phys6_GRN)+phys6_t(196,86,'T',{c:phys6_GRN,z:15})+stroke('M189 126A45 45 0 0 1 195 103.5',INK,1.5)+phys6_t(172,118,'30°')+phys6_c(34,126,6,'#ffc93c')+phys6_arr(134,132,134,170,phys6_VIO)+phys6_t(134,186,'98 N',{c:phys6_VIO})+phys6_ln(234,138,234,150)+phys6_box(214,150,40,26,'#ef5f6b')+phys6_t(234,168,'SIGN',{z:11,c:'#fff'})+phys6_t(266,166,'245 N',{a:'start',c:phys6_VIO})+phys6_t(76,156,'hinge H, V',{z:11})+phys6_t(110,118,'2.0 m'));
+/* paddle */
+S('phys6_paddle',phys6_bg(200,'#dff3ff')+`<path d="M0 150q22-8 45 0t45 0t45 0t45 0t45 0t45 0t45 0t45 0V200H0Z" fill="#7cc4ff"/>`+phys6_ln(150,28,230,160,'#8a5a2b',7)+`<ellipse cx="233" cy="166" rx="13" ry="29" transform="rotate(-31 233 166)" fill="#c98b4b" stroke="${INK}" stroke-width="2"/>`+phys6_c(150,28,8,'#ffd9b8')+phys6_c(184,84,8,'#ffd9b8')+phys6_arr(184,84,122,121,phys6_RED)+phys6_arr(233,166,268,145,phys6_GRN)+phys6_t(166,24,'top hand: pivot',{a:'start'})+phys6_t(86,108,'120 N',{c:phys6_RED})+phys6_t(204,80,'0.50 m below top',{a:'start',z:11})+phys6_t(262,132,'water F',{a:'start',c:phys6_GRN})+phys6_t(256,190,'1.10 m below top',{a:'start',z:11}));
+/* deadfall trap */
+S('phys6_trap',phys6_bg(180,'#eef6e8')+phys6_ln(0,156,360,156,INK,4)+`<path d="M60 150L282 56" stroke="#8a5a2b" stroke-width="26" stroke-linecap="round"/>`+phys6_ln(246,156,246,104,'#5b3a1c',7)+phys6_ln(246,104,258,70,'#5b3a1c',5)+phys6_ln(246,128,180,142,'#5b3a1c',5)+phys6_arr(166,90,166,138,phys6_VIO)+phys6_t(166,52,'heavy log',{z:13})+phys6_t(128,80,'weight',{c:phys6_VIO,z:11})+phys6_ln(146,83,162,94,phys6_VIO,1.2)+phys6_t(186,172,'trigger stick')+phys6_t(296,126,'support',{a:'start'})+phys6_t(296,140,'sticks',{a:'start'}));
+/* flow */
+S('phys6_flow',phys6_bg(210)+[['1 Draw every force where it acts','#e3f6f4'],['2 Pick a pivot on an unknown force','#e8f1fd'],['3 Torques: one side = other side','#f0ebff'],['4 Across = 0 and up = 0','#fff6d9']].map(([s,c],i)=>phys6_box(30,8+i*51,300,36,c,10)+phys6_t(180,31+i*51,s,{z:13})+(i<3?phys6_arr(180,45+i*51,180,59+i*51,INK,2):'')).join(''));
+S('phys6_boss',phys6_bg(150,'#3a1d2b')+`<g transform="rotate(-10 200 100)">${phys6_box(100,92,200,16,'#ef5f6b')}${phys6_c(200,60,32,phys6_VIO)}${phys6_c(189,52,7)}${phys6_c(211,52,7)}${phys6_c(189,54,3,INK)}${phys6_c(211,54,3,INK)}<path d="M185 72l7 6 8-6 8 6 7-6" fill="none" stroke="#fff" stroke-width="2.5"/></g>`+phys6_piv(200,108,32)+toonAt('j','point',20,44,1)+label(316,42,'WOBBLE',{s:16,c:'#ffe48a'})+label(316,62,'BEAST',{s:16,c:'#ffe48a'}));
+S('phys6_clear',toonAt('j','happy',84,14,1.3)+toonAt('d','happy',176,14,1.3)+`<g fill="#ffc93c" stroke="${INK}" stroke-width="1.2">${[[40,30,1],[320,40,1.2],[300,100,.8],[40,95,.9],[180,14,.7]].map(([x,y,s])=>`<path transform="translate(${x} ${y}) scale(${s})" d="M0-12l3.5 7.5 8 1-6 5.5 1.5 8-7-4-7 4 1.5-8-6-5.5 8-1z"/>`).join('')}</g>`);
+
+/* plank simulator: 6.0 m = 300 px from x=30; supports at 1.0 and 5.0 m */
+{const g=9.8,Wp=196,X=x=>30+50*x;
+ function draw(){
+  const x=+phys6_x.value,m=+phys6_m.value,W=m*g,nb=(Wp*2+W*(x-1))/4,na=Wp+W-nb,tipR=na<-1e-6,tipL=nb<-1e-6,tip=tipR||tipL,ang=tipR?9:tipL?-9:0,px=tipR?X(5):X(1);
+  const k=m/120,who=toonAt('j',tip?'wow':'happy',X(x)-24,62,.6);
+  let o=phys6_bg(200,'#eaf6ff')+phys6_ln(0,152,360,152,INK,3)+phys6_piv(X(1),120,32)+phys6_piv(X(5),120,32)
+   +`<g transform="rotate(${ang} ${px} 120)">`+phys6_box(30,110,300,10,'#e8c48a',2)+who+phys6_arr(X(x),115,X(x),+(128+30*k).toFixed(1),phys6_RED)+'</g>';
+  if(!tip){if(na>0.5)o+=phys6_arr(X(1),110,X(1),+(110-na*.06).toFixed(1),phys6_GRN);if(nb>0.5)o+=phys6_arr(X(5),110,X(5),+(110-nb*.06).toFixed(1),phys6_GRN)}
+  o+=phys6_t(X(1),168,'A at 1.0 m')+phys6_t(X(5),168,'B at 5.0 m')+phys6_t(180,190,tip?'TIPS!':'BALANCED',{c:tip?phys6_RED:phys6_GRN,z:15})+phys6_t(12,18,'green: supports, red: person',{a:'start',z:11});
+  S('phys6_sim',o);
+  phys6_xv.textContent=x.toFixed(2);phys6_mv.textContent=m;
+  phys6_na.textContent=tip?(tipR?'0 (lifts off)':(Wp+W).toFixed(0)):na.toFixed(0);
+  phys6_nb.textContent=tip?(tipL?'0 (lifts off)':(Wp+W).toFixed(0)):nb.toFixed(0);
+  phys6_tq.textContent=(W*Math.abs(x-1)).toFixed(0)+(x>1?' clockwise':x<1?' counterclockwise':'');
+  phys6_st.textContent=tip?'tipping':'equilibrium';
+  phys6_msg.textContent=tipR?'Past the balance limit on the right: A lifts off and the plank turns about B.':tipL?'Past the limit on the left: B lifts off and the plank turns about A.':'Both supports push up, the forces add to zero and the torques cancel.';
+ }
+ phys6_x.oninput=phys6_m.oninput=draw;draw()}
+</script>
+</body>
+</html>

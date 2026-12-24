@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Physics 12 · Chapter 5: Collisions</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=STIX+Two+Text:ital,wght@0,500;1,500&family=Bangers&display=swap">
+<link rel="stylesheet" href="book.css">
+<style>
+/* this chapter only (shared look: book.css) */
+.say>div{min-width:0}
+.ex h4 span:not(:first-child){color:inherit;margin-right:0;font-weight:inherit}
+.law{font-size:14.5px}
+.toc5 em{margin-left:auto;color:var(--dim);font-style:normal;white-space:nowrap}
+.al{font-size:15px}
+.tx{font-size:15px}
+</style>
+</head>
+<body>
+<div id="book">
+
+<section class="pg" data-t="Cover">
+<div class="cm cover"><span class="six">5</span><span class="ep">PHYSICS 12 · CHAPTER 5</span><h1>Collisions</h1>
+<p style="color:#1d2433;font-weight:700">Bumps, crunches and curling stones</p><svg class="fig" viewBox="0 0 360 180" id="phys5_cover"></svg></div>
+<div class="quote">Two cars are stuck together after a crash. Nobody saw it happen. Can you still find out who was speeding?<small>You will answer this on page 10.</small></div>
+<div class="cast"><div><svg viewBox="0 0 80 80" data-who="j" data-mood="happy"></svg><span><b>Jun</b><br>Grade 12. Loves a good crash (in games).</span></div>
+<div><svg viewBox="0 0 80 80" data-who="d" data-mood="point"></svg><span><b>Professor Delta</b><br>A cat shaped like Δ. Δp means change in momentum.</span></div></div>
+<div class="mapc toc5"><div><b>01</b>Elastic and inelastic<em>p. <span data-pg="01"></span></em></div><div><b>02</b>Sticking together<em>p. <span data-pg="02"></span></em></div><div><b>03</b>Collisions in 2D<em>p. <span data-pg="03"></span></em></div><div><b>04</b>The ballistic pendulum<em>p. <span data-pg="04"></span></em></div><div><b>⚙</b>Collision simulator<em>p. <span data-pg="tool"></span></em></div><div><b>✦</b>Explore and connect<em>p. <span data-pg="explore"></span></em></div><div><b>✔</b>Review and boss battle<em>p. <span data-pg="review"></span></em></div></div>
+<div class="hint">Swipe left or tap Next to turn the page →</div>
+</section>
+
+<section class="pg" data-t="Get ready">
+<div class="cm"><span class="nar">Friday night, Hillcrest curling rink, Vancouver</span><div class="say j" data-mood="happy"><div><b class="who">JUN</b>Stones go clack, stones fly off. What is there to study?</div></div><div class="say d" data-mood="point"><div><b class="who">PROF. DELTA</b>Where each stone goes, and how fast. Six quick checks first.</div></div></div>
+<div class="ready"><div class="from"><a href="phys4.html">Physics 12 · Momentum and impulse</a></div><h4>1 &nbsp;Find the momentum of a 2.0 kg cart moving at 3.0 m/s.</h4><div class="part"><button class="reveal" data-a="#p = mv = 2.0 × 3.0 = 6.0# kg·m/s, in the direction of motion.">Show answer</button></div></div>
+<div class="ready"><div class="from"><a href="phys4.html">Physics 12 · Momentum and impulse</a></div><h4>2 &nbsp;East is positive. Give the momentum of a 5.0 kg ball moving west at 2.0 m/s.</h4><div class="part"><button class="reveal" data-a="#p = 5.0 × (−2.0) = −10# kg·m/s. The minus sign means west.">Show answer</button></div></div>
+<div class="ready"><div class="from"><a href="phys4.html">Physics 12 · Conservation of momentum</a></div><h4>3 &nbsp;When is the total momentum of a system conserved?</h4><div class="part"><button class="reveal" data-a="When the net force from outside is zero (a closed, isolated system), or so small during a very short hit that we can ignore it.">Show answer</button></div></div>
+<div class="ready"><div class="from"><a href="physf5.html">Foundations · Forces and Newton’s laws</a></div><h4>4 &nbsp;During a hit, ball A pushes ball B with 50 N. How hard does B push A?</h4><div class="part"><button class="reveal" data-a="50 N, the opposite way (Newton's third law). This is why momentum is only passed from one to the other.">Show answer</button></div></div>
+<div class="ready"><div class="from"><a href="physf6.html">Foundations · Work, energy and power</a></div><h4>5 &nbsp;Find the kinetic energy of a 2.0 kg cart at 3.0 m/s. Can it be negative?</h4><div class="part"><button class="reveal" data-a="#E_k = ½mv^2 = ½ × 2.0 × 9.0 = 9.0# J. It is never negative and has no direction.">Show answer</button></div></div>
+<div class="ready"><div class="from"><a href="physf6.html">Foundations · Work, energy and power</a></div><h4>6 &nbsp;How high can a ball rise if it starts upward at 2.0 m/s? (no air drag)</h4><div class="part"><button class="reveal" data-a="#½mv^2 = mgh#, so #h = v^2/(2g) = 4.0/19.6 = 0.20# m.">Show answer</button></div></div>
+</section>
+
+<section class="pg" data-t="01 Elastic and inelastic" data-ep="01">
+<div class="strip"><div class="n">01</div><div><small>Episode 1 <span class="stars" data-ep="01"></span></small><h1>Elastic and inelastic</h1></div></div><div class="goal"><b>Learning<br>goal</b><div>Use momentum and kinetic energy to sort collisions into elastic and inelastic.</div></div><p class="lead">Curling, billiards and car bumpers all depend on what a hit keeps and what it loses.</p>
+<div class="cm"><span class="nar">A straight take-out shot</span><svg class="fig" viewBox="0 0 360 160" id="phys5_curl"></svg><div class="say j" data-mood="wow"><div><b class="who">JUN</b>My stone stopped dead! The other one took all the speed!</div></div><div class="say d" data-mood="point"><div><b class="who">PROF. DELTA</b>Equal masses, head-on, nearly perfect bounce. But why not both at half speed? Momentum would be fine with that.</div></div></div>
+<div class="think"><div class="tag">Think first</div><div class="q"><b>1</b><div>A 19 kg stone at 2.0 m/s hits an equal stone at rest. If both left at 1.0 m/s, is momentum conserved? <button class="reveal" data-a="Yes: before #19 × 2.0 = 38#, after #19 × 1.0 + 19 × 1.0 = 38# kg·m/s.">Answer</button></div></div><div class="q"><b>2</b><div>Now compare the kinetic energy. <button class="reveal" data-a="Before: #½ × 19 × 4.0 = 38# J. After: #2 × ½ × 19 × 1.0 = 19# J. Half is gone. A good curling hit does not lose that much.">Answer</button></div></div></div>
+<div class="side"><b>New words</b><span><b>Collision</b>: a short, strong push between objects. <b>Before and after</b>: a prime (′) marks a value after the hit, so <m>v_1′</m> is object 1's new velocity.</span></div>
+</section>
+
+<section class="pg" data-t="01 The two kinds" data-ep="01">
+<div class="board"><h4>Elastic and inelastic collisions</h4><div class="law">In every collision of an isolated system, total <b>momentum</b> is conserved:<span class="m eq">m_1 v_1 + m_2 v_2 = m_1 v_1′ + m_2 v_2′</span>A collision is <b>elastic</b> if total kinetic energy is also the same before and after. It is <b>inelastic</b> if some kinetic energy changes into other forms.<small>Total energy is always conserved. The “lost” kinetic energy becomes heat, sound and dents.</small></div></div>
+<h2 class="sec">How we know: carts on a track</h2><p class="tx">Cart 1 (0.50 kg, 0.60 m/s) hits cart 2 (0.50 kg, at rest) on a low-friction track. Only the bumpers change. (Ideal model numbers.)</p><svg class="fig" viewBox="0 0 360 150" id="phys5_carts"></svg>
+<table class="tbl"><tr><th>bumpers</th><th>v₁′, v₂′ (m/s)</th><th>p after (kg·m/s)</th><th>E<sub>k</sub> after (J)</th></tr><tr><td>magnets</td><td>0, 0.60</td><td>0.30</td><td>0.090</td></tr><tr><td>rubber</td><td>0.06, 0.54</td><td>0.30</td><td>0.074</td></tr><tr><td>Velcro</td><td>0.30, 0.30</td><td>0.30</td><td>0.045</td></tr></table>
+<p class="tx">Before every run: <m>p = 0.30</m> kg·m/s and <m>E_k = 0.090</m> J. Momentum never changes. Kinetic energy does.</p><svg class="fig" viewBox="0 0 360 180" id="phys5_bars"></svg><div class="cap">Kinetic energy before (grey) and after (colour), in joules.</div>
+<div class="side tip"><b>Note</b><span>Nearly perfect elastic hits happen between gas molecules, or carts with magnets that never touch. Big everyday objects always lose a little.</span></div>
+</section>
+
+<section class="pg" data-t="01 Why the velocities are fixed" data-ep="01">
+<h2 class="sec">Why an elastic hit has only one answer</h2><p class="tx">Two facts, two unknowns. Put object 1 terms on the left and object 2 terms on the right.</p>
+<div class="al"><span>momentum:</span><span><m>m_1(v_1 − v_1′) = m_2(v_2′ − v_2)</m></span><span>energy:</span><span><m>m_1(v_1^2 − v_1′^2) = m_2(v_2′^2 − v_2^2)</m></span><span>divide:</span><span><m>v_1 + v_1′ = v_2′ + v_2</m></span><span>so:</span><span><m>v_1 − v_2 = −(v_1′ − v_2′)</m></span></div>
+<p class="tx">(The division uses <m>a^2 − b^2 = (a − b)(a + b)</m>.) In words: in an elastic head-on hit, the objects <b>separate as fast as they came together</b>. When object 2 starts at rest, this gives:</p>
+<div class="thm"><h4>Elastic, head-on, target at rest</h4><div><span class="m eq">v_1′ = \frac{m_1 − m_2}{m_1 + m_2} v_1</span><span class="m eq">v_2′ = \frac{2 m_1}{m_1 + m_2} v_1</span></div></div>
+<svg class="fig" viewBox="0 0 360 200" id="phys5_cases"></svg><div class="cap">Three cases: equal masses, heavy hits light, light hits heavy.</div>
+<div class="see"><b>See</b><div style="font-size:14.5px">Equal masses: <m>v_1′ = 0</m> and <m>v_2′ = v_1</m>. That is Jun's curling shot.</div></div>
+</section>
+
+<section class="pg" data-t="01 Examples 1–3" data-ep="01">
+<div class="ex"><h4><span>Example 1</span>A 2.0 kg cart at 3.0 m/s hits a 1.0 kg cart at rest. After, they move at 1.0 m/s and 4.0 m/s. Elastic? <em class="on">on-ramp</em></h4><div class="sol"><b>Solution</b><div class="al"><span><m>p</m> before:</span><span><m>2.0 × 3.0 = 6.0</m></span><span><m>p</m> after:</span><span><m>2.0 × 1.0 + 1.0 × 4.0 = 6.0</m></span><span><m>E_k</m> before:</span><span><m>½ × 2.0 × 9.0 = 9.0</m> J</span><span><m>E_k</m> after:</span><span><m>1.0 + 8.0 = 9.0</m> J</span></div><span class="why">Momentum checks the data. Kinetic energy decides the type.</span><div class="ans">Elastic</div></div></div>
+<div class="ex"><h4><span>Example 2</span>A 0.20 kg puck at 6.0 m/s hits a 0.40 kg puck at rest, head-on and elastically. Find both velocities. <em>standard</em></h4><div class="sol"><b>Solution</b><div class="al"><span><m>v_1′</m></span><span><m>= \frac{0.20 − 0.40}{0.60} × 6.0 = −2.0</m> m/s</span><span><m>v_2′</m></span><span><m>= \frac{0.40}{0.60} × 6.0 = 4.0</m> m/s</span></div><span class="why">The minus sign: the light puck bounces back. Check: they came together at 6.0 m/s and separate at 4.0 + 2.0 = 6.0 m/s.</span><div class="ans">2.0 m/s backward, 4.0 m/s forward</div></div></div>
+<div class="ex"><h4><span>Example 3</span>A 1500 kg car at 12 m/s hits a 1000 kg car moving the same way at 4.0 m/s. The light car leaves at 13 m/s. Find the other speed and the type. <em class="tr">trap</em></h4><div class="sol"><b>Solution</b><span class="why">The target is moving, so the “target at rest” formulas do not apply. Use conservation.</span><div class="al"><span><m>p</m>:</span><span><m>18000 + 4000 = 1500 v_1′ + 13000</m></span><span></span><span><m>v_1′ = 6.0</m> m/s</span><span><m>E_k</m> before:</span><span><m>108000 + 8000 = 116000</m> J</span><span><m>E_k</m> after:</span><span><m>27000 + 84500 = 111500</m> J</span></div><div class="ans">6.0 m/s, inelastic (4500 J lost)</div></div></div>
+</section>
+
+<section class="pg" data-t="01 Practice" data-ep="01">
+<div class="prob"><h4>1 &nbsp;In an inelastic collision of an isolated system, what is conserved?</h4><div class="mc"><button data-w="Kinetic energy is exactly what changes: in the Velcro run it fell from 0.090 J to 0.045 J while p stayed 0.30. Rule: momentum is always conserved, kinetic energy only if elastic.">kinetic energy only</button><button data-r="Momentum (and total energy). Some kinetic energy turns into heat, sound and dents.">momentum, but not kinetic energy</button><button data-w="Then it would be elastic. In the Velcro run energy went 0.090 J to 0.045 J, so it is not the same. Rule: inelastic means kinetic energy changes.">momentum and kinetic energy</button></div></div>
+<div class="prob"><h4>2 &nbsp;A 0.17 kg billiard ball at 2.0 m/s hits an equal ball at rest, head-on and elastically. Find both velocities.</h4><div class="part"><button class="reveal" data-a="Equal masses swap: the first stops, the second leaves at 2.0 m/s.">Show solution</button></div></div>
+<div class="prob"><h4>3 &nbsp;A marble at 5.0 m/s bounces elastically off a resting bowling ball. The marble's new velocity is about:</h4><div class="mc"><button data-w="It stops only for equal masses. With masses 1 and 1000: #(1 − 1000)/1001 × 5.0 ≈ −5.0# m/s. Rule: a light object bounces off a very heavy one.">0</button><button data-r="#(m_1 − m_2)/(m_1 + m_2)# is close to −1, so it returns at almost the same speed.">5.0 m/s backward</button><button data-w="10 m/s is about what a light target gets from a heavy hitter. Here a 1 kg ball at 10 m/s would have 50 J, but only #½ × 25 = 12.5# J exists. Rule: no energy from nothing.">10 m/s backward</button></div></div>
+<div class="prob"><h4>4 &nbsp;A 3.0 kg cart at 4.0 m/s hits a 1.0 kg cart at rest elastically. Find both velocities.</h4><div class="part"><button class="reveal" data-a="#v_1′ = (2.0/4.0) × 4.0 = 2.0# m/s and #v_2′ = (6.0/4.0) × 4.0 = 6.0# m/s, both forward.">Show solution</button></div></div>
+<div class="prob"><h4>5 &nbsp;A 0.40 kg cart at 0.50 m/s hits a 0.60 kg cart at rest, which leaves at 0.30 m/s. Find the first cart's velocity and the kinetic energy lost.</h4><div class="part"><button class="reveal" data-a="#0.20 = 0.40 v_1′ + 0.18#, so #v_1′ = 0.050# m/s. Energy: #0.050 − (0.0005 + 0.027) = 0.0225#, about 0.023 J lost.">Show solution</button></div></div>
+<div class="cm"><span class="nar">Jun explains it to a friend</span><div class="say j" data-mood="proud"><div><b class="who">JUN</b>Inelastic hit: energy is lost, so momentum is lost too.</div></div><div class="say d" data-mood="sad"><div><b class="who">PROF. DELTA</b><span class="sfx s">Nope!</span> Forces in the hit come in equal and opposite pairs. Momentum just changes owner.</div></div></div>
+<div class="warn"><h4>Common mistake: “inelastic means momentum is lost”</h4><p class="no">Velcro run: <m>p′</m> is less than <m>p</m></p><p class="yes">Velcro run: <m>p = p′ = 0.30</m> kg·m/s</p><p style="font-size:14.5px">Only kinetic energy fell, 0.090 J to 0.045 J. <b>Rule:</b> write the momentum equation for every collision.</p></div>
+<div class="further"><div class="tag">Think further</div><p>Can an isolated collision lose momentum but keep kinetic energy?</p><div class="part"><button class="reveal" data-a="No. With no outside force, Newton's third law guarantees momentum is conserved, whatever happens to the energy.">Show idea</button></div></div>
+</section>
+
+<section class="pg" data-t="02 Sticking together" data-ep="02">
+<div class="strip"><div class="n">02</div><div><small>Episode 2 <span class="stars" data-ep="02"></span></small><h1>Completely inelastic: sticking together</h1></div></div><div class="goal"><b>Learning<br>goal</b><div>Find the shared velocity when objects stick, and the kinetic energy that changes form.</div></div><p class="lead">Rail cars coupling, a catch in hockey, and most crash investigations.</p>
+<div class="cm"><span class="nar">Rail yard near the Port of Vancouver</span><svg class="fig" viewBox="0 0 360 150" id="phys5_rail"></svg><div class="say j" data-mood="wow"><div><b class="who">JUN</b>CLANK! Now they roll as one, but slower.</div></div><div class="say d" data-mood="think"><div><b class="who">PROF. DELTA</b>Same momentum, more mass to carry it.</div></div></div>
+<div class="think"><div class="tag">Think first</div><div class="q"><b>1</b><div>A moving car couples with an identical car at rest. What happens to the speed? <button class="reveal" data-a="It halves: twice the mass shares the same momentum.">Answer</button></div></div></div>
+<div class="board"><h4>Completely inelastic collision</h4><div class="law">The objects <b>stick together</b> and leave with one velocity <m>v′</m>:<span class="m eq">v′ = \frac{m_1 v_1 + m_2 v_2}{m_1 + m_2}</span><small>This loses the most kinetic energy that momentum allows. Signs show direction.</small></div></div>
+</section>
+
+<section class="pg" data-t="02 Why energy is lost" data-ep="02">
+<h2 class="sec">Why it is true</h2><p class="tx">Write kinetic energy using momentum:</p><div class="al"><span><m>E_k</m></span><span><m>= ½mv^2 = \frac{p^2}{2m}</m></span></div><p class="tx">The momentum <m>p</m> is the same before and after. The moving mass grows from <m>m_1</m> to <m>m_1 + m_2</m>. So for a target at rest:</p>
+<div class="thm"><h4>Fraction of kinetic energy kept</h4><div><span class="m eq">\frac{E_k′}{E_k} = \frac{m_1}{m_1 + m_2}</span><span style="font-size:14px;color:var(--dim)">Only when the target starts at rest and they stick.</span></div></div>
+<svg class="fig" viewBox="0 0 360 210" id="phys5_frac"></svg><div class="cap">Fraction kept against mass ratio m₂/m₁. A heavier target takes more.</div>
+<div class="see"><b>See</b><div style="font-size:14.5px">Velcro carts: equal masses, so the fraction is ½. Energy fell from 0.090 J to 0.045 J. It matches.</div></div>
+<p class="tx">Why can't all of it disappear here? The pair still has momentum, so it must still move, and moving means kinetic energy.</p>
+</section>
+
+<section class="pg" data-t="02 Examples 4–6" data-ep="02">
+<div class="ex"><h4><span>Example 4</span>A <m>6.0 × 10^4</m> kg rail car at 2.0 m/s couples with a <m>9.0 × 10^4</m> kg car at rest. Find the speed and energy lost. <em class="on">on-ramp</em></h4><div class="sol"><b>Solution</b><div class="al"><span><m>v′</m></span><span><m>= \frac{1.2 × 10^5}{1.5 × 10^5} = 0.80</m> m/s</span><span>before:</span><span><m>½(6.0 × 10^4)(4.0) = 1.20 × 10^5</m> J</span><span>after:</span><span><m>½(1.5 × 10^5)(0.64) = 4.8 × 10^4</m> J</span></div><span class="why">60% changed into heat, sound and bending in the couplers.</span><div class="ans">0.80 m/s, <m>7.2 × 10^4</m> J lost</div></div></div>
+<div class="ex"><h4><span>Example 5</span>A 1500 kg car moving east at 14 m/s meets a 2500 kg truck moving west at 10 m/s head-on. They lock together. Find <m>v′</m>. <em>standard</em></h4><div class="sol"><b>Solution</b>East is +.<div class="al"><span><m>p</m></span><span><m>= 1500(14) + 2500(−10) = −4000</m></span><span><m>v′</m></span><span><m>= \frac{−4000}{4000} = −1.0</m> m/s</span></div><span class="why">Kinetic energy drops from 272 000 J to 2000 J.</span><div class="ans">1.0 m/s west</div></div></div>
+<svg class="fig" viewBox="0 0 360 170" id="phys5_skid"></svg><div class="cap">Example 6: hit, then skid. Two separate stages.</div>
+<div class="ex"><h4><span>Example 6</span>A 1200 kg car hits a stopped 1800 kg van. They lock and skid 9.0 m, with friction coefficient 0.70. The limit is 60 km/h. How fast was the car? <em class="tr">trap</em></h4><div class="sol"><b>Solution</b><span class="why">Work backward. Skid: friction removes all the kinetic energy, <m>½Mv′^2 = μMgd</m>.</span><div class="al"><span><m>v′</m></span><span><m>= \sqrt{2 × 0.70 × 9.8 × 9.0} = 11.1</m> m/s</span><span>hit:</span><span><m>1200 v = 3000 × 11.1</m></span><span><m>v</m></span><span><m>= 27.8</m> m/s</span></div><span class="why">Never use energy conservation across the crash itself. About 100 km/h.</span><div class="ans">28 m/s: speeding in a 60 km/h zone</div></div></div>
+</section>
+
+<section class="pg" data-t="02 Practice and Together" data-ep="02">
+<div class="together"><div class="tag">Together</div><p>A 2.0 kg lump at 5.0 m/s sticks to a 3.0 kg block at rest.</p><p>Momentum before: <span class="blank" data-k="10"></span> kg·m/s</p><p>Shared mass: <span class="blank" data-k="5.0"></span> kg</p><p>Shared velocity: <span class="blank" data-k="2.0"></span> m/s</p><p>Kinetic energy before: <span class="blank" data-k="25"></span> J, after: <span class="blank" data-k="10"></span> J</p><div class="picks"><button>25</button><button>2.0</button><button>10</button><button>5.0</button><button>10</button></div><p class="done">Momentum stayed 10. Energy kept: 10/25 = 2.0/5.0, just as the rule says.</p></div>
+<div class="prob"><h4>1 &nbsp;A 70 kg skater at 4.0 m/s scoops up a 30 kg child standing still. Find their speed.</h4><div class="part"><button class="reveal" data-a="#v′ = 70 × 4.0/100 = 2.8# m/s.">Show solution</button></div></div>
+<div class="prob"><h4>2 &nbsp;A 2.0 kg clay lump at 6.0 m/s sticks to a 4.0 kg block at rest. The speed after is:</h4><div class="mc"><button data-w="You divided by the block's mass only: #12/4.0 = 3.0#. The clay rides along too: #12/6.0 = 2.0#. Rule: divide by the total mass.">3.0 m/s</button><button data-r="#12/(2.0 + 4.0) = 2.0# m/s.">2.0 m/s</button><button data-w="Then momentum would be #6.0 × 6.0 = 36#, but only 12 exists. Rule: more mass, same momentum, less speed.">6.0 m/s</button></div></div>
+<div class="prob"><h4>3 &nbsp;Two identical cars at equal speeds hit head-on and stick. How much of the kinetic energy changes form?</h4><div class="mc"><button data-w="Half applies to a target at rest. Here #p = mv − mv = 0#, so #v′ = 0# and 0 J of motion is left. Rule: find p first.">half</button><button data-r="Total momentum is zero, so the wreck is at rest: every joule of kinetic energy changes form.">all of it</button><button data-w="Energy has no direction, so the two amounts do not cancel: #½mv^2 + ½mv^2# before, 0 after. Rule: momentum can cancel, kinetic energy cannot.">none</button></div></div>
+<div class="prob"><h4>4 &nbsp;A 5000 kg truck at 3.0 m/s bumps a 3000 kg truck moving the same way at 1.0 m/s. They stick. Find <m>v′</m>.</h4><div class="part"><button class="reveal" data-a="#v′ = (15000 + 3000)/8000 = 2.25#, about 2.3 m/s.">Show solution</button></div></div>
+<div class="cm"><span class="nar">Jun redoes Example 5</span><div class="say j" data-mood="happy"><div><b class="who">JUN</b>21 000 plus 25 000, divide by 4000. They fly off at 11.5 m/s!</div></div><div class="say d" data-mood="point"><div><b class="who">PROF. DELTA</b>The truck was going the <b>other way</b>.</div></div></div>
+<div class="warn"><h4>Common mistake: dropping the direction sign</h4><p class="no"><m>v′ = \frac{21000 + 25000}{4000} = 11.5</m></p><p class="yes"><m>v′ = \frac{21000 − 25000}{4000} = −1.0</m></p><p style="font-size:14.5px"><b>Rule:</b> choose a positive direction first, then give every velocity a sign.</p></div>
+<div class="further"><div class="tag">Think further</div><p>Why do cars have crumple zones, if the energy “lost” has to go somewhere?</p><div class="part"><button class="reveal" data-a="Bending metal soaks up the energy. It also makes the stop take longer, so by impulse the force on people is smaller.">Show idea</button></div></div>
+</section>
+
+<section class="pg" data-t="03 Collisions in 2D" data-ep="03">
+<div class="strip"><div class="n">03</div><div><small>Episode 3 <span class="stars" data-ep="03"></span></small><h1>Collisions in 2D</h1></div></div><div class="goal"><b>Learning<br>goal</b><div>Conserve momentum separately in two directions.</div></div><p class="lead">Most real hits are off-centre: glancing curling shots, crashes at intersections.</p>
+<div class="cm"><span class="nar">An intersection in Surrey, on an investigator's map</span><svg class="fig" viewBox="0 0 360 220" id="phys5_cross"></svg><div class="say j" data-mood="confused"><div><b class="who">JUN</b>One car goes east, one goes north, the wreck goes diagonally. Which way is “positive”?</div></div><div class="say d" data-mood="point"><div><b class="who">PROF. DELTA</b>Two ways: east is +x, north is +y. Keep two separate accounts.</div></div></div>
+<div class="think"><div class="tag">Think first</div><div class="q"><b>1</b><div>Before the hit, only the car going north has northward momentum. Where does it go? <button class="reveal" data-a="It becomes the northward part of the wreck's momentum. None of it can turn into eastward momentum.">Answer</button></div></div></div>
+<div class="board"><h4>Momentum is a vector</h4><div class="law">In an isolated collision, each component is conserved on its own:<span class="m eq">Σp_x = Σp_x′</span><span class="m eq">Σp_y = Σp_y′</span><small>Kinetic energy is one number, not two: it has no components.</small></div></div>
+</section>
+
+<section class="pg" data-t="03 How we know" data-ep="03">
+<h2 class="sec">Why it is true</h2><p class="tx">The push of A on B is equal and opposite to the push of B on A. That is true for the whole arrow, so it is true for its <m>x</m> part and its <m>y</m> part.</p>
+<h2 class="sec">How we know: the air table</h2><p class="tx">Two 0.50 kg pucks float on air. A moves east at 4.0 m/s, B is at rest. A camera records them after the hit. (Ideal model numbers.)</p><svg class="fig" viewBox="0 0 360 220" id="phys5_pucks"></svg><div class="cap">Top view after the hit: A at 60° north, B at 30° south.</div>
+<table class="tbl"><tr><th></th><th>pₓ (kg·m/s)</th><th>p<sub>y</sub> (kg·m/s)</th></tr><tr><td>before</td><td>2.00</td><td>0</td></tr><tr><td>A after</td><td>0.50</td><td>+0.87</td></tr><tr><td>B after</td><td>1.50</td><td>−0.87</td></tr><tr><td>total after</td><td>2.00</td><td>0</td></tr></table>
+<p class="tx">Tip to tail, the two arrows after add up to the arrow before:</p><svg class="fig" viewBox="0 0 360 150" id="phys5_tri"></svg>
+<div class="side"><b>Recall</b><span>Parts of an arrow at angle <m>θ</m> from the x-axis: <m>p_x = p cos θ</m>, <m>p_y = p sin θ</m>. Size: <m>p = \sqrt{p_x^2 + p_y^2}</m>. Angle: <m>tan θ = p_y / p_x</m>.</span></div>
+</section>
+
+<section class="pg" data-t="03 Examples 7–9" data-ep="03">
+<div class="ex"><h4><span>Example 7</span>A 1500 kg car going east at 12 m/s and a 2000 kg van going north at 9.0 m/s collide and lock. Find <m>v′</m>. <em class="on">on-ramp</em></h4><div class="sol"><b>Solution</b><div class="al"><span><m>p_x</m></span><span><m>= 1500 × 12 = 18000</m></span><span><m>p_y</m></span><span><m>= 2000 × 9.0 = 18000</m></span><span><m>p</m></span><span><m>= \sqrt{18000^2 + 18000^2} = 25456</m></span><span><m>v′</m></span><span><m>= 25456/3500 = 7.3</m> m/s</span></div><span class="why">Equal parts, so the angle is 45°.</span><div class="ans">7.3 m/s, 45° north of east</div></div></div>
+<div class="ex"><h4><span>Example 8</span>In the air-table test, A leaves at 2.0 m/s, 60° north of east. Find B's velocity, and test if the hit is elastic. <em>standard</em></h4><div class="sol"><b>Solution</b>Equal masses cancel.<div class="al"><span><m>x</m>:</span><span><m>4.0 = 2.0 cos 60° + v_x</m>, so <m>v_x = 3.0</m></span><span><m>y</m>:</span><span><m>0 = 2.0 sin 60° + v_y</m>, so <m>v_y = −1.73</m></span><span><m>v</m></span><span><m>= \sqrt{9.0 + 3.0} = 3.5</m> m/s</span></div><span class="why">Energy per ½m: before 16, after 4.0 + 12 = 16. Elastic.</span><div class="ans">3.5 m/s, 30° south of east, elastic</div></div></div>
+<div class="ex"><h4><span>Example 9</span>A 2.0 kg puck at 5.0 m/s east hits a 3.0 kg puck at rest. The first leaves at 2.0 m/s due north. Find the second. <em class="tr">trap</em></h4><div class="sol"><b>Solution</b><div class="al"><span><m>x</m>:</span><span><m>10 = 0 + 3.0 v_x</m>, so <m>v_x = 3.33</m></span><span><m>y</m>:</span><span><m>0 = 4.0 + 3.0 v_y</m>, so <m>v_y = −1.33</m></span><span><m>v</m></span><span><m>= \sqrt{3.33^2 + 1.33^2} = 3.6</m> m/s</span></div><span class="why">“Due north” means no x-momentum for puck 1. Angle: <m>tan θ = 1.33/3.33</m>, θ = 22°.</span><div class="ans">3.6 m/s, 22° south of east</div></div></div>
+</section>
+
+<section class="pg" data-t="03 Practice" data-ep="03">
+<div class="prob"><h4>1 &nbsp;A puck hits an equal puck at rest, off-centre and elastically. The angle between their paths after is:</h4><div class="mc"><button data-w="180° means back to back. Then the total would point along one path, and the energy #v_1′^2 + v_2′^2 = v^2# would fail: #2^2 + 3.46^2 = 4^2# needs a right angle. Rule: equal masses leave at 90°.">180°</button><button data-r="Momentum gives #v = v_1′ + v_2′# as arrows; energy gives #v^2 = v_1′^2 + v_2′^2#. That is Pythagoras, so a right angle.">90°</button><button data-w="At 45° with speeds 2 and 3.46, adding the arrows gives 5.1, not the 4.0 we started with. Rule: equal-mass elastic hits give 90°.">45°</button></div></div>
+<div class="prob"><h4>2 &nbsp;A 1.0 kg lump going east at 3.0 m/s and a 2.0 kg lump going north at 2.0 m/s stick. Find <m>v′</m>.</h4><div class="part"><button class="reveal" data-a="#p_x = 3.0#, #p_y = 4.0#, so #p = 5.0# and #v′ = 5.0/3.0 = 1.7# m/s, 53° north of east.">Show solution</button></div></div>
+<div class="prob"><h4>3 &nbsp;Two 1000 kg cars, one going east and one north, each at 20 m/s, lock together. The speed after is:</h4><div class="mc"><button data-w="You added sizes: #40000/2000 = 20#. The arrows are at right angles: #\sqrt{20000^2 + 20000^2} = 28300#. Rule: add momenta as vectors.">20 m/s</button><button data-r="#28300/2000 = 14# m/s, to the north-east.">14 m/s</button><button data-w="28 is #\sqrt{20^2 + 20^2}#: you forgot the doubled mass, 2000 kg. #28300/2000 = 14#. Rule: divide by total mass.">28 m/s</button></div></div>
+<div class="prob"><h4>4 &nbsp;A curling stone at 2.0 m/s hits an equal stone at rest (take it as elastic). It leaves at 1.2 m/s, 53° left. Find the other stone's velocity. (cos 53° = 0.60)</h4><div class="part"><button class="reveal" data-a="The paths are 90° apart: the other goes 37° right. #v^2 = 4.0 − 1.44 = 2.56#, so 1.6 m/s. Check x: #1.2 × 0.60 + 1.6 × 0.80 = 2.0#.">Show solution</button></div></div>
+<div class="cm"><span class="nar">Jun checks Example 7</span><div class="say j" data-mood="proud"><div><b class="who">JUN</b>18 000 and 18 000 is 36 000. Divide by 3500: 10.3 m/s!</div></div><div class="say d" data-mood="sad"><div><b class="who">PROF. DELTA</b>East plus north is not more east.</div></div></div>
+<div class="warn"><h4>Common mistake: adding momentum sizes</h4><p class="no"><m>p = 18000 + 18000 = 36000</m></p><p class="yes"><m>p = \sqrt{18000^2 + 18000^2} ≈ 25500</m></p><p style="font-size:14.5px"><b>Rule:</b> draw the arrows first. At right angles, use Pythagoras.</p></div>
+<div class="further"><div class="tag">Think further</div><p>A firework at rest bursts into three pieces. Two fly east and north. Where must the third go?</p><div class="part"><button class="reveal" data-a="South-west-ish: its momentum must cancel the sum of the other two, because the total stays zero.">Show idea</button></div></div>
+</section>
+
+<section class="pg" data-t="04 The ballistic pendulum" data-ep="04">
+<div class="strip"><div class="n">04</div><div><small>Episode 4 <span class="stars" data-ep="04"></span></small><h1>The ballistic pendulum</h1></div></div><div class="goal"><b>Learning<br>goal</b><div>Find a high speed from a small swing, using two laws in two stages.</div></div><p class="lead">Before electronic timers, this was how people measured projectile speeds.</p>
+<div class="cm"><span class="nar">Physics lab, after school</span><svg class="fig" viewBox="0 0 360 180" id="phys5_lab"></svg><div class="say j" data-mood="wow"><div><b class="who">JUN</b>The ball shoots into the cup too fast to see. My stopwatch is useless.</div></div><div class="say d" data-mood="point"><div><b class="who">PROF. DELTA</b>So measure something slow: how high the cup swings.</div></div></div>
+<div class="think"><div class="tag">Think first</div><div class="q"><b>1</b><div>The ball sticks in the cup. Is kinetic energy conserved in that hit? <button class="reveal" data-a="No. Sticking is completely inelastic. Only momentum can be used for the hit.">Answer</button></div></div><div class="q"><b>2</b><div>After the hit, the cup swings up with no friction. What is conserved now? <button class="reveal" data-a="Mechanical energy: kinetic changes into gravitational potential energy. Momentum is not, because gravity and the string act for a long time.">Answer</button></div></div></div>
+</section>
+
+<section class="pg" data-t="04 Two stages, two laws" data-ep="04">
+<svg class="fig" viewBox="0 0 360 220" id="phys5_pend"></svg><div class="cap">Ball (m) sticks in the bob (M). The pair rises a height h.</div>
+<div class="al"><span>1. hit (momentum):</span><span><m>mv = (m + M)V</m></span><span>2. swing (energy):</span><span><m>½(m + M)V^2 = (m + M)gh</m></span><span>from 2:</span><span><m>V = \sqrt{2gh}</m></span></div>
+<div class="board"><h4>Ballistic pendulum</h4><div class="law"><span class="m eq">v = \frac{m + M}{m} \sqrt{2gh}</span><small>If you measure the swing angle instead: <m>h = L(1 − cos θ)</m>, with <m>L</m> the string length.</small></div></div>
+<h2 class="sec">How we know: check it a second way</h2><p class="tx">Ball <m>m = 0.060</m> kg, cup <m>M = 0.240</m> kg, rise <m>h = 0.080</m> m. Then <m>V = 1.25</m> m/s and <m>v = 5 × 1.25 = 6.3</m> m/s.</p><p class="tx">Now remove the cup and fire level from a 0.90 m high table. The fall takes <m>t = \sqrt{2 × 0.90/9.8} = 0.43</m> s, so the ball should land <m>6.3 × 0.43 = 2.7</m> m away. In the ideal model it does: two methods, one speed.</p><svg class="fig" viewBox="0 0 360 140" id="phys5_range"></svg>
+</section>
+
+<section class="pg" data-t="04 Examples 10–12" data-ep="04">
+<div class="ex"><h4><span>Example 10</span>A 0.020 kg dart sticks in a hanging 0.480 kg block, which rises 0.050 m. Find the dart's speed. <em class="on">on-ramp</em></h4><div class="sol"><b>Solution</b><div class="al"><span><m>V</m></span><span><m>= \sqrt{2 × 9.8 × 0.050} = 0.99</m> m/s</span><span><m>v</m></span><span><m>= \frac{0.500}{0.020} × 0.99 = 24.7</m> m/s</span></div><div class="ans">25 m/s</div></div></div>
+<div class="ex"><h4><span>Example 11</span>A 0.10 kg ball at 8.0 m/s sticks in a 0.30 kg bob. How high does it rise? <em>standard</em></h4><div class="sol"><b>Solution</b><div class="al"><span><m>V</m></span><span><m>= \frac{0.10 × 8.0}{0.40} = 2.0</m> m/s</span><span><m>h</m></span><span><m>= \frac{V^2}{2g} = \frac{4.0}{19.6} = 0.20</m> m</span></div><span class="why">Same two stages, run forward.</span><div class="ans">0.20 m</div></div></div>
+<div class="ex"><h4><span>Example 12</span>A 0.050 kg ball sticks in a 0.95 kg bob on a 1.2 m string, which swings to 25°. Find the ball's speed. <em class="tr">trap</em></h4><div class="sol"><b>Solution</b><span class="why">h is not the string length, and not the arc.</span><div class="al"><span><m>h</m></span><span><m>= 1.2(1 − cos 25°) = 0.112</m> m</span><span><m>V</m></span><span><m>= \sqrt{19.6 × 0.112} = 1.48</m> m/s</span><span><m>v</m></span><span><m>= \frac{1.00}{0.050} × 1.48 = 29.7</m> m/s</span></div><div class="ans">30 m/s</div></div></div>
+</section>
+
+<section class="pg" data-t="04 Practice" data-ep="04">
+<div class="prob"><h4>1 &nbsp;Which is conserved during the hit, and which during the swing?</h4><div class="mc"><button data-w="The hit loses most kinetic energy: in Example 10 it goes from 6.1 J to 0.25 J. Rule: a sticking hit conserves momentum only.">energy in the hit, momentum in the swing</button><button data-r="Momentum in the short hit; mechanical energy in the frictionless swing.">momentum in the hit, energy in the swing</button><button data-w="In the swing the momentum goes from 0.50 × 0.99 = 0.50 kg·m/s to zero at the top, because outside forces act. Rule: momentum needs an isolated system.">momentum in both</button></div></div>
+<div class="prob"><h4>2 &nbsp;A pendulum bob with a ball stuck in it rises 0.20 m. Find <m>V</m> just after the hit.</h4><div class="part"><button class="reveal" data-a="#V = \sqrt{2 × 9.8 × 0.20} = 2.0# m/s.">Show solution</button></div></div>
+<div class="prob"><h4>3 &nbsp;In Example 10, someone writes <m>½mv^2 = (m + M)gh</m>. What speed do they get, and is it right?</h4><div class="mc"><button data-r="#v^2 = 2 × 0.500 × 9.8 × 0.050/0.020 = 24.5#, so 4.9 m/s. Far too small: the energy turned to heat in the hit was left out.">4.9 m/s, wrong</button><button data-w="4.9 m/s would give the pair only #V = 0.020 × 4.9/0.500 = 0.20# m/s and a rise of 2 mm, not 50 mm. Rule: momentum first, then energy.">4.9 m/s, right</button><button data-w="25 m/s is the correct answer, but this equation gives #\sqrt{24.5} = 4.9#. Rule: never use energy across a sticking hit.">25 m/s, right</button></div></div>
+<div class="prob"><h4>4 &nbsp;A 0.010 kg pellet at 200 m/s sticks in a 1.99 kg block on strings. How high does the block rise?</h4><div class="part"><button class="reveal" data-a="#V = 0.010 × 200/2.00 = 1.0# m/s, #h = 1.0/19.6 = 0.051# m.">Show solution</button></div></div>
+<div class="prob"><h4>5 &nbsp;In Example 10, what percent of the dart's kinetic energy is left after the hit?</h4><div class="part"><button class="reveal" data-a="#m/(m + M) = 0.020/0.500 = 0.04#: only 4%. The other 96% becomes heat, sound and a hole.">Show solution</button></div></div>
+<div class="cm"><span class="nar">Jun tries a shortcut</span><div class="say j" data-mood="happy"><div><b class="who">JUN</b>Energy is energy! Ball's ½mv² goes straight into height.</div></div><div class="say d" data-mood="point"><div><b class="who">PROF. DELTA</b>Then where did the warm, squashed wood get its energy?</div></div></div>
+<div class="warn"><h4>Common mistake: one energy equation for the whole thing</h4><p class="no"><m>½mv^2 = (m + M)gh</m></p><p class="yes"><m>mv = (m + M)V</m>, then <m>V^2 = 2gh</m></p><p style="font-size:14.5px"><b>Rule:</b> split the story at the moment the hit ends.</p></div>
+<div class="further"><div class="tag">Think further</div><p>Would a ball that bounces off the bob make it swing higher or lower than one that sticks?</p><div class="part"><button class="reveal" data-a="Higher. Bouncing back reverses the ball's momentum, so the bob must receive more than #mv#.">Show idea</button></div></div>
+</section>
+
+<section class="pg tool" data-t="Tech tool: collision simulator">
+<div class="strip"><div class="n">⚙</div><div><small>Tech tool</small><h1>Collision simulator</h1></div></div><p class="tx">Two carts on a line. Right is positive. Bounciness 1 is elastic, 0 is sticking. (Bounciness = speed apart ÷ speed together.) Drag “time” to play the hit.</p><svg class="fig" viewBox="0 0 360 170" id="phys5_sim"></svg>
+<label>mass 1 = <span id="phys5_m1v"></span> kg</label><input type="range" id="phys5_m1" min="0.5" max="4" step="0.5" value="2">
+<label>mass 2 = <span id="phys5_m2v"></span> kg</label><input type="range" id="phys5_m2" min="0.5" max="4" step="0.5" value="1">
+<label>velocity 1 = <span id="phys5_u1v"></span> m/s</label><input type="range" id="phys5_u1" min="1" max="6" step="0.5" value="3">
+<label>velocity 2 = <span id="phys5_u2v"></span> m/s</label><input type="range" id="phys5_u2" min="-4" max="0" step="0.5" value="0">
+<label>bounciness = <span id="phys5_ev"></span></label><input type="range" id="phys5_e" min="0" max="1" step="0.1" value="1">
+<label>time (hit at 0) = <span id="phys5_tv"></span> s</label><input type="range" id="phys5_t" min="-1" max="1" step="0.05" value="-0.6">
+<div class="read"><div>v₁ after (m/s)<b id="phys5_r1"></b></div><div>v₂ after (m/s)<b id="phys5_r2"></b></div><div>momentum before → after<b id="phys5_r3"></b></div><div>kinetic energy kept<b id="phys5_r4"></b></div></div>
+<div class="side tip"><b>Verdict</b><span id="phys5_msg"></span></div>
+<div class="think"><div class="tag">Think first</div><div class="q"><b>1</b><div>Make cart 1 stop dead in the hit. What settings do it? <button class="reveal" data-a="Equal masses, velocity 2 = 0, bounciness 1. (A heavier target can also do it with less bounce.)">Answer</button></div></div></div>
+</section>
+
+<section class="pg explore" data-t="Explore and connect">
+<div class="strip"><div class="n">✦</div><div><small>Explore and connect</small><h1>Collisions that do work</h1></div></div><h2 class="sec">BC and First Peoples: splitting cedar</h2><svg class="fig" viewBox="0 0 360 180" id="phys5_maul"></svg><div class="cap">A stone hand maul striking a wedge in a redcedar log.</div>
+<p class="tx">First Peoples of the Northwest Coast have long split planks from western redcedar using wedges of wood or antler, driven by heavy <b>hand mauls</b>, many of them shaped from stone. It is a collision put to work: a heavy maul passes most of its energy on to a light wedge, instead of losing it in the hit.</p>
+<div class="ex"><h4><span>Example 13</span>A 3.0 kg maul at 4.0 m/s strikes a 1.0 kg wedge and they move in together. The wood stops them in 0.010 m. Find the average stopping force. (made-up sizes) <em>standard</em></h4><div class="sol"><b>Solution</b><div class="al"><span>hit:</span><span><m>V = \frac{3.0 × 4.0}{4.0} = 3.0</m> m/s</span><span>energy left:</span><span><m>½(4.0)(9.0) = 18</m> J (of 24 J)</span><span>stop:</span><span><m>F = \frac{18}{0.010} = 1800</m> N</span></div><span class="why">We ignore the small push of the hand and gravity. A heavy maul keeps 3.0/4.0 = 75% of the energy.</span><div class="ans">about <m>1.8 × 10^3</m> N</div></div></div>
+<h2 class="sec">A desk toy: Newton's cradle</h2><svg class="fig" viewBox="0 0 360 140" id="phys5_cradle"></svg><p class="tx">Lift one steel ball and exactly one flies out the other side. Two balls at half speed would keep the momentum but only half the kinetic energy. Steel balls are nearly elastic, so that does not happen.</p>
+<div class="further"><div class="tag">Think further</div><p>In a nuclear reactor, fast neutrons are slowed by hitting light nuclei. Why light ones, not lead?</p><div class="part"><button class="reveal" data-a="A light ball bounces off a heavy one keeping nearly all its speed. Against a nucleus of similar mass it hands over most of its energy, like the curling stone.">Show idea</button></div></div>
+</section>
+
+<section class="pg review" data-t="Review: summary">
+<div class="strip"><div class="n">✔</div><div><small>Chapter 5 · Collisions</small><h1>Review</h1></div></div><div class="board"><h4>Delta's summary</h4><div class="law"><small>❶ Every isolated collision: momentum is conserved.</small><span class="m eq">m_1 v_1 + m_2 v_2 = m_1 v_1′ + m_2 v_2′</span><small>❷ Elastic: kinetic energy too, so speed apart = speed together.</small><br><small>❸ Stick together:</small><span class="m eq">v′ = \frac{m_1 v_1 + m_2 v_2}{m_1 + m_2}</span><small>❹ 2D: conserve <m>p_x</m> and <m>p_y</m> separately.</small><br><small>❺ Pendulum: momentum for the hit, energy for the swing.</small><span class="m eq">v = \frac{m + M}{m} \sqrt{2gh}</span></div></div>
+<div class="sum"><h4>Traps to dodge</h4><p style="font-size:14.5px"><span class="hl">inelastic does not mean momentum is lost</span></p><p style="font-size:14.5px"><span class="hl">give every velocity a sign</span></p><p style="font-size:14.5px"><span class="hl">never add momentum sizes at an angle</span></p><p style="font-size:14.5px"><span class="hl">no energy equation across a sticking hit</span></p></div>
+<svg class="fig" viewBox="0 0 360 250" id="phys5_flow"></svg><div class="cap">A route for any collision problem.</div>
+<div class="cm"><div class="say d" data-mood="point"><div><b class="who">PROF. DELTA</b>Next: 5 Basic, 5 Standard, then the <b>Boss</b>. Paper first, then tap.</div></div></div>
+</section>
+
+<section class="pg review" data-t="Review: Basic 01–05">
+<div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>01 &nbsp;In a completely inelastic collision the objects:</h4><div class="mc"><button data-w="That describes an elastic bounce. A 1 kg lump at 2 m/s sticking to 1 kg keeps 1 J of 2 J. Rule: completely inelastic means they stick.">bounce apart with no energy loss</button><button data-r="One shared velocity, momentum conserved, some kinetic energy changed to other forms.">stick and move together</button><button data-w="Not always: a 1 kg lump at 2 m/s sticking to 1 kg leaves at 1 m/s, not 0. They stop only when total momentum is 0. Rule: momentum decides.">always stop dead</button></div></div>
+<div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>02 &nbsp;A 4.0 kg cart at 3.0 m/s sticks to a 2.0 kg cart at rest. Find <m>v′</m>.</h4><div class="part"><button class="reveal" data-a="#v′ = 12/6.0 = 2.0# m/s.">Show solution</button></div></div>
+<div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>03 &nbsp;Equal 2.0 kg pucks, one at 4.0 m/s, one at rest, hit head-on elastically. After, their velocities are:</h4><div class="mc"><button data-w="Momentum works, 4 + 4 = 8, but energy is #2 × ½ × 2.0 × 4 = 8# J, not 16 J. Rule: elastic keeps kinetic energy.">2.0 and 2.0 m/s</button><button data-r="They swap: momentum 8.0 and energy 16 J are both unchanged.">0 and 4.0 m/s</button><button data-w="Momentum would be #−8 + 0 = −8#, but it must stay +8 kg·m/s. Rule: check momentum with signs.">−4.0 and 0 m/s</button></div></div>
+<div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>04 &nbsp;A 1.0 kg ball at 5.0 m/s hits a 4.0 kg ball at rest, head-on and elastically. Find both velocities.</h4><div class="part"><button class="reveal" data-a="#v_1′ = (−3.0/5.0) × 5.0 = −3.0# m/s, #v_2′ = (2.0/5.0) × 5.0 = 2.0# m/s. Energy: #4.5 + 8.0 = 12.5# J.">Show solution</button></div></div>
+<div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>05 &nbsp;Total kinetic energy is 40 J before a hit and 40 J after. The hit is:</h4><div class="mc"><button data-r="Same total kinetic energy means elastic.">elastic</button><button data-w="Inelastic means a change: #40 − 40 = 0# J changed here. Rule: compare total kinetic energy.">inelastic</button><button data-w="Sticking to a resting target always loses some: 40 J might drop to 20 J. Rule: no loss means elastic.">completely inelastic</button></div></div>
+</section>
+
+<section class="pg review" data-t="Review: Standard 06–10">
+<div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>06 &nbsp;A 3.0 kg lump moving right at 2.0 m/s and a 1.0 kg lump moving left at 6.0 m/s stick. <m>v′</m> is:</h4><div class="mc"><button data-w="You added sizes: #(6 + 6)/4 = 3.0#. With signs #6 − 6 = 0#. Rule: left is negative.">3.0 m/s right</button><button data-r="#p = 3.0 × 2.0 − 1.0 × 6.0 = 0#, so the pair is at rest.">0</button><button data-w="You averaged velocities, #(2 − 6)/2 = −2#, ignoring mass: #p = 4 × (−2) = −8#, not 0. Rule: weight each velocity by mass.">2.0 m/s left</button></div></div>
+<div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>07 &nbsp;How much kinetic energy changes form in question 06?</h4><div class="part"><button class="reveal" data-a="Before: #6.0 + 18 = 24# J. After: 0. All 24 J changes form.">Show solution</button></div></div>
+<div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>08 &nbsp;A 2.0 kg lump going east at 6.0 m/s and a 4.0 kg lump going north at 4.0 m/s stick. The speed after is:</h4><div class="mc"><button data-w="You added sizes: #(12 + 16)/6 = 4.7#. They are at right angles: #p = 20#. Rule: use Pythagoras.">4.7 m/s</button><button data-r="#p = \sqrt{12^2 + 16^2} = 20#, #v′ = 20/6.0 = 3.3# m/s.">3.3 m/s</button><button data-w="20 is the momentum in kg·m/s, not a speed. Divide by 6.0 kg: 3.3. Rule: #v = p/m#.">20 m/s</button></div></div>
+<div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>09 &nbsp;A 0.015 kg pellet sticks in a 0.985 kg pendulum block, which rises 0.10 m. Find the pellet's speed.</h4><div class="part"><button class="reveal" data-a="#V = \sqrt{19.6 × 0.10} = 1.40# m/s, #v = (1.000/0.015) × 1.40 = 93# m/s.">Show solution</button></div></div>
+<div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>10 &nbsp;A 1000 kg car at 20 m/s rear-ends a 1000 kg car going 10 m/s. The front car leaves at 18 m/s. Find the other velocity and the kinetic energy lost.</h4><div class="part"><button class="reveal" data-a="#v′ = 20 + 10 − 18 = 12# m/s. Before: 250 000 J. After: #72000 + 162000 = 234000# J. Lost: 16 000 J.">Show solution</button></div></div>
+</section>
+
+<section class="pg review boss" data-t="Boss battle and chapter clear">
+<div class="strip"><div class="n">☠</div><div><small>Challenge 11–14</small><h1>Boss battle!</h1></div></div><div class="cm"><svg class="fig" viewBox="0 0 360 150" id="phys5_boss"></svg><div class="hp" data-hits="4">BOSS HP <i></i></div><div class="say d" data-mood="point"><div><b class="who">PROF. DELTA</b>The Crunch Golem! Each problem you crack takes a quarter of its HP.</div></div></div>
+<div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>11 &nbsp;A ball hits a resting ball elastically, head-on, and bounces back at one third of its speed. The resting ball's mass is:</h4><div class="mc"><button data-w="Try #m_2 = 3m_1#: #(1 − 3)/(1 + 3) = −0.50#, half the speed, not a third. Rule: solve #(m_1 − m_2)/(m_1 + m_2) = −1/3#.">3 times as big</button><button data-r="#(m_1 − m_2)/(m_1 + m_2) = −1/3# gives #m_2 = 2m_1#.">2 times as big</button><button data-w="A lighter target gives no bounce back: #(1 − 0.5)/1.5 = +0.33#, forward. Rule: to rebound, the target must be heavier.">half as big</button></div></div>
+<div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>12 &nbsp;A 1200 kg car going east and an 1800 kg van going north lock together and leave at 10 m/s, 40° north of east. Find both starting speeds.</h4><div class="part"><button class="reveal" data-a="#p = 30000#. East: #30000 cos 40° = 22980#, so the car had 19 m/s. North: #30000 sin 40° = 19280#, so the van had 11 m/s.">Show solution</button></div></div>
+<div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>13 &nbsp;The same pellet type hits the same ballistic pendulum at twice the speed. The rise <m>h</m> becomes:</h4><div class="mc"><button data-w="#V# doubles, but #h = V^2/(2g)#: #V = 1# gives 0.051 m, #V = 2# gives 0.204 m, four times. Rule: height grows with speed squared.">2 times as high</button><button data-r="#V# doubles, and #h = V^2/(2g)#, so 4 times.">4 times as high</button><button data-w="That would be #h# growing like #\sqrt{v}#: #\sqrt{2} = 1.4#. It is the reverse: #2^2 = 4#. Rule: #h = V^2/(2g)#.">1.4 times as high</button></div></div>
+<div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>14 &nbsp;A 0.10 kg bob is released 0.20 m above its low point. There it hits a 0.30 kg block on ice elastically. Find the block's speed and how high the bob rebounds.</h4><div class="part"><button class="reveal" data-a="Swing down: #v = \sqrt{19.6 × 0.20} = 1.98# m/s. Hit: #v_1′ = −0.50 v = −0.99#, #v_2′ = 0.50 v = 0.99# m/s. Rebound: #h = 0.99^2/19.6 = 0.050# m.">Show solution</button></div></div>
+<div class="cm clear"><span class="sfx">Chapter clear!</span><svg class="fig" viewBox="0 0 360 122" id="phys5_clear"></svg><p style="font-weight:700">Stars this chapter: <span class="startotal">0</span></p><div class="say j" data-mood="happy"><div><b class="who">JUN</b>Momentum always survives the crash. Kinetic energy only sometimes!</div></div><div class="say d" data-mood="happy"><div><b class="who">PROF. DELTA</b>Next, chapter 6: forces that balance, so nothing moves at all.</div></div></div>
+</section>
+</div>
+<nav id="bar"><button id="prev">‹</button><button id="cbtn">Contents</button><span id="pno"></span><button class="nx" id="next">Next ›</button></nav>
+<div id="toc"><div><h3>Contents</h3><div id="tocl"></div></div></div>
+<script src="book.js"></script>
+<script src="toon.js"></script>
+<script>
+toonFeedback.right=['j','happy'];
+document.querySelectorAll('[data-pg]').forEach(e=>{const k=e.dataset.pg,i=P.findIndex(p=>/^\d/.test(k)?p.dataset.ep===k:k==='tool'?p.classList.contains('tool'):k==='explore'?p.classList.contains('explore'):p.classList.contains('review'));e.textContent=i+1});
+
+/* ---------- drawing helpers (this chapter) ---------- */
+const phys5_R='#d23c4a',phys5_B='#2f7de1',phys5_G='#0e7c75',phys5_V='#7a5cd6',phys5_Y='#ffc93c';
+const phys5_t=(x,y,s,c=INK,a='middle',z=12)=>label(x,y,s,{c,a,s:z});
+const phys5_box=(x,y,w,h,f,r=4)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${f}" stroke="${INK}" stroke-width="2"/>`;
+const phys5_c=(x,y,r,f='#fff',s=INK,w=2)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" stroke="${s}" stroke-width="${w}"/>`;
+const phys5_a=(x1,y1,x2,y2,c=phys5_R,w=3)=>arrow(x1,y1,x2,y2,c,w);
+/* cart: centre x, wheels sit on the ground line y */
+const phys5_cart=(x,y,w,f,txt='')=>phys5_box(x-w/2,y-30,w,22,f)+phys5_c(x-w/2+9,y-6,6,'#333')+phys5_c(x+w/2-9,y-6,6,'#333')+(txt?phys5_t(x,y-15,txt):'');
+const phys5_car=(x,y,c)=>`<g transform="translate(${x} ${y})"><path d="M-30 0v-12q0-4 4-4h8l8-10h22l10 10h6q4 0 4 4v12z" fill="${c}" stroke="${INK}" stroke-width="2"/>${phys5_c(-17,1,7,'#333')}${phys5_c(17,1,7,'#333')}</g>`;
+const phys5_stone=(x,y,h)=>`<g transform="translate(${x} ${y})"><ellipse rx="22" ry="14" fill="#9aa3b2" stroke="${INK}" stroke-width="2"/><path d="M-9 -3h14q6 0 6 6" fill="none" stroke="${h}" stroke-width="6" stroke-linecap="round"/></g>`;
+const phys5_line=(y,x1=10,x2=350)=>stroke(`M${x1} ${y}H${x2}`,INK,2.5);
+const phys5_dash=(d,c='#9aa3b2')=>stroke(d,c,1.8,'stroke-dasharray="5 4"');
+
+S('phys5_cover',bg(180,'#dff3ff')+phys5_line(150)+phys5_car(98,142,'#ef5f6b')+phys5_car(178,142,'#2f7de1')
++`<path d="M138 82l8 18 18-12-6 21 22 3-20 10 14 15-22-5-4 20-10-20-16 14 4-21-20-2 19-11-12-17 20 6z" fill="${phys5_Y}" stroke="${INK}" stroke-width="2" transform="translate(-8 -20)"/>`
++phys5_t(138,42,'CRUNCH!',phys5_R,'middle',22)+toonAt('j','wow',16,20,.8)+toonAt('d','point',262,56,1));
+
+S('phys5_curl',bg(160,'#eaf6ff')+phys5_t(90,20,'before')+phys5_t(270,20,'after')+stroke('M180 8V152','#9aa3b2',1.5,'stroke-dasharray="5 4"')
++phys5_stone(40,80,phys5_R)+phys5_stone(130,80,phys5_B)+phys5_a(40,52,100,52)+phys5_t(70,42,'2.0 m/s',phys5_R)
++phys5_stone(216,80,phys5_R)+phys5_stone(295,80,phys5_B)+phys5_a(295,52,353,52,phys5_B)+phys5_t(318,42,'2.0 m/s',phys5_B)+phys5_t(216,115,'stopped')+phys5_t(295,115,'moving')+phys5_t(90,142,'each stone 19 kg'));
+
+S('phys5_carts',bg(150)+phys5_t(180,20,'before')+phys5_line(78,30,330)+phys5_cart(90,78,60,'#ef8f97','0.50 kg')+phys5_cart(250,78,60,'#9cc6f5','0.50 kg')+phys5_a(100,36,160,36)+phys5_t(70,40,'0.60 m/s',phys5_R)+phys5_t(250,40,'at rest')
++phys5_t(180,104,'after (Velcro): stuck together')+phys5_line(142,30,330)+phys5_cart(150,142,60,'#ef8f97')+phys5_cart(210,142,60,'#9cc6f5')+phys5_a(248,128,278,128,phys5_V)+phys5_t(310,122,'0.30 m/s',phys5_V));
+
+{const Y=v=>145-v*1200;let o=bg(180)+phys5_line(145,46,340)+stroke('M46 145V20','#5b6576',1.5);
+ [0,.03,.06,.09].forEach(v=>o+=stroke(`M42 ${Y(v)}h8`,'#5b6576',1.5)+phys5_t(38,Y(v)+4,v?v.toFixed(2):'0','#5b6576','end',11));
+ [['magnets',.090,phys5_G],['rubber',.074,phys5_B],['Velcro',.045,phys5_V]].forEach(([n,v,c],i)=>{const x=70+i*95;o+=phys5_box(x,Y(.09),28,.09*1200,'#cfd6e2',2)+phys5_box(x+30,Y(v),28,v*1200,c,2)+phys5_t(x+44,Y(v)-6,v.toFixed(3))+phys5_t(x+29,163,n)});
+ S('phys5_bars',o+phys5_t(10,15,'E (J)',INK,'start'))}
+
+{let o=bg(200);
+ [['equal masses',14,14,0,44],['heavy hits light',20,9,24,56],['light hits heavy',9,20,-26,26]].forEach(([n,r1,r2,a,b],i)=>{const y=44+i*62;
+  o+=phys5_t(12,y-24,n,INK,'start')+phys5_c(110,y,r1,'#ef8f97')+phys5_c(240,y,r2,'#9cc6f5');
+  if(a){const s=Math.sign(a);o+=phys5_a(110+s*(r1+4),y,110+s*(r1+4)+a,y)}else o+=phys5_t(70,y+4,'stops',phys5_R);
+  o+=phys5_a(240+r2+4,y,240+r2+4+b,y,phys5_B)});
+ S('phys5_cases',o+phys5_t(350,16,'after the hit',INK,'end'))}
+
+{const p=plot('phys5_frac',r=>0,-.6,5,-.1,1.1);
+ /* redraw the curve from 0 only: the axis sits a little inside so the tick labels fit */
+ const curve=Array.from({length:101},(_,k)=>(k?'L':'M')+p.X(k/20).toFixed(1)+' '+p.Y(1/(1+k/20)).toFixed(1)).join('');
+ S('phys5_frac',p.svg.replace(/d="M[^"]*" fill="none" stroke="#2f7de1"/,`d="${curve}" fill="none" stroke="#2f7de1"`)+plotTicks(p,210,[[1,'1'],[2,'2'],[3,'3'],[4,'4'],[5,'5']],[[.25,'0.25'],[.5,'0.5'],[.75,'0.75'],[1,'1.0']])
+ +plotDot(p,1,.5)+plotDot(p,4,.2)+phys5_t(p.X(1)+8,p.Y(.5)-6,'equal: ½',INK,'start')+phys5_t(p.X(4),p.Y(.2)-10,'4×: 0.20')+phys5_t(350,20,'fraction kept',INK,'end')+phys5_t(350,p.Y(0)-10,'m₂/m₁',INK,'end'))}
+
+S('phys5_rail',bg(150,'#eaf6ff')+phys5_line(112)+stroke('M10 118H350','#9aa3b2',4,'stroke-dasharray="4 10"')+phys5_cart(92,110,96,'#ef8f97','60 t')+phys5_cart(250,110,130,'#9cc6f5','90 t')+phys5_a(70,62,135,62)+phys5_t(102,50,'2.0 m/s',phys5_R)+phys5_t(250,62,'at rest')+stroke('M140 90h16M185 90h-16',INK,4)+phys5_t(162,140,'1 t = 1000 kg'));
+
+S('phys5_skid',bg(170,'#f4f6f9')+phys5_t(12,20,'1. hit: momentum',phys5_R,'start')+phys5_t(348,20,'2. skid: energy',phys5_G,'end')+phys5_line(110)+phys5_car(50,102,'#ef5f6b')+phys5_car(122,102,'#2f7de1')+phys5_a(28,56,84,56)+phys5_t(50,46,'v = ?',phys5_R)
++phys5_car(268,102,'#ef5f6b')+phys5_car(326,102,'#2f7de1')+stroke('M122 114H326',INK,5,'opacity=".45"')+stroke('M122 130H326M122 123v14M326 123v14',phys5_G,2)+phys5_t(224,148,'9.0 m skid, μ = 0.70',phys5_G)+phys5_t(200,58,'v′ = 11.1 m/s',phys5_V)+phys5_a(170,70,232,70,phys5_V)+phys5_t(50,134,'1200 kg')+phys5_t(122,158,'1800 kg'));
+
+S('phys5_cross',bg(220,'#d9efd4')+`<path d="M0 130H360M180 0V220" stroke="#7d8796" stroke-width="54" fill="none"/>`+stroke('M0 130H150M210 130H360M180 0V100M180 160V220','#fff',2,'stroke-dasharray="9 8"')
++phys5_car(66,138,'#ef5f6b')+phys5_a(66,100,124,100)+phys5_t(66,76,'1500 kg')+phys5_t(66,90,'12 m/s east',phys5_R)
++`<g transform="translate(180 186) rotate(-90)">${phys5_car(0,0,'#2f7de1')}</g>`+phys5_a(215,205,215,165,phys5_B)+phys5_t(226,190,'2000 kg',INK,'start')+phys5_t(226,206,'9.0 m/s north',phys5_B,'start')
++phys5_c(180,130,9,phys5_Y)+phys5_a(186,124,256,54,phys5_V,4)+phys5_t(262,46,'wreck',phys5_V,'start')+phys5_t(14,24,'N ↑',INK,'start',14));
+
+{const x=90,y=112,k=34;S('phys5_pucks',bg(220,'#eaf6ff')+phys5_dash(`M20 ${y}H340`)+phys5_c(x,y,11,'#cfd6e2')
+ +phys5_a(x,y,x+2*k*.5*1.4,y-2*k*.866*1.4,phys5_R)+phys5_a(x,y,x+3.46*k*.866*1.4,y+3.46*k*.5*1.4,phys5_B)
+ +phys5_t(148,30,'A: 2.0 m/s',phys5_R,'start')+phys5_t(218,208,'B: 3.5 m/s',phys5_B,'end')+phys5_t(132,100,'60°')+phys5_t(146,128,'30°')+phys5_t(348,102,'east',INK,'end')+phys5_t(x-18,y-12,'hit'))}
+
+/* true right triangle: A = 1.0 at 60°, B = 1.73 at −30° */
+S('phys5_tri',bg(150)+phys5_a(60,120,300,120,INK,3)+phys5_t(180,140,'before: 2.0 kg·m/s east')+phys5_a(60,120,120,16,phys5_R)+phys5_a(120,16,300,120,phys5_B)+phys5_t(80,58,'A: 1.0',phys5_R,'end')+phys5_t(216,56,'B: 1.73',phys5_B,'start')+phys5_t(126,40,'90°'));
+
+S('phys5_lab',bg(180)+phys5_line(150)+phys5_box(20,104,66,24,phys5_V)+phys5_box(30,128,12,22,'#cfd6e2')+phys5_c(106,116,9,phys5_Y)+phys5_a(120,116,200,116)+phys5_t(160,104,'v = ?',phys5_R)
++stroke('M250 14V98',INK,2)+stroke('M230 14h40',INK,4)+`<path d="M232 98h36v34h-36l10-17z" fill="#ef8f97" stroke="${INK}" stroke-width="2"/>`+phys5_dash('M250 14L316 80')+phys5_t(53,94,'launcher')+phys5_t(250,166,'cup on a string')+toonAt('j','wow',290,100,.7));
+
+S('phys5_pend',bg(220,'#eaf6ff')+stroke('M90 20h60',INK,4)+stroke('M120 20V150',INK,2)+phys5_box(102,150,36,32,'#cfd6e2')+phys5_t(120,171,'M')+phys5_c(40,166,9,phys5_Y)+phys5_t(40,145,'m')+phys5_a(54,166,96,166)+phys5_t(72,190,'v',phys5_R)
++stroke('M120 20L213 130',INK,2)+`<g transform="translate(213 130) rotate(-40)">${phys5_box(-18,0,36,32,'#ef8f97')}</g>`+phys5_dash('M120 166Q190 164 224 143')+phys5_dash('M138 166H300')+phys5_dash('M236 142H300')
++stroke('M285 144V164M279 144h12M279 164h12',phys5_G,2.5)+phys5_t(298,158,'h',phys5_G,'start',15)+phys5_t(132,58,'θ')+phys5_t(182,66,'L')+phys5_t(150,207,'speed V just after the hit')+phys5_t(300,110,'top: at rest'));
+
+{let d='M50 40';for(let k=1;k<=20;k++){const t=.43*k/20;d+=`L${(50+6.3*t*95).toFixed(1)} ${(40+4.9*t*t*88).toFixed(1)}`}
+ S('phys5_range',bg(140)+phys5_box(10,46,40,74,'#e3cfae')+phys5_line(120)+phys5_c(50,40,6,phys5_Y)+phys5_dash(d,phys5_R)+phys5_t(58,86,'0.90 m',INK,'start')+stroke('M50 128H307M50 123v10M307 123v10',phys5_G,2)+phys5_t(178,116,'2.7 m',phys5_G)+phys5_t(150,30,'6.3 m/s, level'))}
+
+S('phys5_maul',bg(180,'#eef6e6')+`<path d="M40 130h280v34H40z" fill="#b5714a" stroke="${INK}" stroke-width="2"/>`+stroke('M60 142h230M80 154h180','#8a4f30',2)
++`<path d="M168 92h28l-14 52z" fill="#e3cfae" stroke="${INK}" stroke-width="2"/>`+`<path d="M162 20h40l-6 14v10l14 28q-28 10-56 0l14-28v-10z" fill="#8d95a3" stroke="${INK}" stroke-width="2"/>`
++phys5_a(130,30,130,84)+phys5_t(120,52,'4.0 m/s',phys5_R,'end')+phys5_t(222,52,'maul 3.0 kg',INK,'start')+phys5_t(214,110,'wedge 1.0 kg',INK,'start')+phys5_t(82,123,'redcedar'));
+
+{let o=bg(140)+phys5_line(20,70,290);
+ [130,154,178,202].forEach(x=>o+=stroke(`M${x} 20V96`,INK,1.5)+phys5_c(x,108,12,'#cfd6e2'));
+ o+=stroke('M106 20L64 78',INK,1.5)+phys5_c(58,86,12,phys5_R)+stroke('M226 20L268 78',INK,1.5)+phys5_c(274,86,12,'none','#9aa3b2')+phys5_t(46,122,'lift 1 ball')+phys5_t(296,122,'1 flies out');
+ S('phys5_cradle',o)}
+
+{const bx=(y,a,b,c)=>phys5_box(40,y,280,34,c,8)+phys5_t(180,y+15,a)+phys5_t(180,y+29,b,'#3a4254','middle',11);
+ S('phys5_flow',bg(250)+bx(8,'1. Draw before and after','choose + directions','#dff3ff')+phys5_a(180,44,180,54,INK,2)+bx(56,'2. Conserve momentum','in x, and in y if 2D','#e3f6f4')+phys5_a(180,92,180,102,INK,2)+bx(104,'3. Stick? one shared v′','Elastic? kinetic energy too','#f0eafc')+phys5_a(180,140,180,150,INK,2)+bx(152,'4. A swing or skid after?','use energy for that stage only','#fff3d1')+phys5_a(180,188,180,198,INK,2)+bx(200,'5. Check size and direction','units, signs, sense','#fde6e8'))}
+
+S('phys5_boss',bg(150,'#2a2140')+phys5_box(166,34,90,84,'#8d95a3',14)+phys5_box(132,62,30,54,'#7a8292',8)+phys5_box(260,62,30,54,'#7a8292',8)+phys5_box(178,120,24,22,'#7a8292')+phys5_box(222,120,24,22,'#7a8292')+phys5_c(192,64,8,phys5_Y)+phys5_c(230,64,8,phys5_Y)+stroke('M186 96l10-9 10 9 10-9 10 9 10-9 10 9','#fff',3)+stroke('M182 52l18 6M240 52l-18 6',INK,4)
++toonAt('j','point',30,56,1)+phys5_t(322,46,'CRUNCH','#ffe48a','middle',16)+phys5_t(322,66,'GOLEM','#ffe48a','middle',16));
+S('phys5_clear',toonAt('j','cheer',84,14,1.3)+toonAt('d','cheer',176,14,1.3)+`<g fill="${phys5_Y}" stroke="${INK}" stroke-width="1.2">${[[40,30,1],[320,40,1.2],[300,100,.8],[40,95,.9],[180,14,.7]].map(([x,y,s])=>`<path transform="translate(${x} ${y}) scale(${s})" d="M0-12l3.5 7.5 8 1-6 5.5 1.5 8-7-4-7 4 1.5-8-6-5.5 8-1z"/>`).join('')}</g>`);
+
+/* collision simulator: carts meet at x = 180 px at t = 0; 1 m = 8.5 px so the fastest cart stays in view */
+{const el=k=>document.getElementById('phys5_'+k),f=v=>{const s=(Math.round(v*100)/100);return (Math.abs(s)<.005?0:s).toFixed(2).replace('-','−')};
+ function draw(){
+  const m1=+el('m1').value,m2=+el('m2').value,u1=+el('u1').value,u2=+el('u2').value,e=+el('e').value,t=+el('t').value,M=m1+m2,p=m1*u1+m2*u2,
+   v1=(p-m2*e*(u1-u2))/M,v2=(p+m1*e*(u1-u2))/M,K=m1*u1*u1+m2*u2*u2,K2=m1*v1*v1+m2*v2*v2,keep=100*K2/K;
+  const w1=28+m1*8,w2=28+m2*8,a=t<0?u1:v1,b=t<0?u2:v2,x1=180-w1/2+a*t*8.5,x2=180+w2/2+b*t*8.5;
+  const vec=(x,v,c,y)=>Math.abs(v)<.005?phys5_t(x,y+4,'0',c):phys5_a(x,y,Math.max(8,Math.min(352,x+v*9)),y,c);
+  S('phys5_sim',bg(170,'#eaf6ff')+phys5_line(120)+phys5_cart(x1,120,w1,'#ef8f97','1')+phys5_cart(x2,120,w2,'#9cc6f5','2')+vec(x1,a,phys5_R,70)+vec(x2,b,phys5_B,46)
+  +phys5_t(14,146,`cart 1: ${f(a)} m/s`,phys5_R,'start')+phys5_t(346,146,`cart 2: ${f(b)} m/s`,phys5_B,'end')+phys5_t(180,20,t<0?'BEFORE':t>0?'AFTER':'HIT!',phys5_V,'middle',15));
+  el('m1v').textContent=m1;el('m2v').textContent=m2;el('u1v').textContent=u1;el('u2v').textContent=String(u2).replace('-','−');el('ev').textContent=e;el('tv').textContent=String(t).replace('-','−');
+  el('r1').textContent=f(v1);el('r2').textContent=f(v2);el('r3').textContent=`${f(p)} → ${f(m1*v1+m2*v2)}`;el('r4').textContent=keep.toFixed(0)+'%';
+  el('msg').textContent=e===1?'Elastic: kinetic energy is all kept, and the carts separate as fast as they came together.':e===0?'Completely inelastic: one shared velocity, the biggest energy loss momentum allows.':'Inelastic: momentum is kept, some kinetic energy changes into heat and sound.';
+ }
+ ['m1','m2','u1','u2','e','t'].forEach(k=>el(k).oninput=draw);draw()}
+</script>
+</body>
+</html>

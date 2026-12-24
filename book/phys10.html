@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Physics 12 · Chapter 10: Electric potential</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=STIX+Two+Text:ital,wght@0,500;1,500&family=Bangers&display=swap">
+<link rel="stylesheet" href="book.css">
+<style>
+/* this chapter only (shared look: book.css) */
+.say>div{min-width:0}
+.ex h4 span:not(:first-child){color:inherit;margin-right:0;font-weight:inherit}
+.law{font-size:14.5px}
+.toc10 em{margin-left:auto;color:var(--dim);font-style:normal;white-space:nowrap}
+.al{font-size:15px}
+.rt>span{display:inline-block;vertical-align:middle;padding-top:3px}
+p{font-size:15px}
+</style>
+</head>
+<body>
+<div id="book">
+
+<section class="pg" data-t="Cover">
+<div class="cm cover"><span class="six">10</span><span class="ep">PHYSICS 12 · CHAPTER 10</span><h1>Electric<br>potential</h1>
+<p style="color:#1d2433;font-weight:700">Why a 9 V battery pushes charge</p><svg class="fig" viewBox="0 0 360 200" id="p10cover"></svg></div>
+<div class="quote">A 9 V battery sits in a drawer doing nothing. What exactly is “9 V”, and what is it waiting to give away?<small>You will answer this on page 10.</small></div>
+<div class="cast"><div><svg viewBox="0 0 80 80" data-who="j" data-mood="happy"></svg><span><b>Jun</b><br>Grade 12. Has licked a 9 V battery once.</span></div>
+<div><svg viewBox="0 0 80 80" data-who="d" data-mood="point"></svg><span><b>Professor Delta</b><br>A cat shaped like Δ. ΔV means change in potential.</span></div></div>
+<div class="mapc toc10"><div><b>01</b>Electric potential energy<em>p. <span data-pg="01"></span></em></div><div><b>02</b>Potential and voltage<em>p. <span data-pg="02"></span></em></div><div><b>03</b>Energy of a moving charge<em>p. <span data-pg="03"></span></em></div><div><b>04</b>CRTs, mass spectrometers, accelerators<em>p. <span data-pg="04"></span></em></div><div><b>⚙</b>Electron gun simulator<em>p. <span data-pg="tool"></span></em></div><div><b>✦</b>Explore and connect<em>p. <span data-pg="explore"></span></em></div><div><b>✔</b>Review and boss battle<em>p. <span data-pg="review"></span></em></div></div>
+<div class="hint">Swipe left or tap Next to turn the page →</div>
+</section>
+
+<section class="pg" data-t="Get ready">
+<div class="cm"><span class="nar">Power cut at home, one flashlight</span><div class="say j" data-mood="happy"><div><b class="who">JUN</b>I know electricity. It comes out of the wall and it is angry.</div></div><div class="say d" data-mood="point"><div><b class="who">PROF. DELTA</b>Six quick checks first. If two feel shaky, open the Foundations chapters.</div></div></div>
+<div class="ready"><div class="from"><a href="physf6.html">Foundations · Work, energy and power</a></div><h4>1 &nbsp;You push a box with 20 N for 3.0 m along the push. How much work?</h4><div class="part"><button class="reveal" data-a="#W = Fd = 20 × 3.0 = 60# J.">Show answer</button></div></div>
+<div class="ready"><div class="from"><a href="physf6.html">Foundations · Work, energy and power</a></div><h4>2 &nbsp;A 2.0 kg ball moves at 3.0 m/s. Its kinetic energy?</h4><div class="part"><button class="reveal" data-a="#K = \frac{1}{2}mv^2 = 0.5 × 2.0 × 9.0 = 9.0# J.">Show answer</button></div></div>
+<div class="ready"><div class="from"><a href="physf6.html">Foundations · Work, energy and power</a></div><h4>3 &nbsp;A rock falls with no air drag. What happens to its potential and kinetic energy?</h4><div class="part"><button class="reveal" data-a="Potential energy goes down, kinetic energy goes up by the same amount. The total stays the same.">Show answer</button></div></div>
+<div class="ready"><div class="from"><a href="phys9.html">Physics 12 · Chapter 9</a></div><h4>4 &nbsp;Coulomb's law: what happens to the force if the distance doubles?</h4><div class="part"><button class="reveal" data-a="#F = kQq/r^2#, so it becomes one quarter. #k = 8.99 × 10^9# N·m²/C².">Show answer</button></div></div>
+<div class="ready"><div class="from"><a href="phys9.html">Physics 12 · Chapter 9</a></div><h4>5 &nbsp;A field of 200 N/C acts on a +3.0 C charge (model value). Find the force.</h4><div class="part"><button class="reveal" data-a="#F = qE = 3.0 × 200 = 600# N, along the field.">Show answer</button></div></div>
+<div class="ready"><div class="from"><a href="physf8.html">Foundations · Electric circuits</a></div><h4>6 &nbsp;What is the unit of charge, and what is the charge of one electron?</h4><div class="part"><button class="reveal" data-a="The coulomb (C). An electron has #−1.60 × 10^{−19}# C.">Show answer</button></div></div>
+</section>
+
+<section class="pg" data-t="01 Electric potential energy" data-ep="01">
+<div class="strip"><div class="n">01</div><div><small>Episode 1 <span class="stars" data-ep="01"></span></small><h1>Electric potential energy</h1></div></div>
+<div class="goal"><b>Learning<br>goal</b><div>Find the energy stored because of where a charge sits, in a uniform field and near a point charge.</div></div>
+<p class="lead">Batteries, lightning and your nerve cells all store energy this way.</p>
+<div class="cm"><span class="nar">Grouse Mountain chairlift, North Vancouver (story scene)</span><svg class="fig" viewBox="0 0 360 170" id="p10hill"></svg><div class="say j" data-mood="happy"><div><b class="who">JUN</b>Ride up, store energy. Ski down, spend it. Easy.</div></div><div class="say d" data-mood="point"><div><b class="who">PROF. DELTA</b>Same story with charges. A positive charge near the positive plate is “high up”. Let go and it races to the negative plate.</div></div></div>
+<div class="think"><div class="tag">Think first</div><div class="q"><b>1</b><div>A positive charge is released between two plates. Which way does it go? <button class="reveal" data-a="Toward the negative plate, along the field (from + to −).">Answer</button></div></div><div class="q"><b>2</b><div>It speeds up. Where does the kinetic energy come from? <button class="reveal" data-a="From stored electric potential energy. It goes down as kinetic energy goes up.">Answer</button></div></div></div>
+<svg class="fig" viewBox="0 0 360 190" id="p10plates"></svg><div class="cap">Model: plates with a uniform field. The + charge moves a distance d along E.</div>
+</section>
+
+<section class="pg" data-t="01 The rule and why" data-ep="01">
+<div class="thm"><h4>Definition: change in electric potential energy</h4><div>The change in potential energy is <b>minus the work done by the electric field</b>:<span class="m eq">ΔE_p = −W_{field}</span>In a uniform field, for a charge <m>q</m> moving a distance <m>d</m> along the field:<span class="m eq">ΔE_p = −qEd</span>For two point charges (taking <m>E_p = 0</m> when very far apart):<span class="m eq">E_p = \frac{kQq}{r}</span>Keep the signs of the charges. Energy is in joules (J).</div></div>
+<h2 class="sec">Why it is true</h2><p><b>Uniform field:</b> the force is <m>qE</m> the whole way, so the field does <m>W = Fd = qEd</m>. The stored energy drops by that much.</p>
+<p><b>Point charges:</b> the force <m>kQq/r^2</m> keeps changing. Cut the trip from <m>r_1</m> to <m>r_2</m> into tiny steps. On a tiny step from <m>a</m> to <m>b</m>, use the average force <m>kQq/(ab)</m>, which lies between the forces at the two ends:</p>
+<div class="al"><span>work on one step</span><span><m>= \frac{kQq}{ab} (b − a)</m></span><span></span><span><m>= \frac{kQq}{a} − \frac{kQq}{b}</m></span></div>
+<p>Add all the steps. The middle terms cancel, like a chain, and only the two ends are left: <m>W = \frac{kQq}{r_1} − \frac{kQq}{r_2}</m>.</p>
+<svg class="fig" viewBox="0 0 360 200" id="p10fr"></svg><div class="cap">Model charges 2.0 μC and 3.0 μC: the area under the force graph is the work.</div>
+<div class="see"><b>See</b><div style="font-size:14.5px">Here <m>kQq = 0.054</m> J·m. Energy at 0.10 m: 0.54 J. At 0.20 m: 0.27 J. The field did 0.27 J of work, the shaded area.</div></div>
+<div class="side"><b>Recall</b><span>Gravity (<a href="phys8.html">chapter 8</a>) has <m>E_p = −GMm/r</m>. Same shape, but gravity only attracts. Charges can attract or repel, so <m>E_p</m> can be + or −.</span></div>
+</section>
+
+<section class="pg" data-t="01 Examples 1–3" data-ep="01">
+<div class="ex"><h4><span>Example 1</span>A proton moves 0.20 m along a uniform field of 500 N/C (model values). Find <m>ΔE_p</m>. <em class="on">on-ramp</em></h4><div class="sol"><b>Solution</b><div class="al"><span><m>ΔE_p</m></span><span><m>= −qEd</m></span><span></span><span><m>= −(1.60 × 10^{−19})(500)(0.20)</m></span><span></span><span><m>= −1.6 × 10^{−17}</m> J</span></div><span class="why">Negative: stored energy drops, so the proton gains 1.6 × 10⁻¹⁷ J of kinetic energy.</span><div class="ans"><m>−1.6 × 10^{−17}</m> J</div></div></div>
+<div class="ex"><h4><span>Example 2</span>Two point charges, +5.0 μC and +2.0 μC (sample values), are 0.30 m apart. Find <m>E_p</m>. <em>standard</em></h4><div class="sol"><b>Solution</b>1 μC = <m>10^{−6}</m> C.<div class="al"><span><m>E_p</m></span><span><m>= \frac{kQq}{r}</m></span><span></span><span><m>= \frac{k(5.0 × 10^{−6})(2.0 × 10^{−6})}{0.30}</m></span><span></span><span><m>= 0.30</m> J</span></div><span class="why">Positive: they push apart. It took 0.30 J of work to bring them this close.</span><div class="ans">+0.30 J</div></div></div>
+<div class="ex"><h4><span>Example 3</span>In a simple model of hydrogen, an electron is <m>5.3 × 10^{−11}</m> m from a proton. Find <m>E_p</m>. <em class="tr">trap</em></h4><div class="sol"><b>Solution</b><div class="al"><span><m>E_p</m></span><span><m>= \frac{k(+e)(−e)}{r}</m></span><span></span><span><m>= − \frac{(8.99 × 10^9)(1.60 × 10^{−19})^2}{5.3 × 10^{−11}}</m></span><span></span><span><m>= −4.3 × 10^{−18}</m> J</span></div><span class="why">The trap: keep the minus sign. Negative means they are bound: you must add energy to pull them apart.</span><div class="ans"><m>−4.3 × 10^{−18}</m> J</div></div></div>
+<svg class="fig" viewBox="0 0 360 150" id="p10sign"></svg><div class="cap">Like charges: <m>E_p</m> is positive. Opposite charges: <m>E_p</m> is negative.</div>
+</section>
+
+<section class="pg" data-t="01 Practice" data-ep="01">
+<div class="prob"><h4>1 &nbsp;An electron moves in the same direction as the field. Its potential energy:</h4><div class="mc"><button data-r="#ΔE_p = −qEd# with #q# negative gives a positive change. The field pushes it backwards, so this is “uphill”.">increases</button><button data-w="That is true for a + charge. For an electron, #q = −1.60 × 10^{−19}#, so #−qEd# is positive. With #Ed = 10#, #ΔE_p = +1.6 × 10^{−18}# J. Rule: keep the sign of q.">decreases</button><button data-w="The field does work: force #1.6 × 10^{−19} × 500 = 8.0 × 10^{−17}# N over 0.20 m is not zero. Rule: moving along a field changes the energy.">stays the same</button></div></div>
+<div class="prob"><h4>2 &nbsp;+3.0 μC and +4.0 μC (sample values) are pushed from 0.60 m to 0.20 m apart. Find <m>ΔE_p</m>.</h4><div class="part"><button class="reveal" data-a="#kQq = 8.99 × 10^9 × 1.2 × 10^{−11} = 0.108# J·m. #ΔE_p = 0.108 (\frac{1}{0.20} − \frac{1}{0.60}) = +0.36# J.">Show solution</button></div></div>
+<div class="prob"><h4>3 &nbsp;The distance between two point charges doubles. <m>E_p</m> becomes:</h4><div class="mc"><button data-w="That is the rule for force. With #kQq = 1#: at #r = 1#, #E_p = 1#; at #r = 2#, #E_p = 0.5#, not 0.25. Rule: #E_p = kQq/r#, only one r.">one quarter</button><button data-r="#E_p = kQq/r#: double r, half the energy.">one half</button><button data-w="Further apart is not more stored energy for like charges: #kQq = 1# gives 1 J at 1 m and 0.5 J at 2 m. Rule: divide by r.">double</button></div></div>
+<div class="prob"><h4>4 &nbsp;You move a +2.0 μC charge 0.50 m <b>against</b> a 300 N/C field (model values). How much work do you do at steady speed?</h4><div class="part"><button class="reveal" data-a="#W = qEd#. So #(2.0 × 10^{−6})(300)(0.50)# gives #3.0 × 10^{−4}# J. The stored energy goes up by the same amount.">Show solution</button></div></div>
+<div class="cm"><span class="nar">Jun tries it</span><div class="say j" data-mood="happy"><div><b class="who">JUN</b>Example 2: <m>kQq/r^2</m> gives 1.0. So the energy is 1.0 J!</div></div><div class="say d" data-mood="facepalm"><div><b class="who">PROF. DELTA</b><span class="sfx s">Clunk!</span> That 1.0 is a force, in newtons.</div></div></div>
+<div class="warn"><h4>Common mistake: using r² for energy</h4><p class="no"><m>E_p = kQq/r^2</m></p><p class="yes">force <m>= kQq/r^2</m> (N), energy <m>= kQq/r</m> (J)</p><p style="font-size:14.5px">Check units: N·m²/C² × C² ÷ m = N·m = J. <b>Rule:</b> energy has one power of r less than force.</p></div>
+<div class="further"><div class="tag">Think further</div><p>Three charges sit at the corners of a triangle. How would you find the total potential energy?</p><div class="part"><button class="reveal" data-a="Add #kQq/r# once for each pair: three pairs, with signs. Energy is a number, so no directions are needed.">Show idea</button></div></div>
+</section>
+
+<section class="pg" data-t="02 Potential and voltage" data-ep="02">
+<div class="strip"><div class="n">02</div><div><small>Episode 2 <span class="stars" data-ep="02"></span></small><h1>Potential and voltage</h1></div></div>
+<div class="goal"><b>Learning<br>goal</b><div>Tell potential (V) apart from potential energy (J), and link voltage to field.</div></div>
+<p class="lead">Every label that says 1.5 V, 9 V or 120 V is talking about this.</p>
+<div class="cm"><span class="nar">Jun's desk, with a 9 V battery</span><svg class="fig" viewBox="0 0 360 170" id="p10batt"></svg><div class="say j" data-mood="confused"><div><b class="who">JUN</b>9 volts of what? Is there 9 of something inside?</div></div><div class="say d" data-mood="point"><div><b class="who">PROF. DELTA</b>9 joules for <b>every coulomb</b> that goes from one end to the other. It is a price per unit of charge.</div></div><div class="say j" data-mood="wow"><div><b class="who">JUN</b>Like dollars per kilogram of salmon at the dock!</div></div></div>
+<div class="think"><div class="tag">Think first</div><div class="q"><b>1</b><div>2 C goes through the 9 V battery. How much energy? <button class="reveal" data-a="18 J: 9 J for each of the 2 coulombs.">Answer</button></div></div><div class="q"><b>2</b><div>No charge moves. Is it still 9 V? <button class="reveal" data-a="Yes. The voltage is what each coulomb would get. Nothing is spent until charge flows.">Answer</button></div></div></div>
+</section>
+
+<section class="pg" data-t="02 The definition" data-ep="02">
+<div class="board"><h4>Electric potential</h4><div class="law">The <b>electric potential</b> <m>V</m> at a point is the potential energy per unit charge there:<span class="m eq">V = \frac{E_p}{q}</span><b>Potential difference</b> (voltage) between two points:<span class="m eq">ΔV = \frac{ΔE_p}{q}</span><small>Unit: the volt. 1 V = 1 J/C. V has no direction (it is a scalar).</small></div></div>
+<div class="side"><b>New words</b><span><b>Potential</b> belongs to the <b>place</b>. <b>Potential energy</b> belongs to the <b>charge at that place</b>. We usually choose a zero point: far away, or the negative terminal.</span></div>
+<div class="thm"><h4>Two useful results</h4><div>Near a point charge <m>Q</m> (zero far away):<span class="m eq">V = \frac{kQ}{r}</span>Between parallel plates a distance <m>d</m> apart:<span class="m eq">E = \frac{ΔV}{d}</span>Field units: V/m, the same as N/C.</div></div>
+<h2 class="sec">Why it is true</h2><p>Point charge: <m>V = E_p/q = \frac{kQq}{r} ÷ q = \frac{kQ}{r}</m>. The test charge <m>q</m> cancels.</p><p>Plates: the field does <m>qEd</m> of work from one plate to the other. That is also <m>qΔV</m>. So <m>qEd = qΔV</m>, and <m>E = ΔV/d</m>.</p>
+<p style="color:var(--dim)">With many charges, add the potentials as plain numbers with their signs. No arrows needed.</p>
+<svg class="fig" viewBox="0 0 360 190" id="p10equi"></svg><div class="cap">Equipotential lines (dashed) join points of equal V. They cross field lines at right angles.</div>
+</section>
+
+<section class="pg" data-t="02 How we know: the probe lab" data-ep="02">
+<h2 class="sec">How we know: map the voltage</h2><p>Paint two metal strips 10.0 cm apart on conducting paper. Connect a 9.0 V battery. Touch a voltmeter probe at different places. (Model readings for an ideal setup.)</p>
+<svg class="fig" viewBox="0 0 360 160" id="p10lab"></svg>
+<table class="tbl"><tr><th>x from − strip (cm)</th><th>0</th><th>2</th><th>4</th><th>6</th><th>8</th><th>10</th></tr><tr><td>V (V)</td><td>0</td><td>1.8</td><td>3.6</td><td>5.4</td><td>7.2</td><td>9.0</td></tr></table>
+<svg class="fig" viewBox="0 0 360 200" id="p10vx"></svg><div class="cap">V against distance: a straight line, so the field is the same everywhere.</div>
+<p>Slope: <m>\frac{9.0}{0.10} = 90</m> V/m. That is the field <m>E</m>. Moving the probe up or down (parallel to the strips) does not change the reading: that path is an equipotential.</p>
+<div class="side tip"><b>Note</b><span>The field points from high V to low V, “downhill”. Here it points from the + strip to the − strip.</span></div>
+</section>
+
+<section class="pg" data-t="02 Examples 4–6" data-ep="02">
+<div class="ex"><h4><span>Example 4</span>2.0 C of charge passes through a 9.0 V battery. How much energy does it get? <em class="on">on-ramp</em></h4><div class="sol"><b>Solution</b><div class="al"><span><m>ΔE_p</m></span><span><m>= qΔV = 2.0 × 9.0 = 18</m> J</span></div><span class="why">That is the answer to the cover: the battery offers 9 J to each coulomb.</span><div class="ans">18 J</div></div></div>
+<div class="ex"><h4><span>Example 5</span>Find <m>V</m> at 0.50 m from a +4.0 μC point charge (sample value). <em>standard</em></h4><div class="sol"><b>Solution</b><div class="al"><span><m>V</m></span><span><m>= \frac{kQ}{r} = \frac{(8.99 × 10^9)(4.0 × 10^{−6})}{0.50}</m></span><span></span><span><m>= 7.2 × 10^4</m> V</span></div><span class="why">Positive charge, positive potential. A +1 C charge there would have 72 kJ.</span><div class="ans"><m>7.2 × 10^4</m> V</div></div></div>
+<div class="ex"><h4><span>Example 6</span>+4.0 μC and −2.0 μC (sample values) are 0.60 m apart. Find <m>V</m> and <m>E</m> at the midpoint. <em class="tr">trap</em></h4><div class="sol"><b>Solution</b>Each is 0.30 m away.<div class="al"><span><m>V</m></span><span><m>= \frac{k(4.0 × 10^{−6})}{0.30} + \frac{k(−2.0 × 10^{−6})}{0.30}</m></span><span></span><span><m>= 6.0 × 10^4</m> V</span></div><span class="why">V: add numbers, keep the signs.</span><div class="al"><span><m>E</m></span><span><m>= \frac{k(4.0 × 10^{−6})}{0.30^2} + \frac{k(2.0 × 10^{−6})}{0.30^2}</m></span><span></span><span><m>= 6.0 × 10^5</m> N/C</span></div><span class="why">E: arrows. Both point toward the negative charge, so the sizes add.</span><div class="ans"><m>6.0 × 10^4</m> V; <m>6.0 × 10^5</m> N/C toward −</div></div></div>
+<svg class="fig" viewBox="0 0 360 120" id="p10mid"></svg><div class="cap">At the midpoint the two field arrows point the same way.</div>
+</section>
+
+<section class="pg" data-t="02 Practice" data-ep="02">
+<div class="prob"><h4>1 &nbsp;Plates 4.0 mm apart have 12 V across them (model values). The field is:</h4><div class="mc"><button data-w="You used d = 4.0 without changing millimetres: #12/4.0 = 3.0#. In metres #12/0.0040 = 3000#. Rule: d in metres.">3.0 V/m</button><button data-r="#E = ΔV/d = 12/0.0040 = 3.0 × 10^3# V/m.">3000 V/m</button><button data-w="You multiplied: #12 × 0.0040 = 0.048#. That is V·m, not V/m. Smaller gap should give a bigger field. Rule: #E = ΔV/d#.">0.048 V/m</button></div></div>
+<div class="prob"><h4>2 &nbsp;Find <m>V</m> at 0.20 m from a −6.0 μC charge (sample value).</h4><div class="part"><button class="reveal" data-a="#V = kQ/r#. Then #(8.99 × 10^9)(−6.0 × 10^{−6})/0.20# gives #−2.7 × 10^5# V.">Show solution</button></div></div>
+<div class="prob"><h4>3 &nbsp;Halfway between +Q and −Q of equal size:</h4><div class="mc"><button data-w="Potentials cancel, but the arrows do not: with #kQ/r^2 = 5# from each, both point to −Q, giving 10, not 0. Rule: V adds as numbers, E as arrows.">V = 0 and E = 0</button><button data-r="#+kQ/r − kQ/r = 0#, but both field arrows point toward −Q and add.">V = 0 but E is not 0</button><button data-w="The potentials are #+9# V and #−9# V (say), with sum 0, not 18. Rule: keep the sign of each charge.">V is large and E = 0</button></div></div>
+<div class="prob"><h4>4 &nbsp;A 1.5 V cell pushes 300 C through a remote (sample). Energy given?</h4><div class="part"><button class="reveal" data-a="#qΔV = 300 × 1.5 = 450# J.">Show solution</button></div></div>
+<div class="cm"><span class="nar">Jun tries it</span><div class="say j" data-mood="happy"><div><b class="who">JUN</b>A crow sits on one power line. 25 000 volts! Why is it not toast?</div></div><div class="say d" data-mood="think"><div><b class="who">PROF. DELTA</b>Its two feet are at almost the same potential. Almost no <b>difference</b>, almost no push through the bird.</div></div></div>
+<div class="warn"><h4>Common mistake: V = 0 means E = 0</h4><p class="no">no potential here, so no force here</p><p class="yes">E depends on how fast V <b>changes</b>, not on the value of V</p><p style="font-size:14.5px">Lab: at x = 0 the reading is 0 V, yet the field there is still 90 V/m. <b>Rule:</b> field = slope of potential.</p></div>
+<div class="further"><div class="tag">Think further</div><p>A classroom Van de Graaff ball is often rated at about 200 000 V and only gives a small zap. Why?</p><div class="part"><button class="reveal" data-a="Volts are joules per coulomb. The ball holds very little charge, say 2 μC (sample). The energy is then less than half a joule.">Show idea</button></div></div>
+</section>
+
+<section class="pg" data-t="03 Energy of a moving charge" data-ep="03">
+<div class="strip"><div class="n">03</div><div><small>Episode 3 <span class="stars" data-ep="03"></span></small><h1>Energy of a moving charge</h1></div></div>
+<div class="goal"><b>Learning<br>goal</b><div>Use energy conservation to find the speed of a charge that falls through a voltage.</div></div>
+<p class="lead">This is how X-ray tubes, electron microscopes and particle machines get particles moving.</p>
+<div class="cm"><span class="nar">A dentist's office in Burnaby (story scene): X-ray time</span><svg class="fig" viewBox="0 0 360 170" id="p10gun"></svg><div class="say j" data-mood="wow"><div><b class="who">JUN</b>How fast do the electrons go in there? We would need the force, the acceleration, the time…</div></div><div class="say d" data-mood="point"><div><b class="who">PROF. DELTA</b>Or just ask the voltage. Energy skips all of that.</div></div></div>
+<div class="think"><div class="tag">Think first</div><div class="q"><b>1</b><div>An electron starts at rest. Which plate does it head for, + or −? <button class="reveal" data-a="The + plate: opposite charges attract. Electrons run toward higher potential.">Answer</button></div></div><div class="q"><b>2</b><div>Voltage goes up 4 times. Do you think the speed goes up 4 times? <button class="reveal" data-a="No. The energy goes up 4 times, but speed goes as the square root, so it doubles.">Answer</button></div></div></div>
+</section>
+
+<section class="pg" data-t="03 The rule and why" data-ep="03">
+<div class="thm"><h4>Conservation of energy for a charge</h4><div>With only electric forces:<span class="m eq">\frac{1}{2}mv^2 − \frac{1}{2}mv_0^2 = −qΔV</span>Starting from rest and falling the “right way”:<span class="m eq">v = \sqrt{\frac{2|q|ΔV}{m}}</span>Here <m>ΔV</m> in the second formula is the size of the voltage.</div></div>
+<h2 class="sec">Why</h2><p>Kinetic plus potential energy stays the same: <m>K + E_p</m> does not change, so <m>ΔK = −ΔE_p</m>. From the definition of potential, <m>ΔE_p = qΔV</m>. The path does not matter, only the two ends.</p>
+<div class="side"><b>New unit</b><span>The <b>electronvolt</b> (eV) is the energy gained by one electron charge through 1 V: <b>1 eV = 1.60 × 10⁻¹⁹ J</b>. It is a unit of energy, not of voltage.</span></div>
+<h2 class="sec">Check with numbers</h2><p>An electron (<m>m = 9.11 × 10^{−31}</m> kg) starting at rest:</p>
+<table class="tbl"><tr><th>ΔV (V)</th><th>K (eV)</th><th>v (×10⁶ m/s)</th></tr><tr><td>100</td><td>100</td><td>5.9</td></tr><tr><td>400</td><td>400</td><td>11.9</td></tr><tr><td>900</td><td>900</td><td>17.8</td></tr></table>
+<svg class="fig" viewBox="0 0 360 200" id="p10vv"></svg><div class="cap">Electron speed against voltage: a square-root curve.</div>
+<div class="side tip"><b>Note</b><span>At speeds near light speed (<m>3.00 × 10^8</m> m/s) this formula fails and relativity (<a href="phys3.html">chapter 3</a>) is needed. Below about 10% of light speed it is fine.</span></div>
+</section>
+
+<section class="pg" data-t="03 Examples 7–9" data-ep="03">
+<div class="ex"><h4><span>Example 7</span>An electron is accelerated from rest through 2.0 kV (sample). Find its energy and speed. <em class="on">on-ramp</em></h4><div class="sol"><b>Solution</b><div class="al"><span><m>K</m></span><span><m>= 2000</m> eV <m>= 3.2 × 10^{−16}</m> J</span><span><m>v</m></span><span><m>= \sqrt{\frac{2(3.2 × 10^{−16})}{9.11 × 10^{−31}}}</m></span><span></span><span><m>= 2.7 × 10^7</m> m/s</span></div><span class="why">About 9% of light speed. Still fine without relativity.</span><div class="ans"><m>2.7 × 10^7</m> m/s</div></div></div>
+<div class="ex"><h4><span>Example 8</span>A proton (<m>m = 1.67 × 10^{−27}</m> kg) starts at rest and falls through 500 V. Find its speed. <em>standard</em></h4><div class="sol"><b>Solution</b><div class="al"><span><m>v</m></span><span><m>= \sqrt{\frac{2(1.60 × 10^{−19})(500)}{1.67 × 10^{−27}}}</m></span><span></span><span><m>= 3.1 × 10^5</m> m/s</span></div><span class="why">Same charge as an electron, same energy, but about 1800 times the mass: much slower.</span><div class="ans"><m>3.1 × 10^5</m> m/s</div></div></div>
+<div class="ex"><h4><span>Example 9</span>A proton moving at <m>4.0 × 10^5</m> m/s enters a region where the potential rises. What rise stops it? <em class="tr">trap</em></h4><div class="sol"><b>Solution</b>Final speed is 0, so all kinetic energy turns into potential energy.<div class="al"><span><m>qΔV</m></span><span><m>= \frac{1}{2}mv_0^2</m></span><span></span><span><m>= \frac{1}{2}(1.67 × 10^{−27})(4.0 × 10^5)^2</m></span><span></span><span><m>= 1.34 × 10^{−16}</m> J</span><span><m>ΔV</m></span><span><m>= \frac{1.34 × 10^{−16}}{1.60 × 10^{−19}} = 8.4 × 10^2</m> V</span></div><span class="why">The trap: the proton climbs “uphill”, so the potential must rise, not fall.</span><div class="ans">a rise of <m>8.4 × 10^2</m> V</div></div></div>
+<svg class="fig" viewBox="0 0 360 140" id="p10bars"></svg><div class="cap">Example 9 as energy bars: kinetic turns into potential.</div>
+</section>
+
+<section class="pg" data-t="03 Practice and Together" data-ep="03">
+<div class="prob"><h4>1 &nbsp;An electron accelerated from rest through 300 V has kinetic energy:</h4><div class="mc"><button data-r="#300# eV #= 300 × 1.60 × 10^{−19} = 4.8 × 10^{−17}# J.">4.8 × 10⁻¹⁷ J</button><button data-w="300 J would be a bowling ball's energy. An electron has #q = 1.6 × 10^{−19}# C, so #K = 1.6 × 10^{−19} × 300#. Rule: #K = qΔV#.">300 J</button><button data-w="You divided: #1.6 × 10^{−19}/300 = 5.3 × 10^{−22}#. Energy grows with voltage: 1 V gives #1.6 × 10^{−19}# J. Rule: multiply q by ΔV.">5.3 × 10⁻²² J</button></div></div>
+<div class="prob"><h4>2 &nbsp;An alpha particle (charge <m>+2e</m>) falls through 1000 V. Kinetic energy gained, in eV and J?</h4><div class="part"><button class="reveal" data-a="#2e × 1000# V = 2000 eV #= 3.2 × 10^{−16}# J.">Show solution</button></div></div>
+<div class="prob"><h4>3 &nbsp;The accelerating voltage becomes 4 times bigger. The speed (from rest) becomes:</h4><div class="mc"><button data-w="Energy is 4 times, speed is not. 100 V gives 5.9, 400 V gives 11.9 (×10⁶ m/s): a factor of 2. Rule: #v# grows with #\sqrt{ΔV}#.">4 times</button><button data-r="#v = \sqrt{2qΔV/m}#, and #\sqrt{4} = 2#.">2 times</button><button data-w="That would be #4^2#. 100 V to 400 V: 5.9 to 11.9, not 95. Rule: take the square root.">16 times</button></div></div>
+<div class="prob"><h4>4 &nbsp;A 2.0 g bead with +4.0 μC falls through 5000 V from rest (model values, no gravity). Speed?</h4><div class="part"><button class="reveal" data-a="#K = qΔV = 4.0 × 10^{−6} × 5000 = 0.020# J. #v = \sqrt{2(0.020)/0.0020} = 4.5# m/s.">Show solution</button></div></div>
+<div class="together"><div class="tag">Together</div><p>A proton is accelerated from rest through 2000 V. Tap a tile, then a box.</p>
+<p style="margin-top:8px"><b>1</b> Energy in eV: <span class="blank" data-k="2000 eV"></span></p>
+<p><b>2</b> In joules: <span class="blank" data-k="3.2 × 10⁻¹⁶ J"></span></p>
+<p><b>3</b> <m>v^2 = 2K/m =</m> <span class="blank" data-k="3.8 × 10¹¹"></span></p>
+<p><b>4</b> Speed: <span class="blank" data-k="6.2 × 10⁵ m/s"></span></p>
+<div class="picks"><button>3.8 × 10¹¹</button><button>2000 J</button><button>6.2 × 10⁵ m/s</button><button>2000 eV</button><button>3.2 × 10⁻¹⁶ J</button><button>3.8 × 10¹¹ m/s</button></div>
+<p class="done">Voltage → energy → speed: 6.2 × 10⁵ m/s.</p></div>
+<div class="cm"><span class="nar">Jun tries it</span><div class="say j" data-mood="proud"><div><b class="who">JUN</b>Double the voltage, double the speed. 200 V gives 11.8!</div></div><div class="say d" data-mood="sad"><div><b class="who">PROF. DELTA</b>Test it with the table. 400 V gives only 11.9.</div></div></div>
+<div class="warn"><h4>Common mistake: speed grows like voltage</h4><p class="no"><m>v</m> is proportional to <m>ΔV</m></p><p class="yes"><m>v^2</m> is proportional to <m>ΔV</m></p><p style="font-size:14.5px">200 V gives <m>8.4 × 10^6</m> m/s, not <m>11.8 × 10^6</m>. <b>Rule:</b> voltage sets the energy, and energy holds v².</p></div>
+<div class="further"><div class="tag">Think further</div><p>At 100 kV our formula gives <m>1.9 × 10^8</m> m/s for an electron. Do you trust it?</p><div class="part"><button class="reveal" data-a="No. That is over 60% of light speed. Relativity gives a smaller speed. The energy, 100 keV, is still correct.">Show idea</button></div></div>
+</section>
+
+<section class="pg" data-t="04 CRTs, mass spectrometers, accelerators" data-ep="04">
+<div class="strip"><div class="n">04</div><div><small>Episode 4 <span class="stars" data-ep="04"></span></small><h1>CRTs, mass spectrometers, accelerators</h1></div></div>
+<div class="goal"><b>Learning<br>goal</b><div>Follow a charged particle through three real machines: speed it up, steer it, sort it.</div></div>
+<p class="lead">Old TVs, drug-testing labs and cancer treatment centres run on these.</p>
+<div class="cm"><span class="nar">Grandma's basement: an ancient, heavy TV</span><svg class="fig" viewBox="0 0 360 170" id="p10tv"></svg><div class="say j" data-mood="wow"><div><b class="who">JUN</b>Why is this TV as deep as a fridge?</div></div><div class="say d" data-mood="point"><div><b class="who">PROF. DELTA</b>It is a <b>cathode ray tube</b>, a CRT. It needs room to fire electrons and bend them onto the screen.</div></div></div>
+<div class="think"><div class="tag">Think first</div><div class="q"><b>1</b><div>An electron flies between two charged plates. Which way does it curve? <button class="reveal" data-a="Toward the positive plate.">Answer</button></div></div><div class="q"><b>2</b><div>Does the plate field change its forward speed? <button class="reveal" data-a="No. The force is at right angles to the forward motion, like a ball thrown sideways under gravity.">Answer</button></div></div></div>
+<div class="side"><b>New words</b><span><b>Electron gun</b>: a hot metal that releases electrons plus a voltage <m>V_a</m> that speeds them up. <b>Deflection plates</b>: two plates with voltage <m>V_d</m> that steer the beam. (Real TV tubes steered with magnets, chapter 11; oscilloscope tubes used plates, as here.)</span></div>
+</section>
+
+<section class="pg" data-t="04 Steering a beam" data-ep="04">
+<h2 class="sec">How we know: projectile motion again</h2><svg class="fig" viewBox="0 0 360 200" id="p10crt"></svg><div class="cap">Sample CRT: <m>V_a = 2000</m> V, <m>V_d = 100</m> V, d = 2.0 cm, L = 5.0 cm, screen 20 cm past the plates.</div>
+<p>Forward: steady speed <m>v</m>, so the time in the plates is <m>t = L/v</m>. Sideways: constant force <m>eE</m> with <m>E = V_d/d</m>.</p>
+<div class="al"><span><m>a</m></span><span><m>= \frac{eV_d}{md}</m></span><span><m>y</m></span><span><m>= \frac{1}{2}at^2 = \frac{eV_d L^2}{2mdv^2}</m></span><span>gun:</span><span><m>\frac{1}{2}mv^2 = eV_a</m></span></div>
+<div class="board"><h4>Shift inside the plates</h4><div class="law"><span class="m eq">y = \frac{V_d L^2}{4dV_a}</span><small>Charge and mass cancel! After the plates the beam goes straight, at angle θ with <m>tan θ = \frac{V_d L}{2dV_a}</m>.</small></div></div>
+<p>Screen spot, a distance <m>D</m> past the plates: <m>Y = y + D tan θ</m>.</p>
+<div class="side tip"><b>Tip</b><span>Two voltages, two jobs. <m>V_a</m> sets the speed. <m>V_d</m> sets the sideways push.</span></div>
+</section>
+
+<section class="pg" data-t="04 Sorting and speeding up" data-ep="04">
+<h2 class="sec">Mass spectrometer: weigh an atom</h2><svg class="fig" viewBox="0 0 360 200" id="p10ms"></svg><div class="cap">Ions get the same energy, then a magnet bends them. Heavy ions make wider half circles.</div>
+<p>First a voltage gives each ion <m>\frac{1}{2}mv^2 = qΔV</m>. Then a magnetic field <m>B</m> pushes at right angles with force <m>qvB</m> (chapter 11 explains it). That makes a circle, so from <a href="phys7.html">chapter 7</a> <m>qvB = \frac{mv^2}{r}</m>.</p>
+<div class="board"><h4>Mass spectrometer radius</h4><div class="law"><span class="m eq">r = \frac{mv}{qB} = \frac{1}{B}\sqrt{\frac{2mΔV}{q}}</span><small>Measure r, find the mass.</small></div></div>
+<h2 class="sec">Linear accelerator: many small pushes</h2><svg class="fig" viewBox="0 0 360 120" id="p10linac"></svg><div class="cap">The tube signs switch in time, so each gap speeds the proton up again.</div>
+<p>Each gap adds <m>qΔV</m>. With <m>N</m> gaps the energy is <m>K = NqΔV</m>. You reach huge energy without one giant voltage.</p>
+</section>
+
+<section class="pg" data-t="04 Examples 10–12" data-ep="04">
+<div class="ex"><h4><span>Example 10</span>In the sample CRT (<m>V_a = 2000</m> V, <m>V_d = 100</m> V, <m>d = 2.0</m> cm, <m>L = 5.0</m> cm), find the shift at the end of the plates. <em class="on">on-ramp</em></h4><div class="sol"><b>Solution</b><div class="al"><span><m>y</m></span><span><m>= \frac{(100)(0.050)^2}{4(0.020)(2000)}</m></span><span></span><span><m>= 1.56 × 10^{−3}</m> m</span></div><span class="why">All lengths in metres. Check: <m>a = 8.8 × 10^{14}</m> m/s², <m>t = 1.9 × 10^{−9}</m> s give the same y.</span><div class="ans">1.6 mm</div></div></div>
+<div class="ex"><h4><span>Example 11</span>Where does the spot land, 20 cm past the plates? <em>standard</em></h4><div class="sol"><b>Solution</b><div class="al"><span><m>tan θ</m></span><span><m>= \frac{(100)(0.050)}{2(0.020)(2000)} = 0.0625</m></span><span><m>Y</m></span><span><m>= 0.00156 + 0.20 × 0.0625</m></span><span></span><span><m>= 0.0141</m> m</span></div><span class="why">Most of the shift builds up on the long flight after the plates. That is why the tube is deep.</span><div class="ans">1.4 cm from the centre</div></div></div>
+<div class="ex"><h4><span>Example 12</span>Carbon-12 and carbon-14 ions (charge +e, masses <m>1.99 × 10^{−26}</m> and <m>2.32 × 10^{−26}</m> kg) use 2000 V and 0.20 T (sample). Find both radii. <em class="tr">trap</em></h4><div class="sol"><b>Solution</b><div class="al"><span>C-12:</span><span><m>\sqrt{\frac{2mΔV}{q}} = 0.0223</m></span><span></span><span><m>r = \frac{0.0223}{0.20} = 0.112</m> m</span><span>C-14:</span><span><m>\sqrt{\frac{2mΔV}{q}} = 0.0241</m></span><span></span><span><m>r = \frac{0.0241}{0.20} = 0.120</m> m</span></div><span class="why">The trap: compare where they land. That is the diameter: 24.1 cm and 22.3 cm, about 1.8 cm apart.</span><div class="ans">11 cm and 12 cm</div></div></div>
+</section>
+
+<section class="pg" data-t="04 Practice" data-ep="04">
+<div class="prob"><h4>1 &nbsp;In a CRT, <m>V_a</m> is doubled and <m>V_d</m> stays. The shift <m>y</m> becomes:</h4><div class="mc"><button data-r="#y = V_d L^2/(4dV_a)#: faster electrons spend less time in the plates. 1.56 mm becomes 0.78 mm.">half</button><button data-w="Faster electrons are steered less, not more: at #V_a = 4000#, #y = 0.25/320 = 0.78# mm, not 3.1. Rule: #V_a# is in the bottom.">double</button><button data-w="You squared it: #y = 0.25/(4 × 0.020 V_a)#: 2000 V gives 1.56 mm, 4000 V gives 0.78, not 0.39. Rule: #y# goes as #1/V_a#.">one quarter</button></div></div>
+<div class="prob"><h4>2 &nbsp;Same sample CRT, but <m>V_d = 200</m> V. Find <m>y</m>.</h4><div class="part"><button class="reveal" data-a="#y# is proportional to #V_d#: #2 × 1.56 = 3.1# mm.">Show solution</button></div></div>
+<div class="prob"><h4>3 &nbsp;Two ions have the same charge and use the same voltage. The heavier one has:</h4><div class="mc"><button data-w="Heavier is slower, but it is also harder to bend: #r = \sqrt{2mΔV/q}/B# grows with m: carbon-12 11.2 cm, carbon-14 12.0 cm. Rule: #r# goes as #\sqrt{m}#.">a smaller radius</button><button data-r="#r# goes as #\sqrt{m}#: carbon-14 makes the wider circle.">a larger radius</button><button data-w="Both get the same energy, but mass is still in #r = \sqrt{2mΔV/q}/B#: 11.2 cm and 12.0 cm. Rule: same energy, different momentum.">the same radius</button></div></div>
+<div class="prob"><h4>4 &nbsp;A linear accelerator has 10 gaps of 50 kV each (sample). Find a proton's energy and speed.</h4><div class="part"><button class="reveal" data-a="#K = 10 × 50# keV = 500 keV #= 8.0 × 10^{−14}# J. #v = \sqrt{2K/m} = 9.8 × 10^6# m/s.">Show solution</button></div></div>
+<div class="prob"><h4>5 &nbsp;Why do deflection plates not change the forward speed?</h4><div class="part"><button class="reveal" data-a="Their field, and so the force, is at right angles to the forward direction. No forward force, no forward acceleration.">Show solution</button></div></div>
+<div class="cm"><span class="nar">Jun tries it</span><div class="say j" data-mood="happy"><div><b class="who">JUN</b>Plate field: <m>E = 2000 ÷ 0.020 = 100 000</m> V/m. Big!</div></div><div class="say d" data-mood="confused"><div><b class="who">PROF. DELTA</b>Is 2000 V across those plates?</div></div><div class="say j" data-mood="facepalm"><div><b class="who">JUN</b>No… that is the gun. The plates have 100 V.</div></div></div>
+<div class="warn"><h4>Common mistake: mixing the two voltages</h4><p class="no">plate field <m>= V_a/d</m></p><p class="yes">plate field <m>= V_d/d = 100/0.020 = 5000</m> V/m</p><p style="font-size:14.5px"><b>Rule:</b> use the voltage that is across the gap you are looking at.</p></div>
+<div class="further"><div class="tag">Think further</div><p>Swap the sample CRT's electrons for protons (and flip both voltages so they still fly). Does the spot move?</p><div class="part"><button class="reveal" data-a="The size of #y# is the same, because q and m cancel. The protons are just much slower.">Show idea</button></div></div>
+</section>
+
+<section class="pg tool" data-t="Tech tool: electron gun">
+<div class="strip"><div class="n">⚙</div><div><small>Tech tool</small><h1>Electron gun simulator</h1></div></div>
+<p>A model CRT: plate gap 2.0 cm, plate length 5.0 cm, screen 20 cm past the plates. Slide both voltages.</p>
+<svg class="fig" viewBox="0 0 360 240" id="p10sim"></svg>
+<label>gun voltage <m>V_a</m> = <span id="p10av">2000</span> V</label><input type="range" id="p10a" min="500" max="4000" step="100" value="2000">
+<label>plate voltage <m>V_d</m> = <span id="p10dv">100</span> V</label><input type="range" id="p10d" min="-300" max="300" step="10" value="100">
+<div class="read"><div>speed (×10⁷ m/s)<b id="p10r1"></b></div><div>plate field (V/m)<b id="p10r2"></b></div><div>shift at plate exit (mm)<b id="p10r3"></b></div><div>spot on screen (cm)<b id="p10r4"></b></div></div>
+<div class="side tip"><b>Verdict</b><span id="p10msg"></span></div>
+<div class="think"><div class="tag">Think first</div><div class="q"><b>1</b><div>Set <m>V_a = 500</m> V and <m>V_d = 300</m> V. What goes wrong? <button class="reveal" data-a="The shift would be 19 mm, but the beam has only 10 mm of room. It hits the top plate.">Answer</button></div></div><div class="q"><b>2</b><div>Find a setting that puts the spot near +2.8 cm. <button class="reveal" data-a="For example #V_a = 2000# V and #V_d = 200# V: 2.8 cm.">Answer</button></div></div></div>
+</section>
+
+<section class="pg explore" data-t="Explore and connect">
+<div class="strip"><div class="n">✦</div><div><small>Explore and connect</small><h1>Volts in real life</h1></div></div>
+<h2 class="sec">In Vancouver: TRIUMF</h2><svg class="fig" viewBox="0 0 360 180" id="p10triumf"></svg><div class="cap">Cyclotron idea: a magnet bends the path, a voltage kicks twice per turn.</div>
+<p>On the UBC campus, <b>TRIUMF</b> runs a large <b>cyclotron</b>. It speeds up negative hydrogen ions (H⁻) to as much as 520 MeV, then strips off their electrons to send out fast protons. No 520-million-volt battery exists. Instead, the particles cross the same voltage gap again and again, spiralling outward. TRIUMF also helps make isotopes used in medical scans.</p>
+<div class="ex"><h4><span>Example 13</span>Suppose each turn adds 0.40 MeV (rough sample value). How many turns reach 520 MeV? <em>standard</em></h4><div class="sol"><b>Solution</b><div class="al"><span>turns</span><span><m>= \frac{520}{0.40} = 1300</m></span></div><span class="why">Same units top and bottom (MeV). TRIUMF's designers planned for about 1250 turns, so this is the right size. At this energy relativity matters for speed, but adding up energy still works.</span><div class="ans">1300 turns</div></div></div>
+<h2 class="sec">In you: nerve cells</h2><svg class="fig" viewBox="0 0 360 150" id="p10nerve"></svg><div class="cap">A resting nerve cell membrane (typical textbook values).</div>
+<p>The inside of a resting nerve cell is about 70 mV below the outside. The membrane is about 8 nm thick. So the field is <m>E = \frac{0.070}{8.0 × 10^{−9}} = 8.8 × 10^6</m> V/m: enormous, in a very tiny space.</p>
+<div class="further"><div class="tag">Think further</div><p>An ECG puts stickers on your chest. What does it measure?</p><div class="part"><button class="reveal" data-a="Small potential differences, about a millivolt, between points on the skin, made by the heart's electrical signals.">Show idea</button></div></div>
+</section>
+
+<section class="pg review" data-t="Review: summary">
+<div class="strip"><div class="n">✔</div><div><small>Chapter 10 · Electric potential</small><h1>Review</h1></div></div>
+<div class="board"><h4>Delta's summary</h4><div class="law"><small>❶ Stored energy (J). Uniform field, moving along E:</small><span class="m eq">ΔE_p = −qEd</span><small>Two point charges:</small><span class="m eq">E_p = \frac{kQq}{r}</span><small>❷ Energy per charge (V = J/C).</small><span class="m eq">ΔV = \frac{ΔE_p}{q}</span><span class="m eq">V = \frac{kQ}{r}</span><span class="m eq">E = \frac{ΔV}{d}</span><small>❸ Moving charges.</small><span class="m eq">ΔK = −qΔV</span><small>❹ CRT shift and spectrometer radius.</small><span class="m eq">y = \frac{V_d L^2}{4dV_a}</span><span class="m eq">r = \frac{mv}{qB}</span></div></div>
+<div class="sum"><h4>Traps to dodge</h4><p style="font-size:14.5px"><span class="hl">energy uses 1/r, force uses 1/r²</span></p><p style="font-size:14.5px"><span class="hl">keep charge signs in <m>E_p</m> and V</span></p><p style="font-size:14.5px"><span class="hl">V = 0 does not mean E = 0</span></p><p style="font-size:14.5px"><span class="hl">speed goes as √ΔV</span></p></div>
+<svg class="fig" viewBox="0 0 360 210" id="p10flow"></svg><div class="cap">A problem-solving route.</div>
+<div class="cm"><div class="say d" data-mood="point"><div><b class="who">PROF. DELTA</b>Next: 5 Basic, 5 Standard, then the <b>Boss</b>. Write on paper first, then tap.</div></div></div>
+</section>
+
+<section class="pg review" data-t="Review: Basic 01–05">
+<div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>01 &nbsp;A 0.50 C charge gains 6.0 J (sample). The potential difference is:</h4><div class="mc"><button data-r="#ΔV = ΔE/q = 6.0/0.50 = 12# V.">12 V</button><button data-w="You multiplied: #6.0 × 0.50 = 3.0#. Half a coulomb got 6 J, so a whole coulomb gets 12 J. Rule: #ΔV = ΔE_p/q#.">3.0 V</button><button data-w="Upside down: #0.50/6.0 = 0.083# C/J. Volts are J/C. Rule: energy divided by charge.">0.083 V</button></div></div>
+<div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>02 &nbsp;Find <m>E_p</m> for two +1.0 μC charges 0.10 m apart (sample).</h4><div class="part"><button class="reveal" data-a="#E_p = (8.99 × 10^9)(1.0 × 10^{−12})/0.10 = 0.090# J.">Show solution</button></div></div>
+<div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>03 &nbsp;One volt is the same as:</h4><div class="mc"><button data-w="J·C is energy times charge. From #ΔV = ΔE_p/q#, 6 J on 2 C is 3 J/C, not 12. Rule: per coulomb means divide.">1 J·C</button><button data-r="Potential is energy per charge.">1 J/C</button><button data-w="N/C is the unit of field E. A field of 3 N/C over 2 m gives 6 V, not 3. Rule: V = field × distance.">1 N/C</button></div></div>
+<div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>04 &nbsp;A proton moves from 100 V to 40 V. Find <m>ΔE_p</m>. Does it speed up?</h4><div class="part"><button class="reveal" data-a="#ΔE_p = qΔV#. So #(1.60 × 10^{−19})(−60)# gives #−9.6 × 10^{−18}# J. Energy drops, so it speeds up.">Show solution</button></div></div>
+<div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>05 &nbsp;Moving from <m>r</m> to <m>2r</m> from a point charge, <m>V</m> becomes:</h4><div class="mc"><button data-w="That is the field rule. With #kQ = 8#: at #r = 1#, V = 8; at #r = 2#, V = 4, not 2. Rule: #V = kQ/r#.">one quarter</button><button data-r="#V = kQ/r#, so doubling r halves V.">one half</button><button data-w="Closer means higher for a positive charge: #kQ = 8# gives 8 V at 1 m and 4 V at 2 m, not 16. Rule: divide by r.">double</button></div></div>
+</section>
+
+<section class="pg review" data-t="Review: Standard 06–10">
+<div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>06 &nbsp;Plates 3.0 cm apart have 240 V (sample). Find <m>E</m> and the force on an electron.</h4><div class="part"><button class="reveal" data-a="#E = 240/0.030 = 8.0 × 10^3# V/m. #F = eE = 1.3 × 10^{−15}# N, toward the + plate.">Show solution</button></div></div>
+<div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>07 &nbsp;An electron falls from rest through 500 V. Its speed is:</h4><div class="mc"><button data-r="#\sqrt{2(1.60 × 10^{−19})(500)/(9.11 × 10^{−31})} = 1.3 × 10^7# m/s.">1.3 × 10⁷ m/s</button><button data-w="That is #v^2 = 1.8 × 10^{14}#, the root is missing. Faster than light is impossible. Rule: take the square root.">1.8 × 10¹⁴ m/s</button><button data-w="You left out the 2: #\sqrt{8.8 × 10^{13}} = 9.4 × 10^6#. Then #\frac{1}{2}mv^2# is only 250 eV, not 500. Rule: #v = \sqrt{2qΔV/m}#.">9.4 × 10⁶ m/s</button></div></div>
+<div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>08 &nbsp;Two +2.0 μC charges are 0.40 m apart (sample). Find <m>V</m> and <m>E</m> at the midpoint.</h4><div class="part"><button class="reveal" data-a="Each is 0.20 m away. #V = 2kQ/r#, so #V = 1.8 × 10^5# V. #E = 0#: the two arrows are equal and opposite.">Show solution</button></div></div>
+<div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>09 &nbsp;A +5 μC charge is moved 30 cm along an equipotential line. The work by the field is:</h4><div class="mc"><button data-w="Along the line #ΔV = 0#, so #W = −qΔV = 5 × 10^{−6} × 0 = 0#. A force may act, but at 90° to the motion. Rule: same V, no work.">depends on the field size</button><button data-r="#ΔV = 0#, so #ΔE_p = qΔV = 0# and the field does no work.">zero</button><button data-w="#qd = 1.5 × 10^{−6}# is charge times distance, not energy. With #ΔV = 0# the energy change is 0 J. Rule: #ΔE_p = qΔV#.">1.5 × 10⁻⁶ J</button></div></div>
+<div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>10 &nbsp;A proton at <m>2.0 × 10^5</m> m/s falls through another 300 V. Final speed?</h4><div class="part"><button class="reveal" data-a="#v^2 = v_0^2 + 2eΔV/m#. That is #4.0 × 10^{10} + 5.75 × 10^{10}#, or #9.75 × 10^{10}#. So #v = 3.1 × 10^5# m/s. Add the squares, not the speeds.">Show solution</button></div></div>
+</section>
+
+<section class="pg review boss" data-t="Boss battle and chapter clear">
+<div class="strip"><div class="n">☠</div><div><small>Challenge 11–14</small><h1>Boss battle!</h1></div></div>
+<div class="cm"><svg class="fig" viewBox="0 0 360 150" id="p10boss"></svg><div class="hp" data-hits="4">BOSS HP <i></i></div><div class="say d" data-mood="point"><div><b class="who">PROF. DELTA</b>The Volt Beast! Each problem you crack takes a quarter of its HP.</div></div></div>
+<div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>11 &nbsp;+4.0 μC sits at x = 0 and −2.0 μC at x = 0.60 m (sample). Between them, V = 0 at x =</h4><div class="mc"><button data-r="#4/x = 2/(0.60 − x)#, so #2.4 − 4x = 2x# and #x = 0.40# m.">0.40 m</button><button data-w="The midpoint gives #k(4.0 − 2.0) × 10^{−6}/0.30 = 6.0 × 10^4# V, not 0. Rule: the zero is closer to the smaller charge.">0.30 m</button><button data-w="You swapped the charges: #4/0.20 − 2/0.40 = 15#, not 0. Check 0.40: #4/0.40 − 2/0.20 = 0#. Rule: bigger charge, bigger distance.">0.20 m</button></div></div>
+<div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>12 &nbsp;A proton starts far away at <m>1.0 × 10^5</m> m/s, aimed at a proton held still. How close does it get?</h4><div class="part"><button class="reveal" data-a="#\frac{1}{2}mv^2 = ke^2/r#, so #r = 2ke^2/(mv^2)#. Top: #2(8.99 × 10^9)(1.60 × 10^{−19})^2#. Bottom: #(1.67 × 10^{−27})(1.0 × 10^{10})#. So #r = 2.8 × 10^{−11}# m.">Show solution</button></div></div>
+<div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>13 &nbsp;With <m>V_a = 2000</m> V, <m>d = 2.0</m> cm, <m>L = 5.0</m> cm, what <m>V_d</m> gives <m>y = 5.0</m> mm?</h4><div class="mc"><button data-w="You used #2dV_a y/L^2 = 160# V. Check: #y = 160 × 0.0025/160 = 2.5# mm, only half. Rule: #y = V_d L^2/(4dV_a)#.">160 V</button><button data-r="#V_d = 4dV_a y/L^2 = 4(0.020)(2000)(0.0050)/0.0025 = 320# V.">320 V</button><button data-w="You used L, not #L^2#: #0.80/0.050 = 16# V. Check: 16 V gives #y = 0.25# mm, not 5.0. Rule: square the length.">16 V</button></div></div>
+<div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>14 &nbsp;A singly charged ion is accelerated through 3000 V and makes a circle of radius 0.20 m in 0.30 T (sample). Find its mass.</h4><div class="part"><button class="reveal" data-a="From #r = \sqrt{2mΔV/q}/B#: #m = qB^2r^2/(2ΔV)#. Top: #(1.60 × 10^{−19})(0.090)(0.040)#. Bottom: #6000#. So #m = 9.6 × 10^{−26}# kg, about 58 times the mass of a proton.">Show solution</button></div></div>
+<div class="cm clear"><span class="sfx">Chapter clear!</span><svg class="fig" viewBox="0 0 360 122" id="p10clear"></svg><p style="font-weight:700">Stars this chapter: <span class="startotal">0</span></p><div class="say j" data-mood="happy"><div><b class="who">JUN</b>Volts are joules per coulomb. And my battery is just waiting to pay up!</div></div><div class="say d" data-mood="happy"><div><b class="who">PROF. DELTA</b>Next, chapter 11: magnets, the force that bent our ions.</div></div></div>
+</section>
+</div>
+<nav id="bar"><button id="prev">‹</button><button id="cbtn">Contents</button><span id="pno"></span><button class="nx" id="next">Next ›</button></nav>
+<div id="toc"><div><h3>Contents</h3><div id="tocl"></div></div></div>
+<script src="book.js"></script>
+<script src="toon.js"></script>
+<script>
+toonFeedback.right=['j','happy'];
+document.querySelectorAll('[data-pg]').forEach(e=>{const k=e.dataset.pg,i=P.findIndex(p=>/^\d/.test(k)?p.dataset.ep===k:k==='tool'?p.classList.contains('tool'):k==='explore'?p.classList.contains('explore'):p.classList.contains('review'));e.textContent=i+1});
+
+/* ---------- helpers ---------- */
+const phys10_R='#d23c4a',phys10_B='#2f7de1',phys10_G='#0e7c75',phys10_V='#7a5cd6';
+const phys10_t=(x,y,s,o={})=>label(x,y,s,{s:o.z,w:o.w,c:o.c,a:o.a});
+const phys10_l=(x1,y1,x2,y2,c=INK,w=2,d='')=>stroke(`M${x1} ${y1}L${x2} ${y2}`,c,w,d?`stroke-dasharray="${d}"`:'');
+const phys10_c=(x,y,r,f='#fff',s=INK,w=2)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" stroke="${s}" stroke-width="${w}"/>`;
+const phys10_b=(x,y,w,h,f,r=4)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${f}" stroke="${INK}" stroke-width="2"/>`;
+/* a charge: red + or blue − */
+const phys10_q=(x,y,s,r=13)=>phys10_c(x,y,r,s>0?'#ef5f6b':'#2f7de1')+phys10_l(x-r*.5,y,x+r*.5,y,'#fff',3)+(s>0?phys10_l(x,y-r*.5,x,y+r*.5,'#fff',3):'');
+/* a plate with its signs */
+const phys10_plate=(x,y,h,s)=>phys10_b(x-7,y,14,h,s>0?'#ffd0d4':'#cfe2fb',3)+[.2,.5,.8].map(k=>phys10_t(x,y+h*k+5,s>0?'+':'−',{z:15})).join('');
+/* axes with ticks */
+function phys10_axes(x0,y0,x1,y1,X,Y,xs,ys){let g='';for(const [v,l] of xs)g+=phys10_l(X(v),y0,X(v),y0+5)+phys10_t(X(v),y0+18,l,{w:600});for(const [v,l] of ys)g+=phys10_l(x0-5,Y(v),x0,Y(v))+phys10_t(x0-9,Y(v)+4,l,{a:'end',w:600});return g+phys10_l(x0,y1,x0,y0)+phys10_l(x0,y0,x1,y0)}
+
+/* cover: a giant battery and runaway charges */
+S('p10cover',bg(200,'#dff3ff')+phys10_b(36,46,84,128,'#ffc93c',10)+phys10_b(50,32,22,14,'#cfd6e2')+phys10_b(84,32,22,14,'#cfd6e2')+phys10_t(78,120,'9 V',{z:30})+phys10_t(61,66,'+',{z:18})+phys10_t(95,66,'−',{z:18})
++stroke('M61 32C70 2 210 2 250 60',INK,3)+[[120,12],[170,17],[214,33]].map(([x,y])=>phys10_q(x,y,-1,9)).join('')+toonAt('j','wow',140,80,1.3)+toonAt('d','point',250,66,1.2)+phys10_t(300,188,'ZAP?',{z:20,c:phys10_R}));
+
+/* chairlift vs charge */
+S('p10hill',bg(170,'#eaf6ff')+`<path d="M0 160L150 40L180 160Z" fill="#fff" stroke="${INK}" stroke-width="2"/><path d="M0 160H360" stroke="${INK}" stroke-width="3"/>`+phys10_l(20,132,142,34,'#9aa3b2',2)+phys10_b(78,86,22,8,'#ef5f6b')+toonAt('j','happy',66,48,.6)+phys10_t(58,20,'high: more stored',{z:11})+arrow(122,70,166,142,phys10_B,3)+phys10_t(96,155,'mountain',{z:11})
++phys10_plate(230,34,110,1)+phys10_plate(336,34,110,-1)+phys10_q(256,90,1,11)+arrow(270,90,318,90,phys10_R,3)+phys10_t(283,22,'“downhill” for +')+phys10_t(283,154,'plates',{z:11}));
+
+/* plates with uniform field */
+S('p10plates',bg(190)+phys10_plate(52,24,130,1)+phys10_plate(308,24,130,-1)+[40,70,130].map(y=>arrow(62,y,296,y,'#9aa3b2',1.8)).join('')+phys10_q(108,100,1)+phys10_q(236,100,1).replace(/fill="#ef5f6b"/,'fill="#ffb3ba"')+arrow(126,100,218,100,phys10_R,3)+phys10_l(108,118,108,164,INK,1.5,'4 4')+phys10_l(236,118,236,164,INK,1.5,'4 4')+phys10_l(108,160,236,160,INK,1.5)+phys10_t(172,156,'d')+phys10_t(180,26,'E (field) →',{c:'#5b6576'})+phys10_t(180,180,'E<tspan baseline-shift="sub" font-size="9">p</tspan> goes down, K goes up',{c:phys10_G}));
+
+/* F against r with area */
+{const X=r=>48+(r-.05)*1150,Y=f=>165-f*24,F=r=>.05394/(r*r);let d='',a=`M${X(.1)} 165`;for(let r=.0909;r<=.2901;r+=.002)d+=(d?'L':'M')+X(r).toFixed(1)+' '+Y(F(r)).toFixed(1);for(let r=.1;r<=.2001;r+=.002)a+=`L${X(r).toFixed(1)} ${Y(F(r)).toFixed(1)}`;
+S('p10fr',bg(200)+`<path d="${a}L${X(.2)} 165Z" fill="#ffe48a"/>`+phys10_axes(48,165,340,20,X,Y,[[.1,'0.10'],[.2,'0.20'],[.3,'0.30']],[[0,'0'],[2,'2'],[4,'4'],[6,'6']])+stroke(d,phys10_B,3)+phys10_c(X(.1),Y(5.39),4,phys10_R)+phys10_c(X(.2),Y(1.35),4,phys10_R)+phys10_t(X(.1)+10,Y(5.39),'5.4 N',{a:'start'})+phys10_t(X(.2),Y(1.35)-9,'1.35 N',{a:'start'})+phys10_t(X(.138),148,'0.27 J')+phys10_t(56,16,'F (N)',{a:'start'})+phys10_t(226,197,'distance r (m)'))}
+
+/* like and unlike charges */
+S('p10sign',bg(150)+phys10_q(52,60,1,16)+phys10_q(122,60,1,16)+arrow(32,60,8,60,phys10_R,3)+arrow(142,60,166,60,phys10_R,3)+phys10_t(87,108,'push apart')+phys10_t(87,130,'E<tspan baseline-shift="sub" font-size="9">p</tspan> &gt; 0',{c:phys10_R,z:15})
++phys10_l(180,16,180,134,'#d8dee8',2)+phys10_q(220,60,1,16)+phys10_q(316,60,-1,16)+arrow(240,60,262,60,phys10_B,3)+arrow(296,60,274,60,phys10_B,3)+phys10_t(268,108,'pull together')+phys10_t(268,130,'E<tspan baseline-shift="sub" font-size="9">p</tspan> &lt; 0',{c:phys10_B,z:15}));
+
+/* battery as a price per coulomb */
+S('p10batt',bg(170,'#fff6d9')+phys10_b(46,42,76,108,'#ffc93c',8)+phys10_b(58,28,20,14,'#cfd6e2')+phys10_b(90,28,20,14,'#cfd6e2')+phys10_t(84,108,'9 V',{z:28})+phys10_b(166,30,176,52,'#fff',10)+phys10_t(254,52,'1 coulomb')+phys10_t(254,70,'gets 9 J',{c:phys10_G,z:15})+phys10_b(166,96,176,52,'#fff',10)+phys10_t(254,118,'2 coulombs')+phys10_t(254,136,'get 18 J',{c:phys10_G,z:15})+arrow(128,92,160,58,INK)+arrow(128,100,160,122,INK));
+
+/* equipotentials: point charge and plates */
+S('p10equi',bg(190)+[24,44,68].map(r=>`<circle cx="90" cy="94" r="${r}" fill="none" stroke="${phys10_V}" stroke-width="2" stroke-dasharray="6 4"/>`).join('')+[0,1,2,3,4,5,6,7].map(i=>{const a=i*Math.PI/4;return arrow(+(90+14*Math.cos(a)).toFixed(1),+(94+14*Math.sin(a)).toFixed(1),+(90+80*Math.cos(a)).toFixed(1),+(94+80*Math.sin(a)).toFixed(1),'#9aa3b2',1.6)}).join('')+phys10_q(90,94,1,11)
++phys10_plate(204,30,120,1)+phys10_plate(334,30,120,-1)+[48,90,132].map(y=>arrow(213,y,324,y,'#9aa3b2',1.6)).join('')+[236,269,302].map(x=>phys10_l(x,28,x,154,phys10_V,2,'6 4')).join('')+phys10_t(236,172,'9 V',{c:phys10_V,z:11})+phys10_t(269,172,'6 V',{c:phys10_V,z:11})+phys10_t(302,172,'3 V',{c:phys10_V,z:11})+phys10_t(204,22,'12 V',{z:11})+phys10_t(334,22,'0 V',{z:11}));
+
+/* probe lab */
+S('p10lab',bg(160)+phys10_b(40,20,240,100,'#3b3b46',6)+phys10_b(56,30,10,80,'#cfd6e2',2)+phys10_b(254,30,10,80,'#cfd6e2',2)+phys10_t(61,136,'− 0 V')+phys10_t(259,136,'+ 9.0 V')+phys10_l(140,30,140,110,'#ffe48a',2,'6 4')+phys10_c(140,70,6,'#ffc93c')+stroke('M140 70C180 40 250 10 302 52',phys10_R,2.5)+phys10_b(296,52,58,44,'#ffc93c',6)+phys10_t(325,80,'3.6 V',{z:14})+phys10_t(160,152,'probe at x = 4 cm: 3.6 V')+phys10_t(160,16,'10.0 cm between strips',{z:11}));
+
+/* V against x */
+{const X=x=>52+x*28,Y=v=>166-v*15;
+S('p10vx',bg(200)+phys10_axes(52,166,344,16,X,Y,[0,2,4,6,8,10].map(v=>[v,v]),[0,3,6,9].map(v=>[v,v]))+phys10_l(X(0),Y(0),X(10),Y(9),phys10_B,3)+[0,2,4,6,8,10].map(x=>phys10_c(X(x),Y(x*.9),5,phys10_R)).join('')+phys10_t(60,18,'V (V)',{a:'start'})+phys10_t(200,197,'x (cm)')+phys10_t(260,130,'slope 90 V/m',{c:phys10_B}))}
+
+/* midpoint arrows */
+S('p10mid',bg(120)+phys10_q(60,50,1,16)+phys10_q(300,50,-1,16)+phys10_t(60,88,'+4.0 μC')+phys10_t(300,88,'−2.0 μC')+phys10_c(180,50,5,INK)+arrow(188,42,268,42,phys10_R,3)+arrow(188,60,228,60,phys10_B,3)+phys10_t(228,30,'E from +',{c:phys10_R,z:11})+phys10_t(210,80,'E from −',{c:phys10_B,z:11})+phys10_t(180,110,'0.30 m each side; arrows both point right',{z:11}));
+
+/* x-ray tube */
+S('p10gun',bg(170,'#eaf6ff')+`<rect x="20" y="30" width="250" height="90" rx="45" fill="#fff" stroke="${INK}" stroke-width="2.5"/>`+phys10_b(46,50,14,50,'#cfe2fb')+phys10_t(53,142,'−')+`<path d="M222 46L246 54V98L222 106Z" fill="#ffd0d4" stroke="${INK}" stroke-width="2"/>`+phys10_t(234,142,'+')+[92,130,172].map((x,i)=>phys10_q(x,75,-1,7)+arrow(x+9,75,x+18+i*9,75,phys10_B,2.5)).join('')+[0,1,2].map(i=>stroke(`M${226-i*14} ${110+i*4}q-8 8 0 16q8 8 0 16`,phys10_V,2)).join('')+phys10_t(150,20,'electrons speed up')+phys10_t(150,164,'X-rays',{c:phys10_V})+toonAt('j','wow',278,60,.95));
+
+/* v against voltage */
+{const X=u=>50+u*.29,Y=v=>166-v*7.4;let d='';for(let u=0;u<=1000;u+=5)d+=(u?'L':'M')+X(u).toFixed(1)+' '+Y(Math.sqrt(2*1.6e-19*u/9.11e-31)/1e6).toFixed(1);
+S('p10vv',bg(200)+phys10_axes(50,166,346,16,X,Y,[0,100,400,900].map(v=>[v,v]),[0,5,10,15,20].map(v=>[v,v]))+stroke(d,phys10_B,3)+[[100,5.93],[400,11.86],[900,17.78]].map(([u,v])=>phys10_c(X(u),Y(v),5,phys10_R)).join('')+phys10_t(58,16,'v (×10⁶ m/s)',{a:'start'})+phys10_t(200,197,'ΔV (V)'))}
+
+/* energy bars for example 9 */
+S('p10bars',bg(140)+[[60,'start',90,0],[160,'halfway up',45,45],[260,'stopped',0,90]].map(([x,n,k,u])=>(k?phys10_b(x,108-k,28,k,'#2f7de1',2):'')+(u?phys10_b(x+34,108-u,28,u,'#ffc93c',2):'')+phys10_l(x-6,108,x+70,108)+phys10_t(x+31,126,n)).join('')+phys10_t(12,16,'blue: kinetic · yellow: potential',{a:'start',z:11}));
+
+/* old TV */
+S('p10tv',bg(170,'#f0ebff')+phys10_b(30,30,130,110,'#8a6a4a',12)+phys10_b(46,44,98,76,'#bfe8d8',14)+stroke('M60 100l20-22 14 14 16-26 20 34',phys10_G,3)+`<path d="M160 40L250 70V100L160 130Z" fill="#a8855f" stroke="${INK}" stroke-width="2"/>`+phys10_t(196,90,'tube',{c:'#fff'})+phys10_l(46,154,250,154,INK,1.5)+phys10_t(148,167,'very deep',{z:11})+toonAt('j','wow',262,70,1.1));
+
+/* CRT diagram (distances not to scale) */
+S('p10crt',bg(200)+phys10_b(12,84,46,32,'#cfd6e2')+phys10_t(35,136,'gun',{z:11})+phys10_t(35,150,'2000 V',{z:11})+phys10_b(90,66,80,8,'#ffd0d4',2)+phys10_b(90,126,80,8,'#cfe2fb',2)+phys10_t(130,60,'+ 100 V',{z:11,c:phys10_R})+phys10_t(130,148,'0 V',{z:11,c:phys10_B})+phys10_l(58,100,344,100,'#9aa3b2',1.5,'5 4')+stroke('M58 100H90Q135 100 170 90L330 44',phys10_G,3)+phys10_b(330,22,8,156,'#bfe8d8',2)+phys10_c(330,44,5,'#ffc93c')+phys10_l(90,162,170,162)+phys10_t(130,178,'L = 5.0 cm',{z:11})+phys10_l(172,162,330,162)+phys10_t(251,178,'D = 20 cm',{z:11})+phys10_t(196,110,'y = 1.6 mm',{z:11,a:'start'})+phys10_t(322,36,'Y = 1.4 cm',{a:'end',c:phys10_G})+phys10_t(12,20,'not to scale',{a:'start',w:600,z:10}));
+
+/* mass spectrometer */
+S('p10ms',bg(200)+phys10_b(14,152,40,26,'#cfd6e2')+phys10_t(34,192,'ions',{z:11})+phys10_l(54,165,96,165,INK,2)+phys10_t(75,148,'ΔV',{z:12})+phys10_b(96,14,250,151,'#eef0ff',4)+[130,180,230,280,325].map(x=>[34,80,126].map(y=>phys10_t(x,y,'×',{c:'#9aa3b2',z:14})).join('')).join('')+stroke('M96 165H110',INK,2)+stroke('M110 165C110 120 144 98 182 98S254 120 254 165',phys10_B,3)+stroke('M110 165C110 112 150 82 198 82S286 112 286 165',phys10_R,3)+phys10_c(254,165,5,phys10_B)+phys10_c(286,165,5,phys10_R)+phys10_t(236,182,'C-12',{c:phys10_B})+phys10_t(304,182,'C-14',{c:phys10_R})+label(221,24,'magnetic field into page (×)',{s:11,halo:true}));
+
+/* linac */
+S('p10linac',bg(120)+[[20,44,'+'],[76,56,'−'],[144,66,'+'],[222,76,'−']].map(([x,w,s])=>phys10_b(x,36,w,42,s==='+'?'#ffd0d4':'#cfe2fb',8)+phys10_t(x+w/2,63,s,{z:18})).join('')+[70,138,216].map(x=>arrow(x-6,100,x+10,100,phys10_G,3)).join('')+arrow(304,57,348,57,phys10_B,3)+phys10_t(180,20,'gaps: each one gives a kick')+phys10_t(326,44,'fast!',{c:phys10_B}));
+
+/* TRIUMF cyclotron idea */
+S('p10triumf',bg(180,'#eaf6ff')+`<path d="M172 20A70 70 0 0 0 172 160Z M188 20A70 70 0 0 1 188 160Z" fill="#cfd6e2" stroke="${INK}" stroke-width="2"/>`+(()=>{let d='';for(let t=0;t<=6*Math.PI;t+=.1){const r=4+t*3.2;d+=(t?'L':'M')+(180+r*Math.cos(t)).toFixed(1)+' '+(90+r*Math.sin(t)).toFixed(1)}return stroke(d,phys10_R,2.5)})()+arrow(240,90,292,90,phys10_R,3)+phys10_t(322,82,'fast',{c:phys10_R})+phys10_t(322,108,'protons',{c:phys10_R,z:11})+phys10_t(54,56,'voltage',{z:11})+phys10_t(54,70,'across the gap',{z:11})+arrow(98,48,174,32,INK,1.8)+toonAt('d','wow',18,96,.9));
+
+/* nerve membrane */
+S('p10nerve',bg(150)+phys10_b(20,56,320,38,'#ffe48a',6)+[60,120,180,240,300].map(x=>phys10_q(x,38,1,9)+phys10_q(x,112,-1,9)).join('')+phys10_t(90,20,'outside: 0 mV')+phys10_t(90,140,'inside: −70 mV')+phys10_t(150,80,'membrane, 8 nm')+arrow(270,60,270,92,phys10_R,3)+phys10_t(282,80,'E',{a:'start',c:phys10_R,z:14}));
+
+/* review route */
+S('p10flow',bg(210)+[['1 Sketch the charges or plates','#e3f6f4'],['2 Energy (J) or potential (V)?','#e8f1fd'],['3 Keep signs; lengths in metres','#f0ebff'],['4 Moving? K + E<tspan baseline-shift="sub" font-size="9">p</tspan> stays the same','#fff6d9']].map(([s,c],i)=>phys10_b(30,8+i*51,300,36,c,10)+phys10_t(180,31+i*51,s,{z:13})+(i<3?arrow(180,45+i*51,180,59+i*51,INK,2):'')).join(''));
+
+S('p10boss',bg(150,'#3a1d2b')+`<path d="M190 14L140 84H174L158 140L240 58H202L226 14Z" fill="#ffc93c" stroke="#fff" stroke-width="3" stroke-linejoin="round"/>`+phys10_c(180,58,7,'#fff')+phys10_c(204,52,7,'#fff')+phys10_c(181,59,3,INK)+phys10_c(203,53,3,INK)+toonAt('j','point',40,40,1.1)+phys10_t(304,62,'VOLT',{c:'#ffe48a',z:18})+phys10_t(304,86,'BEAST',{c:'#ffe48a',z:18}));
+S('p10clear',toonAt('j','cheer',84,14,1.3)+toonAt('d','happy',176,14,1.3)+`<g fill="#ffc93c" stroke="${INK}" stroke-width="1.2">${[[40,30,1],[320,40,1.2],[300,100,.8],[40,95,.9],[180,12,.7]].map(([x,y,s])=>`<path transform="translate(${x} ${y}) scale(${s})" d="M0-12l3.5 7.5 8 1-6 5.5 1.5 8-7-4-7 4 1.5-8-6-5.5 8-1z"/>`).join('')}</g>`);
+
+/* simulator: gap 2.0 cm, plates 5.0 cm, screen 20 cm past the plates. Picture: 8 px per cm across, 11 px per cm up. */
+{const dg=.02,L=.05,D=.2,e=1.6e-19,me=9.11e-31;
+ function draw(){
+  const va=+p10a.value,vd=+p10d.value,v=Math.sqrt(2*e*va/me),E=vd/dg,y=vd*L*L/(4*dg*va),hit=Math.abs(y)>dg/2+1e-12,tn=vd*L/(2*dg*va),Y=y+D*tn;
+  const X0=90,X1=130,XS=290,cy=120,k=1100,py=m=>(cy-m*k).toFixed(1),xAt=s=>(X0+(X1-X0)*s).toFixed(1);
+  let o=bg(240,'#eaf6ff')+phys10_b(20,108,44,24,'#cfd6e2')+phys10_t(42,148,'gun',{z:11})+phys10_l(64,cy,XS,cy,'#9aa3b2',1.5,'5 4')+phys10_b(X0,cy-19,X1-X0,8,vd>0?'#ffd0d4':vd<0?'#cfe2fb':'#e5e8ee',2)+phys10_b(X0,cy+11,X1-X0,8,vd<0?'#ffd0d4':vd>0?'#cfe2fb':'#e5e8ee',2)+phys10_b(XS,14,8,212,'#bfe8d8',2)+phys10_t((X0+X1)/2,cy-26,vd>0?'+':vd<0?'−':'0',{z:15})+phys10_t(XS+16,24,'cm',{a:'start',z:10});
+  for(const c of [-8,-4,0,4,8])o+=phys10_l(XS+8,cy-c*11,XS+13,cy-c*11)+phys10_t(XS+17,cy-c*11+4,c>0?'+'+c:c<0?'−'+(-c):'0',{a:'start',z:11,w:600});
+  /* inside the plates y grows with the square of the distance; the gap edge is drawn at ±11 px (±1.0 cm) */
+  const end=hit?Math.sqrt(dg/2/Math.abs(y)):1;let p=`M64 ${cy}L${X0} ${cy}`;for(let i=1;i<=20;i++){const s=end*i/20;p+=`L${xAt(s)} ${py(y*s*s)}`}
+  if(!hit)p+=`L${XS} ${py(Y)}`;
+  o+=stroke(p,phys10_G,3)+(hit?phys10_t(X1+38,+py(Math.sign(y)*dg/2)+(y>0?-6:16),'SPLAT!',{c:phys10_R,z:16}):phys10_c(XS,py(Y),6,'#ffc93c'))+phys10_t(12,20,'vertical scale stretched',{a:'start',w:600,z:10})+toonAt('j',hit?'facepalm':'happy',150,164,.8);
+  S('p10sim',o);
+  const n=(x,d)=>x.toFixed(d).replace('-','−');
+  p10av.textContent=va;p10dv.textContent=n(vd,0);p10r1.textContent=n(v/1e7,2);p10r2.textContent=n(E,0);p10r3.textContent=hit?'hits plate':n(y*1000,2);p10r4.textContent=hit?'none':n(Y*100,2);
+  p10msg.textContent=hit?'Too much push for such slow electrons: the beam strikes a plate.':vd===0?'No plate voltage: the beam goes straight to the centre.':'Spot lands '+Math.abs(Y*100).toFixed(1)+' cm '+(vd>0?'above':'below')+' the centre.';
+ }
+ p10a.oninput=p10d.oninput=draw;draw()}
+</script>
+</body>
+</html>
