@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Chemistry F2: Atoms and the periodic table</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=STIX+Two+Text:ital,wght@0,500;1,500&family=Bangers&display=swap">
+<link rel="stylesheet" href="book.css">
+<style>
+/* this chapter only (shared look: book.css) */
+.ex h4 .m,.ex h4 .m span{color:inherit;font-weight:inherit;margin:0}
+.parts .part>span{flex:1 1 100%}
+.chemf2go{display:block;margin-top:6px;font-size:13px;font-weight:700;color:var(--teal2)}
+.mapc em{margin-left:auto;color:var(--dim);font-style:normal;white-space:nowrap}
+.board p{margin-top:6px}
+</style>
+</head>
+<body>
+<div id="book">
+
+<!-- 1 -->
+<section class="pg" data-t="Cover">
+ <div class="cm cover">
+  <span class="six">F2</span>
+  <span class="ep">CHEMISTRY · FOUNDATIONS F2</span>
+  <h1>Atoms and the<br>periodic table</h1>
+  <p style="color:#1d2433;font-weight:700">The map of all elements</p>
+  <svg class="fig" viewBox="0 0 360 180" id="chemf2_cover"></svg>
+ </div>
+ <div class="quote">A copper pipe, a balloon and your own bones are built from the same three kinds of particle. So why are they so different?<small>The answer is in how many of each.</small></div>
+ <div class="cast">
+  <div><svg viewBox="0 0 80 80" data-who="j" data-mood="happy"></svg><span><b>Jun</b><br>Wants to see an atom with his own eyes.</span></div>
+  <div><svg viewBox="0 0 80 80" data-who="d" data-mood="point"></svg><span><b>Professor Delta</b><br>A cat shaped like Δ, the sign for “change”.</span></div>
+ </div>
+ <div class="mapc">
+  <div><b>?</b>Do you remember?<em>p. 2</em></div>
+  <div><b>01</b>Protons, neutrons, electrons<em>p. 4</em></div>
+  <div><b>02</b>Isotopes<em>p. 9</em></div>
+  <div><b>03</b>Periodic trends<em>p. 14</em></div>
+  <div><b style="color:var(--coral)">✦</b>Explore: atoms at work in BC<em>p. 20</em></div>
+  <div><b style="color:var(--blue)">⚙</b>Tech tool: build an atom<em>p. 21</em></div>
+  <div><b style="color:var(--violet)">✔</b>Review and boss battle<em>p. 22</em></div>
+ </div>
+ <div class="hint">Swipe left or tap Next to turn the page →</div>
+</section>
+
+<!-- 2 -->
+<section class="pg" data-t="Do you remember?">
+ <div class="cm">
+  <span class="nar">Before we start</span>
+  <div class="say d" data-mood="happy"><div>Five quick ones. A wrong answer is useful: it tells you exactly where to read.</div></div>
+ </div>
+ <div class="prob"><h4>1 &nbsp;Which particle has a negative charge?</h4>
+  <div class="mc">
+   <button data-w="A proton is positive (+1). It sits in the nucleus. Hydrogen has 1 proton (+1) and 1 electron (−1), total 0. Rule: proton +, electron −.">proton</button>
+   <button data-r="The electron carries charge −1.">electron</button>
+   <button data-w="A neutron has no charge: 0, as in “neutral”. Adding a neutron to an atom leaves the total charge the same. Rule: neutron = neutral.">neutron</button>
+  </div>
+  <a class="chemf2go" href="#p5">Missed it? Read 01, page 5 ›</a>
+ </div>
+ <div class="prob"><h4>2 &nbsp;Where is almost all of an atom's mass?</h4>
+  <div class="mc">
+   <button data-w="Electrons are very light. In carbon, 6 electrons weigh about 0.003 u and the nucleus about 12 u. Rule: mass is in the nucleus.">in the electrons</button>
+   <button data-r="Protons and neutrons are in the nucleus, and each is about 1836 times heavier than an electron.">in the nucleus</button>
+   <button data-w="Mass is not spread out. The space around the nucleus holds only light electrons: about 0.003 u of carbon's 12 u. Rule: mass is in the nucleus.">spread evenly</button>
+  </div>
+  <a class="chemf2go" href="#p6">Missed it? Read 01, page 6 ›</a>
+ </div>
+ <div class="prob"><h4>3 &nbsp;What tells you which element an atom is?</h4>
+  <div class="mc">
+   <button data-r="The number of protons, called the atomic number.">number of protons</button>
+   <button data-w="Neutrons can change and the element stays the same: carbon with 6 or 8 neutrons is still carbon (6 protons). Rule: protons name the element.">number of neutrons</button>
+   <button data-w="Electrons can be lost or gained. Sodium with 10 electrons instead of 11 is still sodium (11 protons). Rule: protons name the element.">number of electrons</button>
+  </div>
+  <a class="chemf2go" href="#p7">Missed it? Read 01, page 7 ›</a>
+ </div>
+ <div class="prob"><h4>4 &nbsp;Two isotopes of one element have different numbers of…</h4>
+  <div class="mc">
+   <button data-w="A different proton count makes a different element: 6 protons is carbon, 7 is nitrogen. Rule: isotopes share the proton number.">protons</button>
+   <button data-w="Changing electrons makes an ion, not an isotope: Na (11 electrons) and Na⁺ (10 electrons). Rule: isotopes differ in neutrons.">electrons</button>
+   <button data-r="Same protons, different neutrons: carbon-12 has 6, carbon-14 has 8.">neutrons</button>
+  </div>
+  <a class="chemf2go" href="#p10">Missed it? Read 02, page 10 ›</a>
+ </div>
+ <div class="prob"><h4>5 &nbsp;Elements in the same column of the periodic table…</h4>
+  <div class="mc">
+   <button data-r="A column is a group. Its elements have the same number of outer electrons, so they react in similar ways.">react in similar ways</button>
+   <button data-w="Mass grows a lot down a column: lithium 6.94, potassium 39.10. They are alike in reactions, not in mass. Rule: a group shares outer electrons.">have the same mass</button>
+   <button data-w="Same number of shells is true for a row: Li and Ne both use 2 shells. In a column, Li uses 2 shells and Na uses 3. Rule: rows share shells.">have the same number of shells</button>
+  </div>
+  <a class="chemf2go" href="#p15">Missed it? Read 03, page 15 ›</a>
+ </div>
+</section>
+
+<!-- 3 -->
+<section class="pg" data-t="Get ready">
+ <div class="cm"><span class="nar">Warm-up</span>
+  <div class="say j" data-mood="think"><div>Atoms are tiny balls. Done?</div></div>
+  <div class="say d" data-mood="happy"><div>A fine first picture. We will open the ball. First, six checks from earlier grades.</div></div></div>
+ <div class="ready"><div class="from">Science 8 · <a href="chemf1.html">Foundations 1: Matter</a></div>
+  <h4>1 &nbsp;What is an element?</h4>
+  <div class="part"><button class="reveal" data-a="A pure substance that cannot be broken into simpler substances by chemical reactions. Gold and oxygen are elements.">Show answer</button></div></div>
+ <div class="ready"><div class="from">Science 9 · Compounds</div>
+  <h4>2 &nbsp;Is water (H₂O) an element?</h4>
+  <div class="part"><button class="reveal" data-a="No. It is a compound: two elements, hydrogen and oxygen, joined together.">Show answer</button></div></div>
+ <div class="ready"><div class="from">Science 9 · Charge</div>
+  <h4>3 &nbsp;What do two positive charges do to each other?</h4>
+  <div class="part"><button class="reveal" data-a="They push apart (repel). Opposite charges pull together (attract).">Show answer</button></div></div>
+ <div class="ready"><div class="from">Earlier grades · Integers</div>
+  <h4>4 &nbsp;What is (+11) + (−10)?</h4>
+  <div class="part"><button class="reveal" data-a="+1.">Show answer</button></div></div>
+ <div class="ready"><div class="from">Earlier grades · Percent</div>
+  <h4>5 &nbsp;What is 25% of 36?</h4>
+  <div class="part"><button class="reveal" data-a="#0.25 × 36 = 9#. A percent becomes a decimal by dividing by 100.">Show answer</button></div></div>
+ <div class="ready"><div class="from">Grade 9 · Powers of ten</div>
+  <h4>6 &nbsp;Which is smaller: <m>10^{−10}</m> m or <m>10^{−15}</m> m?</h4>
+  <div class="part"><button class="reveal" data-a="#10^{−15}# m, by a factor of 100 000.">Show answer</button></div></div>
+</section>
+
+<!-- 4 -->
+<section class="pg" data-t="01 Cut it smaller" data-ep="1">
+ <div class="strip"><div class="n">01</div><div><small>Episode 1 <span class="stars" data-ep="1"></span></small><h1>Protons, neutrons, electrons</h1></div></div>
+ <div class="goal"><b>Learning<br>goal</b><div>Name the three particles in an atom, count them, and arrange the electrons in shells.</div></div>
+ <p class="lead">Every reaction you will meet in chemistry is atoms trading or sharing their outer parts.</p>
+ <div class="cm">
+  <span class="nar">Story (made up): Jun's kitchen table</span>
+  <svg class="fig" viewBox="0 0 360 150" id="chemf2_cut"></svg>
+  <div class="say j" data-mood="proud"><div>I have a copper wire and scissors. Half, then half again. I can do this forever.</div></div>
+  <div class="say d" data-mood="point"><div>Say the wire is 10 cm. After about 11 halvings you cannot see the piece. Near halving 29 it is one atom long, and that is the last piece that is still copper.</div></div>
+  <div class="say j" data-mood="wow"><div>One single <b>atom</b>?</div></div>
+ </div>
+ <div class="think"><div class="tag">Think first</div>
+  <div class="q"><b>1</b><div>Could you see one atom with a school microscope? <button class="reveal" data-a="No. An atom is about #10^{−10}# m across, thousands of times smaller than the light waves a microscope uses.">Answer</button></div></div>
+  <div class="q"><b>2</b><div>Rub a balloon on your hair and the hair lifts. What moved? <button class="reveal" data-a="Tiny charged pieces of atoms, electrons, moved from the hair to the balloon. So atoms have parts.">Answer</button></div></div>
+ </div>
+ <div class="side"><b>Atom</b><span>The smallest piece of an element that still counts as that element.</span></div>
+</section>
+
+<!-- 5 -->
+<section class="pg" data-t="01 The three particles" data-ep="1">
+ <p style="font-size:15px">An atom has a tiny central core, the <b>nucleus</b>. Around it is mostly empty space where the <b>electrons</b> move. The picture shows helium.</p>
+ <div class="cm">
+  <svg class="fig" viewBox="0 0 360 210" id="chemf2_he"></svg>
+  <div class="cap">A helium-4 atom. Not to scale: the real nucleus is far smaller.</div>
+ </div>
+ <div class="board"><h4>Three particles</h4>
+  <table class="tbl" style="color:var(--ink);background:#fff"><tr><th>particle</th><th>charge</th><th>mass (u)</th><th>where</th></tr>
+   <tr><td>proton, p⁺</td><td>+1</td><td>about 1</td><td>nucleus</td></tr>
+   <tr><td>neutron, n</td><td>0</td><td>about 1</td><td>nucleus</td></tr>
+   <tr><td>electron, e⁻</td><td>−1</td><td>about 1/1836</td><td>around it</td></tr></table>
+  <small>u is the atomic mass unit: 1/12 of the mass of a carbon-12 atom.</small></div>
+ <div class="box"><h4>Neutral atom</h4><div style="font-size:15px">A whole atom has <b>no overall charge</b>, because it has as many electrons as protons. Helium: <m>(+2) + (−2) = 0</m>.</div></div>
+ <div class="side tip"><b>Glue</b><span>Protons repel each other. A short-range pull called the <b>strong force</b> holds protons and neutrons together.</span></div>
+</section>
+
+<!-- 6 -->
+<section class="pg" data-t="01 How we know" data-ep="1">
+ <h2 class="sec">How we know: two experiments</h2>
+ <div class="cm">
+  <span class="nar">1897 · J. J. Thomson</span>
+  <svg class="fig" viewBox="0 0 360 160" id="chemf2_crt"></svg>
+  <p style="font-size:14.5px">A beam in an empty glass tube bent <b>toward the positive plate</b>. Opposites attract, so the beam is made of negative particles. They were the same whatever metal he used: <b>electrons</b> are in all atoms.</p>
+ </div>
+ <div class="cm">
+  <span class="nar">1909–1911 · Geiger, Marsden, Rutherford</span>
+  <svg class="fig" viewBox="0 0 360 230" id="chemf2_foil"></svg>
+  <p style="font-size:14.5px">Geiger and Marsden fired small positive “alpha particles” at very thin gold foil (1909). <b>Most went straight through.</b> A few bent, and very few bounced back. In 1911 Rutherford explained it: an atom is mostly empty space, with its positive charge and mass packed into a tiny nucleus.</p>
+ </div>
+ <div class="side"><b>Neutron</b><span>It has no charge, so it was hard to catch. James Chadwick found it in 1932.</span></div>
+ <div class="see"><b>See</b><div style="font-size:14.5px">An atom is roughly 10 000 to 100 000 times wider than its nucleus. If an atom were 200 m wide, about a stadium, the nucleus would be only 2 mm to 2 cm across: a pea on the centre spot.</div></div>
+</section>
+
+<!-- 7 -->
+<section class="pg" data-t="01 Counting and shells" data-ep="1">
+ <div class="board"><h4>Two numbers</h4>
+  <p><b>Atomic number Z</b> = number of protons. It names the element.</p>
+  <p><b>Mass number A</b> = protons + neutrons. So neutrons = A − Z.</p>
+  <p><b>Ion</b>: an atom that lost or gained electrons. Charge = protons − electrons.</p></div>
+ <h2 class="sec">Electron shells</h2>
+ <p style="font-size:15px">A simple model (the Bohr model): electrons sit in layers called <b>shells</b>, filled from the inside. For the first 20 elements the shells take <b>2, then 8, then 8, then 2</b>. Electrons in the outermost shell are <b>valence electrons</b>.</p>
+ <div class="cm"><svg class="fig" viewBox="0 0 360 170" id="chemf2_shells"></svg><div class="cap">Carbon (6), neon (10) and sodium (11)</div></div>
+ <div class="ex"><h4><span>Example 1</span>Count the particles in sodium with A = 23 (Z = 11).</h4><div class="sol">
+  protons = 11<span class="why">Z is the proton number.</span>
+  neutrons = <m>23 − 11 = 12</m><span class="why">A counts protons and neutrons.</span>
+  electrons = 11<span class="why">Neutral atom.</span>
+  <div class="ans">11 p, 12 n, 11 e</div></div></div>
+ <div class="ex"><h4><span>Example 2</span>Arrange the electrons of chlorine (Z = 17).</h4><div class="sol">
+  Shell 1: 2, leaving 15<span class="why">Fill the inside first.</span>
+  Shell 2: 8, leaving 7<br>Shell 3: 7<span class="why">The rest go in the next shell.</span>
+  <div class="ans">2, 8, 7: seven valence electrons</div></div></div>
+ <div class="ex"><h4><span>Example 3</span>A magnesium atom (Z = 12) loses 2 electrons. What is its charge?</h4><div class="sol">
+  electrons = <m>12 − 2 = 10</m><span class="why">It lost two.</span>
+  charge = <m>(+12) + (−10) = +2</m><span class="why">The protons did not change.</span>
+  <div class="ans">Mg²⁺, with shells 2, 8</div></div></div>
+</section>
+
+<!-- 8 -->
+<section class="pg" data-t="01 Practice" data-ep="1">
+ <div class="prob"><div class="goalmini">You can count particles and fill shells.</div><h4>Problem set 1</h4>
+  <div class="parts">
+   <div class="part">(1) Oxygen has Z = 8 and A = 16. Protons, neutrons, electrons? <button class="reveal" data-a="8, 8, 8.">Answer</button></div>
+   <div class="part">(2) An atom has 13 protons and 14 neutrons. Its mass number? <button class="reveal" data-a="#13 + 14 = 27#. It is aluminium.">Answer</button></div>
+   <div class="part">(3) Shells of phosphorus (Z = 15)? <button class="reveal" data-a="2, 8, 5.">Answer</button></div>
+   <div class="part">(4) Shells of potassium (Z = 19)? <button class="reveal" data-a="2, 8, 8, 1.">Answer</button></div>
+   <div class="part">(5) A fluorine atom (Z = 9) gains 1 electron. Symbol of the ion? <button class="reveal" data-a="10 electrons, 9 protons: F⁻.">Answer</button></div>
+   <div class="part">(6) Which part of Rutherford's result shows the nucleus is small? <button class="reveal" data-a="Almost all alpha particles passed straight through. Only very few came close enough to the nucleus to be turned far.">Answer</button></div>
+  </div></div>
+ <div class="cm"><span class="nar">Jun's homework</span>
+  <div class="say j" data-mood="happy"><div>Sodium lost an electron, so now it has one less: it is neon!</div></div>
+  <div class="say d shout" data-mood="wow"><div><span class="sfx s">Halt!</span> It still has <b>11 protons</b>. It is a sodium ion, Na⁺. Neon has 10.</div></div></div>
+ <div class="warn"><h4>Common mistake: electrons do not name the element</h4>
+  <p class="no">Na⁺ has 10 electrons, so it is neon.</p>
+  <p class="yes">Na⁺ has 11 protons, so it is sodium. Only its electron count matches neon.</p></div>
+ <div class="further"><div class="tag">Think further</div>
+  <p>Electrons are negative and the nucleus is positive. Why is “a tiny solar system” only a rough picture?</p>
+  <div class="part"><button class="reveal" data-a="Electrons do not follow neat tracks like planets. Modern theory gives only the chance of finding one in a region. Shells still count energy levels well for the first 20 elements. You meet the better model at university.">Show idea</button></div></div>
+</section>
+
+<!-- 9 -->
+<section class="pg" data-t="02 Isotopes" data-ep="2">
+ <div class="strip"><div class="n">02</div><div><small>Episode 2 <span class="stars" data-ep="2"></span></small><h1>Isotopes</h1></div></div>
+ <div class="goal"><b>Learning<br>goal</b><div>Read isotope symbols, and find an element's average atomic mass.</div></div>
+ <div class="cm">
+  <span class="nar">Story (made up): at the community pool</span>
+  <svg class="fig" viewBox="0 0 360 150" id="chemf2_pool"></svg>
+  <div class="say j" data-mood="confused"><div>The poster says chlorine has atomic mass 35.45. Protons and neutrons come whole. So which atom has half a neutron?</div></div>
+  <div class="say d" data-mood="laugh"><div>None. 35.45 is an <b>average</b>. There is more than one kind of chlorine atom.</div></div>
+ </div>
+ <div class="think"><div class="tag">Think first</div>
+  <div class="q"><b>1</b><div>A class has 3 students aged 16 and 1 aged 20. Average age? Is anyone that old? <button class="reveal" data-a="#(3 × 16 + 20) ÷ 4 = 17#. Nobody is 17. An average need not match any one member.">Answer</button></div></div>
+  <div class="q"><b>2</b><div>Two atoms both have 17 protons. One has 18 neutrons, one 20. Same element? <button class="reveal" data-a="Yes. 17 protons means chlorine both times. Only the mass differs: 35 and 37.">Answer</button></div></div>
+ </div>
+</section>
+
+<!-- 10 -->
+<section class="pg" data-t="02 Same element, different mass" data-ep="2">
+ <div class="board"><h4>Isotopes</h4>
+  Atoms with the <b>same number of protons</b> but <b>different numbers of neutrons</b>.</div>
+ <p style="font-size:15px">Name one by its mass number: chlorine-35, or in symbols <sup>35</sup><sub>17</sub>Cl. Top: mass number A. Bottom: atomic number Z.</p>
+ <div class="cm"><span class="nar">Three hydrogens</span>
+  <svg class="fig" viewBox="0 0 360 170" id="chemf2_h"></svg>
+  <div class="cap">One proton each; 0, 1 or 2 neutrons</div></div>
+ <table class="tbl"><tr><th>isotope</th><th>p</th><th>n</th><th>in nature</th></tr>
+  <tr><td>carbon-12</td><td>6</td><td>6</td><td>about 98.9%</td></tr>
+  <tr><td>carbon-13</td><td>6</td><td>7</td><td>about 1.1%</td></tr>
+  <tr><td>carbon-14</td><td>6</td><td>8</td><td>a tiny trace</td></tr></table>
+ <div class="box"><h4>Why do they react alike?</h4><div style="font-size:15px">Reactions involve the <b>electrons</b>. Isotopes of one element have the same electrons in a neutral atom, so their chemistry is almost the same. Their <b>mass</b> differs.</div></div>
+ <div class="side"><b>Radioactive</b><span>Some isotopes have an unstable nucleus that breaks down and gives off radiation. Carbon-14 is one. Carbon-12 and carbon-13 are stable.</span></div>
+</section>
+
+<!-- 11 -->
+<section class="pg" data-t="02 Average atomic mass" data-ep="2">
+ <h2 class="sec">How we know: weighing atoms</h2>
+ <p style="font-size:15px">A <b>mass spectrometer</b> turns atoms into ions and sorts them by mass, using electric and magnetic fields. For chlorine it shows two peaks.</p>
+ <div class="cm"><svg class="fig" viewBox="0 0 360 220" id="chemf2_spec"></svg><div class="cap">Chlorine atoms: share of each isotope</div></div>
+ <div class="board"><h4>Average atomic mass</h4>
+  <p>Multiply each isotope's mass by its fraction, then add.</p>
+  <span class="m eq">\t{average} = f_1 m_1 + f_2 m_2 + …</span>
+  <p><small>f = percent ÷ 100. The fractions add to 1.</small></p></div>
+ <p style="font-size:15px"><b>Why it works:</b> picture 1000 chlorine atoms: 758 weigh 34.97 u and 242 weigh 36.97 u. Total ÷ 1000 gives <m>0.758 × 34.97 + 0.242 × 36.97</m>.</p>
+ <div class="ex"><h4><span>Example 1</span>Find chlorine's average atomic mass.</h4><div class="sol">
+  <m>0.758 × 34.97 = 26.51</m><span class="why">Share of chlorine-35.</span>
+  <m>0.242 × 36.97 = 8.95</m><span class="why">Share of chlorine-37.</span>
+  <m>26.51 + 8.95 = 35.46</m><span class="why">Keeping more digits gives 35.45, the table value.</span>
+  <div class="ans">about 35.45 u</div></div></div>
+ <div class="side tip"><b>Sense check</b><span>The average lies between the masses, closer to the common one. 35.45 is closer to 35 than to 37.</span></div>
+</section>
+
+<!-- 12 -->
+<section class="pg" data-t="02 More examples" data-ep="2">
+ <div class="ex"><h4><span>Example 2</span>Copper: 69.15% copper-63 (62.93 u), 30.85% copper-65 (64.93 u). Average?</h4><div class="sol">
+  <m>0.6915 × 62.93 = 43.52</m><span class="why">Percent ÷ 100 first.</span>
+  <m>0.3085 × 64.93 = 20.03</m><br>
+  <m>43.52 + 20.03 = 63.55</m><span class="why">Closer to 63, the common one.</span>
+  <div class="ans">63.55 u</div></div></div>
+ <div class="ex"><h4><span>Example 3</span>Boron is boron-10 and boron-11. Its average is 10.81 u. Which is more common, and by how much? (Use masses 10 and 11.)</h4><div class="sol">
+  Let x = fraction of boron-11, so <m>1 − x</m> is boron-10.<span class="why">Fractions add to 1.</span>
+  <m>10(1 − x) + 11x = 10.81</m><br>
+  <m>10 + x = 10.81</m><span class="why">Expand and collect x.</span>
+  <m>x = 0.81</m>
+  <div class="ans">about 81% boron-11, 19% boron-10</div></div></div>
+ <div class="cm"><svg class="fig" viewBox="0 0 360 120" id="chemf2_line"></svg><div class="cap">The average sits like a balance point near the bigger share</div></div>
+ <div class="see"><b>See</b><div style="font-size:14.5px">The mass number is a whole count for <b>one</b> atom. The atomic mass on the periodic table is a decimal <b>average</b> over many atoms.</div></div>
+</section>
+
+<!-- 13 -->
+<section class="pg" data-t="02 Practice" data-ep="2">
+ <div class="prob"><h4>Problem set 2</h4>
+  <div class="parts">
+   <div class="part">(1) Neutrons in uranium-238 (Z = 92)? <button class="reveal" data-a="#238 − 92 = 146#.">Answer</button></div>
+   <div class="part">(2) Protons and neutrons in <sup>14</sup><sub>6</sub>C? <button class="reveal" data-a="6 protons, 8 neutrons.">Answer</button></div>
+   <div class="part">(3) Are <sup>40</sup><sub>18</sub>Ar and <sup>40</sup><sub>20</sub>Ca isotopes? <button class="reveal" data-a="No. Same mass number, but 18 and 20 protons: two different elements.">Answer</button></div>
+   <div class="part">(4) Lithium: 7.6% lithium-6, 92.4% lithium-7. Using masses 6 and 7, find the average. <button class="reveal" data-a="#0.076 × 6 + 0.924 × 7 = 6.92# u. The table says 6.94, from exact masses.">Answer</button></div>
+   <div class="part">(5) Neon: 90.5% neon-20, 0.3% neon-21, 9.2% neon-22. Average? <button class="reveal" data-a="#0.905 × 20 + 0.003 × 21 + 0.092 × 22 = 20.19# u.">Answer</button></div>
+   <div class="part">(6) Atomic mass of bromine is about 80. It is about half bromine-79. What is the other? <button class="reveal" data-a="Bromine-81: half 79 and half 81 averages to 80. There is very little bromine-80.">Answer</button></div>
+  </div></div>
+ <div class="cm"><span class="nar">Jun's shortcut</span>
+  <div class="say j" data-mood="proud"><div>Chlorine: (35 + 37) ÷ 2 = 36. Easy.</div></div>
+  <div class="say d" data-mood="facepalm"><div>You gave both the same vote. Three chlorine atoms in four are the light one.</div></div></div>
+ <div class="warn"><h4>Common mistake: plain average</h4>
+  <p class="no">(35 + 37) ÷ 2 = 36</p>
+  <p class="yes">0.758 × 35 + 0.242 × 37 ≈ 35.5</p></div>
+ <div class="further"><div class="tag">Think further</div><p>Would you expect heavy water (made with hydrogen-2) to look different from ordinary water?</p>
+  <div class="part"><button class="reveal" data-a="It looks the same and reacts in the same ways, a bit more slowly. It is heavier: about 11% denser. An ice cube of it sinks in ordinary water.">Show idea</button></div></div>
+</section>
+
+<!-- 14 -->
+<section class="pg" data-t="03 The map of elements" data-ep="3">
+ <div class="strip"><div class="n">03</div><div><small>Episode 3 <span class="stars" data-ep="3"></span></small><h1>Periodic trends</h1></div></div>
+ <div class="goal"><b>Learning<br>goal</b><div>Use an element's place in the table to predict its outer electrons, size and reactivity.</div></div>
+ <div class="cm">
+  <span class="nar">Story (made up): a teacher's demonstration, behind a safety screen</span>
+  <svg class="fig" viewBox="0 0 360 150" id="chemf2_water"></svg>
+  <div class="say j" data-mood="wow"><div>Lithium fizzed. Sodium raced around. Potassium caught fire! All from one column?</div></div>
+  <div class="say d" data-mood="point"><div>Same family, rising temper. The table told us before we tried. (Never try this at home.)</div></div>
+ </div>
+ <div class="cm"><span class="nar">The first 20 elements</span>
+  <svg class="fig" viewBox="0 0 360 200" id="chemf2_table"></svg>
+  <div class="cap">Columns are groups 1, 2 and 13–18; rows are periods 1–4</div></div>
+ <div class="think"><div class="tag">Think first</div>
+  <div class="q"><b>1</b><div>Find Li, Na and K. What do their shells (2,1 · 2,8,1 · 2,8,8,1) share? <button class="reveal" data-a="Each ends in 1: one valence electron.">Answer</button></div></div></div>
+</section>
+
+<!-- 15 -->
+<section class="pg" data-t="03 Groups and periods" data-ep="3">
+ <div class="board"><h4>Reading the table</h4>
+  <p>Elements are in order of <b>atomic number</b>.</p>
+  <p><b>Period</b> (row) = number of shells in use.</p>
+  <p><b>Group</b> (column): for groups 1, 2 and 13–18, the valence electrons are the last digit of the group number: 1, 2, 3 … 8. Helium is the exception: group 18 with only 2.</p></div>
+ <div class="cm"><svg class="fig" viewBox="0 0 360 208" id="chemf2_fam"></svg><div class="cap">Families and the metal / non-metal divide (shape of the full table, simplified)</div></div>
+ <table class="tbl"><tr><th>family</th><th>group</th><th>habit</th></tr>
+  <tr><td>alkali metals</td><td>1</td><td>lose 1 e⁻ → 1+</td></tr>
+  <tr><td>alkaline earth metals</td><td>2</td><td>lose 2 e⁻ → 2+</td></tr>
+  <tr><td>halogens</td><td>17</td><td>gain 1 e⁻ → 1−</td></tr>
+  <tr><td>noble gases</td><td>18</td><td>full outer shell; rarely react</td></tr></table>
+ <div class="see"><b>See</b><div style="font-size:14.5px">Hydrogen sits above group 1 because it has 1 valence electron, but it is a non-metal, not an alkali metal.</div></div>
+ <div class="ex"><h4><span>Example 1</span>An element is in period 3, group 16. Give its shells, name and likely ion.</h4><div class="sol">
+  3 shells, 6 valence electrons: 2, 8, 6<span class="why">Period gives shells; group gives outer electrons.</span>
+  Z = 16: sulfur<span class="why">Count the electrons.</span>
+  Gains 2 to make 8 outside.
+  <div class="ans">sulfur, S²⁻</div></div></div>
+ <div class="side"><b>Mendeleev</b><span>In 1869 he left gaps for unknown elements. For one below silicon he predicted a mass near 72. Germanium, found in 1886, has 72.6.</span></div>
+</section>
+
+<!-- 16 -->
+<section class="pg" data-t="03 Size of atoms" data-ep="3">
+ <h2 class="sec">Trend 1: atomic radius</h2>
+ <p style="font-size:15px"><b>Atomic radius</b> measures how big an atom is, from the middle to the outer electrons. Sizes are in picometres (1 pm = <m>10^{−12}</m> m).</p>
+ <div class="cm"><svg class="fig" viewBox="0 0 360 250" id="chemf2_rad"></svg><div class="cap">Approximate covalent radii, circles drawn to scale</div></div>
+ <div class="board"><h4>The two rules</h4>
+  <p><b>Across a period →</b> atoms get <b>smaller</b>.</p>
+  <p><b>Down a group ↓</b> atoms get <b>bigger</b>.</p></div>
+ <div class="box"><h4>Why?</h4><div style="font-size:15px"><b>Across:</b> one more proton each step, while new electrons join the <b>same</b> shell. A stronger pull draws the shell in.<br><b>Down:</b> each row adds a <b>new shell</b>, farther out. Inner electrons partly screen the pull of the nucleus.</div></div>
+ <div class="ex"><h4><span>Example 2</span>Order by size: Mg, Na, K.</h4><div class="sol">
+  Na and Mg are in period 3; Na is to the left, so Na &gt; Mg.<span class="why">Across → smaller.</span>
+  K is below Na, so K &gt; Na.<span class="why">Down ↓ bigger.</span>
+  <div class="ans">Mg &lt; Na &lt; K (141, 166, 203 pm)</div></div></div>
+</section>
+
+<!-- 17 -->
+<section class="pg" data-t="03 Holding electrons" data-ep="3">
+ <h2 class="sec">Trend 2: ionization energy</h2>
+ <p style="font-size:15px"><b>First ionization energy</b>: the energy needed to pull the outermost electron off a gas atom. Big number = held tightly.</p>
+ <div class="cm"><svg class="fig" viewBox="0 0 360 250" id="chemf2_ie"></svg><div class="cap">Measured values, elements 1 to 20, in kJ/mol (energy per <m>6.02 × 10^{23}</m> atoms)</div></div>
+ <p style="font-size:15px">Peaks are noble gases. Deep drops are alkali metals. The overall rule: <b>it rises across a period and falls down a group</b>. The small dips (for example Be to B) come from finer layers inside shells, a university topic.</p>
+ <h2 class="sec">Trend 3: reactivity</h2>
+ <div class="box"><h4>It depends on what the atom does</h4><div style="font-size:15px"><b>Metals lose electrons.</b> Lower down, the outer electron is held loosely, so group 1 gets <b>more</b> reactive downward.<br><b>Halogens gain electrons.</b> Higher up, the small atom pulls a newcomer in strongly, so group 17 gets <b>more</b> reactive upward.</div></div>
+ <div class="ex"><h4><span>Example 3</span>Which reacts more with water, sodium or potassium? Use the graph.</h4><div class="sol">
+  Na: 496 kJ/mol; K: 419 kJ/mol<span class="why">Read the two values.</span>
+  K gives up its electron more easily.<span class="why">Its outer electron is in shell 4, farther out.</span>
+  <div class="ans">potassium</div></div></div>
+</section>
+
+<!-- 18 -->
+<section class="pg" data-t="03 Practice" data-ep="3">
+ <div class="prob"><h4>Problem set 3</h4>
+  <div class="parts">
+   <div class="part">(1) Period and group of an atom with shells 2, 8, 2? <button class="reveal" data-a="Period 3, group 2: magnesium.">Answer</button></div>
+   <div class="part">(2) How many valence electrons has a group 15 element? <button class="reveal" data-a="5.">Answer</button></div>
+   <div class="part">(3) Which is bigger, C or F? <button class="reveal" data-a="C (76 pm against 57 pm). Same period; C is farther left.">Answer</button></div>
+   <div class="part">(4) Which holds its outer electron harder, Na or Cl? <button class="reveal" data-a="Cl: 1251 against 496 kJ/mol.">Answer</button></div>
+   <div class="part">(5) Ion formed by calcium? <button class="reveal" data-a="Ca²⁺: it loses its 2 valence electrons.">Answer</button></div>
+   <div class="part">(6) Which halogen is more reactive, fluorine or chlorine? <button class="reveal" data-a="Fluorine: the smaller atom, higher in group 17.">Answer</button></div>
+  </div></div>
+ <div class="cm"><span class="nar">Jun's guess</span>
+  <div class="say j" data-mood="think"><div>Sodium has 11 protons, chlorine 17. More stuff, so sodium is the smaller atom.</div></div>
+  <div class="say d" data-mood="point"><div>Other way round. Same shell count, and chlorine's 17 protons pull that shell <b>in</b>.</div></div></div>
+ <div class="warn"><h4>Common mistake: more particles, bigger atom</h4>
+  <p class="no">Cl is bigger than Na because it has more electrons.</p>
+  <p class="yes">Across a period, atoms shrink: Na 166 pm, Cl 102 pm.</p></div>
+ <div class="further"><div class="tag">Think further</div><p>Which is bigger, a sodium atom or a sodium ion Na⁺?</p>
+  <div class="part"><button class="reveal" data-a="The atom. Na⁺ has lost its whole third shell (2, 8 is left), so it is much smaller.">Show idea</button></div></div>
+</section>
+
+<!-- 19 -->
+<section class="pg" data-t="Together">
+ <h2 class="sec">Do one together</h2>
+ <div class="cm"><span class="nar">Mystery atom</span>
+  <div class="say j" data-mood="think"><div>A card says: 20 protons, 20 neutrons. Who is it?</div></div>
+  <div class="say d" data-mood="point"><div>We crack it step by step.</div></div></div>
+ <div class="together"><div class="tag">Together</div>
+  <p>Tap a tile, then a box.</p>
+  <p style="margin-top:8px"><b>1</b> Element: <span class="blank" data-k="calcium"></span></p>
+  <p><b>2</b> Mass number: <span class="blank" data-k="40"></span></p>
+  <p><b>3</b> Shells when neutral: <span class="blank" data-k="2, 8, 8, 2"></span></p>
+  <p><b>4</b> Group and period: <span class="blank" data-k="group 2, period 4"></span></p>
+  <p><b>5</b> Ion it forms: <span class="blank" data-k="Ca²⁺"></span></p>
+  <div class="picks"><button>40</button><button>Ca²⁺</button><button>20</button><button>calcium</button><button>Ca²⁻</button><button>group 2, period 4</button><button>2, 8, 8, 2</button><button>2, 8, 10</button></div>
+  <p class="done">Solved: calcium-40, a metal that gives away two electrons.</p></div>
+ <div class="cm"><svg class="fig" viewBox="0 0 360 130" id="chemf2_steps"></svg></div>
+ <div class="side tip"><b>Habit</b><span>Protons first. Everything else follows from them.</span></div>
+</section>
+
+<!-- 20 -->
+<section class="pg explore" data-t="Explore: atoms at work in BC">
+ <div class="strip"><div class="n">✦</div><div><small>Explore &amp; connect</small><h1>Atoms at work in BC</h1></div></div>
+ <div class="cm"><span class="nar">TRIUMF, on the UBC campus</span>
+  <svg class="fig" viewBox="0 0 360 150" id="chemf2_tri"></svg>
+  <p style="font-size:14.5px">TRIUMF is Canada's particle accelerator centre. Its cyclotron speeds up hydrogen ions, strips them down to bare protons and fires them at targets. Changing a nucleus this way makes radioactive isotopes, some of which are used in medical scans.</p></div>
+ <div class="cm"><span class="nar">Near Logan Lake</span>
+  <p style="font-size:14.5px">Highland Valley Copper is a large copper mine in BC's interior. Every wire made from such copper is a mix of copper-63 and copper-65, which is why the table says 63.55.</p></div>
+ <div class="cm"><span class="nar">Dating old things</span>
+  <svg class="fig" viewBox="0 0 360 170" id="chemf2_c14"></svg>
+  <p style="font-size:14.5px">Living things take in a little carbon-14. After death no more comes in, and it slowly breaks down: half is gone in about 5730 years (its <b>half-life</b>). Measuring what is left gives an age.</p></div>
+ <div class="further"><div class="tag">Try it</div><p>A piece of old wood has one quarter of the carbon-14 of a living tree. About how old is it?</p>
+  <div class="part"><button class="reveal" data-a="One quarter = half of a half: two half-lives, #2 × 5730 = 11 460#, about 11 500 years.">Show idea</button></div></div>
+</section>
+
+<!-- 21 -->
+<section class="pg tool" data-t="Tech tool: build an atom">
+ <div class="strip"><div class="n">⚙</div><div><small>Tech tool</small><h1>Build an atom</h1></div></div>
+ <div class="cm"><svg class="fig" viewBox="0 0 360 300" id="chemf2_sim"></svg>
+  <div class="cap">Red + = proton, grey = neutron, blue − = electron. Not to scale.</div>
+  <label>Protons: <b id="chemf2_vp"></b><input type="range" id="chemf2_p" min="1" max="20" value="6"></label>
+  <label>Neutrons: <b id="chemf2_vn"></b><input type="range" id="chemf2_n" min="0" max="28" value="6"></label>
+  <label>Electrons: <b id="chemf2_ve"></b><input type="range" id="chemf2_e" min="0" max="20" value="6"></label>
+  <div class="read"><div>Element<b id="chemf2_r1"></b></div><div>Mass number<b id="chemf2_r2"></b></div><div>Charge<b id="chemf2_r3"></b></div><div>Shells<b id="chemf2_r4"></b></div></div>
+  <p style="font-size:14px;font-weight:700" id="chemf2_msg"></p></div>
+ <div class="think"><div class="tag">Try these</div>
+  <div class="q"><b>1</b><div>Build a neutral carbon-14. Is it stable? <button class="reveal" data-a="6 p, 8 n, 6 e. It is natural but radioactive.">Answer</button></div></div>
+  <div class="q"><b>2</b><div>Build Mg²⁺ with mass number 24. <button class="reveal" data-a="12 p, 12 n, 10 e. Shells 2, 8.">Answer</button></div></div>
+  <div class="q"><b>3</b><div>Move only the neutron slider. What never changes? <button class="reveal" data-a="The element, the charge and the shells.">Answer</button></div></div></div>
+</section>
+
+<!-- 22 -->
+<section class="pg review" data-t="Review: summary">
+ <div class="strip"><div class="n">✔</div><div><small>Chapter review</small><h1>The whole chapter</h1></div></div>
+ <div class="board"><h4>Atoms</h4>
+  <p>Nucleus: protons (+) and neutrons (0). Outside: electrons (−).</p>
+  <p>Z = protons. A = protons + neutrons. Charge = protons − electrons.</p>
+  <p>Shells for Z ≤ 20: 2, 8, 8, 2.</p></div>
+ <div class="sum"><h4>Isotopes</h4><p style="font-size:15px">Same Z, different neutrons. <span class="hl">Average mass = sum of fraction × mass.</span></p></div>
+ <div class="sum"><h4>Table</h4><p style="font-size:15px">Period = shells. Group = outer electrons (groups 1, 2, 13–18).</p></div>
+ <div class="sum"><h4>Trends</h4>
+  <table class="tbl"><tr><th></th><th>across →</th><th>down ↓</th></tr><tr><td>radius</td><td>smaller</td><td>bigger</td></tr><tr><td>ionization energy</td><td>higher</td><td>lower</td></tr></table></div>
+ <svg class="fig" viewBox="0 0 360 200" id="chemf2_map"></svg>
+</section>
+
+<!-- 23 -->
+<section class="pg review" data-t="Review: 1–6">
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>1 &nbsp;An atom has 19 protons and 20 neutrons. It is…</h4>
+  <div class="mc">
+   <button data-w="39 is the mass number, 19 + 20, not the atomic number. Element 39 has 39 protons; this atom has 19. Rule: look up the proton number.">yttrium-39</button>
+   <button data-r="19 protons is potassium; #19 + 20 = 39#.">potassium-39</button>
+   <button data-w="20 is the neutron count. Element 20, calcium, needs 20 protons; this atom has 19. Rule: protons name the element.">calcium-39</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>2 &nbsp;Give p, n, e for <sup>27</sup><sub>13</sub>Al³⁺.</h4>
+  <div class="part"><button class="reveal" data-a="p = 13, n = #27 − 13 = 14#, e = #13 − 3 = 10#.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>3 &nbsp;Which pair are isotopes?</h4>
+  <div class="mc">
+   <button data-r="Both have 8 protons, with 8 and 10 neutrons.">oxygen-16 and oxygen-18</button>
+   <button data-w="Same mass number 14, but carbon has 6 protons and nitrogen 7. Rule: isotopes share the proton number.">carbon-14 and nitrogen-14</button>
+   <button data-w="Cl and Cl⁻ differ by one electron: 17 and 18. Both nuclei can be identical. Rule: a change of electrons makes an ion.">Cl and Cl⁻</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>4 &nbsp;Write the shells of argon (Z = 18). Why does it rarely react?</h4>
+  <div class="part"><button class="reveal" data-a="2, 8, 8. The outer shell holds 8, a very stable arrangement, so it has little tendency to gain or lose electrons.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>5 &nbsp;Which ion does oxygen (Z = 8) usually form?</h4>
+  <div class="mc">
+   <button data-w="Losing all 6 outer electrons (8 − 6 = 2 left) costs far more energy than gaining 2. Oxygen is a non-metal. Rule: take the shorter way to a full shell.">O⁶⁺</button>
+   <button data-r="Shells 2, 6: gaining 2 gives 2, 8. Charge #8 − 10 = −2#.">O²⁻</button>
+   <button data-w="Gaining electrons makes the charge negative: 8 protons and 10 electrons give 8 − 10 = −2, not +2. Rule: gain electrons, go negative.">O²⁺</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>6 &nbsp;Gallium is 60.1% gallium-69 and 39.9% gallium-71. Using masses 69 and 71, find the average.</h4>
+  <div class="part"><button class="reveal" data-a="#0.601 × 69 = 41.47#; #0.399 × 71 = 28.33#; total 69.8 u. The table says 69.72, from exact masses.">Show solution</button></div></div>
+</section>
+
+<!-- 24 -->
+<section class="pg review boss" data-t="Review: 7–13 boss battle">
+ <div class="strip"><div class="n">☠</div><div><small>Problems 7–13</small><h1>Boss battle!</h1></div></div>
+ <div class="hp">BOSS HP <i></i></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>7 &nbsp;Which atom is largest?</h4>
+  <div class="mc">
+   <button data-w="Na has 3 shells, K has 4: 166 pm against 203 pm. Rule: down a group, atoms get bigger.">Na</button>
+   <button data-w="Cl is far right in period 3: 102 pm, smaller than Na at 166 pm. More protons pull the shell in. Rule: across a period, atoms get smaller.">Cl</button>
+   <button data-r="K is lowest and farthest left: 4 shells, 203 pm.">K</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>8 &nbsp;Element X is in period 2, group 17. Name it, give its shells and its ion.</h4>
+  <div class="part"><button class="reveal" data-a="Fluorine; 2, 7; F⁻ (it gains 1 electron).">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>9 &nbsp;Which has the highest first ionization energy?</h4>
+  <div class="mc">
+   <button data-w="Li holds its single outer electron weakly: 520 kJ/mol, against 2081 for Ne. Rule: ionization energy rises across a period.">Li</button>
+   <button data-r="Neon: 2081 kJ/mol. It is at the right end of period 2, with a full shell held by 10 protons.">Ne</button>
+   <button data-w="Na has more protons than Ne (11 against 10), but its outer electron is in a new shell: 496 kJ/mol. Rule: a new shell is held loosely.">Na</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>10 &nbsp;Magnesium: 79.0% Mg-24, 10.0% Mg-25, 11.0% Mg-26. Using these mass numbers, find the average.</h4>
+  <div class="part"><button class="reveal" data-a="#0.790 × 24 = 18.96#, #0.100 × 25 = 2.50#, #0.110 × 26 = 2.86#. Total: 24.32 u.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>11 &nbsp;Which has the same electron arrangement as neon (2, 8)?</h4>
+  <div class="mc">
+   <button data-r="Al has 13 protons; losing 3 leaves 10 electrons: 2, 8.">Al³⁺</button>
+   <button data-w="Na atom has 11 electrons: 2, 8, 1. Only after losing one, as Na⁺, does it match. Rule: count electrons, not protons.">Na</button>
+   <button data-w="Cl⁻ has 17 + 1 = 18 electrons: 2, 8, 8, like argon. Rule: add one electron for a 1− charge.">Cl⁻</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>12 &nbsp;An ion has a 2+ charge, 18 electrons and mass number 40. Name it and count its neutrons.</h4>
+  <div class="part"><button class="reveal" data-a="Protons = 18 + 2 = 20: calcium, Ca²⁺. Neutrons = #40 − 20 = 20#.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>13 &nbsp;An element has isotopes of mass 63 and 65. Its average is 63.55. The share of the mass-63 isotope is closest to…</h4>
+  <div class="mc">
+   <button data-w="With 27.5% of mass 63 the average is 0.275 × 63 + 0.725 × 65 = 64.45, too high. You found the share of 65. Rule: the average is nearer the common one.">27.5%</button>
+   <button data-w="Half and half averages to (63 + 65) ÷ 2 = 64, not 63.55. Rule: an average away from the middle means unequal shares.">50%</button>
+   <button data-r="#63x + 65(1 − x) = 63.55# gives #2x = 1.45#, so #x = 0.725#.">72.5%</button>
+  </div></div>
+ <div class="cm clear"><span class="sfx">Chapter clear!</span>
+  <div class="say j" data-mood="cheer"><div>Protons pick the name, neutrons tune the mass, outer electrons run the show!</div></div></div>
+</section>
+
+<!-- 25 -->
+<section class="pg" data-t="Where you will use this">
+ <h2 class="sec">Where you will use this</h2>
+ <div class="cm"><svg class="fig" viewBox="0 0 360 150" id="chemf2_next"></svg></div>
+ <div class="sum"><h4>Next: Foundations 3, bonding and naming</h4><p style="font-size:15px">Valence electrons decide whether atoms trade or share.</p></div>
+ <div class="sum"><h4>Grade 12: Acids and bases; Solubility</h4><p style="font-size:15px">Ions and their charges, and the order of acids in a family.</p></div>
+ <div class="sum"><h4>Grade 12: Oxidation and reduction; Electrochemistry</h4><p style="font-size:15px">Who loses electrons and who gains them: batteries run on this chapter.</p></div>
+ <div class="cm"><div class="say d" data-mood="happy"><div>The table is a map. You can read it now.</div></div>
+  <div class="say j" data-mood="proud"><div>No more memorising 118 strangers. Just families.</div></div></div>
+ <p><a class="chemf2go" href="../science/index.html#chem">Back to the chemistry chapter list ›</a></p>
+</section>
+</div>
+
+<nav id="bar"><button id="prev">‹</button><button id="cbtn">Contents</button><span id="pno"></span><button class="nx" id="next">Next ›</button></nav>
+<div id="toc"><div><h3>Contents</h3><div id="tocl"></div></div></div>
+<script src="book.js"></script>
+<script src="toon.js"></script>
+<script>
+toonFeedback.right=['j','happy'];
+const chemf2_K='#1d2433',chemf2_P='#d23c4a',chemf2_E='#2f7de1',chemf2_N='#aab3c2',chemf2_T='#0e7c75';
+const chemf2_t=(x,y,t,c=chemf2_K,s=12,a='middle')=>label(x,y,t,{c,a,s});
+const chemf2_r=(x,y,w,h,f,o='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}" ${o}/>`;
+const chemf2_b=(x,y,w,h,f)=>chemf2_r(x,y,w,h,f,`rx="6" stroke="${chemf2_K}" stroke-width="2"`);
+const chemf2_c=(x,y,r,f,o=`stroke="${chemf2_K}" stroke-width="1.6"`)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" ${o}/>`;
+const chemf2_bg=(h,c='#f4f6f9')=>chemf2_r(0,0,360,h,c,'rx="10"');
+/* particles */
+const chemf2_pr=(x,y,r=8)=>chemf2_c(x,y,r,chemf2_P)+stroke(`M${x-r/2} ${y}h${r}M${x} ${y-r/2}v${r}`,'#fff',r/4);
+const chemf2_nu=(x,y,r=8)=>chemf2_c(x,y,r,chemf2_N);
+const chemf2_el=(x,y,r=5.5)=>chemf2_c(x,y,r,chemf2_E)+stroke(`M${x-r/2} ${y}h${r}`,'#fff',r/3);
+/* nucleus: p protons and n neutrons, evenly mixed */
+const chemf2_nucleus=(cx,cy,p,n,r)=>{const T=p+n;let s='',done=0;for(let i=0;i<T;i++){const a=i*2.39996,d=T===1?0:r*1.12*Math.sqrt(i+.3),x=+(cx+d*Math.cos(a)).toFixed(1),y=+(cy+d*Math.sin(a)).toFixed(1),isP=Math.floor((i+1)*p/T)>done;if(isP){done++;s+=chemf2_pr(x,y,r)}else s+=chemf2_nu(x,y,r)}return s};
+const chemf2_shellsOf=e=>{const out=[];for(const cap of [2,8,8,2]){if(e<=0)break;out.push(Math.min(cap,e));e-=cap}return out};
+/* shells with electrons; radii R[i] */
+const chemf2_orbits=(cx,cy,e,R,er)=>chemf2_shellsOf(e).map((k,i)=>`<circle cx="${cx}" cy="${cy}" r="${R[i]}" fill="none" stroke="#9aa3b2" stroke-width="1.3" stroke-dasharray="4 3"/>`+Array.from({length:k},(_,j)=>{const a=-Math.PI/2+2*Math.PI*j/k+i*.35;return chemf2_el(+(cx+R[i]*Math.cos(a)).toFixed(1),+(cy+R[i]*Math.sin(a)).toFixed(1),er)}).join('')).join('');
+const chemf2_SYM='H He Li Be B C N O F Ne Na Mg Al Si P S Cl Ar K Ca'.split(' ');
+
+/* cover */
+S('chemf2_cover',`${chemf2_bg(180,'#eaf6ff')}${chemf2_orbits(180,92,11,[30,52,76],5)}${chemf2_nucleus(180,92,6,6,5)}${toonAt('j','wow',10,66,1.15)}${toonAt('d','point',258,66,1.15)}${chemf2_t(52,36,'What is inside?',chemf2_P,13)}${chemf2_t(310,36,'Three parts!',chemf2_T,13)}`);
+
+/* cutting the wire */
+S('chemf2_cut',`${chemf2_bg(150)}${[[20,120],[170,60],[262,30]].map(([x,w])=>chemf2_b(x,48,w,22,'#d98a4f')).join('')}${arrow(144,59,164,59)}${arrow(234,59,256,59)}${chemf2_t(80,36,'wire')}${chemf2_t(200,36,'half')}${chemf2_t(277,36,'a quarter')}${arrow(296,62,318,62)}${chemf2_t(334,66,'…',chemf2_K,18)}${chemf2_c(180,110,14,'#d98a4f')}${chemf2_t(180,115,'Cu','#fff',13)}${chemf2_t(180,142,'the smallest piece that is still copper: one atom',chemf2_T)}`);
+
+/* helium */
+S('chemf2_he',`${chemf2_bg(210)}<circle cx="180" cy="105" r="80" fill="#e8f1fd" stroke="#9aa3b2" stroke-width="1.5" stroke-dasharray="5 4"/>${chemf2_el(100,105,8)}${chemf2_el(260,105,8)}${chemf2_pr(171,96,11)}${chemf2_nu(189,96,11)}${chemf2_nu(171,114,11)}${chemf2_pr(189,114,11)}
+${stroke('M62 34L160 92',chemf2_K,1.5)}${chemf2_t(48,28,'nucleus')}${stroke('M290 56L264 98',chemf2_K,1.5)}${chemf2_t(308,50,'electron',chemf2_E)}
+${chemf2_t(42,180,'2 protons',chemf2_P)}${chemf2_t(42,197,'2 neutrons','#5b6576')}${chemf2_t(316,197,'2 electrons',chemf2_E)}`);
+
+/* cathode ray: negative beam bends toward the + plate (top) */
+S('chemf2_crt',`${chemf2_bg(160)}${chemf2_b(20,40,320,84,'#eaf6ff')}${chemf2_r(34,66,10,32,chemf2_N,`stroke="${chemf2_K}"`)}${chemf2_t(39,58,'−',chemf2_K,18)}
+${chemf2_b(130,48,100,14,'#fdecee')}${chemf2_t(180,60,'+ + + + +',chemf2_P)}${chemf2_b(130,104,100,14,'#e8f1fd')}${chemf2_t(180,115,'− − − − −',chemf2_E)}
+${stroke('M44 82H326',chemf2_N,1.5,'stroke-dasharray="4 4"')}${stroke('M44 82H130Q180 82 230 68L312 45',chemf2_T,3.5)}${arrow(282,53.4,312,45,chemf2_T,3.5)}
+${chemf2_t(180,30,'beam bends toward the + plate',chemf2_T)}${chemf2_t(300,100,'no plates','#5b6576',11)}${chemf2_t(180,148,'so the beam carries negative charge')}`);
+
+/* gold foil: paths are computed from a push away from the nucleus */
+{const nx=205,ny=112;
+ const path=(y0,k)=>{let x=20,y=y0,vx=2,vy=0,d=`M${x} ${y}`,q=[x,y];for(let i=0;i<600;i++){const dx=x-nx,dy=y-ny,r=Math.hypot(dx,dy),a=k/(r*r*r);vx+=a*dx*.25;vy+=a*dy*.25;x+=vx*.25*2;y+=vy*.25*2;if(x<14||x>336||y<16||y>212)break;if(i%3===0){d+=`L${x.toFixed(1)} ${y.toFixed(1)}`}if(i%3===0)q=[x,y]}
+  /* arrow head from the last stretch */
+  const bx=q[0]-vx,by=q[1]-vy;return stroke(d,chemf2_T,2.2)+arrow(bx.toFixed(1),by.toFixed(1),(q[0]+vx*1.5).toFixed(1),(q[1]+vy*1.5).toFixed(1),chemf2_T,2.2)};
+ S('chemf2_foil',`${chemf2_bg(230)}<circle cx="${nx}" cy="${ny}" r="62" fill="#fff6d9" stroke="#e79b00" stroke-dasharray="5 4"/>${[[28,0],[50,0],[92,120],[113,120],[150,120],[188,0],[208,0]].map(([y,k])=>path(y,k)).join('')}${chemf2_c(nx,ny,9,chemf2_P)}${chemf2_t(nx,ny+4,'+','#fff',13)}
+ ${chemf2_t(46,14,'alpha (+)',chemf2_T)}${chemf2_t(300,152,'gold atom','#8a5a00')}${stroke('M236 112L216 112',chemf2_K,1.3)}${chemf2_t(276,116,'nucleus (+)',chemf2_P)}${chemf2_t(100,225,'positive pushes positive away')}`)}
+
+/* shells */
+S('chemf2_shells',`${chemf2_bg(170)}${[[60,6,'C: 2, 4'],[180,10,'Ne: 2, 8'],[300,11,'Na: 2, 8, 1']].map(([x,z,t])=>chemf2_orbits(x,74,z,[20,36,52],4.5)+chemf2_c(x,74,11,chemf2_P)+chemf2_t(x,78,'+'+z,'#fff',10)+chemf2_t(x,152,t,chemf2_K,13)).join('')}`);
+
+/* pool */
+S('chemf2_pool',`${chemf2_bg(150,'#eaf6ff')}${chemf2_r(0,100,360,50,'#8cc4ea')}${[118,134].map(y=>stroke(`M10 ${y}q12-8 24 0t24 0t24 0t24 0t24 0t24 0t24 0t24 0t24 0t24 0t24 0t24 0t24 0t24 0`,'#fff',2)).join('')}${chemf2_b(110,12,140,78,'#fff')}${chemf2_t(180,34,'17',chemf2_K,13)}${chemf2_t(180,62,'Cl',chemf2_T,28)}${chemf2_t(180,82,'35.45',chemf2_P,15)}${toonAt('j','confused',20,24,1)}${toonAt('d','laugh',272,24,1)}`);
+
+/* hydrogen isotopes */
+S('chemf2_h',`${chemf2_bg(170)}${[[60,0,'hydrogen-1'],[180,1,'hydrogen-2'],[300,2,'hydrogen-3']].map(([x,n,t],i)=>chemf2_orbits(x,74,1,[46],5.5)+(n===0?chemf2_pr(x,74,10):n===1?chemf2_pr(x-9,74,10)+chemf2_nu(x+9,74,10):chemf2_nu(x-9,68,10)+chemf2_nu(x+9,68,10)+chemf2_pr(x,83,10))+chemf2_t(x,142,t,chemf2_K,13)+chemf2_t(x,160,`1 p, ${n} n`,'#5b6576')).join('')}`);
+
+/* mass spectrum */
+{const X=m=>60+(m-33)*55,Y=v=>180-v*1.9;
+ S('chemf2_spec',`${chemf2_bg(220)}${stroke(`M52 24V180H344`,chemf2_K,2)}${[0,20,40,60,80].map(v=>stroke(`M48 ${Y(v)}h8`)+chemf2_t(42,Y(v)+4,v,chemf2_K,11,'end')).join('')}${[34,35,36,37,38].map(m=>stroke(`M${X(m)} 180v6`)+chemf2_t(X(m),197,m,chemf2_K,11)).join('')}
+ ${chemf2_r(X(35)-9,Y(75.8),18,75.8*1.9,chemf2_T)}${chemf2_r(X(37)-9,Y(24.2),18,24.2*1.9,'#ef5f6b')}${chemf2_t(X(35),Y(75.8)-6,'75.8%',chemf2_T,13)}${chemf2_t(X(37),Y(24.2)-6,'24.2%',chemf2_P,13)}${chemf2_t(58,18,'share (%)',chemf2_K,11,'start')}${chemf2_t(198,214,'mass of atom (u)',chemf2_K,11)}`)}
+
+/* balance line for boron: 10 ... 11, average at 10.81 */
+{const X=m=>50+(m-10)*260;
+ S('chemf2_line',`${chemf2_bg(120)}${stroke('M50 66H310',chemf2_K,3)}${chemf2_c(50,66,9,'#ef5f6b')}${chemf2_c(310,66,19,chemf2_T)}<path d="M${X(10.81)} 70l-12 22h24z" fill="#ffc93c" stroke="${chemf2_K}" stroke-width="2"/>${chemf2_t(50,34,'boron-10')}${chemf2_t(50,50,'19%',chemf2_P)}${chemf2_t(310,20,'boron-11')}${chemf2_t(310,38,'81%',chemf2_T)}${chemf2_t(X(10.81),110,'average 10.81')}`)}
+
+/* lithium, sodium, potassium on water */
+S('chemf2_water',`${chemf2_bg(150)}${[[60,'Li','fizzes',3],[180,'Na','darts about',6],[300,'K','flame!',9]].map(([x,s,t,n],i)=>`<path d="M${x-48} 52v60q0 12 12 12h72q12 0 12-12V52" fill="none" stroke="${chemf2_K}" stroke-width="2.5"/>`+chemf2_r(x-46,80,92,42,'#8cc4ea')+Array.from({length:n},(_,j)=>chemf2_c(x-30+(j*23)%62,88+(j*13)%28,3,'#fff','')).join('')+(i===2?`<path d="M${x} 36q18 24 8 38q-8 8-16 0q-10-14 8-38z" fill="#ffc93c" stroke="#d23c4a" stroke-width="2.5"/>`:'')+chemf2_c(x,80,11,'#c8d0dc')+chemf2_t(x,84,s,chemf2_K,11)+chemf2_t(x,142,t,chemf2_K,12)).join('')}${chemf2_t(180,20,'group 1 metals on water',chemf2_T)}`);
+
+/* first 20 elements */
+{const col=[1,18,1,2,13,14,15,16,17,18,1,2,13,14,15,16,17,18,1,2],per=[1,1,2,2,2,2,2,2,2,2,3,3,3,3,3,3,3,3,4,4],cx=g=>g<=2?g:g-10,G=[1,2,13,14,15,16,17,18];
+ S('chemf2_table',`${chemf2_bg(200)}${G.map((g,i)=>chemf2_t(48+i*40,20,g,'#5b6576',11)).join('')}${[1,2,3,4].map(p=>chemf2_t(14,52+(p-1)*40,p,'#5b6576',11)).join('')}
+ ${chemf2_SYM.map((s,i)=>{const x=30+(cx(col[i])-1)*40,y=28+(per[i]-1)*40;return chemf2_b(x,y,36,36,col[i]===1&&i?'#fdecee':col[i]===18?'#f0ebff':'#fff')+chemf2_t(x+18,y+13,i+1,'#5b6576',9)+chemf2_t(x+18,y+29,s,chemf2_K,14)}).join('')}
+ ${chemf2_t(190,194,'pink: alkali metals · violet: noble gases','#5b6576',11)}`)}
+
+/* families on the outline of the whole table */
+{let s=chemf2_bg(208);const cell=(g,p,f)=>chemf2_r(18+(g-1)*18,22+(p-1)*18,16,16,f,'stroke="#5b6576" stroke-width=".8"');
+ for(let p=1;p<=7;p++)for(let g=1;g<=18;g++){if(p===1&&g>1&&g<18)continue;if((p===2||p===3)&&g>2&&g<13)continue;
+  const non=(p===1)||(p===2&&g>=14)||(p===3&&g>=15)||(p===4&&g>=16)||(p===5&&g>=17)||g===18;
+  const semi=(p===2&&g===13)||(p===3&&g===14)||(p===4&&(g===14||g===15))||(p===5&&(g===15||g===16));
+  s+=cell(g,p,g===1&&p>1?'#ef5f6b':g===2?'#ffc93c':g===17?'#16a39a':g===18?'#7a5cd6':semi?'#aab3c2':non?'#bfe8e2':'#cfe0f7')}
+ S('chemf2_fam',s+[1,2,17,18].map(g=>chemf2_t(26+(g-1)*18,16,g,chemf2_K,10)).join('')+[['#ef5f6b','alkali',20,164],['#ffc93c','alkaline earth',100,164],['#16a39a','halogens',220,164],['#7a5cd6','noble gases',20,182],['#cfe0f7','other metals',124,182],['#aab3c2','semi-metals',232,182],['#bfe8e2','other non-metals',20,200]].map(([c,t,x,y])=>chemf2_r(x,y-10,11,11,c,'stroke="#5b6576"')+chemf2_t(x+16,y,t,chemf2_K,11,'start')).join(''))}
+
+/* radii to scale: 0.15 px per pm */
+{const rows=[[50,[['Li',128],['Be',96],['B',84],['C',76],['N',71],['O',66],['F',57]]],[115,[['Na',166],['Mg',141],['Al',121],['Si',111],['P',107],['S',105],['Cl',102]]],[195,[['K',203]]]];
+ S('chemf2_rad',`${chemf2_bg(250)}${rows.map(([y,l])=>l.map(([s,r],i)=>{const x=34+i*49,R=r*.15;return chemf2_c(x,y,R,y===50?'#bfe8e2':y===115?'#cfe0f7':'#fdecee')+chemf2_t(x,y+4,s,chemf2_K,10)+chemf2_t(x,y+(y===50?32:y===115?39:44),r,'#5b6576',10)}).join('')).join('')}${arrow(90,216,300,216,chemf2_T)}${chemf2_t(195,210,'across: smaller',chemf2_T)}${chemf2_t(190,240,'down (Li → Na → K): bigger',chemf2_P)}`)}
+
+/* ionization energy */
+{const E=[1312,2372,520,900,801,1086,1402,1314,1681,2081,496,738,578,787,1012,1000,1251,1521,419,590],X=z=>52+(z-1)*15.2,Y=v=>206-v*.074;
+ S('chemf2_ie',`${chemf2_bg(250)}${stroke('M46 20V206H346',chemf2_K,2)}${[0,500,1000,1500,2000,2500].map(v=>stroke(`M42 ${Y(v)}h8`)+chemf2_t(39,Y(v)+4,v,chemf2_K,10,'end')).join('')}${[1,5,10,15,20].map(z=>stroke(`M${X(z)} 206v6`)+chemf2_t(X(z),223,z,chemf2_K,10)).join('')}
+ ${stroke('M'+E.map((v,i)=>`${X(i+1)} ${Y(v).toFixed(1)}`).join('L'),chemf2_E,2)}${E.map((v,i)=>chemf2_c(X(i+1),Y(v),3.5,[2,10,18].includes(i+1)?'#7a5cd6':[3,11,19].includes(i+1)?'#ef5f6b':chemf2_E,'')).join('')}
+ ${[[2,'He 2372',17,-2],[10,'Ne 2081',0,-8],[18,'Ar 1521',0,-9]].map(([z,t,dx,dy])=>chemf2_t(X(z)+dx+(z===2?8:0),Y(E[z-1])+dy,t,'#5b3fb0',10)).join('')}${[[3,'Li 520'],[11,'Na 496'],[19,'K 419']].map(([z,t])=>chemf2_t(X(z),Y(E[z-1])+15,t,chemf2_P,10)).join('')}
+ ${chemf2_t(52,15,'kJ/mol',chemf2_K,11,'start')}${chemf2_t(196,242,'atomic number Z',chemf2_K,11)}`)}
+
+/* together steps */
+S('chemf2_steps',`${chemf2_bg(130)}${[['protons','name it'],['+ neutrons','mass no.'],['electrons','shells'],['shells','table place']].map(([a,b],i)=>chemf2_b(8+i*89,38,76,54,['#fdecee','#eef0f4','#e8f1fd','#e3f6f4'][i])+chemf2_t(46+i*89,61,a,chemf2_K,12)+chemf2_t(46+i*89,79,b,'#5b6576',11)+(i<3?arrow(86+i*89,65,95+i*89,65,chemf2_K,2):'')).join('')}${chemf2_t(180,118,'the order that never fails',chemf2_T)}`);
+
+/* accelerator */
+S('chemf2_tri',`${chemf2_bg(150,'#e8f1fd')}<circle cx="100" cy="76" r="54" fill="#cfe0f7" stroke="${chemf2_K}" stroke-width="2.5"/>${stroke('M100 76m-8 0a8 8 0 1 1 8 8a17 17 0 1 1 -17 -17a27 27 0 1 1 0 50',chemf2_T,0)}${[14,26,38,48].map(r=>`<circle cx="100" cy="76" r="${r}" fill="none" stroke="${chemf2_T}" stroke-width="1.5" stroke-dasharray="5 4"/>`).join('')}${chemf2_pr(100,76,8)}${arrow(100,28,252,28,chemf2_P,3)}${chemf2_b(258,12,30,34,'#ffc93c')}${chemf2_t(180,20,'fast protons',chemf2_P)}${chemf2_t(273,62,'target')}${arrow(273,70,273,98)}${chemf2_t(273,114,'new isotopes',chemf2_T)}${chemf2_t(100,146,'accelerator (simplified)','#5b6576',11)}`);
+
+/* carbon-14 decay */
+{const X=t=>50+t/17190*280,Y=v=>130-v*1.05;let d='';for(let i=0;i<=60;i++){const t=17190*i/60;d+=(i?'L':'M')+X(t).toFixed(1)+' '+Y(100*.5**(t/5730)).toFixed(1)}
+ S('chemf2_c14',`${chemf2_bg(170)}${stroke('M50 18V130H340',chemf2_K,2)}${[[0,'0'],[5730,'5730'],[11460,'11 460'],[17190,'17 190']].map(([t,l])=>stroke(`M${X(t)} 130v6`)+chemf2_t(X(t),148,l,chemf2_K,10)).join('')}${[[100,'100'],[50,'50'],[25,'25']].map(([v,l])=>stroke(`M46 ${Y(v)}h8`)+chemf2_t(42,Y(v)+4,l,chemf2_K,10,'end')).join('')}${stroke(d,chemf2_E,3)}${[[0,100],[5730,50],[11460,25]].map(([t,v])=>chemf2_c(X(t),Y(v),4,'#ef5f6b')).join('')}${chemf2_t(60,16,'carbon-14 left (%)',chemf2_K,11,'start')}${chemf2_t(196,164,'years after death',chemf2_K,11)}`)}
+
+/* summary map */
+S('chemf2_map',`${chemf2_bg(200)}${chemf2_b(30,26,300,150,'#fff')}${arrow(60,50,300,50,chemf2_T,3)}${chemf2_t(180,42,'across: radius smaller',chemf2_T)}${arrow(52,64,52,164,chemf2_P,3)}${chemf2_t(66,96,'down: radius',chemf2_P,12,'start')}${chemf2_t(66,112,'bigger',chemf2_P,12,'start')}${arrow(130,150,296,82,'#7a5cd6',3)}${chemf2_t(222,164,'ionization energy higher','#5b3fb0',12)}${chemf2_t(180,192,'the trends on one map')}`);
+
+/* where next */
+S('chemf2_next',`${chemf2_bg(150)}${chemf2_c(48,66,26,'#cfe0f7')}${chemf2_c(96,66,30,'#bfe8e2')}${chemf2_el(72,58,5)}${chemf2_el(72,76,5)}${chemf2_t(72,126,'bonds')}${toonAt('d','wow',140,30,1)}${chemf2_t(180,126,'you')}${chemf2_b(264,40,66,54,'#ffc93c')}${chemf2_r(330,56,8,22,chemf2_K)}${chemf2_t(297,73,'+   −',chemf2_K,16)}${chemf2_t(297,126,'batteries')}`);
+
+/* build an atom */
+{const NAMES='hydrogen helium lithium beryllium boron carbon nitrogen oxygen fluorine neon sodium magnesium aluminium silicon phosphorus sulfur chlorine argon potassium calcium'.split(' ');
+ /* neutron numbers of the stable isotopes, by proton number */
+ const ST=[[0,1],[1,2],[3,4],[5],[5,6],[6,7],[7,8],[8,9,10],[10],[10,11,12],[12],[12,13,14],[14],[14,15,16],[16],[16,17,18,20],[18,20],[18,20,22],[20,22],[20,22,23,24,26]];
+ const RAD={'1,2':1,'6,8':1,'19,21':1};
+ window.chemf2_sim=()=>{const p=+chemf2_p.value,n=+chemf2_n.value,e=+chemf2_e.value,q=p-e,sh=chemf2_shellsOf(e),m=Math.abs(q),sign=q>0?'+':'−';
+  S('chemf2_sim',chemf2_bg(300)+chemf2_orbits(180,150,e,[62,87,112,137],5.5)+chemf2_nucleus(180,150,p,n,5.6));
+  chemf2_vp.textContent=p;chemf2_vn.textContent=n;chemf2_ve.textContent=e;
+  chemf2_r1.textContent=NAMES[p-1]+' ('+chemf2_SYM[p-1]+')';chemf2_r2.textContent=p+n;
+  chemf2_r3.textContent=q===0?'0 (atom)':m+sign+' (ion)';chemf2_r4.textContent=sh.length?sh.join(', '):'none';
+  chemf2_msg.textContent=NAMES[p-1]+'-'+(p+n)+(ST[p-1].includes(n)?': stable, found in nature.':p===20&&n===28?': found in nature; radioactive but extremely long-lived (half-life far longer than the age of the universe).':RAD[p+','+n]?': found in nature, but radioactive.':': not a stable isotope (radioactive, or it cannot hold together).')+(m>3?' An ion this highly charged is not found in ordinary chemistry.':'')};
+ [chemf2_p,chemf2_n,chemf2_e].forEach(x=>x.oninput=chemf2_sim);chemf2_sim()}
+</script>
+</body>
+</html>
