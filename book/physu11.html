@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Physics U11: DC circuits</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=STIX+Two+Text:ital,wght@0,500;1,500&family=Bangers&display=swap">
+<link rel="stylesheet" href="book.css">
+<style>
+/* this chapter only (shared look: book.css) */
+.ex h4 .m,.ex h4 .m span{color:inherit;font-weight:inherit;margin:0}
+.parts .part>span{flex:1 1 100%}
+.physu11p{font-size:15px}
+.physu11go{display:block;margin-top:6px;font-size:13px;font-weight:700;color:var(--teal2)}
+.physu11sw{display:flex;gap:8px;margin:6px 0}
+.physu11sw button{flex:1;padding:9px;border:2px solid #1d2433;border-radius:10px;background:#fff;color:#1d2433;font:800 14px Inter,sans-serif}
+.physu11sw button.on{background:#ffc93c}
+</style>
+</head>
+<body>
+<div id="book">
+
+<!-- 1 -->
+<section class="pg" data-t="Cover">
+ <div class="cm cover">
+  <span class="six">U11</span>
+  <span class="ep">PHYSICS · UNIVERSITY YEAR 2</span>
+  <h1>DC circuits</h1>
+  <p style="color:#1d2433;font-weight:700">Kirchhoff’s rules and charging capacitors</p>
+  <svg class="fig" viewBox="0 0 360 190" id="cover"></svg>
+ </div>
+ <div class="quote">A camera flash runs on two small batteries. Then why must you wait a few seconds between flashes, and why is the flash so much brighter than anything the batteries can light?<small>You will answer this on pages 17 and 18.</small></div>
+ <div class="cast">
+  <div><svg viewBox="0 0 80 80" data-who="j" data-mood="happy"></svg><span><b>Jun</b><br>Can do series and parallel. Has never met a circuit that is neither.</span></div>
+  <div><svg viewBox="0 0 80 80" data-who="d" data-mood="point"></svg><span><b>Professor Delta</b><br>A cat shaped like Δ. Likes things that change, like a charge <m>q(t)</m>.</span></div>
+ </div>
+ <div class="mapc">
+  <div><b>?</b>Get ready<em style="margin-left:auto;color:var(--dim);font-style:normal">p. 2</em></div>
+  <div><b>01</b>Kirchhoff’s rules<em style="margin-left:auto;color:var(--dim);font-style:normal">p. 3</em></div>
+  <div><b style="color:var(--teal)">✎</b>Together<em style="margin-left:auto;color:var(--dim);font-style:normal">p. 11</em></div>
+  <div><b>02</b>RC circuits<em style="margin-left:auto;color:var(--dim);font-style:normal">p. 12</em></div>
+  <div><b style="color:var(--coral)">✦</b>Explore: wipers and hearts<em style="margin-left:auto;color:var(--dim);font-style:normal">p. 20</em></div>
+  <div><b style="color:var(--blue)">⚙</b>Tech tool: the RC lab<em style="margin-left:auto;color:var(--dim);font-style:normal">p. 21</em></div>
+  <div><b style="color:var(--violet)">✔</b>Review and boss battle<em style="margin-left:auto;color:var(--dim);font-style:normal">p. 22</em></div>
+  <div><b style="color:var(--violet)">⚑</b>Milestone check<em style="margin-left:auto;color:var(--dim);font-style:normal">p. 25</em></div>
+ </div>
+ <div class="hint">Swipe left or tap Next to turn the page →</div>
+</section>
+
+<!-- 2 -->
+<section class="pg" data-t="Get ready">
+ <div class="cm"><span class="nar">Warm-up</span>
+  <div class="say j" data-mood="proud"><div>Circuits? Ohm’s law. Done.</div></div>
+  <div class="say d" data-mood="happy"><div>Good start. Six checks first. Think, then tap.</div></div></div>
+ <div class="ready"><div class="from">Physics F8 · Ohm’s law</div>
+  <h4>1 &nbsp;12 V across a 4.0 Ω resistor. What current?</h4>
+  <div class="part"><button class="reveal" data-a="#I = \frac{V}{R} = \frac{12}{4.0} = 3.0# A.">Show answer</button></div>
+  <a class="physu11go" href="physf8.html">Rusty? Physics F8 ›</a></div>
+ <div class="ready"><div class="from">Physics F8 · Series and parallel</div>
+  <h4>2 &nbsp;6.0 Ω and 3.0 Ω in parallel. Total resistance?</h4>
+  <div class="part"><button class="reveal" data-a="#\frac{1}{R} = \frac{1}{6} + \frac{1}{3} = \frac{1}{2}#, so #R = 2.0# Ω.">Show answer</button></div></div>
+ <div class="ready"><div class="from">Physics F8 · Power</div>
+  <h4>3 &nbsp;3.0 A through 4.0 Ω. What power becomes heat?</h4>
+  <div class="part"><button class="reveal" data-a="#P = I^2R = 9.0 × 4.0 = 36# W.">Show answer</button></div></div>
+ <div class="ready"><div class="from">University · U10 Capacitors</div>
+  <h4>4 &nbsp;A <b>capacitor</b> (two plates that store separated charge) holds <m>q = CV</m>. Find <m>q</m> for 100 µF at 6.0 V.</h4>
+  <div class="part"><button class="reveal" data-a="#q = 100 × 6.0 = 600# µC. (C is in farads, F. 1 µF is a millionth of a farad.)">Show answer</button></div>
+  <a class="physu11go" href="physu10.html#p10">Rusty? U10, capacitance on page 10 ›</a></div>
+ <div class="ready"><div class="from">Maths Chapter 7 · Derivative of e</div>
+  <h4>5 &nbsp;Differentiate <m>f(t) = e^{−t/2}</m>.</h4>
+  <div class="part"><button class="reveal" data-a="#f′(t) = −\frac{1}{2}e^{−t/2}#. It is a multiple of itself.">Show answer</button></div>
+  <a class="physu11go" href="w7.html">Rusty? Maths chapter 7 ›</a></div>
+ <div class="ready"><div class="from">Maths Chapter 2 · ln</div>
+  <h4>6 &nbsp;Solve <m>e^{−t/3} = 0.50</m>.</h4>
+  <div class="part"><button class="reveal" data-a="#−\frac{t}{3} = ln 0.50#, so #t = 3 ln 2 = 2.1#.">Show answer</button></div>
+  <a class="physu11go" href="w2.html">Rusty? Maths chapter 2 ›</a></div>
+</section>
+
+<!-- 3 -->
+<section class="pg" data-ep="1" data-t="01 The frozen morning">
+ <div class="strip"><div class="n">01</div><div><small>Episode 1 <span class="stars" data-ep="1"></span></small><h1>Kirchhoff’s rules</h1></div></div>
+ <div class="goal"><b>Learning<br>goal</b><div>Find every current in a circuit with several batteries and loops.</div></div>
+ <p class="lead">Series and parallel rules cannot untangle two batteries that sit in different branches. Car electrics, chargers and solar systems need something stronger.</p>
+ <div class="cm"><span class="nar">A parking lot in Whistler, −12 °C (story)</span>
+  <svg class="fig" viewBox="0 0 360 160" id="jump"></svg>
+  <div class="say j" data-mood="sad"><div>Aunt’s car only goes “click”. A neighbour is clipping jumper cables from his battery to hers.</div></div>
+  <div class="say d" data-mood="point"><div>Now there are <b>two batteries</b> and a <b>starter motor</b>, all joined. How much current does each battery give?</div></div>
+  <div class="say j" data-mood="confused"><div>Are the batteries in series? In parallel? They are not even equal!</div></div></div>
+ <div class="think"><div class="tag">Think first</div>
+  <svg class="fig" viewBox="0 0 360 215" id="think1"></svg>
+  <div class="cap">A model: each battery is a source with a small resistance inside. The starter is 0.15 Ω. All numbers are made up.</div>
+  <div class="q"><b>1</b><div>Current 72 A and 2.4 A flow up into point <b>a</b>. How much leaves down through the starter? <button class="reveal" data-a="74.4 A. Charge cannot pile up at a point: what flows in must flow out.">Answer</button></div></div>
+  <div class="q"><b>2</b><div>Which battery do you expect to give more current: the strong one or the weak one? <button class="reveal" data-a="The strong one. It has the larger push and here also the smaller inside resistance. Page 7 shows 72 A against 2.4 A.">Answer</button></div></div></div>
+</section>
+
+<!-- 4 -->
+<section class="pg" data-ep="1" data-t="01 Kirchhoff’s two rules">
+ <p class="physu11p">Words first. A <b>junction</b> is a point where three or more wires meet. A <b>loop</b> is any closed path. The <b>emf</b> <m>ε</m> (in volts) is the energy a source gives to each coulomb. A real battery also has an <b>internal resistance</b> <m>r</m> inside it.</p>
+ <div class="board"><h4>Kirchhoff’s rules</h4>
+  <span class="m eq">\t{junction:} ∑ I_{\t{in}} = ∑ I_{\t{out}}</span>
+  <span class="m eq">\t{loop:} ∑ ΔV = 0</span>
+  <small><br><b>Junction rule:</b> the total current into a junction equals the total current out. <b>Loop rule:</b> the changes in potential around any closed loop add to zero.</small></div>
+ <p class="physu11p">To use the loop rule you “walk” round a loop and write each change. You choose the walking direction, and you guess each current’s direction.</p>
+ <svg class="fig" viewBox="0 0 360 240" id="signs"></svg>
+ <div class="cap">The four sign cases. “Walk” is your direction, <m>I</m> is the current you guessed.</div>
+ <div class="side tip"><b>Terminal voltage</b><span>A battery giving current <m>I</m> shows <m>V = ε − Ir</m> at its ends. A battery being charged shows <m>V = ε + Ir</m>.</span></div>
+</section>
+
+<!-- 5 -->
+<section class="pg" data-ep="1" data-t="01 How we know">
+ <h2 class="sec">How we know: two things are conserved</h2>
+ <p class="physu11p"><b>Junction rule = charge is conserved.</b> In a steady circuit nothing builds up at a junction. In one second, the coulombs arriving must equal the coulombs leaving.</p>
+ <p class="physu11p"><b>Loop rule = energy is conserved.</b> Potential is energy per coulomb at a place (like height on a hill). Walk a full loop and you are back at the same place, so the same “height”.</p>
+ <svg class="fig" viewBox="0 0 360 215" id="hill"></svg>
+ <div class="cap">Potential along the loop of Example 1 (page 6): up 12 V, then down, down, down, back to 0.</div>
+ <div class="proof"><h4>Why ∑ΔV = 0</h4><ol>
+  <li>For steady currents the electric force is <b>conservative</b>: <m>V(P) − V(Q) = ∫_P^Q E · dr</m> does not depend on the path.</li>
+  <li>For a closed loop, <m>P = Q</m>, so the total change is <m>V(P) − V(P) = 0</m>.</li></ol><div class="qed">∎</div></div>
+ <div class="think"><div class="tag">Test it</div>
+  <div class="q"><b>1</b><div>A student reads, going round one loop: +9.00 V, −3.02 V, −5.97 V (made up). Does the rule hold? <button class="reveal" data-a="Sum: #9.00 − 3.02 − 5.97 = 0.01# V. Zero within meter precision: yes.">Answer</button></div></div></div>
+ <div class="side"><b>Limit</b><span>Changing magnetic fields break the loop rule. That is induction, the subject of a later chapter.</span></div>
+</section>
+
+<!-- 6 -->
+<section class="pg" data-ep="1" data-t="01 The method: one loop">
+ <div class="board"><h4>The method</h4>
+  1. Draw and guess a direction for each current.<br>2. Write the junction rule.<br>3. Write loop rules until you have as many equations as unknown currents.<br>4. Solve. A <b>negative</b> answer means that current flows the other way.</div>
+ <div class="ex"><h4><span>Example 1</span>A 12 V source charges a 6.0 V battery through 5.0 Ω. Each battery has 0.50 Ω inside. Find the current.</h4><div class="sol"><b>Solution</b>
+  <svg class="fig" viewBox="0 0 360 180" id="one"></svg>
+  Walk clockwise, the way <m>I</m> goes:<span class="why">The stronger source wins, so guess its direction.</span>
+  <m>+12 − 0.50I − 5.0I − 6.0 − 0.50I = 0</m><span class="why">Up through the 12 V, down through the 6 V.</span>
+  <m>6.0 = 6.0I</m>, so <m>I = 1.0</m> A
+  <div class="ans">1.0 A, clockwise</div></div></div>
+ <div class="ex"><h4><span>Example 2</span>Find the terminal voltage of both batteries.</h4><div class="sol"><b>Solution</b>
+  12 V source (giving): <m>V = 12 − 1.0 × 0.50 = 11.5</m> V<span class="why">ε − Ir</span>
+  6.0 V battery (charging): <m>V = 6.0 + 1.0 × 0.50 = 6.5</m> V<span class="why">ε + Ir</span>
+  Check: <m>11.5 − 5.0 − 6.5 = 0</m><span class="why">The resistor takes the rest.</span>
+  <div class="ans">11.5 V and 6.5 V</div></div></div>
+</section>
+
+<!-- 7 -->
+<section class="pg" data-ep="1" data-t="01 Two loops: the jump start">
+ <div class="ex"><h4><span>Example 3</span>The jump start: 12.6 V with 0.020 Ω, weak battery 11.4 V with 0.10 Ω, starter 0.15 Ω. Find all three currents.</h4><div class="sol"><b>Solution</b>
+  <svg class="fig" viewBox="0 0 360 215" id="ex3"></svg>
+  junction a: <m>I_3 = I_1 + I_2</m><span class="why">Two in, one out.</span>
+  left loop: <m>12.6 − 0.020I_1 − 0.15I_3 = 0</m><br>
+  right loop: <m>11.4 − 0.10I_2 − 0.15I_3 = 0</m><span class="why">Three unknowns, three equations.</span>
+  <m>I_1 = 630 − 7.5I_3</m> and <m>I_2 = 114 − 1.5I_3</m><span class="why">Solve each loop for its own current.</span>
+  <m>I_3 = 744 − 9.0I_3</m>, so <m>I_3 = 74.4</m> A<span class="why">Put both into the junction rule.</span>
+  <m>I_1 = 630 − 558 = 72</m> A, <m>I_2 = 114 − 111.6 = 2.4</m> A
+  <div class="ans">72 A, 2.4 A, 74.4 A through the starter</div></div></div>
+ <div class="cm"><div class="say j" data-mood="wow"><div>Alone, the weak battery gives <m>\frac{11.4}{0.25} = 46</m> A. With help, the starter gets 74 A!</div></div>
+  <div class="say d" data-mood="happy"><div>And the weak one barely has to work: only 2.4 A.</div></div></div>
+ <div class="side"><b>Safety</b><span>This is a model on paper. For a real jump start, follow the car’s manual.</span></div>
+</section>
+
+<!-- 8 -->
+<section class="pg" data-ep="1" data-t="01 Negative current and power">
+ <div class="ex"><h4><span>Example 4</span>Left 6.0 V with 2.0 Ω, right 12 V with 2.0 Ω, middle 4.0 Ω. Find the currents.</h4><div class="sol"><b>Solution</b>
+  <svg class="fig" viewBox="0 0 360 215" id="ex4"></svg>
+  <m>I_3 = I_1 + I_2</m><br>
+  <m>6.0 − 2.0I_1 − 4.0I_3 = 0</m><br>
+  <m>12 − 2.0I_2 − 4.0I_3 = 0</m><br>
+  <m>I_1 = 3.0 − 2I_3</m>, <m>I_2 = 6.0 − 2I_3</m><br>
+  <m>I_3 = 9.0 − 4I_3</m>, so <m>I_3 = 1.8</m> A<span class="why">Junction rule.</span>
+  <m>I_1 = −0.60</m> A, <m>I_2 = 2.4</m> A<span class="why">Minus: the 6 V battery is being charged, current flows down through it.</span>
+  <div class="ans">0.60 A down, 2.4 A up, 1.8 A down the middle</div></div></div>
+ <div class="ex"><h4><span>Example 5</span>Check the jump start (Example 3) with power.</h4><div class="sol"><b>Solution</b>
+  given by the sources: <m>12.6 × 72 + 11.4 × 2.4 = 934.6</m> W<span class="why">Power of an emf is εI.</span>
+  heat: <m>72^2 × 0.020 = 103.7</m>, <m>2.4^2 × 0.10 = 0.6</m>, <m>74.4^2 × 0.15 = 830.3</m> W<span class="why">I²R in every resistance.</span>
+  <m>103.7 + 0.6 + 830.3 = 934.6</m> W
+  <div class="ans">Energy balances. The currents are right.</div></div></div>
+</section>
+
+<!-- 9 -->
+<section class="pg" data-ep="1" data-t="01 Practice">
+ <div class="prob"><div class="goalmini">You can use both rules.</div><h4>Problem set 1</h4>
+  <div class="parts">
+   <div class="part">(1) 5.0 A flows into a junction. 1.8 A leaves on one wire. What leaves on the only other wire? <button class="reveal" data-a="#5.0 − 1.8 = 3.2# A.">Answer</button></div>
+   <div class="part">(2) A 9.0 V battery with 1.0 Ω inside runs an 8.0 Ω lamp. Current and terminal voltage? <button class="reveal" data-a="#I = \frac{9.0}{9.0} = 1.0# A; #V = 9.0 − 1.0 × 1.0 = 8.0# V.">Answer</button></div>
+   <div class="part">(3) One loop: 6.0 V, 3.0 V and 4.5 Ω. Current if the sources push the same way? Opposite ways? <button class="reveal" data-a="Same: #\frac{6.0 + 3.0}{4.5} = 2.0# A. Opposite: #\frac{6.0 − 3.0}{4.5} = 0.67# A.">Answer</button></div>
+   <div class="part">(4) You walk through a 10 Ω resistor <b>against</b> a 0.30 A current. What is <m>ΔV</m>? <button class="reveal" data-a="#+0.30 × 10 = +3.0# V. You are walking uphill.">Answer</button></div>
+   <div class="part">(5) Left 10 V with 5.0 Ω, right 4.0 V with 5.0 Ω (both + up), middle 5.0 Ω. Find <m>I_1</m>, <m>I_2</m>, <m>I_3</m>. <button class="reveal" data-a="Loops: #I_1 = 2.0 − I_3#, #I_2 = 0.80 − I_3#. So #I_3 = 2.8 − 2I_3 = 0.93# A, #I_1 = 1.07# A, #I_2 = −0.13# A (charging).">Answer</button></div>
+  </div></div>
+</section>
+
+<!-- 10 -->
+<section class="pg" data-ep="1" data-t="01 Mistakes and further">
+ <div class="cm"><span class="nar">Jun’s homework, the loop of Example 1</span>
+  <div class="say j" data-mood="proud"><div>“<m>12 − 0.50I − 5.0I</m> <m>+ 6.0 − 0.50I = 0</m>, so <m>I = 3.0</m> A. A battery is a plus!”</div></div>
+  <div class="say d shout" data-mood="wow"><div><span class="sfx s">Which way?</span> You walk into its <b>plus</b> end and come out at its <b>minus</b> end. That is a drop of 6 V.</div></div>
+  <div class="say j" data-mood="confused"><div>So the sign comes from my walk, not from the battery.</div></div></div>
+ <div class="warn"><h4>Common mistake</h4>
+  <p class="no">Every emf is <m>+ε</m> in a loop equation.</p>
+  <p class="yes">Minus to plus: <m>+ε</m>. Plus to minus: <m>−ε</m>. Resistor with the current: <m>−IR</m>; against it: <m>+IR</m>.</p></div>
+ <div class="further"><div class="tag">Think further</div>
+  <p class="physu11p">A battery <m>(ε, r)</m> feeds a resistor <m>R</m>. The power to <m>R</m> is <m>P(R) = \frac{ε^2R}{(R + r)^2}</m>. Which <m>R</m> gets the most? Use a derivative (<a href="w9.html">maths chapter 9</a>).</p>
+  <svg class="fig" viewBox="0 0 360 170" id="pmax"></svg>
+  <div class="cap">The case <m>ε = 12</m> V, <m>r = 2.0</m> Ω.</div>
+  <div class="part"><button class="reveal" data-a="#\frac{dP}{dR} = \frac{ε^2(r − R)}{(R + r)^3} = 0# gives #R = r#. Here #P = \frac{144 × 2}{16} = 18# W.">Show idea</button></div></div>
+</section>
+
+<!-- 11 -->
+<section class="pg" data-ep="1" data-t="Together">
+ <div class="together"><div class="tag">Together</div>
+  <p class="physu11p">Left 10 V with 2.0 Ω, right 8.0 V with 4.0 Ω, middle 4.0 Ω. Tap a tile, then its box.</p>
+  <svg class="fig" viewBox="0 0 360 215" id="tog"></svg>
+  <p class="physu11p">Step 1. Junction: <m>I_3 =</m> <span class="blank" data-k="I₁ + I₂"></span></p>
+  <p class="physu11p">Step 2. Left loop: <span class="blank" data-k="10 − 2I₁ − 4I₃"></span> <m>= 0</m></p>
+  <p class="physu11p">Step 3. Right loop: <span class="blank" data-k="8 − 4I₂ − 4I₃"></span> <m>= 0</m></p>
+  <p class="physu11p">Step 4. Solve: <m>I_3 = 1.75</m> A and <m>I_1 =</m> <span class="blank" data-k="1.5 A"></span></p>
+  <p class="physu11p">Step 5. <m>I_2 =</m> <span class="blank" data-k="0.25 A"></span></p>
+  <div class="picks"><button>0.25 A</button><button>10 − 2I₁ − 4I₃</button><button>I₁ + I₂</button><button>1.5 A</button><button>8 − 4I₂ − 4I₃</button></div>
+  <p class="done">Done! Check: 1.5 + 0.25 = 1.75 A, and the middle resistor has 7.0 V across it.</p></div>
+ <div class="cm"><div class="say d" data-mood="happy"><div>Shortcut to check: call the potential at <b>a</b> <m>V</m>. Then <m>\frac{10 − V}{2} + \frac{8 − V}{4} = \frac{V}{4}</m>, so <m>V = 7.0</m> V. It is the junction rule again.</div></div></div>
+</section>
+
+<!-- 12 -->
+<section class="pg" data-ep="2" data-t="02 The flash that waits">
+ <div class="strip"><div class="n">02</div><div><small>Episode 2 <span class="stars" data-ep="2"></span></small><h1>RC circuits</h1></div></div>
+ <div class="goal"><b>Learning<br>goal</b><div>Predict how charge and current change with time when a capacitor charges or empties.</div></div>
+ <p class="lead">So far every current was steady. Add a capacitor and the current changes with time. Camera flashes and timers use exactly this.</p>
+ <div class="cm"><span class="nar">Night photos by the Lions Gate Bridge (story)</span>
+  <svg class="fig" viewBox="0 0 360 160" id="camera"></svg>
+  <div class="say j" data-mood="think"><div>FLASH! …and now I must wait. The “ready” light takes its time.</div></div>
+  <div class="say d" data-mood="point"><div>The batteries are filling a capacitor through a resistor. Filling is fast at first, then slower and slower.</div></div></div>
+ <div class="think"><div class="tag">Think first</div>
+  <svg class="fig" viewBox="0 0 360 180" id="rccirc"></svg>
+  <div class="cap">S at A: charge. S at B: discharge.</div>
+  <div class="q"><b>1</b><div>The capacitor is empty. S goes to A. At the first instant, what is <m>V_C</m>, and so what is the current? <button class="reveal" data-a="#V_C = \frac{q}{C} = 0#. All of ε is across R, so #i = \frac{ε}{R}#: the largest it will ever be.">Answer</button></div></div>
+  <div class="q"><b>2</b><div>Much later, the current is…? <button class="reveal" data-a="Zero. The capacitor voltage has reached ε, so nothing is left across R.">Answer</button></div></div></div>
+ <div class="side"><b>Safety</b><span>A flash capacitor can hold hundreds of volts even with the camera off. Never open one.</span></div>
+</section>
+
+<!-- 13 -->
+<section class="pg" data-ep="2" data-t="02 The charging law">
+ <p class="physu11p">Current is the rate at which charge arrives on the plate: <m>i = \frac{dq}{dt}</m>. Small letters <m>q</m>, <m>i</m> mean “changes with time”. Walk the charging loop:</p>
+ <div class="board"><h4>Loop rule at any instant</h4>
+  <span class="m eq">ε − iR − \frac{q}{C} = 0</span>
+  <span class="m eq">R\frac{dq}{dt} + \frac{q}{C} = ε</span>
+  <small><br>A <b>first-order differential equation</b>: an equation linking an unknown function <m>q(t)</m> with its first derivative.</small></div>
+ <p class="physu11p">Read it as a sentence: <m>\frac{dq}{dt} = \frac{Cε − q}{RC}</m>. <b>The filling rate is proportional to what is still missing.</b> Half missing means half the rate.</p>
+ <svg class="fig" viewBox="0 0 360 180" id="rates"></svg>
+ <div class="cap">The camera: <m>Cε = 60</m> mC (page 17). Each arrow’s steepness is the rate at that charge.</div>
+ <div class="think"><div class="tag">Think first</div>
+  <div class="q"><b>1</b><div><m>Cε = 60</m> mC and <m>RC = 2.0</m> s. Rate when <m>q = 0</m>? When <m>q = 40</m> mC? <button class="reveal" data-a="#\frac{60}{2.0} = 30# mC/s, that is 30 mA. Then #\frac{20}{2.0} = 10# mA.">Answer</button></div></div></div>
+</section>
+
+<!-- 14 -->
+<section class="pg" data-ep="2" data-t="02 Solving the equation">
+ <h2 class="sec">Why it is true: solve it</h2>
+ <p class="physu11p">The variables <b>separate</b>: all the <m>q</m> on one side, all the <m>t</m> on the other (<a href="u12.html#p3">maths chapter U12</a>).</p>
+ <div class="proof"><h4>Charging from empty</h4><ol>
+  <li><m>\frac{dq}{Cε − q} = \frac{dt}{RC}</m></li>
+  <li>Integrate: <m>−ln(Cε − q) = \frac{t}{RC} + K</m></li>
+  <li>At <m>t = 0</m>, <m>q = 0</m>, so <m>K = −ln(Cε)</m></li>
+  <li><m>ln \frac{Cε − q}{Cε} = −\frac{t}{RC}</m></li>
+  <li><m>Cε − q = Cε e^{−t/RC}</m></li></ol><div class="qed">∎</div></div>
+ <div class="board"><h4>Charging</h4>
+  <span class="m eq">q(t) = Cε(1 − e^{−t/RC})</span>
+  <span class="m eq">i(t) = \frac{dq}{dt} = \frac{ε}{R} e^{−t/RC}</span>
+  <span class="m eq">V_C(t) = \frac{q}{C} = ε(1 − e^{−t/RC})</span></div>
+ <div class="see"><b>Check</b><div class="physu11p"><m>t = 0</m>: <m>q = 0</m>, <m>i = \frac{ε}{R}</m>. Very large <m>t</m>: <m>e^{−t/RC}</m> goes to 0, so <m>q</m> goes to <m>Cε</m> and <m>i</m> to 0. Both match the Think first answers.</div></div>
+</section>
+
+<!-- 15 -->
+<section class="pg" data-ep="2" data-t="02 Discharge and time constant">
+ <p class="physu11p">Move S to B. No battery: the capacitor pushes charge through <m>R</m>. The charge on the plate falls, so <m>i = −\frac{dq}{dt}</m> and <m>\frac{q}{C} = iR</m>.</p>
+ <div class="board"><h4>Discharging from Q₀</h4>
+  <span class="m eq">\frac{dq}{dt} = −\frac{q}{RC}</span>
+  <span class="m eq">q(t) = Q_0 e^{−t/RC}, i(t) = \frac{Q_0}{RC} e^{−t/RC}</span></div>
+ <div class="box"><h4>Definition: time constant</h4><div><m>τ = RC</m>. In one time constant the gap to the final value shrinks to <m>\frac{1}{e} = 37</m>% of what it was. Units: Ω × F = <m>\frac{V}{A} × \frac{C}{V}</m> = <m>\frac{C}{A}</m> = seconds.</div></div>
+ <svg class="fig" viewBox="0 0 360 200" id="curves"></svg>
+ <div class="cap">Blue: charging. Red: discharging. Time is counted in time constants.</div>
+ <table class="tbl"><tr><th>t</th><th>τ</th><th>2τ</th><th>3τ</th><th>5τ</th></tr>
+  <tr><td>charged</td><td>63%</td><td>86%</td><td>95%</td><td>99.3%</td></tr>
+  <tr><td>left when emptying</td><td>37%</td><td>14%</td><td>5.0%</td><td>0.7%</td></tr></table>
+ <div class="side tip"><b>Half-time</b><span>Set <m>e^{−t/τ} = \frac{1}{2}</m>: <m>t_{1/2} = τ ln 2 = 0.69τ</m>.</span></div>
+</section>
+
+<!-- 16 -->
+<section class="pg" data-ep="2" data-t="02 How we know">
+ <h2 class="sec">How we know: a lab you can time</h2>
+ <p class="physu11p">Charge a 1000 µF capacitor to 6.00 V. Let it empty through 10 kΩ. Read a voltmeter every 5 s. (The readings below are ideal made-up values; real ones scatter a little.)</p>
+ <table class="tbl"><tr><th>t (s)</th><th>0</th><th>5</th><th>10</th><th>15</th><th>20</th></tr>
+  <tr><td>V (volts)</td><td>6.00</td><td>3.64</td><td>2.21</td><td>1.34</td><td>0.81</td></tr>
+  <tr><td>ln V</td><td>1.79</td><td>1.29</td><td>0.79</td><td>0.29</td><td>−0.21</td></tr></table>
+ <svg class="fig" viewBox="0 0 360 200" id="lnv"></svg>
+ <div class="cap">ln V against t: a straight line. That is the fingerprint of an exponential.</div>
+ <div class="proof"><h4>Read the slope</h4><ol>
+  <li><m>V = V_0 e^{−t/τ}</m>, so <m>ln V = ln V_0 − \frac{t}{τ}</m></li>
+  <li>slope <m>= \frac{−0.21 − 1.79}{20} = −0.10</m> per second</li>
+  <li><m>τ = \frac{1}{0.10} = 10</m> s, and <m>RC = 10000 × 0.0010 = 10</m> s. They agree.</li></ol><div class="qed">∎</div></div>
+ <div class="cm"><div class="say j" data-mood="wow"><div>Each 5 s it multiplies by the same number, about 0.61. It never subtracts the same amount.</div></div></div>
+</section>
+
+<!-- 17 -->
+<section class="pg" data-ep="2" data-t="02 Worked examples">
+ <div class="cm"><div class="say d" data-mood="happy"><div>The camera (made-up round numbers): <m>ε = 300</m> V from a voltage booster, <m>R = 10</m> kΩ, <m>C = 200</m> µF.</div></div></div>
+ <div class="ex"><h4><span>Example 6</span>Find τ, the first current, and <m>V_C</m> at 2.0 s.</h4><div class="sol"><b>Solution</b>
+  <m>τ = RC = 10000 × 200 × 10^{−6}</m><br><m>= 2.0</m> s<span class="why">Ohms times farads.</span>
+  <m>i(0) = \frac{300}{10000} = 0.030</m> A = 30 mA<span class="why">Empty capacitor.</span>
+  <m>V_C = 300(1 − e^{−1}) = 190</m> V<span class="why">One time constant: 63%.</span>
+  <div class="ans">2.0 s, 30 mA, 190 V</div></div></div>
+ <div class="ex"><h4><span>Example 7</span>The “ready” light comes on at 95%. How long do you wait?</h4><div class="sol"><b>Solution</b>
+  <m>1 − e^{−t/2.0} = 0.95</m>, so <m>e^{−t/2.0} = 0.050</m><span class="why">Isolate the exponential.</span>
+  <m>t = −2.0 ln 0.050 = 6.0</m> s<span class="why">ln undoes e.</span>
+  <div class="ans">about 6 s. That is your wait.</div></div></div>
+ <div class="ex"><h4><span>Example 8</span>Press the button: it empties through the flash tube, modelled as 2.0 Ω. Find τ, the first current and the half-time.</h4><div class="sol"><b>Solution</b>
+  <m>τ = 2.0 × 200 × 10^{−6} = 4.0 × 10^{−4}</m> s = 0.40 ms<span class="why">Small R, fast.</span>
+  <m>i(0) = \frac{300}{2.0} = 150</m> A<span class="why">Ohm’s law at the first instant.</span>
+  <m>t_{1/2} = 0.40 × ln 2 = 0.28</m> ms
+  <div class="ans">0.40 ms, 150 A, 0.28 ms: a short, fierce pulse</div></div></div>
+</section>
+
+<!-- 18 -->
+<section class="pg" data-ep="2" data-t="02 Energy and two resistors">
+ <div class="ex"><h4><span>Example 9</span>Where does the energy go while the camera charges?</h4><div class="sol"><b>Solution</b>
+  battery: <m>∫_0^∞ εi dt = εq_{\t{final}} = Cε^2 = 18</m> J<span class="why">All the charge passes through ε.</span>
+  stored: <m>\frac{1}{2}Cε^2 = 9.0</m> J<span class="why">Capacitor energy (<a href="physu10.html#p16">U10, page 16</a>).</span>
+  heat: <m>∫_0^∞ i^2R dt = \frac{ε^2}{R} ∫_0^∞ e^{−2t/τ} dt</m><span class="why">i squared gives e to the −2t/τ.</span>
+  <m>= \frac{ε^2}{R} · \frac{τ}{2} = \frac{1}{2}Cε^2 = 9.0</m> J
+  <div class="ans">half stored, half heat, whatever R is</div></div></div>
+ <div class="cm"><div class="say j" data-mood="wow"><div>9 J in 6 s is gentle. 9 J in under a millisecond is a blinding flash!</div></div></div>
+ <div class="ex"><h4><span>Example 10</span>12 V, then 4.0 kΩ, then 8.0 kΩ and 300 µF side by side. Find the current from the battery at first and long after, and τ.</h4><div class="sol"><b>Solution</b>
+  <svg class="fig" viewBox="0 0 360 190" id="two"></svg>
+  at first <m>q = 0</m>, so the capacitor acts like a wire: <m>i_1 = \frac{12}{4000}</m> = 3.0 mA<br>
+  long after, no current enters C: <m>i_1 = \frac{12}{12000}</m> = 1.0 mA, <m>V_C</m> = 8.0 V<span class="why">R1 and R2 in series.</span>
+  junction: <m>i_1 = i_2 + \frac{dq}{dt}</m>, with <m>i_2 = \frac{q}{CR_2}</m><br>
+  loop: <m>ε = i_1R_1 + \frac{q}{C}</m><br>
+  <m>\frac{dq}{dt} = \frac{ε}{R_1} − \frac{q}{C}(\frac{1}{R_1} + \frac{1}{R_2})</m><span class="why">Same shape as before.</span>
+  <m>τ = C\frac{R_1R_2}{R_1 + R_2} = 300 × 10^{−6} × 2667 = 0.80</m> s
+  <div class="ans">3.0 mA, then 1.0 mA; τ = 0.80 s</div></div></div>
+</section>
+
+<!-- 19 -->
+<section class="pg" data-ep="2" data-t="02 Practice and mistakes">
+ <div class="prob"><div class="goalmini">You can solve RC circuits.</div><h4>Problem set 2</h4>
+  <div class="parts">
+   <div class="part">(1) <m>R = 2.0</m> MΩ, <m>C = 3.0</m> µF. Find τ. <button class="reveal" data-a="#τ = 2.0 × 10^6 × 3.0 × 10^{−6} = 6.0# s.">Answer</button></div>
+   <div class="part">(2) That circuit charges from 9.0 V. <m>V_C</m> after 6.0 s? <button class="reveal" data-a="#9.0(1 − e^{−1}) = 5.7# V.">Answer</button></div>
+   <div class="part">(3) Same circuit. When is <m>V_C = 6.0</m> V? <button class="reveal" data-a="#e^{−t/6} = \frac{1}{3}#, so #t = 6.0 ln 3 = 6.6# s.">Answer</button></div>
+   <div class="part">(4) 470 µF at 5.0 V empties through 10 kΩ. <m>V</m> after 10 s? <button class="reveal" data-a="#τ = 4.7# s; #V = 5.0e^{−10/4.7} = 0.60# V.">Answer</button></div>
+   <div class="part">(5) Same as (4). When is 10% of the charge left? <button class="reveal" data-a="#t = τ ln 10 = 4.7 × 2.30 = 11# s.">Answer</button></div>
+  </div></div>
+ <div class="cm"><span class="nar">Jun’s homework, the camera</span>
+  <div class="say j" data-mood="proud"><div>“63% in one τ, so in two τ it is 126% full.”</div></div>
+  <div class="say d shout" data-mood="laugh"><div><span class="sfx s">Overflow!</span> The second τ takes 63% of what is <b>left</b>: 63 + 0.63 × 37 = 86%.</div></div></div>
+ <div class="warn"><h4>Common mistake</h4>
+  <p class="no">Charging adds the same amount in every time constant.</p>
+  <p class="yes">The <b>gap</b> is multiplied by <m>e^{−1}</m> each time constant.</p></div>
+ <div class="further"><div class="tag">Think further</div><p class="physu11p">Does doubling <m>ε</m> change the time to reach 95%?</p>
+  <div class="part"><button class="reveal" data-a="No. #1 − e^{−t/τ} = 0.95# has no ε in it. Twice the voltage also means twice the current at every moment.">Show idea</button></div></div>
+</section>
+
+<!-- 20 -->
+<section class="pg explore" data-t="Explore: wipers and hearts">
+ <div class="strip"><div class="n">✦</div><div><small>Explore &amp; connect</small><h1>Wipers and hearts</h1></div></div>
+ <div class="cm"><span class="nar">A drizzly day on Highway 99 (story)</span>
+  <p class="physu11p">A simple wiper timer: a capacitor charges through a knob resistor. When it reaches <m>\frac{2}{3}</m> of the supply, the wipers sweep and the capacitor is emptied. (A teaching model; a real car may use a computer chip.)</p>
+  <svg class="fig" viewBox="0 0 360 170" id="wiper"></svg>
+  <div class="cap"><m>C = 100</m> µF and <m>R = 46</m> kΩ: one sweep every 5.1 s.</div>
+  <div class="say j" data-mood="think"><div>So the delay is the time to reach two thirds: <m>t = τ ln 3</m>.</div></div></div>
+ <div class="further"><div class="tag">Try it</div><p class="physu11p">What <m>R</m> gives a 2.0 s delay with 100 µF?</p>
+  <div class="part"><button class="reveal" data-a="#R = \frac{t}{C ln 3} = \frac{2.0}{1.0 × 10^{−4} × 1.10} = 1.8 × 10^4# Ω, about 18 kΩ.">Show idea</button></div></div>
+ <div class="box"><h4>A heart restarter</h4><div>A <b>defibrillator</b> charges a capacitor, then empties it through the chest. A simple model with round made-up numbers: 150 µF at 1600 V (as in <a href="physu10.html#p21">U10, page 21</a>), body 50 Ω. Real devices shape the pulse more carefully.</div></div>
+ <div class="further"><div class="tag">Try it</div><p class="physu11p">Find the stored energy and τ.</p>
+  <div class="part"><button class="reveal" data-a="#U = \frac{1}{2} × 150 × 10^{−6} × 1600^2 = 192# J; #τ = 50 × 150 × 10^{−6} = 7.5 × 10^{−3}# s, that is 7.5 ms.">Show idea</button></div></div>
+</section>
+
+<!-- 21 -->
+<section class="pg tool" data-t="Tech tool: the RC lab">
+ <div class="strip"><div class="n">⚙</div><div><small>Tech tool</small><h1>The RC lab</h1></div></div>
+ <div class="cm">
+  <div class="physu11sw"><button id="physu11ch" class="on">Charge</button><button id="physu11dis">Discharge</button></div>
+  <svg class="fig" viewBox="0 0 360 300" id="sim"></svg>
+  <label>Resistance R: <b id="physu11oR"></b><input type="range" id="physu11R" min="1" max="30" value="10"></label>
+  <label>Capacitance C: <b id="physu11oC"></b><input type="range" id="physu11C" min="100" max="1000" step="50" value="500"></label>
+  <label>Voltage ε: <b id="physu11oE"></b><input type="range" id="physu11E" min="1" max="12" value="9"></label>
+  <label>Time t: <b id="physu11ot"></b><input type="range" id="physu11t" min="0" max="30" step="0.5" value="5"></label>
+  <div class="read"><div>τ<b id="physu11rtau"></b></div><div>V<sub>C</sub><b id="physu11rv"></b></div><div>charge q<b id="physu11rq"></b></div><div>current i<b id="physu11ri"></b></div><div>energy in C<b id="physu11ru"></b></div><div>t ÷ τ<b id="physu11rn"></b></div></div></div>
+ <div class="think"><div class="tag">Try these</div>
+  <div class="q"><b>1</b><div>Set 10 kΩ, 500 µF, charge. Slide time to 5.0 s. What fraction of ε? <button class="reveal" data-a="t = τ = 5.0 s, so 63%: 5.7 V of 9 V.">Answer</button></div></div>
+  <div class="q"><b>2</b><div>Double R, then halve C. What happens to the curve? <button class="reveal" data-a="Nothing for V: τ = RC is unchanged. But every current is half as big.">Answer</button></div></div>
+  <div class="q"><b>3</b><div>Change ε only. Which readout stays fixed? <button class="reveal" data-a="τ, and also t ÷ τ. The time scale does not depend on ε.">Answer</button></div></div></div>
+ <div class="side"><b>Model</b><span>Ideal parts, no internal resistance. The current graph rescales to its starting value.</span></div>
+</section>
+
+<!-- 22 -->
+<section class="pg review" data-t="Review: summary">
+ <div class="strip"><div class="n">✔</div><div><small>Chapter review</small><h1>The whole chapter</h1></div></div>
+ <div class="board"><h4>Kirchhoff</h4>
+  <m>∑ I_{\t{in}} = ∑ I_{\t{out}}</m> (charge)<br>
+  <m>∑ ΔV = 0</m> round a loop (energy)</div>
+ <div class="sum"><h4>Signs on your walk</h4><p class="physu11p"><span class="hl">emf − to +: <m>+ε</m>; + to −: <m>−ε</m></span><br><span class="hl">resistor with I: <m>−IR</m>; against I: <m>+IR</m></span><br>A negative current flows the other way.</p></div>
+ <div class="sum"><h4>RC, with τ = RC</h4><p class="physu11p">charging <span class="hl"><m>q = Cε(1 − e^{−t/τ})</m></span><br>discharging <span class="hl"><m>q = Q_0e^{−t/τ}</m></span><br>current in both <span class="hl"><m>i = i_0 e^{−t/τ}</m></span></p></div>
+ <div class="sum"><h4>Ends of the story</h4><table class="tbl"><tr><th>moment</th><th>empty capacitor acts like</th></tr>
+  <tr><td>t = 0</td><td>a wire</td></tr><tr><td>very late</td><td>a break (no current)</td></tr></table></div>
+ <svg class="fig" viewBox="0 0 360 110" id="flow"></svg>
+</section>
+
+<!-- 23 -->
+<section class="pg review" data-t="Review: 1–7">
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>1 &nbsp;The junction rule comes from conservation of…</h4>
+  <div class="mc">
+   <button data-w="Energy gives the loop rule. At a junction 3 A in splits as 2 A + 1 A: we count coulombs, not joules. Rule: junctions count charge.">energy</button>
+   <button data-r="Charge: per second, the coulombs in equal the coulombs out.">charge</button>
+   <button data-w="Current is not used up and momentum plays no part: 3 A in gives 3 A out in total. Rule: charge cannot pile up at a junction.">momentum</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>2 &nbsp;One loop: 24 V source and resistances 3.0 Ω and 5.0 Ω, plus an 8.0 V battery pushing the other way. Current and power into the 8.0 V battery?</h4>
+  <div class="part"><button class="reveal" data-a="#24 − 3.0I − 5.0I − 8.0 = 0#, so #I = 2.0# A. Power into the battery’s emf: #8.0 × 2.0 = 16# W.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>3 &nbsp;τ for 5.0 kΩ and 400 µF?</h4>
+  <div class="mc">
+   <button data-r="#5000 × 400 × 10^{−6} = 2.0# s.">2.0 s</button>
+   <button data-w="You used 5.0 for 5.0 kΩ: #5.0 × 400 × 10^{−6} = 0.0020#. The k means 1000. Rule: change to Ω and F before multiplying.">2.0 ms</button>
+   <button data-w="You divided: #5000 ÷ (400 × 10^{−6}) = 1.25 × 10^7#. Check units: Ω/F is not seconds. Rule: τ = R × C.">1.25 × 10⁷ s</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>4 &nbsp;A battery of emf 1.50 V gives 2.0 A with terminal voltage 1.20 V. Find <m>r</m>.</h4>
+  <div class="part"><button class="reveal" data-a="#1.20 = 1.50 − 2.0r#, so #r = 0.15# Ω.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>5 &nbsp;At the instant an empty capacitor starts charging through R from ε, the current is…</h4>
+  <div class="mc">
+   <button data-w="Zero is the end of the story. At the start #V_C = 0#, so R has all of ε: with 9 V and 3 Ω that is 3 A. Rule: empty capacitor acts like a wire.">zero</button>
+   <button data-w="37% is the value one time constant later: #3 e^{−1} = 1.1# A in the 9 V, 3 Ω case. Rule: at t = 0, e to the 0 is 1.">0.37 ε/R</button>
+   <button data-r="#i(0) = \frac{ε}{R} e^0 = \frac{ε}{R}#.">ε/R</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>6 &nbsp;Left 8.0 V with 1.0 Ω, right 8.0 V with 1.0 Ω (both + up), middle 3.5 Ω. Current in the middle?</h4>
+  <div class="part"><button class="reveal" data-a="By symmetry #I_1 = I_2 = \frac{I_3}{2}#. #8.0 − 1.0 × \frac{I_3}{2} − 3.5I_3 = 0#, so #I_3 = 2.0# A.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>7 &nbsp;A capacitor empties with τ = 4.0 s. After 8.0 s what fraction of the charge is left?</h4>
+  <div class="mc">
+   <button data-w="You halved twice. Half-time is #0.69τ = 2.8# s, not τ. After 4 s the fraction is 0.37, not 0.50. Rule: use e to the −t/τ.">25%</button>
+   <button data-r="#e^{−2} = 0.135#, about 14%.">14%</button>
+   <button data-w="86% is what has left: #1 − e^{−2} = 0.86#. The question asks what stays. Rule: discharge leaves e to the −t/τ.">86%</button>
+  </div></div>
+</section>
+
+<!-- 24 -->
+<section class="pg review boss" data-t="Review: 8–14 boss battle">
+ <div class="strip"><div class="n">☠</div><div><small>Problems 8–14</small><h1>Boss battle!</h1></div></div>
+ <div class="hp">BOSS HP <i></i></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>8 &nbsp;Jump start before the key is turned (12.6 V, 0.020 Ω and 11.4 V, 0.10 Ω; starter off). Current between the batteries?</h4>
+  <div class="mc">
+   <button data-r="One loop: #\frac{12.6 − 11.4}{0.12} = 10# A, charging the weak one.">10 A</button>
+   <button data-w="You added the emfs: #24.0 ÷ 0.12 = 200# A. Plus joins plus, so they oppose round the loop. Rule: opposing emfs subtract.">200 A</button>
+   <button data-w="You used only one resistance: #1.2 ÷ 0.10 = 12# A. The current passes both inside resistances. Rule: add every resistance in the loop.">12 A</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>9 &nbsp;Left 12 V with 3.0 Ω, right 6.0 V with 6.0 Ω (both + up), middle 6.0 Ω. All currents?</h4>
+  <div class="part"><button class="reveal" data-a="Potential at a: #\frac{12 − V}{3} + \frac{6 − V}{6} = \frac{V}{6}#, so #V = 7.5# V. #I_1 = 1.5# A, #I_2 = −0.25# A, #I_3 = 1.25# A.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>10 &nbsp;Wheatstone bridge: two paths in parallel on 10 V. Path 1: 2.0 Ω then 4.0 Ω. Path 2: 3.0 Ω then 6.0 Ω. A meter joins the two middle points. It reads…</h4>
+  <div class="mc">
+   <button data-w="The first resistors differ, but the currents differ too: the drops are #10 × \frac{2}{6}# and #10 × \frac{3}{9}#, both 3.33 V. Rule: compare potentials, not resistances.">current from path 2 to path 1</button>
+   <button data-w="Both middle points are at #10 × \frac{2}{3} = 6.67# V, so there is nothing to push either way. Rule: no potential difference, no current.">current from path 1 to path 2</button>
+   <button data-r="Both middles are at 6.67 V: balanced, since #\frac{2}{4} = \frac{3}{6}#.">zero</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>11 &nbsp;A 50 µF capacitor at 100 V empties through 200 kΩ. When is half the <b>energy</b> left?</h4>
+  <div class="part"><button class="reveal" data-a="#τ = 10# s. Energy #∝ q^2 = e^{−2t/τ}#. Set it to #\frac{1}{2}#: #t = \frac{τ ln 2}{2} = 3.5# s.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>12 &nbsp;Charging from 10 V through 1.0 kΩ, how much heat is made in total for 100 µF?</h4>
+  <div class="mc">
+   <button data-w="#Cε^2 = 0.010# J is what the battery gives. Half of it is stored in C. Rule: heat = battery energy minus stored energy.">10 mJ</button>
+   <button data-r="#\frac{1}{2}Cε^2 = \frac{1}{2} × 10^{−4} × 100 = 5.0 × 10^{−3}# J.">5.0 mJ</button>
+   <button data-w="You took #\frac{ε^2}{R} = 0.10# W, the power only at t = 0, and it fades. Total heat is an integral, 0.005 J. Rule: watts are not joules.">100 mJ</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>13 &nbsp;Solve <m>2\frac{dq}{dt} + \frac{q}{3} = 4</m> (mC, s) with <m>q(0) = 0</m>. Give the final charge and τ.</h4>
+  <div class="part"><button class="reveal" data-a="#R = 2#, #\frac{1}{C} = \frac{1}{3}#, #ε = 4#: #τ = 6# s, #q = 12(1 − e^{−t/6})#. Final charge 12 mC.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Boss</span>14 &nbsp;12 V, then 6.0 kΩ, then 3.0 kΩ beside an empty 500 µF capacitor. Find <m>V_C(t)</m>.</h4>
+  <div class="part"><button class="reveal" data-a="Final #V_C = 12 × \frac{3}{9} = 4.0# V. #τ = C\frac{R_1R_2}{R_1 + R_2} = 500 × 10^{−6} × 2000 = 1.0# s. #V_C = 4.0(1 − e^{−t})# volts.">Show solution</button></div></div>
+ <div class="cm clear"><span class="sfx">Chapter clear!</span>
+  <div class="say j" data-mood="cheer"><div>Two rules for any circuit, and one exponential for any capacitor.</div></div></div>
+</section>
+
+<!-- 25 -->
+<section class="pg" data-t="Milestone check">
+ <h2 class="sec">Milestone check</h2>
+ <div class="cm"><svg class="fig" viewBox="0 0 360 130" id="mile"></svg>
+  <div class="say d" data-mood="point"><div>Milestone 4 is first-year electricity and magnetism. One goal: solve circuits with Kirchhoff’s rules. Can you do these without looking back?</div></div></div>
+ <div class="prob"><h4>I can set up and solve two loops.</h4>
+  <div class="part">Left 9.0 V with 1.0 Ω, right 6.0 V with 2.0 Ω (both + up), middle 2.0 Ω. Find <m>I_3</m>. <button class="reveal" data-a="#\frac{9 − V}{1} + \frac{6 − V}{2} = \frac{V}{2}#, so #V = 6.0# V and #I_3 = 3.0# A.">Check</button></div>
+  <a class="physu11go" href="#p7">Not yet? Page 7 ›</a></div>
+ <div class="prob"><h4>I can derive the charging law.</h4>
+  <div class="part">From <m>R\frac{dq}{dt} + \frac{q}{C} = ε</m>, get <m>q(t)</m> on paper. <button class="reveal" data-a="Separate, integrate to a ln, use #q(0) = 0#: #q = Cε(1 − e^{−t/RC})#.">Check</button></div>
+  <a class="physu11go" href="#p14">Not yet? Page 14 ›</a></div>
+ <div class="prob"><h4>I can find a time.</h4>
+  <div class="part">τ = 3.0 s. When has a charging capacitor reached 80%? <button class="reveal" data-a="#e^{−t/3} = 0.20#, so #t = 3.0 ln 5 = 4.8# s.">Check</button></div>
+  <a class="physu11go" href="#p17">Not yet? Page 17 ›</a></div>
+ <div class="cm"><div class="say j" data-mood="happy"><div>Next: currents make magnetic fields.</div></div>
+  <div class="say d" data-mood="happy"><div>Yes. And your loop rule will meet a surprise when those fields change.</div></div></div>
+ <a class="physu11go" href="physu10.html">Look back: U10 Potential and capacitance ›</a>
+</section>
+</div>
+
+<nav id="bar"><button id="prev">‹</button><button id="cbtn">Contents</button><span id="pno"></span><button class="nx" id="next">Next ›</button></nav>
+<div id="toc"><div><h3>Contents</h3><div id="tocl"></div></div></div>
+<script src="book.js"></script>
+<script src="toon.js"></script>
+<script>
+toonFeedback.right=['j','happy'];
+const physu11_K='#1d2433',physu11_B='#2f7de1',physu11_R='#d23c4a',physu11_G='#0e7c75',physu11_D='#5b6576',physu11_bg='#f4f6f9';
+const physu11_r=(x,y,w,h,f,o='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}" ${o}/>`;
+const physu11_t=(x,y,t,c=physu11_K,a='middle',s=12)=>label(x,y,t,{c,a,s});
+const physu11_dot=(x,y,c=physu11_K,r=4)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" stroke="${physu11_K}" stroke-width="1.5"/>`;
+const physu11_w=d=>stroke(d,physu11_K,2.2);
+/* circuit parts centred at (x, y); v = lies in a vertical wire; each one first hides the wire behind it */
+const physu11_res=(x,y,v)=>{const z=[[-22,0],[-18,-8],[-11,8],[-4,-8],[3,8],[10,-8],[17,8],[22,0]].map(([a,b],i)=>(i?'L':'M')+(v?`${x+b} ${y+a}`:`${x+a} ${y+b}`)).join('');
+ return (v?physu11_r(x-9,y-22,18,44,physu11_bg):physu11_r(x-22,y-9,44,18,physu11_bg))+stroke(z,physu11_K,2.2)};
+/* battery: s = +1 if the plus plate is up (vertical) or right (horizontal), -1 if the other way */
+const physu11_bat=(x,y,v,s=1)=>v?physu11_r(x-14,y-5,28,10,physu11_bg)+stroke(`M${x-14} ${y-5*s}h28`,physu11_K,2)+stroke(`M${x-7} ${y+5*s}h14`,physu11_K,5)
+ :physu11_r(x-5,y-14,10,28,physu11_bg)+stroke(`M${x+5*s} ${y-14}v28`,physu11_K,2)+stroke(`M${x-5*s} ${y-7}v14`,physu11_K,5);
+const physu11_cap=(x,y,v)=>v?physu11_r(x-14,y-5,28,10,physu11_bg)+stroke(`M${x-14} ${y-5}h28M${x-14} ${y+5}h28`,physu11_K,3)
+ :physu11_r(x-5,y-14,10,28,physu11_bg)+stroke(`M${x-5} ${y-14}v28M${x+5} ${y-14}v28`,physu11_K,3);
+/* two batteries at the sides, one resistor in the middle; currents point up the sides and down the middle */
+function physu11_two(id,{e1,r1,e2,r2,R,mid=''}){
+ S(id,bg(215,physu11_bg)+physu11_w('M70 36H290V188H70Z M180 36V188')
+ +physu11_res(70,86,1)+physu11_bat(70,146,1)+physu11_res(290,86,1)+physu11_bat(290,146,1)+physu11_res(180,112,1)
+ +physu11_dot(180,36)+physu11_dot(180,188)+physu11_t(180,24,'a')+physu11_t(180,206,'b')
+ +physu11_t(84,90,r1,physu11_K,'start')+physu11_t(90,150,e1,physu11_K,'start')+physu11_t(276,90,r2,physu11_K,'end')+physu11_t(270,150,e2,physu11_K,'end')
+ +physu11_t(193,108,R,physu11_K,'start')+(mid?physu11_t(193,124,mid,physu11_D,'start',11):'')
+ +physu11_t(54,142,'+',physu11_R,'middle',15)+physu11_t(306,142,'+',physu11_R,'middle',15)
+ +arrow(94,36,140,36,physu11_R,3)+physu11_t(117,27,'I₁',physu11_R)+arrow(266,36,220,36,physu11_R,3)+physu11_t(243,27,'I₂',physu11_R)
+ +arrow(180,142,180,178,physu11_R,3)+physu11_t(192,164,'I₃',physu11_R,'start'))}
+physu11_two('think1',{e1:'12.6 V',r1:'0.020 Ω',e2:'11.4 V',r2:'0.10 Ω',R:'0.15 Ω',mid:'starter'});
+physu11_two('ex3',{e1:'12.6 V',r1:'0.020 Ω',e2:'11.4 V',r2:'0.10 Ω',R:'0.15 Ω',mid:'starter'});
+physu11_two('ex4',{e1:'6.0 V',r1:'2.0 Ω',e2:'12 V',r2:'2.0 Ω',R:'4.0 Ω'});
+physu11_two('tog',{e1:'10 V',r1:'2.0 Ω',e2:'8.0 V',r2:'4.0 Ω',R:'4.0 Ω'});
+
+/* cover */
+S('cover',`${physu11_r(0,0,360,190,'#fff6d8','rx="12"')}<text x="180" y="30" text-anchor="middle" font-family="Bangers,Impact,sans-serif" font-size="25" fill="${physu11_K}">IN = OUT · ROUND = ZERO!</text>
+${physu11_w('M96 62H264V158H96Z')}<g>${physu11_bat(96,110,1).replaceAll(physu11_bg,'#fff6d8')}${physu11_res(180,62,0).replaceAll(physu11_bg,'#fff6d8')}${physu11_cap(264,110,1).replaceAll(physu11_bg,'#fff6d8')}</g>
+${arrow(122,158,162,158,physu11_R,3)}${physu11_t(142,176,'i(t)',physu11_R)}${toonAt('j','wow',4,86,1.05)}${toonAt('d','point',274,82,1.05)}`);
+
+/* jump start scene */
+{const car=(x,c,n)=>`<g transform="translate(${x} 0)">${physu11_r(8,82,128,38,c,`rx="10" stroke="${physu11_K}" stroke-width="2"`)}<path d="M34 82L52 56H96L116 82Z" fill="#bfe0ff" stroke="${physu11_K}" stroke-width="2"/>${[38,108].map(a=>`<circle cx="${a}" cy="122" r="13" fill="${physu11_K}"/><circle cx="${a}" cy="122" r="5" fill="#cfd6e2"/>`).join('')}${physu11_t(72,106,n)}</g>`;
+S('jump',`${physu11_r(0,0,360,160,'#e3eefb','rx="10"')}<path d="M0 70L60 24L110 70L190 16L280 72L320 40L360 66V135H0Z" fill="#fff"/>${physu11_r(0,134,360,26,'#f7fbff')}
+${car(16,'#ff8a70','aunt: weak')}${car(200,'#8fd6c4','neighbour')}${stroke('M132 82C160 20 204 20 232 82',physu11_R,3)}${stroke('M142 90C168 48 196 48 222 90',physu11_K,3)}
+${physu11_t(180,28,'jumper cables')}${physu11_t(180,154,'−12 °C',physu11_B)}`)}
+
+/* sign cases */
+{const row=(y,kind,walk,cur,txt,col)=>{let s=physu11_w(`M20 ${y}H150`)+(kind==='r'?physu11_res(85,y,0):physu11_bat(85,y,0,walk));
+  if(cur)s+=cur>0?arrow(122,y,142,y,physu11_R,3)+physu11_t(132,y-9,'I',physu11_R):arrow(48,y,28,y,physu11_R,3)+physu11_t(38,y-9,'I',physu11_R);
+  if(kind==='b')s+=physu11_t(walk>0?102:68,y-12,'+',physu11_R,'middle',14)+physu11_t(walk>0?68:102,y-12,'−',physu11_B,'middle',14);
+  return s+arrow(60,y+20,110,y+20,physu11_G,2.5)+physu11_t(130,y+24,'walk',physu11_G,'start',11)+physu11_t(190,y+5,txt,col,'start',14)};
+S('signs',bg(240,physu11_bg)+row(30,'r',1,1,'ΔV = −IR (downhill)',physu11_R)+row(88,'r',1,-1,'ΔV = +IR (uphill)',physu11_G)+row(146,'b',1,0,'ΔV = +ε',physu11_G)+row(204,'b',-1,0,'ΔV = −ε',physu11_R))}
+
+/* potential round the loop of Example 1 */
+{const X=i=>38+i*58,Y=v=>165-v*10,V=[0,12,11.5,6.5,.5,0];
+let d=`M${X(0)} ${Y(0)}`;V.slice(1).forEach((v,i)=>d+=`L${X(i+1)} ${Y(v)}`);
+S('hill',bg(215,physu11_bg)+stroke(`M28 ${Y(0)}H345`,'#9aa3b2',1.5)+stroke(d,physu11_B,3)+V.map((v,i)=>physu11_dot(X(i),Y(v),'#ffc93c',5)+physu11_t(X(i)+(i===1?-8:i===5?0:9),Y(v)-9,v+' V',physu11_K,i===1?'end':i===5?'middle':'start')).join('')
++['+12 V source','r 0.50 Ω','R 5.0 Ω','6 V battery','r 0.50 Ω'].map((n,i)=>physu11_t(X(i)+29,i%2?202:186,n,physu11_D,'middle',11)).join(''))}
+
+/* Example 1 circuit */
+S('one',bg(180,physu11_bg)+physu11_w('M70 36H290V144H70Z')+physu11_bat(70,100,1)+physu11_res(70,58,1)+physu11_res(180,36,0)+physu11_bat(290,100,1)+physu11_res(290,58,1)
++physu11_t(88,104,'12 V',physu11_K,'start')+physu11_t(88,62,'0.50 Ω',physu11_K,'start')+physu11_t(180,20,'5.0 Ω')+physu11_t(272,104,'6.0 V',physu11_K,'end')+physu11_t(272,62,'0.50 Ω',physu11_K,'end')
++physu11_t(54,96,'+',physu11_R,'middle',15)+physu11_t(306,96,'+',physu11_R,'middle',15)+arrow(155,144,205,144,physu11_R,3)+physu11_t(180,164,'walk and I: clockwise',physu11_R)+arrow(105,36,140,36,physu11_R,3)+physu11_t(122,27,'I',physu11_R));
+
+/* a titled graph on the engine's plot(): range is extended so tick labels and the title have room */
+function physu11_graph(id,fn,[x0,x1,y0,y1],xs,ys,title,over=()=>''){
+ const H=+document.getElementById(id).viewBox.baseVal.height,dx=(x1-x0)*.09,dy=(y1-y0)*.17,p=plot(id,fn,x0-dx,x1+dx*.3,y0-dy,y1+dy);
+ let d='';for(let k=0;k<=240;k++){const x=x0+(x1-x0)*k/240;d+=(k?'L':'M')+p.X(x).toFixed(1)+' '+p.Y(fn(x)).toFixed(1)}
+ S(id,p.svg.replace(/<path d="[^"]*" fill="none" stroke="#2f7de1"[^>]*\/>/,`<path d="${d}" fill="none" stroke="#2f7de1" stroke-width="3"/>`)
+  +plotTicks(p,H,xs.map(v=>Array.isArray(v)?v:[v,v]),ys.map(v=>Array.isArray(v)?v:[v,v]))+over(p)+physu11_t(354,16,title,physu11_B,'end'))}
+physu11_graph('pmax',R=>144*R/(R+2)**2,[0,10,0,20],[2,4,6,8,10],[6,12,18],'P (W) against R (Ω)',p=>plotDot(p,2,18)+physu11_t(p.X(2)+8,p.Y(18)-7,'R = r, 18 W',physu11_R,'start'));
+physu11_graph('curves',t=>1-Math.exp(-t),[0,5,0,1],[[1,'τ'],[2,'2τ'],[3,'3τ'],[4,'4τ'],[5,'5τ']],[[.37,'37%'],[.63,'63%'],[1,'100%']],'fraction of full',p=>{
+ let d='';for(let k=0;k<=100;k++){const t=k/20;d+=(k?'L':'M')+p.X(t)+' '+p.Y(Math.exp(-t))}
+ return stroke(d,physu11_R,3)+stroke(`M${p.X(1)} ${p.Y(0)}V${p.Y(.632)}`,physu11_D,1.5,'stroke-dasharray="4 4"')+plotDot(p,1,.632,physu11_B)+plotDot(p,1,.368)
+ +physu11_t(p.X(3.4),p.Y(.82),'charging',physu11_B)+physu11_t(p.X(3.4),p.Y(.16),'emptying',physu11_R)});
+physu11_graph('lnv',t=>Math.log(6)-t/10,[0,20,-.21,1.79],[5,10,15,20],[0,.5,1,1.5],'ln V against t (s)',p=>[0,5,10,15,20].map(t=>plotDot(p,t,Math.log(6)-t/10)).join('')+physu11_t(p.X(11),p.Y(1.2),'slope −0.10 per s',physu11_R,'start'));
+
+/* camera scene */
+S('camera',`${physu11_r(0,0,360,160,'#1d2433','rx="10"')}${[30,90,330,285,150].map((x,i)=>`<circle cx="${x}" cy="${[20,44,24,58,16][i]}" r="2" fill="#fff"/>`).join('')}
+${stroke('M0 122C50 122 60 62 90 62S130 108 180 108S240 62 270 62S310 122 360 122','#8fd6c4',2.5)}${stroke('M90 62V138M270 62V138',"#8fd6c4",5)}${stroke('M0 128H360','#8fd6c4',3)}
+${physu11_r(132,70,96,62,'#cfd6e2',`rx="8" stroke="#fff" stroke-width="2"`)}<circle cx="180" cy="102" r="22" fill="#1d2433" stroke="#fff" stroke-width="3"/><circle cx="180" cy="102" r="10" fill="#2f7de1"/>${physu11_r(142,60,28,14,'#fff6a8',`rx="3"`)}
+${stroke('M156 54V38M140 58L128 46M172 56L186 44M138 68H120','#ffc93c',4)}<circle cx="214" cy="80" r="4" fill="#ef5f6b"/>${physu11_t(180,152,'“ready” light: still red…','#fff')}`);
+
+/* switchable RC circuit */
+S('rccirc',bg(180,physu11_bg)+physu11_w('M50 40V150H300V40M50 40H120M300 40H168M160 76V150')+physu11_bat(50,100,1)+physu11_res(230,40,0)+physu11_cap(300,100,1)
++stroke('M168 40L126 40',physu11_R,3)+physu11_dot(168,40,'#fff')+physu11_dot(120,40,'#fff')+physu11_dot(160,76,'#fff')
++physu11_t(117,28,'A')+physu11_t(146,80,'B')+physu11_t(146,30,'S',physu11_R)+physu11_t(230,22,'R')+physu11_t(322,104,'C',physu11_K,'start')+physu11_t(68,104,'ε',physu11_K,'start',15)+physu11_t(34,96,'+',physu11_R,'middle',15));
+
+/* rate = gap / tau, camera numbers: Ce = 60 mC, tau = 2 s */
+{const q=t=>60*(1-Math.exp(-t/2));physu11_graph('rates',q,[0,8,0,60],[2,4,6,8],[20,40,60],'q (mC) against t (s)',p=>stroke(`M${p.X(0)} ${p.Y(60)}H${p.X(8)}`,physu11_D,1.5,'stroke-dasharray="5 4"')
+ +[0,2,4].map(t=>{const m=30*Math.exp(-t/2);return arrow(p.X(t),p.Y(q(t)),p.X(t+1),p.Y(q(t)+m),physu11_R,3)+plotDot(p,t,q(t))}).join('')
+ +physu11_t(p.X(1.1),p.Y(12),'30 mA',physu11_R,'start')+physu11_t(p.X(2.9),p.Y(32),'11 mA',physu11_R,'start')+physu11_t(p.X(4.6),p.Y(44),'4.1 mA',physu11_R,'start'))}
+
+/* Example 10 circuit */
+S('two',bg(190,physu11_bg)+physu11_w('M60 40H290V160H60Z M190 40V160')+physu11_bat(60,100,1)+physu11_res(125,40,0)+physu11_res(190,100,1)+physu11_cap(290,100,1)+physu11_dot(190,40)+physu11_dot(190,160)
++physu11_t(78,104,'12 V',physu11_K,'start')+physu11_t(44,96,'+',physu11_R,'middle',15)+physu11_t(125,24,'4.0 kΩ')+physu11_t(204,104,'8.0 kΩ',physu11_K,'start')+physu11_t(310,104,'C',physu11_K,'start')+physu11_t(290,180,'300 µF')
++arrow(75,40,97,40,physu11_R,3)+physu11_t(84,30,'i₁',physu11_R)+arrow(190,128,190,154,physu11_R,3)+physu11_t(202,146,'i₂',physu11_R,'start')+arrow(222,40,262,40,physu11_R,3)+physu11_t(242,30,'dq/dt',physu11_R));
+
+/* wiper timer: tau = 4.6 s, resets at 2/3 */
+{const T=4.6*Math.log(3),f=t=>1-Math.exp(-(t%T)/4.6);
+physu11_graph('wiper',f,[0,3*T-.01,0,1],[[T,'5.1 s'],[2*T,'10.1 s'],[3*T-.01,'15.2 s']],[[2/3,'2/3'],[1,'1']],'capacitor voltage ÷ supply',p=>stroke(`M${p.X(0)} ${p.Y(2/3)}H${p.X(3*T)}`,physu11_R,1.5,'stroke-dasharray="5 4"')+[1,2,3].map(k=>physu11_t(p.X(k*T)-6,p.Y(.8),'sweep!',physu11_R,'end',11)).join(''))}
+
+/* summary flow */
+{const box=(x,a,b,c)=>physu11_r(x,24,104,62,c,`rx="10" stroke="${physu11_K}" stroke-width="2"`)+physu11_t(x+52,50,a,physu11_K,'middle',13)+physu11_t(x+52,70,b,physu11_D,'middle',11);
+S('flow',bg(110,physu11_bg)+box(8,'two rules','charge + energy','#e8f1fd')+box(128,'ODE in q','loop rule + dq/dt','#fff6d8')+box(248,'exponential','τ = RC','#e3f6f1')+arrow(113,55,126,55)+arrow(233,55,246,55))}
+
+/* milestone path */
+S('mile',bg(130,'#eef7f2')+stroke('M30 100C100 100 90 45 180 62S270 35 330 40',physu11_K,3,'stroke-dasharray="7 6"')
++physu11_dot(30,100,'#27b3a7',9)+physu11_dot(180,62,'#ffc93c',9)+physu11_dot(330,40,'#fff',9)+physu11_t(12,124,'U10: capacitors',physu11_K,'start')+physu11_t(180,88,'U11: circuits')+physu11_t(350,68,'Milestone 4',physu11_K,'end')
++stroke('M330 40V12',physu11_K,2)+`<path d="M330 12h22l-6 7 6 7h-22z" fill="${physu11_R}"/>`+toonAt('j','happy',158,8,.55));
+
+/* RC lab: time axis fixed at 0..30 s so that tau changes the shape */
+{const $=i=>document.getElementById('physu11'+i);let ch=true;
+const draw=()=>{const R=+$('R').value*1000,C=+$('C').value*1e-6,E=+$('E').value,t=+$('t').value,tau=R*C,ex=s=>Math.exp(-s/tau);
+ const V=s=>ch?E*(1-ex(s)):E*ex(s),I=s=>E/R*ex(s),X=s=>44+s*10,Yv=v=>140-v*9.5,Yi=i=>268-i/(E/R)*80;
+ const curve=(f,Y,c)=>{let d='';for(let k=0;k<=300;k++){const s=k/10;d+=(k?'L':'M')+X(s)+' '+Y(f(s)).toFixed(1)}return stroke(d,c,3)};
+ let g=bg(300,physu11_bg)+stroke('M44 20V140H346M44 178V268H346','#9aa3b2',1.5);
+ [0,4,8,12].forEach(v=>g+=physu11_t(38,Yv(v)+4,v,physu11_D,'end',11)+stroke(`M40 ${Yv(v)}h4`,physu11_D,1.5));
+ [0,10,20,30].forEach(s=>g+=physu11_t(X(s),156,s+' s',physu11_D,'middle',11)+physu11_t(X(s),284,s+' s',physu11_D,'middle',11));
+ const i0=(E/R*1000).toFixed(2);
+ g+=stroke(`M44 ${Yv(E)}H346`,physu11_D,1.5,'stroke-dasharray="5 4"')+curve(V,Yv,physu11_B)+curve(I,Yi,physu11_R)
+ +physu11_t(50,14,'capacitor voltage (V)',physu11_B,'start')+physu11_t(50,174,'current: full height = '+i0+' mA',physu11_R,'start')
+ +(tau<=30?stroke(`M${X(tau)} 30V140M${X(tau)} 186V268`,physu11_G,1.5,'stroke-dasharray="3 4"')+physu11_t(X(tau)+4,134,'τ',physu11_G,'start',13):'')
+ +stroke(`M${X(t)} 22V140M${X(t)} 180V268`,physu11_K,1.2)+physu11_dot(X(t),Yv(V(t)),'#ffc93c',6)+physu11_dot(X(t),Yi(I(t)),'#ffc93c',6);
+ S('sim',g);
+ $('oR').textContent=$('R').value+' kΩ';$('oC').textContent=$('C').value+' µF';$('oE').textContent=E+' V';$('ot').textContent=t.toFixed(1)+' s';
+ $('rtau').textContent=tau.toFixed(2)+' s';$('rv').textContent=V(t).toFixed(2)+' V';$('rq').textContent=(C*V(t)*1000).toFixed(2)+' mC';
+ $('ri').textContent=(I(t)*1000).toFixed(2)+' mA';$('ru').textContent=(C*V(t)**2/2*1000).toFixed(2)+' mJ';$('rn').textContent=(t/tau).toFixed(2)};
+['R','C','E','t'].forEach(i=>$(i).oninput=draw);
+['ch','dis'].forEach(k=>$(k).onclick=()=>{ch=k==='ch';$('ch').classList.toggle('on',ch);$('dis').classList.toggle('on',!ch);draw()});draw()}
+</script>
+</body>
+</html>

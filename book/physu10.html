@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Physics U10: Potential and capacitance</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=STIX+Two+Text:ital,wght@0,500;1,500&family=Bangers&display=swap">
+<link rel="stylesheet" href="book.css">
+<style>
+/* this chapter only (shared look: book.css) */
+.say>div{min-width:0}
+.board a{color:#ffe48a}
+.cover h1{font-size:34px}
+.cover .six{font-size:56px}
+.cover .ep{font-size:12px}
+.ex h4 .m,.ex h4 .m span{color:inherit;font-weight:inherit;margin:0}
+.parts .part>span{flex:1 1 100%}
+.physu10p{font-size:15px}
+.physu10go{display:block;margin-top:6px;font-size:13px;font-weight:700;color:var(--teal2)}
+.mapc em{margin-left:auto;color:var(--dim);font-style:normal;white-space:nowrap}
+</style>
+</head>
+<body>
+<div id="book">
+
+<!-- 1 -->
+<section class="pg" data-t="Cover">
+ <div class="cm cover"><span class="six">U10</span><span class="ep">PHYSICS · UNIVERSITY YEAR 2</span><h1>Potential and capacitance</h1>
+  <p style="color:#1d2433;font-weight:700">How a camera flash stores energy</p>
+  <svg class="fig" viewBox="0 0 360 190" id="physu10_cover"></svg></div>
+ <div class="quote">A small battery cannot light a camera flash by itself. Yet after a few seconds of waiting: FLASH. Where was the energy hiding?<small>You will answer this on <a href="#p16">page 16</a>.</small></div>
+ <div class="cast"><div><svg viewBox="0 0 80 80" data-who="j" data-mood="happy"></svg><span><b>Jun</b><br>Second year. Blinks in every photo.</span></div>
+  <div><svg viewBox="0 0 80 80" data-who="d" data-mood="point"></svg><span><b>Professor Delta</b><br>A cat shaped like Δ. Today ΔV is the star.</span></div></div>
+ <div class="mapc">
+  <div><b>?</b>Get ready<em>p. 2</em></div>
+  <div><b>01</b>Potential from a field<em>p. 3</em></div>
+  <div><b>02</b>Capacitors<em>p. 9</em></div>
+  <div><b>03</b>Energy in a capacitor<em>p. 15</em></div>
+  <div><b style="color:var(--teal)">✎</b>Together<em>p. 20</em></div>
+  <div><b style="color:var(--coral)">✦</b>Explore: heart and nerve<em>p. 21</em></div>
+  <div><b style="color:var(--blue)">⚙</b>Tech tool: build a capacitor<em>p. 22</em></div>
+  <div><b style="color:var(--violet)">✔</b>Review and boss battle<em>p. 23</em></div>
+  <div><b style="color:var(--violet)">⚑</b>Milestone check<em>p. 26</em></div></div>
+ <div class="hint">Swipe left or tap Next to turn the page →</div>
+</section>
+
+<!-- 2 -->
+<section class="pg" data-t="Get ready">
+ <div class="cm"><span class="nar">Warm-up</span>
+  <div class="say d" data-mood="happy"><div>This chapter stands on <a href="phys10.html">Physics 12, potential</a> and <a href="physu9.html">Gauss's law</a>. Six checks. Think, then tap.</div></div></div>
+ <div class="ready"><div class="from">Physics 12 · Chapter 10</div><h4>1 &nbsp;Potential 0.10 m from a +2.0 nC point charge? (Zero far away.)</h4>
+  <div class="part"><button class="reveal" data-a="#V = \frac{kQ}{r} = \frac{8.99 × 10^9 × 2.0 × 10^{−9}}{0.10} = 180# V.">Show answer</button></div><a class="physu10go" href="phys10.html">Rusty? Physics 12, potential ›</a></div>
+ <div class="ready"><div class="from">Physics 12 · Chapter 10</div><h4>2 &nbsp;Plates 4.0 mm apart have 12 V across them. Field between?</h4>
+  <div class="part"><button class="reveal" data-a="#E = \frac{ΔV}{d} = \frac{12}{0.0040} = 3000# V/m.">Show answer</button></div></div>
+ <div class="ready"><div class="from">University · Gauss's law</div><h4>3 &nbsp;Two large sheets carry <m>+σ</m> and <m>−σ</m> (charge per m²). Field between?</h4>
+  <div class="part"><button class="reveal" data-a="#E = \frac{σ}{ε_0}#. Outside the pair it is zero.">Show answer</button></div><a class="physu10go" href="physu9.html#p16">Rusty? Gauss, page 16 ›</a></div>
+ <div class="ready"><div class="from">University · Gauss's law</div><h4>4 &nbsp;Field inside the metal of a conductor, once charges stop moving?</h4>
+  <div class="part"><button class="reveal" data-a="Zero. If it were not, the free charges would still be moving.">Show answer</button></div><a class="physu10go" href="physu9.html#p18">Rusty? Gauss, page 18 ›</a></div>
+ <div class="ready"><div class="from">Maths · Integrals</div><h4>5 &nbsp;Find <m>∫_a^b \frac{1}{r^2} dr</m>.</h4>
+  <div class="part"><button class="reveal" data-a="#\frac{1}{a} − \frac{1}{b}#.">Show answer</button></div><a class="physu10go" href="w10.html">Rusty? Maths chapter 10 ›</a></div>
+ <div class="ready"><div class="from">Maths · Integrals</div><h4>6 &nbsp;Find <m>∫_a^b \frac{1}{r} dr</m>.</h4>
+  <div class="part"><button class="reveal" data-a="#ln b − ln a = ln \frac{b}{a}#.">Show answer</button></div></div>
+</section>
+
+<!-- 3 -->
+<section class="pg" data-ep="1" data-t="01 Two trails, one height">
+ <div class="strip"><div class="n">01</div><div><small>Episode 1 <span class="stars" data-ep="1"></span></small><h1>Potential from a field</h1></div></div>
+ <div class="goal"><b>Learning<br>goal</b><div>Get the potential by integrating the field, and get the field back by differentiating the potential.</div></div>
+ <p class="lead">In Physics 12 the field was uniform, or the formula was given. Now <b>any</b> field will do.</p>
+ <div class="cm"><span class="nar">A hike on the North Shore (a story)</span>
+  <svg class="fig" viewBox="0 0 360 170" id="physu10_trail"></svg>
+  <div class="say j" data-mood="sad"><div>I took the zigzag trail. You took the steep one. Who gained more height?</div></div>
+  <div class="say d" data-mood="happy"><div>Neither. Same start, same end. Electric potential works like height: only the two ends count.</div></div></div>
+ <div class="think"><div class="tag">Think first</div>
+  <div class="q"><b>1</b><div>You step <b>sideways</b> to the field. Does the field do any work on your charge? <button class="reveal" data-a="No. Work is force times distance ALONG the force. A sideways step has none.">Answer</button></div></div>
+  <div class="q"><b>2</b><div>You walk with the field. Does the potential go up or down? <button class="reveal" data-a="Down. The field points from high potential to low, like a ball rolling downhill.">Answer</button></div></div></div>
+</section>
+
+<!-- 4 -->
+<section class="pg" data-ep="1" data-t="01 The line integral">
+ <div class="board"><h4>Potential difference</h4>
+  <span class="m eq">V_b − V_a = −∫_a^b E·dl</span>
+  <small><br><m>V</m>: potential, volts (1 V = 1 J/C). <m>E</m>: field, N/C (the same as V/m). <m>dl</m>: a tiny step along your path, drawn as an arrow. <m>E·dl = E dl cos θ</m>. This adding-up along a path is called a <b>line integral</b> (<a href="u11.html#p11">maths chapter U11</a>).</small></div>
+ <h2 class="sec">Why it is true</h2>
+ <div class="proof"><h4>Proof</h4><ol>
+  <li>On one tiny step the field does work <m>dW = qE·dl</m> on a charge <m>q</m>.</li>
+  <li>Stored energy drops by that work: <m>dU = −qE·dl</m> (<m>U</m> is potential energy).</li>
+  <li>Potential is energy per coulomb: <m>dV = \frac{dU}{q} = −E·dl</m>.</li>
+  <li>Add all the steps from <m>a</m> to <m>b</m>.</li></ol><div class="qed">∎</div></div>
+ <svg class="fig" viewBox="0 0 360 200" id="physu10_path"></svg>
+ <div class="cap">Around a point charge, only the outward part of each step counts. Arc steps add zero.</div>
+ <p class="physu10p">So both paths from <m>a</m> to <m>b</m> give the same answer. Fields add, so this holds for <b>any charges at rest</b>. A round trip gives <m>∮E·dl = 0</m>. (Changing magnets break this rule. That is a later chapter.)</p>
+</section>
+
+<!-- 5 -->
+<section class="pg" data-ep="1" data-t="01 Field from potential">
+ <h2 class="sec">A point charge, proved</h2>
+ <p class="physu10p">Choose <m>V = 0</m> very far away. Walk in from there to distance <m>r</m>:</p>
+ <div class="al"><span><m>V(r)</m></span><span><m>= −∫_∞^r \frac{kQ}{s^2} ds</m></span><span></span><span><m>= \frac{kQ}{r}</m></span></div>
+ <p class="physu10p">That is the Physics 12 formula, now derived. (<m>k = 8.99 × 10^9</m> N·m²/C².)</p>
+ <div class="board"><h4>Going backwards</h4>
+  <span class="m eq">E_x = −\frac{dV}{dx}</span>
+  <small><br>In three directions: <m>E = −∇V = −(∂V/∂x, ∂V/∂y, ∂V/∂z)</m>. The symbol <m>∇V</m> is the <b>gradient</b>: it points where <m>V</m> climbs fastest (<a href="u9.html">maths chapter 9</a>). The minus sign says the field points downhill.</small></div>
+ <svg class="fig" viewBox="0 0 360 200" id="physu10_equi"></svg>
+ <div class="cap">Equipotentials (dashed, equal <m>V</m>) always cross field lines at 90°.</div>
+ <div class="side tip"><b>Why 90°</b><span>Along an equipotential <m>dV = 0</m>, so <m>E·dl = 0</m>: the field has no part along that line.</span></div>
+</section>
+
+<!-- 6 -->
+<section class="pg" data-ep="1" data-t="01 Adding potentials">
+ <h2 class="sec">Many charges: just add numbers</h2>
+ <p class="physu10p">Potential has no direction. So add, or integrate, <m>V = ∫\frac{k dq}{r}</m> (<m>dq</m> is a tiny bit of charge).</p>
+ <svg class="fig" viewBox="0 0 360 160" id="physu10_ring"></svg>
+ <div class="cap">Every bit of the ring is the same distance from P.</div>
+ <div class="proof"><h4>On the axis of a ring (charge Q, radius a)</h4><ol>
+  <li>Each bit is at distance <m>\sqrt{x^2 + a^2}</m>.</li>
+  <li><m>V = \frac{kQ}{\sqrt{x^2 + a^2}}</m>. No angles, no components.</li></ol><div class="qed">∎</div></div>
+ <h2 class="sec">A charged metal ball</h2>
+ <p class="physu10p">Inside metal <m>E = 0</m>, so <m>V</m> cannot change: the whole conductor is one equipotential.</p>
+ <svg class="fig" viewBox="0 0 360 242" id="physu10_ball"></svg>
+ <div class="cap"><m>Q = 2.0</m> nC, <m>R = 0.10</m> m. Field <m>E</m> (red) is minus the slope of <m>V</m> (blue).</div>
+</section>
+
+<!-- 7 -->
+<section class="pg" data-ep="1" data-t="01 Worked examples">
+ <div class="ex"><h4><span>Example 1</span>A field along <m>x</m> has <m>E_x = 600x</m> V/m (made-up). Find <m>V(0.30) − V(0)</m>, distances in m.</h4><div class="sol"><b>Solution</b>
+  <m>ΔV = −∫_0^{0.30} 600x dx</m><span class="why">The field changes, so we integrate.</span>
+  <m>= −300 × 0.30^2 = −27</m>
+  <div class="ans">−27 V (downhill, along the field)</div></div></div>
+ <div class="ex"><h4><span>Example 2</span><m>V = 50x^2 − 20y</m> volts (made-up). Field at <m>(0.10, 0.50)</m>?</h4><div class="sol"><b>Solution</b>
+  <m>E_x = −∂V/∂x = −100x = −10</m> V/m<span class="why">Hold y still.</span>
+  <m>E_y = −∂V/∂y = +20</m> V/m<span class="why">Hold x still.</span>
+  size <m>= \sqrt{10^2 + 20^2} = 22</m> V/m
+  <div class="ans">E = (−10, 20) V/m, size 22 V/m</div></div></div>
+ <div class="ex"><h4><span>Example 3</span>A long wire has <m>λ = 2.0</m> nC/m (charge per metre). Find <m>V</m> at 5.0 cm minus <m>V</m> at 10 cm.</h4><div class="sol"><b>Solution</b>
+  <svg class="fig" viewBox="0 0 360 130" id="physu10_wire"></svg>
+  <m>E = \frac{2kλ}{r}</m><span class="why">From Gauss's law.</span>
+  <m>V_{5} − V_{10} = ∫_{0.050}^{0.10} \frac{2kλ}{r} dr</m><span class="why">Walking outward is downhill.</span>
+  <m>= 2kλ ln 2 = 35.96 × 0.693 = 24.9</m>
+  <div class="ans">25 V, higher near the wire</div></div></div>
+ <div class="side"><b>Note</b><span>For an endless wire we cannot put <m>V = 0</m> far away (<m>ln r</m> grows forever). Only differences matter.</span></div>
+</section>
+
+<!-- 8 -->
+<section class="pg" data-ep="1" data-t="01 Practice and mistakes">
+ <div class="prob"><div class="goalmini">You can go from E to V and back.</div><h4>Problem set 1</h4><div class="parts">
+  <div class="part">(1) A uniform field of 250 V/m points along <m>+x</m>. <m>V = 10</m> V at <m>x = 0</m>. <m>V</m> at <m>x = 0.020</m> m? <button class="reveal" data-a="#10 − 250 × 0.020 = 5.0# V.">Answer</button></div>
+  <div class="part">(2) <m>V = 3x^2</m> volts. Field at <m>x = 2.0</m> m? <button class="reveal" data-a="#E_x = −6x = −12# V/m: it points toward −x.">Answer</button></div>
+  <div class="part">(3) A +4.0 nC point charge. <m>V</m> at 0.10 m minus <m>V</m> at 0.30 m? <button class="reveal" data-a="#8.99 × 10^9 × 4.0 × 10^{−9} × (\frac{1}{0.10} − \frac{1}{0.30}) = 240# V.">Answer</button></div>
+  <div class="part">(4) A metal ball of radius 0.15 m has 600 V on its surface. <m>V</m> at its centre? <button class="reveal" data-a="600 V: no field inside, so no change.">Answer</button></div>
+  <div class="part">(5) A ring, <m>Q = 3.0</m> nC, <m>a = 0.20</m> m. <m>V</m> at its centre? <button class="reveal" data-a="#\frac{8.99 × 10^9 × 3.0 × 10^{−9}}{0.20} = 135# V. (The field there is zero.)">Answer</button></div>
+ </div></div>
+ <div class="cm"><span class="nar">Jun's homework: the metal ball</span>
+  <div class="say j" data-mood="proud"><div>“<m>E = 0</m> at the centre, so <m>V = 0</m> at the centre.”</div></div>
+  <div class="say d" data-mood="point"><div>Flat is not the same as sea level. A mountain plateau is flat and high. Here <m>V = 180</m> V all through.</div></div></div>
+ <div class="warn"><h4>Common mistake</h4>
+  <p class="no"><m>E = 0</m> means <m>V = 0</m>.</p>
+  <p class="yes"><m>E = 0</m> in a region means <m>V</m> is <b>constant</b> there. The field is the slope of <m>V</m>, not its value.</p></div>
+ <div class="further"><div class="tag">Think further</div><p class="physu10p">Can a field line from charges at rest close into a loop?</p>
+  <div class="part"><button class="reveal" data-a="No. Going round the loop along the field, V would keep dropping, yet you end where you began. That contradicts ∮E·dl = 0.">Show idea</button></div></div>
+</section>
+
+<!-- 9 -->
+<section class="pg" data-ep="2" data-t="02 A bucket for charge">
+ <div class="strip"><div class="n">02</div><div><small>Episode 2 <span class="stars" data-ep="2"></span></small><h1>Capacitors</h1></div></div>
+ <div class="goal"><b>Learning<br>goal</b><div>Know what capacitance is, work it out from the shape, and combine capacitors.</div></div>
+ <p class="lead">A <b>capacitor</b> is two conductors with a gap. Phones, radios and flashes are full of them.</p>
+ <div class="cm"><span class="nar">Inside a camera flash (a story)</span>
+  <svg class="fig" viewBox="0 0 360 170" id="physu10_flash"></svg>
+  <div class="say j" data-mood="confused"><div>This little can is the secret? Is it a battery?</div></div>
+  <div class="say d" data-mood="point"><div>No. A battery makes charge move by chemistry. This can just holds <m>+Q</m> on one sheet and <m>−Q</m> on another, rolled up.</div></div></div>
+ <div class="think"><div class="tag">Think first</div>
+  <div class="q"><b>1</b><div>Two plates on a battery. You make the plates bigger. More charge or less? <button class="reveal" data-a="More: the same charge per m² spread over more m².">Answer</button></div></div>
+  <div class="q"><b>2</b><div>Same battery, plates moved closer. More charge or less? <button class="reveal" data-a="More. The voltage is fixed, so a smaller gap means a stronger field, and that needs more charge on the plates.">Answer</button></div></div></div>
+</section>
+
+<!-- 10 -->
+<section class="pg" data-ep="2" data-t="02 Parallel plates">
+ <div class="board"><h4>Capacitance</h4>
+  <span class="m eq">C = \frac{Q}{V}</span>
+  <small><br><m>Q</m>: charge on one plate (<m>+Q</m> and <m>−Q</m>). <m>V</m>: voltage between the plates. Unit: the <b>farad</b>, 1 F = 1 C/V. <m>C</m> depends only on shape and material.</small></div>
+ <svg class="fig" viewBox="0 0 360 180" id="physu10_plates"></svg>
+ <div class="cap">Plate area <m>A</m>, gap <m>d</m>. The gap is small, so edge effects are ignored.</div>
+ <div class="proof"><h4>Parallel plates in vacuum (air is very close)</h4><ol>
+  <li>Gauss: <m>E = \frac{σ}{ε_0} = \frac{Q}{ε_0 A}</m></li>
+  <li>Integrate across the gap: <m>V = Ed = \frac{Qd}{ε_0 A}</m></li>
+  <li><m>C = \frac{Q}{V} = \frac{ε_0 A}{d}</m></li></ol><div class="qed">∎</div></div>
+ <div class="see"><b>See</b><div class="physu10p">Plates 10 cm × 10 cm, 1.0 mm apart: <m>C = \frac{8.85 × 10^{−12} × 0.010}{0.0010} = 8.9 × 10^{−11}</m> F = 89 pF (p = <m>10^{−12}</m>).</div></div>
+ <div class="side tip"><b>1 F is huge</b><span>With a 1 mm air gap, 1 F needs <m>1.1 × 10^8</m> m²: about 110 km², roughly the area of the City of Vancouver.</span></div>
+</section>
+
+<!-- 11 -->
+<section class="pg" data-ep="2" data-t="02 How we know, other shapes">
+ <h2 class="sec">How we know: change the gap</h2>
+ <p class="physu10p">Plates of 0.050 m² on a capacitance meter (model readings for ideal plates):</p>
+ <table class="tbl"><tr><th>d (mm)</th><th>1.0</th><th>2.0</th><th>4.0</th><th>5.0</th></tr><tr><th>C (pF)</th><td>443</td><td>221</td><td>111</td><td>89</td></tr></table>
+ <svg class="fig" viewBox="0 0 360 190" id="physu10_cgraph"></svg>
+ <div class="cap"><m>C</m> against <m>1/d</m> is a straight line. Slope <m>= ε_0 A = 0.443</m> pF·m. (Real meters read a bit high: the field bulges at the edges.)</div>
+ <h2 class="sec">Any shape</h2>
+ <p class="physu10p">Put <m>±Q</m> on it → Gauss gives <m>E</m> → integrate for <m>V</m> → <m>C = Q/V</m>.</p>
+ <svg class="fig" viewBox="0 0 360 150" id="physu10_shapes"></svg>
+ <div class="tbl-wrap"><table class="tbl"><tr><th>shape</th><th>capacitance</th></tr>
+  <tr><td>cable, radii a &lt; b, length L</td><td><m>\frac{2πε_0 L}{ln (b/a)}</m></td></tr>
+  <tr><td>two nested spheres</td><td><m>\frac{4πε_0 ab}{b − a}</m></td></tr>
+  <tr><td>one sphere (other “plate” far away)</td><td><m>4πε_0 R</m></td></tr></table></div>
+ <div class="proof"><h4>The cable</h4><ol>
+  <li><m>E = \frac{Q}{2πε_0 L r}</m> between the tubes</li>
+  <li><m>V = ∫_a^b E dr = \frac{Q}{2πε_0 L} ln \frac{b}{a}</m></li></ol><div class="qed">∎</div></div>
+</section>
+
+<!-- 12 -->
+<section class="pg" data-ep="2" data-t="02 Teams and fillings">
+ <h2 class="sec">Two capacitors together</h2>
+ <svg class="fig" viewBox="0 0 360 170" id="physu10_circ"></svg>
+ <div class="board"><h4>Combining</h4><span class="m eq">\t{parallel: } C = C_1 + C_2</span><span class="m eq">\t{series: } \frac{1}{C} = \frac{1}{C_1} + \frac{1}{C_2}</span></div>
+ <p class="physu10p"><b>Why.</b> Parallel: same <m>V</m>, charges add: <m>Q = C_1V + C_2V</m>. Series: the middle piece was neutral and stays neutral, so both hold the same <m>Q</m>, and voltages add: <m>V = \frac{Q}{C_1} + \frac{Q}{C_2}</m>.</p>
+ <h2 class="sec">Filling the gap</h2>
+ <p class="physu10p">A <b>dielectric</b> is an insulator in the gap. Its molecules stretch or turn, putting a little opposite charge next to each plate. This cancels part of the field.</p>
+ <svg class="fig" viewBox="0 0 360 170" id="physu10_diel"></svg>
+ <div class="board"><h4>Dielectric filling the whole gap</h4><span class="m eq">C = κC_0, C_0 = \t{empty value}</span><small><br><m>κ</m> (“kappa”) is the dielectric constant. For the same <m>Q</m>, field and voltage are divided by <m>κ</m>.</small></div>
+ <table class="tbl"><tr><th>material</th><th>air</th><th>paper</th><th>glass</th><th>water</th></tr><tr><th>κ (typical)</th><td>1.0006</td><td>2 to 4</td><td>4 to 10</td><td>about 80</td></tr></table>
+</section>
+
+<!-- 13 -->
+<section class="pg" data-ep="2" data-t="02 Worked examples">
+ <div class="ex"><h4><span>Example 4</span>Air plates: <m>A = 0.020</m> m², <m>d = 0.50</m> mm, on a 12 V battery. Find <m>C</m>, <m>Q</m>, <m>E</m>.</h4><div class="sol"><b>Solution</b>
+  <m>C = \frac{8.85 × 10^{−12} × 0.020}{5.0 × 10^{−4}} = 3.54 × 10^{−10}</m> F<span class="why">Shape only.</span>
+  <m>Q = CV = 354 \t{pF} × 12 \t{V} = 4.2</m> nC<br>
+  <m>E = \frac{V}{d} = \frac{12}{5.0 × 10^{−4}} = 2.4 × 10^4</m> V/m
+  <div class="ans">354 pF, 4.2 nC, 24 000 V/m</div></div></div>
+ <div class="ex"><h4><span>Example 5</span>4.0 μF and 12 μF in series on 12 V. Total <m>C</m>, charge, each voltage?</h4><div class="sol"><b>Solution</b>
+  <m>\frac{1}{C} = \frac{1}{4.0} + \frac{1}{12} = \frac{1}{3.0}</m>, so <m>C = 3.0</m> μF<span class="why">Series: smaller than either.</span>
+  <m>Q = 3.0 × 12 = 36</m> μC<span class="why">Both hold this same charge.</span>
+  <m>V_1 = \frac{36}{4.0} = 9.0</m> V, <m>V_2 = \frac{36}{12} = 3.0</m> V<span class="why">Check: 9 + 3 = 12.</span>
+  <div class="ans">3.0 μF, 36 μC, 9.0 V and 3.0 V</div></div></div>
+ <div class="ex"><h4><span>Example 6</span>Nested metal spheres, <m>a = 0.10</m> m, <m>b = 0.11</m> m, air between. <m>C</m>?</h4><div class="sol"><b>Solution</b>
+  <m>C = \frac{ab}{k(b − a)}</m><span class="why">Because 4πε₀ = 1/k.</span>
+  <m>= \frac{0.011}{8.99 × 10^9 × 0.010} = 1.22 × 10^{−10}</m> F
+  Check as flat plates: <m>A ≈ 0.139</m> m², <m>ε_0 A/d ≈ 123</m> pF<span class="why">A thin gap looks flat. Good.</span>
+  <div class="ans">122 pF</div></div></div>
+</section>
+
+<!-- 14 -->
+<section class="pg" data-ep="2" data-t="02 Practice and mistakes">
+ <div class="prob"><div class="goalmini">You can work with capacitance.</div><h4>Problem set 2</h4><div class="parts">
+  <div class="part">(1) A capacitor holds 6.0 μC at 3.0 V. <m>C</m>? <button class="reveal" data-a="#\frac{6.0}{3.0} = 2.0# μF.">Answer</button></div>
+  <div class="part">(2) The gap of an air capacitor is doubled. New <m>C</m>? <button class="reveal" data-a="Half, since C = ε₀A/d.">Answer</button></div>
+  <div class="part">(3) Three 6.0 μF capacitors: in series, and in parallel? <button class="reveal" data-a="Series: #\frac{6.0}{3} = 2.0# μF. Parallel: 18 μF.">Answer</button></div>
+  <div class="part">(4) A 50 pF air capacitor is filled with paper, <m>κ = 3.5</m>. New <m>C</m>? <button class="reveal" data-a="#3.5 × 50 = 175# pF.">Answer</button></div>
+  <div class="part">(5) <m>C</m> of one metal ball of radius 0.10 m? <button class="reveal" data-a="#\frac{R}{k} = \frac{0.10}{8.99 × 10^9} = 1.1 × 10^{−11}# F = 11 pF.">Answer</button></div>
+ </div></div>
+ <div class="cm"><span class="nar">Jun's homework</span>
+  <div class="say j" data-mood="proud"><div>“4.0 μF and 12 μF in series. Series adds: 16 μF.”</div></div>
+  <div class="say d shout" data-mood="wow"><div><span class="sfx s">Swapped!</span> That is the resistor rule. Capacitors are the other way round.</div></div></div>
+ <div class="warn"><h4>Common mistake</h4>
+  <p class="no">Adding series capacitances.</p>
+  <p class="yes">Series: add <b>reciprocals</b> (<m>C = 3.0</m> μF). The series total is always smaller than the smallest one.</p></div>
+ <div class="further"><div class="tag">Think further</div><p class="physu10p">How might a touch screen notice your finger?</p>
+  <div class="part"><button class="reveal" data-a="Your finger conducts, so near it the capacitance between tiny electrodes changes. The phone measures where C changed.">Show idea</button></div></div>
+</section>
+
+<!-- 15 -->
+<section class="pg" data-ep="3" data-t="03 The hiding place">
+ <div class="strip"><div class="n">03</div><div><small>Episode 3 <span class="stars" data-ep="3"></span></small><h1>Energy in a capacitor</h1></div></div>
+ <div class="goal"><b>Learning<br>goal</b><div>Find the energy stored in a capacitor, and see that it lives in the field.</div></div>
+ <p class="lead">Charging is slow, emptying can be very fast. That makes a flash.</p>
+ <div class="cm"><span class="nar">School photo day (a story)</span>
+  <svg class="fig" viewBox="0 0 360 170" id="physu10_photo"></svg>
+  <div class="say j" data-mood="laugh"><div>The flash whines, waits, then BANG. I blink.</div></div>
+  <span class="sfx">FLASH!</span>
+  <div class="say d" data-mood="point"><div>The whine is the camera filling the capacitor. The first bit of charge is easy to push in. The last bit is hard.</div></div></div>
+ <div class="think"><div class="tag">Think first</div>
+  <div class="q"><b>1</b><div>Why is the last bit of charge harder to add? <button class="reveal" data-a="The plate already holds charge, so there is a larger voltage pushing back: V = q/C.">Answer</button></div></div>
+  <div class="q"><b>2</b><div>Charge <m>Q</m> ends at voltage <m>V</m>. Is the energy <m>QV</m>, or less? <button class="reveal" data-a="Less: most of the charge went in at a lower voltage. On average V/2.">Answer</button></div></div></div>
+</section>
+
+<!-- 16 -->
+<section class="pg" data-ep="3" data-t="03 Half QV">
+ <h2 class="sec">Why it is half</h2>
+ <p class="physu10p">Part way through charging, the capacitor holds <m>q</m> at voltage <m>q/C</m>. Moving one more tiny <m>dq</m> costs <m>dU = \frac{q}{C} dq</m>. Add all of them:</p>
+ <div class="al"><span><m>U</m></span><span><m>= ∫_0^Q \frac{q}{C} dq</m></span><span></span><span><m>= \frac{Q^2}{2C}</m></span></div>
+ <div class="board"><h4>Energy in a capacitor</h4><span class="m eq">U = \frac{Q^2}{2C} = \frac{1}{2}CV^2 = \frac{1}{2}QV</span></div>
+ <svg class="fig" viewBox="0 0 360 200" id="physu10_tri"></svg>
+ <div class="cap">The energy is the triangle's area: <m>\frac{1}{2} × 0.036 × 300 = 5.4</m> J. (Model values: 120 μF at 300 V.)</div>
+ <div class="cm"><span class="nar">The riddle from the cover</span>
+  <div class="say j" data-mood="wow"><div>The energy was saved up little by little, then let out all at once!</div></div>
+  <div class="say d" data-mood="happy"><div>Stored in the capacitor. The battery, through a circuit that raises its voltage, needs seconds. The flash tube empties it in about a thousandth of a second.</div></div></div>
+</section>
+
+<!-- 17 -->
+<section class="pg" data-ep="3" data-t="03 Energy in the field">
+ <h2 class="sec">Where is the energy?</h2>
+ <p class="physu10p">For empty plates, put <m>C = ε_0 A/d</m> and <m>V = Ed</m> into <m>\frac{1}{2}CV^2</m>:</p>
+ <div class="al"><span><m>U</m></span><span><m>= \frac{1}{2} \frac{ε_0 A}{d} E^2 d^2</m></span><span></span><span><m>= \frac{1}{2}ε_0 E^2 × (Ad)</m></span></div>
+ <p class="physu10p"><m>Ad</m> is the volume of the gap. So each cubic metre of field holds:</p>
+ <div class="board"><h4>Energy density</h4><span class="m eq">u = \frac{1}{2}ε_0 E^2</span><small><br>in J/m³. Shown here for plates, but true for any electric field in vacuum. With a dielectric: <m>\frac{1}{2}κε_0 E^2</m>.</small></div>
+ <svg class="fig" viewBox="0 0 360 160" id="physu10_dens"></svg>
+ <div class="cap">At about <m>3 × 10^6</m> V/m dry air sparks, so air holds at most about 40 J/m³.</div>
+ <h2 class="sec">How we know: heat</h2>
+ <p class="physu10p">Empty a 0.010 F capacitor through a tiny heater and read the warming (model readings; heater needs 1.0 J per °C):</p>
+ <table class="tbl"><tr><th>V</th><th>10</th><th>20</th><th>30</th></tr><tr><th>warming (°C)</th><td>0.50</td><td>2.0</td><td>4.5</td></tr></table>
+ <div class="side"><b>Pattern</b><span>Double <m>V</m>, four times the heat. It matches <m>\frac{1}{2}CV^2</m>, not <m>QV</m> (which would be 1.0 J at 10 V).</span></div>
+</section>
+
+<!-- 18 -->
+<section class="pg" data-ep="3" data-t="03 Worked examples">
+ <div class="ex"><h4><span>Example 7</span>A flash capacitor: 120 μF at 300 V, emptied in 1.0 ms (model values). Energy, charge, average power?</h4><div class="sol"><b>Solution</b>
+  <m>U = \frac{1}{2} × 120 × 10^{−6} × 300^2 = 5.4</m> J
+  <br><m>Q = CV = 0.036</m> C<br>
+  <m>P = \frac{U}{t} = \frac{5.4}{0.0010} = 5400</m> W<span class="why">Little energy, very fast.</span>
+  <div class="ans">5.4 J, 36 mC, 5.4 kW</div></div></div>
+ <div class="ex"><h4><span>Example 8</span>The Example 4 capacitor (354 pF, 12 V) is <b>unhooked</b>, then the gap is doubled. New energy?</h4><div class="sol"><b>Solution</b>
+  before: <m>U = \frac{1}{2} × 354 × 10^{−12} × 12^2 = 25.5</m> nJ<br>
+  <m>Q</m> is trapped; <m>C → 177</m> pF, so <m>V → 24</m> V<span class="why">No wire, no charge can leave.</span>
+  <m>U = \frac{1}{2} × 177 × 10^{−12} × 24^2 = 51</m> nJ
+  <div class="ans">51 nJ: your hands did about 25 nJ of work against the plates' pull</div></div></div>
+ <div class="ex"><h4><span>Example 9</span>A 4.0 μF capacitor at 12 V is joined to an empty 12 μF one. Final voltage and energy?</h4><div class="sol"><b>Solution</b>
+  <svg class="fig" viewBox="0 0 360 130" id="physu10_share"></svg>
+  <m>Q = 4.0 × 12 = 48</m> μC is shared<span class="why">Charge is conserved.</span>
+  now parallel: <m>V = \frac{48}{4.0 + 12} = 3.0</m> V<br>
+  <m>U</m>: before <m>\frac{1}{2}(4.0)(12^2) = 288</m> μJ, after <m>\frac{1}{2}(16)(3.0^2) = 72</m> μJ<span class="why">The missing 216 μJ became heat, a spark and radio waves.</span>
+  <div class="ans">3.0 V, 72 μJ</div></div></div>
+</section>
+
+<!-- 19 -->
+<section class="pg" data-ep="3" data-t="03 Practice and mistakes">
+ <div class="prob"><div class="goalmini">You can find stored energy.</div><h4>Problem set 3</h4><div class="parts">
+  <div class="part">(1) 10 μF at 20 V. Energy? <button class="reveal" data-a="#\frac{1}{2} × 10 × 10^{−6} × 400 = 2.0 × 10^{−3}# J.">Answer</button></div>
+  <div class="part">(2) Voltage is tripled. Energy is multiplied by? <button class="reveal" data-a="9, since U goes as V².">Answer</button></div>
+  <div class="part">(3) <m>Q = 6.0</m> μC, <m>C = 2.0</m> μF. Energy? <button class="reveal" data-a="#\frac{(6.0 × 10^{−6})^2}{2 × 2.0 × 10^{−6}} = 9.0 × 10^{−6}# J.">Answer</button></div>
+  <div class="part">(4) Energy density where <m>E = 1.0 × 10^5</m> V/m in air? <button class="reveal" data-a="#\frac{1}{2} × 8.85 × 10^{−12} × 10^{10} = 0.044# J/m³.">Answer</button></div>
+  <div class="part">(5) A 9.0 V battery fills a 100 μF capacitor. Energy from the battery, and stored? <button class="reveal" data-a="Battery: #QV = 9.0 × 10^{−4} × 9.0 = 8.1# mJ. Stored: half, 4.05 mJ. The rest heats the wires (charging circuits: <a href='physu11.html#p18'>next chapter</a>).">Answer</button></div>
+ </div></div>
+ <div class="cm"><span class="nar">Jun's homework, the flash</span>
+  <div class="say j" data-mood="proud"><div>“<m>U = QV = 0.036 × 300 = 10.8</m> J.”</div></div>
+  <div class="say d" data-mood="point"><div>Only the last crumb went in at 300 V. The first went in at zero. Take half: 5.4 J.</div></div></div>
+ <div class="warn"><h4>Common mistake</h4><p class="no"><m>U = QV</m>.</p><p class="yes"><m>U = \frac{1}{2}QV</m>. <m>QV</m> is for a charge crossing a <b>fixed</b> voltage.</p></div>
+ <div class="further"><div class="tag">Think further</div><p class="physu10p">Unhooked capacitor: a paper sheet slides in. Is it pulled in or pushed out?</p>
+  <div class="part"><button class="reveal" data-a="Pulled in. Q is fixed and C rises, so U = Q²/2C falls. Things move toward lower stored energy.">Show idea</button></div></div>
+</section>
+
+<!-- 20 -->
+<section class="pg" data-t="Together">
+ <div class="together"><div class="tag">Together</div>
+  <p class="physu10p">How hard do two plates pull? Unhooked plates, charge <m>Q</m>, area <m>A</m>, gap <m>x</m>. Tap a tile, then its box.</p>
+  <p class="physu10p">Step 1. Field in the gap: <m>E =</m> <span class="blank" data-k="Q/(ε₀A)"></span></p>
+  <p class="physu10p">Step 2. Voltage: <m>V =</m> <span class="blank" data-k="Qx/(ε₀A)"></span></p>
+  <p class="physu10p">Step 3. Capacitance: <m>C =</m> <span class="blank" data-k="ε₀A/x"></span></p>
+  <p class="physu10p">Step 4. Energy: <m>U = Q^2/(2C) =</m> <span class="blank" data-k="Q²x/(2ε₀A)"></span></p>
+  <p class="physu10p">Step 5. Pulling force: <m>F = dU/dx =</m> <span class="blank" data-k="Q²/(2ε₀A)"></span></p>
+  <div class="picks"><button>ε₀A/x</button><button>Q²/(2ε₀A)</button><button>Q/(ε₀A)</button><button>Q²x/(2ε₀A)</button><button>Qx/(ε₀A)</button></div>
+  <p class="done">Done! The work you do, <m>F dx</m>, is exactly the extra energy <m>dU</m>.</p></div>
+ <svg class="fig" viewBox="0 0 360 170" id="physu10_pull"></svg>
+ <div class="cm"><div class="say j" data-mood="think"><div>But <m>QE</m> gives <b>twice</b> that force!</div></div>
+  <div class="say d" data-mood="point"><div>A plate cannot push itself. It feels only the other plate's field, <m>E/2</m>. So <m>F = QE/2</m>. Both ways agree.</div></div></div>
+</section>
+
+<!-- 21 -->
+<section class="pg explore" data-t="Explore: heart and nerve">
+ <div class="strip"><div class="n">✦</div><div><small>Explore &amp; connect</small><h1>Heart and nerve</h1></div></div>
+ <div class="cm"><span class="nar">A community rink in Burnaby (a story)</span>
+  <svg class="fig" viewBox="0 0 360 160" id="physu10_aed"></svg>
+  <div class="say j" data-mood="wow"><div>The box on the wall says AED. It says “charging”!</div></div>
+  <div class="say d" data-mood="point"><div>A defibrillator fills a capacitor, then sends a short pulse through the chest to reset the heart's rhythm. Call 911 and follow its voice.</div></div></div>
+ <p class="physu10p">Model values: 150 μF at 1600 V stores <m>\frac{1}{2} × 150 × 10^{−6} × 1600^2 = 192</m> J.</p>
+ <h2 class="sec">Your nerves are capacitors</h2>
+ <p class="physu10p">A cell membrane is a thin insulator with salty water on both sides. Typical values: about 70 mV across a few nanometres (about 7 nm is often quoted).</p>
+ <svg class="fig" viewBox="0 0 360 160" id="physu10_memb"></svg>
+ <div class="cap"><m>E = V/d = 0.070 ÷ (7 × 10^{−9}) = 1.0 × 10^7</m> V/m.</div>
+ <div class="further"><div class="tag">Try it</div><p class="physu10p">Compare that with the field that makes dry air spark, <m>3 × 10^6</m> V/m.</p>
+  <div class="part"><button class="reveal" data-a="About 3 times stronger. The oily membrane can stand it; a gap of dry air of everyday size could not.">Show idea</button></div></div>
+</section>
+
+<!-- 22 -->
+<section class="pg tool" data-t="Tech tool: build a capacitor">
+ <div class="strip"><div class="n">⚙</div><div><small>Tech tool</small><h1>Build a capacitor</h1></div></div>
+ <div class="cm"><svg class="fig" viewBox="0 0 360 330" id="physu10_sim"></svg>
+  <label>Battery: <b id="physu10om"></b><input type="range" id="physu10m" min="1" max="2" value="1"></label>
+  <label>Plate area: <b id="physu10oa"></b><input type="range" id="physu10a" min="1" max="10" value="1"></label>
+  <label>Gap: <b id="physu10od"></b><input type="range" id="physu10d" min="2" max="10" value="2"></label>
+  <label>Filling κ: <b id="physu10ok"></b><input type="range" id="physu10k" min="2" max="12" value="2"></label>
+  <label>Battery voltage: <b id="physu10ov"></b><input type="range" id="physu10v" min="1" max="10" value="10"></label>
+  <div class="read"><div>C<b id="physu10rc"></b></div><div>Q<b id="physu10rq"></b></div><div>V<b id="physu10rv"></b></div><div>E<b id="physu10re"></b></div><div>U<b id="physu10ru"></b></div></div></div>
+ <div class="think"><div class="tag">Try these</div>
+  <div class="q"><b>1</b><div>Battery on: double the gap. <button class="reveal" data-a="C, Q, E and U all halve. V stays.">Answer</button></div></div>
+  <div class="q"><b>2</b><div>Reset the gap, unhook, then double it. <button class="reveal" data-a="Q stays, C halves, V and U double, E stays the same.">Answer</button></div></div>
+  <div class="q"><b>3</b><div>Unhooked: raise <m>κ</m>. <button class="reveal" data-a="C rises; V, E and U fall.">Answer</button></div></div></div>
+ <div class="side"><b>Model</b><span>Ideal parallel plates, edges ignored. Unhooking keeps the charge of that moment.</span></div>
+</section>
+
+<!-- 23 -->
+<section class="pg review" data-t="Review: summary">
+ <div class="strip"><div class="n">✔</div><div><small>Chapter review</small><h1>The whole chapter</h1></div></div>
+ <div class="board"><h4>Field and potential</h4><span class="m eq">V_b − V_a = −∫_a^b E·dl</span><span class="m eq">E = −∇V</span></div>
+ <div class="tbl-wrap"><table class="tbl"><tr><th>thing</th><th>formula</th></tr>
+  <tr><td>point charge</td><td><m>V = kQ/r</m></td></tr>
+  <tr><td>ring, on axis</td><td><m>kQ/\sqrt{x^2 + a^2}</m></td></tr>
+  <tr><td>capacitance</td><td><m>C = Q/V</m></td></tr>
+  <tr><td>plates</td><td><m>κε_0 A/d</m></td></tr>
+  <tr><td>parallel</td><td><m>C_1 + C_2</m></td></tr>
+  <tr><td>series</td><td><m>1/C = 1/C_1 + 1/C_2</m></td></tr>
+  <tr><td>energy</td><td><m>\frac{1}{2}CV^2 = Q^2/(2C)</m></td></tr>
+  <tr><td>energy density (vacuum)</td><td><m>\frac{1}{2}ε_0 E^2</m></td></tr></table></div>
+ <div class="sum"><h4>Recipe</h4><p class="physu10p"><span class="hl">Put on <m>±Q</m> → <m>E</m> (Gauss) → <m>V</m> (integrate) → <m>C = Q/V</m></span><br>Unhooked: <m>Q</m> stays. On the battery: <m>V</m> stays.</p></div>
+ <div class="sum"><h4>Where next</h4><p class="physu10p"><a href="physu11.html">DC circuits (next chapter)</a>: how fast a capacitor fills. Bring the exponential functions from <a href="w7.html">maths chapter 7</a>.</p></div>
+</section>
+
+<!-- 24 -->
+<section class="pg review" data-t="Review: 1–7">
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>1 &nbsp;<m>V</m> at 0.30 m from a +2.0 nC point charge?</h4>
+  <div class="mc">
+   <button data-w="You divided by r², which gives the field: 200 N/C. Volts need one power: 17.98 ÷ 0.30 = 60. Rule: V = kQ/r.">200 V</button>
+   <button data-r="#17.98 ÷ 0.30 = 60#.">60 V</button>
+   <button data-w="You multiplied by r: 17.98 × 0.30 = 5.4. Farther would then mean higher V. At 3 m you would get 54. Rule: divide by r.">5.4 V</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>2 &nbsp;<m>E_x = 4x</m> V/m. Find <m>V(2) − V(0)</m>.</h4>
+  <div class="part"><button class="reveal" data-a="#−∫_0^2 4x dx = −2 × 4 = −8# V.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>3 &nbsp;Inside a charged metal ball, <m>V</m> is…</h4>
+  <div class="mc">
+   <button data-w="Zero field does not mean zero potential. The 2 nC ball of page 6 has 180 V all through. Rule: E = 0 means V is constant.">zero</button>
+   <button data-r="No field inside, so no change from the surface value.">equal to the surface value</button>
+   <button data-w="That needs a field inside. A point charge climbs toward its centre, but in metal the charge sits on the surface: 180 V stays 180 V. Rule: a conductor is one equipotential.">rising toward the centre</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>4 &nbsp;Air plates, <m>A = 0.030</m> m², <m>d = 1.5</m> mm, at 50 V. <m>C</m> and <m>Q</m>?</h4>
+  <div class="part"><button class="reveal" data-a="#C = \frac{8.85 × 10^{−12} × 0.030}{0.0015} = 1.77 × 10^{−10}# F. #Q = 177 \t{pF} × 50 \t{V} = 8.9# nC.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>5 &nbsp;Plate area and gap are both doubled. <m>C</m> becomes…</h4>
+  <div class="mc">
+   <button data-w="You multiplied both changes. The gap is underneath: 2 ÷ 2 = 1, so 89 pF stays 89 pF. Rule: C = ε₀A/d.">4 times</button>
+   <button data-r="#2 ÷ 2 = 1#.">the same</button>
+   <button data-w="That counts only the gap. The doubled area undoes it: 89 pF × 2 ÷ 2 = 89 pF. Rule: C = ε₀A/d.">half</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>6 &nbsp;2.0 μF and 3.0 μF in parallel; that pair is in series with 5.0 μF, on 20 V. Total <m>C</m> and the charge on each?</h4>
+  <div class="part"><button class="reveal" data-a="Pair 5.0 μF; with 5.0 μF in series: 2.5 μF. #Q = 2.5 × 20 = 50# μC on the 5.0. Each part has 10 V, so 20 μC on the 2.0 and 30 μC on the 3.0.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>7 &nbsp;An unhooked capacitor's plates are pulled apart. Its energy…</h4>
+  <div class="mc">
+   <button data-r="Q fixed, C falls, so #Q^2/(2C)# rises.">goes up</button>
+   <button data-w="CV²/2 with fixed V is for a battery still connected. Unhooked, V rises too: 12 V to 24 V, 25 nJ to 51 nJ. Rule: unhooked means Q is fixed.">goes down</button>
+   <button data-w="You did work pulling against attracting plates, and it cannot vanish. Doubling the gap took 25 nJ to 51 nJ. Rule: work done goes into the field.">stays the same</button></div></div>
+</section>
+
+<!-- 25 -->
+<section class="pg review boss" data-t="Review: 8–14 boss battle">
+ <div class="strip"><div class="n">☠</div><div><small>Problems 8–14</small><h1>Boss battle!</h1></div></div>
+ <div class="hp">BOSS HP <i></i></div>
+ <svg class="fig" viewBox="0 0 360 130" id="physu10_boss"></svg>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>8 &nbsp;Still on the battery, the gap is filled with <m>κ = 3</m>. Then…</h4>
+  <div class="mc">
+   <button data-r="V fixed, C triples, so Q = CV triples.">charge triples</button>
+   <button data-w="The battery holds V fixed: 12 V stays 12 V. It is C that triples, 354 to 1062 pF. Rule: on a battery V is fixed.">voltage triples</button>
+   <button data-w="Fixed charge is the unhooked case. Here the battery adds more: 4.2 nC becomes 12.7 nC. Rule: Q = CV.">charge stays the same</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>9 &nbsp;A ring has <m>V = kQ(x^2 + a^2)^{−1/2}</m> on its axis. Find <m>E_x</m>.</h4>
+  <div class="part"><button class="reveal" data-a="#E_x = −\frac{dV}{dx} = \frac{kQx}{(x^2 + a^2)^{3/2}}#. At x = 0 it is zero.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>10 &nbsp;+4.0 nC at <m>x = 0</m>, −1.0 nC at <m>x = 1.0</m> m. Where between them is <m>V = 0</m>?</h4>
+  <div class="mc">
+   <button data-w="Halfway the distances match but the charges do not: 72 − 18 = 54 V, not zero. Rule: set kQ₁/r₁ + kQ₂/r₂ = 0.">0.50 m</button>
+   <button data-r="#\frac{4}{x} = \frac{1}{1 − x}#, so x = 0.80.">0.80 m</button>
+   <button data-w="You used r² (distances 2 to 1), the field recipe: 53.9 − 27.0 = 27 V, not zero. Rule: potential goes as 1/r.">0.67 m</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>11 &nbsp;An insulating ball with even charge, <m>Q = 2.0</m> nC, <m>R = 0.10</m> m. Inside, <m>E = kQr/R^3</m>. <m>V</m> at the centre?</h4>
+  <div class="part"><button class="reveal" data-a="#V(0) = \frac{kQ}{R} + ∫_0^R \frac{kQr}{R^3} dr = \frac{kQ}{R} + \frac{kQ}{2R}# #= 1.5 × 180 = 270# V.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>12 &nbsp;Which stores more: 100 μF at 10 V, or 25 μF at 20 V?</h4>
+  <div class="mc">
+   <button data-w="It has more charge (1000 against 500 μC), but at half the voltage. Both give 5.0 mJ. Rule: U = CV²/2.">100 μF at 10 V</button>
+   <button data-w="V counts squared, but C is 4 times smaller: 25 × 400 = 100 × 100. Rule: U = CV²/2.">25 μF at 20 V</button>
+   <button data-r="Both are 5.0 mJ.">they are equal</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>13 &nbsp;Unhooked plates, <m>Q = 1.0</m> μC, <m>A = 0.010</m> m². Pulling force?</h4>
+  <div class="part"><button class="reveal" data-a="#F = \frac{Q^2}{2ε_0 A} = \frac{10^{−12}}{2 × 8.85 × 10^{−12} × 0.010} = 5.6# N.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Boss</span>14 &nbsp;6.0 μF charged to 100 V, unhooked, then joined to an empty 3.0 μF. Final <m>V</m>, and energy lost?</h4>
+  <div class="part"><button class="reveal" data-a="#Q = 600# μC, #V = \frac{600}{9.0} = 66.7# V. Before: 30 mJ. After: #\frac{1}{2} × 9.0 × 10^{−6} × 66.7^2 = 20# mJ. Lost: 10 mJ.">Show solution</button></div></div>
+ <div class="cm clear"><span class="sfx">Chapter clear!</span>
+  <div class="say j" data-mood="proud"><div>Fully charged!</div></div></div>
+</section>
+
+<!-- 26 -->
+<section class="pg" data-t="Milestone check">
+ <h2 class="sec">Milestone check</h2>
+ <div class="cm"><svg class="fig" viewBox="0 0 360 130" id="physu10_mile"></svg>
+  <div class="say d" data-mood="point"><div>Milestone 4 is first-year electricity and magnetism. Its goals: Gauss's and Ampère's laws, circuits with Kirchhoff's rules, AC and induction. Gauss is done; this chapter is the bridge to circuits. Try without looking back.</div></div></div>
+ <div class="prob"><h4>I can get V from E.</h4><div class="part">A point charge: derive <m>V(r)</m> from the field. <button class="reveal" data-a="#V = −∫_∞^r \frac{kQ}{s^2} ds = \frac{kQ}{r}#.">Check</button></div><a class="physu10go" href="#p5">Not yet? Page 5 ›</a></div>
+ <div class="prob"><h4>I can find a capacitance.</h4><div class="part">Derive <m>C</m> for parallel plates from Gauss's law. <button class="reveal" data-a="#E = \frac{Q}{ε_0 A}#, #V = Ed#, so #C = \frac{Q}{V} = \frac{ε_0 A}{d}#.">Check</button></div><a class="physu10go" href="#p10">Not yet? Page 10 ›</a></div>
+ <div class="prob"><h4>I can find stored energy.</h4><div class="part">470 μF at 16 V. <button class="reveal" data-a="#\frac{1}{2} × 470 × 10^{−6} × 256 = 0.060# J.">Check</button></div><a class="physu10go" href="#p16">Not yet? Page 16 ›</a></div>
+ <div class="cm"><div class="say j" data-mood="wow"><div>Next: circuits. How long does filling take?</div></div>
+  <div class="say d" data-mood="happy"><div>An exponential answer. Bring your calculus.</div></div></div>
+ <a class="physu10go" href="physu11.html">Next chapter: U11 DC circuits ›</a>
+</section>
+</div>
+
+<nav id="bar"><button id="prev">‹</button><button id="cbtn">Contents</button><span id="pno"></span><button class="nx" id="next">Next ›</button></nav>
+<div id="toc"><div><h3>Contents</h3><div id="tocl"></div></div></div>
+<script src="book.js"></script>
+<script src="toon.js"></script>
+<script>
+toonFeedback.right=['j','happy'];
+/* keep a question's words and maths in one line of text */
+document.querySelectorAll('.parts .part').forEach(p=>{const b=p.querySelector('.reveal'),t=document.createElement('span');while(p.firstChild!==b)t.append(p.firstChild);p.prepend(t)});
+
+const physu10_K='#1d2433',physu10_B='#2f7de1',physu10_R='#d23c4a',physu10_G='#0e7c75',physu10_V='#7a5cd6',physu10_D='#5b6576';
+const physu10_t=(x,y,t,c=physu10_K,a='middle',s=12)=>label(x,y,t,{c,a,s});
+const physu10_r=(x,y,w,h,f,o='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}" ${o}/>`;
+const physu10_c=(x,y,r,f,o=`stroke="${physu10_K}" stroke-width="2"`)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" ${o}/>`;
+const physu10_q=(x,y,s,r=11)=>physu10_c(x,y,r,s==='+'?'#ff8a94':'#8ec5ff')+physu10_t(x,y+5,s,physu10_K,'middle',15);
+const physu10_dash=(d,c=physu10_V,w=2.5)=>stroke(d,c,w,'stroke-dasharray="6 5"');
+const physu10_box=`stroke="${physu10_K}" stroke-width="2"`;
+const physu10_circle=(x,y,r)=>`M${x-r} ${y}a${r} ${r} 0 1 0 ${2*r} 0a${r} ${r} 0 1 0 ${-2*r} 0`;
+/* capacitor symbol in a horizontal wire, centred at (x,y) */
+const physu10_cap=(x,y,name)=>stroke(`M${x-5} ${y-16}v32M${x+5} ${y-16}v32`,physu10_K,4)+(name?physu10_t(x,y-22,name):'');
+
+/* cover */
+S('physu10_cover',bg(190,'#eaf6ff')+physu10_r(118,70,16,90,'#ff8a94',physu10_box)+physu10_r(226,70,16,90,'#8ec5ff',physu10_box)+[85,115,145].map(y=>arrow(140,y,220,y,physu10_V,3)+physu10_t(126,y+5,'+')+physu10_t(234,y+5,'−')).join('')+toonAt('j','wow',8,96,1.1)+toonAt('d','point',264,96,1.1)+`<text x="180" y="34" text-anchor="middle" font-family="Bangers,Impact,sans-serif" font-size="26" fill="${physu10_K}">CHARGE IT UP!</text>`);
+
+/* two trails */
+S('physu10_trail',bg(170,'#e3f6f4')+`<path d="M10 160L250 30L350 160Z" fill="#b9dcc4" ${physu10_box}/>`+stroke('M40 150L180 135L110 110L215 90L180 70L250 36',physu10_R,3.5)+physu10_dash('M40 150L250 36',physu10_B,3.5)+physu10_c(40,150,6,'#ffc93c')+physu10_c(250,36,6,'#ffc93c')+physu10_t(30,140,'a','#1d2433','end',15)+physu10_t(262,30,'b',physu10_K,'start',15)+physu10_t(352,48,'red: zigzag',physu10_R,'end')+physu10_t(352,66,'blue: steep',physu10_B,'end')+toonAt('j','sad',180,108,.6));
+
+/* two paths round a point charge: a at radius 60, b at radius 130, angle -50 */
+{const O=[60,175],p=(r,t)=>[+(O[0]+r*Math.cos(t*Math.PI/180)).toFixed(1),+(O[1]-r*Math.sin(t*Math.PI/180)).toFixed(1)],a=p(100,8),b=p(200,40),c=p(200,8),e=p(100,40);
+S('physu10_path',bg(200)+stroke(`M${a}L${c}A200 200 0 0 0 ${b}`,physu10_B,3.5)+physu10_dash(`M${a}A100 100 0 0 0 ${e}L${b}`,physu10_R,3.5)+physu10_q(...O,'+')+physu10_c(...a,6,'#ffc93c')+physu10_c(...b,6,'#ffc93c')+physu10_t(a[0],a[1]+20,'a',physu10_K,'middle',15)+physu10_t(b[0]+14,b[1]-4,'b',physu10_K,'middle',15)+physu10_t(232,184,'out, then round',physu10_B)+physu10_t(120,62,'round, then out',physu10_R))}
+
+/* equipotentials round a point charge */
+S('physu10_equi',bg(200)+Array.from({length:8},(_,i)=>{const t=i*Math.PI/4;return arrow(180+14*Math.cos(t),100+14*Math.sin(t),180+92*Math.cos(t),100+92*Math.sin(t),physu10_R,1.8)}).join('')+[30,45,90].map(r=>physu10_dash(physu10_circle(180,100,r),physu10_V,2)).join('')+physu10_q(180,100,'+')+physu10_t(18,24,'V = 90, 60, 30 V',physu10_V,'start')+physu10_t(345,190,'red: E',physu10_R,'end'));
+
+/* ring */
+S('physu10_ring',bg(160)+`<ellipse cx="80" cy="80" rx="24" ry="60" fill="none" stroke="#e0763a" stroke-width="7"/>`+stroke('M80 80H340',physu10_D,1.5)+physu10_dash('M80 20L270 80L80 140',physu10_V,2)+stroke('M80 80V20',physu10_K,2)+physu10_c(270,80,6,'#ffc93c')+physu10_t(70,54,'a')+physu10_t(180,96,'x')+physu10_t(282,70,'P',physu10_K,'middle',14)+physu10_t(200,44,'√(x² + a²)',physu10_V)+physu10_t(40,150,'charge Q',physu10_D));
+
+/* V and E of a metal ball: Q = 2.0 nC, R = 0.10 m: V(R) = 180 V, E(R) = 1800 N/C */
+{const X=r=>44+r*1000;let v='',e='';
+for(let i=0;i<=100;i++){const r=.1+.2*i/100;v+=(i?'L':'M')+X(r).toFixed(1)+' '+(100-70*.1/r).toFixed(1);e+=(i?'L':'M')+X(r).toFixed(1)+' '+(200-70*(.1/r)**2).toFixed(1)}
+S('physu10_ball',bg(242)+stroke('M44 14V100H348M44 116V200H348','#9aa3b2',1.5)+stroke(`M44 30H${X(.1)}`+v.replace('M','L'),physu10_B,3)+stroke(`M44 200H${X(.1)}V130`+e.replace('M','L'),physu10_R,3)+physu10_dash(`M${X(.1)} 14V200`,physu10_D,1)
++[0,.1,.2,.3].map(r=>stroke(`M${X(r)} 200v5`,physu10_D)+physu10_t(X(r),216,r?r.toFixed(2):'0',physu10_D,'middle',11)).join('')+physu10_t(40,34,'180',physu10_B,'end',11)+physu10_t(40,69,'90',physu10_B,'end',11)+stroke('M41 65h6',physu10_D)+physu10_t(40,134,'1800',physu10_R,'end',11)+physu10_t(52,24,'V (volts)',physu10_B,'start')+physu10_t(52,126,'E (N/C)',physu10_R,'start')+physu10_t(348,234,'r (m)',physu10_D,'end',11)+physu10_t(X(.2),56,'90 V',physu10_B)+plotDot({X:x=>x,Y:y=>y},X(.2),65,'#ffc93c')+physu10_t(X(.1)+6,126,'surface',physu10_D,'start',11))}
+
+/* wire */
+S('physu10_wire',bg(130)+stroke('M70 12V118','#e0763a',7)+[43,86].map(r=>physu10_dash(`M${70+r} 18V112`,physu10_V,2)).join('')+arrow(78,65,210,65,physu10_R,2.5)+physu10_t(113,126,'5.0 cm',physu10_V)+physu10_t(156,126,'10 cm',physu10_V)+physu10_t(40,24,'wire')+physu10_t(265,50,'E = 2kλ/r',physu10_R)+physu10_t(265,86,'dashed: equal V',physu10_V));
+
+/* flash circuit */
+S('physu10_flash',bg(170,'#f0ebff')+stroke('M50 40H310M50 140H310M50 40V70M50 100V140M180 40V75M180 105V140M310 40V65M310 115V140',physu10_K,2.5)+physu10_r(30,70,40,30,'#fff6d9',physu10_box)+physu10_t(50,90,'− +')+stroke('M160 85H200M160 95H200',physu10_K,4)+physu10_r(292,65,36,50,'#fff',`rx="16" ${physu10_box}`)+stroke('M300 100l8-20 8 20',  '#e0763a',3)+physu10_t(8,160,'battery + booster',physu10_K,'start')+physu10_t(180,160,'capacitor')+physu10_t(310,160,'flash tube')+physu10_t(206,80,'+Q',physu10_R,'start')+physu10_t(206,108,'−Q',physu10_B,'start'));
+
+/* parallel plates */
+S('physu10_plates',bg(180)+physu10_r(70,40,220,14,'#ff8a94',physu10_box)+physu10_r(70,120,220,14,'#8ec5ff',physu10_box)+[100,140,180,220,260].map(x=>arrow(x,58,x,116,physu10_V,2.5)).join('')+physu10_t(180,30,'+Q on area A')+physu10_t(180,156,'−Q')+stroke('M310 54V120M304 54h12M304 120h12',physu10_K,2)+physu10_t(328,92,'d',physu10_K,'middle',15)+physu10_t(42,92,'E',physu10_V,'middle',15));
+
+/* C against 1/d: A = 0.050 m2; 1/d in 1/m: 200, 250, 500, 1000 */
+{const X=u=>50+u*.27,Y=c=>155-c*.27;
+S('physu10_cgraph',bg(190)+stroke('M50 20V155H345','#9aa3b2',1.5)+stroke(`M50 155L${X(1050)} ${Y(464.6)}`,physu10_B,2.5)+[[1000,443],[500,221],[250,111],[200,89]].map(([u,c])=>physu10_c(X(u),Y(c),5,'#ffc93c')).join('')+[0,250,500,750,1000].map(u=>stroke(`M${X(u)} 155v5`,physu10_D)+physu10_t(X(u),171,u,physu10_D,'middle',11)).join('')+[200,400].map(c=>stroke(`M45 ${Y(c)}h5`,physu10_D)+physu10_t(42,Y(c)+4,c,physu10_D,'end',11)).join('')+physu10_t(56,18,'C (pF)',physu10_D,'start')+physu10_t(345,185,'1/d (1/m)',physu10_D,'end'))}
+
+/* cable and nested spheres */
+S('physu10_shapes',bg(150)+physu10_c(95,66,54,'#8ec5ff')+physu10_c(95,66,46,'#fff')+physu10_c(95,66,16,'#ff8a94')+arrow(95,66,95,51,physu10_K,1.5)+arrow(95,66,134,90,physu10_K,1.5)+physu10_t(84,62,'a')+physu10_t(124,74,'b')+physu10_t(95,140,'cable, end view')
++physu10_c(265,66,54,'#8ec5ff')+physu10_c(265,66,46,'#fff')+physu10_c(265,66,34,'#ff8a94')+physu10_t(265,71,'+Q',physu10_K,'middle',14)+physu10_t(265,140,'nested spheres'));
+
+/* series and parallel */
+S('physu10_circ',bg(170)+stroke('M14 80H49M59 80H105M115 80H150',physu10_K,2.5)+physu10_cap(54,80,'C₁')+physu10_cap(110,80,'C₂')+physu10_t(82,130,'series: same Q',physu10_B)
++stroke('M200 85H225M325 85H350M225 45V125M325 45V125M225 45H270M280 45H325M225 125H270M280 125H325',physu10_K,2.5)+physu10_cap(275,45,'C₁')+physu10_cap(275,125,'C₂')+physu10_t(275,160,'parallel: same V',physu10_B)+physu10_dash('M180 15V155',physu10_D,1));
+
+/* dielectric */
+S('physu10_diel',bg(170)+physu10_r(50,24,260,14,'#ff8a94',physu10_box)+physu10_r(50,132,260,14,'#8ec5ff',physu10_box)+physu10_r(60,46,240,78,'#fff6d9',physu10_box)+[90,135,180,225,270].map(x=>`<ellipse cx="${x}" cy="85" rx="12" ry="24" fill="#fff" ${physu10_box}/>`+physu10_t(x,76,'−',physu10_B,'middle',17)+physu10_t(x,104,'+',physu10_R,'middle',15)).join('')+physu10_t(180,17,'plate +Q')+physu10_t(180,162,'plate −Q')+physu10_t(30,89,'κ',physu10_K,'middle',16));
+
+/* photo day */
+S('physu10_photo',bg(170,'#fff6d9')+physu10_r(60,80,80,56,'#2b2b38','rx="8"')+physu10_c(100,108,20,'#8ec5ff')+physu10_r(70,66,30,16,'#fff',physu10_box)+stroke('M100 136L80 164M100 136L120 164',physu10_K,3)+`<path d="M108 62l20-24-4 18 24-6-20 20 22 6z" fill="#ffc93c" ${physu10_box}/>`+toonAt('j','laugh',236,62,1.2)+physu10_t(190,40,'say cheese'));
+
+/* V against q: 120 uF, Q = 0.036 C, V = 300 V */
+S('physu10_tri',bg(200)+`<path d="M55 165L315 45V165Z" fill="rgba(122,92,214,.22)"/>`+stroke('M55 18V165H345','#9aa3b2',1.5)+stroke('M55 165L315 45',physu10_B,3)+physu10_r(182,106.5,14,58.5,'#ffc93c',physu10_box)+physu10_t(189,185,'dq')+physu10_t(315,185,'Q = 0.036 C')+physu10_dash('M55 45H315V165',physu10_D,1)+physu10_t(50,49,'300',physu10_D,'end',11)+physu10_t(62,18,'V (volts)',physu10_D,'start')+physu10_t(250,135,'area = U',physu10_V,'middle',14)+physu10_t(165,100,'V = q/C',physu10_B,'end')+physu10_t(55,185,'0',physu10_D));
+
+/* energy density */
+S('physu10_dens',bg(160)+stroke('M110 50h90v90h-90zM110 50l34-28h90l-34 28M234 22v90l-34 28',physu10_K,2)+physu10_r(110,50,90,90,'rgba(122,92,214,.2)')+[132,156,180].map(x=>arrow(x,58,x,132,physu10_V,2.5)).join('')+physu10_t(56,100,'1 m³',physu10_K,'middle',15)+physu10_t(296,90,'u = ½ε₀E²',physu10_V,'middle',14));
+
+/* charge sharing */
+S('physu10_share',bg(130)+stroke('M20 65H62M72 65H132',physu10_K,2.5)+physu10_cap(67,65,'4.0 μF')+physu10_t(67,108,'12 V')+arrow(146,65,186,65,physu10_V,3)+stroke('M205 65H228M332 65H342M228 35V95M332 35V95M228 35H275M285 35H332M228 95H275M285 95H332',physu10_K,2.5)+physu10_cap(280,35)+physu10_cap(280,95)+physu10_t(280,14,'4.0 μF')+physu10_t(280,125,'12 μF')+physu10_t(280,70,'both 3.0 V',physu10_B));
+
+/* pulling plates */
+S('physu10_pull',bg(170)+physu10_r(90,44,180,14,'#ff8a94',physu10_box)+physu10_r(90,114,180,14,'#8ec5ff',physu10_box)+arrow(180,42,180,8,physu10_G,4)+physu10_t(232,22,'you pull: F',physu10_G)+[120,240].map(x=>arrow(x,62,x,110,physu10_V,2.5)).join('')+physu10_t(180,90,'gap x')+physu10_t(180,152,'the plates attract each other',physu10_D));
+
+/* defibrillator */
+S('physu10_aed',bg(160,'#eaf6ff')+physu10_r(36,30,110,90,'#d23c4a',`rx="12" ${physu10_box}`)+`<text x="91" y="70" text-anchor="middle" font-size="26" font-weight="900" fill="#fff">AED</text>`+physu10_t(91,102,'♥ ϟ','#fff','middle',20)+stroke('M146 60C190 40 200 70 236 62M146 90C190 120 200 90 236 100','#1d2433',2.5)+physu10_r(236,46,34,32,'#fff',`rx="6" ${physu10_box}`)+physu10_r(236,86,34,32,'#fff',`rx="6" ${physu10_box}`)+physu10_t(312,86,'two pads')+physu10_t(91,144,'150 μF, 1600 V'));
+
+/* membrane */
+S('physu10_memb',bg(160)+physu10_r(0,14,360,46,'#d9ecff')+physu10_r(0,100,360,46,'#d9ecff')+physu10_r(20,60,320,40,'#ffe0b0',physu10_box)+[50,110,170,230,290].map(x=>physu10_q(x,48,'+',9)+physu10_q(x,112,'−',9)).join('')+physu10_t(180,85,'membrane, about 7 nm')+physu10_t(14,28,'outside the cell',physu10_D,'start',11)+physu10_t(14,142,'inside the cell',physu10_D,'start',11)+physu10_t(346,142,'about 70 mV across',physu10_D,'end',11));
+
+/* boss and milestone */
+S('physu10_boss',bg(130,'#3a1d2b')+physu10_r(200,30,60,82,'#7a5cd6','rx="10"')+physu10_r(214,20,32,12,'#cfd6e2')+physu10_c(216,58,8,'#fff')+physu10_c(244,58,8,'#fff')+physu10_c(216,59,3,physu10_K)+physu10_c(244,59,3,physu10_K)+stroke('M212 92l9-8 9 8 9-8 9 8','#fff',3)+stroke('M268 40l22 10-12 8 22 12M192 40l-22 10 12 8-22 12','#ffc93c',3)+toonAt('j','point',20,30,1.1)+physu10_t(324,60,'MEGA','#ffe48a','middle',13)+physu10_t(324,78,'FARAD','#ffe48a','middle',13));
+S('physu10_mile',bg(130,'#eef7f2')+stroke('M30 100C100 100 90 45 180 62S270 35 330 40',physu10_K,3,'stroke-dasharray="7 6"')+[[30,100,'U9: Gauss','#27b3a7'],[180,62,'U10: volts','#ffc93c'],[330,40,'Milestone 4','#fff']].map(([x,y,n,c],i)=>physu10_c(x,y,9,c)+physu10_t(i===2?352:x+(i?0:14),y+26,n,physu10_K,i===2?'end':'middle')).join('')+stroke('M330 40V12',physu10_K)+`<path d="M330 12h22l-6 7 6 7h-22z" fill="${physu10_R}"/>`+toonAt('j','happy',172,0,.55));
+
+/* capacitor builder: A = a×0.010 m², d = slider×0.5 mm, kappa = slider/2, battery = slider×10 V */
+{const $=i=>document.getElementById('physu10'+i),e0=8.85e-12;let held=null;
+ const sig=x=>x===0?'0':x<10?x.toPrecision(3):String(+(x*(1+1e-9)).toPrecision(3));
+ function draw(){
+  const off=+$('m').value===2,a=+$('a').value,A=a*.01,d=+$('d').value*.5e-3,kap=+$('k').value/2,V0=+$('v').value*10,C=kap*e0*A/d;
+  if(!off)held=null;else if(held===null)held=C*V0;
+  const Q=off?held:C*V0,V=Q/C,E=V/d,U=Q*V/2;
+  /* picture: plate width grows with area, gap 1 mm = 24 px */
+  const w=80+a*22,x=180-w/2,g=d*18000,y=92-g/2;let o=bg(330,'#eaf6ff');
+  if(kap>1)o+=physu10_r(x,y,w,g,'#fff6d9');
+  o+=physu10_r(x,y-10,w,10,'#ff8a94',physu10_box)+physu10_r(x,y+g,w,10,'#8ec5ff',physu10_box);
+  const n=Math.max(1,Math.min(14,Math.round(Q*1e9/2)));
+  for(let i=0;i<n;i++){const px=x+w*(i+.5)/n;o+=physu10_t(px,y-13,'+',physu10_R,'middle',13)+physu10_t(px,y+g+21,'−',physu10_B,'middle',15)}
+  const m=Math.max(2,Math.min(9,Math.round(E/1e4)));for(let i=0;i<m;i++){const px=x+w*(i+.5)/m;o+=arrow(px,y+1,px,y+g-2,physu10_V,1.8)}
+  o+=physu10_t(12,18,off?'unhooked: Q stays':'battery on: V stays',off?physu10_R:physu10_G,'start',13)+physu10_t(348,18,'gap '+(d*1000).toFixed(1)+' mm',physu10_D,'end');
+  /* graph of U against gap 1.0 .. 5.0 mm */
+  const Uf=mm=>{const c=kap*e0*A/(mm/1000);return off?held*held/(2*c):c*V0*V0/2};
+  const top=Math.max(Uf(1),Uf(5)),X=mm=>72+(mm-1)*66,Y=u=>295-u/top*92;let p='';
+  for(let i=0;i<=80;i++){const mm=1+i*.05;p+=(i?'L':'M')+X(mm).toFixed(1)+' '+Y(Uf(mm)).toFixed(1)}
+  o+=physu10_r(6,170,348,154,'#fff','rx="10"')+stroke('M72 188V295H345','#9aa3b2',1.5)+stroke(p,physu10_B,3)+physu10_c(X(d*1000),Y(U),6,'#ffc93c')+[1,2,3,4,5].map(mm=>stroke(`M${X(mm)} 295v5`,physu10_D)+physu10_t(X(mm),312,mm,physu10_D,'middle',11)).join('')+physu10_t(62,Y(top)+4,sig(top*1e9),physu10_D,'end',11)+physu10_t(62,299,'0',physu10_D,'end',11)+physu10_t(56,184,'U (nJ)',physu10_D,'start',11)+physu10_t(345,184,'against gap (mm)',physu10_D,'end',11);
+  S('physu10_sim',o);
+  $('om').textContent=off?'unhooked':'connected';$('oa').textContent=A.toFixed(2)+' m²';$('od').textContent=(d*1000).toFixed(1)+' mm';$('ok').textContent=kap.toFixed(1);$('ov').textContent=V0+' V'+(off?' (not connected)':'');
+  $('v').disabled=off;
+  $('rc').textContent=sig(C*1e12)+' pF';$('rq').textContent=sig(Q*1e9)+' nC';$('rv').textContent=sig(V)+' V';$('re').textContent=sig(E/1000)+' kV/m';$('ru').textContent=sig(U*1e9)+' nJ'}
+ ['m','a','d','k','v'].forEach(i=>$(i).oninput=draw);draw()}
+</script>
+</body>
+</html>
