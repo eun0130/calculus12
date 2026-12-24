@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Physics U9: Gauss's law</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=STIX+Two+Text:ital,wght@0,500;1,500&family=Bangers&display=swap">
+<link rel="stylesheet" href="book.css">
+<style>
+/* this chapter only (shared look: book.css) */
+.say>div{min-width:0}
+.ex h4 .m,.ex h4 .m span{color:inherit;font-weight:inherit;margin:0}
+.parts .part>span{flex:1 1 100%}
+.physu9p{font-size:15px}
+.physu9go{display:block;margin-top:6px;font-size:13px;font-weight:700;color:var(--teal2)}
+.mapc em{margin-left:auto;color:var(--dim);font-style:normal;white-space:nowrap}
+</style>
+</head>
+<body>
+<div id="book">
+
+<!-- 1 -->
+<section class="pg" data-t="Cover">
+ <div class="cm cover"><span class="six">U9</span><span class="ep">PHYSICS · UNIVERSITY YEAR 2</span><h1>Gauss's law</h1>
+  <p style="color:#1d2433;font-weight:700">Fields from symmetry in one line</p>
+  <svg class="fig" viewBox="0 0 360 190" id="u9cover"></svg></div>
+ <div class="quote">Sit inside a metal box. Put a huge charge outside. Inside, the meter reads zero. Why can a thin wall of metal do that?<small>You will answer this on <a href="#p18">page 18</a>.</small></div>
+ <div class="cast"><div><svg viewBox="0 0 80 80" data-who="j" data-mood="happy"></svg><span><b>Jun</b><br>Second year. Once integrated a whole ball, charge by charge. It took all night.</span></div>
+  <div><svg viewBox="0 0 80 80" data-who="d" data-mood="point"></svg><span><b>Professor Delta</b><br>A cat shaped like Δ. Prefers the lazy way, if the lazy way is exact.</span></div></div>
+ <div class="mapc">
+  <div><b>?</b>Get ready<em>p. 2</em></div>
+  <div><b>01</b>Electric flux<em>p. 3</em></div>
+  <div><b>02</b>Gauss's law<em>p. 8</em></div>
+  <div><b>03</b>Spheres, wires and sheets<em>p. 14</em></div>
+  <div><b style="color:var(--teal)">✎</b>Together<em>p. 20</em></div>
+  <div><b style="color:var(--coral)">✦</b>Explore: the safe box<em>p. 21</em></div>
+  <div><b style="color:var(--blue)">⚙</b>Tech tool: field explorer<em>p. 22</em></div>
+  <div><b style="color:var(--violet)">✔</b>Review and boss battle<em>p. 23</em></div>
+  <div><b style="color:var(--violet)">⚑</b>Milestone check<em>p. 26</em></div></div>
+ <div class="hint">Swipe left or tap Next to turn the page →</div>
+</section>
+
+<!-- 2 -->
+<section class="pg" data-t="Get ready">
+ <div class="cm"><span class="nar">Warm-up</span>
+  <div class="say d" data-mood="happy"><div>This chapter stands on <a href="phys9.html#p11">Physics 12, electric field</a>. Six checks. Think, then tap.</div></div></div>
+ <div class="ready"><div class="from">Physics 12 · Chapter 9</div><h4>1 &nbsp;Field size at distance <m>r</m> from a point charge <m>Q</m>?</h4>
+  <div class="part"><button class="reveal" data-a="#E = \frac{kQ}{r^2}#, with #k = 8.99 × 10^9# N·m²/C². Away from +, toward −.">Show answer</button></div><a class="physu9go" href="phys9.html#p11">Rusty? Physics 12, the field ›</a></div>
+ <div class="ready"><div class="from">Physics 12 · Chapter 9</div><h4>2 &nbsp;Two charges both make a field at P. How do you get the total?</h4>
+  <div class="part"><button class="reveal" data-a="Add the two field vectors (superposition). Add arrows, not just sizes.">Show answer</button></div></div>
+ <div class="ready"><div class="from">Geometry</div><h4>3 &nbsp;Surface area of a sphere, radius 0.10 m?</h4>
+  <div class="part"><button class="reveal" data-a="#4πr^2 = 4π × 0.010 = 0.126# m².">Show answer</button></div></div>
+ <div class="ready"><div class="from">Geometry</div><h4>4 &nbsp;Area of the curved side of a can, radius <m>r</m>, length <m>L</m>?</h4>
+  <div class="part"><button class="reveal" data-a="#2πrL#: unroll it into a rectangle, circle length by can length.">Show answer</button></div></div>
+ <div class="ready"><div class="from">Maths · Integrals</div><h4>5 &nbsp;Find <m>∫_0^R s^2 ds</m>.</h4>
+  <div class="part"><button class="reveal" data-a="#\frac{R^3}{3}#.">Show answer</button></div><a class="physu9go" href="w10.html">Rusty? Maths chapter 10 ›</a></div>
+ <div class="ready"><div class="from">Vectors</div><h4>6 &nbsp;Dot product of vectors of length 4 and 5 with 60° between them?</h4>
+  <div class="part"><button class="reveal" data-a="#4 × 5 × cos 60° = 10#. It keeps only the part of one along the other.">Show answer</button></div></div>
+</section>
+
+<!-- 3 -->
+<section class="pg" data-ep="1" data-t="01 Catching the rain">
+ <div class="strip"><div class="n">01</div><div><small>Episode 1 <span class="stars" data-ep="1"></span></small><h1>Electric flux</h1></div></div>
+ <div class="goal"><b>Learning<br>goal</b><div>Measure how much field passes through a surface, flat or curved, open or closed.</div></div>
+ <p class="lead"><b>Flux</b> means “flow through”. It is the counting tool that Gauss's law needs.</p>
+ <div class="cm"><span class="nar">A wet November in Vancouver (a story)</span>
+  <svg class="fig" viewBox="0 0 360 170" id="u9rain"></svg>
+  <div class="say j" data-mood="think"><div>I hold a hoop in straight-down rain. Level, it catches lots. Upright, nothing.</div></div>
+  <div class="say d" data-mood="point"><div>Same rain, same hoop. Only the <b>angle</b> changed. An electric field through a surface is counted the same way, though nothing actually flows.</div></div></div>
+ <div class="think"><div class="tag">Think first</div>
+  <div class="q"><b>1</b><div>The hoop is tipped 60° from level. More or less than half the drops? <button class="reveal" data-a="Exactly half: the hoop's shadow on the ground has half the area, since cos 60° = 0.5.">Answer</button></div></div>
+  <div class="q"><b>2</b><div>A closed empty box sits in the rain. Drops go in at the lid and out at the floor (pretend they pass through). Net number trapped? <button class="reveal" data-a="Zero. Everything that goes in comes out. Remember this: it is the heart of Gauss's law.">Answer</button></div></div></div>
+</section>
+
+<!-- 4 -->
+<section class="pg" data-ep="1" data-t="01 The definition">
+ <div class="board"><h4>Electric flux</h4>
+  <span class="m eq">Φ = EA cos θ</span><small>uniform field, flat surface</small>
+  <span class="m eq">Φ = ∫E·dA</span><small>any surface (add up small patches)<br><br><m>E</m>: electric field, N/C. <m>A</m>: area, m². <m>θ</m>: angle between <m>E</m> and the <b>normal</b> (the line sticking straight out of the surface). <m>dA</m>: a tiny patch, drawn as an arrow along its normal, as long as its area. <m>Φ</m> (“phi”): flux, N·m²/C.</small></div>
+ <svg class="fig" viewBox="0 0 360 180" id="u9tilt"></svg>
+ <div class="cap">Three tilts of a 0.20 m² sheet in a 200 N/C field.</div>
+ <p class="physu9p"><m>E·dA = E dA cos θ</m> is a <b>dot product</b>. It keeps only the part of the field that pokes through. The <m>∫</m> over a surface is a double integral: <a href="u10.html">University maths U10</a> shows how to work those out.</p>
+ <div class="side tip"><b>Closed</b><span>For a <b>closed</b> surface (a box, a balloon), <m>dA</m> always points <b>out</b>. Field going out counts +, field coming in counts −. We then write <m>∮E·dA</m>: the ring means “all the way round”.</span></div>
+</section>
+
+<!-- 5 -->
+<section class="pg" data-ep="1" data-t="01 Why the cosine">
+ <h2 class="sec">How we know: the shadow area</h2>
+ <p class="physu9p">Draw the field as evenly spaced lines. Flux counts lines through the surface. A tilted sheet catches the same lines as its shadow, the face-on area <m>A cos θ</m>. So <m>Φ = E × A cos θ</m>.</p>
+ <svg class="fig" viewBox="0 0 360 180" id="u9shadow"></svg>
+ <div class="cap">The tilted sheet (blue) and its face-on shadow (orange) cut the same five lines.</div>
+ <div class="proof"><h4>A box in a uniform field gets zero</h4><ol>
+  <li>Field <m>E</m> points along <m>x</m>. The box has side <m>a</m>.</li>
+  <li>Four faces have normals at 90° to <m>E</m>: <m>cos 90° = 0</m>.</li>
+  <li>Left face: normal points back, <m>Φ = −Ea^2</m>.</li>
+  <li>Right face: <m>Φ = +Ea^2</m>. Total: <b>0</b>.</li></ol><div class="qed">∎</div></div>
+ <svg class="fig" viewBox="0 0 360 180" id="u9box"></svg>
+ <div class="cap">With <m>E = 300</m> N/C and <m>a = 0.20</m> m: <m>−12 + 12 = 0</m> N·m²/C.</div>
+</section>
+
+<!-- 6 -->
+<section class="pg" data-ep="1" data-t="01 Worked examples">
+ <div class="ex"><h4><span>Example 1</span>A 0.50 m × 0.40 m sheet in a uniform 200 N/C field. Flux when the normal is at 0°, 60°, 90° to the field?</h4><div class="sol"><b>Solution</b>
+  <m>A = 0.20</m> m², <m>EA = 40</m> N·m²/C<span class="why">The most this sheet can get.</span>
+  <m>40 cos 0° = 40</m>, <m>40 cos 60° = 20</m>, <m>40 cos 90° = 0</m><span class="why">The angle is measured from the normal.</span>
+  <div class="ans">40, 20 and 0 N·m²/C</div></div></div>
+ <div class="ex"><h4><span>Example 2</span>A square, <m>0 ≤ x ≤ 0.30</m> m and <m>0 ≤ y ≤ 0.30</m> m. The field is straight through it, with size <m>E = 400x</m> N/C (made-up).</h4><div class="sol"><b>Solution</b>
+  <svg class="fig" viewBox="0 0 360 170" id="u9strip"></svg>
+  strip of width <m>dx</m>: area <m>0.30 dx</m><span class="why">E is nearly constant inside one thin strip.</span>
+  <m>Φ = ∫_0^{0.30} 400x × 0.30 dx = 120 ∫_0^{0.30} x dx</m><span class="why">Add all strips.</span>
+  <m>= 60 × 0.30^2 = 5.4</m>
+  <div class="ans">5.4 N·m²/C</div></div></div>
+ <div class="ex"><h4><span>Example 3</span>A dome (half a sphere, radius 0.10 m) sits flat-side down. A uniform field of 500 N/C points straight up. Flux out through the curved part?</h4><div class="sol"><b>Solution</b>
+  close the dome with its flat disc<span class="why">Now it is a closed surface.</span>
+  total flux <m>= 0</m><span class="why">Uniform field: in equals out.</span>
+  disc: <m>Φ = −E πR^2 = −500 × 0.0314 = −15.7</m><span class="why">Field goes in through the disc.</span>
+  <div class="ans">dome: +15.7 N·m²/C, with no curved integral at all</div></div></div>
+</section>
+
+<!-- 7 -->
+<section class="pg" data-ep="1" data-t="01 Practice and mistakes">
+ <div class="prob"><div class="goalmini">You can find a flux.</div><h4>Problem set 1</h4><div class="parts">
+  <div class="part">(1) <m>E = 500</m> N/C, <m>A = 0.020</m> m², <m>θ = 0</m>. Flux? <button class="reveal" data-a="#500 × 0.020 = 10# N·m²/C.">Answer</button></div>
+  <div class="part">(2) Same, with the normal at 30° to the field. <button class="reveal" data-a="#10 cos 30° = 8.7# N·m²/C.">Answer</button></div>
+  <div class="part">(3) A circle of radius 0.10 m faces a 1000 N/C field. <button class="reveal" data-a="#1000 × π × 0.010 = 31# N·m²/C.">Answer</button></div>
+  <div class="part">(4) A closed shoebox in a uniform field, no charge inside. Total flux? <button class="reveal" data-a="Zero: every line that enters also leaves.">Answer</button></div>
+  <div class="part">(5) Strip <m>0 ≤ x ≤ 0.20</m>, <m>0 ≤ y ≤ 0.40</m> m, field through it <m>E = 50y</m>. Flux? <button class="reveal" data-a="#∫_0^{0.40} 50y × 0.20 dy = 5 × 0.40^2 = 0.80# N·m²/C.">Answer</button></div>
+ </div></div>
+ <div class="cm"><span class="nar">Jun's homework</span>
+  <div class="say j" data-mood="proud"><div>“The sheet makes 30° with the field, so <m>Φ = EA cos 30°</m>.”</div></div>
+  <div class="say d" data-mood="point"><div>Test it at 0°: a sheet lying <b>along</b> the field catches nothing, but your rule gives the maximum. <m>θ</m> is from the normal, so here <m>θ = 60°</m>.</div></div></div>
+ <div class="warn"><h4>Common mistake</h4>
+  <p class="no">Using the angle between the field and the surface.</p>
+  <p class="yes">Use the angle between the field and the <b>normal</b>. With <m>EA = 10</m>: the right flux is <m>10 cos 60° = 5.0</m>, not 8.7.</p></div>
+ <div class="further"><div class="tag">Think further</div><p class="physu9p">A net in a river: which single idea gives the litres per second through it?</p>
+  <div class="part"><button class="reveal" data-a="The same integral with water velocity in place of E: ∫v·dA. Flux began as a flow idea.">Show idea</button></div></div>
+</section>
+
+<!-- 8 -->
+<section class="pg" data-ep="2" data-t="02 The balloon around a charge">
+ <div class="strip"><div class="n">02</div><div><small>Episode 2 <span class="stars" data-ep="2"></span></small><h1>Gauss's law</h1></div></div>
+ <div class="goal"><b>Learning<br>goal</b><div>Know the law that links the flux out of a closed surface to the charge inside, and why it is true.</div></div>
+ <p class="lead">It is one of Maxwell's four equations, the rules behind all of electricity and magnetism.</p>
+ <div class="cm"><span class="nar">A thought experiment</span>
+  <svg class="fig" viewBox="0 0 360 230" id="u9balloons"></svg>
+  <div class="say j" data-mood="think"><div>A charge sits in an imaginary balloon. Blow the balloon up. The field on it gets weaker…</div></div>
+  <div class="say d" data-mood="happy"><div>…and the balloon gets bigger. Which wins?</div></div></div>
+ <div class="think"><div class="tag">Think first</div>
+  <div class="q"><b>1</b><div>Double the radius. What happens to <m>E</m> and to the area? <button class="reveal" data-a="E becomes #\frac{1}{4}#, area becomes 4 times. The product E × area does not change.">Answer</button></div></div>
+  <div class="q"><b>2</b><div>Count the lines: how many cross the small circle, and the big one? <button class="reveal" data-a="12 and 12. No line starts or stops in empty space.">Answer</button></div></div></div>
+</section>
+
+<!-- 9 -->
+<section class="pg" data-ep="2" data-t="02 The law">
+ <div class="board"><h4>Gauss's law</h4>
+  <span class="m eq">∮E·dA = \frac{Q_{\t{in}}}{ε_0}</span>
+  <small><br>The total flux <b>out</b> of any closed surface equals the net charge inside it, divided by <m>ε_0 = 8.85 × 10^{−12}</m> C²/(N·m²).<br><br><m>Q_{\t{in}}</m>: all charge inside, signs included. The surface is imaginary; you choose it. It is called a <b>Gaussian surface</b>. (In vacuum, or air to a very good approximation.)</small></div>
+ <p class="physu9p">The constant is Coulomb's <m>k</m> in a new coat: <m>k = \frac{1}{4πε_0}</m>.</p>
+ <table class="tbl"><tr><th>r (m)</th><th>E (N/C)</th><th>area (m²)</th><th>E × area</th></tr>
+  <tr><td>0.10</td><td>899</td><td>0.126</td><td>113</td></tr><tr><td>0.20</td><td>225</td><td>0.503</td><td>113</td></tr><tr><td>0.50</td><td>36.0</td><td>3.14</td><td>113</td></tr></table>
+ <div class="cap">A +1.0 nC point charge. And <m>Q/ε_0 = 1.0 × 10^{−9} ÷ 8.85 × 10^{−12} = 113</m>.</div>
+ <div class="see"><b>See</b><div class="physu9p">Charge outside the surface changes <m>E</m> <b>on</b> the surface, but adds zero to the <b>total</b> flux.</div></div>
+</section>
+
+<!-- 10 -->
+<section class="pg" data-ep="2" data-t="02 Why it is true">
+ <h2 class="sec">Why it is true</h2>
+ <p class="physu9p">Take a point charge <m>q</m> and any lumpy closed surface. Look at one tiny patch at distance <m>r</m>.</p>
+ <svg class="fig" viewBox="0 0 360 200" id="u9solid"></svg>
+ <div class="cap">A thin cone from the charge cuts a small patch near by and a large patch far away.</div>
+ <div class="proof"><h4>Proof</h4><ol>
+  <li><m>dΦ = \frac{kq}{r^2} dA cos θ</m></li>
+  <li><m>\frac{dA cos θ}{r^2}</m> is the area the cone cuts on a sphere of radius 1. Call it <m>dΩ</m> (a “solid angle”). Distance and tilt have cancelled.</li>
+  <li><m>Φ = kq ∮dΩ = kq × 4π = \frac{q}{ε_0}</m></li>
+  <li><b>Charge outside:</b> each cone goes in and comes out again. <m>−dΩ + dΩ = 0</m>.</li>
+  <li><b>Many charges:</b> fields add, so their fluxes add.</li></ol><div class="qed">∎</div></div>
+ <div class="cm"><div class="say j" data-mood="wow"><div>So it works for a sphere, a box, or a potato!</div></div>
+  <div class="say d" data-mood="happy"><div>Any closed potato. The divergence theorem says the same thing for every point of space: see <a href="u11.html#p24">University maths U11</a>.</div></div></div>
+</section>
+
+<!-- 11 -->
+<section class="pg" data-ep="2" data-t="02 How we know">
+ <h2 class="sec">How we know: experiments</h2>
+ <p class="physu9p"><b>Faraday's ice pail (1843).</b> Michael Faraday lowered a charged metal ball into a metal pail connected to a charge detector. The detector showed the same reading wherever the ball was inside, and kept it when the ball touched the bottom and gave up its charge.</p>
+ <svg class="fig" viewBox="0 0 360 200" id="u9pail"></svg>
+ <div class="cap">Charge <m>+q</m> inside pulls <m>−q</m> to the inner wall and leaves <m>+q</m> outside.</div>
+ <p class="physu9p">Gauss explains it: inside the metal wall <m>E = 0</m>, so a surface drawn there has zero flux, so the total charge inside it is zero.</p>
+ <p class="physu9p"><b>A very sharp test.</b> If Coulomb's <m>\frac{1}{r^2}</m> were slightly wrong, a charged hollow ball would have a field inside. In 1936 Plimpton and Lawton looked for it and found none: the power 2 is right to within about 2 parts in a billion.</p>
+ <div class="side"><b>Note</b><span>Gauss's law and <m>\frac{1}{r^2}</m> stand or fall together.</span></div>
+</section>
+
+<!-- 12 -->
+<section class="pg" data-ep="2" data-t="02 Worked examples">
+ <div class="ex"><h4><span>Example 4</span>A closed bag holds a +5.0 nC charge (made-up). Total flux out?</h4><div class="sol"><b>Solution</b>
+  <m>Φ = \frac{Q}{ε_0} = \frac{5.0 × 10^{−9}}{8.85 × 10^{−12}}</m><span class="why">The bag's shape does not matter.</span>
+  <div class="ans">565 N·m²/C</div></div></div>
+ <div class="ex"><h4><span>Example 5</span>A +3.0 μC charge sits at the centre of a cube. Flux through one face?</h4><div class="sol"><b>Solution</b>
+  <svg class="fig" viewBox="0 0 360 160" id="u9cube"></svg>
+  all six faces: <m>\frac{3.0 × 10^{−6}}{8.85 × 10^{−12}} = 3.39 × 10^5</m><span class="why">Gauss for the whole cube.</span>
+  one face: <m>÷ 6</m><span class="why">By symmetry each face gets the same. Centre only!</span>
+  <div class="ans">5.65 × 10⁴ N·m²/C</div></div></div>
+ <div class="ex"><h4><span>Example 6</span>Inside a surface: +8.0 nC and −2.0 nC. Outside it: +10 nC. Total flux?</h4><div class="sol"><b>Solution</b>
+  <m>Q_{\t{in}} = 8.0 − 2.0 = 6.0</m> nC<span class="why">The outside charge does not count.</span>
+  <m>Φ = \frac{6.0 × 10^{−9}}{8.85 × 10^{−12}}</m>
+  <div class="ans">678 N·m²/C, outward</div></div></div>
+</section>
+
+<!-- 13 -->
+<section class="pg" data-ep="2" data-t="02 Practice and mistakes">
+ <div class="prob"><div class="goalmini">You can use Gauss's law.</div><h4>Problem set 2</h4><div class="parts">
+  <div class="part">(1) The flux out of a box is 1000 N·m²/C. Charge inside? <button class="reveal" data-a="#Q = ε_0 Φ = 8.85 × 10^{−12} × 1000 = 8.85 × 10^{−9}# C = 8.85 nC.">Answer</button></div>
+  <div class="part">(2) A sphere holds +4 nC and −4 nC. Total flux? <button class="reveal" data-a="Zero: the net charge inside is zero.">Answer</button></div>
+  <div class="part">(3) The radius of a sphere round a charge is doubled. New flux? <button class="reveal" data-a="The same. Only the charge inside matters.">Answer</button></div>
+  <div class="part">(4) A 1.0 nC charge is exactly at one corner of a cube. Flux through the cube? <button class="reveal" data-a="Eight such cubes surround the charge, so it gets one eighth: #113 ÷ 8 = 14# N·m²/C.">Answer</button></div>
+  <div class="part">(5) Flux through a closed surface is −200 N·m²/C. Charge inside? <button class="reveal" data-a="#8.85 × 10^{−12} × (−200) = −1.77 × 10^{−9}# C, a negative charge of 1.8 nC.">Answer</button></div>
+ </div></div>
+ <div class="cm"><span class="nar">Jun's homework, two charges +q and −q</span>
+  <div class="say j" data-mood="proud"><div>“Flux is zero, so <m>E = 0</m> everywhere on my sphere.”</div></div>
+  <div class="say d shout" data-mood="wow"><div><span class="sfx s">Nope!</span> Field goes out on one side and in on the other. They cancel in the <b>sum</b>, not at each point.</div></div></div>
+ <div class="warn"><h4>Common mistake</h4>
+  <p class="no"><m>Φ = 0</m> means <m>E = 0</m>.</p>
+  <p class="yes"><m>Φ = 0</m> means net charge inside is zero. Only <b>symmetry</b> lets you pull <m>E</m> out of the integral.</p></div>
+ <div class="further"><div class="tag">Think further</div><p class="physu9p">Gravity is also <m>\frac{1}{r^2}</m>. What would “Gauss's law for gravity” count?</p>
+  <div class="part"><button class="reveal" data-a="The mass inside: ∮g·dA = −4πGM. So inside a uniform planet g grows in proportion to r.">Show idea</button></div></div>
+</section>
+
+<!-- 14 -->
+<section class="pg" data-ep="3" data-t="03 The one-line trick">
+ <div class="strip"><div class="n">03</div><div><small>Episode 3 <span class="stars" data-ep="3"></span></small><h1>Spheres, wires and sheets</h1></div></div>
+ <div class="goal"><b>Learning<br>goal</b><div>Use symmetry to turn Gauss's law into one line of algebra.</div></div>
+ <p class="lead">Gauss's law is always true. It is only <b>easy</b> when you can guess the direction of <m>E</m> and where its size is constant.</p>
+ <div class="cm"><span class="nar">The all-night integral</span>
+  <div class="say j" data-mood="facepalm"><div>Field of a charged ball: I cut it into charges and added every vector. Six hours.</div></div>
+  <div class="say d" data-mood="point"><div>A ball looks the same from every side. So which way can <m>E</m> point?</div></div>
+  <div class="say j" data-mood="wow"><div>Only straight out! And the same size all round a sphere.</div></div></div>
+ <svg class="fig" viewBox="0 0 360 170" id="u9shapes"></svg>
+ <div class="cap">Three symmetries, three Gaussian surfaces: sphere, can, pillbox.</div>
+ <svg class="fig" viewBox="0 0 360 214" id="u9recipe"></svg>
+ <div class="think"><div class="tag">Think first</div>
+  <div class="q"><b>1</b><div>A very long straight charged wire. Which way does <m>E</m> point? <button class="reveal" data-a="Straight out from the wire. Any lean along the wire would have no reason to pick one end.">Answer</button></div></div></div>
+</section>
+
+<!-- 15 -->
+<section class="pg" data-ep="3" data-t="03 Spheres">
+ <h2 class="sec">Spheres</h2>
+ <p class="physu9p">Surface: a sphere of radius <m>r</m>. <m>E</m> is constant on it and along <m>dA</m>, so the integral is just <m>E × 4πr^2</m>:</p>
+ <div class="board"><h4>Every round charge</h4><span class="m eq">E × 4πr^2 = \frac{Q_{\t{in}}}{ε_0}, E = \frac{kQ_{\t{in}}}{r^2}</span></div>
+ <div class="tbl-wrap"><table class="tbl"><tr><th>charge Q, radius R</th><th>r &lt; R</th><th>r &gt; R</th></tr>
+  <tr><td>thin shell</td><td>0</td><td><m>\frac{kQ}{r^2}</m></td></tr>
+  <tr><td>solid ball, even charge</td><td><m>\frac{kQr}{R^3}</m></td><td><m>\frac{kQ}{r^2}</m></td></tr></table></div>
+ <div class="proof"><h4>Inside the solid ball</h4><ol>
+  <li>Charge per volume <m>ρ</m> (“rho”) is the same everywhere.</li>
+  <li><m>Q_{\t{in}} = Q × \frac{\frac{4}{3}πr^3}{\frac{4}{3}πR^3} = Q \frac{r^3}{R^3}</m></li>
+  <li><m>E = \frac{kQ_{\t{in}}}{r^2} = \frac{kQr}{R^3}</m></li></ol><div class="qed">∎</div></div>
+ <svg class="fig" viewBox="0 0 360 210" id="u9graph"></svg>
+ <div class="cap"><m>Q = 2.0</m> nC, <m>R = 0.10</m> m. Ball (blue) and shell (red dashed) agree outside.</div>
+ <div class="side tip"><b>Outside</b><span>Any round charge acts like a point at its centre. That is why planets can be treated as points (<a href="phys8.html">Physics 12, gravitation</a>).</span></div>
+</section>
+
+<!-- 16 -->
+<section class="pg" data-ep="3" data-t="03 Wires and sheets">
+ <h2 class="sec">Long wire</h2>
+ <p class="physu9p"><m>λ</m> (“lambda”) is charge per metre. Surface: a can of radius <m>r</m>, length <m>L</m>. The end caps get zero flux (<m>E</m> slides along them).</p>
+ <div class="proof"><h4>Wire</h4><ol><li><m>E × 2πrL = \frac{λL}{ε_0}</m></li><li><m>E = \frac{λ}{2πε_0 r} = \frac{2kλ}{r}</m></li></ol><div class="qed">∎</div></div>
+ <h2 class="sec">Huge flat sheet</h2>
+ <p class="physu9p"><m>σ</m> (“sigma”) is charge per square metre. Surface: a pillbox poking through, with end area <m>A</m>. Flux leaves <b>both</b> ends.</p>
+ <div class="proof"><h4>Sheet</h4><ol><li><m>2EA = \frac{σA}{ε_0}</m></li><li><m>E = \frac{σ}{2ε_0}</m>, the same at every distance</li></ol><div class="qed">∎</div></div>
+ <svg class="fig" viewBox="0 0 360 200" id="u9plates"></svg>
+ <div class="cap">Two opposite sheets: fields add between (<m>σ/ε_0</m>) and cancel outside.</div>
+ <p class="physu9p">This is the uniform field of the <a href="phys9.html#p15">Physics 12 parallel plates</a>, now proved. It is ideal: real wires and sheets only behave this way close up and far from their ends.</p>
+</section>
+
+<!-- 17 -->
+<section class="pg" data-ep="3" data-t="03 Worked examples">
+ <div class="ex"><h4><span>Example 7</span>A shell, <m>R = 0.15</m> m, carries +6.0 nC. Field at 0.10 m and at 0.30 m?</h4><div class="sol"><b>Solution</b>
+  0.10 m is inside: <m>Q_{\t{in}} = 0</m>, so <m>E = 0</m>
+  0.30 m, outside:<br><m>E = \frac{8.99 × 10^9 × 6.0 × 10^{−9}}{0.30^2} = 599</m> N/C<span class="why">Like a point charge.</span>
+  <div class="ans">0 and 599 N/C</div></div></div>
+ <div class="ex"><h4><span>Example 8</span>A long wire has <m>λ = 2.0</m> nC/m. Field at 5.0 cm and 10 cm?</h4><div class="sol"><b>Solution</b>
+  <m>E = \frac{2kλ}{r}</m><span class="why">The wire formula.</span>
+  <m>= \frac{2 × 8.99 × 10^9 × 2.0 × 10^{−9}}{0.050} = 719</m> N/C
+  <br>at 0.10 m: half, 360 N/C<span class="why">1/r, not 1/r².</span>
+  <div class="ans">719 N/C, 360 N/C</div></div></div>
+ <div class="ex"><h4><span>Example 9</span>A ball of radius 0.10 m has uneven charge density <m>ρ = ρ_0 \frac{r}{R}</m>, <m>ρ_0 = 1.0 × 10^{−6}</m> C/m³ (made-up). Field at 0.050 m?</h4><div class="sol"><b>Solution</b>
+  thin shell of radius <m>s</m>: volume <m>4πs^2 ds</m><span class="why">Charge changes with radius, so add shells.</span>
+  <m>Q_{\t{in}} = ∫_0^r ρ_0 \frac{s}{R} 4πs^2 ds = \frac{πρ_0 r^4}{R}</m>
+  <m>E = \frac{Q_{\t{in}}}{4πε_0 r^2} = \frac{ρ_0 r^2}{4ε_0 R}</m><span class="why">Gauss on a sphere of radius r.</span>
+  <m>= \frac{1.0 × 10^{−6} × 0.0025}{4 × 8.85 × 10^{−12} × 0.10} = 706</m>
+  <div class="ans">706 N/C, outward</div></div></div>
+</section>
+
+<!-- 18 -->
+<section class="pg" data-ep="3" data-t="03 Metals: the riddle">
+ <h2 class="sec">Metals and the riddle</h2>
+ <p class="physu9p">A <b>conductor</b> (metal) has charges free to move. If there were a field inside, they would move. So once everything settles: <b><m>E = 0</m> inside the metal</b>. Then Gauss says any extra charge sits on the <b>surface</b>.</p>
+ <svg class="fig" viewBox="0 0 360 180" id="u9metal"></svg>
+ <div class="cap">A metal shell in an outside field: surface charges rearrange until the inside is field-free.</div>
+ <div class="cm"><span class="nar">The riddle from the cover</span>
+  <div class="say j" data-mood="wow"><div>The wall's own charges shuffle to cancel the outside field inside the box!</div></div>
+  <div class="say d" data-mood="happy"><div>Right. It is called a <b>Faraday cage</b>. Note that Gauss alone gives zero flux, not zero field. The metal's free charges do the rest.</div></div></div>
+ <div class="board"><h4>Just outside a metal</h4><span class="m eq">E = \frac{σ}{ε_0}</span><small>Pillbox with one end in the metal (no flux there), one outside. <m>σ</m> is the surface charge right at that spot.</small></div>
+</section>
+
+<!-- 19 -->
+<section class="pg" data-ep="3" data-t="03 Practice and mistakes">
+ <div class="prob"><div class="goalmini">You can use symmetry.</div><h4>Problem set 3</h4><div class="parts">
+  <div class="part">(1) Field inside an empty charged spherical shell? <button class="reveal" data-a="Zero everywhere inside: no charge inside any sphere there, and the symmetry is perfect.">Answer</button></div>
+  <div class="part">(2) Solid ball, <m>Q = 8.0</m> nC, <m>R = 0.20</m> m. Field at 0.10 m? <button class="reveal" data-a="#E = \frac{8.99 × 10^9 × 8.0 × 10^{−9} × 0.10}{0.20^3} = 899# N/C.">Answer</button></div>
+  <div class="part">(3) Wire with 5.0 nC/m: field at 0.30 m? <button class="reveal" data-a="#\frac{2 × 8.99 × 10^9 × 5.0 × 10^{−9}}{0.30} = 300# N/C.">Answer</button></div>
+  <div class="part">(4) Sheet with <m>σ = 1.77 × 10^{−8}</m> C/m². Field? <button class="reveal" data-a="#\frac{1.77 × 10^{−8}}{2 × 8.85 × 10^{−12}} = 1.0 × 10^3# N/C, at any distance.">Answer</button></div>
+  <div class="part">(5) A wire (+λ) runs down the middle of a metal tube carrying −λ per metre. Field outside the tube? <button class="reveal" data-a="Zero: the net charge inside a can round both is zero, and the symmetry is perfect. This is how a coaxial cable keeps its field in.">Answer</button></div>
+ </div></div>
+ <div class="cm"><span class="nar">Jun's homework, solid ball at half radius</span>
+  <div class="say j" data-mood="proud"><div>“<m>E = \frac{kQ}{(R/2)^2}</m>, four times the surface field.”</div></div>
+  <div class="say d" data-mood="point"><div>Only <m>\frac{1}{8}</m> of the charge is inside <m>R/2</m>. So <m>E = \frac{k(Q/8)}{R^2/4}</m>: <b>half</b> the surface field.</div></div></div>
+ <div class="warn"><h4>Common mistake</h4><p class="no">Using the total <m>Q</m> inside the ball.</p><p class="yes">Use only <m>Q_{\t{in}}</m>, the charge inside your Gaussian surface.</p></div>
+ <div class="further"><div class="tag">Think further</div><p class="physu9p">Why can't you find the field of a short charged rod this way?</p>
+  <div class="part"><button class="reveal" data-a="Gauss is still true, but E changes in size and direction over any can, so it cannot leave the integral. Integrate the charges instead.">Show idea</button></div></div>
+</section>
+
+<!-- 20 -->
+<section class="pg" data-t="Together">
+ <div class="together"><div class="tag">Together</div>
+  <p class="physu9p">Find <m>E</m> inside an evenly charged ball (radius <m>R</m>, charge <m>Q</m>). Tap a tile, then its box.</p>
+  <p class="physu9p">Step 1. Gaussian surface: <span class="blank" data-k="sphere, radius r"></span></p>
+  <p class="physu9p">Step 2. Flux: <m>∮E·dA =</m> <span class="blank" data-k="E × 4πr²"></span></p>
+  <p class="physu9p">Step 3. Charge inside: <m>Q_{\t{in}} =</m> <span class="blank" data-k="Q r³/R³"></span></p>
+  <p class="physu9p">Step 4. Gauss: flux <m>=</m> <span class="blank" data-k="Q in / ε₀"></span></p>
+  <p class="physu9p">Step 5. So <m>E =</m> <span class="blank" data-k="kQr/R³"></span></p>
+  <div class="picks"><button>Q r³/R³</button><button>kQr/R³</button><button>sphere, radius r</button><button>Q in / ε₀</button><button>E × 4πr²</button></div>
+  <p class="done">Done! Six hours of integrals in five lines.</p></div>
+ <svg class="fig" viewBox="0 0 360 190" id="u9ball"></svg>
+ <div class="cap">Only the darker core, radius <m>r</m>, counts.</div>
+ <div class="cm"><div class="say j" data-mood="cheer"><div>Check at <m>r = R</m>: <m>kQ/R^2</m>. It joins the outside formula!</div></div>
+  <div class="say d" data-mood="happy"><div>Always check the join.</div></div></div>
+</section>
+
+<!-- 21 -->
+<section class="pg explore" data-t="Explore: the safe box">
+ <div class="strip"><div class="n">✦</div><div><small>Explore &amp; connect</small><h1>The safe box</h1></div></div>
+ <div class="cm"><span class="nar">A storm on the Sea-to-Sky Highway (a story)</span>
+  <svg class="fig" viewBox="0 0 360 170" id="u9car"></svg>
+  <div class="say j" data-mood="sad"><div>Lightning! Is the car safe? Is it the rubber tyres?</div></div>
+  <div class="say d" data-mood="point"><div>Not the tyres. A closed metal body carries the current around the outside, a bit like a Faraday cage. Stay in, windows shut, hands off the metal. A soft-top gives no such shield.</div></div></div>
+ <div class="side"><b>MRI</b><span>MRI scanners sit in rooms lined with metal, a cage that keeps outside radio noise away from the faint signals.</span></div>
+ <div class="side"><b>Cable</b><span>A coaxial TV cable: wire in the middle, metal tube around. The signal's field stays between them.</span></div>
+ <svg class="fig" viewBox="0 0 360 170" id="u9coax"></svg>
+ <div class="cap">Coaxial cable, cut across.</div>
+ <div class="further"><div class="tag">Try it</div><p class="physu9p">Wrap a phone in kitchen foil and call it. What might happen, and why?</p>
+  <div class="part"><button class="reveal" data-a="It may stop ringing: the metal shields much of the radio wave. Gaps can let signal in, so results vary. Static fields and radio waves are related but not the same case.">Show idea</button></div></div>
+</section>
+
+<!-- 22 -->
+<section class="pg tool" data-t="Tech tool: field explorer">
+ <div class="strip"><div class="n">⚙</div><div><small>Tech tool</small><h1>Field explorer</h1></div></div>
+ <div class="cm"><svg class="fig" viewBox="0 0 360 370" id="u9sim"></svg>
+  <label>Shape: <b id="physu9os"></b><input type="range" id="physu9s" min="1" max="4" value="2"></label>
+  <label>Charge: <b id="physu9oq"></b><input type="range" id="physu9q" min="1" max="10" value="2"></label>
+  <label>Distance r: <b id="physu9or"></b><input type="range" id="physu9r" min="2" max="30" value="5"></label>
+  <div class="read"><div>charge inside<b id="physu9rq"></b></div><div>flux<b id="physu9rf"></b></div><div>E<b id="physu9re"></b></div></div></div>
+ <div class="think"><div class="tag">Try these</div>
+  <div class="q"><b>1</b><div>Shell: slide <m>r</m> past 0.10 m. What jumps? <button class="reveal" data-a="E jumps from 0 to kQ/R²: the surface now holds the charge.">Answer</button></div></div>
+  <div class="q"><b>2</b><div>Wire against ball: double <m>r</m> outside. <button class="reveal" data-a="Ball: E becomes a quarter. Wire: E becomes a half.">Answer</button></div></div>
+  <div class="q"><b>3</b><div>Sheet: what changes when you slide <m>r</m>? <button class="reveal" data-a="Nothing: E is the same at every distance from an endless sheet.">Answer</button></div></div></div>
+ <div class="side"><b>Model</b><span>Shell and ball have <m>R = 0.10</m> m. Wire: flux and charge are for a 1 m long can. Sheet: for a pillbox with 1 m² ends, at distance <m>r</m> on each side.</span></div>
+</section>
+
+<!-- 23 -->
+<section class="pg review" data-t="Review: summary">
+ <div class="strip"><div class="n">✔</div><div><small>Chapter review</small><h1>The whole chapter</h1></div></div>
+ <div class="board"><h4>Two lines</h4><span class="m eq">Φ = ∫E·dA</span><span class="m eq">∮E·dA = \frac{Q_{\t{in}}}{ε_0}</span></div>
+ <div class="tbl-wrap"><table class="tbl"><tr><th>charge</th><th>field</th></tr>
+  <tr><td>point, or outside a round charge</td><td><m>kQ/r^2</m></td></tr>
+  <tr><td>inside a shell</td><td>0</td></tr>
+  <tr><td>inside an even ball</td><td><m>kQr/R^3</m></td></tr>
+  <tr><td>long wire</td><td><m>2kλ/r</m></td></tr>
+  <tr><td>sheet</td><td><m>σ/(2ε_0)</m></td></tr>
+  <tr><td>just outside metal</td><td><m>σ/ε_0</m></td></tr></table></div>
+ <div class="sum"><h4>Recipe</h4><p class="physu9p"><span class="hl">Symmetry → surface → <m>E ×</m> area <m>= Q_{\t{in}}/ε_0</m></span><br><m>k = 8.99 × 10^9</m>, <m>ε_0 = 8.85 × 10^{−12}</m> (SI units).</p></div>
+ <div class="sum"><h4>Where next</h4><p class="physu9p">Potential from a field (next chapter; review <a href="phys10.html">Physics 12, potential</a>). The vector form: <a href="u11.html">University maths U11</a>.</p></div>
+</section>
+
+<!-- 24 -->
+<section class="pg review" data-t="Review: 1–7">
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>1 &nbsp;<m>E = 300</m> N/C, area 0.10 m², normal at 60° to <m>E</m>. Flux?</h4>
+  <div class="mc">
+   <button data-w="You left out the angle: #300 × 0.10 = 30#. At 60° the shadow area is half, 0.05 m². Rule: Φ = EA cos θ.">30 N·m²/C</button>
+   <button data-r="#30 cos 60° = 15#.">15 N·m²/C</button>
+   <button data-w="You used sine: #30 sin 60° = 26#. Test θ = 0: sine gives 0 for a face-on sheet. Rule: θ is from the normal, so use cosine.">26 N·m²/C</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>2 &nbsp;A closed surface holds +2.0 nC. Find the total flux.</h4>
+  <div class="part"><button class="reveal" data-a="#Φ = \frac{2.0 × 10^{−9}}{8.85 × 10^{−12}} = 226# N·m²/C.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>3 &nbsp;A charge is moved around inside a closed box. The total flux…</h4>
+  <div class="mc">
+   <button data-w="Nearer walls get more, far walls get less, but the sum is fixed: 1 nC gives 113 anywhere inside. Rule: total flux depends only on the charge inside.">gets bigger near a wall</button>
+   <button data-r="It stays #Q/ε_0#.">does not change</button>
+   <button data-w="Only a charge outside gives zero. With 1 nC inside the total is 113, even off centre. Rule: inside charge counts, wherever it is.">becomes zero off centre</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>4 &nbsp;A shell (<m>R = 0.20</m> m) has 4.0 nC. Find <m>E</m> at 0.40 m and at 0.10 m.</h4>
+  <div class="part"><button class="reveal" data-a="Outside: #\frac{8.99 × 10^9 × 4.0 × 10^{−9}}{0.16} = 225# N/C. Inside: 0.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>5 &nbsp;Distance from a long wire is tripled. The field becomes…</h4>
+  <div class="mc">
+   <button data-w="That is the point-charge law. A can's side grows like r, not r²: 2πrL. At 3r the area is 3 times. Rule: wire field goes as 1/r.">one ninth</button>
+   <button data-w="Unchanged field is the endless sheet. For a wire, 719 N/C at 5 cm becomes 240 at 15 cm. Rule: wire field goes as 1/r.">unchanged</button>
+   <button data-r="#E = 2kλ/r#.">one third</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>6 &nbsp;Two large plates have <m>σ = ±4.0 × 10^{−8}</m> C/m². Find <m>E</m> between, and the force on an electron there.</h4>
+  <div class="part"><button class="reveal" data-a="#E = \frac{σ}{ε_0} = 4.5 × 10^3# N/C. #F = 1.60 × 10^{−19} × 4520 = 7.2 × 10^{−16}# N, toward the + plate.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>7 &nbsp;Even ball, radius <m>R</m>. Where is the field largest?</h4>
+  <div class="mc">
+   <button data-w="At the centre Q inside is 0, so E = 0. All sides cancel. Rule: inside an even ball E grows like r.">at the centre</button>
+   <button data-r="E rises like r up to R, then falls like 1/r².">at the surface</button>
+   <button data-w="Outside, E falls: at 2R it is one quarter of the surface value. Rule: outside a ball E = kQ/r².">far outside</button></div></div>
+</section>
+
+<!-- 25 -->
+<section class="pg review boss" data-t="Review: 8–14 boss battle">
+ <div class="strip"><div class="n">☠</div><div><small>Problems 8–14</small><h1>Boss battle!</h1></div></div>
+ <div class="hp">BOSS HP <i></i></div>
+ <svg class="fig" viewBox="0 0 360 130" id="u9boss"></svg>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>8 &nbsp;Cube of side 0.10 m. Field along <m>x</m>: <m>E = 2000x</m> N/C. Cube from <m>x = 0.10</m> to 0.20 m. Charge inside?</h4>
+  <div class="part"><button class="reveal" data-a="In at 0.10: #−200 × 0.010 = −2.0#. Out at 0.20: #400 × 0.010 = +4.0#. Net 2.0, so #Q = 8.85 × 10^{−12} × 2.0 = 1.8 × 10^{−11}# C.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>9 &nbsp;A charge <m>q</m> sits at the centre of a neutral thick metal shell. Charge on the outer surface?</h4>
+  <div class="mc">
+   <button data-w="Inner surface gets −q, but the shell is neutral, so the outer surface needs +q. With q = 1 nC: −1 + 1 = 0. Rule: E = 0 in metal fixes the inner charge.">0</button>
+   <button data-r="Inner −q, so outer +q.">+q</button>
+   <button data-w="−q is on the inner surface. A surface in the metal holds q + (−q) = 0. Rule: a neutral shell's two surface charges add to zero.">−q</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>10 &nbsp;An even ball has <m>R = 0.10</m> m, <m>Q = 5.0</m> nC. At which two radii is <m>E</m> half its largest value?</h4>
+  <div class="part"><button class="reveal" data-a="Inside: #r/R = \frac{1}{2}#, so 0.050 m. Outside: #R^2/r^2 = \frac{1}{2}#, so #r = 0.10\sqrt{2} = 0.14# m.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>11 &nbsp;A point charge sits at the centre of a face of a cube. Flux through the cube?</h4>
+  <div class="mc">
+   <button data-w="All q/ε₀ would need the charge fully inside. Half the lines go away from the cube. For 1 nC: 56, not 113. Rule: use a second cube to restore symmetry.">q/ε₀</button>
+   <button data-r="Two cubes together enclose it, so each gets half.">q/(2ε₀)</button>
+   <button data-w="One sixth is for one face with q at the cube's centre. Here two cubes share q: half each, 56 for 1 nC. Rule: build the symmetric surface first.">q/(6ε₀)</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>12 &nbsp;A long solid rod, radius <m>R</m>, even charge <m>ρ</m>. Find <m>E</m> inside at radius <m>r</m>.</h4>
+  <div class="part"><button class="reveal" data-a="#E × 2πrL = \frac{ρπr^2L}{ε_0}#, so #E = \frac{ρr}{2ε_0}#.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>13 &nbsp;Which charge lets Gauss's law give <m>E</m> in one line?</h4>
+  <div class="mc">
+   <button data-w="A short rod looks different near its ends and middle, so E is not constant on any easy surface. Rule: you need sphere, long-cylinder or big-plane symmetry.">a short rod</button>
+   <button data-w="A cube has flat symmetry only in parts: E on a face is stronger at the middle than at corners. The flux is easy, E is not. Rule: flux is not the field.">a charged cube</button>
+   <button data-r="A big flat sheet: E is straight out and the same all over each pillbox end.">a very large flat sheet</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Boss</span>14 &nbsp;A ball (<m>R = 0.10</m> m, even, +4.0 nC) sits inside a thin shell (radius 0.20 m, −6.0 nC), same centre. Find <m>E</m> at 0.050, 0.15 and 0.30 m, with directions.</h4>
+  <div class="part"><button class="reveal" data-a="0.050 m: #Q_{in} = 4.0 × \frac{1}{8} = 0.50# nC, E = 1.8 × 10³ N/C out. 0.15 m: 4.0 nC, 1.6 × 10³ N/C out. 0.30 m: −2.0 nC, 200 N/C in.">Show solution</button></div></div>
+ <div class="cm clear"><span class="sfx">Chapter clear!</span>
+  <div class="say j" data-mood="proud"><div>Symmetry first, integral never. Well, hardly ever.</div></div></div>
+</section>
+
+<!-- 26 -->
+<section class="pg" data-t="Milestone check">
+ <h2 class="sec">Milestone check</h2>
+ <div class="cm"><svg class="fig" viewBox="0 0 360 130" id="u9mile"></svg>
+  <div class="say d" data-mood="point"><div>Milestone 4 is first-year electricity and magnetism. First goal: use Gauss's and Ampère's laws. This chapter is the Gauss half. Try without looking back.</div></div></div>
+ <div class="prob"><h4>I can find a flux.</h4><div class="part">Disc of radius 0.20 m, field 250 N/C at 40° to its normal. <button class="reveal" data-a="#250 × π × 0.040 × cos 40° = 24# N·m²/C.">Check</button></div><a class="physu9go" href="#p4">Not yet? Page 4 ›</a></div>
+ <div class="prob"><h4>I can use the law.</h4><div class="part">Flux out of a balloon is 450 N·m²/C. Charge inside? <button class="reveal" data-a="#8.85 × 10^{−12} × 450 = 4.0 × 10^{−9}# C.">Check</button></div><a class="physu9go" href="#p9">Not yet? Page 9 ›</a></div>
+ <div class="prob"><h4>I can pick a surface and get a field.</h4><div class="part">Derive the field of a long wire from memory. <button class="reveal" data-a="Can of radius r, length L: #E × 2πrL = λL/ε_0#, so #E = \frac{λ}{2πε_0 r}#.">Check</button></div><a class="physu9go" href="#p16">Not yet? Page 16 ›</a></div>
+ <div class="cm"><div class="say j" data-mood="wow"><div>Next: potential. Integrate this field and you get volts.</div></div>
+  <div class="say d" data-mood="happy"><div>And later Ampère's law does for magnets what Gauss did for charges.</div></div></div>
+</section>
+</div>
+
+<nav id="bar"><button id="prev">‹</button><button id="cbtn">Contents</button><span id="pno"></span><button class="nx" id="next">Next ›</button></nav>
+<div id="toc"><div><h3>Contents</h3><div id="tocl"></div></div></div>
+<script src="book.js"></script>
+<script src="toon.js"></script>
+<script>
+toonFeedback.right=['j','happy'];
+/* keep a question's words and maths in one line of text */
+document.querySelectorAll('.parts .part').forEach(p=>{const b=p.querySelector('.reveal'),t=document.createElement('span');while(p.firstChild!==b)t.append(p.firstChild);p.prepend(t)});
+
+const physu9_K='#1d2433',physu9_B='#2f7de1',physu9_R='#d23c4a',physu9_G='#0e7c75',physu9_V='#7a5cd6',physu9_D='#5b6576';
+const physu9_t=(x,y,t,c=physu9_K,a='middle',s=12)=>label(x,y,t,{c,a,s});
+const physu9_r=(x,y,w,h,f,o='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}" ${o}/>`;
+const physu9_c=(x,y,r,f,o=`stroke="${physu9_K}" stroke-width="2"`)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" ${o}/>`;
+const physu9_q=(x,y,s,r=11)=>physu9_c(x,y,r,s==='+'?'#ff8a94':'#8ec5ff')+physu9_t(x,y+5,s,physu9_K,'middle',15);
+const physu9_dash=(d,c=physu9_V,w=2.5)=>stroke(d,c,w,'stroke-dasharray="6 5"');
+/* n arrows round a circle, from radius a to radius b */
+const physu9_rays=(x,y,n,a,b,c=physu9_R)=>Array.from({length:n},(_,i)=>{const t=i*2*Math.PI/n,p=r=>[+(x+r*Math.cos(t)).toFixed(1),+(y+r*Math.sin(t)).toFixed(1)];return arrow(...p(a),...p(b),c,2)}).join('');
+
+/* cover */
+S('u9cover',bg(190,'#eaf6ff')+physu9_rays(180,108,12,20,76)+physu9_dash(`M118 108a62 62 0 1 0 124 0a62 62 0 1 0 -124 0`)+physu9_q(180,108,'+',15)+toonAt('j','wow',8,96,1.1)+toonAt('d','point',264,96,1.1)+`<text x="180" y="28" text-anchor="middle" font-family="Bangers,Impact,sans-serif" font-size="24" fill="${physu9_K}">COUNT WHAT GETS OUT!</text>`);
+
+/* rain and hoops */
+{let d='';for(let x=20;x<350;x+=22)d+=`M${x} 12v26`;
+S('u9rain',bg(170,'#e6edf5')+stroke(d,'#7cc4ff',3)+[[60,0,'level: all'],[180,60,'60°: half'],[300,90,'upright: none']].map(([x,a,n])=>`<g transform="rotate(${-a} ${x} 100)"><path d="M${x-40} 100H${x+40}" stroke="${physu9_K}" stroke-width="7" stroke-linecap="round"/></g>`+(a<90?physu9_dash(`M${x-40*Math.cos(a*Math.PI/180)} 150H${x+40*Math.cos(a*Math.PI/180)}`,physu9_G,5):physu9_c(x,150,3,physu9_G))+physu9_t(x,166,n)).join(''))}
+
+/* tilted sheets: angle of normal from the field (field points right) */
+S('u9tilt',bg(180)+[[62,0,'θ = 0°','Φ = 40'],[180,60,'θ = 60°','Φ = 20'],[298,90,'θ = 90°','Φ = 0']].map(([x,a,n,f])=>[45,75,105].map(y=>arrow(x-50,y,x+50,y,physu9_R,1.5)).join('')
++`<g transform="rotate(${-a} ${x} 75)"><path d="M${x} 35V115" stroke="${physu9_B}" stroke-width="7" stroke-linecap="round"/>${arrow(x,75,x+32,75,physu9_K,3)}</g>`+physu9_t(x,146,n)+physu9_t(x,166,f+' N·m²/C',physu9_B)).join('')+physu9_t(180,16,'red: field · black: normal',physu9_D));
+
+/* shadow area: sheet tilted 45 degrees */
+S('u9shadow',bg(180)+[50,70,90,110,130].map(y=>arrow(20,y,340,y,physu9_R,1.5)).join('')+stroke('M110 130L190 50',physu9_B,8)+stroke('M270 50V130','#e0763a',8)+stroke('M190 50H270M110 130H270',physu9_D,1,'stroke-dasharray="4 4"')+physu9_t(120,36,'sheet, area A',physu9_B)+physu9_t(285,36,'shadow A cos θ','#b4561f')+physu9_t(180,162,'same lines through both'));
+
+/* cube in uniform field */
+S('u9box',bg(180)+[55,90,125].map(y=>arrow(16,y,344,y,physu9_R,2)).join('')+physu9_r(120,35,120,110,'rgba(47,125,225,.14)',`stroke="${physu9_B}" stroke-width="3"`)+arrow(120,160,76,160,physu9_K)+arrow(240,160,284,160,physu9_K)+physu9_t(126,164,'normal',physu9_D,'start',11)+physu9_t(62,30,'in: −12',physu9_R)+physu9_t(300,30,'out: +12',physu9_G)+physu9_t(180,22,'side 0.20 m'));
+
+/* strips on the square: E grows to the right */
+S('u9strip',bg(170)+[0,1,2,3,4,5].map(i=>physu9_r(70+i*36,22,36,110,`rgba(122,92,214,${.08+i*.11})`,`stroke="${physu9_V}"`)).join('')+physu9_r(214,22,36,110,'none',`stroke="${physu9_K}" stroke-width="3"`)+physu9_t(232,15,'dx')+physu9_t(70,150,'x = 0')+physu9_t(286,150,'0.30 m')+physu9_t(180,165,'darker = stronger field (E = 400x)',physu9_D,'middle',11)+physu9_t(38,80,'0.30 m'));
+
+/* balloons */
+S('u9balloons',bg(230)+physu9_rays(180,115,12,14,108)+physu9_dash('M130 115a50 50 0 1 0 100 0a50 50 0 1 0 -100 0')+physu9_dash('M84 115a96 96 0 1 0 192 0a96 96 0 1 0 -192 0',physu9_G)+physu9_q(180,115,'+')+physu9_t(18,24,'small: radius r',physu9_V,'start')+physu9_t(342,218,'big: radius 2r',physu9_G,'end'));
+
+/* solid angle cone */
+S('u9solid',bg(200)+stroke('M40 110L320 34M40 110L320 186',physu9_D,1.5)+stroke('M142 82Q158 110 142 138',physu9_B,6)+stroke('M278 46Q308 110 278 174',physu9_B,6)+physu9_dash('M90 96q9 14 0 28',physu9_R,3)+physu9_q(40,110,'+')+physu9_t(150,66,'near patch')+physu9_t(262,30,'far patch')+physu9_t(108,114,'dΩ',physu9_R,'start')+physu9_t(214,106,'distance ×2:',physu9_D)+physu9_t(214,122,'area ×4, field ÷4',physu9_D));
+
+/* ice pail */
+S('u9pail',bg(200)+`<path d="M110 40V170H250V40H236V156H124V40Z" fill="#cfd6e2" stroke="${physu9_K}" stroke-width="2"/>`+stroke('M180 10V84',physu9_K,1.5)+physu9_q(180,96,'+',14)+[70,105,140].map(y=>physu9_t(133,y,'−',physu9_B,'middle',18)+physu9_t(227,y,'−',physu9_B,'middle',18)+physu9_t(98,y,'+',physu9_R,'middle',16)+physu9_t(262,y,'+',physu9_R,'middle',16)).join('')+stroke('M250 160H300',physu9_K,2)+physu9_c(316,160,18,'#fff')+arrow(316,170,326,148,physu9_R,2)+physu9_t(316,194,'detector')+physu9_t(62,30,'metal pail')+physu9_t(198,24,'thread',physu9_D,'start'));
+
+/* cube with central charge */
+S('u9cube',bg(160)+`<path d="M130 50h80v80h-80zM130 50l34-28h80l-34 28M244 22v80l-34 28" fill="none" stroke="${physu9_K}" stroke-width="2"/>`+physu9_r(130,50,80,80,'rgba(47,125,225,.18)')+physu9_rays(187,76,6,14,62)+physu9_q(187,76,'+')+physu9_t(62,146,'+3.0 μC at centre')+physu9_t(300,146,'6 equal faces'));
+
+/* three gaussian surfaces */
+S('u9shapes',bg(170)+physu9_rays(60,75,8,18,52)+physu9_q(60,75,'+')+physu9_dash('M24 75a36 36 0 1 0 72 0a36 36 0 1 0 -72 0')+physu9_t(60,152,'ball: sphere')
++stroke('M180 8V140','#e0763a',5)+physu9_dash('M148 40a32 9 0 1 0 64 0a32 9 0 1 0 -64 0V110a32 9 0 0 0 64 0V40')+arrow(183,75,232,75,physu9_R)+arrow(177,75,128,75,physu9_R)+physu9_t(180,162,'wire: can')
++stroke('M300 16V136','#e0763a',6)+physu9_dash('M272 55H328V95H272Z')+arrow(328,75,354,75,physu9_R)+arrow(272,75,246,75,physu9_R)+physu9_t(300,152,'sheet: pillbox'));
+
+/* recipe flow */
+S('u9recipe',bg(214)+[['1. Symmetry: which way can E point?','#e3f6f4'],['2. Surface: E along dA, or across it','#e8f1fd'],['3. Count the charge inside','#f0ebff'],['4. E × area = Q inside ÷ ε₀','#fff6d9']].map(([s,c],i)=>physu9_r(30,8+i*52,300,36,c,`rx="10" stroke="${physu9_K}" stroke-width="1.5"`)+physu9_t(180,31+i*52,s,physu9_K,'middle',13)+(i<3?arrow(180,44+i*52,180,60+i*52,physu9_K,2):'')).join(''));
+
+/* E against r, Q = 2.0 nC, R = 0.10 m: E(R) = 1798 */
+{const H=210,X=r=>50+r*950,Y=e=>175-e*.075,Eb=r=>r<.1?1798*r/.1:1798*(.1/r)**2;let d='',s='';
+for(let i=0;i<=120;i++){const r=.3*i/120;d+=(i?'L':'M')+X(r).toFixed(1)+' '+Y(Eb(r)).toFixed(1)}
+for(let i=0;i<=60;i++){const r=.1+.2*i/60;s+=(i?'L':'M')+X(r).toFixed(1)+' '+Y(Eb(r)).toFixed(1)}
+S('u9graph',bg(H)+stroke('M50 20V175H345','#9aa3b2',1.5)+stroke(d,physu9_B,3)+stroke(`M50 175H${X(.1)}V${Y(1798)}`+s.replace('M','L'),physu9_R,3,'stroke-dasharray="6 6"')
++[0,.1,.2,.3].map(r=>stroke(`M${X(r)} 175v5`,physu9_D)+physu9_t(X(r),193,r?r.toFixed(2):'0',physu9_D)).join('')+[[900,'900'],[1800,'1800']].map(([e,n])=>stroke(`M45 ${Y(e)}h5`,physu9_D)+physu9_t(42,Y(e)+4,n,physu9_D,'end',11)).join('')
++physu9_t(56,16,'E (N/C)',physu9_D,'start')+physu9_t(345,206,'r (m)',physu9_D,'end')+physu9_t(X(.1)+8,Y(1798),'surface, R',physu9_K,'start')+physu9_t(X(.2),Y(450)-12,'450')+plotDot({X,Y},.2,449.5,'#ffc93c'))}
+
+/* two sheets */
+S('u9plates',bg(200)+physu9_r(115,30,10,140,'#ff8a94')+physu9_r(235,30,10,140,'#8ec5ff')+[55,95,135].map(y=>arrow(132,y,228,y,physu9_V,3)+physu9_t(108,y+5,'+')+physu9_t(253,y+5,'−')).join('')+physu9_t(180,20,'E = σ/ε₀',physu9_V,'middle',14)+physu9_t(55,95,'E = 0')+physu9_t(305,95,'E = 0')+physu9_t(180,190,'two large sheets, +σ and −σ',physu9_D));
+
+/* metal shell in a field */
+S('u9metal',bg(180)+[20,50,130,160].map(y=>arrow(20,y,340,y,physu9_R,1.5)).join('')+[75,105].map(y=>arrow(20,y,118,y,physu9_R,1.5)+arrow(242,y,340,y,physu9_R,1.5)).join('')+physu9_c(180,90,62,'#cfd6e2')+physu9_c(180,90,46,'#fff')+[[-1,0],[-.82,-.5],[-.82,.5]].map(([a,b])=>physu9_t(180+54*a,95+54*b,'−',physu9_B,'middle',18)+physu9_t(180-54*a,95+54*b,'+',physu9_R,'middle',16)).join('')+physu9_t(180,95,'E = 0',physu9_G,'middle',15));
+
+/* together: core of a ball */
+S('u9ball',bg(190)+physu9_c(180,95,80,'#fbe0c8')+physu9_c(180,95,46,'#f4b183')+physu9_dash('M134 95a46 46 0 1 0 92 0a46 46 0 1 0 -92 0')+arrow(180,95,213,62,physu9_K,2)+physu9_t(192,92,'r')+arrow(180,95,108,131,physu9_K,2)+physu9_t(140,128,'R')+physu9_rays(180,95,8,47,70)+physu9_q(180,95,'+',9));
+
+/* car in a storm */
+S('u9car',bg(170,'#d5dcea')+`<path d="M190 0l-22 34h16l-16 30 40-40h-18l16-24z" fill="#ffc93c" stroke="${physu9_K}" stroke-width="2"/><path d="M70 130V104q4-8 24-10l34-30h82l36 30q36 4 40 14v22z" fill="#2f7de1" stroke="${physu9_K}" stroke-width="2"/>`+physu9_r(134,70,34,24,'#eaf6ff')+physu9_r(174,70,34,24,'#eaf6ff')+[110,250].map(x=>physu9_c(x,132,17,'#2b2b38')+physu9_c(x,132,6,'#cfd6e2')).join('')+stroke('M166 64L128 66L94 94L72 106L74 142M166 64L212 66L246 94L282 108L284 142','#ffc93c',4,'stroke-dasharray="7 5"')+physu9_r(0,150,360,20,'#9aa3b2')+physu9_t(303,64,'current runs')+physu9_t(303,80,'outside'));
+
+/* coax */
+S('u9coax',bg(170)+physu9_c(180,85,70,'#cfd6e2')+physu9_c(180,85,58,'#fff')+physu9_rays(180,85,10,16,55)+physu9_q(180,85,'+',12)+physu9_t(55,50,'metal tube (−)')+stroke('M95 55L124 66',physu9_D)+physu9_t(310,50,'E = 0')+physu9_t(310,66,'outside')+physu9_t(62,130,'wire (+) inside')+stroke('M105 122L172 93',physu9_D));
+
+/* boss and milestone */
+S('u9boss',bg(130,'#3a1d2b')+physu9_c(226,65,36,'#7a5cd6')+physu9_rays(226,65,12,40,58,'#ffc93c')+physu9_c(214,58,7,'#fff')+physu9_c(238,58,7,'#fff')+physu9_c(214,59,3,physu9_K)+physu9_c(238,59,3,physu9_K)+stroke('M208 80l9 7 9-7 9 7 9-7','#fff',3)+toonAt('j','point',20,30,1.1)+physu9_t(322,60,'CHARGE','#ffe48a','middle',13)+physu9_t(322,78,'BEAST','#ffe48a','middle',13));
+S('u9mile',bg(130,'#eef7f2')+stroke('M30 100C100 100 90 45 180 62S270 35 330 40',physu9_K,3,'stroke-dasharray="7 6"')+[[30,100,'Physics 12','#27b3a7'],[180,62,'U9: Gauss','#ffc93c'],[330,40,'Milestone 4','#fff']].map(([x,y,n,c],i)=>physu9_c(x,y,9,c)+physu9_t(i===2?352:x+(i?0:12),y+26,n,physu9_K,i===2?'end':'middle')).join('')+stroke('M330 40V12',physu9_K)+`<path d="M330 12h22l-6 7 6 7h-22z" fill="${physu9_R}"/>`+toonAt('j','happy',172,0,.55));
+
+/* field explorer: R = 0.10 m for shell and ball; slider r in cm; charge in nC (per m for wire, per m² for sheet) */
+{const $=i=>document.getElementById('physu9'+i),k=8.99e9,e0=8.85e-12,R=.1;
+ const names=['thin shell','solid ball','long wire','flat sheet'];
+ const field=(s,q,r)=>s===1?(r<R-1e-9?0:k*q/r**2):s===2?(r<R?k*q*r/R**3:k*q/r**2):s===3?2*k*q/r:q/(2*e0);
+ const inside=(s,q,r)=>s===1?(r<R-1e-9?0:q):s===2?q*Math.min(1,(r/R)**3):q;
+ const sig=x=>x===0?'0':x<10?x.toPrecision(2):String(+(x*(1+1e-9)).toPrecision(3));
+ function draw(){
+  const s=+$('s').value,nq=+$('q').value,q=nq*1e-9,r=$('r').value/100,Qi=inside(s,q,r),E=field(s,q,r),F=Qi/e0;
+  /* picture: 1 cm = 2.6 px, centre (180,122) */
+  const cx=180,cy=s<3?122:110,p=r*(s<3?260:360),Rp=26;let o=bg(370,'#eaf6ff');
+  if(s<3){o+=physu9_c(cx,cy,Rp,s===2?'#f4b183':'none',`stroke="#e0763a" stroke-width="${s===2?2:5}"`)+physu9_c(cx,cy,p,'rgba(122,92,214,.10)',`stroke="${physu9_V}" stroke-width="2.5" stroke-dasharray="6 5"`);if(E){const L=9+Math.min(11,E/600);o+=physu9_rays(cx,cy,8,p,p+L)}o+=physu9_c(cx,cy,3,physu9_K)}
+  else{const half=Math.min(p,108);o+=stroke(`M${cx} 16V204`,'#e0763a',6);
+   o+=s===3?physu9_dash(`M${cx-half} 55a${half} 10 0 1 0 ${2*half} 0a${half} 10 0 1 0 ${-2*half} 0V165a${half} 10 0 0 0 ${2*half} 0V55`):physu9_dash(`M${cx-half} 70H${cx+half}V150H${cx-half}Z`);
+   const L=Math.max(14,Math.min(40,E/25));for(const y of [85,110,135])o+=arrow(cx+half,y,cx+half+L,y,physu9_R,2)+arrow(cx-half,y,cx-half-L,y,physu9_R,2)}
+  o+=physu9_t(14,22,names[s-1],physu9_K,'start',13)+physu9_t(346,22,'dashed: Gaussian surface',physu9_V,'end',11);
+  /* graph of E(r) for r = 0.02..0.30 */
+  let top=0;for(let c=2;c<=30;c++)top=Math.max(top,field(s,q,c/100));top=Math.max(top,field(s,q,R));
+  const X=v=>46+v*990,Y=v=>340-v/top*92;let d='';
+  for(let i=0;i<=280;i++){const v=.02+i*.001;d+=(i?'L':'M')+X(v).toFixed(1)+' '+Y(field(s,q,v)).toFixed(1)}
+  o+=physu9_r(6,222,348,142,'#fff','rx="10"')+stroke('M46 236V340H348','#9aa3b2',1.5)+stroke(d,physu9_B,3)+stroke(`M${X(r)} 240V340`,physu9_R,1.5,'stroke-dasharray="4 4"')+physu9_c(X(r),Y(E),6,'#ffc93c')
+   +[.02,.1,.2,.3].map(v=>stroke(`M${X(v)} 340v5`,physu9_D)+physu9_t(X(v),357,v.toFixed(2),physu9_D,'middle',11)).join('')+physu9_t(42,Y(top)+4,sig(top),physu9_D,'end',11)+physu9_t(42,344,'0',physu9_D,'end',11)+physu9_t(52,236,'E (N/C)',physu9_D,'start',11)+physu9_t(350,236,'against r (m)',physu9_D,'end',11);
+  S('u9sim',o);
+  $('os').textContent=names[s-1];$('oq').textContent=nq+[' nC',' nC',' nC per m',' nC per m²'][s-1];$('or').textContent=r.toFixed(2)+' m';
+  $('rq').textContent=sig(Qi*1e9)+' nC';$('rf').textContent=sig(F)+' N·m²/C';$('re').textContent=sig(E)+' N/C'}
+ ['s','q','r'].forEach(i=>$(i).oninput=draw);draw()}
+</script>
+</body>
+</html>

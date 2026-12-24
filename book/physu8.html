@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Physics U8: Gravitation and Kepler</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=STIX+Two+Text:ital,wght@0,500;1,500&family=Bangers&display=swap">
+<link rel="stylesheet" href="book.css">
+<style>
+/* this chapter only (shared look: book.css) */
+.ex h4 .m,.ex h4 .m span{color:inherit;font-weight:inherit;margin:0}
+.parts .part>span{flex:1 1 100%}
+.physu8p{font-size:15px}
+.physu8go{display:block;margin-top:6px;font-size:13px;font-weight:700;color:var(--teal2)}
+</style>
+</head>
+<body>
+<div id="book">
+
+<!-- 1 -->
+<section class="pg" data-t="Cover">
+ <div class="cm cover">
+  <span class="six">U8</span>
+  <span class="ep">PHYSICS · UNIVERSITY YEAR 1</span>
+  <h1>Gravitation<br>and Kepler</h1>
+  <p style="color:#1d2433;font-weight:700">Planets, moons and tides</p>
+  <svg class="fig" viewBox="0 0 360 190" id="physu8_cover"></svg>
+ </div>
+ <div class="quote">Some satellites spend most of their day high over the north, then whip round the south in a hurry. No engine is running. Who sets their timetable?<small>You will answer this on page <span data-pg="01c"></span>.</small></div>
+ <div class="cast">
+  <div><svg viewBox="0 0 80 80" data-who="j" data-mood="happy"></svg><span><b>Jun</b><br>Knows circular orbits from Physics 12. Thinks every orbit is a circle.</span></div>
+  <div><svg viewBox="0 0 80 80" data-who="d" data-mood="point"></svg><span><b>Professor Delta</b><br>A cat shaped like Δ. Likes long, thin orbits.</span></div>
+ </div>
+ <div class="mapc">
+  <div><b>?</b>Get ready<em style="margin-left:auto;color:var(--dim);font-style:normal">p. 2</em></div>
+  <div><b>01</b>Kepler's laws<em style="margin-left:auto;color:var(--dim);font-style:normal">p. <span data-pg="1"></span></em></div>
+  <div><b>02</b>Orbital energy<em style="margin-left:auto;color:var(--dim);font-style:normal">p. <span data-pg="2"></span></em></div>
+  <div><b style="color:var(--teal)">✎</b>Together: a trip to Mars<em style="margin-left:auto;color:var(--dim);font-style:normal">p. <span data-pg="together"></span></em></div>
+  <div><b style="color:var(--blue)">⚙</b>Tech tool: orbit lab<em style="margin-left:auto;color:var(--dim);font-style:normal">p. <span data-pg="tool"></span></em></div>
+  <div><b style="color:var(--coral)">✦</b>Explore: tides and rings<em style="margin-left:auto;color:var(--dim);font-style:normal">p. <span data-pg="explore"></span></em></div>
+  <div><b style="color:var(--violet)">✔</b>Review and boss battle<em style="margin-left:auto;color:var(--dim);font-style:normal">p. <span data-pg="review"></span></em></div>
+  <div><b style="color:var(--violet)">★</b>Milestone check<em style="margin-left:auto;color:var(--dim);font-style:normal">p. <span data-pg="mile"></span></em></div>
+ </div>
+ <div class="hint">Swipe left or tap Next to turn the page →</div>
+</section>
+
+<!-- 2 -->
+<section class="pg" data-t="Get ready">
+ <div class="cm"><span class="nar">Last mechanics chapter of Year 1</span>
+  <div class="say j" data-mood="proud"><div><b class="who">JUN</b>Gravity again? I did this in <a href="phys8.html">Physics 12</a>. Circles. Easy.</div></div>
+  <div class="say d" data-mood="happy"><div><b class="who">PROF. DELTA</b>Real orbits are not circles. Now you have calculus, so we can do the real ones. Six checks first.</div></div></div>
+ <p class="physu8p">In this chapter <m>GM = 3.98 × 10^{14}</m> m³/s² for Earth and <m>1.327 × 10^{20}</m> m³/s² for the Sun.</p>
+ <div class="ready"><div class="from">Physics 12 chapter 8 · Gravitation</div><h4>1 &nbsp;Two masses move twice as far apart. The force becomes?</h4><div class="part"><button class="reveal" data-a="#1/2^2 = 1/4# of what it was.">Show answer</button></div><a class="physu8go" href="phys8.html">Rusty? Physics 12, chapter 8 ›</a></div>
+ <div class="ready"><div class="from">Physics 12 chapter 8 · Circular orbits</div><h4>2 &nbsp;Speed of a circular Earth orbit at <m>r = 7.0 × 10^6</m> m?</h4><div class="part"><button class="reveal" data-a="#v = \sqrt{GM/r}# #= \sqrt{\frac{3.98 × 10^{14}}{7.0 × 10^6}}# #= 7.54 × 10^3# m/s.">Show answer</button></div></div>
+ <div class="ready"><div class="from">Physics 12 chapter 8 · Potential energy</div><h4>3 &nbsp;<m>E_p</m> of 1.0 kg at <m>r = 1.27 × 10^7</m> m from Earth's centre?</h4><div class="part"><button class="reveal" data-a="#E_p = −GMm/r# #= −\frac{3.98 × 10^{14}}{1.27 × 10^7}# #= −3.13 × 10^7# J.">Show answer</button></div></div>
+ <div class="ready"><div class="from">Maths chapter 5 · The power rule</div><h4>4 &nbsp;Differentiate <m>−\frac{k}{r}</m> with respect to <m>r</m>.</h4><div class="part"><button class="reveal" data-a="#−kr^{−1}# gives #kr^{−2} = k/r^2#.">Show answer</button></div><a class="physu8go" href="w5.html">Rusty? Maths chapter 5 ›</a></div>
+ <div class="ready"><div class="from">Maths chapter 10 · Integrals</div><h4>5 &nbsp;Find <m>∫_2^{∞} \frac{8}{x^2} dx</m>.</h4><div class="part"><button class="reveal" data-a="#−8/x# from 2 to far away: #0 − (−4) = 4#.">Show answer</button></div><a class="physu8go" href="w10.html">Rusty? Maths chapter 10 ›</a></div>
+ <div class="ready"><div class="from">Physics U6 · Angular momentum</div><h4>6 &nbsp;No torque. A puck's radius halves. Its speed?</h4><div class="part"><button class="reveal" data-a="#mvr# stays the same, so the speed doubles.">Show answer</button></div><a class="physu8go" href="physu6.html">Rusty? Physics U6 ›</a></div>
+</section>
+
+<!-- 3 -->
+<section class="pg" data-ep="1" data-t="01 The satellite that loiters">
+ <div class="strip"><div class="n">01</div><div><small>Episode 1 <span class="stars" data-ep="1"></span></small><h1>Kepler's laws</h1></div></div>
+ <div class="goal"><b>Learning<br>goal</b><div>State Kepler's three laws, and use them to find times, sizes and speeds of orbits.</div></div>
+ <p class="lead">Physics 12 used circles. Planets, comets and many satellites move on ovals. Space agencies plan with those ovals every day.</p>
+ <div class="cm"><span class="nar">Made-up visit: the observatory on the hill in Saanich, near Victoria</span>
+  <svg class="fig" viewBox="0 0 360 170" id="physu8_dome"></svg>
+  <div class="say j" data-mood="wow"><div><b class="who">JUN</b>This chart says one satellite takes 12 hours per lap, and hangs over the north for most of it.</div></div>
+  <div class="say d" data-mood="happy"><div><b class="who">PROF. DELTA</b>A <b>Molniya</b> orbit: a long, thin oval. Canada's far north sees it well, which a satellite over the equator cannot.</div></div>
+  <div class="say j" data-mood="confused"><div><b class="who">JUN</b>So it has brakes?</div></div>
+  <div class="say d" data-mood="point"><div><b class="who">PROF. DELTA</b><span class="sfx s">No!</span> It has Kepler.</div></div>
+ </div>
+ <div class="think"><div class="tag">Think first</div>
+  <svg class="fig" viewBox="0 0 360 190" id="physu8_think"></svg>
+  <div class="cap">A planet on an oval path round its star (made-up picture).</div>
+  <div class="q"><b>1</b><div>Where is gravity on the planet strongest, A or B? <button class="reveal" data-a="At A, the closest point. Force goes as #1/r^2#.">Answer</button></div></div>
+  <div class="q"><b>2</b><div>Going from B towards A, does it speed up or slow down? <button class="reveal" data-a="It speeds up: it is falling towards the star, so potential energy turns into kinetic.">Answer</button></div></div>
+ </div>
+</section>
+
+<!-- 4 -->
+<section class="pg" data-ep="1" data-t="01 The three laws">
+ <div class="board"><h4>Kepler's laws</h4>
+  <p><b>1.</b> Each planet moves on an <b>ellipse</b> with the Sun at one <b>focus</b>.</p>
+  <p><b>2.</b> The line from the Sun to the planet sweeps out <b>equal areas in equal times</b>.</p>
+  <p><b>3.</b> For all bodies orbiting the same centre:</p>
+  <span class="m eq">T^2 = \frac{4π^2}{GM}a^3</span>
+  <small><br><m>T</m>: period (one lap), <m>a</m>: semi-major axis (half the long width), <m>M</m>: mass of the central body, which is much larger than the orbiting one.</small></div>
+ <svg class="fig" viewBox="0 0 360 252" id="physu8_ell"></svg>
+ <div class="cap">The parts of an ellipse. The second focus is empty.</div>
+ <p class="physu8p">An <b>ellipse</b> is the set of points whose distances to two fixed points (the foci) add to <m>2a</m>. The <b>eccentricity</b> <m>e</m> says how stretched it is: <m>e = 0</m> is a circle, near 1 is very thin. The closest point is the <b>periapsis</b> and the farthest the <b>apoapsis</b> (around the Sun: perihelion, aphelion; around Earth: perigee, apogee).</p>
+ <div class="box"><h4>Distances at the two ends</h4><div><span class="m eq">r_p = a(1 − e)</span><span class="m eq">r_a = a(1 + e)</span><span class="m eq">r_p + r_a = 2a</span></div></div>
+ <div class="side tip"><b>Unit</b><span>One <b>AU</b> (astronomical unit) is Earth's <m>a</m>: <m>1.496 × 10^{11}</m> m. Around the Sun, with <m>T</m> in years and <m>a</m> in AU, law 3 is just <m>T^2 = a^3</m>.</span></div>
+</section>
+
+<!-- 5 -->
+<section class="pg" data-ep="1" data-t="01 How we know">
+ <h2 class="sec">How we know: read the data</h2>
+ <p class="physu8p">Tycho Brahe measured planet positions for about twenty years without a telescope. Johannes Kepler spent years fitting them. Circles missed Mars by a small amount that would not go away; an ellipse fitted. He published laws 1 and 2 in 1609 and law 3 in 1619.</p>
+ <div class="tbl-wrap"><table class="tbl"><tr><th>planet</th><th>a (AU)</th><th>T (years)</th><th>T² ÷ a³</th></tr>
+  <tr><td>Mercury</td><td>0.387</td><td>0.241</td><td>1.00</td></tr>
+  <tr><td>Venus</td><td>0.723</td><td>0.615</td><td>1.00</td></tr>
+  <tr><td>Earth</td><td>1.000</td><td>1.000</td><td>1.00</td></tr>
+  <tr><td>Mars</td><td>1.524</td><td>1.881</td><td>1.00</td></tr>
+  <tr><td>Jupiter</td><td>5.203</td><td>11.86</td><td>1.00</td></tr>
+  <tr><td>Saturn</td><td>9.537</td><td>29.45</td><td>1.00</td></tr></table></div>
+ <svg class="fig" viewBox="0 0 360 230" id="physu8_log"></svg>
+ <div class="cap">The same data on log scales: a straight line of slope 1.5.</div>
+ <p class="physu8p">Why slope 1.5? Take logs of <m>T = ka^{3/2}</m>: <m>log T = 1.5 log a + log k</m>. This is the straightening trick from <a href="phys1.html">Physics 12 chapter 1</a>.</p>
+ <div class="see"><b>See</b><div class="physu8p">Newton ran it backwards. For a circle, <m>a_c = \frac{4π^2 r}{T^2}</m>. Put in <m>T^2 = kr^3</m> and get <m>a_c = \frac{4π^2}{kr^2}</m>. So law 3 says gravity falls off as <m>1/r^2</m>.</div></div>
+</section>
+
+<!-- 6 -->
+<section class="pg" data-ep="1" data-t="01 Why equal areas">
+ <h2 class="sec">Why law 2 is true</h2>
+ <svg class="fig" viewBox="0 0 360 170" id="physu8_tri"></svg>
+ <div class="cap">In a tiny time the line sweeps a thin triangle.</div>
+ <div class="proof"><h4>Equal areas from angular momentum</h4><ol>
+  <li>In time <m>dt</m> the planet turns through a tiny angle <m>dθ</m>.</li>
+  <li>Thin triangle: base <m>r dθ</m>, height <m>r</m>, so <m>dA = \frac{1}{2}r^2 dθ</m>.</li>
+  <li><m>\frac{dA}{dt} = \frac{1}{2}r^2\frac{dθ}{dt}</m></li>
+  <li>Angular momentum (<a href="physu6.html">U6</a>): <m>L = mr^2\frac{dθ}{dt}</m>.</li>
+  <li>So <m>\frac{dA}{dt} = \frac{L}{2m}</m>.</li>
+  <li>Gravity points along the line to the Sun: no torque, so <m>L</m> is constant. ∎</li></ol></div>
+ <p class="physu8p">Notice what was <b>not</b> used: <m>1/r^2</m>. Law 2 holds for <b>any</b> force aimed at a fixed centre.</p>
+ <div class="box"><h4>The area rate</h4><div><span class="m eq">\frac{dA}{dt} = \frac{h}{2}</span> where <m>h = L/m = r^2\frac{dθ}{dt}</m>. At the two ends the velocity is at right angles to <m>r</m>, so <m>h = r_p v_p = r_a v_a</m>.</div></div>
+ <div class="cm"><span class="nar" data-note="01c">The cover question</span>
+  <div class="say j" data-mood="wow"><div><b class="who">JUN</b>Far from Earth the line is long, so it only needs to turn slowly to sweep the same area!</div></div>
+  <div class="say d" data-mood="happy"><div><b class="who">PROF. DELTA</b>Yes. The Molniya's apogee is over the north, so it crawls there and races past the south.</div></div></div>
+ <p class="physu8p">Laws 1 and 3 need the <m>1/r^2</m> force. Law 3 is proved in Episode 2; law 1 has an optional challenge page there.</p>
+</section>
+
+<!-- 7 -->
+<section class="pg" data-ep="1" data-t="01 Examples 1–3">
+ <div class="ex"><h4><span>Example 1</span>Halley's comet has <m>T = 75.3</m> years (an average: each lap varies by a year or two) and comes within 0.586 AU of the Sun. How far out does it go? <em class="on">on-ramp</em></h4><div class="sol"><b>Solution</b>
+  <m>a^3 = T^2 = 75.3^2 = 5670</m><span class="why">Sun orbit, so T² = a³ in years and AU.</span>
+  <m>a = 17.8</m> AU<span class="why">Cube root.</span>
+  <m>r_a = 2a − r_p = 35.7 − 0.586 = 35.1</m> AU<span class="why">The two ends add to 2a.</span>
+  <div class="ans">35.1 AU, beyond Neptune (30 AU)</div></div></div>
+ <div class="ex"><h4><span>Example 2</span>Mars has <m>e = 0.0934</m>. How much faster is it at perihelion than at aphelion?</h4><div class="sol"><b>Solution</b>
+  <m>r_p v_p = r_a v_a</m><span class="why">Same area rate at both ends.</span>
+  <m>\frac{v_p}{v_a} = \frac{r_a}{r_p} = \frac{1 + e}{1 − e}</m><span class="why">The a cancels.</span>
+  <m>= \frac{1.0934}{0.9066} = 1.206</m>
+  <div class="ans">about 21% faster</div></div></div>
+ <div class="ex"><h4><span>Example 3</span>Jupiter's moon Io has <m>a = 4.22 × 10^8</m> m and <m>T = 1.769</m> days. Find Jupiter's mass.</h4><div class="sol"><b>Solution</b>
+  <m>T = 1.769 × 86400 = 1.528 × 10^5</m> s<span class="why">SI units before using G.</span>
+  <m>M = \frac{4π^2 a^3}{GT^2}</m><span class="why">Law 3 solved for M.</span>
+  <m>= \frac{4π^2(4.22 × 10^8)^3}{6.67 × 10^{−11} × (1.528 × 10^5)^2}</m><br><m>= 1.90 × 10^{27}</m> kg
+  <div class="ans">1.90 × 10²⁷ kg, about 318 Earths</div></div></div>
+ <p class="physu8p">That is how we weigh anything that has a moon.</p>
+</section>
+
+<!-- 8 -->
+<section class="pg" data-ep="1" data-t="01 Practice and mistakes">
+ <div class="prob"><div class="goalmini">You can use all three laws.</div><h4>Problem set 1</h4>
+  <div class="parts">
+   <div class="part">(1) The dwarf planet Ceres has <m>a = 2.77</m> AU. Its period? <button class="reveal" data-a="#T = a^{3/2} = 2.77^{1.5} = 4.61# years.">Answer</button></div>
+   <div class="part">(2) A comet: <m>r_p = 3.0 × 10^{10}</m> m, <m>v_p = 60</m> km/s, <m>r_a = 9.0 × 10^{10}</m> m. Find <m>v_a</m>. <button class="reveal" data-a="#v_a = r_p v_p/r_a = 60 × 3.0/9.0 = 20# km/s.">Answer</button></div>
+   <div class="part">(3) Same comet. Find <m>a</m> and <m>e</m>. <button class="reveal" data-a="#a = (3.0 + 9.0)/2 = 6.0 × 10^{10}# m. #e = 1 − r_p/a = 1 − 0.50 = 0.50#.">Answer</button></div>
+  </div></div>
+ <div class="prob"><h4>4 &nbsp;One moon's <m>a</m> is 4 times another's, round the same planet. Its period is:</h4><div class="mc">
+   <button data-w="Period is not proportional to distance: #4^{1.5} = 8#, not 4. Check: #T^2 = 4^3 = 64#. Rule: #T ∝ a^{3/2}#.">4 times as long</button>
+   <button data-r="#4^{3/2} = 8#.">8 times as long</button>
+   <button data-w="That is #T^2#: #4^3 = 64#. Take the root: #\sqrt{64} = 8#. Rule: #T^2 ∝ a^3#.">64 times as long</button></div></div>
+ <div class="cm"><span class="nar">Jun's homework</span>
+  <div class="say j" data-mood="proud"><div><b class="who">JUN</b>Comet: closest 1 AU, farthest 7 AU. Closest is what matters, so <m>T^2 = 1^3</m>. One year!</div></div>
+  <div class="say d" data-mood="point"><div><b class="who">PROF. DELTA</b>Law 3 uses <m>a</m>, half the long width: <m>(1 + 7)/2 = 4</m> AU. So <m>T = 4^{1.5} = 8</m> years.</div></div>
+  <div class="say j" data-mood="sad"><div><b class="who">JUN</b>I would have waited seven years too long at the window.</div></div></div>
+ <div class="warn"><h4>Common mistake</h4>
+  <p class="no">put <m>r_p</m> (or the height above the ground) into law 3</p>
+  <p class="yes">use <m>a = (r_p + r_a)/2</m>, measured from the <b>centre</b> of the body</p></div>
+ <div class="further"><div class="tag">Think further</div><p class="physu8p">The star moves too. Both circle the <a href="physu4.html">centre of mass</a>, and law 3 becomes <m>T^2 = \frac{4π^2 a^3}{G(M + m)}</m> with <m>a</m> the size of the separation orbit.</p>
+  <div class="part"><button class="reveal" data-a="Its mass is about 1/1000 of the Sun's, so #T# changes by about half that, 1 part in 2000.">How much does this change Jupiter's period formula?</button></div></div>
+</section>
+
+<!-- 9 -->
+<section class="pg" data-ep="2" data-t="02 The cubesat club">
+ <div class="strip"><div class="n">02</div><div><small>Episode 2 <span class="stars" data-ep="2"></span></small><h1>Orbital energy</h1></div></div>
+ <div class="goal"><b>Learning<br>goal</b><div>Find the energy of any orbit, the speed at any point, and the cost of changing orbits.</div></div>
+ <p class="lead">Rockets carry only so much fuel. Every mission is a budget, and the currency is energy.</p>
+ <div class="cm"><span class="nar">Made-up: Jun's student cubesat club</span>
+  <div class="say j" data-mood="cheer"><div><b class="who">JUN</b>Our satellite needs to reach a high orbit. I will just aim up and floor it.</div></div>
+  <div class="say d" data-mood="facepalm"><div><b class="who">PROF. DELTA</b>With what fuel? Let us count joules first.</div></div></div>
+ <div class="think"><div class="tag">Think first</div>
+  <svg class="fig" viewBox="0 0 360 200" id="physu8_same"></svg>
+  <div class="cap">A circle and an ellipse with the same long width <m>2a</m>.</div>
+  <div class="q"><b>1</b><div>Which takes longer per lap? <button class="reveal" data-a="Neither. Law 3 has only #a#, so the periods are equal.">Answer</button></div></div>
+  <div class="q"><b>2</b><div>Guess: which has more energy? <button class="reveal" data-a="Neither again. You will prove two pages on that #E# also depends only on #a#.">Answer</button></div></div>
+ </div>
+</section>
+
+<!-- 10 -->
+<section class="pg" data-ep="2" data-t="02 Potential energy by integral">
+ <h2 class="sec">Why <m>E_p = −\frac{GMm}{r}</m>: one integral</h2>
+ <p class="physu8p">Physics 12 added up small steps. Now use <a href="physu3.html">work as an integral</a>. Choose <m>E_p = 0</m> infinitely far away. <m>E_p(r)</m> is the work gravity does as the object goes from <m>r</m> out to infinity, counted from the far end:</p>
+ <div class="proof"><h4>Derivation</h4><ol>
+  <li>Gravity pulls inward: <m>F_r = −\frac{GMm}{x^2}</m>.</li>
+  <li><m>E_p(r) − E_p(∞) = ∫_r^{∞} F_r dx</m></li>
+  <li><m>= −GMm ∫_r^{∞} \frac{dx}{x^2} = −\frac{GMm}{r}</m> ∎</li></ol></div>
+ <div class="box"><h4>Force is minus the slope</h4><div><span class="m eq">F_r = −\frac{dE_p}{dr} = −\frac{GMm}{r^2}</span></div></div>
+ <svg class="fig" viewBox="0 0 360 220" id="physu8_well"></svg>
+ <div class="cap">The gravity well of Earth, per kilogram. Steep near the planet, flat far away.</div>
+ <div class="see"><b>See</b><div class="physu8p">From the surface to far away takes <m>GM/R = 62.5</m> MJ for each kilogram. Give that as speed: <m>\frac{1}{2}v^2 = 62.5 × 10^6</m>, so <m>v = 11.2</m> km/s, the escape speed.</div></div>
+</section>
+
+<!-- 11 -->
+<section class="pg" data-ep="2" data-t="02 Energy of any orbit">
+ <div class="board"><h4>Orbit energy and vis-viva</h4>
+  <span class="m eq">E = \frac{1}{2}mv^2 − \frac{GMm}{r} = −\frac{GMm}{2a}</span>
+  <span class="m eq">v^2 = GM(\frac{2}{r} − \frac{1}{a})</span>
+  <small><br>The second line is the <b>vis-viva equation</b>: the speed at distance <m>r</m> on an orbit of semi-major axis <m>a</m>.</small></div>
+ <div class="proof"><h4>Proof: use both ends</h4><ol>
+  <li>Per kilogram: <m>ε = E/m = \frac{v^2}{2} − \frac{GM}{r}</m>. At the ends <m>v = h/r</m>.</li>
+  <li>So <m>ε r^2 + GM r − \frac{h^2}{2} = 0</m>, true for both <m>r = r_p</m> and <m>r = r_a</m>.</li>
+  <li>These are the two roots of a quadratic. Sum of roots: <m>r_p + r_a = −\frac{GM}{ε}</m></li>
+  <li>But <m>r_p + r_a = 2a</m>, so <m>ε = −\frac{GM}{2a}</m> ∎</li>
+  <li>Product of roots: <m>r_p r_a = −\frac{h^2}{2ε}</m>, so <m>h^2 = GM a(1 − e^2)</m>. Keep this.</li></ol></div>
+ <div class="tbl-wrap"><table class="tbl"><tr><th>energy</th><th>e</th><th>path</th></tr>
+  <tr><td><m>E < 0</m></td><td><m>0 ≤ e < 1</m></td><td>circle or ellipse: stays</td></tr>
+  <tr><td><m>E = 0</m></td><td><m>e = 1</m></td><td>parabola: just escapes</td></tr>
+  <tr><td><m>E > 0</m></td><td><m>e > 1</m></td><td>hyperbola: flies by</td></tr></table></div>
+ <svg class="fig" viewBox="0 0 360 200" id="physu8_conic"></svg>
+ <div class="cap">Same launch point, three speeds.</div>
+</section>
+
+<!-- 12 -->
+<section class="pg" data-ep="2" data-t="02 Why law 3">
+ <h2 class="sec">Why law 3 is true for ellipses</h2>
+ <p class="physu8p">Physics 12 proved it for circles. Now any ellipse. Two facts from geometry: its area is <m>πab</m>, and its half-width is <m>b = a\sqrt{1 − e^2}</m>.</p>
+ <svg class="fig" viewBox="0 0 360 190" id="physu8_area"></svg>
+ <div class="cap">One lap sweeps the whole area, at a steady rate <m>h/2</m>.</div>
+ <div class="proof"><h4>Proof</h4><ol>
+  <li>Time for a lap: <m>T = \frac{area}{rate} = \frac{πab}{h/2}</m></li>
+  <li>From page <span data-pg="vis"></span>: <m>h = \sqrt{GM a(1 − e^2)}</m></li>
+  <li><m>T = \frac{2πa^2\sqrt{1 − e^2}}{\sqrt{GM a(1 − e^2)}}</m></li>
+  <li><m>T = 2π\sqrt{\frac{a^3}{GM}}</m> ∎</li></ol></div>
+ <p class="physu8p">The <m>e</m> cancels completely. A thinner orbit has less area to sweep (smaller <m>b</m>), but it also sweeps more slowly (smaller <m>h</m>). The two shrink by the same factor <m>\sqrt{1 − e^2}</m>.</p>
+ <div class="cm"><div class="say j" data-mood="wow"><div><b class="who">JUN</b>So a 12 hour Molniya and a 12 hour circle have the same <m>a</m>?</div></div>
+  <div class="say d" data-mood="happy"><div><b class="who">PROF. DELTA</b>Both about <m>2.66 × 10^7</m> m, which is also the size of a GPS orbit.</div></div></div>
+</section>
+
+<!-- 13 -->
+<section class="pg" data-ep="2" data-t="02 Effective potential">
+ <h2 class="sec">A valley that holds the planet</h2>
+ <p class="physu8p">Split the velocity into an outward part <m>\frac{dr}{dt}</m> and a sideways part <m>h/r</m>. Then, per kilogram:</p>
+ <div class="box"><h4>Effective potential</h4><div><span class="m eq">ε = \frac{1}{2}(\frac{dr}{dt})^2 + U(r)</span><span class="m eq">U(r) = \frac{h^2}{2r^2} − \frac{GM}{r}</span></div></div>
+ <p class="physu8p">Since <m>h</m> is fixed, this is a one-dimensional <a href="physu3.html">energy diagram</a> for <m>r</m> alone.</p>
+ <svg class="fig" viewBox="0 0 360 240" id="physu8_eff"></svg>
+ <div class="cap">Made-up launch: 8.00 km/s sideways at <m>r = 8000</m> km, so <m>h = 6.40 × 10^{10}</m> m²/s. Energies in MJ/kg.</div>
+ <div class="see"><b>See</b><div class="physu8p"><b>Turning points</b>: where the energy line meets the curve, <m>\frac{dr}{dt} = 0</m>. Here 8000 km and 14 400 km: perigee and apogee. <b>Bottom</b> of the valley: <m>U′ = −\frac{h^2}{r^3} + \frac{GM}{r^2} = 0</m>, so <m>r = h^2/GM = 10 300</m> km. A satellite with exactly that energy (−19.3) stays at one radius: a circle.</div></div>
+ <div class="further"><div class="tag">Think further</div><p class="physu8p">Nudge a circular orbit a little. It rocks in and out about the bottom of the valley, like a <a href="physu7.html">mass on a spring</a>.</p>
+  <div class="part"><button class="reveal" data-a="#U″ = 3h^2/r^4 − 2GM/r^3#. With #h^2 = GMr#: #U″ = GM/r^3 = ω^2#. The in-and-out rhythm equals the orbit rhythm, so the path closes into an ellipse.">How fast does it rock?</button></div></div>
+</section>
+
+<!-- 14 -->
+<section class="pg" data-ep="2" data-t="02 Optional: why ellipses">
+ <div class="further"><div class="tag">Optional · Challenge</div><p class="physu8p">A second-year style proof. Skip it if you like: nothing later needs it.</p></div>
+ <h2 class="sec">Why law 1 is true: a hidden oscillator</h2>
+ <p class="physu8p">Differentiate the energy equation of the last page with respect to <m>t</m>. Energy is constant, so the result is zero, and one factor <m>\frac{dr}{dt}</m> cancels:</p>
+ <span class="m eq">\frac{d^2r}{dt^2} − \frac{h^2}{r^3} = −\frac{GM}{r^2}</span>
+ <div class="proof"><h4>The clever change</h4><ol>
+  <li>Let <m>u = 1/r</m>, and follow the angle <m>θ</m> in place of time. We know <m>\frac{dθ}{dt} = \frac{h}{r^2} = hu^2</m>.</li>
+  <li>Chain rule: <m>\frac{dr}{dt} = −\frac{1}{u^2}\frac{du}{dθ}hu^2 = −h\frac{du}{dθ}</m></li>
+  <li>Again: <m>\frac{d^2r}{dt^2} = −h\frac{d^2u}{dθ^2}\frac{dθ}{dt} = −h^2 u^2\frac{d^2u}{dθ^2}</m></li>
+  <li>Put it in and divide by <m>−h^2 u^2</m>:</li></ol></div>
+ <div class="board"><h4>Gravity in disguise</h4><span class="m eq">\frac{d^2u}{dθ^2} + u = \frac{GM}{h^2}</span></div>
+ <p class="physu8p">This is <a href="physu7.html">simple harmonic motion</a> with <m>ω = 1</m> about a shifted centre. You already know its solution (choose <m>θ = 0</m> at the closest point):</p>
+ <div class="box"><h4>The orbit</h4><div><span class="m eq">u = \frac{GM}{h^2}(1 + e cos θ)</span><span class="m eq">r = \frac{h^2/GM}{1 + e cos θ}</span></div></div>
+ <p class="physu8p">That is exactly the equation of an ellipse (or parabola, or hyperbola) with a focus at the origin. ∎ And after one turn of <m>θ</m> the oscillator is back where it began, so the orbit <b>closes</b>.</p>
+ <div class="see"><b>See</b><div class="physu8p">Check with the valley picture: <m>h^2/GM = 10 300</m> km and <m>e = 0.286</m>. At <m>θ = 0</m>: <m>10 300/1.286 = 8000</m> km. At <m>θ = 180°</m>: <m>10 300/0.714 = 14 400</m> km.</div></div>
+</section>
+
+<!-- 15 -->
+<section class="pg" data-ep="2" data-t="02 Examples 4–7">
+ <div class="ex"><h4><span>Example 4</span>Halley's comet (<m>a = 17.8</m> AU, <m>r_p = 0.586</m> AU). Its speed at perihelion? <em class="on">on-ramp</em></h4><div class="sol"><b>Solution</b>
+  <m>a = 2.67 × 10^{12}</m> m, <m>r = 8.77 × 10^{10}</m> m<span class="why">AU into metres.</span>
+  <m>v^2 = GM(\frac{2}{r} − \frac{1}{a}) = 2.98 × 10^9</m><span class="why">Vis-viva with the Sun's GM.</span>
+  <div class="ans">v = 54.6 km/s</div></div></div>
+ <div class="ex"><h4><span>Example 5</span>A 500 kg satellite has perigee <m>7.0 × 10^6</m> m and apogee <m>1.3 × 10^7</m> m. Find <m>E</m> and both end speeds.</h4><div class="sol"><b>Solution</b>
+  <m>a = 1.0 × 10^7</m> m<span class="why">Average of the ends.</span>
+  <m>E = −\frac{GMm}{2a} = −9.95 × 10^9</m> J<span class="why">Only a matters.</span>
+  <m>v_p = \sqrt{GM(\frac{2}{r_p} − \frac{1}{a})} = 8.60</m> km/s
+  <m>v_a = v_p\frac{r_p}{r_a} = 8.60 × \frac{7.0}{13} = 4.63</m> km/s<span class="why">Law 2.</span></div></div>
+ <div class="ex"><h4><span>Example 6</span>Move from a circle at <m>6.77 × 10^6</m> m to a circle at <m>4.22 × 10^7</m> m with two short burns (a <b>Hohmann transfer</b>). Find each speed change. <em class="">standard</em></h4><div class="sol"><b>Solution</b>
+  <svg class="fig" viewBox="0 0 360 230" id="physu8_hoh"></svg>
+  transfer ellipse: <m>a = 2.45 × 10^7</m> m<span class="why">It touches both circles.</span>
+  burn 1: <m>10.07 − 7.67 = 2.40</m> km/s<span class="why">Circle speed to vis-viva perigee speed.</span>
+  burn 2: <m>3.07 − 1.61 = 1.46</m> km/s<span class="why">Apogee speed up to the big circle's speed.</span>
+  <div class="ans">3.86 km/s in all</div></div></div>
+ <div class="ex"><h4><span>Example 7</span>How long does that coast take?</h4><div class="sol"><b>Solution</b>
+  <m>t = \frac{T}{2} = π\sqrt{\frac{a^3}{GM}} = π\sqrt{\frac{(2.45 × 10^7)^3}{3.98 × 10^{14}}}</m><span class="why">Half of one lap.</span>
+  <div class="ans">1.91 × 10⁴ s, about 5.3 hours</div></div></div>
+</section>
+
+<!-- 16 -->
+<section class="pg" data-ep="2" data-t="02 Practice and mistakes">
+ <div class="prob"><div class="goalmini">You can budget orbit energy.</div><h4>Problem set 2</h4>
+  <div class="parts">
+   <div class="part">(1) Energy per kilogram of a circular orbit at <m>r = 1.27 × 10^7</m> m? <button class="reveal" data-a="#2r = 2.54 × 10^7# m. #ε = −GM/2r# #= −15.7# MJ/kg.">Answer</button></div>
+   <div class="part">(2) A comet falls from rest very far away. Its speed at 1 AU from the Sun? <button class="reveal" data-a="#E = 0#: #v = \sqrt{2GM/r}#. #2GM = 2.654 × 10^{20}#, #r = 1.496 × 10^{11}# m, so #v = 42.1# km/s.">Answer</button></div>
+   <div class="part">(3) On an ellipse, what is the speed where <m>r = a</m>? <button class="reveal" data-a="Vis-viva: #v^2 = GM(2/a − 1/a) = GM/a#, the same as a circle of radius #a#.">Answer</button></div>
+  </div></div>
+ <div class="prob"><h4>4 &nbsp;At apogee, a satellite's speed compared with the circular speed at that radius is:</h4><div class="mc">
+   <button data-r="Too slow for a circle there, so it falls back inward.">smaller</button>
+   <button data-w="Then it would stay on that circle. In Example 5: 4.63 km/s against #\sqrt{3.98 × 10^{14}/1.3 × 10^7} = 5.53#. Rule: at apogee #v < v_{circ}#.">equal</button>
+   <button data-w="Faster than circular would carry it farther out, but apogee is the farthest: 4.63 &lt; 5.53 km/s. Rule: at apogee #v < v_{circ}#.">bigger</button></div></div>
+ <div class="cm"><span class="nar">Jun tries Example 5</span>
+  <div class="say j" data-mood="proud"><div><b class="who">JUN</b>Perigee speed: <m>\sqrt{GM/r} = 7.54</m> km/s. Quick!</div></div>
+  <div class="say d" data-mood="point"><div><b class="who">PROF. DELTA</b>That formula is for circles. At 7.54 km/s it would stay at 7000 km for ever. It needs 8.60 to climb to 13 000 km.</div></div></div>
+ <div class="warn"><h4>Common mistake</h4>
+  <p class="no"><m>v = \sqrt{GM/r}</m> anywhere on an ellipse</p>
+  <p class="yes"><m>v^2 = GM(\frac{2}{r} − \frac{1}{a})</m>. It becomes <m>GM/r</m> only when <m>a = r</m>.</p></div>
+ <div class="further"><div class="tag">Think further</div><p class="physu8p">Probes to the outer planets often fly past another planet on the way. In the planet's own frame they leave as fast as they arrived, only turned.</p>
+  <div class="part"><button class="reveal" data-a="The planet is moving. Turning the velocity towards the planet's direction of travel adds speed as seen from the Sun. The planet loses a tiny, unmeasurable amount.">So how can the probe gain speed?</button></div></div>
+</section>
+
+<!-- 17 -->
+<section class="pg" data-ep="2" data-t="Together: a trip to Mars">
+ <div class="strip"><div class="n">✎</div><div><small>Together</small><h1>A trip to Mars</h1></div></div>
+ <svg class="fig" viewBox="0 0 360 250" id="physu8_mars"></svg>
+ <div class="cap">The cheapest simple route: half an ellipse from Earth's orbit to Mars's. Orbits taken as circles.</div>
+ <div class="together"><div class="tag">Together</div>
+  <p class="physu8p">Earth is at 1.000 AU, Mars at 1.524 AU. Fill in the trip.</p>
+  <p class="physu8p">Semi-major axis of the route: <m>a =</m> <span class="blank" data-k="1.262"></span> AU</p>
+  <p class="physu8p">Full period: <m>T = a^{3/2} =</m> <span class="blank" data-k="1.418"></span> years</p>
+  <p class="physu8p">The trip is <span class="blank" data-k="half"></span> a lap, about <span class="blank" data-k="259"></span> days.</p>
+  <div class="picks"><button>259</button><button>1.262</button><button>2.524</button><button>half</button><button>1.418</button><button>518</button><button>one</button></div>
+  <p class="done">In 259 days Mars turns <m>360° × \frac{0.709}{1.881} = 136°</m>. So launch when Mars is <m>180° − 136° = 44°</m> ahead of Earth. That happens only about every 26 months.</p></div>
+ <div class="cm"><div class="say j" data-mood="laugh"><div><b class="who">JUN</b>So if I miss the launch, the next bus is in two years.</div></div>
+  <div class="say d" data-mood="happy"><div><b class="who">PROF. DELTA</b>Worse than the ferry to the Island.</div></div></div>
+</section>
+
+<!-- 18 -->
+<section class="pg tool" data-t="Tech tool: orbit lab">
+ <div class="strip"><div class="n">⚙</div><div><small>Tech tool</small><h1>Orbit lab</h1></div></div>
+ <p class="physu8p">Launch sideways at 8000 km from Earth's centre. Choose the speed, then slide time through one lap.</p>
+ <svg class="fig" viewBox="0 0 360 270" id="physu8_sim"></svg>
+ <label>speed ÷ circular speed <span id="physu8_vk"></span></label><input type="range" id="physu8_k" min="0.9" max="1.3" step="0.01" value="1.15">
+ <label>time (fraction of a lap) <span id="physu8_vf"></span></label><input type="range" id="physu8_f" min="0" max="1" step="0.01" value="0">
+ <div class="read">
+  <div>eccentricity<b id="physu8_re"></b></div><div>semi-major axis (km)<b id="physu8_ra"></b></div>
+  <div>period (min)<b id="physu8_rT"></b></div><div>energy (MJ/kg)<b id="physu8_rE"></b></div>
+  <div>distance now (km)<b id="physu8_rr"></b></div><div>speed now (km/s)<b id="physu8_rv"></b></div>
+  <div>area swept in next T/8 (10⁶ km²)<b id="physu8_rA"></b></div>
+ </div>
+ <p class="physu8p" id="physu8_msg"></p>
+ <div class="think"><div class="tag">Try this</div>
+  <div class="q"><b>1</b><div>Set speed 1.15 and slide time. Which readout never moves besides <m>e</m>, <m>a</m>, <m>T</m>, <m>E</m>? <button class="reveal" data-a="The swept area: law 2. The yellow slice changes shape, not size.">Answer</button></div></div>
+  <div class="q"><b>2</b><div>Where is it at half a lap? <button class="reveal" data-a="At the far end, for any speed: the two halves of an ellipse mirror each other.">Answer</button></div></div></div>
+</section>
+
+<!-- 19 -->
+<section class="pg explore" data-t="Explore: tides and rings">
+ <div class="strip"><div class="n">✦</div><div><small>Explore and connect</small><h1>Tides and rings</h1></div></div>
+ <p class="physu8p">The ferry to Vancouver Island meets different tides every day. Physics 12 showed that the Moon pulls the near side of Earth harder than the centre. A derivative gives the amount:</p>
+ <div class="box"><h4>Tidal stretch</h4><div><span class="m eq">g = \frac{GM}{d^2}, \t{ so } |\frac{dg}{dd}| = \frac{2GM}{d^3}</span><span class="m eq">Δg ≈ \frac{2GMR}{d^3}</span></div></div>
+ <svg class="fig" viewBox="0 0 360 170" id="physu8_tide"></svg>
+ <div class="cap">Pull of the Moon minus its pull on Earth's centre (not to scale).</div>
+ <div class="ex"><h4><span>Worked</span>Compare the Sun's tide with the Moon's.</h4><div class="sol"><b>Solution</b>
+  Moon: <m>\frac{2(4.90 × 10^{12})(6.37 × 10^6)}{(3.84 × 10^8)^3} = 1.10 × 10^{−6}</m> m/s²<span class="why">Light but near.</span>
+  Sun: <m>\frac{2(1.327 × 10^{20})(6.37 × 10^6)}{(1.496 × 10^{11})^3} = 5.05 × 10^{−7}</m> m/s²<span class="why">Heavy but far; the cube wins.</span>
+  <div class="ans">the Sun's tide is 0.46 of the Moon's</div></div></div>
+ <p class="physu8p">At new and full moon the two stretches line up: big <b>spring tides</b> (nothing to do with the season). At half moon they partly cancel: small <b>neap tides</b>.</p>
+ <h2 class="sec">How close can a moon come?</h2>
+ <p class="physu8p">A loose moon of mass <m>m</m>, radius <m>s</m>, at distance <m>d</m> from a planet of mass <m>M</m>. A pebble on its surface stays only if the moon's pull beats the tidal stretch. The limit:</p>
+ <span class="m eq">\frac{Gm}{s^2} = \frac{2GMs}{d^3} \t{ gives } d = s\root{3}{\frac{2M}{m}}</span>
+ <div class="see"><b>See</b><div class="physu8p">For our Moon (<m>s = 1.74 × 10^6</m> m): <m>d = 9.5 × 10^6</m> m, far inside its real <m>3.84 × 10^8</m> m. Saturn's bright rings lie within about this kind of distance (the <b>Roche limit</b>), where loose ice cannot gather into a moon. (This pebble version is the smallest estimate; a soft, fluid moon breaks up about twice as far out.)</div></div>
+ <svg class="fig" viewBox="0 0 360 150" id="physu8_roche"></svg>
+</section>
+
+<!-- 20 -->
+<section class="pg review" data-t="Review: summary">
+ <div class="strip"><div class="n">✔</div><div><small>Chapter U8 · Gravitation and Kepler</small><h1>Review</h1></div></div>
+ <div class="board"><h4>Delta's summary</h4>
+  <small>❶ Ellipse with the centre body at a focus.</small><span class="m eq">r = \frac{h^2/GM}{1 + e cos θ}</span>
+  <small>❷ Equal areas (no torque).</small><span class="m eq">\frac{dA}{dt} = \frac{h}{2} \t{,  } h = r^2\frac{dθ}{dt}</span>
+  <small>❸ Period depends on a only.</small><span class="m eq">T^2 = \frac{4π^2 a^3}{GM}</span>
+  <small>❹ So does energy.</small><span class="m eq">E = −\frac{GMm}{2a}</span>
+  <small>❺ Speed anywhere.</small><span class="m eq">v^2 = GM(\frac{2}{r} − \frac{1}{a})</span></div>
+ <div class="sum"><h4>Traps to dodge</h4><p class="physu8p"><span class="hl">a is not the closest distance, and not the height</span></p><p class="physu8p"><span class="hl">√(GM/r) is for circles only</span></p><p class="physu8p"><span class="hl">r v is equal only at the two ends</span></p><p class="physu8p"><span class="hl">T² = a³ in years and AU needs the Sun</span></p></div>
+ <svg class="fig" viewBox="0 0 360 220" id="physu8_flow"></svg>
+ <div class="cap">Which tool do I need?</div>
+ <div class="cm"><div class="say d" data-mood="point"><div><b class="who">PROF. DELTA</b>Next: 5 Basic, 5 Standard, then the Boss. Write on paper first, then tap.</div></div></div>
+</section>
+
+<!-- 21 -->
+<section class="pg review" data-t="Review: Basic 01–05">
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>01 &nbsp;On an elliptical orbit, where is the Sun?</h4><div class="mc">
+   <button data-w="The centre is between the foci. With #a = 4#, #e = 0.75#, it is #ae = 3# units from the Sun. Rule: the Sun is at a focus.">at the centre</button>
+   <button data-r="Law 1. The other focus is empty.">at one focus</button>
+   <button data-w="At an end of the long axis the planet would hit it: that end is #a(1 − e) = 1# unit from the Sun, not 0. Rule: the Sun is at a focus.">at one end of the long axis</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>02 &nbsp;A body orbits the Sun with <m>a = 9.0</m> AU. Its period?</h4><div class="part"><button class="reveal" data-a="#T^2 = 9.0^3 = 729#, so #T = 27# years.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>03 &nbsp;A planet moves fastest:</h4><div class="mc">
+   <button data-w="Far out the line is long, so it turns slowly: with #r_a = 3r_p#, #v_a = v_p/3#. Rule: #rv# is the same at both ends.">at aphelion</button>
+   <button data-w="Only a circle has steady speed. Here #e > 0#: with #e = 0.5#, the end speeds differ by #1.5/0.5 = 3#. Rule: speed changes on an ellipse.">nowhere: its speed is steady</button>
+   <button data-r="Closest means lowest potential energy, so most kinetic.">at perihelion</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>04 &nbsp;Energy of a 1000 kg satellite in a circular Earth orbit of radius <m>1.0 × 10^7</m> m?</h4><div class="part"><button class="reveal" data-a="#E = −\frac{GMm}{2r}# #= −\frac{3.98 × 10^{17}}{2.0 × 10^7}# #= −1.99 × 10^{10}# J.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>05 &nbsp;Two equal satellites have the same <m>a</m> but different <m>e</m>. They have:</h4><div class="mc">
+   <button data-r="#T# and #E# depend on #a# only.">the same period and energy</button>
+   <button data-w="Both formulas have only #a#: at #a = 10^7# m each lap is 166 min for any #e#. Rule: #T^2 ∝ a^3#.">different periods, same energy</button>
+   <button data-w="#E = −GMm/2a# has no #e#: for 500 kg and #a = 10^7# m it is #−9.95 × 10^9# J. Rule: energy is set by #a#.">the same period, different energies</button></div></div>
+</section>
+
+<!-- 22 -->
+<section class="pg review" data-t="Review: Standard 06–10">
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>06 &nbsp;A comet comes within 1.0 AU of the Sun and goes out to 7.0 AU. Find <m>a</m>, <m>e</m> and <m>T</m>.</h4><div class="part"><button class="reveal" data-a="#a = (1.0 + 7.0)/2 = 4.0# AU. #e = 1 − r_p/a = 0.75#. #T = 4.0^{1.5} = 8.0# years.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>07 &nbsp;For that comet, <m>v_p/v_a</m> is:</h4><div class="mc">
+   <button data-w="That is #(r_a/r_p)^2#, the ratio of the forces: #7^2 = 49#. For speed, #1.0 × v_p = 7.0 × v_a#. Rule: #v ∝ 1/r# at the ends.">49</button>
+   <button data-r="#r_a/r_p = 7.0#.">7.0</button>
+   <button data-w="The square root is for circles of two radii: #\sqrt{7} = 2.6#. Here #1.0 × v_p = 7.0 × v_a#. Rule: #r_p v_p = r_a v_a#.">2.6</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>08 &nbsp;An Earth satellite has <m>a = 1.0 × 10^7</m> m. Its speed when <m>r = 8.0 × 10^6</m> m?</h4><div class="part"><button class="reveal" data-a="#\frac{2}{r} − \frac{1}{a} = 1.5 × 10^{−7}#. #v^2 = 3.98 × 10^{14}# #× 1.5 × 10^{−7}# #= 5.97 × 10^7#, so #v = 7.73# km/s.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>09 &nbsp;At perigee a satellite fires a short forward burn. What happens?</h4><div class="mc">
+   <button data-w="The orbit returns to the burn point each lap. With #r_p = 7000# km fixed, #a# grows from 10 000 km, so only the far end moves. Rule: a burn leaves that point on the orbit.">perigee rises</button>
+   <button data-r="More energy means bigger #a#; the burn point stays, so #r_a = 2a − r_p# grows.">apogee rises, perigee stays</button>
+   <button data-w="One burn cannot do that: it still passes through the burn point. For #r_p = 7000#, #a = 11 000# km: ends 7000 and 15 000. Rule: a circle needs a second burn.">it moves to a bigger circle</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>10 &nbsp;Saturn's moon Titan has <m>a = 1.222 × 10^9</m> m and <m>T = 15.95</m> days. Find Saturn's mass.</h4><div class="part"><button class="reveal" data-a="#T = 1.378 × 10^6# s. #M = \frac{4π^2 a^3}{GT^2} = 5.69 × 10^{26}# kg.">Show solution</button></div></div>
+</section>
+
+<!-- 23 -->
+<section class="pg review boss" data-t="Review: boss battle">
+ <div class="strip"><div class="n">☠</div><div><small>Challenge 11–14</small><h1>Boss battle!</h1></div></div>
+ <div class="cm"><svg class="fig" viewBox="0 0 360 140" id="physu8_boss"></svg><div class="hp" data-hits="4">BOSS HP <i></i></div><div class="say d" data-mood="point"><div><b class="who">PROF. DELTA</b>The Comet Kraken! Each problem you crack takes a quarter of its HP.</div></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>11 &nbsp;A probe circles Earth at 7.67 km/s. The smallest forward burn that lets it escape is:</h4><div class="mc">
+   <button data-w="That is the full escape speed, #\sqrt{2} × 7.67 = 10.85#. It already has 7.67, so add #10.85 − 7.67#. Rule: #Δv = v_{esc} − v#.">10.85 km/s</button>
+   <button data-w="You added one circular speed again, giving 15.34 km/s. Energy zero needs only #\sqrt{2} × 7.67 = 10.85#. Rule: escape speed is #\sqrt{2}v#.">7.67 km/s</button>
+   <button data-r="#(\sqrt{2} − 1) × 7.67 = 3.18# km/s.">3.18 km/s</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>12 &nbsp;How long is the half-ellipse trip from Earth's orbit (1.000 AU) to Jupiter's (5.203 AU)?</h4><div class="part"><button class="reveal" data-a="#a = 3.10# AU, #T = a^{1.5} = 5.46# years, so the trip is #2.73# years.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>13 &nbsp;Launched sideways at 9.00 km/s at <m>r = 7.0 × 10^6</m> m, a satellite's apogee is:</h4><div class="mc">
+   <button data-w="That is #a#: #ε = 40.5 − 56.9 = −16.4# MJ/kg gives #a = GM/(2 × 16.4 × 10^6) = 1.22 × 10^7#. Apogee is #2a − r_p#. Rule: #r_a = 2a − r_p#.">1.22 × 10⁷ m</button>
+   <button data-r="#a = 1.22 × 10^7# from vis-viva, so #2a − r_p = 1.73 × 10^7# m.">1.73 × 10⁷ m</button>
+   <button data-w="That is #2a#, the whole long width: #2 × 1.22 = 2.43#. Take away #r_p = 0.70#. Rule: #r_a = 2a − r_p#.">2.43 × 10⁷ m</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Boss</span>14 &nbsp;Show that for a fixed <m>h</m>, the lowest possible energy is a circle. Find that energy.</h4><div class="part"><button class="reveal" data-a="#ε = \frac{1}{2}(dr/dt)^2 + U#, smallest when #dr/dt = 0# and #U′ = −h^2/r^3 + GM/r^2 = 0#: #r = h^2/GM#, fixed, so a circle. #U″ = GM/r^3 > 0# there (a minimum). #ε = −\frac{(GM)^2}{2h^2}#.">Show solution</button></div></div>
+ <div class="cm clear"><span class="sfx">Chapter clear!</span><p style="font-weight:700">Stars this chapter: <span class="startotal">0</span></p><div class="say j" data-mood="proud"><div><b class="who">JUN</b>One number for the size, and I get the period and the energy.</div></div><div class="say d" data-mood="happy"><div><b class="who">PROF. DELTA</b>And that finishes first-year mechanics. One milestone check.</div></div></div>
+</section>
+
+<!-- 24 -->
+<section class="pg review mile" data-t="Milestone check">
+ <div class="strip"><div class="n">★</div><div><small>University Year 1</small><h1>Milestone check</h1></div></div>
+ <p class="physu8p"><b>Milestone 3: first-year mechanics.</b> Three things you can now do. Try each without looking back.</p>
+ <svg class="fig" viewBox="0 0 360 120" id="physu8_mile"></svg><div class="cap">Chapters U1–U8.</div>
+ <h2 class="sec">Use calculus in motion and work problems</h2>
+ <div class="prob"><h4>A &nbsp;<m>x = t^3 − 3t^2</m> m. When is <m>a = 0</m>, and what is <m>v</m> then?</h4><div class="part"><button class="reveal" data-a="#v = 3t^2 − 6t#, #a = 6t − 6 = 0# at #t = 1# s, where #v = −3# m/s.">Check</button></div><a class="physu8go" href="physu1.html">Not yet? U1 Motion with calculus ›</a></div>
+ <div class="prob"><h4>B &nbsp;A force <m>6x</m> N moves a resting 3.0 kg block from 0 to 2.0 m. Final speed?</h4><div class="part"><button class="reveal" data-a="#W = ∫_0^2 6x dx = 12# J. #v = \sqrt{2 × 12/3.0} = 2.8# m/s.">Check</button></div><a class="physu8go" href="physu3.html">Not yet? U3 Work and energy with integrals ›</a></div>
+ <h2 class="sec">Solve rotation and angular momentum problems</h2>
+ <div class="prob"><h4>C &nbsp;A 4.0 N·m torque acts on a resting wheel, <m>I = 2.0</m> kg·m². <m>ω</m> after 3.0 s?</h4><div class="part"><button class="reveal" data-a="#α = τ/I = 2.0# rad/s², so #ω = 6.0# rad/s.">Check</button></div><a class="physu8go" href="physu5.html">Not yet? U5 Rotation ›</a></div>
+ <div class="prob"><h4>D &nbsp;A skater's <m>I</m> falls from 4.0 to 1.6 kg·m² at 2.0 rad/s. New <m>ω</m>?</h4><div class="part"><button class="reveal" data-a="#ω = 4.0 × 2.0/1.6 = 5.0# rad/s.">Check</button></div><a class="physu8go" href="physu6.html">Not yet? U6 Angular momentum ›</a></div>
+ <h2 class="sec">Model oscillations</h2>
+ <div class="prob"><h4>E &nbsp;A 0.50 kg mass on a 200 N/m spring. Find <m>ω</m> and the period.</h4><div class="part"><button class="reveal" data-a="#ω = \sqrt{k/m} = 20# rad/s, #T = 2π/ω = 0.31# s.">Check</button></div><a class="physu8go" href="physu7.html">Not yet? U7 Oscillations ›</a></div>
+ <p class="physu8p" style="font-weight:700">Also in this stage: <a href="physu2.html">U2 Newton's laws</a> and <a href="physu4.html">U4 Centre of mass</a>.</p>
+ <div class="cm"><div class="say j" data-mood="cheer"><div><b class="who">JUN</b>Mechanics, done! What pushes and pulls besides gravity?</div></div>
+  <div class="say d" data-mood="point"><div><b class="who">PROF. DELTA</b>Charge. Another <m>1/r^2</m> law. Next stage: electricity and magnetism.</div></div></div>
+</section>
+</div>
+<nav id="bar"><button id="prev">‹</button><button id="cbtn">Contents</button><span id="pno"></span><button class="nx" id="next">Next ›</button></nav>
+<div id="toc"><div><h3>Contents</h3><div id="tocl"></div></div></div>
+<script src="book.js"></script>
+<script src="toon.js"></script>
+<script>
+toonFeedback.right=['j','happy'];
+/* page numbers written by the book itself */
+document.querySelectorAll('[data-pg]').forEach(e=>{const k=e.dataset.pg,at=f=>P.findIndex(f)+1;
+ e.textContent=k==='1'||k==='2'?at(p=>p.dataset.ep===k):k==='01c'?at(p=>p.querySelector('[data-note="01c"]')):k==='vis'?at(p=>p.dataset.t==='02 Energy of any orbit'):k==='together'?at(p=>p.dataset.t.startsWith('Together')):at(p=>p.classList.contains(k))});
+
+const physu8_K='#1d2433',physu8_B='#2f7de1',physu8_R='#d23c4a',physu8_G='#0e7c75',physu8_V='#7a5cd6',physu8_Y='#ffc93c',physu8_D='#5b6576';
+const physu8_t=(x,y,s,c=physu8_K,a='middle',z=12)=>label(x,y,s,{c,a,s:z});
+const physu8_c=(x,y,r,f,s=physu8_K,w=2)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" stroke="${s}" stroke-width="${w}"/>`;
+const physu8_e=(x,y,rx,ry,c=physu8_K,w=2,d='',f='none')=>`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${f}" stroke="${c}" stroke-width="${w}"${d?` stroke-dasharray="${d}"`:''}/>`;
+const physu8_dash=(d,c=physu8_D,w=1.5)=>stroke(d,c,w,'stroke-dasharray="5 4"');
+const physu8_path=(pts)=>pts.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)).join('');
+const physu8_curve=(fn,a,b,X,Y,n=100)=>physu8_path([...Array(n+1)].map((_,i)=>{const x=a+(b-a)*i/n;return[X(x),Y(fn(x))]}));
+const physu8_earth=(x,y,r)=>physu8_c(x,y,r,'#7cc4ff')+`<g transform="translate(${x} ${y}) scale(${r/50})" fill="#7ccf6b"><path d="M-30-24q18-16 30-4t-4 20q-6 14-18 6t-8-22z"/><path d="M12 6q18-8 24 4t-10 26q-12 8-12-8z"/></g>`;
+const physu8_sat=(x,y,c=physu8_V)=>`<rect x="${x-5}" y="${y-5}" width="10" height="10" rx="2" fill="${c}" stroke="${physu8_K}" stroke-width="1.5"/>`+stroke(`M${x-14} ${y}h9M${x+5} ${y}h9`,physu8_B,4);
+
+/* cover */
+S('physu8_cover',`<rect width="360" height="190" rx="12" fill="#10193a"/>`+[[20,20],[70,44],[130,16],[250,30],[330,60],[300,14],[46,80],[200,56]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="1.6" fill="#fff"/>`).join('')
+ +physu8_e(180,108,150,62,'#9fc4ff',2,'6 5')+physu8_earth(281,108,24)+physu8_sat(36,95)+toonAt('j','wow',96,66,1.05)+toonAt('d','point',176,70,1)
+ +`<text x="180" y="30" text-anchor="middle" font-family="Bangers,Impact,sans-serif" font-size="22" fill="#ffc93c">WHO SETS THE TIMETABLE?</text>`);
+
+/* observatory */
+S('physu8_dome',`<rect width="360" height="170" rx="10" fill="#1d2a55"/>`+`<path d="M0 170V140Q90 110 180 128T360 132V170Z" fill="#2f6a4f"/>`+`<rect x="126" y="86" width="108" height="46" fill="#dfe4ee" stroke="${physu8_K}" stroke-width="2"/><path d="M126 86a54 50 0 0 1 108 0Z" fill="#f4f6f9" stroke="${physu8_K}" stroke-width="2"/><path d="M172 38h16v48h-16Z" fill="#2b2b38"/>`
+ +stroke('M180 76L214 40',physu8_Y,7)+[[30,26],[80,50],[290,24],[330,66],[250,50]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="1.8" fill="#fff"/>`).join('')+toonAt('j','wow',34,88,.9)+toonAt('d','happy',268,90,.9)+physu8_t(180,162,'observatory (story is made up)','#fff','middle',11));
+
+/* think first: A and B */
+S('physu8_think',bg(190,'#fff7e8')+physu8_e(180,95,140,76,physu8_D,2,'6 5')+physu8_c(297.6,95,17,physu8_Y)+physu8_c(320,95,7,physu8_B)+physu8_c(40,95,7,physu8_B)+physu8_t(338,100,'A',physu8_K,'middle',15)+physu8_t(22,100,'B',physu8_K,'middle',15)+physu8_t(297,130,'star')+physu8_t(150,100,'planet: blue dot',physu8_D));
+
+/* ellipse anatomy: a=140, e=0.6 */
+{const cx=180,cy=124,a=140,b=112,c=84,f=cx+c,px=cx+a*Math.cos(2.1),py=cy-b*Math.sin(2.1);
+S('physu8_ell',bg(252)+physu8_e(cx,cy,a,b,physu8_B,3)+physu8_dash(`M${cx-a} ${cy}H${cx+a}M${cx} ${cy}V${cy-b}`)+stroke(`M${f} ${cy}L${px} ${py}`,physu8_G,2)+physu8_c(f,cy,10,physu8_Y)+physu8_c(cx-c,cy,4,'#fff')+physu8_c(px,py,6,physu8_V)
+ +physu8_t(f-4,cy-18,'Sun (focus)')+physu8_t(cx-c,cy-12,'empty focus',physu8_D,'middle',11)+physu8_t(px+44,py+32,'r',physu8_G,'middle',15)+physu8_t(cx+10,cy-58,'b',physu8_D,'start',15)
+ +stroke(`M${cx-a} 210H${cx}M${cx-a} 204v12M${cx} 204v12`,physu8_K,1.5)+physu8_t(cx-28,204,'a')+stroke(`M${f} 193H${cx+a}M${f} 187v12M${cx+a} 187v12`,physu8_R,2)+physu8_t(cx+a+6,184,'a(1 − e)',physu8_R,'end')
+ +stroke(`M${cx-a} 234H${f}M${cx-a} 228v12M${f} 228v12`,physu8_V,2)+physu8_t(150,248,'a(1 + e)',physu8_V)+physu8_t(cx+a+4,cy-8,'P',physu8_R,'start',14)+physu8_t(cx-a-4,cy-8,'A',physu8_V,'end',14))}
+
+/* log-log */
+{const X=v=>60+(v+.5)/1.6*280,Y=v=>196-(v+.7)/2.3*180;
+const d=[[.387,.241,'Me'],[.723,.615,'V'],[1,1,'E'],[1.524,1.881,'Ma'],[5.203,11.86,'J'],[9.537,29.45,'S']];
+S('physu8_log',bg(230)+stroke('M60 12V196H346','#9aa3b2',1.5)+[[.5,'0.5'],[1,'1'],[2,'2'],[5,'5'],[10,'10']].map(([v,s])=>stroke(`M${X(Math.log10(v))} 192v8`,physu8_D,1.5)+physu8_t(X(Math.log10(v)),212,s,physu8_D,'middle',11)).join('')
+ +[[.3,'0.3'],[1,'1'],[3,'3'],[10,'10'],[30,'30']].map(([v,s])=>stroke(`M56 ${Y(Math.log10(v))}h8`,physu8_D,1.5)+physu8_t(52,Y(Math.log10(v))+4,s,physu8_D,'end',11)).join('')
+ +stroke(`M${X(-.45)} ${Y(-.675)}L${X(1.02)} ${Y(1.53)}`,physu8_B,2.5)+d.map(([a,T,n])=>physu8_c(X(Math.log10(a)),Y(Math.log10(T)),5,physu8_Y)+(n==='Me'?physu8_t(X(Math.log10(a))+9,Y(Math.log10(T))+4,n,physu8_K,'start',11):physu8_t(X(Math.log10(a))-9,Y(Math.log10(T))-5,n,physu8_K,'end',11))).join('')
+ +physu8_t(70,24,'T (years)',physu8_B,'start',11)+physu8_t(346,226,'a (AU)',physu8_D,'end',11))}
+
+/* thin triangle */
+S('physu8_tri',bg(170,'#eef7f2')+`<path d="M46 134L306 112L278 40Z" fill="#ffe9a8" stroke="${physu8_K}" stroke-width="2"/>`+physu8_c(46,134,13,physu8_Y)+physu8_c(306,112,7,physu8_B)+physu8_c(278,40,7,physu8_B)+arrow(308,104,290,56,physu8_R,3)
+ +physu8_t(46,162,'Sun')+physu8_t(170,142,'r')+physu8_t(330,76,'r dθ',physu8_R)+physu8_t(110,121,'dθ',physu8_G,'middle',13)+physu8_t(206,98,'dA',physu8_K,'middle',15));
+
+/* circle vs ellipse, same 2a */
+S('physu8_same',bg(200,'#eaf6ff')+physu8_c(180,100,88,'none',physu8_B,3)+physu8_e(180,100,88,44,physu8_R,3)+physu8_earth(256.2,100,9)+physu8_earth(180,100,9)+stroke('M92 190H268M92 184v12M268 184v12',physu8_K,1.5)+physu8_t(180,185,'2a')+physu8_t(52,40,'circle',physu8_B)+physu8_t(318,150,'ellipse',physu8_R)+physu8_t(318,44,'two orbits,',physu8_D,'middle',11)+physu8_t(318,58,'two Earths',physu8_D,'middle',11));
+
+/* gravity well per kg */
+{const X=r=>50+(r-1)/7*290,Y=u=>24+(-u)/65*160;
+S('physu8_well',bg(220)+stroke('M50 24H346M50 24V190','#9aa3b2',1.5)+[0,-20,-40,-60].map(u=>stroke(`M46 ${Y(u)}h8`,physu8_D,1.5)+physu8_t(42,Y(u)+4,u===0?'0':'−'+(-u),physu8_D,'end',11)).join('')
+ +[1,2,4,6,8].map(r=>stroke(`M${X(r)} 186v8`,physu8_D,1.5)+physu8_t(X(r),206,r+'R',physu8_D,'middle',11)).join('')+stroke(physu8_curve(r=>-62.5/r,1,8,X,Y),physu8_B,3)
+ +[1,2,4].map(r=>physu8_c(X(r),Y(-62.5/r),5,physu8_Y)).join('')+physu8_t(X(1)+10,Y(-62.5)+4,'−62.5',physu8_K,'start')+physu8_t(X(2)+8,Y(-31.25)+14,'−31.3',physu8_K,'start')+physu8_t(X(4)+4,Y(-15.6)+18,'−15.6',physu8_K,'start')+physu8_t(346,18,'Ep per kg (MJ/kg)',physu8_B,'end',11)+physu8_t(198,218,'distance from centre',physu8_D,'middle',11))}
+
+/* three conics from one point */
+{const fx=250,fy=100,r0=34,conic=(e,c)=>{const p=r0*(1+e),pts=[];for(let i=-180;i<=180;i++){const q=i*Math.PI/180,den=1+e*Math.cos(q);if(den<=.02)continue;const r=p/den,x=fx+r*Math.cos(q),y=fy-r*Math.sin(q);if(x>8&&x<352&&y>8&&y<192)pts.push([x,y])}return stroke(physu8_path(pts)+(e<1?'Z':''),c,3)};
+S('physu8_conic',bg(200,'#fff7e8')+conic(.6,physu8_B)+conic(1,physu8_G)+conic(1.8,physu8_R)+physu8_earth(fx,fy,14)+physu8_c(fx+r0,fy,5,physu8_Y)+physu8_t(160,104,'E < 0',physu8_B)+physu8_t(84,34,'E = 0',physu8_G)+physu8_t(330,24,'E > 0',physu8_R)+physu8_t(fx+r0+12,fy+4,'launch',physu8_K,'start',11))}
+
+/* area of ellipse: a=130 b=78 */
+{const a=130,b=78,c=104,cx=170,cy=96;
+S('physu8_area',bg(190)+physu8_e(cx,cy,a,b,physu8_B,3,'','#ffe9a8')+physu8_dash(`M${cx} ${cy}H${cx+a}M${cx} ${cy}V${cy-b}`)+physu8_earth(cx+c,cy,10)+physu8_t(cx+40,cy+16,'a')+physu8_t(cx-10,cy-34,'b')+physu8_t(cx-40,cy+36,'area πab',physu8_K,'middle',15)+physu8_t(326,30,'rate h/2',physu8_R))}
+
+/* effective potential, MJ/kg, r in 1000 km */
+{const U=r=>4.096e21/2/(r*1e6)**2/1e6-3.98e14/(r*1e6)/1e6,X=r=>46+(r-6)/14*300,Y=u=>30+(-u)/22*170;
+S('physu8_eff',bg(240)+stroke('M46 30H346M46 30V210','#9aa3b2',1.5)+[0,-5,-10,-15,-20].map(u=>stroke(`M42 ${Y(u)}h8`,physu8_D,1.5)+physu8_t(38,Y(u)+4,u?'−'+(-u):'0',physu8_D,'end',11)).join('')
+ +[8,10,12,14,16,18,20].map(r=>stroke(`M${X(r)} 206v8`,physu8_D,1.5)+physu8_t(X(r),222,r,physu8_D,'middle',11)).join('')+stroke(physu8_curve(U,6.6,20,X,Y),physu8_B,3)
+ +stroke(`M${X(8)} ${Y(-17.75)}H${X(14.42)}`,physu8_R,3)+physu8_dash(`M${X(8)} ${Y(-17.75)}V206M${X(14.42)} ${Y(-17.75)}V206`,physu8_R)+physu8_c(X(8),Y(-17.75),5,physu8_Y)+physu8_c(X(14.42),Y(-17.75),5,physu8_Y)+physu8_c(X(10.29),Y(U(10.29)),5,physu8_G)
+ +physu8_t(X(15),Y(-19.3),'ε = −17.8',physu8_R,'start')+physu8_t(X(10.29),Y(U(10.29))+18,'circle: −19.3',physu8_G)+physu8_t(54,22,'MJ/kg',physu8_B,'start',11)+physu8_t(346,238,'r (1000 km) →',physu8_D,'end',11)+physu8_t(X(16),Y(U(16))-10,'U(r)',physu8_B))}
+
+/* Hohmann: radii 6.77 and 42.2, to scale */
+{const k=2.5,fx=130,fy=110,r1=6.77*k,r2=42.2*k,a=24.49*k,c=a-r1,b=Math.sqrt(a*a-c*c),top=[...Array(61)].map((_,i)=>{const E=Math.PI*i/60;return[fx+c*-1+a*Math.cos(E),fy-b*Math.sin(E)]});
+S('physu8_hoh',bg(230)+physu8_c(fx,fy,r2,'none',physu8_D,1.5)+physu8_c(fx,fy,r1,'none',physu8_D,1.5)+stroke(physu8_path(top),physu8_R,3)+physu8_earth(fx,fy,15.9)+physu8_c(fx+r1,fy,5,physu8_Y)+physu8_c(fx-r2,fy,5,physu8_Y)
+ +arrow(fx+r1,fy,fx+r1,fy-32,physu8_G,3)+arrow(fx-r2,fy,fx-r2,fy+30,physu8_G,3)+physu8_t(fx+r1+8,fy+16,'burn 1',physu8_G,'start')+physu8_t(8,fy+48,'burn 2',physu8_G,'start')+physu8_t(268,50,'transfer',physu8_R,'start')+physu8_t(268,66,'half-ellipse',physu8_R,'start')+physu8_t(268,200,'to scale',physu8_D,'start',11))}
+
+/* Mars trip */
+{const fx=170,fy=125,r1=70,r2=106.7,a=(r1+r2)/2,c=a-r1,b=Math.sqrt(a*a-c*c),top=[...Array(61)].map((_,i)=>{const E=Math.PI*i/60;return[fx-c+a*Math.cos(E),fy-b*Math.sin(E)]}),q=44*Math.PI/180;
+S('physu8_mars',bg(250,'#eef0fb')+physu8_c(fx,fy,r2,'none',physu8_D,1.5)+physu8_c(fx,fy,r1,'none',physu8_D,1.5)+stroke(physu8_path(top),physu8_R,3)+physu8_c(fx,fy,14,physu8_Y)+physu8_c(fx+r1,fy,8,physu8_B)+physu8_c(fx-r2,fy,8,'#e0763a')
+ +physu8_c(fx+r2*Math.cos(q),fy-r2*Math.sin(q),8,'#fff','#e0763a',3)+physu8_dash(`M${fx} ${fy}L${fx+r2*Math.cos(q)} ${fy-r2*Math.sin(q)}M${fx} ${fy}H${fx+r2}`)+physu8_t(fx+38,fy-10,'44°')
+ +physu8_t(fx+r1-4,fy+22,'Earth at launch',physu8_B)+physu8_t(fx+r2*Math.cos(q)+12,fy-r2*Math.sin(q)-4,'Mars at launch',physu8_K,'start',11)+physu8_t(8,fy+24,'arrive',physu8_K,'start')+physu8_t(fx,fy+30,'Sun')+physu8_t(312,232,'to scale',physu8_D,'middle',11))}
+
+/* tides */
+S('physu8_tide',`<rect width="360" height="170" rx="12" fill="#10193a"/>`+physu8_e(130,85,82,52,'#9fc4ff',2,'','#3f74c9')+physu8_earth(130,85,44)+physu8_c(326,85,18,'#dfe4ee')+arrow(214,85,264,85,physu8_Y,4)+arrow(46,85,6,85,physu8_Y,4)+arrow(130,30,130,58,'#ff8a80',3)+arrow(130,140,130,112,'#ff8a80',3)
+ +physu8_t(326,122,'Moon','#fff')+physu8_t(266,48,'near side: pulled','#ffc93c','middle',11)+physu8_t(8,156,'far side: left behind','#ffc93c','start',11)+physu8_t(130,20,'sides: squeezed','#ff8a80','middle',11));
+
+/* Roche limit */
+S('physu8_roche',bg(150,'#eef7f2')+physu8_c(46,75,32,'#e8c98a')+physu8_e(46,75,58,16,'#b08a4a',5)+physu8_dash('M160 10V140',physu8_R,2)+physu8_t(160,149,'Roche limit',physu8_R,'middle',11)+[[108,62],[120,90],[132,70],[140,98],[116,44],[146,54],[128,116]].map(([x,y])=>physu8_c(x,y,4,'#fff')).join('')+physu8_c(280,75,26,'#dfe4ee')+physu8_t(130,22,'ring pieces')+physu8_t(280,122,'moon holds together'));
+
+/* which tool */
+{const box=(x,y,w,s,f)=>`<rect x="${x}" y="${y}" width="${w}" height="30" rx="8" fill="${f}" stroke="${physu8_K}" stroke-width="2"/>`+physu8_t(x+w/2,y+20,s);
+S('physu8_flow',bg(220)+box(90,10,180,'What is asked?','#ffe9a8')+[[60,'time or period','T² = 4π²a³/GM'],[110,'speed somewhere','vis-viva'],[160,'speed at the two ends','r v same at both']].map(([y,q,a])=>stroke(`M20 40V${y+15}H30`,physu8_D,2)+box(30,y,160,q,'#cfe3fb')+arrow(192,y+15,210,y+15,physu8_K,2)+box(212,y,140,a,'#fff')).join('')+stroke('M20 40H90',physu8_D,2)+physu8_t(180,208,'fuel or escape? compare E = −GMm/2a',physu8_G))}
+
+/* boss and milestone */
+S('physu8_boss',`<rect width="360" height="140" rx="10" fill="#10193a"/>`+`<path d="M120 62Q60 40 8 52Q60 62 30 84Q80 74 128 92Z" fill="#9fc4ff" opacity=".8"/>`+physu8_c(160,70,42,'#7a5cd6')+[-1,1].map(k=>physu8_c(160+k*15,62,10,'#fff')+`<circle cx="${160+k*13}" cy="63" r="4" fill="${physu8_K}"/>`).join('')+stroke('M142 92q18-14 36 0','#fff',3)+stroke('M134 106q-10 20 6 28M160 112q-6 14 6 24M186 106q10 20-6 28','#7a5cd6',7)+physu8_earth(232,110,14)+toonAt('j','cheer',266,30,1.1)+physu8_t(250,22,'COMET KRAKEN','#ffc93c','middle',13));
+S('physu8_mile',bg(120,'#fff7e8')+['Motion','Forces','Work','Centre','Spin','L','Swing','Orbits'].map((s,i)=>{const x=26+i*44,y=i%2?44:72;return(i?stroke(`M${x-44} ${i%2?72:44}L${x} ${y}`,physu8_D,2):'')}).join('')+['Motion','Forces','Work','Mass','Spin','L','Swing','Orbits'].map((s,i)=>{const x=26+i*44,y=i%2?44:72;return physu8_c(x,y,15,i===7?physu8_Y:'#cfe3fb')+physu8_t(x,y+4,'U'+(i+1),physu8_K,'middle',11)+physu8_t(x,i%2?y-22:y+32,s,physu8_D,'middle',11)}).join(''));
+
+/* orbit lab: launch sideways at r0; k = speed / circular speed */
+function physu8_sim(){
+ const GM=398600,R=6370,r0=8000,k=+physu8_k.value,f=+physu8_f.value,a=r0/(2-k*k),e=Math.abs(k*k-1),b=a*Math.sqrt(1-e*e),T=2*Math.PI*Math.sqrt(a**3/GM),far=k<1;
+ /* position (km, focus at 0) at time fraction u after launch: solve Kepler's equation */
+ const pos=u=>{const M=2*Math.PI*u+(far?Math.PI:0);let E=M;for(let i=0;i<20;i++)E-=(E-e*Math.sin(E)-M)/(1-e*Math.cos(E));const s=far?-1:1;return[s*a*(Math.cos(E)-e),s*b*Math.sin(E)]};
+ const left=2*a-r0,xmin=Math.min(-left,-R),xmax=Math.max(r0,R),sc=Math.min(320/(xmax-xmin),230/(2*Math.max(b,R))),
+  X=x=>180+(x-(xmin+xmax)/2)*sc,Y=y=>135-y*sc,Q=([x,y])=>[X(x),Y(y)];
+ const all=[...Array(181)].map((_,i)=>Q(pos(i/180))),sl=[...Array(201)].map((_,i)=>pos(f+i/1600));
+ let A=0;for(let i=1;i<sl.length;i++)A+=Math.abs(sl[i-1][0]*sl[i][1]-sl[i][0]*sl[i-1][1])/2;
+ const p=pos(f),r=Math.hypot(p[0],p[1]),v=Math.sqrt(GM*(2/r-1/a)),p2=pos(f+.001),d=Math.hypot(p2[0]-p[0],p2[1]-p[1]),[px,py]=Q(p),al=v*4.5,low=Math.min(r0,left),crash=low<R;
+ S('physu8_sim',`<rect width="360" height="270" rx="12" fill="#f4f6f9"/>`+`<path d="M${X(0)} ${Y(0)}L${sl.map(s=>Q(s).map(n=>n.toFixed(1)).join(' ')).join('L')}Z" fill="${physu8_Y}" opacity=".7"/>`
+  +stroke(physu8_path(all),crash?physu8_R:physu8_B,2.5)+physu8_earth(X(0),Y(0),+(R*sc).toFixed(1))+physu8_c(X(r0),Y(0),4,'#fff')+arrow(px,py,+(px+(p2[0]-p[0])/d*al).toFixed(1),+(py-(p2[1]-p[1])/d*al).toFixed(1),physu8_R,3)+physu8_sat(px,py)+physu8_t(10,262,'open dot: launch point · red arrow: velocity',physu8_D,'start',11));
+ const n=x=>Math.round(x/10)*10;
+ physu8_vk.textContent=k.toFixed(2);physu8_vf.textContent=f.toFixed(2);
+ physu8_re.textContent=e.toFixed(3);physu8_ra.textContent=n(a);physu8_rT.textContent=(T/60).toFixed(0);physu8_rE.textContent='−'+(GM/(2*a)).toFixed(1);
+ physu8_rr.textContent=n(r);physu8_rv.textContent=v.toFixed(2);physu8_rA.textContent=(A/1e6).toFixed(1);
+ physu8_msg.textContent=crash?`Too slow: the low point is ${n(low)} km from the centre, inside Earth (radius 6370 km). It would hit the ground.`:e<.005?'A circle: distance and speed never change.':far?`Launch point is the far end. Lowest distance ${n(left)} km.`:`Launch point is the closest. Farthest distance ${n(left)} km.`;
+}
+physu8_k.oninput=physu8_f.oninput=physu8_sim;physu8_sim();
+</script>
+</body>
+</html>
