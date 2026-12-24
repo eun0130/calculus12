@@ -1,0 +1,970 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>University chapter 3: Integration skills 1</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=STIX+Two+Text:ital,wght@0,500;1,500&family=Bangers&display=swap">
+<link rel="stylesheet" href="book.css">
+</head>
+<body>
+<div id="book">
+
+<!-- 1 cover -->
+<section class="pg" data-t="Cover">
+ <div class="cm cover">
+  <span class="six">3</span>
+  <span class="ep">UNIVERSITY · CHAPTER 3</span>
+  <h1>Integration<br>skills 1</h1>
+  <p style="color:#1d2433;font-weight:700">Four tools for Jun's new toolbox</p>
+  <svg class="fig" viewBox="0 0 360 200" id="coverArt"></svg>
+ </div>
+ <div class="quote">A wall socket in Vancouver says “120 V”. But the voltage really swings up to 170 V. Who chose 120?<small>You will answer this on page 29.</small></div>
+ <div class="cast">
+  <div><svg viewBox="0 0 80 80" data-who="j" data-mood="happy"></svg><span><b>Jun</b><br>Knows the basic rules. Meets integrals that do not fit them.</span></div>
+  <div><svg viewBox="0 0 80 80" data-who="d" data-mood="proud"></svg><span><b>Professor Delta</b><br>A cat shaped like Δ. Keeper of the toolbox.</span></div>
+ </div>
+ <div class="mapc">
+  <div><b>01</b>Substitution, faster ★<em style="margin-left:auto;color:var(--dim);font-style:normal">p. 3</em></div>
+  <div><b>02</b>Parts, twice<em style="margin-left:auto;color:var(--dim);font-style:normal">p. 11</em></div>
+  <div><b>03</b>Powers of sin and cos<em style="margin-left:auto;color:var(--dim);font-style:normal">p. 17</em></div>
+  <div><b>04</b>Trig substitution<em style="margin-left:auto;color:var(--dim);font-style:normal">p. 23</em></div>
+  <div><b style="color:var(--coral)">✦</b>Explore: sockets and ellipses<em style="margin-left:auto;color:var(--dim);font-style:normal">p. 29</em></div>
+  <div><b style="color:var(--blue)">⚙</b>Tech tool: slice a circle<em style="margin-left:auto;color:var(--dim);font-style:normal">p. 30</em></div>
+  <div><b style="color:var(--violet)">✔</b>Review and boss battle<em style="margin-left:auto;color:var(--dim);font-style:normal">p. 31</em></div>
+ </div>
+ <div class="hint">Swipe left or tap Next to turn the page →</div>
+</section>
+
+<!-- 2 get ready -->
+<section class="pg" data-t="Get ready">
+ <div class="cm">
+  <span class="nar">First week of the summer course</span>
+  <div class="say j" data-mood="confused"><div><b class="who">JUN</b>The sheet asks for <m>∫ x^2 e^x dx</m> and <m>∫ sin^3 x dx</m>. No rule in my list fits!</div></div>
+  <div class="say d" data-mood="happy"><div><b class="who">PROF. DELTA</b>That is why you get a toolbox. First check your old tools. Eight quick ones.</div></div>
+ </div>
+ <div class="ready">
+  <div class="from"><a href="w6.html">Calc 12, chapter 6</a> · <a href="../lesson.html#d28">Chain rule</a></div>
+  <h4>1 &nbsp;Find <m>\frac{d}{dx} (x^2 + 1)^3</m>.</h4>
+  <div class="part"><button class="reveal" data-a="#3(x^2 + 1)^2 · 2x = 6x(x^2 + 1)^2#. Outside slope times inside slope.">Show answer</button></div>
+ </div>
+ <div class="ready">
+  <div class="from"><a href="w10.html">Calc 12, chapter 10</a> · <a href="../lesson.html#d46">Antiderivatives</a></div>
+  <h4>2 &nbsp;Find <m>∫ x^5 dx</m>.</h4>
+  <div class="part"><button class="reveal" data-a="#\frac{x^6}{6} + C#: add one to the power, divide by the new power.">Show answer</button></div>
+ </div>
+ <div class="ready">
+  <div class="from"><a href="w10.html">Calc 12, chapter 10</a> · <a href="../lesson.html#d46">1/x gives ln</a></div>
+  <h4>3 &nbsp;Find <m>∫ \frac{1}{x} dx</m>.</h4>
+  <div class="part"><button class="reveal" data-a="#ln |x| + C#. The power rule fails here, because it would divide by 0.">Show answer</button></div>
+ </div>
+ <div class="ready">
+  <div class="from"><a href="w11.html">Calc 12, chapter 11</a> · <a href="../lesson.html#d52">ln and e</a></div>
+  <h4>4 &nbsp;Find <m>∫ e^{3x} dx</m>.</h4>
+  <div class="part"><button class="reveal" data-a="#\frac{e^{3x}}{3} + C#. Divide by the 3, because differentiating brings a 3 down.">Show answer</button></div>
+ </div>
+ <div class="ready">
+  <div class="from"><a href="w11.html">Calc 12, chapter 11</a> · <a href="../lesson.html#d53">By parts</a></div>
+  <h4>5 &nbsp;Find <m>∫ x e^x dx</m>.</h4>
+  <div class="part"><button class="reveal" data-a="Parts with #u = x#, #dv = e^x dx#: #x e^x − ∫ e^x dx = x e^x − e^x + C#.">Show answer</button></div>
+ </div>
+ <div class="ready">
+  <div class="from"><a href="w7.html">Calc 12, chapter 7</a> · <a href="../lesson.html#d33">Trig derivatives</a></div>
+  <h4>6 &nbsp;Find <m>(sin x)′</m> and <m>(cos x)′</m>.</h4>
+  <div class="part"><button class="reveal" data-a="#(sin x)′ = cos x# and #(cos x)′ = −sin x#. Keep that minus sign in your pocket.">Show answer</button></div>
+ </div>
+ <div class="ready">
+  <div class="from"><a href="w3.html">Calc 12, chapter 3</a> · <a href="../lesson.html#d11">Unit circle</a></div>
+  <h4>7 &nbsp;If <m>sin θ = 0.6</m> and <m>θ</m> is acute (between 0° and 90°), find <m>cos θ</m>.</h4>
+  <div class="part"><button class="reveal" data-a="#sin^2 θ + cos^2 θ = 1#, so #cos^2 θ = 1 − 0.36 = 0.64# and #cos θ = 0.8#.">Show answer</button></div>
+ </div>
+ <div class="ready">
+  <div class="from"><a href="w3.html">Calc 12, chapter 3</a> · <a href="../lesson.html#d11">Inverse trig</a></div>
+  <h4>8 &nbsp;What are <m>arcsin \frac{1}{2}</m> and <m>arctan 1</m>?</h4>
+  <div class="part"><button class="reveal" data-a="#\frac{π}{6}# (30°) and #\frac{π}{4}# (45°). An arc function gives back an angle.">Show answer</button></div>
+ </div>
+</section>
+
+<!-- 3 episode 1 -->
+<section class="pg" data-t="01 Substitution, faster" data-day="u11" data-ep="1">
+ <div class="strip"><div class="n">01</div><div><small>Episode 1 ★ weak spot <span class="stars" data-ep="1"></span></small><h1>Substitution, faster</h1></div></div>
+ <a class="les" href="../lesson.html#u11"><b>Lesson</b>Day 11: substitute fast ›</a>
+ <div class="goal"><b>Learning<br>goal</b><div>See the inside and its slope at a glance, fix a missing number, and change the limits.</div></div>
+ <p class="lead">At university, one integral often hides inside a longer problem: work, charge, probability. So you want the answer in one or two lines.</p>
+ <div class="cm">
+  <span class="nar">The speed round</span>
+  <div class="say j" data-mood="happy"><div>Watch me: <m>∫ 3x^2 (x^3 + 1)^4 dx</m>. First I expand the bracket to the power 4…</div></div>
+  <div class="say d big shout" data-mood="wow"><div><span class="sfx">STOP!</span> Look at the <m>3x^2</m>. Where have you seen it?</div></div>
+  <div class="say j" data-mood="think"><div>It is the slope of <m>x^3 + 1</m>. The inside brought its own slope with it!</div></div>
+ </div>
+ <div class="think">
+  <div class="tag">Think first</div>
+  <svg class="fig" viewBox="0 0 360 110" id="glance"></svg>
+  <div class="q"><b>1</b><div>In <m>3x^2 (x^3 + 1)^4</m>, what is the inside? <button class="reveal" data-a="#g(x) = x^3 + 1#, the part inside the bracket.">Answer</button></div></div>
+  <div class="q"><b>2</b><div>Guess a function whose slope is <m>3x^2 (x^3 + 1)^4</m>. <button class="reveal" data-a="#\frac{(x^3 + 1)^5}{5}#. Its slope is #\frac{5(x^3 + 1)^4}{5} · 3x^2#. It works!">Answer</button></div></div>
+ </div>
+ <div class="side"><b>New word</b><span><b>Antiderivative</b> of <m>f</m>: a function whose slope is <m>f</m>. <b>Integrating</b> means finding it, then adding <m>+ C</m> (any constant).</span></div>
+</section>
+
+<!-- 4 rule and why -->
+<section class="pg" data-t="01 The rule and why" data-ep="1">
+ <div class="thm"><h4>Theorem: substitution</h4><div>
+  Let <m>g</m> be differentiable and <m>F′ = f</m> on the values of <m>g</m>. Then
+  <span class="m eq">∫ f(g(x)) g′(x) dx = F(g(x)) + C</span>
+  In short, with <m>u = g(x)</m> and <m>du = g′(x) dx</m>:
+  <span class="m eq">∫ f(u) du = F(u) + C</span>
+ </div></div>
+ <h2 class="sec">Why it is true</h2>
+ <p style="font-size:15px">The chain rule says the slope of <m>F(g(x))</m> is <m>F′(g(x)) · g′(x)</m>, which is <m>f(g(x)) g′(x)</m>. So integrating that gives <m>F(g(x))</m> back. <b>Substitution is the chain rule read backwards.</b></p>
+ <svg class="fig" viewBox="0 0 360 130" id="backwards"></svg>
+ <div class="see"><b>See</b><div style="font-size:14.5px"><m>(x^2 + 1)^3</m> has slope <m>3(x^2 + 1)^2 · 2x</m>. At <m>x = 1</m> that is <m>3 · 4 · 2 = 24</m>. A tiny step agrees: <m>(1.001^2 + 1)^3 − 8</m> is about <m>0.024</m>.</div></div>
+ <div class="board"><h4>The glance: two questions</h4>
+  ❶ Is there an inside? (bracket, root, exponent, bottom of a fraction)<br>❷ Is its slope standing outside, at least up to a number?<br>
+  <small>Two yes answers: write the answer at once. Integrate the outside, keep the inside.</small>
+ </div>
+ <div class="side tip"><b>Tip</b><span><m>du</m> is short for “slope of <m>u</m>, times <m>dx</m>”. It is used up in the swap, so it never appears in the answer.</span></div>
+</section>
+
+<!-- 5 examples 1-4 -->
+<section class="pg" data-t="01 Examples 1–4" data-ep="1">
+ <div class="ex"><h4><span>Example 1</span><m>∫ 4x^3 (x^4 − 2)^5 dx</m> <em class="on">on-ramp</em></h4><div class="sol">
+  <b>Solution</b>Inside <m>u = x^4 − 2</m>, and <m>du = 4x^3 dx</m> is right there.
+  <span class="m eq">∫ u^5 du = \frac{u^6}{6} + C</span>
+  <span class="why">Power rule backwards, then put the inside back.</span>
+  <div class="ans"><m>\frac{(x^4 − 2)^6}{6} + C</m></div>
+ </div></div>
+ <div class="ex"><h4><span>Example 2</span><m>∫ 6x e^{x^2} dx</m> <em>standard</em></h4><div class="sol">
+  <b>Solution</b>The inside is the exponent: <m>u = x^2</m>, <m>du = 2x dx</m>. So <m>6x dx = 3 du</m>.
+  <span class="m eq">∫ 3e^u du = 3e^u + C</span>
+  <span class="why"><m>e^u</m> is its own antiderivative. The 3 just waits.</span>
+  <div class="ans"><m>3e^{x^2} + C</m></div>
+ </div></div>
+ <div class="ex"><h4><span>Example 3</span><m>∫ (5x − 1)^3 dx</m> <em class="tr">trap</em></h4><div class="sol">
+  <b>Solution</b><m>u = 5x − 1</m>, <m>du = 5 dx</m>, so <m>dx = \frac{du}{5}</m>.
+  <span class="m eq">\frac{1}{5} ∫ u^3 du = \frac{u^4}{20} + C</span>
+  <span class="why">The trap is to write <m>\frac{u^4}{4}</m>. Its slope has an extra factor 5.</span>
+  <div class="ans"><m>\frac{(5x − 1)^4}{20} + C</m></div>
+ </div></div>
+ <div class="ex"><h4><span>Example 4</span><m>∫ sin x cos^3 x dx</m> <em>Detailed</em></h4><div class="sol">
+  <b>Solution</b>The power sits on <m>cos x</m>, so <m>u = cos x</m>, <m>du = −sin x dx</m>.
+  <span class="m eq">−∫ u^3 du = −\frac{u^4}{4} + C</span>
+  <span class="why">The minus in <m>du</m> comes out front. Check at <m>x = \frac{π}{4}</m>: slope <m>0.25</m>, and <m>sin x cos^3 x = 0.25</m>.</span>
+  <div class="ans"><m>−\frac{cos^4 x}{4} + C</m></div>
+ </div></div>
+</section>
+
+<!-- 6 missing number and ln -->
+<section class="pg" data-t="01 A missing number, and ln" data-ep="1">
+ <div class="box"><h4>Fix a constant</h4><div style="font-size:15px">A <b>number</b> factor may move through the integral sign. So multiply by <m>k</m> inside and by <m>\frac{1}{k}</m> outside. For a straight-line inside this gives
+  <span class="m eq">∫ f(kx + b) dx = \frac{F(kx + b)}{k} + C</span>
+  You may <b>never</b> move an <m>x</m> this way: it is not a constant.</div></div>
+ <svg class="fig" viewBox="0 0 360 150" id="squeeze"></svg>
+ <div class="cap">Why divide: <m>cos 2x</m> swings twice as fast, so its hill is half as wide. Its area is half: <m>0.5</m>, not <m>1</m>.</div>
+ <div class="box"><h4>The ln form</h4><div style="font-size:15px">On an interval where <m>g(x) ≠ 0</m>:
+  <span class="m eq">∫ \frac{g′(x)}{g(x)} dx = ln |g(x)| + C</span>
+  Why: for <m>g > 0</m> the slope of <m>ln g</m> is <m>\frac{g′}{g}</m>. For <m>g &lt; 0</m> the slope of <m>ln(−g)</m> is <m>\frac{−g′}{−g}</m>, the same. The bars cover both.</div></div>
+ <div class="ex"><h4><span>Example 5</span><m>∫ \frac{x^2}{x^3 + 7} dx</m> <em>standard</em></h4><div class="sol">
+  <b>Solution</b>The bottom has slope <m>3x^2</m>. We have only <m>x^2</m>, so
+  <span class="m eq">\frac{1}{3} ∫ \frac{3x^2}{x^3 + 7} dx</span>
+  <span class="why">Put in a 3, pay with <m>\frac{1}{3}</m>. Together they are 1.</span>
+  <div class="ans"><m>\frac{1}{3} ln |x^3 + 7| + C</m></div>
+ </div></div>
+ <div class="ex"><h4><span>Example 6</span><m>∫ tan x dx</m> <em>extra</em></h4><div class="sol">
+  <b>Solution</b><m>tan x = \frac{sin x}{cos x}</m>. The bottom <m>cos x</m> has slope <m>−sin x</m>.
+  <span class="m eq">−∫ \frac{−sin x}{cos x} dx</span>
+  <span class="why">A minus is a constant too, so we may fix it.</span>
+  <div class="ans"><m>−ln |cos x| + C</m></div>
+ </div></div>
+</section>
+
+<!-- 7 limits, leftover x -->
+<section class="pg" data-t="01 New limits, leftover x" data-ep="1">
+ <div class="box"><h4>Definite integrals: change the ends</h4><div style="font-size:15px">If <m>g′</m> is continuous on <m>[a, b]</m> and <m>f</m> is continuous on the values of <m>g</m>, then
+  <span class="m eq">∫_a^b f(g(x)) g′(x) dx = ∫_{g(a)}^{g(b)} f(u) du</span>
+  Why: both sides equal <m>F(g(b)) − F(g(a))</m>.</div></div>
+ <svg class="fig" viewBox="0 0 360 170" id="twoAreas"></svg>
+ <div class="cap">Two different shapes, the same area <m>1.5</m>.</div>
+ <div class="ex"><h4><span>Example 7</span><m>∫_0^2 \frac{x}{x^2 + 1} dx</m> <em>standard</em></h4><div class="sol">
+  <b>Solution</b><m>u = x^2 + 1</m>. New ends: <m>x = 0</m> gives <m>u = 1</m>, <m>x = 2</m> gives <m>u = 5</m>. And <m>x dx = \frac{du}{2}</m>.
+  <span class="m eq">\frac{1}{2} ∫_1^5 \frac{du}{u} = \frac{1}{2} (ln 5 − ln 1)</span>
+  <span class="why">No <m>x</m> is left, so there is no need to go back.</span>
+  <div class="ans"><m>\frac{ln 5}{2} ≈ 0.80</m></div>
+ </div></div>
+ <div class="ex"><h4><span>Example 8</span>A leftover <m>x</m>: <m>∫ x (x + 3)^4 dx</m> <em class="tr">trap</em></h4><div class="sol">
+  <b>Solution</b><m>u = x + 3</m>, <m>du = dx</m>. The spare <m>x</m> must also change: <m>x = u − 3</m>.
+  <span class="m eq">∫ (u^5 − 3u^4) du</span>
+  <span class="why">Never leave <m>x</m> and <m>u</m> in the same integral.</span>
+  <div class="ans"><m>\frac{(x + 3)^6}{6} − \frac{3(x + 3)^5}{5} + C</m></div>
+ </div></div>
+ <div class="ex"><h4><span>Example 9</span><m>∫ \frac{dx}{1 + \sqrt{x}}</m> <em>Detailed</em></h4><div class="sol">
+  <b>Solution</b>Name the root: <m>u = \sqrt{x}</m>, so <m>x = u^2</m> and <m>dx = 2u du</m>.
+  <span class="m eq">∫ \frac{2u}{1 + u} du = ∫ (2 − \frac{2}{1 + u}) du</span>
+  <span class="why"><m>2u = 2(u + 1) − 2</m>. Then <m>1 + u > 0</m>, so no bars.</span>
+  <div class="ans"><m>2\sqrt{x} − 2 ln(1 + \sqrt{x}) + C</m></div>
+ </div></div>
+ <div class="ex"><h4><span>Example 10</span><m>∫_e^{e^2} \frac{dx}{x ln x}</m> <em>extra</em></h4><div class="sol">
+  <b>Solution</b><m>u = ln x</m>, <m>du = \frac{dx}{x}</m>. Ends: <m>ln e = 1</m>, <m>ln e^2 = 2</m>.
+  <span class="m eq">∫_1^2 \frac{du}{u} = ln 2 − ln 1</span>
+  <div class="ans"><m>ln 2 ≈ 0.69</m></div>
+ </div></div>
+</section>
+
+<!-- 8 practice -->
+<section class="pg" data-t="01 Practice" data-ep="1">
+ <div class="prob"><div class="goalmini">You can see the answer in one line.</div>
+  <h4>Problem 1 &nbsp;Glance and write <span class="stars" data-ep="1"></span></h4>
+  <div class="parts">
+   <div class="part">(1) <m>∫ 3x^2 (x^3 + 2)^4 dx</m> <button class="reveal" data-a="#\frac{(x^3 + 2)^5}{5} + C#">Answer</button></div>
+   <div class="part">(2) <m>∫ cos 4x dx</m> <button class="reveal" data-a="#\frac{sin 4x}{4} + C#. Divide by the 4.">Answer</button></div>
+   <div class="part">(3) <m>∫ e^{−2x} dx</m> <button class="reveal" data-a="#−\frac{e^{−2x}}{2} + C#. Here #k = −2#, sign included.">Answer</button></div>
+   <div class="part">(4) <m>∫ \frac{2x}{x^2 + 5} dx</m> <button class="reveal" data-a="#ln(x^2 + 5) + C#. The bottom is always positive.">Answer</button></div>
+   <div class="part">(5) <m>∫ (2x + 1)^5 dx</m> <button class="reveal" data-a="#\frac{(2x + 1)^6}{12} + C#, since #6 · 2 = 12#.">Answer</button></div>
+  </div>
+ </div>
+ <div class="prob"><div class="goalmini">You can fix numbers, ends and leftovers.</div>
+  <h4>Problem 2 &nbsp;Step it up</h4>
+  <div class="parts">
+   <div class="part">(1) <m>∫ x^2 (x^3 − 1)^5 dx</m> <button class="reveal" data-a="#\frac{1}{3} · \frac{u^6}{6}# gives #\frac{(x^3 − 1)^6}{18} + C#.">Answer</button></div>
+   <div class="part">(2) <m>∫_0^1 4x (x^2 + 1) dx</m> <button class="reveal" data-a="#u# from 1 to 2: #∫_1^2 2u du = 4 − 1 = 3#.">Answer</button></div>
+   <div class="part">(3) <m>∫ x \sqrt{x^2 + 5} dx</m> <button class="reveal" data-a="#\frac{1}{2} ∫ \sqrt{u} du = \frac{(x^2 + 5)^{3/2}}{3} + C#">Answer</button></div>
+   <div class="part">(4) <m>∫ x \sqrt{x + 1} dx</m> <button class="reveal" data-a="#u = x + 1#, #x = u − 1#:&lt;br&gt;#\frac{2}{5}(x + 1)^{5/2} − \frac{2}{3}(x + 1)^{3/2} + C#">Answer</button></div>
+   <div class="part">(5) <m>∫ \frac{ln x}{x} dx</m> <button class="reveal" data-a="#u = ln x#: #∫ u du = \frac{(ln x)^2}{2} + C#">Answer</button></div>
+  </div>
+ </div>
+ <div class="cm"><div class="say d" data-mood="proud"><div>Check any answer for free: differentiate it. You should get the integrand back.</div></div></div>
+</section>
+
+<!-- 9 together and mistake 1 -->
+<section class="pg" data-t="01 Together and mistakes" data-ep="1">
+ <div class="together">
+  <div class="tag">Together</div>
+  <p>Solve <m>∫ x e^{x^2} dx</m>. Tap a tile, then tap a box.</p>
+  <p style="margin-top:8px"><b>1</b> The inside is <m>u =</m> <span class="blank" data-k="x²"></span></p>
+  <p><b>2</b> Its slope gives <m>du =</m> <span class="blank" data-k="2x dx"></span></p>
+  <p><b>3</b> So <m>x dx =</m> <span class="blank" data-k="du ÷ 2"></span></p>
+  <p><b>4</b> Answer: <span class="blank" data-k="eᵘ ÷ 2 + C"></span></p>
+  <div class="picks"><button>eᵘ ÷ 2 + C</button><button>2x dx</button><button>x dx</button><button>x²</button><button>du ÷ 2</button><button>2eᵘ + C</button></div>
+  <p class="done">Put x back: e to the x² over 2, plus C. Done!</p>
+ </div>
+ <div class="cm">
+  <span class="nar">On the quiz</span>
+  <div class="say j" data-mood="proud"><div><m>∫ (x^2 + 1)^3 dx = \frac{(x^2 + 1)^4}{8x}</m>. I fixed the missing <m>2x</m>!</div></div>
+  <div class="say d big shout" data-mood="facepalm"><div><span class="sfx">Clang!</span> You divided by a letter.</div></div>
+ </div>
+ <div class="warn"><h4>Common mistake 1: dividing by x</h4>
+  <p class="no"><m>\frac{(x^2 + 1)^4}{8x}</m></p>
+  <p class="yes">expand: <m>x^6 + 3x^4 + 3x^2 + 1</m>, then integrate</p>
+  <p class="yes"><m>\frac{x^7}{7} + \frac{3x^5}{5} + x^3 + x + C</m></p>
+  <p style="font-size:14.5px">Differentiating the wrong answer needs the quotient rule, and an extra term appears. <b>Rule:</b> only numbers can be divided out.</p>
+ </div>
+</section>
+
+<!-- 10 mistake 2 and further -->
+<section class="pg" data-t="01 Old ends and symmetry" data-ep="1">
+ <div class="warn"><h4>Common mistake 2: keeping the old ends</h4>
+  <p class="no"><m>∫_0^1 2x (x^2 + 1) dx = ∫_0^1 u du = 0.5</m></p>
+  <p class="yes"><m>∫_1^2 u du = 2 − 0.5 = 1.5</m></p>
+  <p style="font-size:14.5px">The ends are values of <m>x</m>. In the new integral they must be values of <m>u</m>. <b>Rule:</b> put each end into <m>g</m>.</p>
+ </div>
+ <svg class="fig" viewBox="0 0 360 150" id="odd"></svg>
+ <div class="further"><div class="tag">Think further</div>
+  <p style="font-size:15px">A function is <b>odd</b> if <m>f(−x) = −f(x)</m>. If <m>f</m> is odd and continuous on <m>[−a, a]</m>, then <m>∫_{−a}^a f(x) dx = 0</m>. Prove it with a substitution.</p>
+  <div class="part"><button class="reveal" data-a="In the left half put #x = −u#. Then #dx = −du# and the ends go from #a# to 0. The left half becomes #−∫_0^a f(u) du#. It cancels the right half.">Show proof</button></div>
+  <p style="font-size:15px;margin-top:8px">Trap question: is <m>∫_{−1}^1 \frac{dx}{x} = 0</m> too?</p>
+  <div class="part"><button class="reveal" data-a="No. #\frac{1}{x}# is not continuous at 0. Each half has an endless area, so the integral does not exist. The next chapter studies such integrals.">Show answer</button></div>
+ </div>
+</section>
+
+<!-- 11 episode 2 -->
+<section class="pg" data-t="02 Parts, twice" data-day="u12" data-ep="2">
+ <div class="strip"><div class="n">02</div><div><small>Episode 2 <span class="stars" data-ep="2"></span></small><h1>Parts, twice</h1></div></div>
+ <a class="les" href="../lesson.html#u12"><b>Lesson</b>Day 12: parts until x is gone ›</a>
+ <div class="goal"><b>Learning<br>goal</b><div>Use parts again until the power of <m>x</m> disappears, and solve the “loop” integral.</div></div>
+ <p class="lead">The spread of waiting times in statistics is <m>∫ x^2 e^{−x} dx</m>. Springs and circuits give <m>∫ e^x sin x dx</m>. One round of parts is not enough.</p>
+ <div class="cm">
+  <span class="nar">Round one</span>
+  <div class="say j" data-mood="sad"><div>I did parts on <m>∫ x^2 e^x dx</m>. I still have an integral with <m>x</m> in it. I failed.</div></div>
+  <div class="say d" data-mood="happy"><div>Look again. Before: <m>x^2</m>. After: <m>2x</m>. The monster shrank!</div></div>
+  <div class="say j big" data-mood="wow"><div>So I hit it <b>again</b>?</div></div>
+  <div class="say d shout" data-mood="cheer"><div><span class="sfx">BONK!</span> Again.</div></div>
+ </div>
+ <div class="think">
+  <div class="tag">Think first</div>
+  <svg class="fig" viewBox="0 0 360 100" id="shrink"></svg>
+  <div class="q"><b>1</b><div>How many times must you differentiate <m>x^2</m> to reach a plain number? <button class="reveal" data-a="Twice: #x^2 -> 2x -> 2#. So #x^2# needs two rounds of parts.">Answer</button></div></div>
+  <div class="q"><b>2</b><div>And for <m>x^3 e^x</m>? <button class="reveal" data-a="Three rounds: #x^3 -> 3x^2 -> 6x -> 6#.">Answer</button></div></div>
+ </div>
+</section>
+
+<!-- 12 rule and why -->
+<section class="pg" data-t="02 The parts rule and why" data-ep="2">
+ <div class="box"><h4>Integration by parts</h4><div style="font-size:15px">Split the integrand into <m>u</m> and <m>dv</m>. Differentiate <m>u</m> to get <m>du</m>. Integrate <m>dv</m> to get <m>v</m>. If <m>u′</m> and <m>v′</m> are continuous, then
+  <span class="m eq">∫ u dv = uv − ∫ v du</span>
+  With ends: <m>∫_a^b u dv = [uv]_a^b − ∫_a^b v du</m>.</div></div>
+ <h2 class="sec">Why it is true</h2>
+ <p style="font-size:15px">The product rule says <m>(uv)′ = u′v + uv′</m>. Integrate both sides: <m>uv = ∫ v du + ∫ u dv</m>. Move one piece across. Done.</p>
+ <svg class="fig" viewBox="0 0 360 200" id="rect"></svg>
+ <div class="cap">Check with <m>v = u^2</m>: box <m>2 · 4 = 8</m>, under the curve <m>\frac{8}{3}</m>, beside it <m>\frac{16}{3}</m>.</div>
+ <div class="board"><h4>Which part is u?</h4>
+  Take the first one you find in this list:<br><m>ln x</m> → <m>arcsin x</m>, <m>arctan x</m> → powers of <m>x</m> → <m>sin x</m>, <m>cos x</m> → <m>e^x</m>
+  <small><br>Choose as <m>u</m> the piece that gets simpler when you differentiate it. Keep the same kind of <m>u</m> in round two.</small>
+ </div>
+</section>
+
+<!-- 13 examples 11-15 -->
+<section class="pg" data-t="02 Examples 11–15" data-ep="2">
+ <div class="ex"><h4><span>Example 11</span><m>∫ x cos x dx</m> <em class="on">on-ramp</em></h4><div class="sol">
+  <b>Solution</b><m>u = x</m>, <m>dv = cos x dx</m>, so <m>du = dx</m>, <m>v = sin x</m>.
+  <span class="m eq">x sin x − ∫ sin x dx</span>
+  <span class="why">Minus the integral of <m>sin x</m> is plus <m>cos x</m>.</span>
+  <div class="ans"><m>x sin x + cos x + C</m></div>
+ </div></div>
+ <div class="ex"><h4><span>Example 12</span><m>∫ x^2 e^x dx</m> <em>standard</em></h4><div class="sol">
+  <b>Solution</b>Round 1, <m>u = x^2</m>:
+  <span class="m eq">x^2 e^x − ∫ 2x e^x dx</span>
+  Round 2, <m>u = 2x</m>:
+  <span class="m eq">∫ 2x e^x dx = 2x e^x − 2e^x</span>
+  <span class="why">Subtract the <b>whole</b> of round 2. Brackets first.</span>
+  <div class="ans"><m>e^x (x^2 − 2x + 2) + C</m></div>
+ </div></div>
+ <div class="ex"><h4><span>Example 13</span><m>∫ x^2 cos x dx</m> <em class="tr">trap</em></h4><div class="sol">
+  <b>Solution</b>Round 1:
+  <span class="m eq">x^2 sin x − ∫ 2x sin x dx</span>
+  Round 2, <m>v = −cos x</m>:
+  <span class="m eq">∫ 2x sin x dx = −2x cos x + 2 sin x</span>
+  <span class="why">The trap: subtracting a negative makes <m>+2x cos x</m>.</span>
+  <div class="ans"><m>x^2 sin x + 2x cos x − 2 sin x + C</m></div>
+ </div></div>
+ <div class="ex"><h4><span>Example 14</span><m>∫ ln x dx</m> and <m>∫ (ln x)^2 dx</m> <em>Detailed</em></h4><div class="sol">
+  <b>Solution</b>One factor only? Then <m>dv = dx</m>, <m>v = x</m>.
+  <span class="m eq">∫ ln x dx = x ln x − ∫ x · \frac{1}{x} dx</span>
+  So <m>∫ ln x dx = x ln x − x + C</m>. Now <m>u = (ln x)^2</m>, <m>du = \frac{2 ln x}{x} dx</m>:
+  <span class="m eq">x (ln x)^2 − 2 ∫ ln x dx</span>
+  <div class="ans"><m>x (ln x)^2 − 2x ln x + 2x + C</m></div>
+ </div></div>
+ <div class="ex"><h4><span>Example 15</span><m>∫_0^1 x e^x dx</m> <em>with ends</em></h4><div class="sol">
+  <svg class="fig" viewBox="0 0 360 150" id="xex"></svg>
+  <b>Solution</b><m>[x e^x]_0^1 − ∫_0^1 e^x dx = e − (e − 1)</m>.
+  <span class="why">The ends go on both parts.</span>
+  <div class="ans"><m>1</m></div>
+ </div></div>
+</section>
+
+<!-- 14 loop -->
+<section class="pg" data-t="02 The loop and the table" data-ep="2">
+ <div class="cm">
+  <span class="nar">The integral that bites its tail</span>
+  <div class="say j" data-mood="confused"><div><m>∫ e^x sin x dx</m>. Neither piece gets simpler. After two rounds I am back where I started!</div></div>
+  <div class="say d big" data-mood="proud"><div>Lovely! Give it a name, <m>J</m>, and solve for it like any letter.</div></div>
+ </div>
+ <svg class="fig" viewBox="0 0 360 190" id="loop"></svg>
+ <div class="ex"><h4><span>Example 16</span><m>J = ∫ e^x sin x dx</m> <em>Detailed</em></h4><div class="sol">
+  <b>Solution</b>Round 1, <m>u = sin x</m>:
+  <span class="m eq">J = e^x sin x − ∫ e^x cos x dx</span>
+  Round 2, <m>u = cos x</m>, <m>du = −sin x dx</m>:
+  <span class="m eq">∫ e^x cos x dx = e^x cos x + J</span>
+  So <m>J = e^x sin x − e^x cos x − J</m>.
+  <span class="why">Add <m>J</m> to both sides: <m>2J = e^x (sin x − cos x)</m>.</span>
+  <div class="ans"><m>J = \frac{e^x (sin x − cos x)}{2} + C</m></div>
+ </div></div>
+ <div class="side tip"><b>Shortcut</b><span>For (power of <m>x</m>) × <m>e^x</m>: differentiate down the left, integrate down the right, and alternate the signs.</span></div>
+ <table class="tbl tblx"><tr><th>sign</th><th>differentiate</th><th>integrate</th></tr>
+  <tr><td>+</td><td><m>x^3</m></td><td><m>e^x</m></td></tr>
+  <tr><td>−</td><td><m>3x^2</m></td><td><m>e^x</m></td></tr>
+  <tr><td>+</td><td><m>6x</m></td><td><m>e^x</m></td></tr>
+  <tr><td>−</td><td><m>6</m></td><td><m>e^x</m></td></tr></table>
+ <span class="m eq">∫ x^3 e^x dx = e^x (x^3 − 3x^2 + 6x − 6) + C</span>
+</section>
+
+<!-- 15 practice -->
+<section class="pg" data-t="02 Practice" data-ep="2">
+ <div class="prob"><div class="goalmini">You can choose u and finish.</div>
+  <h4>Problem 3 &nbsp;One or two rounds <span class="stars" data-ep="2"></span></h4>
+  <div class="parts">
+   <div class="part">(1) <m>∫ x sin x dx</m> <button class="reveal" data-a="#−x cos x + sin x + C#">Answer</button></div>
+   <div class="part">(2) <m>∫ x ln x dx</m> <button class="reveal" data-a="#u = ln x#: #\frac{x^2}{2} ln x − \frac{x^2}{4} + C#">Answer</button></div>
+   <div class="part">(3) <m>∫ x^2 sin x dx</m> <button class="reveal" data-a="#−x^2 cos x + 2x sin x + 2 cos x + C#">Answer</button></div>
+   <div class="part">(4) <m>∫ x^2 e^{−x} dx</m> <button class="reveal" data-a="#v = −e^{−x}#, so #−e^{−x}(x^2 + 2x + 2) + C#.">Answer</button></div>
+   <div class="part">(5) <m>∫ x e^{2x} dx</m> <button class="reveal" data-a="#\frac{x e^{2x}}{2} − \frac{e^{2x}}{4} + C#">Answer</button></div>
+  </div>
+ </div>
+ <div class="prob"><div class="goalmini">You can handle ends and loops.</div>
+  <h4>Problem 4 &nbsp;Step it up</h4>
+  <div class="parts">
+   <div class="part">(1) <m>∫_0^π x sin x dx</m> <button class="reveal" data-a="#[−x cos x + sin x]_0^π = π#">Answer</button></div>
+   <div class="part">(2) <m>∫ e^x cos x dx</m> <button class="reveal" data-a="The loop: #\frac{e^x (sin x + cos x)}{2} + C#">Answer</button></div>
+   <div class="part">(3) <m>∫ x^2 e^{2x} dx</m> <button class="reveal" data-a="#\frac{e^{2x} (2x^2 − 2x + 1)}{4} + C#">Answer</button></div>
+   <div class="part">(4) <m>∫_1^e ln x dx</m> <button class="reveal" data-a="#[x ln x − x]_1^e = (e − e) − (0 − 1) = 1#">Answer</button></div>
+   <div class="part">(5) <m>∫ e^{2x} cos x dx</m> <button class="reveal" data-a="Loop. Round 1 #u = cos x#: #J = \frac{e^{2x} cos x}{2} + \frac{1}{2} ∫ e^{2x} sin x dx#.&lt;br&gt;Round 2 #u = sin x#: that integral is #\frac{e^{2x} sin x}{2} − \frac{J}{2}#.&lt;br&gt;So #J = \frac{e^{2x} cos x}{2} + \frac{e^{2x} sin x}{4} − \frac{J}{4}#, and #\frac{5}{4} J = \frac{e^{2x}(2 cos x + sin x)}{4}#.&lt;br&gt;#J = \frac{e^{2x} (2 cos x + sin x)}{5} + C#">Answer</button></div>
+  </div>
+ </div>
+</section>
+
+<!-- 16 together and mistake -->
+<section class="pg" data-t="02 Together and mistakes" data-ep="2">
+ <div class="together">
+  <div class="tag">Together</div>
+  <p>Solve <m>∫ x^2 sin x dx</m> with <m>u = x^2</m>.</p>
+  <p style="margin-top:8px"><b>1</b> <m>v =</m> <span class="blank" data-k="−cos x"></span></p>
+  <p><b>2</b> Round 1: <m>−x^2 cos x +</m> ∫ <span class="blank" data-k="2x cos x"></span> <m>dx</m></p>
+  <p><b>3</b> Round 2: that integral is <span class="blank" data-k="2x sin x + 2 cos x"></span></p>
+  <div class="picks"><button>2x sin x</button><button>−cos x</button><button>2x sin x + 2 cos x</button><button>cos x</button><button>2x cos x</button></div>
+  <p class="done">Total: −x² cos x + 2x sin x + 2 cos x + C.</p>
+ </div>
+ <div class="cm"><div class="say j" data-mood="happy"><div><m>x^2 e^x − 2x e^x − 2e^x</m>. Two rounds, done!</div></div>
+  <div class="say d big" data-mood="sad"><div>The minus in front of round 2 covers <b>all</b> of it.</div></div></div>
+ <div class="warn"><h4>Common mistake: the lost bracket</h4>
+  <p class="no"><m>x^2 e^x − 2x e^x − 2e^x</m></p>
+  <p class="yes"><m>x^2 e^x − (2x e^x − 2e^x)</m></p>
+  <p style="font-size:14.5px">At <m>x = 0</m> the slope of the wrong line is <m>−4</m>, but <m>0^2 e^0 = 0</m>. <b>Rule:</b> write the bracket as soon as round 2 starts.</p>
+ </div>
+ <div class="box"><h4>Reduction formula</h4><div style="font-size:15px">Let <m>I_n = ∫ x^n e^x dx</m> for <m>n = 1, 2, 3, …</m> One round of parts with <m>u = x^n</m>, <m>v = e^x</m> gives
+  <span class="m eq">I_n = x^n e^x − n I_{n−1}</span>
+  It works like a staircase: each step lowers the power by one, down to <m>I_0 = e^x</m> (plus <m>C</m> at the end).</div></div>
+ <div class="see"><b>See</b><div style="font-size:14.5px"><m>I_1 = x e^x − e^x</m>. Then <m>I_2 = x^2 e^x − 2(x e^x − e^x) = e^x (x^2 − 2x + 2)</m>, the same as Example 12.</div></div>
+ <div class="further"><div class="tag">Think further</div>
+  <p style="font-size:15px">Find <m>∫ arctan x dx</m>. You need parts <b>and</b> substitution.</p>
+  <div class="part"><button class="reveal" data-a="#u = arctan x#, #v = x#: #x arctan x − ∫ \frac{x}{1 + x^2} dx#. The new integral has the ln form: #x arctan x − \frac{ln(1 + x^2)}{2} + C#.">Show idea</button></div>
+ </div>
+</section>
+
+<!-- 17 episode 3 -->
+<section class="pg" data-t="03 Powers of sin and cos" data-day="u13" data-ep="3">
+ <div class="strip"><div class="n">03</div><div><small>Episode 3 <span class="stars" data-ep="3"></span></small><h1>Powers of sin and cos</h1></div></div>
+ <a class="les" href="../lesson.html#u13"><b>Lesson</b>Day 13: odd or even ›</a>
+ <div class="goal"><b>Learning<br>goal</b><div>Integrate <m>sin^m x cos^n x</m>: keep one factor when a power is odd, use half angles when both are even.</div></div>
+ <p class="lead">Electric power, sound waves and tomorrow's trig substitution all need these. <m>sin^2 x</m> means <m>(sin x)^2</m>.</p>
+ <div class="cm">
+  <span class="nar">At the sound desk</span>
+  <svg class="fig" viewBox="0 0 360 160" id="wave"></svg>
+  <div class="say j" data-mood="happy"><div>Easy. <m>∫ sin^2 x dx = \frac{sin^3 x}{3}</m>. Power rule!</div></div>
+  <div class="say d big shout" data-mood="sad"><div><span class="sfx">SCREECH!</span> Feedback! Differentiate it and see.</div></div>
+  <div class="say j" data-mood="think"><div>I get <m>sin^2 x cos x</m>. An extra <m>cos x</m> sneaked in.</div></div>
+ </div>
+ <div class="think">
+  <div class="tag">Think first</div>
+  <div class="q"><b>1</b><div>Which one can you already do: <m>∫ sin^2 x cos x dx</m> or <m>∫ sin^2 x dx</m>? <button class="reveal" data-a="The first: #u = sin x#, #du = cos x dx#, answer #\frac{sin^3 x}{3} + C#. The extra cos is a gift.">Answer</button></div></div>
+  <div class="q"><b>2</b><div>Look at the red wave. Around which height does <m>sin^2 x</m> wobble? <button class="reveal" data-a="Around #\frac{1}{2}#: it swings between 0 and 1, evenly.">Answer</button></div></div>
+ </div>
+</section>
+
+<!-- 18 two cases and why -->
+<section class="pg" data-t="03 Two cases and why" data-ep="3">
+ <div class="box"><h4>Case A: one power is odd</h4><div style="font-size:15px">Keep <b>one</b> factor of the odd function for <m>du</m>. Change the rest with
+  <span class="m eq">sin^2 x + cos^2 x = 1</span>
+  Then let <m>u</m> be the <b>other</b> function.</div></div>
+ <div class="box"><h4>Case B: both powers are even</h4><div style="font-size:15px">Use the <b>half angle identities</b> (an identity is true for every <m>x</m>):
+  <span class="m eq">sin^2 x = \frac{1 − cos 2x}{2}</span>
+  <span class="m eq">cos^2 x = \frac{1 + cos 2x}{2}</span></div></div>
+ <h2 class="sec">Why they are true</h2>
+ <p style="font-size:15px">The angle addition rule from Pre-calculus 12, <m>cos(a + b) = cos a cos b − sin a sin b</m> with <m>a = b = x</m> gives <m>cos 2x = cos^2 x − sin^2 x</m>. Now swap one square using <m>sin^2 x + cos^2 x = 1</m>:</p>
+ <div class="al" style="font-size:15px">
+  <span><m>cos 2x</m></span><span><m>= 1 − 2 sin^2 x</m></span>
+  <span><m>cos 2x</m></span><span><m>= 2 cos^2 x − 1</m></span>
+ </div>
+ <p style="font-size:15px">Solve each line for the square. Check at 30°: <m>\frac{1 − 0.5}{2} = 0.25</m>, and <m>(\frac{1}{2})^2 = 0.25</m>.</p>
+ <svg class="fig" viewBox="0 0 360 170" id="choose"></svg>
+</section>
+
+<!-- 19 examples -->
+<section class="pg" data-t="03 Examples 17–20" data-ep="3">
+ <div class="ex"><h4><span>Example 17</span><m>∫ cos^3 x dx</m> <em class="on">on-ramp</em></h4><div class="sol">
+  <b>Solution</b>3 is odd: keep one <m>cos x</m>.
+  <span class="m eq">∫ (1 − sin^2 x) cos x dx</span>
+  <m>u = sin x</m>: <m>∫ (1 − u^2) du</m>.
+  <span class="why">The kept factor is exactly <m>du = cos x dx</m>.</span>
+  <div class="ans"><m>sin x − \frac{sin^3 x}{3} + C</m></div>
+ </div></div>
+ <div class="ex"><h4><span>Example 18</span><m>∫ sin^3 x dx</m> <em>standard</em></h4><div class="sol">
+  <b>Solution</b><m>∫ (1 − cos^2 x) sin x dx</m>, with <m>u = cos x</m>, <m>du = −sin x dx</m>:
+  <span class="m eq">−∫ (1 − u^2) du = −u + \frac{u^3}{3}</span>
+  <span class="why">The minus of <m>du</m> flips both signs.</span>
+  <div class="ans"><m>−cos x + \frac{cos^3 x}{3} + C</m></div>
+ </div></div>
+ <div class="ex"><h4><span>Example 19</span><m>∫ sin^2 x dx</m> <em class="tr">trap</em></h4><div class="sol">
+  <b>Solution</b>Even: no factor to keep. Half angle:
+  <span class="m eq">∫ (\frac{1}{2} − \frac{cos 2x}{2}) dx</span>
+  <span class="why"><m>cos 2x</m> integrates to <m>\frac{sin 2x}{2}</m>.</span>
+  <div class="ans"><m>\frac{x}{2} − \frac{sin 2x}{4} + C</m></div>
+ </div></div>
+ <div class="ex"><h4><span>Example 20</span><m>∫ sin^2 x cos^3 x dx</m> <em>Detailed</em></h4><div class="sol">
+  <b>Solution</b><m>cos</m> is the odd one. Keep one <m>cos x</m>:
+  <span class="m eq">∫ sin^2 x (1 − sin^2 x) cos x dx</span>
+  <m>u = sin x</m>: <m>∫ (u^2 − u^4) du</m>.
+  <div class="ans"><m>\frac{sin^3 x}{3} − \frac{sin^5 x}{5} + C</m></div>
+ </div></div>
+</section>
+
+<!-- 20 more even -->
+<section class="pg" data-t="03 Fourth powers, different angles" data-ep="3">
+ <div class="ex"><h4><span>Example 21</span><m>∫_0^π sin^2 x dx</m> <em>with ends</em></h4><div class="sol">
+  <svg class="fig" viewBox="0 0 360 130" id="half"></svg>
+  <b>Solution</b><m>[\frac{x}{2} − \frac{sin 2x}{4}]_0^π = \frac{π}{2}</m>.
+  <span class="why"><m>sin 2π = sin 0 = 0</m>. The picture agrees: half of a <m>π × 1</m> box.</span>
+  <div class="ans"><m>\frac{π}{2}</m></div>
+ </div></div>
+ <div class="ex"><h4><span>Example 22</span><m>∫ cos^4 x dx</m> <em>Detailed</em></h4><div class="sol">
+  <b>Solution</b>Use the half angle, then square it:
+  <span class="m eq">(\frac{1 + cos 2x}{2})^2</span>
+  <span class="m eq">= \frac{1}{4} + \frac{cos 2x}{2} + \frac{cos^2 2x}{4}</span>
+  <span class="why">A new square appears. Half angle again: <m>cos^2 2x = \frac{1 + cos 4x}{2}</m>.</span>
+  <span class="m eq">= \frac{3}{8} + \frac{cos 2x}{2} + \frac{cos 4x}{8}</span>
+  <div class="ans"><m>\frac{3x}{8} + \frac{sin 2x}{4} + \frac{sin 4x}{32} + C</m></div>
+ </div></div>
+ <div class="ex"><h4><span>Example 23</span><m>∫ sin^2 x cos^2 x dx</m> <em>both even</em></h4><div class="sol">
+  <b>Solution</b>Multiply the two half angles:
+  <span class="m eq">\frac{(1 − cos 2x)(1 + cos 2x)}{4}</span>
+  <span class="m eq">= \frac{1 − cos^2 2x}{4} = \frac{1 − cos 4x}{8}</span>
+  <div class="ans"><m>\frac{x}{8} − \frac{sin 4x}{32} + C</m></div>
+ </div></div>
+ <div class="box"><h4>Different angles: product to sum</h4><div style="font-size:15px">
+  <span class="m eq">sin A cos B = \frac{sin(A − B) + sin(A + B)}{2}</span>
+  Why: add <m>sin(A + B) = sin A cos B + cos A sin B</m> and <m>sin(A − B) = sin A cos B − cos A sin B</m>. The <m>cos A sin B</m> parts cancel.</div></div>
+ <div class="ex"><h4><span>Extra example</span><m>∫ sin 3x cos x dx</m> <em>extra</em></h4><div class="sol">
+  <b>Solution</b><m>A = 3x</m>, <m>B = x</m>:
+  <span class="m eq">\frac{1}{2} ∫ (sin 2x + sin 4x) dx</span>
+  <span class="why">Each piece has a plain angle <m>kx</m>, so divide by <m>k</m>.</span>
+  <div class="ans"><m>−\frac{cos 2x}{4} − \frac{cos 4x}{8} + C</m></div>
+ </div></div>
+</section>
+
+<!-- 21 practice -->
+<section class="pg" data-t="03 Practice" data-ep="3">
+ <div class="prob"><div class="goalmini">You can name the case and use it.</div>
+  <h4>Problem 5 &nbsp;Odd or even? <span class="stars" data-ep="3"></span></h4>
+  <div class="parts">
+   <div class="part">(1) <m>∫ sin^3 x cos x dx</m> <button class="reveal" data-a="#u = sin x#: #\frac{sin^4 x}{4} + C#">Answer</button></div>
+   <div class="part">(2) <m>∫ cos^5 x sin x dx</m> <button class="reveal" data-a="#u = cos x#: #−\frac{cos^6 x}{6} + C#">Answer</button></div>
+   <div class="part">(3) <m>∫ cos^2 x dx</m> <button class="reveal" data-a="#\frac{x}{2} + \frac{sin 2x}{4} + C#. Plus, for cos.">Answer</button></div>
+   <div class="part">(4) <m>∫ sin^2 3x dx</m> <button class="reveal" data-a="The angle doubles to #6x#: #\frac{x}{2} − \frac{sin 6x}{12} + C#.">Answer</button></div>
+   <div class="part">(5) <m>∫_0^{π/2} cos^3 x dx</m> <button class="reveal" data-a="#[sin x − \frac{sin^3 x}{3}]_0^{π/2} = 1 − \frac{1}{3} = \frac{2}{3}#">Answer</button></div>
+  </div>
+ </div>
+ <div class="prob"><div class="goalmini">You can do longer ones.</div>
+  <h4>Problem 6 &nbsp;Step it up</h4>
+  <div class="parts">
+   <div class="part">(1) <m>∫ sin^3 x cos^2 x dx</m> <button class="reveal" data-a="Keep one sin, #u = cos x#:&lt;br&gt;#−\frac{cos^3 x}{3} + \frac{cos^5 x}{5} + C#">Answer</button></div>
+   <div class="part">(2) <m>∫ cos^5 x dx</m> <button class="reveal" data-a="#∫ (1 − u^2)^2 du# with #u = sin x#:&lt;br&gt;#sin x − \frac{2 sin^3 x}{3} + \frac{sin^5 x}{5} + C#">Answer</button></div>
+   <div class="part">(3) <m>∫_0^{2π} sin^2 x dx</m> <button class="reveal" data-a="Average height #\frac{1}{2}# times width #2π# gives #π#.">Answer</button></div>
+   <div class="part">(4) <m>∫ tan^2 x dx</m>, using <m>tan^2 x = sec^2 x − 1</m> <button class="reveal" data-a="#tan x − x + C#, because #(tan x)′ = sec^2 x#.">Answer</button></div>
+  </div>
+ </div>
+</section>
+
+<!-- 22 together and mistake -->
+<section class="pg" data-t="03 Together and mistakes" data-ep="3">
+ <div class="together">
+  <div class="tag">Together</div>
+  <p>Set up <m>∫ sin^5 x cos^2 x dx</m>.</p>
+  <p style="margin-top:8px"><b>1</b> The odd function is <span class="blank" data-k="sin x"></span></p>
+  <p><b>2</b> <m>sin^4 x = (1 −</m> <span class="blank" data-k="cos² x"></span> <m>)^2</m></p>
+  <p><b>3</b> Let <m>u =</m> <span class="blank" data-k="cos x"></span></p>
+  <p><b>4</b> Integral: <span class="blank" data-k="−∫(1 − u²)² u² du"></span></p>
+  <div class="picks"><button>cos x</button><button>sin² x</button><button>sin x</button><button>∫(1 − u²)² u² du</button><button>cos² x</button><button>−∫(1 − u²)² u² du</button></div>
+  <p class="done">Expand (1 − u²)² u² and use the power rule. Done!</p>
+ </div>
+ <div class="warn"><h4>Common mistake 1: power rule with no du</h4>
+  <p class="no"><m>∫ sin^2 x dx = \frac{sin^3 x}{3}</m></p>
+  <p class="yes"><m>∫ sin^2 x dx = \frac{x}{2} − \frac{sin 2x}{4}</m></p>
+  <p style="font-size:14.5px">At <m>x = π</m> the wrong one says the area from 0 is 0, but the hill is clearly there. <b>Rule:</b> the power rule needs the inside slope beside it.</p>
+ </div>
+ <div class="warn"><h4>Common mistake 2: angle not doubled</h4>
+  <p class="no"><m>sin^2 3x = \frac{1 − cos 3x}{2}</m></p>
+  <p class="yes"><m>sin^2 3x = \frac{1 − cos 6x}{2}</m></p>
+  <p style="font-size:14.5px"><b>Rule:</b> the angle inside cos is twice the angle of sin.</p>
+ </div>
+ <div class="further"><div class="tag">Think further</div>
+  <p style="font-size:15px">Without any half angle: why is <m>∫_0^{2π} sin^2 x dx = π</m>?</p>
+  <div class="part"><button class="reveal" data-a="#sin^2 x# and #cos^2 x# are the same wave, shifted, so over a full turn they have equal area. Together they make 1, with area #2π#. So each gets #π#.">Show idea</button></div>
+  <p style="font-size:15px;margin-top:8px">tan works the same way: find <m>∫ tan^3 x dx</m> with <m>tan^2 x = sec^2 x − 1</m>.</p>
+  <div class="part"><button class="reveal" data-a="#∫ tan x sec^2 x dx − ∫ tan x dx#. The first has #u = tan x#, #du = sec^2 x dx#. The second is Example 6.&lt;br&gt;#\frac{tan^2 x}{2} + ln |cos x| + C#">Show answer</button></div>
+  <p style="font-size:15px;margin-top:8px">With parts one can prove, for <m>I_n = ∫_0^{π/2} sin^n x dx</m> and <m>n ≥ 2</m>: <m>I_n = \frac{n − 1}{n} I_{n−2}</m>. Use it to find <m>I_4</m>.</p>
+  <div class="part"><button class="reveal" data-a="#I_0 = \frac{π}{2}#, so #I_2 = \frac{1}{2} · \frac{π}{2} = \frac{π}{4}# and #I_4 = \frac{3}{4} · \frac{π}{4} = \frac{3π}{16}#. Check: Example 22 at #\frac{π}{2}# also gives #\frac{3π}{16}# (cos and sin have the same area there).">Show answer</button></div>
+ </div>
+</section>
+
+<!-- 23 episode 4 -->
+<section class="pg" data-t="04 Trig substitution" data-day="u14" data-ep="4">
+ <div class="strip"><div class="n">04</div><div><small>Episode 4 <span class="stars" data-ep="4"></span></small><h1>Trig substitution</h1></div></div>
+ <a class="les" href="../lesson.html#u14"><b>Lesson</b>Day 14: a triangle removes the root ›</a>
+ <div class="goal"><b>Learning<br>goal</b><div>Pick a substitution from the shape of the root, and use a right triangle to come back to <m>x</m>.</div></div>
+ <p class="lead">Circle and ellipse areas, the length of a curve, the field of a charged wire: all hide a square root of squares.</p>
+ <div class="cm">
+  <span class="nar">A stubborn root</span>
+  <div class="say j" data-mood="confused"><div><m>∫ \sqrt{4 − x^2} dx</m>. Inside is <m>4 − x^2</m>, but there is no <m>x</m> outside. Substitution is broken!</div></div>
+  <div class="say d big" data-mood="point"><div>Then substitute the <b>other way round</b>. Do not name the root. Rename <m>x</m> itself.</div></div>
+  <div class="say j" data-mood="wow"><div>Make <m>x</m> <i>more</i> complicated, to make life easier?</div></div>
+  <div class="say d" data-mood="laugh"><div>Exactly. <span class="sfx s">Magic!</span></div></div>
+ </div>
+ <div class="think">
+  <div class="tag">Think first</div>
+  <svg class="fig" viewBox="0 0 360 170" id="quarter"></svg>
+  <div class="q"><b>1</b><div>Use geometry only: what is the shaded area? <button class="reveal" data-a="A quarter of a circle of radius 2: #\frac{π · 2^2}{4} = π#. So the answer has #π# in it!">Answer</button></div></div>
+  <div class="q"><b>2</b><div>Put <m>x = 2 sin θ</m> into <m>\sqrt{4 − x^2}</m>. <button class="reveal" data-a="#\sqrt{4 − 4 sin^2 θ} = \sqrt{4 cos^2 θ} = 2 cos θ#. The root is gone.">Answer</button></div></div>
+ </div>
+</section>
+
+<!-- 24 three shapes and why -->
+<section class="pg" data-t="04 Three shapes and why" data-ep="4">
+ <div class="box"><h4>The three substitutions (a > 0)</h4><div>
+  <table class="tbl tblx"><tr><th>shape</th><th>put</th><th>root becomes</th></tr>
+   <tr><td><m>a^2 − x^2</m></td><td><m>x = a sin θ</m></td><td><m>a cos θ</m></td></tr>
+   <tr><td><m>a^2 + x^2</m></td><td><m>x = a tan θ</m></td><td><m>a sec θ</m></td></tr>
+   <tr><td><m>x^2 − a^2</m></td><td><m>x = a sec θ</m></td><td><m>a tan θ</m></td></tr></table>
+  <span style="font-size:13.5px;color:var(--dim)">Ranges: sin uses <m>−\frac{π}{2} ≤ θ ≤ \frac{π}{2}</m>; tan the same without the ends; sec uses <m>0 ≤ θ &lt; \frac{π}{2}</m> when <m>x ≥ a</m>. There cos, sec and tan are not negative, so <m>\sqrt{cos^2 θ} = cos θ</m>.</span></div></div>
+ <div class="side"><b>New word</b><span><m>sec θ = \frac{1}{cos θ}</m>. Its slope is <m>sec θ tan θ</m> (quotient rule), and the slope of <m>tan θ</m> is <m>sec^2 θ</m>. Both are from Calc 12 day 33 (<a href="w7.html">chapter 7</a>).</span></div>
+ <h2 class="sec">Why the root disappears</h2>
+ <p style="font-size:15px">Each line is Pythagoras in disguise: <m>1 − sin^2 θ = cos^2 θ</m>, <m>1 + tan^2 θ = sec^2 θ</m>, <m>sec^2 θ − 1 = tan^2 θ</m>. One perfect square is left, so the root opens.</p>
+ <svg class="fig" viewBox="0 0 360 140" id="triSin"></svg>
+ <svg class="fig" viewBox="0 0 360 140" id="triTan"></svg>
+ <svg class="fig" viewBox="0 0 360 140" id="triSec"></svg>
+ <div class="see"><b>See</b><div style="font-size:14.5px"><m>a = 2</m>, <m>θ = 30°</m>: <m>x = 1</m>, so <m>\sqrt{4 − 1} = 1.732</m>. And <m>2 cos 30° = 1.732</m>. Same number.</div></div>
+</section>
+
+<!-- 25 examples -->
+<section class="pg" data-t="04 Examples 24–27" data-ep="4">
+ <div class="ex"><h4><span>Example 24</span><m>∫ \frac{dx}{\sqrt{4 − x^2}}</m> <em class="on">on-ramp</em></h4><div class="sol">
+  <b>Solution</b><m>x = 2 sin θ</m>, so <m>dx = 2 cos θ dθ</m>.
+  <span class="m eq">∫ \frac{2 cos θ}{2 cos θ} dθ = θ + C</span>
+  <span class="why">Go back: <m>sin θ = \frac{x}{2}</m>.</span>
+  <div class="ans"><m>arcsin \frac{x}{2} + C</m></div>
+ </div></div>
+ <div class="ex"><h4><span>Example 25</span><m>∫ \frac{dx}{x^2 + 9}</m> <em>standard</em></h4><div class="sol">
+  <b>Solution</b><m>x = 3 tan θ</m>, <m>dx = 3 sec^2 θ dθ</m>, and <m>x^2 + 9 = 9 sec^2 θ</m>.
+  <span class="m eq">∫ \frac{3 sec^2 θ}{9 sec^2 θ} dθ = \frac{θ}{3} + C</span>
+  <div class="ans"><m>\frac{1}{3} arctan \frac{x}{3} + C</m></div>
+ </div></div>
+ <div class="ex"><h4><span>Example 26</span><m>∫_0^2 \sqrt{4 − x^2} dx</m> <em class="tr">trap</em></h4><div class="sol">
+  <b>Solution</b><m>x = 2 sin θ</m>. New ends: <m>0</m> and <m>\frac{π}{2}</m>. Root <m>2 cos θ</m>, <m>dx = 2 cos θ dθ</m>.
+  <span class="m eq">4 ∫_0^{π/2} cos^2 θ dθ = 4 · \frac{π}{4}</span>
+  <span class="why">The trap is to forget the <m>dx</m> swap and lose a <m>2 cos θ</m>.</span>
+  <div class="ans"><m>π</m></div>
+ </div></div>
+ <div class="ex"><h4><span>Example 27</span><m>∫ \frac{dx}{(x^2 + 1)^{3/2}}</m> <em>Detailed</em></h4><div class="sol">
+  <b>Solution</b><m>x = tan θ</m>, <m>dx = sec^2 θ dθ</m>. The bottom is <m>(sec^2 θ)^{3/2} = sec^3 θ</m>.
+  <span class="m eq">∫ cos θ dθ = sin θ + C</span>
+  <span class="why">Triangle: opposite <m>x</m>, adjacent 1, long side <m>\sqrt{x^2 + 1}</m>.</span>
+  <div class="ans"><m>\frac{x}{\sqrt{x^2 + 1}} + C</m></div>
+ </div></div>
+</section>
+
+<!-- 26 back with triangle, sec, forms -->
+<section class="pg" data-t="04 Back with the triangle" data-ep="4">
+ <div class="ex"><h4><span>Example 28</span><m>∫ \sqrt{4 − x^2} dx</m>, no ends <em>Detailed</em></h4><div class="sol">
+  <b>Solution</b>From Example 26: <m>4 ∫ cos^2 θ dθ</m>.
+  <span class="m eq">= 2θ + sin 2θ + C</span>
+  <span class="why"><m>sin 2θ = 2 sin θ cos θ</m>, and the triangle gives <m>sin θ = \frac{x}{2}</m>, <m>cos θ = \frac{\sqrt{4 − x^2}}{2}</m>.</span>
+  <div class="ans"><m>2 arcsin \frac{x}{2} + \frac{x \sqrt{4 − x^2}}{2} + C</m></div>
+ </div></div>
+ <div class="ex"><h4><span>Example 29</span><m>∫ \frac{dx}{x^2 \sqrt{x^2 − 1}}</m>, <m>x > 1</m> <em>sec case</em></h4><div class="sol">
+  <b>Solution</b><m>x = sec θ</m>, <m>dx = sec θ tan θ dθ</m>, root <m>= tan θ</m>.
+  <span class="m eq">∫ \frac{sec θ tan θ}{sec^2 θ tan θ} dθ = ∫ cos θ dθ</span>
+  <span class="why">The answer is <m>sin θ</m>. Triangle: long side <m>x</m>, adjacent 1, opposite <m>\sqrt{x^2 − 1}</m>.</span>
+  <div class="ans"><m>\frac{\sqrt{x^2 − 1}}{x} + C</m></div>
+ </div></div>
+ <div class="board"><h4>Two answers to remember</h4>
+  <span class="m eq">∫ \frac{dx}{\sqrt{a^2 − x^2}} = arcsin \frac{x}{a} + C</span>
+  <span class="m eq">∫ \frac{dx}{a^2 + x^2} = \frac{1}{a} arctan \frac{x}{a} + C</span>
+  <small>Only the arctan one has <m>\frac{1}{a}</m> in front.</small>
+ </div>
+ <div class="side tip"><b>First ask</b><span>Is the inside slope already there? For <m>∫ x \sqrt{4 − x^2} dx</m>, plain <m>u = 4 − x^2</m> gives <m>−\frac{(4 − x^2)^{3/2}}{3}</m> in one line.</span></div>
+</section>
+
+<!-- 27 practice -->
+<section class="pg" data-t="04 Practice" data-ep="4">
+ <div class="prob"><div class="goalmini">You can pick the shape and read a.</div>
+  <h4>Problem 7 &nbsp;Warm up <span class="stars" data-ep="4"></span></h4>
+  <div class="parts">
+   <div class="part">(1) <m>∫ \frac{dx}{\sqrt{9 − x^2}}</m> <button class="reveal" data-a="#a = 3#: #arcsin \frac{x}{3} + C#">Answer</button></div>
+   <div class="part">(2) <m>∫ \frac{dx}{x^2 + 4}</m> <button class="reveal" data-a="#a = 2#: #\frac{1}{2} arctan \frac{x}{2} + C#">Answer</button></div>
+   <div class="part">(3) <m>∫_0^1 \frac{dx}{x^2 + 1}</m> <button class="reveal" data-a="#arctan 1 − arctan 0 = \frac{π}{4}#">Answer</button></div>
+   <div class="part">(4) <m>∫_0^1 \sqrt{1 − x^2} dx</m> <button class="reveal" data-a="A quarter of the circle of radius 1: #\frac{π}{4}#.">Answer</button></div>
+   <div class="part">(5) If <m>x = 3 tan θ</m>, what is <m>sin θ</m>? <button class="reveal" data-a="Triangle: opposite #x#, adjacent 3, so #sin θ = \frac{x}{\sqrt{x^2 + 9}}#.">Answer</button></div>
+  </div>
+ </div>
+ <div class="prob"><div class="goalmini">You can finish harder ones.</div>
+  <h4>Problem 8 &nbsp;Step it up</h4>
+  <div class="parts">
+   <div class="part">(1) <m>∫ \frac{dx}{4x^2 + 1}</m> <button class="reveal" data-a="#4x^2 = (2x)^2#: #\frac{1}{2} arctan 2x + C#">Answer</button></div>
+   <div class="part">(2) <m>∫_0^1 \frac{dx}{\sqrt{4 − x^2}}</m> <button class="reveal" data-a="#arcsin \frac{1}{2} = \frac{π}{6}#">Answer</button></div>
+   <div class="part">(3) <m>∫ \frac{x}{\sqrt{4 − x^2}} dx</m> <button class="reveal" data-a="No trig needed: #u = 4 − x^2# gives #−\sqrt{4 − x^2} + C#.">Answer</button></div>
+   <div class="part">(4) <m>∫ \frac{dx}{(4 − x^2)^{3/2}}</m> <button class="reveal" data-a="#x = 2 sin θ# gives #\frac{1}{4} ∫ sec^2 θ dθ = \frac{tan θ}{4}#:&lt;br&gt;#\frac{x}{4 \sqrt{4 − x^2}} + C#">Answer</button></div>
+  </div>
+ </div>
+</section>
+
+<!-- 28 together and mistake -->
+<section class="pg" data-t="04 Together and mistakes" data-ep="4">
+ <div class="together">
+  <div class="tag">Together</div>
+  <p>Solve <m>∫ \frac{dx}{x^2 + 16}</m>.</p>
+  <p style="margin-top:8px"><b>1</b> Put <m>x =</m> <span class="blank" data-k="4 tan θ"></span></p>
+  <p><b>2</b> Then <m>dx =</m> <span class="blank" data-k="4 sec² θ dθ"></span></p>
+  <p><b>3</b> Bottom <m>=</m> <span class="blank" data-k="16 sec² θ"></span></p>
+  <p><b>4</b> Answer: <span class="blank" data-k="¼ arctan(x/4) + C"></span></p>
+  <div class="picks"><button>16 sec² θ</button><button>arctan(x/4) + C</button><button>4 tan θ</button><button>16 tan θ</button><button>¼ arctan(x/4) + C</button><button>4 sec² θ dθ</button></div>
+  <p class="done">The secants cancel and leave θ ÷ 4.</p>
+ </div>
+ <div class="cm"><div class="say j" data-mood="proud"><div><m>x = 2 sin θ</m> in <m>∫ \frac{dx}{\sqrt{4 − x^2}}</m> gives <m>∫ \frac{dx}{2 cos θ}</m>. Halfway!</div></div>
+  <div class="say d big shout" data-mood="facepalm"><div><span class="sfx">Half a swap!</span> Where did <m>dθ</m> go?</div></div></div>
+ <div class="warn"><h4>Common mistake: forgetting dx</h4>
+  <p class="no"><m>∫ \frac{dθ}{2 cos θ}</m></p>
+  <p class="yes"><m>∫ \frac{2 cos θ dθ}{2 cos θ}</m></p>
+  <p style="font-size:14.5px"><b>Rule:</b> every <m>x</m>, the <m>dx</m> and both ends must change.</p>
+ </div>
+ <div class="further"><div class="tag">Think further</div>
+  <p style="font-size:15px">No trig shape in <m>∫ \frac{dx}{x^2 + 2x + 5}</m>? Make one.</p>
+  <div class="part"><button class="reveal" data-a="Complete the square: #x^2 + 2x + 5 = (x + 1)^2 + 4#. With #u = x + 1#, #a = 2#:&lt;br&gt;#\frac{1}{2} arctan \frac{x + 1}{2} + C#">Show idea</button></div>
+ </div>
+</section>
+
+<!-- 29 explore -->
+<section class="pg explore" data-t="Explore: sockets and ellipses">
+ <div class="strip"><div class="n">✦</div><div><small>Explore &amp; connect</small><h1>Sockets and ellipses</h1></div></div>
+ <div class="cm">
+  <span class="nar">At home in Vancouver</span>
+  <svg class="fig" viewBox="0 0 360 170" id="volts"></svg>
+  <div class="say d" data-mood="point"><div>Wall voltage: <m>V = 170 sin(120πt)</m> volts, with <m>t</m> in seconds. Its plain average is 0. But your kettle still boils!</div></div>
+  <div class="say j" data-mood="think"><div>Heat follows <m>V^2</m>, which is never negative.</div></div>
+ </div>
+ <p style="font-size:15px">The average of <m>V^2</m> over one wave uses day 13. The average of <m>sin^2</m> over a full turn is <m>\frac{π}{2π} = \frac{1}{2}</m>.</p>
+ <span class="m eq">average of V^2 = \frac{170^2}{2} = 14450</span>
+ <span class="m eq">\sqrt{14450} ≈ 120 \t{ volts}</span>
+ <div class="box"><h4>RMS value</h4><div style="font-size:15px"><b>Root mean square</b>: square, take the average (the mean), then the square root. The “120 V” on a label is this value. So the cover question is answered: <m>\frac{170}{\sqrt{2}} ≈ 120</m>.</div></div>
+ <h2 class="sec">The area of an ellipse</h2>
+ <svg class="fig" viewBox="0 0 360 170" id="ellipse"></svg>
+ <p style="font-size:15px">A garden bed has edge <m>\frac{x^2}{9} + \frac{y^2}{4} = 1</m> (metres). The top right quarter is <m>y = \frac{2}{3} \sqrt{9 − x^2}</m>.</p>
+ <div class="part"><button class="reveal" data-a="#\sqrt{9 − x^2}# from 0 to 3 is a quarter circle: #\frac{9π}{4}#. So the bed is #4 · \frac{2}{3} · \frac{9π}{4} = 6π ≈ 18.8# square metres. In general the area is #π a b#.">Find the whole area</button></div>
+</section>
+
+<!-- 30 tech tool -->
+<section class="pg tool" data-t="Tech tool: slice a circle">
+ <div class="strip"><div class="n">⚙</div><div><small>Tech tool</small><h1>Slice a circle</h1></div></div>
+ <p style="font-size:15px">Example 28 says the area under <m>\sqrt{4 − x^2}</m> from 0 to <m>b</m> is <m>2 arcsin \frac{b}{2} + \frac{b \sqrt{4 − b^2}}{2}</m>. Slide <m>b</m> and see the two pieces.</p>
+ <svg class="fig" viewBox="0 0 360 250" id="slice"></svg>
+ <label>Right end b = <span id="u3bv"></span></label>
+ <input type="range" id="u3b" min="0" max="2" step="0.1" value="1">
+ <div class="read">
+  <div>angle θ<b id="u3th"></b></div><div>sector (yellow) = 2θ<b id="u3sec"></b></div>
+  <div>triangle (green)<b id="u3tri"></b></div><div>formula total<b id="u3tot"></b></div>
+  <div>thin strips, added up<b id="u3num"></b></div>
+ </div>
+ <div class="think"><div class="tag">Try this</div>
+  <div class="q"><b>1</b><div>Set <m>b = 2</m>. What happens to the triangle? <button class="reveal" data-a="Its height is 0, so it vanishes. The sector is the quarter circle: #2 · \frac{π}{2} = π#.">Answer</button></div></div>
+  <div class="q"><b>2</b><div>Where does <m>arcsin</m> come from? <button class="reveal" data-a="The yellow sector. Its angle from the upright axis is #θ = arcsin \frac{b}{2}#, and a sector of radius 2 has area #\frac{1}{2} · 2^2 · θ = 2θ#.">Answer</button></div></div>
+ </div>
+</section>
+
+<!-- 31 review summary -->
+<section class="pg review" data-t="Review: summary" data-day="u15">
+ <div class="strip"><div class="n">✔</div><div><small>University chapter 3 · Integration skills 1</small><h1>Review</h1></div></div>
+ <a class="les" href="../lesson.html#u15"><b>Lesson</b>Day 15: weekly test ›</a>
+ <div class="board"><h4>Delta's toolbox</h4>
+  <small>❶ Substitution:</small>
+  <span class="m eq">∫ f(g(x)) g′(x) dx = F(g(x)) + C</span>
+  <span class="m eq">∫ \frac{g′}{g} dx = ln |g| + C</span>
+  <small>❷ Parts:</small>
+  <span class="m eq">∫ u dv = uv − ∫ v du</span>
+  <small>❸ Even powers:</small>
+  <span class="m eq">sin^2 x = \frac{1 − cos 2x}{2}</span>
+  <span class="m eq">cos^2 x = \frac{1 + cos 2x}{2}</span>
+  <small>❹ Roots of squares: <m>x = a sin θ</m>, <m>a tan θ</m>, <m>a sec θ</m>.</small>
+ </div>
+ <svg class="fig" viewBox="0 0 360 250" id="flow"></svg>
+ <div class="sum"><h4>Day by day: the trap to dodge</h4>
+  <p style="font-size:14.5px"><b>11</b> <span class="hl">fix numbers, never letters</span>; new letter, new ends.</p>
+  <p style="font-size:14.5px"><b>12</b> <span class="hl">bracket the whole second round</span>.</p>
+  <p style="font-size:14.5px"><b>13</b> <span class="hl">odd: keep one; even: half angle</span>.</p>
+  <p style="font-size:14.5px"><b>14</b> <span class="hl">change dx too</span>, and come back with the triangle.</p>
+ </div>
+</section>
+
+<!-- 32 basic -->
+<section class="pg review" data-t="Review: Basic 01–10">
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>01 &nbsp;<m>∫ 3x^2 (x^3 + 4)^2 dx</m></h4>
+  <div class="mc">
+   <button data-w="Not divided by the new power: #(x^3 + 4)^3# has slope #3 · 25 · 3 = 225# at 1, but the integrand is #3 · 25 = 75#. Rule: divide by the new power.">(x³ + 4)³ + C</button>
+   <button data-r="#u = x^3 + 4#, #du = 3x^2 dx#: #∫ u^2 du = \frac{u^3}{3}#.">(x³ + 4)³ ÷ 3 + C</button>
+   <button data-w="Kept #x^3# outside: #\frac{x^3 (x^3 + 4)^3}{3}# has slope #125 + 75 = 200# at 1, not 75. Rule: the #3x^2 dx# becomes #du# and nothing stays.">x³(x³ + 4)³ ÷ 3 + C</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>02 &nbsp;<m>∫ e^{5x} dx</m></h4>
+  <div class="part"><button class="reveal" data-a="Divide by #k = 5#: #\frac{e^{5x}}{5} + C#.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>03 &nbsp;<m>∫ cos 3x dx</m></h4>
+  <div class="mc">
+   <button data-w="Multiplied by 3: #3 sin 3x# has slope #9# at 0, but #cos 0 = 1#. Rule: integrating divides by the inside number.">3 sin 3x + C</button>
+   <button data-w="Added a minus: #−\frac{sin 3x}{3}# has slope #−1# at 0, but #cos 0 = +1#. Rule: cos integrates to plus sin.">−sin 3x ÷ 3 + C</button>
+   <button data-r="#\frac{sin 3x}{3}#: its slope at 0 is #cos 0 = 1#.">sin 3x ÷ 3 + C</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>04 &nbsp;<m>∫ 2x cos x dx</m></h4>
+  <div class="part"><button class="reveal" data-a="#u = 2x#, #v = sin x#: #2x sin x − ∫ 2 sin x dx = 2x sin x + 2 cos x + C#.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>05 &nbsp;<m>∫ \frac{6x}{x^2 + 1} dx</m></h4>
+  <div class="mc">
+   <button data-r="#6x = 3 · 2x#, so #3 ln(x^2 + 1)#. At 1 its slope is #3 · \frac{2}{2} = 3#.">3 ln(x² + 1) + C</button>
+   <button data-w="Ignored the 2 in #2x#: #6 ln(x^2 + 1)# has slope 6 at 1, but the integrand is #\frac{6}{2} = 3#. Rule: split #6x# as #3 · 2x#.">6 ln(x² + 1) + C</button>
+   <button data-w="Took ln of the top: #ln 6x# has slope #\frac{1}{x} = 1# at 1, but the integrand is 3. Rule: ln keeps the bottom.">ln(6x) + C</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>06 &nbsp;<m>∫ 4 sin^2 x dx</m></h4>
+  <div class="part"><button class="reveal" data-a="#4 (\frac{x}{2} − \frac{sin 2x}{4}) = 2x − sin 2x + C#">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>07 &nbsp;<m>∫ sin^2 x cos x dx</m></h4>
+  <div class="mc">
+   <button data-w="Took #u = cos x#: #−\frac{cos^3 x}{3}# has slope #cos^2 x sin x#, which at #\frac{π}{6}# is 0.375, but the integrand is 0.217. Rule: u is the function under the power.">−cos³x ÷ 3 + C</button>
+   <button data-r="#u = sin x#, #du = cos x dx#: #∫ u^2 du#.">sin³x ÷ 3 + C</button>
+   <button data-w="Differentiated: #2 sin x cos^2 x − sin^3 x# is the slope of the integrand. At 0 its own slope is 2, but #sin^2 0 · cos 0 = 0#. Rule: integrate, do not differentiate.">2 sin x cos²x − sin³x + C</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>08 &nbsp;<m>∫ \frac{dx}{x^2 + 16}</m></h4>
+  <div class="part"><button class="reveal" data-a="#a = 4#: #\frac{1}{4} arctan \frac{x}{4} + C#">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>09 &nbsp;Best substitution for <m>\sqrt{25 − x^2}</m>?</h4>
+  <div class="mc">
+   <button data-w="Tan gives #25 − 25 tan^2 θ#, which is #25(1 − 3) = −50# at 60°: no root. Rule: tan is for #a^2 + x^2#.">x = 5 tan θ</button>
+   <button data-w="#a^2 = 25#, so #a = 5#. With 25 you get #25 − 625 sin^2 θ#, negative at 30°. Rule: a is the square root of the number.">x = 25 sin θ</button>
+   <button data-r="#a^2 − x^2# with #a = 5#: the root becomes #5 cos θ#.">x = 5 sin θ</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>10 &nbsp;<m>∫_0^1 3x e^x dx</m></h4>
+  <div class="part"><button class="reveal" data-a="#3 [x e^x − e^x]_0^1 = 3 (0 − (−1)) = 3#">Show solution</button></div></div>
+</section>
+
+<!-- 33 standard 11-15 -->
+<section class="pg review" data-t="Review: Standard 11–15">
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>11 &nbsp;<m>∫ \frac{x^2}{x^3 + 1} dx</m></h4>
+  <div class="mc">
+   <button data-r="Bottom slope is #3x^2#; we have a third of it.">ln|x³ + 1| ÷ 3 + C</button>
+   <button data-w="No third: #ln|x^3 + 1|# has slope #\frac{3}{2}# at 1, but the integrand is #\frac{1}{2}#. Rule: fix the missing 3.">ln|x³ + 1| + C</button>
+   <button data-w="Multiplied by 3: #3 ln|x^3 + 1|# has slope #\frac{9}{2}# at 1, not #\frac{1}{2}#. Rule: we have too little, so multiply by #\frac{1}{3}#.">3 ln|x³ + 1| + C</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>12 &nbsp;<m>∫_0^1 x^2 (x^3 + 1)^3 dx</m></h4>
+  <div class="part"><button class="reveal" data-a="#u# from 1 to 2: #\frac{1}{3} [\frac{u^4}{4}]_1^2 = \frac{16 − 1}{12} = \frac{5}{4}#">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>13 &nbsp;<m>∫ x^2 ln x dx</m></h4>
+  <div class="mc">
+   <button data-w="Integrated each factor alone: #\frac{x^3}{3} (x ln x − x)# has slope #−1# at 1, but #1^2 · ln 1 = 0#. Rule: a product needs parts.">x³(x ln x − x) ÷ 3 + C</button>
+   <button data-r="#u = ln x#, #v = \frac{x^3}{3}#: #\frac{x^3}{3} ln x − ∫ \frac{x^2}{3} dx#.">x³ ln x ÷ 3 − x³ ÷ 9 + C</button>
+   <button data-w="Stopped at #uv#: its slope at 1 is #\frac{1}{3}#, but the integrand is 0. Rule: subtract #∫ v du# too.">x³ ln x ÷ 3 + C</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>14 &nbsp;<m>∫_0^π x^2 cos x dx</m></h4>
+  <div class="part"><button class="reveal" data-a="#[x^2 sin x + 2x cos x − 2 sin x]_0^π = 2π · (−1) = −2π#">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>15 &nbsp;<m>∫ sin^3 x cos^4 x dx</m></h4>
+  <div class="mc">
+   <button data-w="Lost the minus of #du = −sin x dx#: the slope at #\frac{π}{4}# comes out #−0.09#, but the integrand is #+0.09#. Rule: carry the sign.">cos⁵x ÷ 5 − cos⁷x ÷ 7 + C</button>
+   <button data-r="Keep one sin, #u = cos x#: #−∫ (u^4 − u^6) du#.">−cos⁵x ÷ 5 + cos⁷x ÷ 7 + C</button>
+   <button data-w="Used #u = sin x#: the slope of that is #sin^3 x cos x − sin^5 x cos x#, which has one cos, not four. At #\frac{π}{4}# it is 0.125, not 0.09. Rule: keep a factor of the odd function.">sin⁴x ÷ 4 − sin⁶x ÷ 6 + C</button>
+  </div></div>
+</section>
+
+<!-- 34 standard 16-20 -->
+<section class="pg review" data-t="Review: Standard 16–20">
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>16 &nbsp;<m>∫_0^{π/2} cos^2 x dx</m></h4>
+  <div class="part"><button class="reveal" data-a="#[\frac{x}{2} + \frac{sin 2x}{4}]_0^{π/2} = \frac{π}{4}#">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>17 &nbsp;<m>∫ \frac{dx}{\sqrt{1 − 4x^2}}</m></h4>
+  <div class="mc">
+   <button data-w="Forgot the inside 2: #arcsin 2x# has slope 2 at 0, but #\frac{1}{\sqrt{1}} = 1#. Rule: divide by the inside number.">arcsin 2x + C</button>
+   <button data-r="#u = 2x#, #dx = \frac{du}{2}#: half of #arcsin u#.">arcsin(2x) ÷ 2 + C</button>
+   <button data-w="Read #a = 4#: #arcsin \frac{x}{4}# has slope #\frac{1}{4}# at 0, but the integrand is 1. Rule: #4x^2 = (2x)^2#, find what is squared.">arcsin(x ÷ 4) + C</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>18 &nbsp;<m>∫ x \sqrt{x − 1} dx</m></h4>
+  <div class="part"><button class="reveal" data-a="#u = x − 1#, #x = u + 1#:&lt;br&gt;#\frac{2}{5}(x − 1)^{5/2} + \frac{2}{3}(x − 1)^{3/2} + C#">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>19 &nbsp;<m>∫_0^2 \frac{x}{x^2 + 4} dx</m></h4>
+  <div class="mc">
+   <button data-w="Old ends: #\frac{1}{2} (ln 2 − ln 0)# cannot even be worked out. With #u = x^2 + 4# the ends are 4 and 8. Rule: change the ends.">no value</button>
+   <button data-w="Forgot the half: #ln 2 ≈ 0.69#. The integrand is at most #\frac{1}{4}# on a width of 2, so the area is at most 0.5. Rule: #x dx = \frac{du}{2}#.">ln 2</button>
+   <button data-r="#\frac{1}{2} (ln 8 − ln 4) = \frac{ln 2}{2} ≈ 0.35#.">ln 2 ÷ 2</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>20 &nbsp;<m>∫ e^x sin x dx</m> from memory</h4>
+  <div class="part"><button class="reveal" data-a="Two rounds, then solve: #\frac{e^x (sin x − cos x)}{2} + C#">Show solution</button></div></div>
+</section>
+
+<!-- 35 boss -->
+<section class="pg review boss" data-t="Boss battle and chapter clear">
+ <div class="strip"><div class="n">⚔</div><div><small>Challenge · five hits</small><h1>The Root Ogre</h1></div></div>
+ <div class="cm"><svg class="fig" viewBox="0 0 360 150" id="bossArt"></svg>
+  <div class="say d" data-mood="point"><div>Each problem needs you to <b>pick the tool</b>. Some need two.</div></div></div>
+ <div class="hp">BOSS HP <i></i></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--coral)">Challenge</span>C1 &nbsp;<m>∫_0^π x^2 sin x dx</m></h4>
+  <div class="part"><button class="reveal" data-a="#[−x^2 cos x + 2x sin x + 2 cos x]_0^π#&lt;br&gt;#= (π^2 − 2) − 2 = π^2 − 4 ≈ 5.87#">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--coral)">Challenge</span>C2 &nbsp;<m>∫_0^π sin^2 x cos^2 x dx</m></h4>
+  <div class="mc">
+   <button data-r="#[\frac{x}{8} − \frac{sin 4x}{32}]_0^π = \frac{π}{8}#.">π ÷ 8</button>
+   <button data-w="Multiplied the two areas #\frac{π}{2} · \frac{π}{2}#. Areas do not multiply: the integrand is at most #\frac{1}{4}#, so the area is below #\frac{π}{4}#. Rule: use half angles first.">π² ÷ 4</button>
+   <button data-w="Zero would need negative parts, but a product of squares is never negative: at #\frac{π}{4}# it is #\frac{1}{4}#. Rule: a positive integrand has positive area.">0</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--coral)">Challenge</span>C3 &nbsp;<m>∫ e^{\sqrt{x}} dx</m></h4>
+  <div class="part"><button class="reveal" data-a="#u = \sqrt{x}#, #dx = 2u du#: #∫ 2u e^u du#. Then parts: #2e^u (u − 1)#.&lt;br&gt;#2 e^{\sqrt{x}} (\sqrt{x} − 1) + C#">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--coral)">Challenge</span>C4 &nbsp;<m>∫ \frac{x^3}{\sqrt{x^2 + 1}} dx</m></h4>
+  <div class="mc">
+   <button data-w="Used #x dx# but dropped the spare #x^2#. The slope at 2 is #\frac{2}{\sqrt{5}} ≈ 0.89#, but the integrand is #\frac{8}{\sqrt{5}} ≈ 3.58#. Rule: change every x, also #x^2 = u − 1#.">√(x² + 1) + C</button>
+   <button data-r="#u = x^2 + 1#: #\frac{1}{2} ∫ (u^{1/2} − u^{−1/2}) du = \frac{u^{3/2}}{3} − u^{1/2}#.">(x² + 1)^(3/2) ÷ 3 − √(x² + 1) + C</button>
+   <button data-w="Sign slip, #x^2 = u + 1#: the answer then has slope #\frac{x(x^2 + 2)}{\sqrt{x^2 + 1}}#, 2.12 at 1, but the integrand is 0.71. Rule: #u = x^2 + 1# means #x^2 = u − 1#.">(x² + 1)^(3/2) ÷ 3 + √(x² + 1) + C</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--coral)">Challenge</span>C5 &nbsp;<m>∫_{−3}^{1} \frac{dx}{x^2 + 6x + 13}</m></h4>
+  <div class="part"><button class="reveal" data-a="#(x + 3)^2 + 4#, so #[\frac{1}{2} arctan \frac{x + 3}{2}]_{−3}^1#&lt;br&gt;#= \frac{1}{2} arctan 2 ≈ 0.55#">Show solution</button></div></div>
+ <div class="cm clear">
+  <span class="sfx">CHAPTER CLEAR!</span>
+  <svg class="fig" viewBox="0 0 360 130" id="clearArt"></svg>
+  <p style="font-weight:700">Stars collected: <span class="startotal">0</span></p>
+  <div class="say j" data-mood="cheer"><div>Four new tools! Next: integrals that never end.</div></div>
+ </div>
+</section>
+
+</div>
+<nav id="bar"><button id="prev">‹</button><button id="cbtn">Contents</button><span id="pno"></span><button class="nx" id="next">Next ›</button></nav>
+<div id="toc"><div><h3>Contents</h3><div id="tocl"></div></div></div>
+<script src="book.js"></script>
+<script src="toon.js"></script>
+<script>
+/* pictures */
+{
+const PI=Math.PI;
+/* rounded box with centred lines of text */
+const u3_box=(x,y,w,h,fill,lines,s=13)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10" fill="${fill}" stroke="#1d2433" stroke-width="2"/>`+lines.map((t,i)=>label(x+w/2,y+h/2+4+(i-(lines.length-1)/2)*(s+4),t,{s})).join('');
+/* curve of f from a to b on plot p */
+const u3_path=(p,f,a,b,n=120)=>{let d='';for(let k=0;k<=n;k++){const x=a+(b-a)*k/n;d+=(k?'L':'M')+p.X(x).toFixed(1)+' '+p.Y(f(x)).toFixed(1)}return d};
+const u3_area=(p,f,a,b,col)=>`<path d="${u3_path(p,f,a,b)}L${p.X(b)} ${p.Y(0)}L${p.X(a)} ${p.Y(0)}Z" fill="${col}" opacity=".6"/>`;
+/* axes only from plot(), then our own shading and curves on top */
+const u3_axes=(id,x0,x1,y0,y1)=>{const p=plot(id,()=>0,x0,x1,y0,y1);p.svg=p.svg.replace(/<path d="M20[^>]*stroke="#2f7de1"[^>]*\/>/,'');return p};
+/* right triangle: long side, upright side, flat side */
+const u3_tri=(hyp,up,flat,col,title)=>`<rect width="360" height="140" rx="10" fill="#f4f6f9"/><path d="M90 108H250V28Z" fill="${col}" stroke="#1d2433" stroke-width="2.5" stroke-linejoin="round"/>${stroke('M236 108V94H250','#1d2433',1.5)}${stroke('M122 108A32 32 0 0 0 119 94','#ef5f6b',3)}${label(134,103,'θ',{s:15})}${label(158,58,hyp,{s:15,a:'end'})}${label(258,74,up,{s:15,a:'start'})}${label(170,128,flat,{s:15})}${label(14,22,title,{s:13,a:'start',c:'#0e7c75'})}`;
+
+S('coverArt',`${[['u-sub','#ffe48a'],['parts','#fff'],['sin, cos','#9fd3ff'],['triangle','#b8e8c6']].map(([t,c],k)=>u3_box(10+k*87,14+(k%2)*16,80,40,c,[t],14)).join('')}${toonAt('j','wow',62,82,1.3)}${toonAt('d','point',196,76,1.4)}${label(180,192,'∫',{s:40,c:'#1d2433'})}`);
+S('glance',`${u3_box(8,40,52,36,'#fff',['x'])}${arrow(62,58,90,58)}${u3_box(92,40,82,36,'#ffe48a',['x³ + 1'])}${arrow(176,58,204,58)}${u3_box(206,40,66,36,'#e8f1fd',['( )⁴'])}${arrow(274,58,300,58)}${u3_box(302,40,50,36,'#fff',['y'])}${label(133,26,'inside',{c:'#c48a00'})}${label(239,26,'outside',{c:'#2f7de1'})}${label(180,100,'slope of inside: 3x²  (it is waiting outside)',{s:12,c:'#c9414c'})}`);
+S('backwards',`<rect width="360" height="130" rx="10" fill="#fff"/>${u3_box(8,40,118,52,'#e8f1fd',['F(g(x))','(x² + 1)³'])}${u3_box(226,40,126,52,'#fff6d9',['f(g(x)) g′(x)','3(x² + 1)² · 2x'],12)}${arrow(132,52,220,52,'#2f7de1',3)}${arrow(220,80,132,80,'#ef5f6b',3)}${label(176,40,'differentiate',{c:'#2f7de1'})}${label(176,102,'integrate',{c:'#ef5f6b'})}${label(180,20,'One road, two directions',{s:14})}`);
+{const p=u3_axes('squeeze',-.1,1.8,-.25,1.35);
+ S('squeeze',p.svg+u3_area(p,x=>Math.cos(2*x),0,PI/4,'#9fd3ff')+stroke(u3_path(p,Math.cos,0,PI/2),'#5b6576',2,'stroke-dasharray="5 4"')+stroke(u3_path(p,x=>Math.cos(2*x),0,PI/4),'#ef5f6b',3)+plotTicks(p,150,[[PI/4,'π/4'],[PI/2,'π/2']],[[1,'1']])+label(p.X(1),p.Y(.8),'cos x: area 1',{a:'start',c:'#5b6576'})+label(p.X(.22),p.Y(.35),'area ½',{s:12})+label(p.X(.85),p.Y(1.15),'cos 2x (red): area ½',{a:'start',c:'#c9414c'}))}
+/* the same area in x and in u */
+{const half=(x0,f,a,b,xm,name,col)=>{const X=x=>x0+x/xm*130,Y=y=>140-y/4.4*108;let l='';for(let k=0;k<=60;k++){const x=a+(b-a)*k/60;l+=(k?'L':'M')+X(x).toFixed(1)+' '+Y(f(x)).toFixed(1)}
+  return `<path d="${l}L${X(b)} ${Y(0)}L${X(a)} ${Y(0)}Z" fill="${col}" opacity=".6"/>${stroke(l,'#2f7de1',3)}${stroke(`M${X(0)} ${Y(0)}H${X(xm)}M${X(0)} ${Y(0)}V30`,'#9aa3b2',1.5)}${label(X(a),156,String(a),{s:12})}${label(X(b),156,String(b),{s:12})}${label(x0+65,20,name,{s:12})}`};
+ S('twoAreas',`<rect width="360" height="170" rx="10" fill="#f4f6f9"/>${half(24,x=>2*x*(x*x+1),0,1,1.2,'2x(x² + 1), x: 0 to 1','#ffc93c')}${half(204,u=>u,1,2,2.4,'u, u: 1 to 2','#7fd18b')}${label(178,90,'=',{s:28})}`)}
+{const f=x=>x/(x*x+1),p=u3_axes('odd',-3.2,3.2,-.7,.7);
+ S('odd',p.svg+u3_area(p,f,0,2,'#9fd3ff')+u3_area(p,f,-2,0,'#ffc93c')+stroke(u3_path(p,f,-3.1,3.1),'#2f7de1',3)+plotTicks(p,150,[[-2,'−2'],[2,'2']],[])+label(p.X(1.1),p.Y(.18),'+',{s:22})+label(p.X(-1.1),p.Y(-.3),'−',{s:22})+label(p.X(-2),p.Y(.45),'x ÷ (x² + 1)',{c:'#2f7de1'}))}
+S('shrink',`<rect width="360" height="100" rx="10" fill="#fff"/>${[['x²',64,'#fdecee'],['2x',52,'#fff6d9'],['2',40,'#e8f1fd'],['0',30,'#e9f7ef']].map(([t,h,c],k)=>u3_box(12+k*92,82-h,60,h,c,[t],16)+(k<3?arrow(75+k*92,66,101+k*92,66):'')).join('')}${label(180,97,'each derivative makes it smaller',{s:11,c:'#5b6576'})}`);
+/* rectangle split by v = u² */
+{const p=u3_axes('rect',-.3,2.7,-.5,4.8),f=u=>u*u;
+ S('rect',p.svg+`<path d="${u3_path(p,f,0,2)}L${p.X(0)} ${p.Y(4)}Z" fill="#ffc93c" opacity=".6"/>`+u3_area(p,f,0,2,'#9fd3ff')+stroke(`M${p.X(0)} ${p.Y(4)}H${p.X(2)}V${p.Y(0)}`,'#1d2433',2)+stroke(u3_path(p,f,0,2),'#2f7de1',3)+plotTicks(p,200,[[2,'u = 2']],[[4,'4']])+label(p.X(.65),p.Y(2.6),'∫ u dv',{s:16})+label(p.X(1.55),p.Y(.6),'∫ v du',{s:16})+label(p.X(1),p.Y(4.4),'whole box = u · v',{s:13})+label(p.X(2.2),p.Y(2.4),'v = u²',{a:'start',c:'#2f7de1',s:13}))}
+{const f=x=>x*Math.exp(x),p=u3_axes('xex',-.15,1.15,-.4,3.4);
+ S('xex',p.svg+u3_area(p,f,0,1,'#ffc93c')+stroke(u3_path(p,f,0,1.08),'#2f7de1',3)+plotDot(p,1,Math.E)+plotTicks(p,150,[[1,'1']],[[1,'1'],[2,'2']])+label(p.X(.74),p.Y(.5),'area = 1',{s:13})+label(p.X(.86),p.Y(2.8),'y = x eˣ',{a:'end',c:'#2f7de1'}))}
+S('loop',`<rect width="360" height="190" rx="10" fill="#f0ebff"/>${u3_box(120,12,120,38,'#fff',['J'],16)}${u3_box(214,86,136,46,'#fff6d9',['eˣ sin x','− ∫ eˣ cos x'])}${u3_box(10,86,160,46,'#e8f1fd',['eˣ sin x − eˣ cos x','− J'])}${arrow(244,36,282,80)}${label(306,58,'round 1',{s:11})}${arrow(210,110,174,110)}${label(192,102,'2',{s:13})}${arrow(80,82,118,38,'#ef5f6b',3)}${label(58,52,'J is back!',{s:13,c:'#c9414c'})}${toonAt('j','wow',140,132,.7)}${label(276,166,'so 2J = eˣ(sin x − cos x)',{s:11})}`);
+{const f=x=>Math.sin(x)**2,p=u3_axes('wave',-.2,6.6,-.3,1.6);
+ S('wave',p.svg+u3_area(p,f,0,PI,'#9fd3ff')+stroke(u3_path(p,f,0,2*PI),'#ef5f6b',3)+plotSeg(p,0,.5,2*PI,.5,'#2f7de1',2,'5 4')+plotTicks(p,160,[[PI,'π'],[2*PI,'2π']],[[.5,'½'],[1,'1']])+label(p.X(1.57),p.Y(1.25),'sin² x',{c:'#c9414c',s:13})+label(p.X(4.7),p.Y(1.25),'average height ½',{c:'#2f7de1'}))}
+S('choose',`<rect width="360" height="170" rx="10" fill="#f4f6f9"/>${u3_box(100,10,160,36,'#fff',['sinᵐx · cosⁿx'],14)}${arrow(140,48,92,74)}${arrow(220,48,268,74)}${label(60,64,'a power is odd',{s:11,c:'#c9414c'})}${label(300,64,'both even',{s:11,c:'#0e7c75'})}${u3_box(14,78,154,40,'#fdecee',['keep one factor'])}${u3_box(192,78,154,40,'#e9f7ef',['half angle'])}${arrow(91,120,91,132)}${arrow(269,120,269,132)}${u3_box(14,134,154,30,'#fff',['u = the other one'],12)}${u3_box(192,134,154,30,'#fff',['integrate cos 2x'],12)}`);
+{const f=x=>Math.sin(x)**2,p=u3_axes('half',-.2,3.5,-.25,1.35);
+ S('half',p.svg+`<rect x="${p.X(0)}" y="${p.Y(1)}" width="${p.X(PI)-p.X(0)}" height="${p.Y(0)-p.Y(1)}" fill="none" stroke="#5b6576" stroke-width="2" stroke-dasharray="5 4"/>`+u3_area(p,f,0,PI,'#9fd3ff')+stroke(u3_path(p,f,0,PI),'#ef5f6b',3)+plotTicks(p,130,[[PI,'π']],[[1,'1']])+label(p.X(PI/2),p.Y(.4),'half the box',{s:13}))}
+{const f=x=>Math.sqrt(Math.max(0,4-x*x)),p=u3_axes('quarter',-.4,4.4,-.3,2.4);
+ S('quarter',p.svg+u3_area(p,f,0,2,'#9fd3ff')+stroke(u3_path(p,f,0,2,200),'#ef5f6b',3)+plotTicks(p,170,[[2,'2']],[[2,'2']])+label(p.X(2.4),p.Y(1.6),'y = √(4 − x²)',{a:'start',c:'#c9414c',s:13})+label(p.X(2.4),p.Y(1.1),'a quarter circle',{a:'start',s:12})+label(p.X(.8),p.Y(.7),'area?',{s:14}))}
+S('triSin',u3_tri('a','x','√(a² − x²)','#9fd3ff','x = a sin θ'));
+S('triTan',u3_tri('√(a² + x²)','x','a','#ffe48a','x = a tan θ'));
+S('triSec',u3_tri('x','√(x² − a²)','a','#b8e8c6','x = a sec θ'));
+{const f=t=>170*Math.sin(2*PI*t),p=u3_axes('volts',-.08,1.12,-215,215);
+ S('volts',p.svg+stroke(u3_path(p,f,0,1,200),'#2f7de1',3)+plotSeg(p,0,120,1,120,'#ef5f6b',2,'5 4')+plotSeg(p,0,-120,1,-120,'#ef5f6b',2,'5 4')+plotTicks(p,170,[],[[170,'170'],[-170,'−170']])+label(p.X(.76),p.Y(135),'120 V (RMS)',{c:'#c9414c'})+plotSeg(p,1,-12,1,12,'#1d2433',2)+label(p.X(1),p.Y(35),'1/60 s',{s:11}))}
+S('ellipse',`<rect width="360" height="170" rx="10" fill="#e9f7ef"/><ellipse cx="180" cy="85" rx="111" ry="74" fill="#b8e8c6" stroke="#1d2433" stroke-width="2.5"/><path d="M180 85V11A111 74 0 0 1 291 85Z" fill="#ffc93c" stroke="#1d2433" stroke-width="2"/>${label(236,99,'3 m',{s:13})}${label(166,52,'2 m',{s:13})}${label(228,58,'¼',{s:18})}${[[120,100],[150,125],[205,130],[130,60]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="7" fill="#ef5f6b" stroke="#1d2433"/><circle cx="${x}" cy="${y}" r="2.5" fill="#ffe48a"/>`).join('')}${toonAt('d','happy',8,90,.8)}`);
+S('flow',`<rect width="360" height="250" rx="12" fill="#f4f6f9"/>${[['1. Inside with its','slope beside it?','substitution','#ffe48a'],['2. Product of unlike','kinds, or ln alone?','parts','#e8f1fd'],['3. Only powers of','sin and cos?','keep one / half','#f0ebff'],['4. A root or sum of','two squares?','triangle','#e9f7ef']].map(([a,b,t,c],k)=>{const y=8+k*60;return u3_box(12,y,176,48,'#fff',[a,b],12)+arrow(190,y+24,228,y+24,'#16a39a',3)+label(209,y+16,'yes',{s:11,c:'#0e7c75'})+u3_box(232,y+6,118,36,c,[t],12)+(k<3?arrow(100,y+49,100,y+59):'')}).join('')}`);
+S('bossArt',`<rect width="360" height="150" rx="10" fill="#1f2a4a"/><g fill="#ffe48a">${[[30,20],[330,30],[200,14],[60,130]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="1.8"/>`).join('')}</g><path d="M196 92l16 36 24-104h116" fill="none" stroke="#ef5f6b" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/><circle cx="268" cy="58" r="10" fill="#ffe48a"/><circle cx="310" cy="58" r="10" fill="#ffe48a"/><circle cx="270" cy="60" r="4.5" fill="#1d2433"/><circle cx="308" cy="60" r="4.5" fill="#1d2433"/><path d="M252 44l28 10M326 44l-28 10" stroke="#fff" stroke-width="4" stroke-linecap="round"/><path d="M256 90h68l-8 18-9-18-9 18-8-18-9 18-9-18-8 18z" fill="#fff"/><text x="290" y="138" text-anchor="middle" font-family="Bangers,Impact,sans-serif" font-size="18" fill="#ffe48a" letter-spacing="1">ROOT OGRE</text>${toonAt('j','wow',14,54,1)}${toonAt('d','point',100,56,1)}`);
+S('clearArt',`${toonAt('j','cheer',76,10,1.35)}${toonAt('d','cheer',180,10,1.35)}<g fill="#ffc93c" stroke="#1d2433" stroke-width="1.2">${[[40,30,1],[320,40,1.2],[300,100,.8],[35,100,.9],[180,14,.7]].map(([x,y,s])=>`<path transform="translate(${x} ${y}) scale(${s})" d="M0-12l3.5 7.5 8 1-6 5.5 1.5 8-7-4-7 4 1.5-8-6-5.5 8-1z"/>`).join('')}</g>`);
+/* tech tool: area under the quarter circle = sector + triangle */
+{const R=2,draw=()=>{const b=+u3b.value,h=Math.sqrt(Math.max(0,4-b*b)),th=Math.asin(b/2),k=105,ox=75,oy=225,X=x=>ox+x*k,Y=y=>oy-y*k;
+  let arc='';for(let i=0;i<=100;i++){const a=PI/2*i/100;arc+=(i?'L':'M')+X(R*Math.sin(a)).toFixed(1)+' '+Y(R*Math.cos(a)).toFixed(1)}
+  let sec=`M${X(0)} ${Y(0)}`;for(let i=0;i<=60;i++){const a=th*i/60;sec+=`L${X(R*Math.sin(a)).toFixed(1)} ${Y(R*Math.cos(a)).toFixed(1)}`}
+  S('slice',`<rect width="360" height="250" rx="12" fill="#f4f6f9"/><path d="${sec}Z" fill="#ffc93c" stroke="#1d2433" stroke-width="1.5"/><path d="M${X(0)} ${Y(0)}L${X(b)} ${Y(h)}V${Y(0)}Z" fill="#7fd18b" stroke="#1d2433" stroke-width="1.5"/>${stroke(arc,'#ef5f6b',3)}${stroke(`M${ox-10} ${oy}H340M${ox} ${oy+8}V8`,'#9aa3b2',1.5)}${label(X(b),oy+18,'b',{s:13})}${label(X(2),oy+18,'2',{s:12})}${label(ox-10,Y(2)+4,'2',{s:12})}${b>.6?label(ox+12,oy-52,'θ',{s:15}):''}${label(350,40,'y = √(4 − x²)',{a:'end',c:'#c9414c',s:12})}`);
+  const sect=2*th,tri=b*h/2;let num=0;const n=2000;for(let i=0;i<n;i++){const x=b*(i+.5)/n;num+=Math.sqrt(4-x*x)*b/n}
+  u3bv.textContent=b.toFixed(1);u3th.textContent=th.toFixed(3);u3sec.textContent=sect.toFixed(3);u3tri.textContent=tri.toFixed(3);u3tot.textContent=(sect+tri).toFixed(3);u3num.textContent=num.toFixed(3)};
+ u3b.oninput=draw;draw()}
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,921 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Chapter 9: Many variables</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=STIX+Two+Text:ital,wght@0,500;1,500&family=Bangers&display=swap">
+<link rel="stylesheet" href="book.css">
+</head>
+<body>
+<div id="book">
+
+<!-- 1 cover -->
+<section class="pg" data-t="Cover">
+ <div class="cm cover">
+  <span class="six">9</span>
+  <span class="ep">CHAPTER 9 · UNIVERSITY</span>
+  <h1>Many<br>variables</h1>
+  <p style="color:#1d2433;font-weight:700">Hills, maps, and the arrow that points up</p>
+  <svg class="fig" viewBox="0 0 360 200" id="coverArt"></svg>
+ </div>
+ <div class="quote">You are on a mountain in the fog. You see only your feet. Which way is up?<small>You will answer this on page 25.</small></div>
+ <div class="cast">
+  <div><svg viewBox="0 0 80 80" data-who="j" data-mood="happy"></svg><span><b>Jun</b><br>Likes hiking. Thinks a slope is one number.</span></div>
+  <div><svg viewBox="0 0 80 80" data-who="d" data-mood="proud"></svg><span><b>Professor Delta</b><br>A cat shaped like Δ. Carries the map.</span></div>
+ </div>
+ <div class="mapc">
+  <div><b>01</b>Surfaces and level curves<em style="margin-left:auto;color:var(--dim);font-style:normal">p. 3</em></div>
+  <div><b>02</b>Partial derivatives<em style="margin-left:auto;color:var(--dim);font-style:normal">p. 10</em></div>
+  <div><b>03</b>Chain rule, many inputs ★<em style="margin-left:auto;color:var(--dim);font-style:normal">p. 16</em></div>
+  <div><b>04</b>Gradient and best values<em style="margin-left:auto;color:var(--dim);font-style:normal">p. 23</em></div>
+  <div><b style="color:var(--coral)">✦</b>Explore: how AI walks downhill<em style="margin-left:auto;color:var(--dim);font-style:normal">p. 31</em></div>
+  <div><b style="color:var(--blue)">⚙</b>Tech tool: the arrow on a map<em style="margin-left:auto;color:var(--dim);font-style:normal">p. 32</em></div>
+  <div><b style="color:var(--violet)">✔</b>Review and boss battle<em style="margin-left:auto;color:var(--dim);font-style:normal">p. 33</em></div>
+ </div>
+ <div class="hint">Swipe left or tap Next to turn the page →</div>
+</section>
+
+<!-- 2 get ready -->
+<section class="pg" data-t="Get ready">
+ <div class="cm">
+  <span class="nar">Saturday, at the bus stop</span>
+  <div class="say j" data-mood="happy"><div>I packed lunch for the mountain. No homework on a hike, right?</div></div>
+  <div class="say d" data-mood="laugh"><div>The mountain <b>is</b> the homework. First, eight quick warm-ups. Tap to check.</div></div>
+ </div>
+ <div class="ready"><div class="from">Calculus 12, week 1 · <a href="../lesson.html#d1">Functions</a></div>
+  <h4>1 &nbsp;<m>f(x) = x^2 + 3x</m>. Find <m>f(2)</m>.</h4>
+  <div class="part"><button class="reveal" data-a="#f(2) = 4 + 6 = 10#">Show answer</button></div></div>
+ <div class="ready"><div class="from">Calculus 12, week 3 · <a href="../lesson.html#d11">Circles</a></div>
+  <h4>2 &nbsp;What shape is <m>x^2 + y^2 = 9</m>?</h4>
+  <div class="part"><button class="reveal" data-a="A circle with centre #(0, 0)# and radius #\sqrt{9} = 3#.">Show answer</button></div></div>
+ <div class="ready"><div class="from">Calculus 12, week 5 · <a href="../lesson.html#d21">Power rule</a></div>
+  <h4>3 &nbsp;Differentiate <m>3x^4 − 5x + 7</m>.</h4>
+  <div class="part"><button class="reveal" data-a="#12x^3 − 5#. The plain number 7 has slope 0.">Show answer</button></div></div>
+ <div class="ready"><div class="from">Calculus 12, week 6 · <a href="../lesson.html#d26">Chain rule</a></div>
+  <h4>4 &nbsp;Differentiate <m>(x^2 + 1)^3</m>.</h4>
+  <div class="part"><button class="reveal" data-a="#3(x^2 + 1)^2 · 2x = 6x(x^2 + 1)^2#">Show answer</button></div></div>
+ <div class="ready"><div class="from">Calculus 12, week 7 · <a href="../lesson.html#d32">ln</a></div>
+  <h4>5 &nbsp;Find <m>\frac{d}{dx} ln (x^2 + 1)</m>.</h4>
+  <div class="part"><button class="reveal" data-a="#\frac{2x}{x^2 + 1}#: one over the inside, times the inside slope.">Show answer</button></div></div>
+ <div class="ready"><div class="from">Calculus 12, week 9 · <a href="../lesson.html#d43">Best values</a></div>
+  <h4>6 &nbsp;Where is <m>y = x^2 − 4x</m> lowest?</h4>
+  <div class="part"><button class="reveal" data-a="#y′ = 2x − 4 = 0# at #x = 2#. There #y = −4#.">Show answer</button></div></div>
+ <div class="ready"><div class="from">University week 7 · <a href="../lesson.html#u31">Vectors and the dot product</a></div>
+  <h4>7 &nbsp;Find the length of <m>(3, 4)</m> and <m>(3, 4) · (1, 2)</m>.</h4>
+  <div class="part"><button class="reveal" data-a="Length #\sqrt{9 + 16} = 5#. Dot product #3 · 1 + 4 · 2 = 11#.">Show answer</button></div></div>
+ <div class="ready"><div class="from">University week 2 · <a href="../lesson.html#u9">Linear approximation</a></div>
+  <h4>8 &nbsp;Estimate <m>\sqrt{4.1}</m> with a tangent line at 4.</h4>
+  <div class="part"><button class="reveal" data-a="#2 + \frac{1}{4} · 0.1 = 2.025#, since the slope of #\sqrt{x}# at 4 is #\frac{1}{4}#.">Show answer</button></div></div>
+</section>
+
+<!-- 3 episode 1 -->
+<section class="pg" data-t="01 The hike" data-day="u41" data-ep="1">
+ <div class="strip"><div class="n">01</div><div><small>Episode 1 <span class="stars" data-ep="1"></span></small><h1>Surfaces and level curves</h1></div></div>
+ <a class="les" href="../lesson.html#u41"><b>Lesson</b>Day 41: surfaces and level curves ›</a>
+ <div class="goal"><b>Learning<br>goal</b><div>Read a function of two inputs as a hill, and draw its level curves.</div></div>
+ <p class="lead">Until now one input gave one output. But the height of land needs <b>two</b> inputs: how far east and how far north. So do weather maps and AI training.</p>
+ <div class="cm">
+  <span class="nar">The trail head of Mount Delta (a made-up BC mountain)</span>
+  <svg class="fig" viewBox="0 0 360 170" id="hike"></svg>
+  <div class="say j" data-mood="confused"><div>This map is just squiggly rings. Where is the mountain?</div></div>
+  <div class="say d" data-mood="point"><div>Each ring is one height. Walk on a ring and you never go up or down.</div></div>
+  <div class="say j big" data-mood="wow"><div><span class="sfx s">Whoa.</span> A flat picture of a 3D mountain!</div></div>
+ </div>
+ <div class="think"><div class="tag">Think first</div>
+  <div class="q"><b>1</b><div>You stay on the 600 m ring for one hour. How much height do you gain? <button class="reveal" data-a="Nothing: #0# m. Every point on that ring is 600 m high.">Answer</button></div></div>
+  <div class="q"><b>2</b><div>Two rings are very close together on the map. Is the ground there flat or steep? <button class="reveal" data-a="Steep. You climb 200 m in a very short walk.">Answer</button></div></div>
+ </div>
+</section>
+
+<!-- 4 functions of two variables -->
+<section class="pg" data-t="01 f(x, y) and surfaces" data-ep="1">
+ <div class="box"><h4>Definition: function of two variables</h4><div>
+  A <b>function</b> <m>f(x, y)</m> gives each point <m>(x, y)</m> in a set <m>D</m> exactly one number. A <b>variable</b> is a letter that can change. <m>D</m> is the <b>domain</b>: the allowed points. The <b>range</b> is all the numbers that come out.
+  <span class="m eq">z = f(x, y)</span>
+ </div></div>
+ <p style="font-size:15px">Over each point of the floor put a dot at height <m>z</m>. All the dots together make a <b>surface</b>, like a bent sheet. <b>Why is it a sheet and not a tangle?</b> Because each floor point has exactly one height.</p>
+ <svg class="fig" viewBox="0 0 360 220" id="surf"></svg>
+ <div class="cap">The hill <m>h(x, y) = 1000 − 100x^2 − 200y^2</m> metres. <m>x</m> = km east of the top, <m>y</m> = km north.</div>
+ <div class="see"><b>See</b><div>
+  <div class="row"><m>h(0, 0) = 1000</m><small>the top</small></div>
+  <div class="row"><m>h(1, 0) = 900</m><small>1 km east</small></div>
+  <div class="row"><m>h(0, 1) = 800</m><small>1 km north: drops more</small></div>
+  <div class="row"><m>h(2, 1) = 1000 − 400 − 200 = 400</m><small>both at once</small></div>
+ </div></div>
+ <div class="side"><b>Note</b><span>The order matters. In <m>(x, y)</m> the first number is <m>x</m>. <m>h(1, 0)</m> and <m>h(0, 1)</m> are different places.</span></div>
+</section>
+
+<!-- 5 level curves -->
+<section class="pg" data-t="01 Level curves" data-ep="1">
+ <div class="box"><h4>Definition: level curve</h4><div>
+  The <b>level curve</b> of height <m>c</m> is the set of all points <m>(x, y)</m> in <m>D</m> with
+  <span class="m eq">f(x, y) = c</span>
+  where <m>c</m> is one fixed number. A picture with many level curves is a <b>contour map</b>.
+ </div></div>
+ <svg class="fig" viewBox="0 0 360 250" id="slice"></svg>
+ <div class="cap">Cut the hill with flat slices. Look straight down. Each cut edge is a level curve.</div>
+ <h2 class="sec">Why two heights never cross</h2>
+ <p style="font-size:15px">Suppose the 600 m line and the 800 m line met at a point. Then that one point would have <b>two</b> heights. A function gives only one. So lines of different heights never meet.</p>
+ <div class="see"><b>See</b><div style="font-size:14.5px">Height 600 on our hill: <m>1000 − 100x^2 − 200y^2 = 600</m>, so <m>x^2 + 2y^2 = 4</m>. It passes <m>(2, 0)</m> and <m>(0, 1.41)</m>. It is an <b>ellipse</b>, a stretched circle.</div></div>
+ <div class="cm"><div class="say j" data-mood="think"><div>A level curve lives on the flat map, not up on the hill?</div></div>
+ <div class="say d" data-mood="proud"><div>Yes. The number <m>c</m> is just the label written on it.</div></div></div>
+</section>
+
+<!-- 6 reading a map -->
+<section class="pg" data-t="01 Reading a hiking map" data-ep="1">
+ <h2 class="sec">Read it like a hiker</h2>
+ <svg class="fig" viewBox="0 0 360 250" id="trail"></svg>
+ <div class="cap">Mount Delta: one line every 100 m. A is on the gentle side, B is on the steep side.</div>
+ <table class="tbl"><tr><th>on the map</th><th>on the ground</th></tr>
+  <tr><td>lines close together</td><td>steep</td></tr>
+  <tr><td>lines far apart</td><td>gentle</td></tr>
+  <tr><td>small closed rings</td><td>a top or a hole</td></tr>
+  <tr><td>an hourglass between two tops</td><td>a pass (saddle)</td></tr></table>
+ <p style="font-size:15px"><b>Why close lines mean steep:</b> one line to the next is always 100 m of height. Steepness is height ÷ flat distance. 100 m in 0.1 km is <m>1000</m> m per km. 100 m in 0.5 km is only <m>200</m>.</p>
+ <div class="cm"><span class="nar">At the pass</span>
+  <div class="say j" data-mood="happy"><div>Here I go up toward both peaks, and down to both valleys.</div></div>
+  <div class="say d" data-mood="point"><div>That is a <b>saddle point</b>: like the seat on a horse. Remember it for episode 4.</div></div>
+ </div>
+</section>
+
+<!-- 7 examples -->
+<section class="pg" data-t="01 Examples 1–4" data-ep="1">
+ <div class="ex"><h4><span>Example 1</span><m>f(x, y) = x^2 − 2xy + 3</m>. Find <m>f(3, 1)</m> and <m>f(1, 3)</m> <em class="on">on-ramp</em></h4><div class="sol">
+  <b>Solution</b><m>f(3, 1) = 9 − 6 + 3 = 6</m>.
+  <span class="why">Put 3 for <m>x</m>, 1 for <m>y</m>. Powers first.</span>
+  <m>f(1, 3) = 1 − 6 + 3 = −2</m>.
+  <span class="why">Swapping the inputs changes the answer.</span>
+  <div class="ans"><m>6</m> and <m>−2</m></div></div></div>
+ <div class="ex"><h4><span>Example 2</span>Level curves of <m>f = x + 2y</m> for <m>c = 2, 4, 6</m> <em>standard</em></h4><div class="sol">
+  <b>Solution</b>Set <m>x + 2y = c</m> and solve: <m>y = \frac{c − x}{2}</m>.
+  <span class="why">A level curve means “f equals the number c”.</span>
+  <svg class="fig" viewBox="0 0 360 170" id="lines"></svg>
+  <span class="why">Three parallel lines, equally spaced: this surface is a flat ramp.</span>
+  <div class="ans">lines of slope <m>−\frac{1}{2}</m></div></div></div>
+ <div class="ex"><h4><span>Example 3</span>Domain and range of <m>f = \sqrt{16 − x^2 − y^2}</m> <em class="tr">trap</em></h4><div class="sol">
+  <b>Solution</b>A square root needs <m>16 − x^2 − y^2 &gt;= 0</m>, so <m>x^2 + y^2 &lt;= 16</m>.
+  <span class="why">A disk of radius 4 (not 16), edge included.</span>
+  <svg class="fig" viewBox="0 0 360 150" id="disk"></svg>
+  <span class="why">Biggest at the centre: <m>\sqrt{16} = 4</m>. Smallest on the edge: 0.</span>
+  <div class="ans">domain: that disk; range <m>0 &lt;= f &lt;= 4</m></div></div></div>
+ <div class="ex"><h4><span>Example 4</span>On our hill, where does the 800 m line cross the axes? <em>standard</em></h4><div class="sol">
+  <b>Solution</b><m>1000 − 100x^2 − 200y^2 = 800</m> gives <m>x^2 + 2y^2 = 2</m>.
+  <div class="al"><span><m>y = 0:</m></span><span><m>x = ±\sqrt{2} ≈ ±1.41</m></span><span><m>x = 0:</m></span><span><m>y = ±1</m></span></div>
+  <span class="why">North–south is shorter: the hill is steeper that way.</span>
+  <div class="ans"><m>(±1.41, 0)</m>, <m>(0, ±1)</m></div></div></div>
+</section>
+
+<!-- 8 practice -->
+<section class="pg" data-t="01 Practice" data-ep="1">
+ <div class="prob"><div class="goalmini">You can put in two inputs and name level curves.</div>
+  <h4>Problem 1 &nbsp;Warm up <span class="stars" data-ep="1"></span></h4>
+  <div class="parts">
+   <div class="part">(1) <m>f = 3x − y^2</m>. Find <m>f(2, −1)</m>. <button class="reveal" data-a="#6 − 1 = 5#, since #(−1)^2 = 1#.">Answer</button></div>
+   <div class="part">(2) Radius of the level curve <m>x^2 + y^2 = 49</m>? <button class="reveal" data-a="#\sqrt{49} = 7#">Answer</button></div>
+   <div class="part">(3) <m>f = xy</m>. Write the level curve <m>c = 6</m> as <m>y =</m> … <button class="reveal" data-a="#y = \frac{6}{x}#. It passes #(2, 3)#.">Answer</button></div>
+   <div class="part">(4) Domain of <m>ln (y − x)</m>? <button class="reveal" data-a="#y > x#: the points above the line #y = x#. ln needs a positive inside.">Answer</button></div>
+   <div class="part">(5) What is the level set <m>x^2 + y^2 = 0</m>? <button class="reveal" data-a="Just one point, #(0, 0)#. A level set can be a point, a curve or empty.">Answer</button></div>
+  </div></div>
+ <div class="prob"><h4>Problem 2 &nbsp;Step it up</h4>
+  <div class="parts">
+   <div class="part">(1) On our hill <m>h = 1000 − 100x^2 − 200y^2</m>, find <m>h(1, 0.5)</m>. <button class="reveal" data-a="#1000 − 100 − 50 = 850# m">Answer</button></div>
+   <div class="part">(2) Domain of <m>\frac{1}{x − y}</m>? <button class="reveal" data-a="All points with #x != y#: everything except the line #y = x#.">Answer</button></div>
+   <div class="part">(3) Level curve <m>c = 1</m> of <m>x^2 − y</m>? <button class="reveal" data-a="#y = x^2 − 1#, a parabola.">Answer</button></div>
+   <div class="part">(4) Can the lines <m>f = 2</m> and <m>f = 5</m> cross? <button class="reveal" data-a="No. The crossing point would have two values, 2 and 5.">Answer</button></div>
+  </div></div>
+ <div class="cm"><div class="say d" data-mood="proud"><div>Nine done. Now a team job, and a mistake that hikers love.</div></div></div>
+</section>
+
+<!-- 9 together, mistake, further -->
+<section class="pg" data-t="01 Together and mistakes" data-ep="1">
+ <div class="together"><div class="tag">Together</div>
+  <p>Find the level curve of <m>f = x^2 + y^2</m> through <m>(3, 4)</m>. Tap a tile, then a box.</p>
+  <p style="margin-top:8px"><b>1</b> The height there: <m>f(3, 4) =</m> <span class="blank" data-k="25"></span></p>
+  <p><b>2</b> The curve: <m>x^2 + y^2 =</m> <span class="blank" data-k="25"></span></p>
+  <p><b>3</b> It is a circle of radius <span class="blank" data-k="5"></span></p>
+  <div class="picks"><button>7</button><button>25</button><button>5</button><button>25</button><button>12.5</button></div>
+  <p class="done">Height 25, radius 5. Radius is the square root of the height.</p>
+ </div>
+ <div class="cm"><span class="nar">On the bus home</span>
+  <div class="say j" data-mood="proud"><div><m>x^2 + y^2 = 9</m>. Easy, a circle of radius 9!</div></div>
+  <div class="say d shout" data-mood="facepalm"><div><span class="sfx">Meow no!</span> Test the point <m>(9, 0)</m>: it gives 81.</div></div>
+ </div>
+ <div class="warn"><h4>Common mistake: radius = c</h4>
+  <p class="no"><m>x^2 + y^2 = 9</m> has radius 9</p>
+  <p class="yes">radius <m>\sqrt{9} = 3</m></p>
+  <p style="font-size:14.5px">Check <m>(3, 0)</m>: <m>9 + 0 = 9</m>. <b>Rule:</b> the right side is the radius squared.</p></div>
+ <div class="further"><div class="tag">Think further</div>
+  <p>Look at <m>f = x^2 − y^2</m>. Draw its level curve <m>c = 0</m>. Do lines cross? Is that allowed?</p>
+  <svg class="fig" viewBox="0 0 360 180" id="saddle"></svg>
+  <div class="part"><button class="reveal" data-a="#x^2 = y^2# gives two lines, #y = x# and #y = −x#. They cross, but both have the same height 0, so no point gets two values. The crossing is a saddle.">Show idea</button></div></div>
+</section>
+
+<!-- 10 episode 2 -->
+<section class="pg" data-t="02 Which way are you walking?" data-day="u42" data-ep="2">
+ <div class="strip"><div class="n">02</div><div><small>Episode 2 <span class="stars" data-ep="2"></span></small><h1>Partial derivatives</h1></div></div>
+ <a class="les" href="../lesson.html#u42"><b>Lesson</b>Day 42: partial derivatives ›</a>
+ <div class="goal"><b>Learning<br>goal</b><div>Find the slope when only one input moves, and find second partial derivatives.</div></div>
+ <p class="lead">A curve has one slope at each point. A hill has a different slope in every direction. We start with the two easiest directions: east and north.</p>
+ <div class="cm"><span class="nar">On the hill, at (1, 1)</span>
+  <svg class="fig" viewBox="0 0 360 170" id="walk"></svg>
+  <div class="say j" data-mood="think"><div>What is the slope right here?</div></div>
+  <div class="say d" data-mood="point"><div>Which way do you walk? East and north give different answers.</div></div>
+ </div>
+ <div class="think"><div class="tag">Think first</div>
+  <p style="font-size:15px">Our hill <m>h = 1000 − 100x^2 − 200y^2</m> has <m>h(1, 1) = 700</m>.</p>
+  <div class="q"><b>1</b><div>East: <m>h(1.01, 1) = 697.99</m>. Height change per km? <button class="reveal" data-a="#\frac{697.99 − 700}{0.01} = −201#. Down about 200 m per km.">Answer</button></div></div>
+  <div class="q"><b>2</b><div>North: <m>h(1, 1.01) = 695.98</m>. Per km? <button class="reveal" data-a="#\frac{695.98 − 700}{0.01} = −402#. Twice as steep.">Answer</button></div></div>
+ </div>
+</section>
+
+<!-- 11 definition and why -->
+<section class="pg" data-t="02 The definition and why" data-ep="2">
+ <div class="box"><h4>Definition: partial derivative</h4><div>
+  The <b>partial derivative</b> of <m>f</m> with respect to <m>x</m> at <m>(a, b)</m> is
+  <span class="m eq">f_x(a, b) = \lim_{h->0} \frac{f(a + h, b) − f(a, b)}{h}</span>
+  if the limit exists. Only the first input moves. For <m>f_y</m>, only the second moves. Another way to write <m>f_x</m> is <m>\frac{∂f}{∂x}</m>. The curly <m>∂</m> says “other letters are there, but frozen”.
+ </div></div>
+ <div class="board"><h4>Delta's recipe</h4>
+  <span class="m eq">f_x: \t{ treat } y \t{ as a plain number}</span>
+  <small><b>Why it works:</b> with <m>y</m> fixed, <m>f</m> depends on one letter only. So every Calculus 12 rule still works.</small></div>
+ <svg class="fig" viewBox="0 0 360 180" id="cut"></svg>
+ <div class="cap">Cut the hill along <m>y = 1</m>. The edge is <m>800 − 100x^2</m>. Its slope at <m>x = 1</m> is <m>−200</m>.</div>
+ <div class="see"><b>See</b><div style="font-size:14.5px">
+  <div class="row"><m>h_x = −200x</m><small>the <m>y^2</m> term is a frozen number: slope 0</small></div>
+  <div class="row"><m>h_y = −400y</m><small>now <m>x</m> is frozen</small></div>
+  <div class="row"><m>h_x(1, 1) = −200</m>, <m>h_y(1, 1) = −400</m><small>the tiny steps agreed</small></div>
+ </div></div>
+</section>
+
+<!-- 12 examples -->
+<section class="pg" data-t="02 Examples 5–8" data-ep="2">
+ <div class="ex"><h4><span>Example 5</span><m>f = x^3 + 4xy + y^2</m>. Find <m>f_x, f_y</m> at <m>(1, 2)</m> <em class="on">on-ramp</em></h4><div class="sol">
+  <b>Solution</b><m>f_x = 3x^2 + 4y</m>.
+  <span class="why"><m>y</m> is frozen, so <m>4xy</m> gives <m>4y</m> and <m>y^2</m> gives 0.</span>
+  <m>f_y = 4x + 2y</m>.
+  <span class="why"><m>x</m> is frozen, so <m>x^3</m> gives 0.</span>
+  <div class="ans"><m>f_x = 11</m>, <m>f_y = 8</m></div></div></div>
+ <div class="ex"><h4><span>Example 6</span><m>f = 5x^2 y^3</m> <em>standard</em></h4><div class="sol">
+  <b>Solution</b><m>f_x = 5y^3 · 2x = 10xy^3</m>.
+  <span class="why"><m>5y^3</m> is one big constant in front of <m>x^2</m>.</span>
+  <m>f_y = 5x^2 · 3y^2 = 15x^2 y^2</m>.
+  <span class="why">Now <m>5x^2</m> is the constant in front.</span>
+  <div class="ans"><m>10xy^3</m>, <m>15x^2 y^2</m></div></div></div>
+ <div class="ex"><h4><span>Example 7</span><m>f = (x^2 + y)^3</m> <em class="tr">inside!</em></h4><div class="sol">
+  <b>Solution</b>Inside <m>u = x^2 + y</m>, outside <m>u^3</m>.
+  <div class="al"><span><m>f_x</m></span><span><m>= 3u^2 · 2x = 6x(x^2 + y)^2</m></span><span><m>f_y</m></span><span><m>= 3u^2 · 1 = 3(x^2 + y)^2</m></span></div>
+  <span class="why">The chain rule, with the inside slope taken for one letter at a time.</span>
+  <div class="ans">at <m>(1, 1)</m>: 24 and 12</div></div></div>
+ <div class="ex"><h4><span>Example 8</span>All four second partials of <m>f = x^3 y^2</m> <em>standard</em></h4><div class="sol">
+  <b>Solution</b>First <m>f_x = 3x^2 y^2</m> and <m>f_y = 2x^3 y</m>.
+  <span class="why">A <b>second partial</b> means differentiate twice. <m>f_{xy}</m>: first <m>x</m>, then <m>y</m>.</span>
+  <div class="al"><span><m>f_{xx}</m></span><span><m>= 6xy^2</m></span><span><m>f_{yy}</m></span><span><m>= 2x^3</m></span><span><m>f_{xy}</m></span><span><m>= 6x^2 y</m></span><span><m>f_{yx}</m></span><span><m>= 6x^2 y</m></span></div>
+  <div class="ans">the two mixed ones are equal</div></div></div>
+</section>
+
+<!-- 13 clairaut, tangent plane -->
+<section class="pg" data-t="02 Mixed partials, tangent plane" data-ep="2">
+ <div class="thm"><h4>Theorem (Clairaut)</h4><div>
+  If <m>f_{xy}</m> and <m>f_{yx}</m> are both <b>continuous</b> (no jumps) near a point, then there
+  <span class="m eq">f_{xy} = f_{yx}</span>
+ </div></div>
+ <div class="see"><b>See why, with numbers</b><div style="font-size:14.5px">Take a tiny square with side <m>s</m>. The number <m>f(a+s, b+s) − f(a+s, b) − f(a, b+s) + f(a, b)</m> can be grouped “x first” or “y first”. It is the same number. Divided by <m>s^2</m>, for a very small <m>s</m>, it gives <m>f_{xy}</m> one way and <m>f_{yx}</m> the other. For <m>f = xy</m>: exactly <m>s^2</m>, so both are 1.</div></div>
+ <div class="box"><h4>Tangent plane</h4><div>
+  If <m>f_x</m> and <m>f_y</m> are continuous near <m>(a, b)</m>, then close to that point
+  <span class="m eq">f(x, y) ≈ f(a, b) + f_x · (x − a) + f_y · (y − b)</span>
+  <span style="font-size:14px;color:var(--dim)">with <m>f_x, f_y</m> taken at <m>(a, b)</m>. Zoom in on a smooth hill and it looks like a flat board.</span></div></div>
+ <svg class="fig" viewBox="0 0 360 170" id="plane"></svg>
+ <div class="ex"><h4><span>Example</span>Estimate <m>\sqrt{3.02^2 + 3.97^2}</m></h4><div class="sol">
+  <b>Solution</b><m>f = \sqrt{x^2 + y^2}</m> at <m>(3, 4)</m>: <m>f = 5</m>, <m>f_x = \frac{3}{5}</m>, <m>f_y = \frac{4}{5}</m>.
+  <span class="m eq">5 + 0.6 · 0.02 + 0.8 · (−0.03) = 4.988</span>
+  <span class="why">The calculator says 4.98812. Very close.</span></div></div>
+</section>
+
+<!-- 14 practice -->
+<section class="pg" data-t="02 Practice" data-ep="2">
+ <div class="prob"><div class="goalmini">You can freeze one letter.</div>
+  <h4>Problem 3 &nbsp;Warm up <span class="stars" data-ep="2"></span></h4>
+  <div class="parts">
+   <div class="part">(1) <m>f = x^2 + 5y</m>. Find <m>f_x</m>. <button class="reveal" data-a="#2x#. The term #5y# is frozen.">Answer</button></div>
+   <div class="part">(2) <m>f = 3xy^2</m>. Find <m>f_y</m>. <button class="reveal" data-a="#6xy#">Answer</button></div>
+   <div class="part">(3) <m>f = 7xy</m>. Find <m>f_x</m>. <button class="reveal" data-a="#7y#. A frozen factor stays.">Answer</button></div>
+   <div class="part">(4) <m>f = x^2 y^3</m>. Find <m>(f_x, f_y)</m> at <m>(2, 1)</m>. <button class="reveal" data-a="#(2xy^3, 3x^2 y^2) = (4, 12)#">Answer</button></div>
+   <div class="part">(5) <m>f = y^4</m>. Find <m>f_x</m>. <button class="reveal" data-a="#0#. Nothing here changes with #x#.">Answer</button></div>
+  </div></div>
+ <div class="prob"><h4>Problem 4 &nbsp;Step it up</h4>
+  <div class="parts">
+   <div class="part">(1) <m>f = ln (x^2 + y)</m>. Find <m>f_x</m>. <button class="reveal" data-a="#\frac{2x}{x^2 + y}#">Answer</button></div>
+   <div class="part">(2) <m>f = e^{xy}</m>. Find <m>f_x</m>. <button class="reveal" data-a="#y e^{xy}#: the inside #xy# has slope #y#.">Answer</button></div>
+   <div class="part">(3) <m>f = \frac{x}{y}</m>. Find <m>f_y</m>. <button class="reveal" data-a="#f = x y^{−1}#, so #f_y = −\frac{x}{y^2}#.">Answer</button></div>
+   <div class="part">(4) <m>f = xy^2 + x^3</m>. Find <m>f_{xy}</m>. <button class="reveal" data-a="#f_x = y^2 + 3x^2#, then #f_{xy} = 2y#.">Answer</button></div>
+   <div class="part">(5) Tangent plane of <m>x^2 + y^2</m> at <m>(1, 2)</m>. <button class="reveal" data-a="#z = 5 + 2(x − 1) + 4(y − 2)#, so #z = 2x + 4y − 5#.">Answer</button></div>
+  </div></div>
+</section>
+
+<!-- 15 together, mistake, further -->
+<section class="pg" data-t="02 Together and mistakes" data-ep="2">
+ <div class="together"><div class="tag">Together</div>
+  <p><m>f = x^2 y + y^3</m> at <m>(2, 1)</m>.</p>
+  <p style="margin-top:8px"><b>1</b> Freeze <m>y</m>: <m>f_x =</m> <span class="blank" data-k="2xy"></span></p>
+  <p><b>2</b> Freeze <m>x</m>: <m>f_y =</m> <span class="blank" data-k="x² + 3y²"></span></p>
+  <p><b>3</b> At <m>(2, 1)</m>: <m>f_x =</m> <span class="blank" data-k="4"></span> <m>f_y =</m> <span class="blank" data-k="7"></span></p>
+  <div class="picks"><button>7</button><button>x² + 3y²</button><button>2xy + 3y²</button><button>4</button><button>2xy</button></div>
+  <p class="done">East slope 4, north slope 7.</p></div>
+ <div class="cm"><span class="nar">Jun's notebook</span>
+  <div class="say j" data-mood="happy"><div><m>f = x^2 + y^2</m>, so <m>f_x = 2x + 2y</m>. Done!</div></div>
+  <div class="say d shout" data-mood="sad"><div><span class="sfx">Freeze!</span> You moved <m>y</m> too.</div></div></div>
+ <div class="warn"><h4>Common mistake: the frozen letter moves</h4>
+  <p class="no"><m>\frac{∂}{∂x}(x^2 + y^2) = 2x + 2y</m></p>
+  <p class="yes"><m>\frac{∂}{∂x}(x^2 + y^2) = 2x</m></p>
+  <p style="font-size:14.5px">But careful: in <m>7xy</m> the frozen <m>y</m> is a <b>factor</b>, so it stays: <m>7y</m>. <b>Rule:</b> a frozen term alone gives 0; a frozen factor stays.</p></div>
+ <div class="further"><div class="tag">Think further</div>
+  <p>Let <m>f = \frac{xy}{x^2 + y^2}</m> and <m>f(0, 0) = 0</m>. On both axes <m>f = 0</m>. So <m>f_x = f_y = 0</m> at the middle. Is <m>f</m> smooth there?</p>
+  <svg class="fig" viewBox="0 0 360 160" id="liar"></svg>
+  <div class="part"><button class="reveal" data-a="No. On the line #y = x# we get #\frac{x^2}{2x^2} = \frac{1}{2}#, not 0. So #f# even jumps at #(0, 0)#. Two partials alone do not make a smooth hill.">Show idea</button></div></div>
+</section>
+
+<!-- 16 episode 3 -->
+<section class="pg" data-t="03 Two roads" data-day="u43" data-ep="3">
+ <div class="strip"><div class="n">03</div><div><small>Episode 3 ★ weak spot <span class="stars" data-ep="3"></span></small><h1>The chain rule, many inputs</h1></div></div>
+ <a class="les" href="../lesson.html#u43"><b>Lesson</b>Day 43: chain rule with many inputs ›</a>
+ <div class="goal"><b>Learning<br>goal</b><div>Draw the roads, multiply along each road, then add the roads.</div></div>
+ <p class="lead">A hiker moves east <b>and</b> north at the same time. Both moves change the height. This rule also trains AI, under the name back-propagation.</p>
+ <div class="cm"><span class="nar">A can of soup that grows (cartoon physics)</span>
+  <svg class="fig" viewBox="0 0 360 160" id="can"></svg>
+  <div class="say j" data-mood="wow"><div>It gets wider <b>and</b> shorter at once. Is it getting bigger?</div></div>
+  <div class="say d" data-mood="point"><div>Two changes, two effects. Find each one. Then add.</div></div></div>
+ <div class="think"><div class="tag">Think first</div>
+  <div class="q"><b>1</b><div>A rectangle is 6 by 4. The width grows 2 each second. Extra area per second from that? <button class="reveal" data-a="A strip of height 4: #4 × 2 = 8#.">Answer</button></div></div>
+  <div class="q"><b>2</b><div>The height also shrinks 1 each second. Area per second in total? <button class="reveal" data-a="#8 − 6 × 1 = 2#. One effect per changing side, then add.">Answer</button></div></div></div>
+ <svg class="fig" viewBox="0 0 360 150" id="rect"></svg>
+</section>
+
+<!-- 17 the rule -->
+<section class="pg" data-t="03 The rule and the roads" data-ep="3">
+ <div class="thm"><h4>Theorem: the chain rule</h4><div>
+  Let <m>z = f(x, y)</m>, where <m>x = x(t)</m> and <m>y = y(t)</m>. If <m>x</m> and <m>y</m> are differentiable at <m>t</m>, and <m>f</m> is <b>differentiable</b> at <m>(x(t), y(t))</m>, then
+  <span class="m eq">\frac{dz}{dt} = \frac{∂f}{∂x} \frac{dx}{dt} + \frac{∂f}{∂y} \frac{dy}{dt}</span>
+  <span style="font-size:14px;color:var(--dim)">Short form: <m>z′ = f_x x′ + f_y y′</m>. <b>Differentiable</b> means: zoomed in, it looks like its tangent plane. Continuous partials are enough for that.</span></div></div>
+ <svg class="fig" viewBox="0 0 360 200" id="roads"></svg>
+ <div class="board"><h4>Road rule</h4>
+  <span class="m eq">\t{multiply along, then add across}</span>
+  <small>Write <m>∂</m> when a function has several inputs, and <m>d</m> when it has one.</small></div>
+ <div class="side tip"><b>Also</b><span>If <m>x, y</m> depend on two letters <m>s, t</m>: <m>z_s = f_x x_s + f_y y_s</m>. Same roads, with <m>t</m> frozen. Three inputs <m>x, y, z</m>: three roads.</span></div>
+</section>
+
+<!-- 18 why -->
+<section class="pg" data-t="03 Why it is true" data-ep="3">
+ <h2 class="sec">Why: two small pushes add</h2>
+ <p style="font-size:15px">Let <m>t</m> move a little, by <m>Δt</m>. Then <m>x</m> moves <m>Δx</m> and <m>y</m> moves <m>Δy</m>. On the tangent plane:</p>
+ <div class="al" style="font-size:15px"><span>change:</span><span><m>Δz = f_x Δx + f_y Δy + error</m></span><span>divide:</span><span><m>\frac{Δz}{Δt} = f_x \frac{Δx}{Δt} + f_y \frac{Δy}{Δt} + \frac{error}{Δt}</m></span></div>
+ <p style="font-size:15px">Let <m>Δt -> 0</m>. The fractions become <m>x′</m> and <m>y′</m>. The error is tiny even compared with the step, so its part goes to 0. <b>Done.</b></p>
+ <svg class="fig" viewBox="0 0 360 190" id="push"></svg>
+ <div class="see"><b>Check with numbers</b><div style="font-size:14.5px"><m>z = x^2 y</m>, <m>x = t</m>, <m>y = t^2</m>, from <m>t = 1</m> to <m>1.01</m>:
+  <table class="tbl"><tr><th>piece</th><th>size</th></tr>
+  <tr><td><m>x</m> road: <m>f_x Δx = 2 · 0.01</m></td><td>0.02</td></tr>
+  <tr><td><m>y</m> road: <m>f_y Δy = 1 · 0.0201</m></td><td>0.0201</td></tr>
+  <tr><td>sum of the roads</td><td>0.0401</td></tr>
+  <tr><td>real change <m>1.01^4 − 1</m></td><td>0.040604</td></tr></table>
+  Per unit of <m>t</m>: about 4.01 and 4.06. With smaller steps both go to <b>4</b>.</div></div>
+ <div class="cm"><div class="say j" data-mood="think"><div>Why don't I multiply the two roads together?</div></div>
+ <div class="say d" data-mood="happy"><div>Inside <b>one</b> road, rates multiply, like gears. Two roads are two separate gains, like two jobs' pay: you add them.</div></div></div>
+</section>
+
+<!-- 19 examples 9-11 -->
+<section class="pg" data-t="03 Examples 9–11" data-ep="3">
+ <div class="ex"><h4><span>Example 9</span><m>f_x = 3</m>, <m>f_y = 5</m>, <m>x′ = 2</m>, <m>y′ = −1</m>. Find <m>z′</m> <em class="on">on-ramp</em></h4><div class="sol">
+  <b>Solution</b><m>z′ = 3 · 2 + 5 · (−1) = 1</m>.
+  <span class="why">Road x gives 6. Road y gives −5. Add them.</span>
+  <div class="ans"><m>1</m></div></div></div>
+ <div class="ex"><h4><span>Example 10</span><m>z = x^2 y</m>, <m>x = t</m>, <m>y = t^2</m> <em>standard</em></h4><div class="sol">
+  <b>Solution</b><m>f_x = 2xy</m>, <m>f_y = x^2</m>, <m>x′ = 1</m>, <m>y′ = 2t</m>.
+  <div class="al"><span><m>z′</m></span><span><m>= 2xy · 1 + x^2 · 2t</m></span><span></span><span><m>= 2t^3 + 2t^3 = 4t^3</m></span></div>
+  <span class="why">Check the other way: <m>z = t^2 · t^2 = t^4</m>, slope <m>4t^3</m>. Same!</span>
+  <div class="ans"><m>4t^3</m></div></div></div>
+ <div class="ex"><h4><span>Example 11</span>The can: <m>V = π r^2 h</m>, <m>r = 2</m>, <m>h = 5</m>, <m>r′ = 1</m>, <m>h′ = −1</m> (cm, s) <em>standard</em></h4><div class="sol">
+  <b>Solution</b><m>V_r = 2π r h = 20π</m> and <m>V_h = π r^2 = 4π</m>.
+  <span class="why">Find the two partials first, then put in the numbers.</span>
+  <span class="m eq">V′ = 20π · 1 + 4π · (−1) = 16π</span>
+  <span class="why">The can grows: widening wins over shrinking.</span>
+  <div class="ans"><m>16π ≈ 50.3</m> cm³ per s</div></div></div>
+ <div class="cm"><div class="say j" data-mood="proud"><div>So the soup is winning. Refill!</div></div></div>
+</section>
+
+<!-- 20 examples 12-15 -->
+<section class="pg" data-t="03 Examples 12–15" data-ep="3">
+ <div class="ex"><h4><span>Example 12</span><m>z = ln (x^2 + y)</m>, <m>x = 2t</m>, <m>y = t^3</m> at <m>t = 1</m> <em class="tr">two rules</em></h4><div class="sol">
+  <b>Solution</b>At <m>t = 1</m>: <m>x = 2</m>, <m>y = 1</m>, inside <m>x^2 + y = 5</m>.
+  <div class="al"><span><m>z_x</m></span><span><m>= \frac{2x}{x^2 + y} = \frac{4}{5}</m></span><span><m>z_y</m></span><span><m>= \frac{1}{x^2 + y} = \frac{1}{5}</m></span><span><m>x′, y′</m></span><span><m>= 2, 3t^2 = 3</m></span></div>
+  <span class="why">Each road is the old chain rule: one over the inside, times the inside slope.</span>
+  <div class="ans"><m>\frac{4}{5} · 2 + \frac{1}{5} · 3 = \frac{11}{5}</m></div></div></div>
+ <div class="ex"><h4><span>Example 13</span>A hiker on our hill: <m>x = t</m>, <m>y = 0.5t</m> (km, hours). How fast does height change at <m>t = 2</m>? <em>extra</em></h4><div class="sol">
+  <svg class="fig" viewBox="0 0 360 250" id="path"></svg>
+  <b>Solution</b>At <m>t = 2</m>: point <m>(2, 1)</m>, <m>h_x = −400</m>, <m>h_y = −400</m>.
+  <span class="m eq">h′ = (−400)(1) + (−400)(0.5) = −600</span>
+  <span class="why">Check: <m>h = 1000 − 150t^2</m>, so <m>h′ = −300t = −600</m>.</span>
+  <div class="ans">down 600 m per hour</div></div></div>
+ <div class="ex"><h4><span>Example 14</span><m>z = (x + y)^3</m>, <m>x = t^2</m>, <m>y = 4t</m> at <m>t = 1</m> <em>extra</em></h4><div class="sol">
+  <b>Solution</b><m>x + y = 5</m>, so <m>z_x = z_y = 3 · 5^2 = 75</m>; <m>x′ = 2</m>, <m>y′ = 4</m>.
+  <span class="why">Both roads have the same outside slope.</span>
+  <div class="ans"><m>75 · 2 + 75 · 4 = 450</m></div></div></div>
+ <div class="ex"><h4><span>Example 15</span>Slope of the curve <m>x^3 + y^3 = 6xy</m> at <m>(3, 3)</m> <em class="tr">detailed</em></h4><div class="sol">
+  <b>Solution</b>Put <m>F = x^3 + y^3 − 6xy</m>. On the curve <m>F</m> stays 0, and <m>x</m> has two roles, so the chain rule gives <m>F_x + F_y y′ = 0</m>.
+  <span class="m eq">y′ = −\frac{F_x}{F_y} \t{ (needs } F_y != 0)</span>
+  <span class="why"><m>F_x = 3x^2 − 6y = 9</m>, <m>F_y = 3y^2 − 6x = 9</m>.</span>
+  <div class="ans"><m>y′ = −1</m></div></div></div>
+</section>
+
+<!-- 21 practice -->
+<section class="pg" data-t="03 Practice" data-ep="3">
+ <div class="prob"><div class="goalmini">You can follow every road.</div>
+  <h4>Problem 5 &nbsp;Warm up <span class="stars" data-ep="3"></span></h4>
+  <div class="parts">
+   <div class="part">(1) <m>f_x = 3</m>, <m>f_y = 4</m>, <m>x′ = 2</m>, <m>y′ = 5</m>. Find <m>z′</m>. <button class="reveal" data-a="#3 · 2 + 4 · 5 = 26#">Answer</button></div>
+   <div class="part">(2) <m>z = x^2 + y^2</m>, <m>x = 3t</m>, <m>y = t</m>, at <m>t = 1</m>. <button class="reveal" data-a="#2x · 3 + 2y · 1 = 18 + 2 = 20#. Check: #z = 10t^2#.">Answer</button></div>
+   <div class="part">(3) <m>z = xy^2</m>, <m>x = t^2</m>, <m>y = t</m>. <button class="reveal" data-a="#y^2 · 2t + 2xy · 1 = 4t^3#. Check: #z = t^4#.">Answer</button></div>
+   <div class="part">(4) <m>A = wh</m>, <m>w = 6</m>, <m>h = 4</m>, <m>w′ = 2</m>, <m>h′ = −1</m>. <button class="reveal" data-a="#h w′ + w h′ = 8 − 6 = 2#. It is the product rule!">Answer</button></div>
+   <div class="part">(5) <m>z = e^{xy}</m>, <m>x = t</m>, <m>y = 2t</m>, at <m>t = 1</m>. <button class="reveal" data-a="#y e^{xy} · 1 + x e^{xy} · 2 = 2e^2 + 2e^2 = 4e^2#">Answer</button></div>
+  </div></div>
+ <div class="prob"><h4>Problem 6 &nbsp;Step it up</h4>
+  <div class="parts">
+   <div class="part">(1) Can: <m>r = 3</m>, <m>h = 4</m>, <m>r′ = −1</m>, <m>h′ = 2</m>. <m>V′</m>? <button class="reveal" data-a="#V_r = 24π#, #V_h = 9π#: #−24π + 18π = −6π#.">Answer</button></div>
+   <div class="part">(2) <m>z = \frac{x}{y}</m>, <m>x = t^2</m>, <m>y = t + 1</m>, at <m>t = 1</m>. <button class="reveal" data-a="#z_x = \frac{1}{2}#, #z_y = −\frac{1}{4}#, #x′ = 2#, #y′ = 1#: #1 − \frac{1}{4} = \frac{3}{4}#.">Answer</button></div>
+   <div class="part">(3) Slope of <m>x^2 + y^2 = 25</m> at <m>(3, 4)</m>. <button class="reveal" data-a="#y′ = −\frac{2x}{2y} = −\frac{3}{4}#">Answer</button></div>
+   <div class="part">(4) <m>w = xyz</m> at <m>(1, 2, 3)</m>, all three rates equal 1. <button class="reveal" data-a="Three roads: #yz + xz + xy = 6 + 3 + 2 = 11#.">Answer</button></div>
+   <div class="part">(5) <m>z = x^2 + y^2</m>, <m>x = cos t</m>, <m>y = sin t</m>. <button class="reveal" data-a="#2x(−sin t) + 2y cos t = 0#. You walk on a level circle.">Answer</button></div>
+  </div></div>
+</section>
+
+<!-- 22 together, mistakes, further -->
+<section class="pg" data-t="03 Together and mistakes" data-ep="3">
+ <div class="together"><div class="tag">Together</div>
+  <p><m>z = x^2 y</m>, <m>x = 3t</m>, <m>y = t^2</m> at <m>t = 1</m>, so <m>x = 3</m>, <m>y = 1</m>.</p>
+  <p style="margin-top:8px"><b>x road:</b> <m>z_x =</m> <span class="blank" data-k="6"></span> times <m>x′ =</m> <span class="blank" data-k="3"></span></p>
+  <p><b>y road:</b> <m>z_y =</m> <span class="blank" data-k="9"></span> times <m>y′ =</m> <span class="blank" data-k="2"></span></p>
+  <p><b>add:</b> <m>z′ =</m> <span class="blank" data-k="36"></span></p>
+  <div class="picks"><button>9</button><button>2</button><button>36</button><button>3</button><button>20</button><button>6</button></div>
+  <p class="done">36. Check: z = 9t⁴, slope 36t³ = 36.</p></div>
+ <div class="cm"><span class="nar">Quiz day</span>
+  <div class="say j" data-mood="happy"><div><m>z = x^2 y</m>, so <m>z′ = 2xy · x′</m>. One line, very fast!</div></div>
+  <div class="say d shout" data-mood="sad"><div><span class="sfx">Stop!</span> You forgot a whole road.</div></div></div>
+ <div class="warn"><h4>Mistake 1: one road only</h4>
+  <p class="no"><m>z′ = f_x x′</m></p>
+  <p class="yes"><m>z′ = f_x x′ + f_y y′</m></p>
+  <p style="font-size:14.5px">Example 10 would give <m>2t^3</m>, but <m>t^4</m> has slope <m>4t^3</m>. <b>Rule:</b> one term for every input that moves.</p></div>
+ <div class="warn"><h4>Mistake 2: rates forgotten</h4>
+  <p class="no"><m>z′ = f_x + f_y</m></p>
+  <p class="yes">multiply each partial by its own rate</p>
+  <p style="font-size:14.5px">In Example 9 that gives 8, not 1. <b>Rule:</b> along a road, multiply.</p></div>
+ <div class="warn"><h4>Mistake 3: numbers in too early</h4>
+  <p class="no">put <m>r = 2</m>, <m>h = 5</m> into <m>V</m> first, then differentiate <m>20π</m></p>
+  <p class="yes">differentiate first, put numbers in last</p>
+  <p style="font-size:14.5px">A plain number has slope 0, but the can is changing. <b>Rule:</b> differentiate, then substitute.</p></div>
+ <div class="further"><div class="tag">Think further</div>
+  <p><m>z = x^2 y</m> and <m>y = sin x</m>. Now <m>x</m> has two roads to <m>z</m>. Find <m>\frac{dz}{dx}</m>. Is it the same as <m>\frac{∂z}{∂x}</m>?</p>
+  <div class="part"><button class="reveal" data-a="#\frac{dz}{dx} = f_x + f_y cos x = 2x sin x + x^2 cos x#. The partial #f_x = 2x sin x# freezes #y#; #\frac{dz}{dx}# lets #y# move. They differ.">Show idea</button></div></div>
+</section>
+
+<!-- 23 episode 4 -->
+<section class="pg" data-t="04 Which way is up?" data-day="u44" data-ep="4">
+ <div class="strip"><div class="n">04</div><div><small>Episode 4 <span class="stars" data-ep="4"></span></small><h1>Gradient and best values</h1></div></div>
+ <a class="les" href="../lesson.html#u44"><b>Lesson</b>Day 44: gradient and best values ›</a>
+ <div class="goal"><b>Learning<br>goal</b><div>Build the gradient arrow, find the steepest slope, and sort the flat points.</div></div>
+ <p class="lead">Which way climbs fastest? Where is the very top? Engineers ask it about cost, and AI asks it about its own mistakes.</p>
+ <div class="cm"><span class="nar">Fog on Mount Delta</span>
+  <svg class="fig" viewBox="0 0 360 160" id="fog"></svg>
+  <div class="say j" data-mood="sad"><div>I can't see the top! I only know the east slope and the north slope here.</div></div>
+  <div class="say d" data-mood="proud"><div>Two numbers. Put them in a pair and you have a compass to the sky.</div></div></div>
+ <div class="think"><div class="tag">Think first</div>
+  <p style="font-size:15px">A ramp: <m>f = 3x + 4y</m>. Each step below is 1 unit long.</p>
+  <div class="q"><b>1</b><div>East, <m>(1, 0)</m>: how much do you climb? <button class="reveal" data-a="#3#">Answer</button></div></div>
+  <div class="q"><b>2</b><div>North, <m>(0, 1)</m>? <button class="reveal" data-a="#4#">Answer</button></div></div>
+  <div class="q"><b>3</b><div>The slanted step <m>(0.6, 0.8)</m>? <button class="reveal" data-a="#3 · 0.6 + 4 · 0.8 = 5#. More than east or north!">Answer</button></div></div></div>
+</section>
+
+<!-- 24 gradient and why -->
+<section class="pg" data-t="04 The gradient and why" data-ep="4">
+ <div class="box"><h4>Definitions</h4><div>
+  The <b>gradient</b> of <m>f</m> is the vector (arrow) of its partials:
+  <span class="m eq">∇f = (f_x, f_y)</span>
+  Read <m>∇f</m> as “grad f”. A <b>unit vector</b> <m>u</m> has length 1. The <b>directional derivative</b> <m>D_u f</m> is the slope when you walk along <m>u</m>.
+ </div></div>
+ <div class="thm"><h4>Theorem</h4><div>If <m>f</m> is differentiable at the point, then
+  <span class="m eq">D_u f = ∇f · u = |∇f| cos θ</span>
+  where <m>θ</m> is the angle between <m>u</m> and <m>∇f</m>.</div></div>
+ <div class="proof"><h4>Why</h4><ol>
+  <li>Walk from <m>(a, b)</m>: <m>x = a + u_1 t</m>, <m>y = b + u_2 t</m>.</li>
+  <li>Then <m>x′ = u_1</m> and <m>y′ = u_2</m>.</li>
+  <li>Chain rule: <m>z′ = f_x u_1 + f_y u_2</m>. That is the dot product <m>∇f · u</m>.</li>
+  <li>A dot product is <m>|∇f| |u| cos θ</m>, and <m>|u| = 1</m>.</li></ol><div class="qed">∎</div></div>
+ <svg class="fig" viewBox="0 0 360 200" id="compass"></svg>
+ <table class="tbl"><tr><th>walk</th><th><m>θ</m></th><th>slope</th></tr>
+  <tr><td>along <m>∇f</m></td><td>0°</td><td><b>steepest up</b> <m>|∇f|</m></td></tr>
+  <tr><td>sideways</td><td>90°</td><td>0 (level)</td></tr>
+  <tr><td>against <m>∇f</m></td><td>180°</td><td>steepest down <m>−|∇f|</m></td></tr></table>
+</section>
+
+<!-- 25 across the contours -->
+<section class="pg" data-t="04 Across the contour lines" data-ep="4">
+ <h2 class="sec">The arrow crosses the rings</h2>
+ <svg class="fig" viewBox="0 0 360 250" id="perp"></svg>
+ <div class="cap">Red arrows are <m>∇h</m> on our hill, drawn to scale. Each one crosses its ring at a right angle.</div>
+ <p style="font-size:15px"><b>Why a right angle:</b> walk along a level curve and the height does not change, so <m>D_u f = 0</m>. That means <m>|∇f| cos θ = 0</m>. If <m>∇f</m> is not zero, then <m>θ = 90°</m>.</p>
+ <div class="cm"><span class="nar">The answer to the cover question</span>
+  <div class="say d" data-mood="point"><div>In fog: find the east and north slopes, walk along <m>∇h</m>. At <m>(1, 1)</m> that is <m>(−200, −400)</m>.</div></div>
+  <div class="say j" data-mood="wow"><div>But the top is at <m>(0, 0)</m>. That arrow doesn't aim right at it!</div></div>
+  <div class="say d" data-mood="happy"><div>Right. It points the steepest way <b>here</b>. Keep checking it as you climb.</div></div></div>
+ <div class="side"><b>Recall</b><span>On a map: the gradient is longest where the rings are crowded.</span></div>
+</section>
+
+<!-- 26 examples 16-18 -->
+<section class="pg" data-t="04 Examples 16–18" data-ep="4">
+ <div class="ex"><h4><span>Example 16</span><m>f = x^2 y</m> at <m>(2, 3)</m>: gradient and steepest slope <em class="on">on-ramp</em></h4><div class="sol">
+  <b>Solution</b><m>∇f = (2xy, x^2) = (12, 4)</m>.
+  <span class="why">Partials first, then put in the point.</span>
+  <span class="m eq">|∇f| = \sqrt{12^2 + 4^2} = \sqrt{160} ≈ 12.65</span>
+  <div class="ans">up along <m>(12, 4)</m>, slope 12.65</div></div></div>
+ <div class="ex"><h4><span>Example 17</span>On our hill at <m>(1, 1)</m>, you walk north-east. What is the slope? <em>standard</em></h4><div class="sol">
+  <b>Solution</b><m>u = (0.707, 0.707)</m>, length 1.
+  <span class="why">North-east is <m>(1, 1)</m>. Divide by its length <m>\sqrt{2}</m>.</span>
+  <span class="m eq">D_u h = ∇h · u</span><span class="m eq">= (−200)(0.707) + (−400)(0.707)</span><span class="m eq">≈ −424</span>
+  <div class="ans">down about 424 m per km</div></div></div>
+ <div class="ex"><h4><span>Example 18</span><m>f = x^2 y</m> at <m>(1, 2)</m> toward <m>v = (3, 4)</m> <em class="tr">trap</em></h4><div class="sol">
+  <b>Solution</b><m>∇f = (4, 1)</m>. <m>v</m> has length 5, so <m>u = (0.6, 0.8)</m>.
+  <span class="why">The trap: <m>v</m> is not a unit vector. Using it directly gives 16, five times too big.</span>
+  <span class="m eq">D_u f = 4 · 0.6 + 1 · 0.8 = 3.2</span>
+  <div class="ans"><m>3.2</m></div></div></div>
+ <div class="cm"><div class="say j" data-mood="think"><div>So always: shrink the direction to length 1 first.</div></div></div>
+</section>
+
+<!-- 27 flat points -->
+<section class="pg" data-t="04 Flat points and the D test" data-ep="4">
+ <div class="box"><h4>Definition: critical point</h4><div>A point inside the domain where <m>f_x = 0</m> <b>and</b> <m>f_y = 0</m> (or where a partial does not exist). A smooth top or bottom inside must be one: otherwise you could still walk uphill along <m>∇f</m>.</div></div>
+ <svg class="fig" viewBox="0 0 360 170" id="shapes"></svg>
+ <div class="thm"><h4>Second derivative test</h4><div>At a critical point, with continuous second partials, let
+  <span class="m eq">D = f_{xx} f_{yy} − (f_{xy})^2</span>
+  <table class="tbl"><tr><th>case</th><th>point is</th></tr>
+  <tr><td><m>D &gt; 0</m>, <m>f_{xx} &gt; 0</m></td><td>local minimum (bowl)</td></tr>
+  <tr><td><m>D &gt; 0</m>, <m>f_{xx} &lt; 0</m></td><td>local maximum (hill)</td></tr>
+  <tr><td><m>D &lt; 0</m></td><td>saddle</td></tr></table>
+  <m>D = 0</m> decides nothing.</div></div>
+ <div class="proof"><h4>Why (the idea)</h4>
+  <p>Near the flat point, a step <m>(p, q)</m> changes <m>f</m> by about <m>\frac{1}{2}(A p^2 + 2B pq + C q^2)</m>, like a Taylor polynomial with two letters. Here <m>A = f_{xx}</m>, <m>B = f_{xy}</m>, <m>C = f_{yy}</m>. If <m>A != 0</m>, complete the square:</p>
+  <span class="m eq">\frac{(Ap + Bq)^2 + (AC − B^2) q^2}{2A}</span>
+  <p>If <m>D = AC − B^2 &gt; 0</m> the upper part is positive for every step, so the sign of <m>A</m> decides: up (bowl) or down (hill). If <m>D &lt; 0</m> some steps go up and some go down: saddle.</p></div>
+</section>
+
+<!-- 28 best values -->
+<section class="pg" data-t="04 Best values: examples 19–21" data-ep="4">
+ <div class="ex"><h4><span>Example 19</span>Lowest point of <m>f = x^2 + y^2 − 4x + 6y</m> <em class="on">on-ramp</em></h4><div class="sol">
+  <b>Solution</b><m>f_x = 2x − 4 = 0</m> and <m>f_y = 2y + 6 = 0</m> give <m>(2, −3)</m>.
+  <span class="why"><m>D = 2 · 2 − 0 = 4 &gt; 0</m> and <m>f_{xx} = 2 &gt; 0</m>: a bowl.</span>
+  <div class="ans">minimum <m>f = −13</m></div></div></div>
+ <div class="ex"><h4><span>Example 20</span>Sort the flat points of <m>f = x^3 − 3x + y^2</m> <em>standard</em></h4><div class="sol">
+  <b>Solution</b><m>3x^2 − 3 = 0</m> and <m>2y = 0</m>: points <m>(1, 0)</m>, <m>(−1, 0)</m>.
+  <span class="why"><m>D = (6x)(2) − 0 = 12x</m>.</span>
+  <div class="al"><span><m>(1, 0):</m></span><span><m>D = 12</m>, <m>f_{xx} = 6</m>: minimum</span><span><m>(−1, 0):</m></span><span><m>D = −12</m>: saddle</span></div>
+  <svg class="fig" viewBox="0 0 360 190" id="two"></svg>
+  <div class="ans">one bowl, one pass</div></div></div>
+ <div class="box"><h4>Best values with a rule (Lagrange)</h4><div>To optimize <m>f</m> while staying on <m>g = c</m> (smooth <m>f, g</m>, with <m>∇g != 0</m>), solve
+  <span class="m eq">∇f = λ ∇g \t{ and } g = c</span>
+  <m>λ</m> (lambda) is just an unknown number. <b>Why:</b> at the best spot, a step along the path gives no gain, so <m>∇f</m> is at right angles to the path, just like <m>∇g</m>.</div></div>
+ <div class="ex"><h4><span>Example 21</span>Largest <m>xy</m> with <m>x + y = 10</m> <em>standard</em></h4><div class="sol">
+  <b>Solution</b><m>(y, x) = λ (1, 1)</m>, so <m>x = y</m>. With <m>x + y = 10</m>: <m>x = y = 5</m>.
+  <span class="why">Check: <m>4 · 6 = 24</m> and <m>6 · 4 = 24</m> are smaller.</span>
+  <div class="ans"><m>25</m></div></div></div>
+ <div class="side tip"><b>Edges</b><span>On a closed region with an edge, also compare the values on the edge and at corners. The D test never sees the edge.</span></div>
+</section>
+
+<!-- 29 practice -->
+<section class="pg" data-t="04 Practice" data-ep="4">
+ <div class="prob"><div class="goalmini">You can use the arrow.</div>
+  <h4>Problem 7 &nbsp;Warm up <span class="stars" data-ep="4"></span></h4>
+  <div class="parts">
+   <div class="part">(1) <m>f = xy + x</m>. Find <m>∇f</m> at <m>(1, 2)</m>. <button class="reveal" data-a="#(y + 1, x) = (3, 1)#">Answer</button></div>
+   <div class="part">(2) Steepest slope of <m>6x + 8y</m>? <button class="reveal" data-a="#\sqrt{36 + 64} = 10#">Answer</button></div>
+   <div class="part">(3) Where is <m>x^2 + y^2 − 2x − 8y</m> flat? <button class="reveal" data-a="#2x − 2 = 0#, #2y − 8 = 0#: #(1, 4)#.">Answer</button></div>
+   <div class="part">(4) <m>∇f = (2, −5)</m>. Which way falls fastest? <button class="reveal" data-a="The opposite arrow, #(−2, 5)#.">Answer</button></div>
+   <div class="part">(5) <m>∇f = (3, 4)</m>. Slope walking east? <button class="reveal" data-a="#(3, 4) · (1, 0) = 3#">Answer</button></div>
+  </div></div>
+ <div class="prob"><h4>Problem 8 &nbsp;Step it up</h4>
+  <div class="parts">
+   <div class="part">(1) <m>|∇f|</m> for <m>x^2 + y^2</m> at <m>(3, 4)</m>. <button class="reveal" data-a="#∇f = (6, 8)#, length 10.">Answer</button></div>
+   <div class="part">(2) Sort the flat point of <m>f = xy</m>. <button class="reveal" data-a="At #(0, 0)#: #D = 0 · 0 − 1 = −1 &lt; 0#, a saddle.">Answer</button></div>
+   <div class="part">(3) Sort the flat point of <m>4 − x^2 − y^2</m>. <button class="reveal" data-a="#(0, 0)#: #D = 4 > 0#, #f_{xx} = −2#: a maximum, value 4.">Answer</button></div>
+   <div class="part">(4) Slope of <m>x^2 + y^2</m> at <m>(1, 1)</m> toward <m>(1, −1)</m>. <button class="reveal" data-a="#(2, 2) · (1, −1) = 0#. You walk along the level circle.">Answer</button></div>
+   <div class="part">(5) Largest <m>x + y</m> on <m>x^2 + y^2 = 2</m>. <button class="reveal" data-a="#(1, 1) = λ(2x, 2y)# gives #x = y = 1#. Value 2.">Answer</button></div>
+  </div></div>
+</section>
+
+<!-- 30 together, mistakes, further -->
+<section class="pg" data-t="04 Together and mistakes" data-ep="4">
+ <div class="together"><div class="tag">Together</div>
+  <p><m>f = x^2 + 3y</m> at <m>(2, 1)</m>.</p>
+  <p style="margin-top:8px"><b>1</b> <m>f_x =</m> <span class="blank" data-k="4"></span> <m>f_y =</m> <span class="blank" data-k="3"></span></p>
+  <p><b>2</b> Steepest slope: <span class="blank" data-k="5"></span></p>
+  <p><b>3</b> Unit arrow uphill: <span class="blank" data-k="(0.8, 0.6)"></span></p>
+  <div class="picks"><button>3</button><button>(0.8, 0.6)</button><button>7</button><button>5</button><button>4</button><button>(4, 3)</button></div>
+  <p class="done">A 3-4-5 triangle on a mountain.</p></div>
+ <div class="cm"><span class="nar">At the summit cabin</span>
+  <div class="say j" data-mood="proud"><div><m>∇f</m> at <m>(3, 4)</m> is <m>6 + 8 = 14</m>. The slope is 14!</div></div>
+  <div class="say d shout" data-mood="facepalm"><div><span class="sfx">Mrrrp!</span> An arrow is not a sum.</div></div></div>
+ <div class="warn"><h4>Common mistake: gradient as one number</h4>
+  <p class="no"><m>∇f = 6 + 8 = 14</m></p>
+  <p class="yes"><m>∇f = (6, 8)</m>, length 10</p>
+  <p style="font-size:14.5px"><m>\sqrt{6^2 + 8^2} = 10</m>. <b>Rule:</b> keep the pair; the slope is its length.</p></div>
+ <div class="warn"><h4>Also: flat in one direction only</h4>
+  <p class="no"><m>f_x = 0</m>, so it is a top</p>
+  <p class="yes">need <m>f_x = 0</m> and <m>f_y = 0</m>, then test D</p></div>
+ <div class="further"><div class="tag">Think further</div>
+  <p><m>f = x^4 + y^4</m> and <m>g = x^4 − y^4</m> both have <m>D = 0</m> at <m>(0, 0)</m>. What are the two points really?</p>
+  <div class="part"><button class="reveal" data-a="#x^4 + y^4# is above 0 everywhere else: a minimum. #x^4 − y^4# goes up east and down north: a saddle. So #D = 0# really decides nothing.">Show idea</button></div></div>
+</section>
+
+<!-- 31 explore -->
+<section class="pg explore" data-t="Explore: how AI walks downhill">
+ <div class="strip"><div class="n">✦</div><div><small>Explore &amp; connect</small><h1>How AI walks downhill</h1></div></div>
+ <p style="font-size:15px">A computer program that learns has settings. Call two of them <m>w</m> and <m>b</m>. Its <b>error</b> <m>E(w, b)</m> is a surface. Learning means finding the lowest point. It cannot see the whole surface, just like you in fog.</p>
+ <div class="board"><h4>Gradient descent</h4>
+  <span class="m eq">\t{new point} = \t{old point} − k ∇E</span>
+  <small>Step <b>against</b> the gradient. <m>k</m> is a small number you choose: how bold the step is.</small></div>
+ <p style="font-size:15px">Toy error: <m>E = (w − 3)^2 + (b − 1)^2</m>, so <m>∇E = (2(w − 3), 2(b − 1))</m>. Start at <m>(7, 5)</m> with <m>k = 0.25</m>.</p>
+ <svg class="fig" viewBox="0 0 360 260" id="descent"></svg>
+ <table class="tbl"><tr><th>step</th><th>point</th><th><m>∇E</m></th><th>error</th></tr>
+  <tr><td>0</td><td>(7, 5)</td><td>(8, 8)</td><td>32</td></tr>
+  <tr><td>1</td><td>(5, 3)</td><td>(4, 4)</td><td>8</td></tr>
+  <tr><td>2</td><td>(4, 2)</td><td>(2, 2)</td><td>2</td></tr>
+  <tr><td>3</td><td>(3.5, 1.5)</td><td>(1, 1)</td><td>0.5</td></tr></table>
+ <div class="cm"><div class="say j" data-mood="think"><div>What if I take giant steps, <m>k = 1</m>?</div></div>
+ <div class="say d" data-mood="laugh"><div><m>(7, 5) − (8, 8) = (−1, −3)</m>. Error 32 again. You jump across the valley forever!</div></div></div>
+ <div class="side"><b>Same idea</b><span>Heat flows against the temperature gradient: from hot to cold, the steepest way.</span></div>
+</section>
+
+<!-- 32 tech tool -->
+<section class="pg tool" data-t="Tech tool: the arrow on a map">
+ <div class="strip"><div class="n">⚙</div><div><small>Tech tool</small><h1>The arrow on a map</h1></div></div>
+ <p style="font-size:15px">Move the hiker on Mount Delta. <b style="color:var(--coral)">Red</b> = gradient. <b style="color:var(--blue)">Blue</b> = the way you walk.</p>
+ <svg class="fig" viewBox="0 0 360 260" id="tool"></svg>
+ <label>east <m>x</m> = <span id="u9xv">3</span> km</label><input type="range" id="u9x" min="0.2" max="6.8" step="0.1" value="3">
+ <label>north <m>y</m> = <span id="u9yv">1.5</span> km</label><input type="range" id="u9y" min="0.2" max="4.8" step="0.1" value="1.5">
+ <label>walking angle from east = <span id="u9av">0</span>°</label><input type="range" id="u9a" min="0" max="355" step="5" value="0">
+ <div class="read">
+  <div>height<b id="u9h">0</b></div>
+  <div>gradient <m>(h_x, h_y)</m><b id="u9g">0</b></div>
+  <div>steepest slope <m>|∇h|</m><b id="u9s">0</b></div>
+  <div>your slope <m>∇h · u</m><b id="u9d">0</b></div>
+ </div>
+ <p style="font-size:13.5px;color:var(--dim)">Slopes are in metres of height per km.</p>
+ <div class="cm"><div class="say d" data-mood="point"><div>Try this: turn the angle until “your slope” is 0. Now you walk along a ring, at a right angle to red.</div></div>
+ <div class="say j" data-mood="wow"><div>And at the two tops the red arrow shrinks to almost nothing!</div></div></div>
+</section>
+
+<!-- 33 review summary -->
+<section class="pg review" data-t="Review: summary" data-day="u45">
+ <div class="strip"><div class="n">✔</div><div><small>Chapter 9 · Many variables</small><h1>Review</h1></div></div>
+ <a class="les" href="../lesson.html#u45"><b>Lesson</b>Day 45: weekly test ›</a>
+ <div class="board"><h4>Delta's summary</h4>
+  <small>❶ Level curve</small><span class="m eq">f(x, y) = c</span>
+  <small>❷ Partial: one letter moves, the others are frozen.</small>
+  <span class="m eq">f_x = \lim_{h->0} \frac{f(x + h, y) − f(x, y)}{h}</span>
+  <small>❸ Chain: multiply along, add across.</small><span class="m eq">z′ = f_x x′ + f_y y′</span>
+  <small>❹ Gradient and direction (unit <m>u</m>).</small><span class="m eq">∇f = (f_x, f_y), D_u f = ∇f · u</span>
+  <small>❺ Flat: <m>∇f = (0, 0)</m>. Sort with</small><span class="m eq">D = f_{xx} f_{yy} − (f_{xy})^2</span>
+ </div>
+ <div class="sum"><h4>Day by day: the trap to dodge</h4>
+  <p style="font-size:14.5px"><b>41</b> <span class="hl">radius is <m>\sqrt{c}</m></span> for <m>x^2 + y^2 = c</m>.</p>
+  <p style="font-size:14.5px"><b>42</b> <span class="hl">frozen term → 0, frozen factor stays</span>.</p>
+  <p style="font-size:14.5px"><b>43</b> <span class="hl">every road, with its rate</span>.</p>
+  <p style="font-size:14.5px"><b>44</b> <span class="hl">unit vector first</span>; both partials zero before D.</p></div>
+ <svg class="fig" viewBox="0 0 360 120" id="sumMap"></svg>
+ <div class="cm"><div class="say d" data-mood="point"><div>Next: 10 Basic, 10 Standard, then the <b>Boss</b>. Write on paper first, then tap.</div></div></div>
+</section>
+
+<!-- 34 basic -->
+<section class="pg review" data-t="Review: Basic 01–10">
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>01 &nbsp;<m>f = x^2 + 3y</m>. Find <m>f(2, 5)</m>.</h4>
+  <div class="mc">
+   <button data-w="Inputs swapped: #25 + 6 = 31#. In #(2, 5)# the first number is #x#: #2^2 + 3 · 5 = 4 + 15 = 19#. Rule: first number is x.">31</button>
+   <button data-r="#2^2 + 3 · 5 = 4 + 15 = 19#.">19</button>
+   <button data-w="Added before multiplying: #(4 + 3) · 5 = 35#. Times comes before plus: #4 + 15 = 19#. Rule: powers, then times, then plus.">35</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>02 &nbsp;Describe the level curve <m>x^2 + y^2 = 36</m>.</h4>
+  <div class="part"><button class="reveal" data-a="A circle, centre #(0, 0)#, radius #\sqrt{36} = 6#. Check #(6, 0)#: 36.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>03 &nbsp;On a contour map the lines are very crowded. The ground is…</h4>
+  <div class="mc">
+   <button data-w="Flat ground has lines far apart. Crowded lines mean 100 m of height in a tiny distance, for example 100 m in 0.1 km is 1000 m per km. Rule: close lines mean steep.">flat</button>
+   <button data-r="Each line is a fixed height step, so many lines in a short walk means a big climb.">steep</button>
+   <button data-w="Height is read from the labels, not the spacing. A low valley wall can also be crowded, like 100 m in 0.1 km. Rule: spacing shows steepness, not height.">very high</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>04 &nbsp;Find the domain of <m>\sqrt{x + y − 1}</m>.</h4>
+  <div class="part"><button class="reveal" data-a="#x + y − 1 >= 0#, so #x + y >= 1#: on and above the line #y = 1 − x#.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>05 &nbsp;<m>f = x^3 y + y^2</m>. Find <m>f_x</m>.</h4>
+  <div class="mc">
+   <button data-w="The #y^2# term was differentiated too: #3x^2 y + 2y#. With #y# frozen, #y^2# is a number. At #x = 0#, #f = y^2# never changes with #x#. Rule: a frozen term gives 0.">3x²y + 2y</button>
+   <button data-w="Lost the frozen factor: #3x^2#. With #y = 5# the term is #5x^3#, slope #15x^2#, not #3x^2#. Rule: a frozen factor stays.">3x²</button>
+   <button data-r="#y# is frozen: #x^3 y# gives #3x^2 y#, and #y^2# gives 0.">3x²y</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>06 &nbsp;<m>f = x^2 y^3</m>. Find <m>f_y</m> at <m>(2, 1)</m>.</h4>
+  <div class="part"><button class="reveal" data-a="#f_y = 3x^2 y^2#. At #(2, 1)#: #3 · 4 · 1 = 12#.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>07 &nbsp;<m>f_x = 2</m>, <m>f_y = 7</m>, <m>x′ = 3</m>, <m>y′ = 1</m>. Find <m>z′</m>.</h4>
+  <div class="mc">
+   <button data-r="#2 · 3 + 7 · 1 = 13#.">13</button>
+   <button data-w="Rates forgotten: #2 + 7 = 9#. Here #x# moves 3 per second, so road x gives #2 · 3 = 6#, total 13. Rule: multiply each partial by its rate.">9</button>
+   <button data-w="Multiplied the roads: #6 · 7 = 42#. Two separate gains add, like 6 dollars and 7 dollars make 13. Rule: multiply along a road, add the roads.">42</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>08 &nbsp;Find <m>∇f</m> for <m>f = x^2 + 5y</m> at <m>(3, 1)</m>.</h4>
+  <div class="part"><button class="reveal" data-a="#∇f = (2x, 5) = (6, 5)#.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>09 &nbsp;<m>∇f = (5, 12)</m>. Steepest slope?</h4>
+  <div class="mc">
+   <button data-w="Added the parts: #5 + 12 = 17#. The length of an arrow uses a right triangle: #\sqrt{25 + 144} = 13#. Rule: slope = length of the gradient.">17</button>
+   <button data-r="#\sqrt{5^2 + 12^2} = \sqrt{169} = 13#.">13</button>
+   <button data-w="Took only the bigger part: 12 is the north slope. A slanted walk does better: #\sqrt{25 + 144} = 13#. Rule: the steepest slope is the gradient length.">12</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>10 &nbsp;Where is <m>f = x^2 + y^2 − 6x</m> flat?</h4>
+  <div class="part"><button class="reveal" data-a="#f_x = 2x − 6 = 0# and #f_y = 2y = 0#: the point #(3, 0)#.">Show solution</button></div></div>
+</section>
+
+<!-- 35 standard -->
+<section class="pg review" data-t="Review: Standard 11–20">
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>11 &nbsp;Level curve <m>c = 4</m> of <m>f = y − x^2</m>.</h4>
+  <div class="part"><button class="reveal" data-a="#y − x^2 = 4#, so #y = x^2 + 4#: a parabola with lowest point #(0, 4)#.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>12 &nbsp;Find <m>f_x</m> for <m>f = ln (x^2 + y^2)</m>.</h4>
+  <div class="mc">
+   <button data-w="Inside slope forgotten. At #(1, 0)#, #f = ln x^2# has slope 2, but #\frac{1}{x^2 + y^2}# gives 1. Rule: one over the inside, times the inside slope.">1/(x² + y²)</button>
+   <button data-r="#\frac{1}{x^2 + y^2} · 2x#: the inside slope with #y# frozen is #2x#.">2x/(x² + y²)</button>
+   <button data-w="Both letters moved: #\frac{2x + 2y}{x^2 + y^2}#. At #(1, 1)# it gives 2, but with #y = 1# fixed the slope is #\frac{2}{2} = 1#. Rule: freeze y.">(2x + 2y)/(x² + y²)</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>13 &nbsp;Show <m>f_{xy} = f_{yx}</m> for <m>f = x^2 y^3 + x</m>.</h4>
+  <div class="part"><button class="reveal" data-a="#f_x = 2xy^3 + 1#, so #f_{xy} = 6xy^2#. #f_y = 3x^2 y^2#, so #f_{yx} = 6xy^2#. Equal.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>14 &nbsp;Use a tangent plane at <m>(2, 1)</m> to estimate <m>f = x^2 y</m> at <m>(2.1, 0.9)</m>.</h4>
+  <div class="mc">
+   <button data-w="Wrong sign for the y step: #0.9 − 1 = −0.1#. Then #4 + 0.4 − 0.4 = 4.0#, not 4.8. Rule: each step is new minus old.">4.8</button>
+   <button data-r="#4 + 4(0.1) + 4(−0.1) = 4.0#. The true value is #4.41 · 0.9 = 3.969#.">4.0</button>
+   <button data-w="Only the x step: #4 + 4 · 0.1 = 4.4#. The y step also counts: #4 · (−0.1) = −0.4#, giving 4.0. Rule: add one correction per input.">4.4</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>15 &nbsp;<m>z = x^2 + xy</m>, <m>x = t^2</m>, <m>y = 2t</m>. Find <m>z′</m> at <m>t = 1</m>.</h4>
+  <div class="part"><button class="reveal" data-a="#x = 1#, #y = 2#. #z_x = 2x + y = 4#, #z_y = x = 1#, #x′ = 2#, #y′ = 2#: #8 + 2 = 10#. Check: #z = t^4 + 2t^3#, slope #4 + 6 = 10#.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>16 &nbsp;A cone <m>V = \frac{1}{3}π r^2 h</m>, <m>r = 3</m>, <m>h = 4</m>, <m>r′ = 1</m>, <m>h′ = −2</m>. <m>V′</m>?</h4>
+  <div class="mc">
+   <button data-w="Only the radius road: #\frac{2}{3}π · 3 · 4 = 8π#. The height shrinks too: #\frac{1}{3}π · 9 · (−2) = −6π#. Total #2π#. Rule: every changing input gets a road.">8π</button>
+   <button data-w="Added a shrinking road as growth: #8π + 6π = 14π#. Since #h′ = −2#, that road is #3π · (−2) = −6π#. Rule: keep the sign of the rate.">14π</button>
+   <button data-r="#V_r = \frac{2}{3}π r h = 8π#, #V_h = \frac{1}{3}π r^2 = 3π#: #8π · 1 + 3π · (−2) = 2π#.">2π</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>17 &nbsp;Slope of <m>f = xy</m> at <m>(2, 3)</m> toward <m>(4, 3)</m> (the direction vector).</h4>
+  <div class="part"><button class="reveal" data-a="#∇f = (3, 2)#. #u = (0.8, 0.6)#. #D_u f = 2.4 + 1.2 = 3.6#.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>18 &nbsp;Temperature <m>T = 30 − x^2 − 2y^2</m>. A bug at <m>(2, 1)</m> wants to cool fastest. Which way?</h4>
+  <div class="mc">
+   <button data-w="That is #∇T = (−4, −4)#, the way it warms fastest: #T# rises along it. To cool, go opposite: #(4, 4)#. Rule: steepest descent is −∇T.">(−4, −4)</button>
+   <button data-r="#∇T = (−2x, −4y) = (−4, −4)#, so cool fastest along #−∇T = (4, 4)#.">(4, 4)</button>
+   <button data-w="Used the point #(2, 1)# as the direction. The slopes are #(−4, −4)# here, so cooling goes along #(4, 4)#. Rule: build the arrow from the partials, not the point.">(2, 1)</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>19 &nbsp;Sort the flat point of <m>f = x^2 + 4xy + y^2</m>.</h4>
+  <div class="mc">
+   <button data-w="Only #f_{xx} = 2 > 0# was checked. #D = 4 − 16 = −12 &lt; 0#. On #y = −x#, #f = −2x^2# goes down. Rule: check D first.">minimum</button>
+   <button data-r="At #(0, 0)#: #D = 2 · 2 − 4^2 = −12 &lt; 0#, so a saddle.">saddle</button>
+   <button data-w="A maximum needs #D > 0# and #f_{xx} &lt; 0#. Here #D = −12#, and along #y = 0# it goes up: #x^2#. Rule: D below 0 means saddle.">maximum</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>20 &nbsp;Find <m>y′</m> on <m>x^2 + xy + y^2 = 7</m> at <m>(1, 2)</m>.</h4>
+  <div class="part"><button class="reveal" data-a="#F_x = 2x + y = 4#, #F_y = x + 2y = 5#: #y′ = −\frac{4}{5}#.">Show solution</button></div></div>
+ <div class="cm"><div class="say j" data-mood="think"><div>Twenty down. I smell a boss…</div></div></div>
+</section>
+
+<!-- 36 boss -->
+<section class="pg review boss" data-t="Boss battle and chapter clear">
+ <div class="strip"><div class="n">☠</div><div><small>Challenge 21–25</small><h1>Boss battle!</h1></div></div>
+ <div class="cm">
+  <svg class="fig" viewBox="0 0 360 150" id="bossArt"></svg>
+  <div class="hp">BOSS HP <i></i></div>
+  <div class="say d" data-mood="point"><div>The Fog Yeti! Each problem you crack takes off one fifth of its HP.</div></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>21 &nbsp;Does <m>\frac{xy}{x^2 + y^2}</m> have a limit at <m>(0, 0)</m>?</h4>
+  <div class="part"><button class="reveal" data-a="No. On #y = 0# it is 0. On #y = x# it is #\frac{1}{2}#. Two paths, two answers, so no limit.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>22 &nbsp;<m>∇f = (6, −8)</m>. Which unit <m>u</m> gives slope 0 and points north-east?</h4>
+  <div class="mc">
+   <button data-w="That is the uphill unit arrow: #6(0.6) − 8(−0.8) = 10#, not 0. A level walk is at a right angle. Rule: ∇f · u = 0.">(0.6, −0.8)</button>
+   <button data-r="#6(0.8) − 8(0.6) = 4.8 − 4.8 = 0#, length 1, and both parts are positive.">(0.8, 0.6)</button>
+   <button data-w="Parts not swapped: #6(0.6) − 8(0.8) = −2.8#, not 0. Swap them and fix a sign: #(0.8, 0.6)#. Rule: a level walk has ∇f · u = 0.">(0.6, 0.8)</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>23 &nbsp;<m>u = F(x − 3t)</m> is a travelling wave. Show <m>u_t = −3u_x</m>.</h4>
+  <div class="part"><button class="reveal" data-a="Put #s = x − 3t#. Roads: #u_t = F′(s) · (−3)# and #u_x = F′(s) · 1#. So #u_t = −3u_x#.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>24 &nbsp;An open box (no lid) holds 32 cm³. Which base and height use the least card?</h4>
+  <div class="part"><button class="reveal" data-a="Base #x × y#, height #\frac{32}{xy}#. Card #A = xy + \frac{64}{x} + \frac{64}{y}#. #A_x = y − \frac{64}{x^2} = 0#, #A_y = x − \frac{64}{y^2} = 0#: #x = y = 4#, height 2. #D = 2 · 2 − 1 = 3 > 0#: minimum, 48 cm².">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>25 &nbsp;Largest value of <m>f = xy</m> on <m>x^2 + y^2 = 8</m>?</h4>
+  <div class="mc">
+   <button data-w="Put all on one side, #x = \sqrt{8}#, #y = 0#: then #xy = 0#. Try #(2, 2)#: #4 + 4 = 8# and #xy = 4#. Rule: solve ∇f = λ∇g, then compare.">0</button>
+   <button data-r="#(y, x) = λ(2x, 2y)# gives #x^2 = y^2 = 4#. The largest #xy# is at #(2, 2)# or #(−2, −2)#: 4.">4</button>
+   <button data-w="Took #x = y = \sqrt{8}#: that gives #xy = 8#, but then #x^2 + y^2 = 16#, off the circle. With #x^2 = y^2 = 4# we get 4. Rule: the point must obey g = c.">8</button></div></div>
+ <div class="cm clear">
+  <span class="sfx">Chapter clear!</span>
+  <svg class="fig" viewBox="0 0 360 122" id="clearArt"></svg>
+  <p style="font-weight:700">Stars this chapter: <span class="startotal">0</span></p>
+  <div class="say j" data-mood="cheer"><div>Freeze a letter, follow the roads, trust the arrow!</div></div>
+  <div class="say d" data-mood="laugh"><div>Next, Chapter 10: how much snow is on the whole mountain? Double integrals!</div></div></div>
+</section>
+
+</div>
+
+<nav id="bar"><button id="prev">‹</button><button id="cbtn">Contents</button><span id="pno"></span><button class="nx" id="next">Next ›</button></nav>
+<div id="toc"><div><h3>Contents</h3><div id="tocl"></div></div></div>
+<script src="book.js"></script>
+<script src="toon.js"></script>
+<script>
+/* pictures of chapter 9. Maps keep the same scale on both axes, so the gradient really looks at right angles. */
+const u9_dome=(x,y)=>1000-100*x*x-200*y*y;
+/* Mount Delta: two round tops and a pass between them (x, y in km, height in m) */
+const u9_mt=(x,y)=>400+800*Math.exp(-((x-2)**2+(y-2)**2)/2)+500*Math.exp(-((x-5)**2+(y-3)**2)/1.5);
+const u9_grad=(x,y)=>{const a=800*Math.exp(-((x-2)**2+(y-2)**2)/2),b=500*Math.exp(-((x-5)**2+(y-3)**2)/1.5);return [-a*(x-2)-b*(x-5)/.75,-a*(y-2)-b*(y-3)/.75]};
+const u9_n=v=>String(Math.round(v)).replace('-','−');
+const u9_cols=['#eef6e4','#dcefc9','#cbe5ad','#e8e2a8','#efd294','#e3b982','#d5a574','#c99a7a','#e6ddd8','#f7f3f1'];
+/* contour map: {X, Y, k (pixels per unit), svg}. o = {x:[a,b], y:[a,b], h (viewBox height), lv:[levels], shade, col} */
+function u9_map(f,o){const[x0,x1]=o.x,[y0,y1]=o.y,H=o.h,k=Math.min(340/(x1-x0),(H-20)/(y1-y0)),L=180-k*(x1-x0)/2,T=(H-k*(y1-y0))/2,X=x=>L+(x-x0)*k,Y=y=>T+(y1-y)*k,N=80,M=Math.round(N*(y1-y0)/(x1-x0)),dx=(x1-x0)/N,dy=(y1-y0)/M;
+ const V=[];for(let j=0;j<=M;j++){V[j]=[];for(let i=0;i<=N;i++)V[j][i]=f(x0+i*dx,y0+j*dy)}
+ let s=`<rect width="360" height="${H}" rx="12" fill="#f4f6f9"/>`;
+ if(o.shade)for(let j=0;j<M;j++)for(let i=0;i<N;i++){const v=(V[j][i]+V[j+1][i+1])/2,b=o.lv.filter(l=>v>=l).length;s+=`<rect x="${X(x0+i*dx).toFixed(1)}" y="${Y(y0+(j+1)*dy).toFixed(1)}" width="${(dx*k+.6).toFixed(1)}" height="${(dy*k+.6).toFixed(1)}" fill="${u9_cols[Math.min(b,9)]}"/>`}
+ o.lv.forEach((c,n)=>{let d='';for(let j=0;j<M;j++)for(let i=0;i<N;i++){const q=[[i,j],[i+1,j],[i+1,j+1],[i,j+1]],p=[];
+   for(let e=0;e<4;e++){const[a,b]=q[e],[g,h]=q[(e+1)%4],u=V[b][a]-c,w=V[h][g]-c;if((u>0)!==(w>0)){const t=u/(u-w);p.push(X(x0+(a+(g-a)*t)*dx).toFixed(1)+' '+Y(y0+(b+(h-b)*t)*dy).toFixed(1))}}
+   for(let m=0;m+1<p.length;m+=2)d+='M'+p[m]+'L'+p[m+1]}
+  s+=stroke(d,o.col?o.col[n%o.col.length]:'#7a5a3a',1.6)});
+ return {X,Y,k,svg:s}}
+const u9_dot=(m,x,y,c='#ef5f6b',r=5)=>`<circle cx="${m.X(x)}" cy="${m.Y(y)}" r="${r}" fill="${c}" stroke="#1d2433" stroke-width="1.5"/>`;
+const u9_tag=(x,y,t,c=INK,s=12,a='middle')=>label(x,y,t,{c,s,a,halo:true});
+const u9_box=(x,y,w,h,f)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10" fill="${f}" stroke="#1d2433" stroke-width="2"/>`;
+const u9_stars=list=>`<g fill="#ffc93c" stroke="#1d2433" stroke-width="1.2">${list.map(([x,y,k])=>`<path transform="translate(${x} ${y}) scale(${k})" d="M0-12l3.5 7.5 8 1-6 5.5 1.5 8-7-4-7 4 1.5-8-6-5.5 8-1z"/>`).join('')}</g>`;
+/* a mountain seen from the side */
+const u9_peak='M0 200L60 120L95 140L160 50L200 100L232 78L300 150L360 130V200Z';
+
+S('coverArt',`<path d="${u9_peak}" fill="#2e7d5b" stroke="#1d2433" stroke-width="2.5" stroke-linejoin="round"/><path d="M137 82L160 50L182 77L170 72L160 86L150 74Z" fill="#fff" stroke="#1d2433" stroke-width="1.5"/>
+ <g fill="none" stroke="#fff6d9" stroke-width="1.6" opacity=".85"><path d="M112 118q50 22 108-4"/><path d="M128 100q34 16 66 0"/><path d="M88 152q75 30 190-8"/></g><path d="M160 50V18l30 9-30 9" fill="#ef5f6b" stroke="#1d2433" stroke-width="2"/>
+ ${arrow(92,176,136,124,'#ef5f6b',5)}${toonAt('j','wow',18,112,1.05)}${toonAt('d','point',266,108,1.1)}<text x="232" y="34" font-family="Bangers,Impact,sans-serif" font-size="24" fill="#1d2433">WHICH WAY UP?</text>`);
+
+{const m=u9_map(u9_dome,{x:[-3,3],y:[-2.2,2.2],h:170,lv:[200,400,600,800,950]});
+ S('hike',`<rect width="360" height="170" rx="10" fill="#e8f1fd"/><path d="M6 160Q40 150 62 96T96 40q18 0 32 56t44 64Z" fill="#9bcb8f" stroke="#1d2433" stroke-width="2"/><g stroke="#7a5a3a" stroke-width="1.6" stroke-dasharray="4 3"><path d="M55 118H138M67 86H124M79 56H112"/></g>${label(150,22,'side view',{s:11,c:'#5b6576',a:'middle'})}
+ <g transform="translate(205 34) scale(.42)">${m.svg}${u9_dot(m,0,0,'#ffc93c',9)}</g>${label(280,126,'map: seen from above',{s:11,c:'#5b6576'})}${arrow(144,76,198,76,'#1d2433',2.5)}${label(280,24,'400 · 600 · 800 m rings',{s:11,c:'#7a5a3a'})}${toonAt('j','confused',150,104,.75)}`)}
+
+{const P=(x,y)=>[180+46*x+20*y,190-.14*u9_dome(x,y)-20*y],q=([a,b])=>a.toFixed(1)+' '+b.toFixed(1),ring=r=>{let d='';for(let i=0;i<=60;i++){const t=i*Math.PI/30;d+=(i?'L':'M')+q(P(r*Math.cos(t),r*Math.sin(t)/Math.SQRT2))}return d};
+ let s=`<rect width="360" height="220" rx="12" fill="#f4f6f9"/><path d="${ring(3)}" fill="#cbe5ad"/>`;
+ for(let i=0;i<12;i++){const t=i*Math.PI/6;let d='';for(let r=0;r<=3;r+=.2)d+=(d?'L':'M')+q(P(r*Math.cos(t),r*Math.sin(t)/Math.SQRT2));s+=stroke(d,'#7a9a68',1)}
+ [.5,1,1.5,2,2.5,3].forEach((r,i)=>s+=stroke(ring(r),r===2?'#ef5f6b':'#2e7d5b',r===2?3:1.6));
+ const top=P(0,0),a=P(2,0);s+=`<circle cx="${top[0]}" cy="${top[1]}" r="5" fill="#ffc93c" stroke="#1d2433"/>`+u9_tag(top[0],top[1]-11,'top: 1000 m')+u9_tag(a[0]+22,a[1]-4,'600 m','#c9414c')+arrow(268,206,318,206,INK,2)+u9_tag(328,210,'x')+arrow(268,206,290,184,INK,2)+u9_tag(298,182,'y');S('surf',s)}
+
+{const X=x=>180+36*x,col={400:'#2f7de1',600:'#16a39a',800:'#ef5f6b'};let d='';for(let x=-3;x<=3.01;x+=.2)d+=(d?'L':'M')+X(x).toFixed(1)+' '+(116-.1*(1000-100*x*x)).toFixed(1);
+ let s=`<rect width="360" height="250" rx="12" fill="#f4f6f9"/><path d="${d}Z" fill="#dcefc9" stroke="#1d2433" stroke-width="2"/>`;
+ [400,600,800].forEach(c=>{const a=Math.sqrt((1000-c)/100),y=116-.1*c;s+=`<path d="M40 ${y}H320" stroke="${col[c]}" stroke-width="2" stroke-dasharray="6 4"/>`+u9_tag(338,y+4,c,col[c])+`<path d="M${X(-a)} ${y}V188M${X(a)} ${y}V188" stroke="${col[c]}" stroke-width="1" stroke-dasharray="2 4"/><ellipse cx="180" cy="188" rx="${36*a}" ry="${36*a/Math.SQRT2}" fill="none" stroke="${col[c]}" stroke-width="2.5"/>`});
+ s+=`<circle cx="180" cy="188" r="3" fill="#1d2433"/>`+u9_tag(46,20,'side',"#5b6576")+u9_tag(46,192,'from above','#5b6576');S('slice',s)}
+
+{const m=u9_map(u9_mt,{x:[0,7],y:[0,5],h:250,shade:1,lv:[500,600,700,800,900,1000,1100]});let t=0,best=1e9;for(let i=0;i<=200;i++){const u=i/200,v=u9_mt(2+3*u,2+u);if(v<best){best=v;t=u}}
+ S('trail',m.svg+`<path d="M${m.X(2)-6} ${m.Y(2)+5}l6-11 6 11zM${m.X(5)-6} ${m.Y(3)+5}l6-11 6 11z" fill="#1d2433"/>`+u9_tag(m.X(2),m.Y(2)+18,'Delta Peak')+u9_tag(m.X(5),m.Y(3)+18,'Little Delta')+u9_dot(m,2+3*t,2+t,'#ffc93c')+u9_tag(m.X(2+3*t)+4,m.Y(2+t)-10,'pass')+u9_dot(m,.6,4.4)+u9_tag(m.X(.6),m.Y(4.4)+18,'A gentle','#c9414c')+u9_dot(m,2,.9)+u9_tag(m.X(2),m.Y(.9)+18,'B steep','#c9414c')+u9_tag(330,240,'map: 7 km wide','#5b6576',10,'end'))}
+
+{const p=plot('lines',x=>(2-x)/2,-1,7,-1,3.4),ln=(c,col)=>plotSeg(p,-1,(c+1)/2,Math.min(7,c+2),(c-Math.min(7,c+2))/2,col,3);
+ S('lines',p.svg+ln(4,'#16a39a')+ln(6,'#ef5f6b')+plotTicks(p,170,[[2,'2'],[4,'4'],[6,'6']],[[1,'1'],[2,'2'],[3,'3']])+u9_tag(p.X(.4),p.Y(.3),'c = 2','#2f7de1')+u9_tag(p.X(2),p.Y(1.45),'c = 4','#0e7c75')+u9_tag(p.X(3.5),p.Y(1.8),'c = 6','#c9414c'))}
+
+S('disk',`<rect width="360" height="150" rx="10" fill="#f4f6f9"/><circle cx="180" cy="75" r="60" fill="#e8f1fd" stroke="#2f7de1" stroke-width="3"/>${stroke('M80 75H280M180 6V144','#9aa3b2',1.2)}${stroke('M180 75L222 33','#ef5f6b',2.5)}${u9_tag(212,60,'4','#c9414c',14)}<circle cx="180" cy="75" r="4" fill="#ef5f6b"/>${u9_tag(150,66,'f = 4')}${u9_tag(296,40,'edge: f = 0','#2f7de1')}${u9_tag(62,120,'outside: no f','#5b6576')}`);
+
+{const m=u9_map((x,y)=>x*x-y*y,{x:[-3,3],y:[-1.8,1.8],h:180,lv:[-2,-1,0.0001,1,2,4],col:['#2f7de1','#2f7de1','#ef5f6b','#2e7d5b','#2e7d5b','#2e7d5b']});
+ S('saddle',m.svg+u9_dot(m,0,0,'#ffc93c')+u9_tag(m.X(2.4),m.Y(0),'f &gt; 0','#2e7d5b')+u9_tag(m.X(-2.4),m.Y(0),'f &gt; 0','#2e7d5b')+u9_tag(m.X(0),m.Y(1.5),'f &lt; 0','#2f7de1')+u9_tag(m.X(0),m.Y(-1.5)+6,'f &lt; 0','#2f7de1')+u9_tag(m.X(1.6),m.Y(1.6)+2,'f = 0','#c9414c'))}
+
+{const m=u9_map(u9_dome,{x:[-.6,2.6],y:[-.2,1.8],h:170,shade:1,lv:[200,400,600,700,800,900]});
+ S('walk',m.svg+arrow(m.X(1),m.Y(1),m.X(1.8),m.Y(1),'#2f7de1',4)+arrow(m.X(1),m.Y(1),m.X(1),m.Y(1.65),'#ef5f6b',4)+u9_dot(m,1,1,'#ffc93c',6)+u9_tag(m.X(1.8)+4,m.Y(1)-8,'east: ?','#2f7de1')+u9_tag(m.X(1)-10,m.Y(1.55),'north: ?','#c9414c',12,'end')+u9_tag(m.X(1),m.Y(1)+22,'(1, 1), 700 m')+u9_dot(m,0,0,'#1d2433',4)+u9_tag(m.X(0),m.Y(0)-9,'top'))}
+
+{const p=plot('cut',x=>800-100*x*x,-2.6,2.6,0,950);
+ S('cut',p.svg+plotSeg(p,.2,860,2.2,460,'#ef5f6b',3)+plotDot(p,1,700)+plotTicks(p,180,[[-2,'−2'],[1,'1'],[2,'2']],[[400,'400'],[800,'800']])+u9_tag(p.X(1)+8,p.Y(700)-10,'(1, 700)',INK,12,'start')+u9_tag(p.X(1),p.Y(280),'slope −200','#c9414c',12,'start')+u9_tag(p.X(-1.6),p.Y(850),'y = 1 slice','#2f7de1'))}
+
+S('plane',`<rect width="360" height="170" rx="10" fill="#e8f1fd"/><path d="M30 155Q90 30 180 52T330 155Z" fill="#9bcb8f" stroke="#1d2433" stroke-width="2"/><path d="M96 54L230 26L292 66L158 96Z" fill="#ffe48a" fill-opacity=".85" stroke="#1d2433" stroke-width="2" stroke-linejoin="round"/><circle cx="192" cy="60" r="5" fill="#ef5f6b" stroke="#1d2433"/>${u9_tag(70,30,'tangent plane')}${u9_tag(192,82,'(a, b)')}${u9_tag(180,134,'surface z = f(x, y)')}`);
+
+S('liar',`<rect width="360" height="160" rx="10" fill="#f4f6f9"/>${stroke('M90 80H270','#2e7d5b',5)}${stroke('M180 8V152','#2e7d5b',5)}${stroke('M112 148L248 12','#ef5f6b',5)}${stroke('M112 12L248 148','#2f7de1',5)}<circle cx="180" cy="80" r="7" fill="#fff" stroke="#1d2433" stroke-width="2"/>${u9_tag(304,84,'f = 0','#2e7d5b',14)}${u9_tag(210,18,'f = 0','#2e7d5b',14)}${u9_tag(284,22,'f = ½','#c9414c',15)}${u9_tag(284,146,'f = −½','#2f7de1',15)}${toonAt('j','confused',8,40,1)}`);
+
+{const can=(x,rx,h,col,t)=>`<path d="M${x-rx} ${130-h}V130A${rx} ${rx*.32} 0 0 0 ${x+rx} 130V${130-h}" fill="${col}" stroke="#1d2433" stroke-width="2.5"/><ellipse cx="${x}" cy="${130-h}" rx="${rx}" ry="${rx*.32}" fill="#fff" stroke="#1d2433" stroke-width="2.5"/>${u9_tag(x,154,t)}`;
+ S('can',`<rect width="360" height="160" rx="10" fill="#fff7e0"/>${can(74,34,90,'#ef5f6b','r = 2, h = 5')}${arrow(128,90,170,90,INK,3)}${can(234,54,62,'#ffb3a1','a second later')}${arrow(234,98,286,98,INK,3)}${arrow(286,98,234,98,INK,3)}${u9_tag(318,70,'wider','#c9414c',14)}${u9_tag(318,90,'shorter','#2f7de1',14)}${u9_tag(150,40,'SLURP!','#c9414c',18)}`)}
+
+S('rect',`<rect width="360" height="150" rx="10" fill="#f4f6f9"/><rect x="90" y="40" width="140" height="84" fill="#dbe7fb" stroke="#1d2433" stroke-width="2"/><rect x="230" y="50" width="46" height="74" fill="#cdeccd" stroke="#1d2433" stroke-width="2"/><rect x="90" y="40" width="140" height="10" fill="#fdecee" stroke="#c9414c" stroke-width="2" stroke-dasharray="4 3"/>${u9_tag(160,90,'6 × 4',INK,16)}${u9_tag(253,90,'+8','#2e7d5b',16)}${u9_tag(160,30,'−6 (lost strip on top)','#c9414c')}${u9_tag(253,142,'wider by 2','#2e7d5b')}${u9_tag(62,86,'4',INK,14)}${u9_tag(160,142,'6',INK,14)}`);
+
+S('roads',`<rect width="360" height="200" rx="12" fill="#f4f6f9"/>${arrow(166,42,104,86,INK,3)}${arrow(194,42,256,86,INK,3)}${arrow(100,116,164,160,INK,3)}${arrow(260,116,196,160,INK,3)}${[[180,28,'z','#ffd23e'],[88,101,'x','#8fd8f2'],[272,101,'y','#8fd8f2'],[180,174,'t','#ffd23e']].map(([x,y,t,c])=>`<circle cx="${x}" cy="${y}" r="18" fill="${c}" stroke="#1d2433" stroke-width="2.5"/><text x="${x}" y="${y+6}" text-anchor="middle" font-family="STIX Two Text,serif" font-style="italic" font-size="19">${t}</text>`).join('')}
+ ${u9_tag(108,58,'∂f/∂x','#c9414c',14)}${u9_tag(254,58,'∂f/∂y','#c9414c',14)}${u9_tag(108,150,'dx/dt','#2e7d5b',14)}${u9_tag(254,150,'dy/dt','#2e7d5b',14)}${u9_tag(180,106,'add the roads','#5b6576',13)}${u9_tag(46,28,'multiply','#5b6576')}${u9_tag(46,44,'along a road','#5b6576')}`);
+
+S('push',`<rect width="360" height="190" rx="10" fill="#fff"/>${u9_tag(180,24,'change in z from t = 1 to 1.01')}${u9_box(30,48,126,40,'#8fd8f2')}${u9_box(160,48,126,40,'#cdeccd')}${u9_box(290,48,6,40,'#ef5f6b')}${u9_tag(93,73,'x road 0.02')}${u9_tag(223,73,'y road 0.0201')}${u9_tag(320,104,'error','#c9414c')}${arrow(310,96,295,90,'#c9414c',2)}
+ ${stroke('M30 112v10H286v-10','#1d2433',2)}${u9_tag(158,142,'two roads: 0.0401',INK,14)}${stroke('M30 152v10H296v-10','#5b6576',2)}${u9_tag(163,182,'real change: 0.040604','#5b6576',13)}`);
+
+{const m=u9_map(u9_dome,{x:[-3,3],y:[-2.2,2.2],h:250,shade:1,lv:[200,400,600,800,900]});
+ S('path',m.svg+stroke(`M${m.X(0)} ${m.Y(0)}L${m.X(2.6)} ${m.Y(1.3)}`,'#1d2433',3,'stroke-dasharray="7 5"')+arrow(m.X(2.2),m.Y(1.1),m.X(2.8),m.Y(1.4),INK,3)+u9_dot(m,0,0,'#1d2433',4)+u9_tag(m.X(0),m.Y(0)+18,'start')+u9_dot(m,2,1)+u9_tag(m.X(2),m.Y(1)+22,'(2, 1), t = 2')+u9_tag(m.X(-1.9),m.Y(0),'800 ring','#7a5a3a',11)+u9_tag(m.X(-2.45),m.Y(0)+18,'400 ring','#7a5a3a',11))}
+
+S('fog',`<rect width="360" height="160" rx="10" fill="#cfd6e2"/><path d="M20 160L130 60L170 96L240 24L340 160Z" fill="#8fae9c"/><g fill="#fff" opacity=".75"><ellipse cx="90" cy="60" rx="90" ry="22"/><ellipse cx="240" cy="46" rx="110" ry="30"/><ellipse cx="200" cy="100" rx="150" ry="18"/></g>${toonAt('j','sad',36,82,.95)}${u9_tag(240,46,'top ???','#5b6576',18)}${arrow(208,140,268,140,'#2f7de1',4)}${arrow(208,140,208,104,'#ef5f6b',4)}${u9_tag(280,144,'east slope','#2f7de1',12,'start')}${u9_tag(208,96,'north slope','#c9414c')}`);
+
+{const O=[150,108],A=(x,y,col,t,dx=0,dy=0,a='start')=>arrow(O[0],O[1],O[0]+78*x,O[1]-78*y,col,x===.6&&y===.8?5:2.8)+u9_tag(O[0]+78*x+dx,O[1]-78*y+dy,t,col,13,a);
+ S('compass',`<rect width="360" height="200" rx="12" fill="#f4f6f9"/><circle cx="${O[0]}" cy="${O[1]}" r="78" fill="#fff" stroke="#9aa3b2" stroke-dasharray="4 4"/>`+A(.6,.8,'#c9414c','∇f: slope 5',6,-4)+A(1,0,'#2f7de1','east: 3',6,4)+A(0,1,'#2f7de1','north: 4',-6,-6,'end')+A(.8,-.6,'#2e7d5b','level: 0',6,10)+A(-.6,-.8,'#5b6576','against: −5',-6,10,'end')+`<circle cx="${O[0]}" cy="${O[1]}" r="5" fill="#1d2433"/>`+u9_tag(312,28,'f = 3x + 4y',INK,14))}
+
+{const m=u9_map(u9_dome,{x:[-3,3],y:[-2.1,2.1],h:250,lv:[200,400,600,800,950]});
+ const pts=[[1,1],[-Math.SQRT2,0],[0,-Math.SQRT2],[-1.2,Math.sqrt(1.28)],[2,-1]];
+ S('perp',m.svg+pts.map(([x,y])=>arrow(m.X(x),m.Y(y),m.X(x)-200*x*.085,m.Y(y)+400*y*.085,'#ef5f6b',3.5)+u9_dot(m,x,y,'#ffc93c',4)).join('')+u9_dot(m,0,0,'#1d2433',4)+u9_tag(m.X(0),m.Y(0)-9,'top')+u9_tag(m.X(1)+8,m.Y(1)-6,'(1, 1)',INK,12,'start')+u9_tag(m.X(2.6),m.Y(-.05),'200','#7a5a3a',11)+u9_tag(m.X(1.75),m.Y(-.05),'600','#7a5a3a',11))}
+
+{const bowl=(x,fill,lab,sub,body)=>`<g transform="translate(${x} 0)">${u9_box(-54,8,108,154,fill)}${body}<circle cx="0" cy="${lab==='bowl'?94:lab==='hill'?48:72}" r="5" fill="#ffc93c" stroke="#1d2433" stroke-width="1.5"/>${u9_tag(0,132,lab,INK,14)}${u9_tag(0,150,sub,'#5b6576',11)}</g>`;
+ S('shapes',bowl(62,'#e8f1fd','bowl','minimum',stroke('M-36 40Q0 148 36 40','#2f7de1',4))+bowl(180,'#fdecee','hill','maximum',stroke('M-36 102Q0-6 36 102','#ef5f6b',4))+bowl(298,'#f0ebff','saddle','up and down',stroke('M-36 36Q0 108 36 36','#2f7de1',4)+stroke('M-28 106Q0 38 28 106','#ef5f6b',4)))}
+
+{const m=u9_map((x,y)=>x*x*x-3*x+y*y,{x:[-2.4,2.4],y:[-1.6,1.6],h:190,lv:[-1.6,-1,0,1,1.99,3,4]});
+ S('two',m.svg+u9_dot(m,1,0)+u9_dot(m,-1,0,'#7a5cd6')+u9_tag(m.X(1),m.Y(0)+20,'bowl (1, 0)','#c9414c')+u9_tag(m.X(-1),m.Y(0)-12,'saddle (−1, 0)','#7a5cd6'))}
+
+{const m=u9_map((x,y)=>(x-3)**2+(y-1)**2,{x:[-3,9],y:[-4.8,6.8],h:260,lv:[.5,2,8,18,32],col:['#2f7de1']}),P=[[7,5],[5,3],[4,2],[3.5,1.5]];
+ S('descent',m.svg+P.slice(0,-1).map(([x,y],i)=>arrow(m.X(x),m.Y(y),m.X(P[i+1][0]),m.Y(P[i+1][1]),'#ef5f6b',3)).join('')+P.map(([x,y],i)=>u9_dot(m,x,y,'#ffc93c',i<3?4.5:3.5)).join('')+u9_dot(m,3,1,'#2e7d5b',4)+u9_tag(m.X(7)+8,m.Y(5),'start (7, 5)',INK,12,'start')+u9_tag(m.X(5)+9,m.Y(3)+6,'(5, 3)',INK,11,'start')+u9_tag(m.X(3)-8,m.Y(1)+14,'best (3, 1)','#2e7d5b',12,'end'))}
+
+/* tech tool: the gradient arrow on Mount Delta */
+{const m=u9_map(u9_mt,{x:[0,7],y:[0,5],h:260,shade:1,lv:[500,600,700,800,900,1000,1100]}),base=m.svg+u9_tag(m.X(2),m.Y(2)+4,'▲')+u9_tag(m.X(5),m.Y(3)+4,'▲')+u9_tag(m.X(6.9),m.Y(.15),'ring every 100 m','#5b6576',10,'end');
+ const draw=()=>{const x=+u9x.value,y=+u9y.value,a=+u9a.value,r=a*Math.PI/180,[gx,gy]=u9_grad(x,y),s=Math.hypot(gx,gy),d=gx*Math.cos(r)+gy*Math.sin(r),px=m.X(x),py=m.Y(y);
+  S('tool',base+arrow(px,py,px+46*Math.cos(r),py-46*Math.sin(r),'#2f7de1',3.5)+(s>5?arrow(px,py,px+gx*.14,py-gy*.14,'#ef5f6b',4.5):'')+u9_dot(m,x,y,'#ffc93c',6));
+  u9xv.textContent=x;u9yv.textContent=y;u9av.textContent=a;u9h.textContent=u9_n(u9_mt(x,y))+' m';u9g.textContent='('+u9_n(gx)+', '+u9_n(gy)+')';u9s.textContent=u9_n(s);u9d.textContent=u9_n(d)};
+ u9x.oninput=draw;u9y.oninput=draw;u9a.oninput=draw;draw()}
+
+S('sumMap',`<rect width="360" height="120" rx="10" fill="#f4f6f9"/>${[['41','level','f = c','#ffe48a'],['42','freeze','∂','#e8f1fd'],['43','roads','Σ','#f0ebff'],['44','arrow','∇f','#fdecee']].map(([d,t,s,c],k)=>`<g transform="translate(${10+k*88} 18)">${u9_box(0,0,74,80,c)}<text x="37" y="22" text-anchor="middle" font-size="12" font-weight="900" fill="#5b6576">Day ${d}</text><text x="37" y="50" text-anchor="middle" font-family="STIX Two Text,serif" font-size="22" font-style="italic">${s}</text><text x="37" y="70" text-anchor="middle" font-size="11.5" font-weight="800">${t}</text></g>`).join('')}${[0,1,2].map(k=>arrow(85+k*88,58,97+k*88,58,INK,2)).join('')}`);
+
+S('bossArt',`<rect width="360" height="150" rx="10" fill="#1f3350"/>${u9_stars([[30,20,.5],[332,24,.6],[180,14,.4]])}<g transform="translate(262 82)"><path d="M-52 66q-10-80 22-108q30-22 62 0q32 28 22 108l-20-8-14 8-18-9-18 9-14-8Z" fill="#eef2f8" stroke="#1d2433" stroke-width="2.5" stroke-linejoin="round"/><ellipse cy="-12" rx="30" ry="26" fill="#9fc3e8" stroke="#1d2433" stroke-width="2"/><circle cx="-10" cy="-18" r="6" fill="#ffe48a"/><circle cx="11" cy="-18" r="6" fill="#ffe48a"/><circle cx="-9" cy="-17" r="2.6" fill="#1d2433"/><circle cx="12" cy="-17" r="2.6" fill="#1d2433"/><path d="M-16-2h32l-5 8-6-7-5 7-5-7-6 7Z" fill="#fff" stroke="#1d2433" stroke-width="1.5"/></g><g fill="#fff" opacity=".3"><ellipse cx="200" cy="130" rx="150" ry="14"/></g>
+ ${toonAt('j','wow',14,64,.95)}${toonAt('d','point',86,62,1)}<text x="16" y="36" font-family="Bangers,Impact,sans-serif" font-size="24" fill="#ffe48a" letter-spacing="1">FOG YETI</text>`);
+S('clearArt',`<path d="M110 122L180 40L250 122Z" fill="#9bcb8f" stroke="#1d2433" stroke-width="2"/><path d="M180 40V12l22 7-22 7" fill="#ef5f6b" stroke="#1d2433" stroke-width="2"/>${toonAt('j','cheer',60,20,1.25)}${toonAt('d','cheer',200,20,1.25)}${u9_stars([[35,30,1],[325,38,1.2],[305,100,.8],[30,100,.9]])}`);
+</script>
+</body>
+</html>

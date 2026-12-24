@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Chapter 7: Vectors and matrices</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=STIX+Two+Text:ital,wght@0,500;1,500&family=Bangers&display=swap">
+<link rel="stylesheet" href="book.css">
+</head>
+<body>
+<div id="book">
+
+<!-- 1 -->
+<section class="pg" data-t="Cover">
+ <div class="cm cover">
+  <span class="six">7</span>
+  <span class="ep">CHAPTER 7</span>
+  <h1>Vectors and<br>matrices</h1>
+  <p style="color:#1d2433;font-weight:700">Arrows, grids of numbers, and how to undo a move</p>
+  <svg class="fig" viewBox="0 0 360 190" id="coverArt"></svg>
+ </div>
+ <div class="quote">A game turns your spaceship a quarter circle. The computer stores only numbers. Which numbers turn a picture?<small>You will answer this on page 31.</small></div>
+ <div class="cast">
+  <div><svg viewBox="0 0 80 80" data-who="j" data-mood="happy"></svg><span><b>Jun</b><br>Wants to make a video game. Has never met an arrow.</span></div>
+  <div><svg viewBox="0 0 80 80" data-who="d" data-mood="proud"></svg><span><b>Professor Delta</b><br>A Δ-shaped cat who walks only in straight lines.</span></div>
+ </div>
+ <div class="mapc">
+  <div><b>01</b>Arrows and the dot product<em style="margin-left:auto;color:var(--dim);font-style:normal">p. 3</em></div>
+  <div><b>02</b>Systems and row reduction<em style="margin-left:auto;color:var(--dim);font-style:normal">p. 10</em></div>
+  <div><b>03</b>Matrices move things<em style="margin-left:auto;color:var(--dim);font-style:normal">p. 16</em></div>
+  <div><b>04</b>Inverses: the undo button<em style="margin-left:auto;color:var(--dim);font-style:normal">p. 24</em></div>
+  <div><b style="color:var(--coral)">✦</b>Explore: the spaceship<em style="margin-left:auto;color:var(--dim);font-style:normal">p. 31</em></div>
+  <div><b style="color:var(--blue)">⚙</b>Tech tool: bend a shape<em style="margin-left:auto;color:var(--dim);font-style:normal">p. 32</em></div>
+  <div><b style="color:var(--violet)">✔</b>Review and boss battle<em style="margin-left:auto;color:var(--dim);font-style:normal">p. 33</em></div>
+ </div>
+ <div class="hint">Swipe left or tap Next to turn the page →</div>
+</section>
+
+<!-- 2 -->
+<section class="pg" data-t="Get ready">
+ <div class="cm">
+  <span class="nar">A new subject begins</span>
+  <div class="say j" data-mood="confused"><div><b class="who">JUN</b>Linear algebra? The name alone sounds expensive.</div></div>
+  <div class="say d" data-mood="happy"><div><b class="who">PROF. DELTA</b>It is mostly adding and multiplying. Warm up first. Tap to check.</div></div>
+ </div>
+ <div class="ready"><div class="from">Calculus 12 · <a href="../lesson.html#d23">Slopes of lines</a></div><h4>1 &nbsp;Start at <m>(1, 1)</m>. Go 3 right and 2 up. Where are you?</h4><div class="part"><button class="reveal" data-a="#(4, 3)#: add 3 to the first number and 2 to the second.">Show answer</button></div></div>
+ <div class="ready"><div class="from">University · <a href="../lesson.html#u18">Arc length</a></div><h4>2 &nbsp;A right triangle has legs 3 and 4. Long side?</h4><div class="part"><button class="reveal" data-a="Pythagoras: #\sqrt{9 + 16} = \sqrt{25} = 5#.">Show answer</button></div></div>
+ <div class="ready"><div class="from">Calculus 12 · <a href="../lesson.html#d11">Unit circle</a></div><h4>3 &nbsp;Find <m>cos 60°</m> and <m>cos 90°</m>.</h4><div class="part"><button class="reveal" data-a="#cos 60° = \frac{1}{2}# and #cos 90° = 0#.">Show answer</button></div></div>
+ <div class="ready"><div class="from">Calculus 12 · <a href="../lesson.html#d3">Algebra moves</a></div><h4>4 &nbsp;Find <m>8 − 3 · (−2)</m>.</h4><div class="part"><button class="reveal" data-a="#3 · (−2) = −6#, and #8 − (−6) = 14#.">Show answer</button></div></div>
+ <div class="ready"><div class="from">Calculus 12 · <a href="../lesson.html#d3">Solving equations</a></div><h4>5 &nbsp;Solve <m>x + y = 5</m> and <m>x − y = 1</m>.</h4><div class="part"><button class="reveal" data-a="Add them: #2x = 6#, so #x = 3# and #y = 2#.">Show answer</button></div></div>
+ <div class="ready"><div class="from">Calculus 12 · <a href="../lesson.html#d2">f(g(x))</a></div><h4>6 &nbsp;In <m>f(g(x))</m>, which function acts first?</h4><div class="part"><button class="reveal" data-a="#g#, the inside one. You read it from the right.">Show answer</button></div></div>
+ <div class="ready"><div class="from">Calculus 12 · <a href="../lesson.html#d8">e and ln</a></div><h4>7 &nbsp;What is <m>ln(e^5)</m>, and why?</h4><div class="part"><button class="reveal" data-a="#5#. #ln# undoes #e^x#: it is its inverse.">Show answer</button></div></div>
+ <div class="cm"><div class="say j" data-mood="proud"><div>7 out of 7. So where is the scary part?</div></div>
+ <div class="say d" data-mood="laugh"><div>There isn't one. Only arrows. Turn the page!</div></div></div>
+</section>
+
+<!-- 3 -->
+<section class="pg" data-t="01 Arrows" data-day="u31" data-ep="1">
+ <div class="strip"><div class="n">01</div><div><small>Episode 1 <span class="stars" data-ep="1"></span></small><h1>Arrows and the dot product</h1></div></div>
+ <a class="les" href="../lesson.html#u31"><b>Lesson</b>Day 31: practise vectors ›</a>
+ <div class="goal"><b>Learning<br>goal</b><div>Write an arrow as numbers, add, stretch and measure arrows, and use the dot product to find angles.</div></div>
+ <p class="lead">A number says <b>how much</b>. A walk, a wind or a push also needs <b>which way</b>. Games, physics and AI are full of such things.</p>
+ <div class="cm">
+  <span class="nar">Treasure island</span>
+  <svg class="fig" viewBox="0 0 360 190" id="island"></svg>
+  <div class="say j" data-mood="happy"><div>The map says “walk 5 steps”. Easy!</div></div>
+  <div class="say d shout" data-mood="wow"><div><span class="sfx">Splash!</span> 5 steps <i>which way</i>?</div></div>
+  <div class="say j" data-mood="sad"><div>The wet way, apparently.</div></div>
+ </div>
+ <div class="think"><div class="tag">Think first</div>
+  <div class="q"><b>1</b><div>The treasure is 4 steps east and 3 north of you. How far is it in a straight line? <button class="reveal" data-a="#\sqrt{16 + 9} = 5# steps. So 5 was the length, but not the direction.">Answer</button></div></div>
+  <div class="q"><b>2</b><div>Which two numbers would you write on the map? <button class="reveal" data-a="#(4, 3)#: east first, then north.">Answer</button></div></div>
+ </div>
+</section>
+
+<!-- 4 -->
+<section class="pg" data-t="01 What a vector is" data-ep="1">
+ <div class="box"><h4>Definition: vector</h4><div>
+  A <b>vector</b> is an arrow with a <b>length</b> and a <b>direction</b>. In the plane we write it with two numbers:
+  <span class="m eq">v = (a, b)</span>
+  <span style="font-size:14px;color:var(--dim)"><m>a</m> steps right and <m>b</m> steps up. A negative number means left or down. <m>a</m> and <m>b</m> are the <b>components</b> (parts). The start is the <b>tail</b>, the pointed end is the <b>tip</b>.</span>
+ </div></div>
+ <svg class="fig" viewBox="0 0 360 180" id="parts"></svg>
+ <div class="cap">The same vector <m>(3, 2)</m> drawn in three places. Only the steps matter, not the start.</div>
+ <div class="board"><h4>Arrow between two points</h4>
+  From <m>A</m> to <m>B</m>:
+  <span class="m eq">\t{tip minus tail}</span>
+  <small>Why: the steps you need are how much each number <b>changed</b> on the way.</small>
+ </div>
+ <div class="see"><b>See</b><div>
+  <div class="row"><m>A(1, 2), B(5, 4)</m><small><m>(5 − 1, 4 − 2) = (4, 2)</m></small></div>
+  <div class="row"><m>A(4, 1), B(1, 1)</m><small><m>(−3, 0)</m>: 3 steps left</small></div>
+ </div></div>
+ <div class="side tip"><b>Note</b><span><m>(3, 2)</m> can mean a point or a vector. A point says <b>where</b>. A vector says <b>how to move</b>.</span></div>
+</section>
+
+<!-- 5 -->
+<section class="pg" data-t="01 Add and stretch" data-ep="1">
+ <div class="box"><h4>Definition: adding and stretching</h4><div>
+  <span class="m eq">(a, b) + (c, d) = (a + c, b + d)</span>
+  <span class="m eq">k (a, b) = (ka, kb)</span>
+  <span style="font-size:14px;color:var(--dim)">A plain number <m>k</m> is called a <b>scalar</b>, because it scales the arrow. Subtracting is adding <m>−1</m> times.</span>
+ </div></div>
+ <svg class="fig" viewBox="0 0 360 180" id="addFig"></svg>
+ <div class="cap">Walk <m>u = (3, 1)</m>, then <m>v = (1, 2)</m>. You arrive at <m>(4, 3)</m>, the green arrow.</div>
+ <p style="font-size:15px"><b>Why part by part?</b> Right steps only change how far right you are. Up steps only change how high you are. So each kind adds with its own kind.</p>
+ <svg class="fig" viewBox="0 0 360 140" id="scaleFig"></svg>
+ <div class="cap">Twice <m>(2, 1)</m> is <m>(4, 2)</m>. Minus one times is <m>(−2, −1)</m>: the same length, turned around.</div>
+ <div class="ex"><h4><span>Example 1</span><m>2(1, 3) + (4, −1)</m> <em class="on">on-ramp</em></h4><div class="sol">
+  <b>Solution</b>Stretch first: <m>(2, 6)</m>. Then add: <m>(2 + 4, 6 − 1) = (6, 5)</m>.
+  <span class="why">Stretching is the same walk done twice. Adding goes part by part.</span>
+  <div class="ans"><m>(6, 5)</m></div></div></div>
+</section>
+
+<!-- 6 -->
+<section class="pg" data-t="01 Length" data-ep="1">
+ <div class="box"><h4>Definition: length</h4><div>
+  <span class="m eq">|v| = \sqrt{a^2 + b^2}</span>
+  <span style="font-size:14px;color:var(--dim)">for <m>v = (a, b)</m>. The bars read “the length of”. A length is never negative.</span>
+ </div></div>
+ <svg class="fig" viewBox="0 0 360 180" id="lenFig"></svg>
+ <p style="font-size:15px"><b>Why:</b> the right steps, the up steps and the arrow make a right triangle. Pythagoras says (arrow)² = <m>a^2 + b^2</m>.</p>
+ <div class="ex"><h4><span>Example 2</span>Arrow from <m>A(−1, 4)</m> to <m>B(3, 1)</m>, and its length <em>standard</em></h4><div class="sol">
+  <b>Solution</b>Tip minus tail: <m>(3 − (−1), 1 − 4) = (4, −3)</m>.
+  <div class="al"><span><m>|(4, −3)|</m></span><span><m>= \sqrt{16 + 9} = 5</m></span></div>
+  <span class="why">Squaring removes the minus sign.</span>
+  <div class="ans"><m>(4, −3)</m>, length 5</div></div></div>
+ <div class="prob"><div class="goalmini">You can add, stretch and measure.</div><h4>Problem 1</h4><div class="parts">
+  <div class="part">(1) <m>(3, 4) + (1, −2)</m> <button class="reveal" data-a="#(4, 2)#">Answer</button></div>
+  <div class="part">(2) <m>3(−2, 1)</m> <button class="reveal" data-a="#(−6, 3)#">Answer</button></div>
+  <div class="part">(3) <m>(5, 2) − (1, 6)</m> <button class="reveal" data-a="#(4, −4)#">Answer</button></div>
+  <div class="part">(4) <m>|(8, −6)|</m> <button class="reveal" data-a="#\sqrt{64 + 36} = 10#">Answer</button></div>
+  <div class="part">(5) Length from <m>(2, 1)</m> to <m>(7, 13)</m> <button class="reveal" data-a="Steps #(5, 12)#, length #\sqrt{169} = 13#.">Answer</button></div>
+ </div></div>
+</section>
+
+<!-- 7 -->
+<section class="pg" data-t="01 The dot product and why" data-ep="1">
+ <div class="box"><h4>Definition: dot product</h4><div>
+  For <m>u = (a, b)</m> and <m>v = (c, d)</m>:
+  <span class="m eq">u · v = ac + bd</span>
+  <span style="font-size:14px;color:var(--dim)">Multiply matching parts, then add. The answer is <b>one number</b>, not an arrow.</span>
+ </div></div>
+ <div class="thm"><h4>Theorem: dot product and angle</h4><div>
+  <span class="m eq">u · v = |u| |v| cos θ</span>
+  <span style="font-size:14px;color:var(--dim)"><m>θ</m> (say “theta”) is the angle between the arrows, from 0° to 180°. Also <m>v · v = |v|^2</m>.</span>
+ </div></div>
+ <svg class="fig" viewBox="0 0 360 170" id="cosFig"></svg>
+ <div class="proof"><h4>Why it is true</h4><ol>
+  <li>The third side of the triangle is <m>u − v</m>.</li>
+  <li>Work it out: <m>|u − v|^2 = (a − c)^2 + (b − d)^2</m><br><m>= |u|^2 + |v|^2 − 2(ac + bd)</m>.</li>
+  <li>The law of cosines (from trigonometry: Pythagoras for any triangle) says<br><m>|u − v|^2</m><br><m>= |u|^2 + |v|^2 − 2 |u| |v| cos θ</m>.</li>
+  <li>Compare the two lines: <m>ac + bd = |u| |v| cos θ</m>.</li>
+ </ol><div class="qed">∎</div></div>
+ <div class="see"><b>See</b><div style="font-size:14.5px"><m>u = (3, 1)</m>, <m>v = (1, 2)</m>: <m>|u − v|^2 = |(2, −1)|^2 = 5</m>, and <m>10 + 5 − 2 · 5 = 5</m>. ✓</div></div>
+</section>
+
+<!-- 8 -->
+<section class="pg" data-t="01 Angles and examples" data-ep="1">
+ <svg class="fig" viewBox="0 0 360 120" id="signFig"></svg>
+ <div class="cap">The sign of <m>u · v</m> tells the angle, because lengths are positive and <m>cos θ</m> carries the sign.</div>
+ <div class="board"><h4>Right angle test</h4><span class="m eq">u · v = 0</span><small>means the arrows are perpendicular (at 90°), if neither is <m>(0, 0)</m>. Because <m>cos 90° = 0</m>.</small></div>
+ <div class="ex"><h4><span>Example 3</span><m>(3, −2) · (4, 5)</m> <em class="on">on-ramp</em></h4><div class="sol">
+  <b>Solution</b><m>3 · 4 + (−2) · 5 = 12 − 10 = 2</m>.<span class="why">Positive, so the angle is under 90°.</span><div class="ans">2</div></div></div>
+ <div class="ex"><h4><span>Example 4</span>The angle between <m>(3, 1)</m> and <m>(1, 2)</m> <em>standard</em></h4><div class="sol">
+  <b>Solution</b>Dot: <m>3 + 2 = 5</m>. Lengths: <m>\sqrt{10}</m> and <m>\sqrt{5}</m>.
+  <div class="al"><span><m>cos θ</m></span><span><m>= \frac{5}{\sqrt{50}} = \frac{1}{\sqrt{2}}</m></span></div>
+  <span class="why">Solve the theorem for <m>cos θ</m>: divide by both lengths.</span><div class="ans"><m>θ = 45°</m></div></div></div>
+ <div class="ex"><h4><span>Example 5</span>Find <m>k</m> so <m>(2, k)</m> and <m>(6, 3)</m> are at right angles <em class="tr">trap</em></h4><div class="sol">
+  <b>Solution</b>Set the dot product to 0: <m>12 + 3k = 0</m>, so <m>k = −4</m>.
+  <span class="why">Check: <m>2 · 6 + (−4) · 3 = 0</m>. ✓</span><div class="ans"><m>k = −4</m></div></div></div>
+</section>
+
+<!-- 9 -->
+<section class="pg" data-t="01 Practice, together, mistake" data-ep="1">
+ <div class="prob"><div class="goalmini">You can use the dot product.</div><h4>Problem 2</h4><div class="parts">
+  <div class="part">(1) <m>(2, 5) · (−3, 2)</m> <button class="reveal" data-a="#−6 + 10 = 4#">Answer</button></div>
+  <div class="part">(2) Right angle? <m>(1, 4)</m> and <m>(8, −2)</m> <button class="reveal" data-a="#8 − 8 = 0#: yes.">Answer</button></div>
+  <div class="part">(3) Angle under or over 90°: <m>(−1, 3)</m>, <m>(2, −2)</m> <button class="reveal" data-a="#−2 − 6 = −8 < 0#: over 90°.">Answer</button></div>
+  <div class="part">(4) Find <m>k</m>: <m>(k, 4) · (2, −3) = 0</m> <button class="reveal" data-a="#2k − 12 = 0#, so #k = 6#.">Answer</button></div>
+  <div class="part">(5) A force <m>(5, 2)</m> newtons moves a box by <m>(3, 0)</m> metres. Work = force · move. <button class="reveal" data-a="#15 + 0 = 15# joules. The upward push did no work.">Answer</button></div>
+ </div></div>
+ <div class="together"><div class="tag">Together</div><p>Are <m>(4, 3)</m> and <m>(−3, 4)</m> at a right angle? Tap a tile, then a box.</p>
+  <p style="margin-top:8px"><b>1</b> Right parts: <m>4 · (−3) =</m> <span class="blank" data-k="−12"></span></p>
+  <p><b>2</b> Up parts: <m>3 · 4 =</m> <span class="blank" data-k="12"></span></p>
+  <p><b>3</b> Add: <span class="blank" data-k="0"></span>, so the angle is <span class="blank" data-k="90°"></span></p>
+  <div class="picks"><button>12</button><button>0</button><button>−12</button><button>90°</button><button>24</button></div>
+  <p class="done">Dot product 0: a perfect corner.</p></div>
+ <div class="warn"><h4>Common mistake: stopping before the add</h4>
+  <p class="no"><m>(2, 3) · (4, 5) = (8, 15)</m></p><p class="yes"><m>(2, 3) · (4, 5) = 8 + 15 = 23</m></p>
+  <p style="font-size:14.5px">Same trap for length: <m>|(3, 4)|</m> is not <m>3 + 4</m>. It is 5. <b>Rule:</b> a dot product and a length are single numbers.</p></div>
+ <div class="further"><div class="tag">Think further</div><p>Why is <m>|u + v|</m> never more than <m>|u| + |v|</m>?</p>
+  <div class="part"><button class="reveal" data-a="#|u + v|^2 = |u|^2 + 2 u · v + |v|^2#, and #u · v ≤ |u| |v|# since #cos θ ≤ 1#. So it is at most #(|u| + |v|)^2#. A straight line is the shortest way.">Show idea</button></div></div>
+</section>
+
+<!-- 10 -->
+<section class="pg" data-t="02 Many unknowns" data-day="u32" data-ep="2">
+ <div class="strip"><div class="n">02</div><div><small>Episode 2 <span class="stars" data-ep="2"></span></small><h1>Systems and row reduction</h1></div></div>
+ <a class="les" href="../lesson.html#u32"><b>Lesson</b>Day 32: practise row moves ›</a>
+ <div class="goal"><b>Learning<br>goal</b><div>Write equations as a grid of numbers, solve with three safe moves, and spot “no solution” and “endlessly many”.</div></div>
+ <p class="lead">Real problems have 3, 100 or a million unknowns: currents in a circuit, weather, 3D models. We need one method that always works.</p>
+ <div class="cm">
+  <span class="nar">At the bubble tea shop (two receipts)</span>
+  <svg class="fig" viewBox="0 0 360 150" id="bills"></svg>
+  <div class="say j" data-mood="confused"><div>The prices are torn off. Only the totals are left!</div></div>
+  <div class="say d" data-mood="point"><div>Two clues, two unknowns. Call a tea <m>x</m> and a bun <m>y</m>.</div></div>
+ </div>
+ <div class="think"><div class="tag">Think first</div>
+  <div class="q"><b>1</b><div>The second receipt has one tea less and costs $5 less. So a tea costs? <button class="reveal" data-a="$5. Same bun, one tea fewer: #13 − 8 = 5#.">Answer</button></div></div>
+  <div class="q"><b>2</b><div>And a bun? <button class="reveal" data-a="#8 − 5 = 3# dollars. You just subtracted one equation from another. That is row reduction!">Answer</button></div></div>
+ </div>
+</section>
+
+<!-- 11 -->
+<section class="pg" data-t="02 The grid and three moves" data-ep="2">
+ <div class="box"><h4>Definition: system and augmented matrix</h4><div style="font-size:15px">
+  A <b>system</b> is several equations that must all be true at the same time. Its <b>augmented matrix</b> keeps only the numbers: one <b>row</b> per equation, one column per unknown, a bar, then the right sides. A new row starts after “;”.
+  <span class="m eq">2x + y = 13, x + y = 8</span>
+  <span class="m eq">[2, 1 | 13; 1, 1 | 8]</span>
+ </div></div>
+ <svg class="fig" viewBox="0 0 360 120" id="aug"></svg>
+ <div class="thm"><h4>The three row moves</h4><div>
+  <b>1.</b> Swap two rows.<br><b>2.</b> Multiply a row by a number that is not 0.<br><b>3.</b> Add a multiple of one row to another row.
+ </div></div>
+ <p style="font-size:15px"><b>Why they are safe:</b> if both equations are true, then the new equation is true too. And every move can be undone (swap back, divide, subtract again). So no solution is lost and none is invented.</p>
+ <div class="see"><b>See</b><div style="font-size:14.5px">The solution <m>(5, 3)</m> fits <m>2x + y = 13</m> and <m>x + y = 8</m>. It also fits their difference <m>x = 5</m>.</div></div>
+ <div class="side tip"><b>Tip</b><span>“R2 − 2R1” means: new row 2 is old row 2 minus 2 times row 1. Do it to <b>every</b> number, also after the bar.</span></div>
+</section>
+
+<!-- 12 -->
+<section class="pg" data-t="02 Staircase and examples" data-ep="2">
+ <div class="box"><h4>Goal: a staircase</h4><div style="font-size:15px">Make zeros so that each row starts further right than the row above. The first non-zero number of a row is its <b>pivot</b>. Then solve from the bottom up: this is <b>back substitution</b>.</div></div>
+ <svg class="fig" viewBox="0 0 360 120" id="stairs"></svg>
+ <div class="ex"><h4><span>Example 6</span>Solve the bubble tea receipts <em class="on">on-ramp</em></h4><div class="sol">
+  <b>Solution</b><m>[2, 1 | 13; 1, 1 | 8]</m>. Swap: <m>[1, 1 | 8; 2, 1 | 13]</m>.<span class="why">A pivot of 1 is easy to use.</span>
+  R2 − 2R1: <m>[1, 1 | 8; 0, −1 | −3]</m>.<span class="why">Now row 2 has no <m>x</m>. It says <m>y = 3</m>.</span>
+  Row 1: <m>x + 3 = 8</m>, so <m>x = 5</m>.<span class="why">Check the first receipt: <m>10 + 3 = 13</m>. ✓</span>
+  <div class="ans">tea $5, bun $3</div></div></div>
+ <div class="ex"><h4><span>Example 7</span>Solve <m>x + 2y = 7</m>, <m>3x − y = 7</m> <em>standard</em></h4><div class="sol">
+  <b>Solution</b>R2 − 3R1: <m>[1, 2 | 7; 0, −7 | −14]</m>.<span class="why">3 copies of row 1 cancel <m>3x</m>.</span>
+  So <m>y = 2</m> and <m>x + 4 = 7</m>.<div class="ans"><m>(x, y) = (3, 2)</m></div></div></div>
+</section>
+
+<!-- 13 -->
+<section class="pg" data-t="02 One, none or endless" data-ep="2">
+ <svg class="fig" viewBox="0 0 360 140" id="lines3"></svg>
+ <div class="cap">Each equation in two unknowns is a line. Two lines can cross once, never meet, or be the same line.</div>
+ <div class="box"><h4>Reading the last rows</h4><div style="font-size:14.5px">
+  <m>[0, 0 | 5]</m> says <m>0 = 5</m>: impossible, so <b>no solution</b>.<br>
+  <m>[0, 0 | 0]</m> says <m>0 = 0</m>: nothing new.<br>
+  A column with no pivot gives a <b>free unknown</b>: it may be any number <m>t</m>, so there are <b>endlessly many</b> solutions.</div></div>
+ <div class="ex"><h4><span>Example 8</span><m>x + y = 2</m>, <m>2x + 2y = 7</m> <em class="tr">trap</em></h4><div class="sol">
+  <b>Solution</b>R2 − 2R1: <m>[0, 0 | 3]</m>.<span class="why">Same left sides, different right sides: parallel lines.</span><div class="ans">no solution</div></div></div>
+ <div class="ex"><h4><span>Example 9</span><m>x + y = 2</m>, <m>2x + 2y = 4</m> <em>standard</em></h4><div class="sol">
+  <b>Solution</b>R2 − 2R1: <m>[0, 0 | 0]</m>. Only <m>x + y = 2</m> is left. Let <m>y = t</m>.
+  <span class="why">The <m>y</m> column has no pivot, so <m>y</m> is free. Try <m>t = 0, 1, 2</m>: <m>(2, 0), (1, 1), (0, 2)</m>.</span>
+  <div class="ans"><m>(x, y) = (2 − t, t)</m></div></div></div>
+</section>
+
+<!-- 14 -->
+<section class="pg" data-t="02 Three unknowns and practice" data-ep="2">
+ <div class="ex"><h4><span>Example 10</span>Three unknowns <em>Detailed</em></h4><div class="sol">
+  <m>x + y + z = 6</m>, <m>2x + 3y + z = 11</m>, <m>x + 2y + 3z = 14</m>.<br>
+  <b>Solution</b>R2 − 2R1: <m>[0, 1, −1 | −1]</m>. R3 − R1: <m>[0, 1, 2 | 8]</m>.
+  <span class="why">Clear the <m>x</m> column first.</span>
+  R3 − R2: <m>[0, 0, 3 | 9]</m>, so <m>z = 3</m>.
+  <span class="why">Back up: <m>y − 3 = −1</m> gives <m>y = 2</m>. Then <m>x + 2 + 3 = 6</m> gives <m>x = 1</m>.</span>
+  Check row 3: <m>1 + 4 + 9 = 14</m>. ✓<div class="ans"><m>(1, 2, 3)</m></div></div></div>
+ <div class="prob"><div class="goalmini">You can solve by row moves.</div><h4>Problem 3</h4><div class="parts">
+  <div class="part">(1) <m>x + y = 10</m>, <m>x − y = 4</m> <button class="reveal" data-a="R2 − R1: #[0, −2 | −6]#, #y = 3#, #x = 7#.">Answer</button></div>
+  <div class="part">(2) New row 2 after R2 − 2R1 in <m>[1, 3 | 4; 2, 7 | 9]</m> <button class="reveal" data-a="#[0, 1 | 1]#">Answer</button></div>
+  <div class="part">(3) <m>[1, 2 | 11; 0, 3 | 12]</m> <button class="reveal" data-a="#y = 4#, #x + 8 = 11#: #(3, 4)#.">Answer</button></div>
+  <div class="part">(4) <m>2x + 4y = 10</m>, <m>x + 3y = 7</m> <button class="reveal" data-a="R1 ÷ 2, then R2 − R1: #y = 2#, #x = 1#.">Answer</button></div>
+ </div></div>
+ <div class="prob"><div class="goalmini">You can tell none from endless.</div><h4>Problem 4</h4><div class="parts">
+  <div class="part">(1) <m>x + 3y = 5</m>, <m>2x + 6y = 8</m> <button class="reveal" data-a="R2 − 2R1: #0 = −2#. No solution.">Answer</button></div>
+  <div class="part">(2) <m>[1, 3 | 6; 0, 0 | 0]</m> <button class="reveal" data-a="#y = t#, so #(6 − 3t, t)#.">Answer</button></div>
+  <div class="part">(3) For which <m>k</m> has <m>x + 2y = 3</m>, <m>2x + 4y = k</m> endless solutions? <button class="reveal" data-a="R2 − 2R1: #0 = k − 6#. Only #k = 6#.">Answer</button></div>
+  <div class="part">(4) <m>z = 2</m>, <m>y + z = 5</m>, <m>x + y + z = 9</m> <button class="reveal" data-a="#y = 3#, then #x = 4#: #(4, 3, 2)#.">Answer</button></div>
+ </div></div>
+</section>
+
+<!-- 15 -->
+<section class="pg" data-t="02 Together and mistake" data-ep="2">
+ <div class="together"><div class="tag">Together</div><p>Solve <m>[1, 1 | 9; 1, 3 | 17]</m>.</p>
+  <p style="margin-top:8px"><b>1</b> R2 − R1 = <span class="blank" data-k="[0, 2 | 8]"></span></p>
+  <p><b>2</b> So <m>y =</m> <span class="blank" data-k="4"></span></p>
+  <p><b>3</b> Row 1 gives <m>x =</m> <span class="blank" data-k="5"></span></p>
+  <div class="picks"><button>4</button><button>[0, 2 | 17]</button><button>5</button><button>[0, 2 | 8]</button><button>8</button></div>
+  <p class="done">(5, 4). Check row 2: 5 + 12 = 17.</p></div>
+ <div class="cm"><span class="nar">On the quiz</span>
+  <div class="say j" data-mood="happy"><div>R2 − R1 on <m>[1, 1 | 9; 1, 2 | 12]</m> gives <m>[0, 1 | 12]</m>. Done!</div></div>
+  <div class="say d shout" data-mood="sad"><div><span class="sfx">Beep!</span> You left half the equation behind.</div></div></div>
+ <div class="warn"><h4>Common mistake: forgetting the right side</h4>
+  <p class="no"><m>[0, 1 | 12]</m></p><p class="yes"><m>[0, 1 | 3]</m></p>
+  <p style="font-size:14.5px">With <m>y = 12</m>, row 1 gives <m>x = −3</m>, but then <m>−3 + 24 = 21</m>, not 12. <b>Rule:</b> a move acts on the whole row, bar number too.</p></div>
+ <div class="further"><div class="tag">Think further</div>
+  <svg class="fig" viewBox="0 0 360 100" id="water"></svg>
+  <p>Chemistry: <m>a</m> H₂ + <m>b</m> O₂ → <m>c</m> H₂O. Atoms are not lost. Find the smallest whole numbers.</p>
+  <div class="part"><button class="reveal" data-a="H: #2a = 2c#. O: #2b = c#. #b = t# is free: #(2t, t, 2t)#. Smallest: #(2, 1, 2)#. Balancing is row reduction!">Show idea</button></div></div>
+</section>
+
+<!-- 16 -->
+<section class="pg" data-t="03 Matrices move things" data-day="u33" data-ep="3">
+ <div class="strip"><div class="n">03</div><div><small>Episode 3 <span class="stars" data-ep="3"></span></small><h1>Matrices move things</h1></div></div>
+ <a class="les" href="../lesson.html#u33"><b>Lesson</b>Day 33: practise matrix products ›</a>
+ <div class="goal"><b>Learning<br>goal</b><div>Multiply a matrix and a vector, read a matrix from where two arrows land, and multiply two matrices.</div></div>
+ <p class="lead">A <b>matrix</b> can take an arrow and give a new one: turned, stretched or flipped. That is how games rotate characters and how each layer of an AI works.</p>
+ <div class="cm">
+  <span class="nar">Jun's first game</span>
+  <svg class="fig" viewBox="0 0 360 150" id="game"></svg>
+  <div class="say j" data-mood="sad"><div>I want my dog to face the other way. Do I redraw every dot?</div></div>
+  <div class="say d big" data-mood="point"><div>No. One small grid of numbers moves <b>every</b> dot at once.</div></div></div>
+ <div class="think"><div class="tag">Think first</div>
+  <div class="q"><b>1</b><div>To mirror left and right, what happens to the point <m>(3, 2)</m>? <button class="reveal" data-a="#(−3, 2)#: the first number changes sign.">Answer</button></div></div>
+  <div class="q"><b>2</b><div>And to <m>(x, y)</m>? <button class="reveal" data-a="#(−x, y)#. In this page's new language: the matrix #[−1, 0; 0, 1]#.">Answer</button></div></div>
+ </div>
+</section>
+
+<!-- 17 -->
+<section class="pg" data-t="03 Matrix times vector" data-ep="3">
+ <div class="box"><h4>Definition: matrix times vector</h4><div>
+  A 2×2 <b>matrix</b> is a grid with 2 rows and 2 columns. <m>[a, b; c, d]</m> has top row <m>a, b</m> and bottom row <m>c, d</m>.
+  <span class="m eq">[a, b; c, d] (x, y) = (ax + by, cx + dy)</span>
+  <span style="font-size:14px;color:var(--dim)">Each row, dotted with the vector, gives one number.</span></div></div>
+ <svg class="fig" viewBox="0 0 360 130" id="rowDot"></svg>
+ <p style="font-size:15px"><b>Another way to see it.</b> Collect the <m>x</m> parts and the <m>y</m> parts:</p>
+ <span class="m eq">(ax + by, cx + dy) = x (a, c) + y (b, d)</span>
+ <p style="font-size:15px">So the answer is <b><m>x</m> copies of column 1 plus <m>y</m> copies of column 2</b>.</p>
+ <svg class="fig" viewBox="0 0 360 220" id="combo"></svg>
+ <div class="cap"><m>[2, 1; 0, 3] (1, 2)</m>: one column 1, <m>(2, 0)</m>, then two of column 2, <m>(1, 3)</m>. You land at <m>(4, 6)</m>.</div>
+</section>
+
+<!-- 18 -->
+<section class="pg" data-t="03 Columns tell everything" data-ep="3">
+ <div class="thm"><h4>Theorem: the columns are the landing places</h4><div>
+  Column 1 of <m>A</m> is where <m>(1, 0)</m> lands. Column 2 is where <m>(0, 1)</m> lands.
+  <span style="font-size:14px;color:var(--dim)"><b>Why:</b> <m>A (1, 0) = 1 · (a, c) + 0 · (b, d) = (a, c)</m>. The same for <m>(0, 1)</m>. Every other vector is built from these two, so two landing places fix the whole move.</span></div></div>
+ <svg class="fig" viewBox="0 0 360 300" id="four"></svg>
+ <div class="cap">Grey: the unit square before. Colour: after. Red arrow = column 1, blue arrow = column 2.</div>
+ <div class="side"><b>Tip</b><span>Do not memorise matrices. Ask: where do the two unit arrows go? Write those as columns.</span></div>
+ <div class="side tip"><b>Recall</b><span>This straight-grid behaviour is called <b>linear</b>: lines stay lines and <m>(0, 0)</m> stays put. That is why the subject is linear algebra.</span></div>
+</section>
+
+<!-- 19 -->
+<section class="pg" data-t="03 Examples 11 to 13" data-ep="3">
+ <div class="ex"><h4><span>Example 11</span><m>[3, 1; 2, 4] (2, 1)</m> <em class="on">on-ramp</em></h4><div class="sol">
+  <b>Solution</b>Top row: <m>3 · 2 + 1 · 1 = 7</m>. Bottom row: <m>2 · 2 + 4 · 1 = 8</m>.<span class="why">Two rows, so two numbers come out.</span><div class="ans"><m>(7, 8)</m></div></div></div>
+ <div class="ex"><h4><span>Example 12</span>Build a matrix: double the width, keep the height <em>standard</em></h4><div class="sol">
+  <b>Solution</b><m>(1, 0)</m> goes to <m>(2, 0)</m>, and <m>(0, 1)</m> stays. Write them as columns: <m>[2, 0; 0, 1]</m>.
+  <span class="why">Test a point: <m>(3, 5)</m> goes to <m>(6, 5)</m>. Only the width doubled.</span><div class="ans"><m>[2, 0; 0, 1]</m></div></div></div>
+ <div class="ex"><h4><span>Example 13</span><m>(1, 0)</m> goes to <m>(2, 1)</m> and <m>(0, 1)</m> to <m>(−1, 3)</m>. Where does <m>(2, 2)</m> go? <em>Detailed</em></h4><div class="sol">
+  <b>Solution</b>Matrix: <m>[2, −1; 1, 3]</m>.<span class="why">The landing places are the <b>columns</b>, so read them downwards.</span>
+  <m>(2 · 2 − 2, 2 + 6) = (2, 8)</m>.<span class="why">Check with columns: <m>2(2, 1) + 2(−1, 3) = (2, 8)</m>. ✓</span><div class="ans"><m>(2, 8)</m></div></div></div>
+ <div class="prob"><div class="goalmini">You can move a vector with a matrix.</div><h4>Problem 5</h4><div class="parts">
+  <div class="part">(1) <m>[1, 2; 3, 4] (1, 1)</m> <button class="reveal" data-a="#(3, 7)#">Answer</button></div>
+  <div class="part">(2) <m>[0, −1; 1, 0] (2, 5)</m> <button class="reveal" data-a="#(−5, 2)#: a quarter turn to the left.">Answer</button></div>
+  <div class="part">(3) <m>[1, 0; 5, 2] (2, 1)</m> <button class="reveal" data-a="#(2, 10 + 2) = (2, 12)#">Answer</button></div>
+  <div class="part">(4) <m>[2, 0; 0, 3] (4, −1)</m> <button class="reveal" data-a="#(8, −3)#">Answer</button></div>
+  <div class="part">(5) <m>(1, 0)</m> goes to <m>(4, 0)</m>, <m>(0, 1)</m> to <m>(0, 5)</m>. Matrix? <button class="reveal" data-a="#[4, 0; 0, 5]#">Answer</button></div>
+ </div></div>
+</section>
+
+<!-- 20 -->
+<section class="pg" data-t="03 Matrix times matrix" data-ep="3">
+ <div class="box"><h4>Definition: matrix product</h4><div>
+  <m>AB</m> means: <b>do <m>B</m> first, then <m>A</m></b>. The entry in row <m>i</m>, column <m>j</m> is row <m>i</m> of <m>A</m> dotted with column <m>j</m> of <m>B</m>.</div></div>
+ <svg class="fig" viewBox="0 0 360 130" id="prodFig"></svg>
+ <div class="proof"><h4>Why this rule</h4><ol>
+  <li>We want one matrix <m>AB</m> with <m>(AB) v = A (B v)</m>.</li>
+  <li>Its column 1 is where <m>(1, 0)</m> lands after both moves.</li>
+  <li><m>B</m> sends <m>(1, 0)</m> to column 1 of <m>B</m>.</li>
+  <li>Then <m>A</m> moves that column. So column <m>j</m> of <m>AB</m> = <m>A</m> times column <m>j</m> of <m>B</m>: rows of <m>A</m> dotted with it.</li>
+ </ol><div class="qed">∎</div></div>
+ <div class="see"><b>See</b><div style="font-size:14.5px"><m>v = (1, 1)</m>: <m>[3, 0; 1, 2] v = (3, 3)</m>, then <m>[1, 2; 0, 1] (3, 3) = (9, 3)</m>. The single matrix <m>[5, 4; 1, 2] v = (9, 3)</m>. ✓</div></div>
+ <div class="side"><b>Recall</b><span>Like <m>f(g(x))</m>: the one next to the input acts first. Read from the right.</span></div>
+</section>
+
+<!-- 21 -->
+<section class="pg" data-t="03 Order matters" data-ep="3">
+ <svg class="fig" viewBox="0 0 360 190" id="order"></svg>
+ <div class="cap">Stretch then turn (left) is not turn then stretch (right).</div>
+ <div class="cm"><div class="say j" data-mood="confused"><div>With numbers, <m>2 · 5 = 5 · 2</m>. Why not here?</div></div>
+  <div class="say d" data-mood="laugh"><div>Socks then shoes. Now try shoes then socks. <span class="sfx s">Fashion!</span></div></div></div>
+ <div class="ex"><h4><span>Example 14</span><m>[1, 2; 0, 1] [3, 0; 1, 2]</m> <em>standard</em></h4><div class="sol">
+  <b>Solution</b>Row 1: <m>1·3 + 2·1 = 5</m> and <m>1·0 + 2·2 = 4</m>.<br>Row 2: <m>0·3 + 1·1 = 1</m> and <m>0·0 + 1·2 = 2</m>.
+  <span class="why">Row of the left meets column of the right, four times.</span><div class="ans"><m>[5, 4; 1, 2]</m></div></div></div>
+ <div class="ex"><h4><span>Example 15</span><m>A = [1, 1; 0, 1]</m>, <m>B = [1, 0; 1, 1]</m>. Is <m>AB = BA</m>? <em class="tr">trap</em></h4><div class="sol">
+  <b>Solution</b><m>AB = [2, 1; 1, 1]</m> but <m>BA = [1, 1; 1, 2]</m>.<span class="why">Do each with rows and columns. They differ.</span><div class="ans">No: <m>AB != BA</m></div></div></div>
+ <div class="prob"><div class="goalmini">You can multiply matrices.</div><h4>Problem 6</h4><div class="parts">
+  <div class="part">(1) <m>[1, 0; 2, 1] [4, 1; 0, 1]</m> <button class="reveal" data-a="#[4, 1; 8, 3]#">Answer</button></div>
+  <div class="part">(2) <m>[2, 3; 0, 1] [1, 0; 4, 1]</m> <button class="reveal" data-a="#[14, 3; 4, 1]#">Answer</button></div>
+  <div class="part">(3) <m>[0, −1; 1, 0]</m> times itself <button class="reveal" data-a="#[−1, 0; 0, −1]#: two quarter turns make a half turn.">Answer</button></div>
+  <div class="part">(4) <m>[1, 0; 0, 1] [5, 6; 7, 8]</m> <button class="reveal" data-a="#[5, 6; 7, 8]#: nothing changes.">Answer</button></div>
+ </div></div>
+</section>
+
+<!-- 22 -->
+<section class="pg" data-t="03 Together" data-ep="3">
+ <div class="together"><div class="tag">Together</div><p>Find <m>[2, 1; 1, 3] (3, 2)</m> two ways.</p>
+  <p style="margin-top:8px"><b>1</b> Top row dot vector: <span class="blank" data-k="8"></span></p>
+  <p><b>2</b> Bottom row dot vector: <span class="blank" data-k="9"></span></p>
+  <p><b>3</b> Columns: <m>3 (2, 1) =</m> <span class="blank" data-k="(6, 3)"></span></p>
+  <p><b>4</b> <m>2 (1, 3) =</m> <span class="blank" data-k="(2, 6)"></span></p>
+  <div class="picks"><button>(2, 6)</button><button>9</button><button>(6, 3)</button><button>8</button><button>(3, 2)</button><button>11</button></div>
+  <p class="done">(6, 3) + (2, 6) = (8, 9). Both ways agree!</p></div>
+ <div class="cm"><span class="nar">Later that night</span>
+  <div class="say j" data-mood="happy"><div><m>[1, 2; 3, 4] [5, 6; 7, 8]</m><br><m>= [5, 12; 21, 32]</m>. So fast!</div></div>
+  <div class="say d big" data-mood="facepalm"><div>Entry by entry is for adding, never for multiplying.</div></div></div>
+ <div class="warn"><h4>Common mistake: multiplying box by box</h4>
+  <p class="no"><m>[5, 12; 21, 32]</m></p><p class="yes"><m>[19, 22; 43, 50]</m></p>
+  <p style="font-size:14.5px">Top left is <m>(1, 2) · (5, 7) = 5 + 14 = 19</m>. <b>Rule:</b> row of the left, column of the right.</p></div>
+ <div class="further"><div class="tag">Think further</div><p>What is the quarter turn <m>R = [0, −1; 1, 0]</m> applied 4 times? Guess before you multiply.</p>
+  <div class="part"><button class="reveal" data-a="A full circle: #R^4 = [1, 0; 0, 1]#. Check: #R^2 = [−1, 0; 0, −1]#, and that squared is #[1, 0; 0, 1]#.">Show idea</button></div></div>
+</section>
+
+<!-- 23 -->
+<section class="pg" data-t="03 Shapes and matrices" data-ep="3">
+ <h2 class="sec">A whole shape at once</h2>
+ <p style="font-size:15px">A shape is just a list of corner points. Move each corner, join them again. Because lines stay lines, the corners are enough.</p>
+ <svg class="fig" viewBox="0 0 360 200" id="shearHouse"></svg>
+ <div class="cap">A house under the shear <m>[1, 1; 0, 1]</m>: the higher a point, the more it slides.</div>
+ <div class="ex"><h4><span>Example 16</span>Where do the corners <m>(2, 0)</m> and <m>(1, 3)</m> go under <m>[1, 1; 0, 1]</m>? <em>standard</em></h4><div class="sol">
+  <b>Solution</b><m>(2 + 0, 0) = (2, 0)</m> and <m>(1 + 3, 3) = (4, 3)</m>.<span class="why">The floor (<m>y = 0</m>) does not move. The roof top slides 3 to the right.</span><div class="ans"><m>(2, 0)</m> and <m>(4, 3)</m></div></div></div>
+ <div class="cm"><div class="say j" data-mood="laugh"><div>The house is leaning. Call the city!</div></div>
+  <div class="say d" data-mood="proud"><div>Or find the move that pushes it back. That is the next episode.</div></div></div>
+</section>
+
+<!-- 24 -->
+<section class="pg" data-t="04 The undo button" data-day="u34" data-ep="4">
+ <div class="strip"><div class="n">04</div><div><small>Episode 4 <span class="stars" data-ep="4"></span></small><h1>Inverses: the undo button</h1></div></div>
+ <a class="les" href="../lesson.html#u34"><b>Lesson</b>Day 34: practise inverses ›</a>
+ <div class="goal"><b>Learning<br>goal</b><div>Know the identity, find a 2×2 inverse, know when there is none, and solve a system with it.</div></div>
+ <p class="lead"><m>ln</m> undoes <m>e^x</m>. Many matrix moves can be undone too: un-turn a picture, unscramble a code, solve a system.</p>
+ <div class="cm"><span class="nar">Oops</span>
+  <svg class="fig" viewBox="0 0 360 150" id="undo"></svg>
+  <div class="say j" data-mood="sad"><div>I sheared my dog picture. Is he bent forever?</div></div>
+  <div class="say d" data-mood="happy"><div>Press undo. But first we must <i>build</i> the button.</div></div></div>
+ <div class="think"><div class="tag">Think first</div>
+  <div class="q"><b>1</b><div>A move doubles <m>x</m> and quadruples <m>y</m>. What undoes it? <button class="reveal" data-a="Halve #x# and quarter #y#: #[\frac{1}{2}, 0; 0, \frac{1}{4}]#.">Answer</button></div></div>
+  <div class="q"><b>2</b><div>A move sends everything onto the <m>x</m>-axis. Can it be undone? <button class="reveal" data-a="No. The heights are lost: #(1, 2)# and #(1, 5)# land on the same spot.">Answer</button></div></div></div>
+</section>
+
+<!-- 25 -->
+<section class="pg" data-t="04 Identity and inverse" data-ep="4">
+ <div class="box"><h4>Definition: identity and inverse</h4><div>
+  <m>I = [1, 0; 0, 1]</m> is the <b>identity</b>: it changes nothing.<br><m>A^{−1}</m> (say “A inverse”) is the <b>inverse</b> of <m>A</m> if
+  <span class="m eq">A^{−1} A = I \t{ and } A A^{−1} = I</span>
+  <span style="font-size:14px;color:var(--dim)"><m>A^{−1}</m> does not mean <m>\frac{1}{A}</m>. A matrix with an inverse is <b>invertible</b>.</span></div></div>
+ <div class="thm"><h4>Theorem: the 2×2 inverse</h4><div>
+  For <m>A = [a, b; c, d]</m> with <m>ad − bc != 0</m>:
+  <span class="m eq">A^{−1} = \frac{1}{ad − bc} [d, −b; −c, a]</span>
+  <span style="font-size:14px;color:var(--dim)">Swap <m>a</m> and <m>d</m>. Flip the signs of <m>b</m> and <m>c</m>. Divide every entry.</span></div></div>
+ <svg class="fig" viewBox="0 0 360 140" id="recipe"></svg>
+ <div class="proof"><h4>Why it is true</h4><ol>
+  <li>Multiply <m>[d, −b; −c, a]</m> by <m>[a, b; c, d]</m>.</li>
+  <li>Top row: <m>da − bc</m> and <m>db − bd = 0</m>.</li>
+  <li>Bottom row: <m>−ca + ac = 0</m> and <m>−cb + ad</m>.</li>
+  <li>We get <m>[ad − bc, 0; 0, ad − bc]</m>. Divide by <m>ad − bc</m> and only <m>I</m> is left.</li>
+ </ol><div class="qed">∎</div></div>
+ <div class="side tip"><b>Note</b><span>The number <m>ad − bc</m> is called the <b>determinant</b>. Next week shows that it measures area.</span></div>
+</section>
+
+<!-- 26 -->
+<section class="pg" data-t="04 When there is no inverse" data-ep="4">
+ <h2 class="sec">When <m>ad − bc = 0</m></h2>
+ <svg class="fig" viewBox="0 0 360 230" id="flat"></svg>
+ <div class="cap"><m>[1, 2; 2, 4]</m> has columns <m>(1, 2)</m> and <m>(2, 4)</m>: both on one line. The whole square is squashed flat.</div>
+ <p style="font-size:15px"><b>Why no inverse:</b> <m>[1, 2; 2, 4] (2, −1) = (0, 0)</m>, and also <m>(0, 0)</m> goes to <m>(0, 0)</m>. Two different starts, one landing place. An undo button cannot know which one to give back.</p>
+ <p style="font-size:15px">This happens every time: if <m>ad − bc = 0</m>, then <m>A (d, −c) = (ad − bc, cd − dc) = (0, 0)</m>. (If <m>c = d = 0</m>, use <m>(b, −a)</m>. If all four are 0, everything goes to 0.)</p>
+ <div class="cm"><div class="say j" data-mood="wow"><div>So a squashed picture cannot be un-squashed!</div></div>
+  <div class="say d" data-mood="point"><div>Like a smoothie. No button gives the banana back. <span class="sfx s">Splurt!</span></div></div></div>
+</section>
+
+<!-- 27 -->
+<section class="pg" data-t="04 Examples 17 to 19" data-ep="4">
+ <div class="ex"><h4><span>Example 17</span>Invert <m>[3, 1; 5, 2]</m> <em class="on">on-ramp</em></h4><div class="sol">
+  <b>Solution</b><m>ad − bc = 6 − 5 = 1</m>. Swap 3 and 2, flip 1 and 5.<span class="why">Dividing by 1 changes nothing.</span><div class="ans"><m>[2, −1; −5, 3]</m></div></div></div>
+ <div class="ex"><h4><span>Example 18</span>Invert <m>[4, 2; 1, 1]</m> and check <em>standard</em></h4><div class="sol">
+  <b>Solution</b><m>ad − bc = 4 − 2 = 2</m>. Recipe: <m>[1, −2; −1, 4]</m>, then divide by 2.
+  <div class="ans"><m>[\frac{1}{2}, −1; −\frac{1}{2}, 2]</m></div>
+  <span class="why">Check row 1 of <m>A</m>: <m>4 · \frac{1}{2} + 2 · (−\frac{1}{2}) = 1</m> and <m>4 · (−1) + 2 · 2 = 0</m>. ✓</span></div></div>
+ <div class="ex"><h4><span>Example 19</span>Which <m>k</m> gives <m>[2, k; 3, 6]</m> no inverse? <em class="tr">trap</em></h4><div class="sol">
+  <b>Solution</b>Need <m>ad − bc = 0</m>: <m>12 − 3k = 0</m>.<span class="why">Then column 2, <m>(4, 6)</m>, is twice column 1.</span><div class="ans"><m>k = 4</m></div></div></div>
+ <div class="prob"><div class="goalmini">You can find an inverse.</div><h4>Problem 7</h4><div class="parts">
+  <div class="part">(1) <m>ad − bc</m> for <m>[6, 2; 4, 3]</m> <button class="reveal" data-a="#18 − 8 = 10#">Answer</button></div>
+  <div class="part">(2) Inverse of <m>[2, 1; 1, 1]</m> <button class="reveal" data-a="#ad − bc = 1#: #[1, −1; −1, 2]#">Answer</button></div>
+  <div class="part">(3) Inverse of <m>[1, 3; 0, 1]</m> <button class="reveal" data-a="#[1, −3; 0, 1]#: slide the top back.">Answer</button></div>
+  <div class="part">(4) Inverse of <m>[5, 2; 2, 1]</m> <button class="reveal" data-a="#5 − 4 = 1#: #[1, −2; −2, 5]#">Answer</button></div>
+ </div></div>
+</section>
+
+<!-- 28 -->
+<section class="pg" data-t="04 Solve with an inverse" data-ep="4">
+ <div class="board"><h4>Run it backwards</h4>
+  <span class="m eq">A v = w</span><span class="m eq">v = A^{−1} w</span>
+  <small>Multiply both sides by <m>A^{−1}</m> on the <b>left</b>: <m>A^{−1} A v = I v = v</m>.</small></div>
+ <svg class="fig" viewBox="0 0 360 110" id="back"></svg>
+ <div class="ex"><h4><span>Example 20</span>Solve <m>3x + y = 5</m>, <m>5x + 2y = 9</m> <em>standard</em></h4><div class="sol">
+  <b>Solution</b>As a matrix: <m>[3, 1; 5, 2] (x, y) = (5, 9)</m>.
+  <div class="al"><span><m>(x, y)</m></span><span><m>= [2, −1; −5, 3] (5, 9)</m></span><span></span><span><m>= (10 − 9, −25 + 27) = (1, 2)</m></span></div>
+  <span class="why">Check: <m>3 + 2 = 5</m> and <m>5 + 4 = 9</m>. ✓</span><div class="ans"><m>(1, 2)</m></div>
+  New totals <m>(4, 7)</m>? Same inverse: <m>(8 − 7, −20 + 21) = (1, 1)</m>.</div></div>
+ <div class="box"><h4>Adding matrices, and <m>A − kI</m></h4><div style="font-size:15px">Same-size matrices <b>add entry by entry</b>, and <m>kA</m> multiplies <b>every</b> entry by <m>k</m>. Since <m>kI = [k, 0; 0, k]</m>, the matrix <m>A − kI</m> takes <m>k</m> off the diagonal only.
+  <span class="m eq">[2, 1; 1, 2] − 3I = [−1, 1; 1, −1]</span>You will need this for eigenvalues next week.</div></div>
+ <div class="prob"><div class="goalmini">You can solve with an inverse.</div><h4>Problem 8</h4><div class="parts">
+  <div class="part">(1) <m>2x + y = 7</m>, <m>x + y = 4</m> <button class="reveal" data-a="#[1, −1; −1, 2] (7, 4) = (3, 1)#">Answer</button></div>
+  <div class="part">(2) Which <m>k</m> makes <m>[k, 2; 3, 6]</m> not invertible? <button class="reveal" data-a="#6k − 6 = 0#, so #k = 1#.">Answer</button></div>
+  <div class="part">(3) <m>[5, 1; 0, 2] − 2I</m> <button class="reveal" data-a="#[3, 1; 0, 0]#">Answer</button></div>
+ </div></div>
+</section>
+
+<!-- 29 -->
+<section class="pg" data-t="04 Together and mistake" data-ep="4">
+ <div class="together"><div class="tag">Together</div><p>Invert <m>A = [5, 3; 3, 2]</m>.</p>
+  <p style="margin-top:8px"><b>1</b> <m>ad − bc = 10 − 9 =</m> <span class="blank" data-k="1"></span></p>
+  <p><b>2</b> Swap <m>a</m>, <m>d</m> and flip <m>b</m>, <m>c</m>: <span class="blank" data-k="[2, −3; −3, 5]"></span></p>
+  <p><b>3</b> Check top left: <m>5 · 2 + 3 · (−3) =</m> <span class="blank" data-k="1"></span></p>
+  <div class="picks"><button>[2, −3; −3, 5]</button><button>1</button><button>[5, −3; −3, 2]</button><button>1</button><button>19</button></div>
+  <p class="done">The check gives 1, as I should.</p></div>
+ <div class="cm"><span class="nar">A bright idea</span>
+  <div class="say j" data-mood="happy"><div>Inverse of 5 is <m>\frac{1}{5}</m>. So flip every entry!</div></div>
+  <div class="say d shout" data-mood="sad"><div><span class="sfx">Crunch!</span> Multiply and see.</div></div></div>
+ <div class="warn"><h4>Common mistake: 1 over each entry</h4>
+  <p class="no"><m>[\frac{1}{3}, 1; \frac{1}{5}, \frac{1}{2}]</m></p><p class="yes"><m>[2, −1; −5, 3]</m></p>
+  <p style="font-size:14.5px">For <m>[3, 1; 5, 2]</m> the wrong one gives top left <m>3 · \frac{1}{3} + 1 · \frac{1}{5} = 1.2</m>, not 1. <b>Rule:</b> swap, flip, divide, then check for <m>I</m>.</p></div>
+</section>
+
+<!-- 30 -->
+<section class="pg" data-t="04 Think further: two moves" data-ep="4">
+ <div class="further"><div class="tag">Think further</div><p>You put on socks <m>B</m>, then shoes <m>A</m>. The whole move is <m>AB</m>. How do you undo it? Choose.</p>
+  <div class="mc">
+   <button data-w="That takes socks off first, under the shoes. With #A = [1, 1; 0, 1]#, #B = [2, 0; 0, 1]#, #A^{−1} B^{−1} AB# has top right #−0.5#, not 0. Rule: undo the last move first."><m>A^{−1} B^{−1}</m></button>
+   <button data-r="Undo the last move first: #B^{−1} A^{−1} A B = B^{−1} I B = I#."><m>B^{−1} A^{−1}</m></button>
+   <button data-w="That is another move forward, not an undo. With #A = [1, 1; 0, 1]#, #B = [2, 0; 0, 1]#, #BA AB# has top left #4#, not #1#. Rule: an undo uses inverses."><m>BA</m></button></div></div>
+ <svg class="fig" viewBox="0 0 360 170" id="socks"></svg>
+ <div class="board"><h4>Socks and shoes rule</h4><span class="m eq">(AB)^{−1} = B^{−1} A^{−1}</span><small>Last on, first off. Both <m>A</m> and <m>B</m> must be invertible.</small></div>
+ <div class="cm"><div class="say j" data-mood="proud"><div>My feet finally understand algebra.</div></div></div>
+</section>
+
+<!-- 31 -->
+<section class="pg explore" data-t="Explore: the spaceship">
+ <div class="strip"><div class="n">✦</div><div><small>Explore and connect</small><h1>The spaceship and the robot cat</h1></div></div>
+ <p style="font-size:15px">The cover question! A ship has corners <m>(0, 2)</m>, <m>(−1, −1)</m>, <m>(1, −1)</m>. Turn it a quarter circle to the left with <m>R = [0, −1; 1, 0]</m>.</p>
+ <svg class="fig" viewBox="0 0 360 200" id="ship"></svg>
+ <div class="cm">
+  <div class="say j" data-mood="wow"><div>New corners: <m>(−2, 0)</m>, <m>(1, −1)</m>, <m>(1, 1)</m>. Four numbers turned the ship!</div></div>
+  <div class="say d" data-mood="proud"><div>And a game does this for thousands of corners, many times a second.</div></div></div>
+ <div class="side"><b>Note</b><span>A matrix keeps <m>(0, 0)</m> fixed. To <b>move</b> the ship across the screen, add a vector: <m>R v + (5, 2)</m>.</span></div>
+ <h2 class="sec">How alike are two words?</h2>
+ <svg class="fig" viewBox="0 0 360 180" id="words"></svg>
+ <p style="font-size:15px">AI stores each word as a vector (with hundreds of numbers; here only 2, made up). A small angle means similar meaning.</p>
+ <div class="prob"><h4>cat <m>(3, 1)</m>, kitten <m>(2, 1)</m>, truck <m>(−1, 3)</m></h4><div class="parts">
+  <div class="part">(1) <m>cos θ</m> for cat and kitten <button class="reveal" data-a="#\frac{7}{\sqrt{10} \sqrt{5}} ≈ 0.99#: nearly the same direction.">Answer</button></div>
+  <div class="part">(2) cat and truck <button class="reveal" data-a="Dot #−3 + 3 = 0#: a right angle. Unrelated.">Answer</button></div></div></div>
+</section>
+
+<!-- 32 -->
+<section class="pg tool" data-t="Tech tool: bend a shape">
+ <div class="strip"><div class="n">⚙</div><div><small>Tech tool</small><h1>Bend a shape</h1></div></div>
+ <p style="font-size:15px">Move the four numbers of <m>A</m>. <b style="color:#8b94a5">Grey</b> is the start, <b style="color:var(--blue)">blue</b> is after <m>A</m>.</p>
+ <div id="u7pre" style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px"></div>
+ <svg class="fig" viewBox="0 0 360 340" id="tool"></svg>
+ <div style="display:grid;grid-template-columns:1fr 1fr;gap:0 14px">
+  <div><label><m>a</m> = <span id="u7av">1</span></label><input type="range" id="u7a" min="-2" max="2" step="0.5" value="1"></div>
+  <div><label><m>b</m> = <span id="u7bv">1</span></label><input type="range" id="u7b" min="-2" max="2" step="0.5" value="1"></div>
+  <div><label><m>c</m> = <span id="u7cv">0</span></label><input type="range" id="u7c" min="-2" max="2" step="0.5" value="0"></div>
+  <div><label><m>d</m> = <span id="u7dv">1</span></label><input type="range" id="u7d" min="-2" max="2" step="0.5" value="1"></div></div>
+ <div class="read"><div>matrix<b id="u7m"></b></div><div>ad − bc<b id="u7det"></b></div></div>
+ <div class="read" style="grid-template-columns:1fr"><div>inverse<b id="u7inv"></b></div></div>
+ <p id="u7msg" style="font-size:14.5px;font-weight:700"></p>
+ <div class="cm"><div class="say j" data-mood="wow"><div>When <m>ad − bc</m> is negative, the letter F comes out mirrored!</div></div>
+  <div class="say d" data-mood="point"><div>And at 0 it is flat. Try <m>a = 1, b = 2, c = 0.5, d = 1</m>.</div></div></div>
+</section>
+
+<!-- 33 -->
+<section class="pg review" data-t="Review: summary" data-day="u35">
+ <div class="strip"><div class="n">✔</div><div><small>Chapter review</small><h1>The week on one page</h1></div></div>
+ <svg class="fig" viewBox="0 0 360 150" id="mapW"></svg>
+ <div class="sum"><h4>01 Vectors</h4><p><span class="hl"><m>|v| = \sqrt{a^2 + b^2}</m></span> · <span class="hl"><m>u · v = ac + bd = |u| |v| cos θ</m></span> · right angle when <m>u · v = 0</m>.</p></div>
+ <div class="sum"><h4>02 Systems</h4><p>Swap, scale (not by 0), add a multiple. <span class="hl"><m>[0, 0 | 5]</m>: none</span>. <span class="hl">No pivot: free unknown</span>.</p></div>
+ <div class="sum"><h4>03 Matrices</h4><p><span class="hl">Columns = where <m>(1, 0)</m> and <m>(0, 1)</m> land</span>. <span class="hl"><m>AB</m>: <m>B</m> first</span>, row times column. Usually <m>AB != BA</m>.</p></div>
+ <div class="sum"><h4>04 Inverses</h4><p><span class="hl"><m>A^{−1} = \frac{1}{ad − bc} [d, −b; −c, a]</m></span>. None when <m>ad − bc = 0</m>. <m>A v = w</m> gives <m>v = A^{−1} w</m>.</p></div>
+ <p class="hint">Day 35 is the weekly test. <a href="../lesson.html#u35">Take it here ›</a></p>
+</section>
+
+<section class="pg review" data-t="Review: Basic 01 to 10">
+ <div class="strip"><div class="n">A</div><div><small>Basic 01–10</small><h1>Warm up</h1></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>1 &nbsp;<m>(2, −3) + (5, 7)</m></h4>
+  <div class="mc">
+   <button data-r="Part by part: #2 + 5 = 7#, #−3 + 7 = 4#."><m>(7, 4)</m></button>
+   <button data-w="The minus was lost: #3 + 7 = 10#. But #−3 + 7 = 4#. Rule: keep the signs."><m>(7, 10)</m></button>
+   <button data-w="You added all four into one number, #2 − 3 + 5 + 7 = 11#. Test: #(1, 0) + (0, 1) = (1, 1)#. Rule: a sum of vectors is a vector."><m>11</m></button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>2 &nbsp;Length of <m>(6, 8)</m></h4>
+  <div class="part"><button class="reveal" data-a="#\sqrt{36 + 64} = \sqrt{100} = 10#.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>3 &nbsp;<m>(1, 4) · (3, −2)</m></h4>
+  <div class="mc">
+   <button data-w="The minus was lost: #3 + 8 = 11#. But #4 · (−2) = −8#. Rule: keep the signs."><m>11</m></button>
+   <button data-r="#1 · 3 + 4 · (−2) = 3 − 8 = −5#."><m>−5</m></button>
+   <button data-w="These are the products before adding. #3 + (−8) = −5#. Rule: a dot product is one number."><m>(3, −8)</m></button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>4 &nbsp;Vector from <m>A(2, 3)</m> to <m>B(6, 0)</m> and its length</h4>
+  <div class="part"><button class="reveal" data-a="Tip minus tail: #(4, −3)#. Length #\sqrt{16 + 9} = 5#.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>5 &nbsp;R2 − R1 in <m>[1, 1 | 5; 1, 3 | 11]</m> gives row 2 =</h4>
+  <div class="mc">
+   <button data-w="The bar number was not subtracted. #11 − 5 = 6#. Rule: a move acts on the whole row."><m>[0, 2 | 11]</m></button>
+   <button data-w="That added the rows: #1 + 1 = 2#. The x term stays. Rule: subtract every entry."><m>[2, 4 | 16]</m></button>
+   <button data-r="#1 − 1 = 0#, #3 − 1 = 2#, #11 − 5 = 6#. So #y = 3#."><m>[0, 2 | 6]</m></button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>6 &nbsp;Solve <m>x + y = 8</m>, <m>x − y = 2</m></h4>
+  <div class="part"><button class="reveal" data-a="Add: #2x = 10#, #x = 5#. Then #y = 3#. Check: #5 − 3 = 2#.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>7 &nbsp;<m>[2, 1; 0, 3] (1, 4)</m></h4>
+  <div class="mc">
+   <button data-w="Columns were used as rows: #(2, 1 + 12)#. The top row is #(2, 1)#: #2 + 4 = 6#. Rule: row with vector."><m>(2, 13)</m></button>
+   <button data-r="Top #2 + 4 = 6#. Bottom #0 + 12 = 12#."><m>(6, 12)</m></button>
+   <button data-w="Only the diagonal was used: #2 · 1# and #3 · 4#. The 1 gives 4 more: #2 + 4 = 6#. Rule: use the full row."><m>(2, 12)</m></button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>8 &nbsp;Matrix sending <m>(1, 0)</m> to <m>(0, 1)</m> and <m>(0, 1)</m> to <m>(1, 0)</m></h4>
+  <div class="part"><button class="reveal" data-a="Columns #(0, 1)# and #(1, 0)#: #[0, 1; 1, 0]#. It swaps x and y.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>9 &nbsp;<m>ad − bc</m> for <m>[3, 5; 1, 2]</m></h4>
+  <div class="mc">
+   <button data-r="#3 · 2 − 5 · 1 = 6 − 5 = 1#."><m>1</m></button>
+   <button data-w="You added: #6 + 5 = 11#. The formula subtracts: #6 − 5 = 1#. Rule: #ad − bc#."><m>11</m></button>
+   <button data-w="Wrong pairs: #3 · 5 − 1 · 2 = 13#. The diagonal is #a d = 3 · 2 = 6#. Rule: a with d, b with c."><m>13</m></button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>10 &nbsp;Inverse of <m>[3, 5; 1, 2]</m></h4>
+  <div class="part"><button class="reveal" data-a="#ad − bc = 1#: #[2, −5; −1, 3]#. Check top left: #3 · 2 + 5 · (−1) = 1#.">Show solution</button></div></div>
+</section>
+
+<section class="pg review" data-t="Review: Standard 11 to 20">
+ <div class="strip"><div class="n">B</div><div><small>Standard 11–20</small><h1>Level up</h1></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>11 &nbsp;Angle between <m>(2, 0)</m> and <m>(1, \sqrt{3})</m></h4>
+  <div class="mc">
+   <button data-w="#cos 30° ≈ 0.87#, but here #cos θ = \frac{2}{2 · 2} = 0.5#. Rule: divide the dot by both lengths."><m>30°</m></button>
+   <button data-r="Dot #2#, lengths #2# and #2#, so #cos θ = \frac{1}{2}#."><m>60°</m></button>
+   <button data-w="A right angle needs dot #0#, but #2 · 1 + 0 = 2#. Rule: 90° only when the dot is zero."><m>90°</m></button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>12 &nbsp;Find <m>k</m>: <m>(k, 3)</m> is perpendicular to <m>(4, −8)</m></h4>
+  <div class="part"><button class="reveal" data-a="#4k − 24 = 0#, so #k = 6#. Check: #24 − 24 = 0#.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>13 &nbsp;<m>2x + 4y = 6</m>, <m>x + 2y = 5</m></h4>
+  <div class="mc">
+   <button data-w="#ad − bc = 2 · 2 − 4 · 1 = 0#: the lines are parallel or equal. Rule: check for a zero row.">one solution</button>
+   <button data-w="Half of equation 1 is #x + 2y = 3#, not #5#. #3 != 5#. Rule: compare the right sides too.">endless</button>
+   <button data-r="R1 ÷ 2 gives #x + 2y = 3#. Then #3 = 5# is impossible.">none</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>14 &nbsp;Solve <m>[1, 1, 1 | 6; 0, 1, 2 | 8; 0, 0, 1 | 3]</m></h4>
+  <div class="part"><button class="reveal" data-a="From the bottom: #z = 3#, #y + 6 = 8# so #y = 2#, #x + 5 = 6# so #x = 1#.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>15 &nbsp;All solutions of <m>x + 2y = 4</m>, <m>3x + 6y = 12</m></h4>
+  <div class="part"><button class="reveal" data-a="R2 − 3R1 is #0 = 0#. #y = t# is free: #(4 − 2t, t)#.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>16 &nbsp;<m>[1, 2; 3, 4] [2, 0; 1, 1]</m></h4>
+  <div class="mc">
+   <button data-r="Row 1: #2 + 2 = 4#, #0 + 2 = 2#. Row 2: #6 + 4 = 10#, #0 + 4 = 4#."><m>[4, 2; 10, 4]</m></button>
+   <button data-w="Box by box: #1 · 2#, #2 · 0#. Top left is #(1, 2) · (2, 1) = 4#. Rule: row times column."><m>[2, 0; 3, 4]</m></button>
+   <button data-w="That is the other order, #BA#: #(2, 0) · (1, 3) = 2#. Rule: rows come from the left matrix."><m>[2, 4; 4, 6]</m></button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>17 &nbsp;Find <m>AB</m> and <m>BA</m> for <m>A = [2, 0; 0, 1]</m>, <m>B = [0, 1; 1, 0]</m></h4>
+  <div class="part"><button class="reveal" data-a="#AB = [0, 2; 1, 0]#, #BA = [0, 1; 2, 0]#. Not equal.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>18 &nbsp;Inverse of <m>[2, 1; 4, 3]</m></h4>
+  <div class="mc">
+   <button data-w="Not divided by #ad − bc = 2#. Top left of the product is #6 − 4 = 2#, not 1. Rule: divide every entry."><m>[3, −1; −4, 2]</m></button>
+   <button data-r="#ad − bc = 2#. Swap, flip, divide by 2."><m>[\frac{3}{2}, −\frac{1}{2}; −2, 1]</m></button>
+   <button data-w="1 over each entry: top left of the product is #1 + \frac{1}{4} = 1.25#. Rule: swap, flip, divide."><m>[\frac{1}{2}, 1; \frac{1}{4}, \frac{1}{3}]</m></button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>19 &nbsp;Use your inverse from 18 to solve <m>2x + y = 5</m>, <m>4x + 3y = 13</m></h4>
+  <div class="part"><button class="reveal" data-a="#(\frac{15}{2} − \frac{13}{2}, −10 + 13) = (1, 3)#. Check: #2 + 3 = 5#, #4 + 9 = 13#.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>20 &nbsp;Which has <b>no</b> inverse?</h4>
+  <div class="mc">
+   <button data-w="#4 − 6 = −2#, not 0, so it has one. Rule: no inverse only when #ad − bc = 0#."><m>[1, 2; 3, 4]</m></button>
+   <button data-w="#0 − 1 = −1#, not 0. It swaps x and y, and swapping again undoes it. Rule: check #ad − bc#."><m>[0, 1; 1, 0]</m></button>
+   <button data-r="#3 · 4 − 6 · 2 = 0#. Column 2 is twice column 1."><m>[3, 6; 2, 4]</m></button>
+  </div></div>
+</section>
+
+<section class="pg review boss" data-t="Boss battle and chapter clear">
+ <div class="strip"><div class="n">☠</div><div><small>Challenge 21–25</small><h1>Boss battle!</h1></div></div>
+ <div class="cm"><svg class="fig" viewBox="0 0 360 150" id="bossArt"></svg>
+  <div class="hp" data-hits="5">BOSS HP <i></i></div>
+  <div class="say d" data-mood="point"><div>The Squasher flattens every picture it sees! Each problem you crack takes one fifth of its HP.</div></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>21 &nbsp;Find <m>A</m> if <m>A (1, 1) = (3, 7)</m> and <m>A (1, −1) = (−1, −1)</m></h4>
+  <div class="part"><button class="reveal" data-a="Top row: #a + b = 3#, #a − b = −1#: #a = 1#, #b = 2#. Bottom: #c + d = 7#, #c − d = −1#: #c = 3#, #d = 4#. #A = [1, 2; 3, 4]#.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>22 &nbsp;For which <m>k</m> has <m>x + ky = 1</m>, <m>kx + 4y = 2</m> <b>no</b> solution?</h4>
+  <div class="mc">
+   <button data-w="At #k = 2#: #x + 2y = 1# and #2x + 4y = 2# are the same line, endless. Rule: check the right sides."><m>2</m></button>
+   <button data-r="#ad − bc = 4 − k^2 = 0# gives #k = ±2#. At #−2#, R2 + 2R1 is #0 = 4#."><m>−2</m></button>
+   <button data-w="At #k = 0#: #x = 1#, #y = 0.5#, one solution. Rule: trouble needs #ad − bc = 0#."><m>0</m></button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>23 &nbsp;If <m>|u| = |v|</m>, show that <m>u + v</m> and <m>u − v</m> are perpendicular.</h4>
+  <div class="part"><button class="reveal" data-a="#(u + v) · (u − v)#<br>#= u · u − u · v + v · u − v · v#<br>#= |u|^2 − |v|^2 = 0#. So the diagonals of a rhombus cross at right angles.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>24 &nbsp;<m>[1, 1; 0, 1]</m> used 10 times is</h4>
+  <div class="mc">
+   <button data-w="Every entry was times 10. Try twice: the result is #[1, 2; 0, 1]#, not #[2, 2; 0, 2]#. Rule: multiply matrices, not entries."><m>[10, 10; 0, 10]</m></button>
+   <button data-w="Using it twice already gives #[1, 2; 0, 1]#. It changes each time. Rule: test small cases."><m>[1, 1; 0, 1]</m></button>
+   <button data-r="Each shear adds 1 to the top right: #[1, 2; 0, 1]#, #[1, 3; 0, 1]#, and so on."><m>[1, 10; 0, 1]</m></button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>25 &nbsp;Which vectors does <m>[2, 1; 1, 2]</m> simply stretch by 3?</h4>
+  <div class="part"><button class="reveal" data-a="#A v = 3v# means #(A − 3I) v = (0, 0)#, with #A − 3I = [−1, 1; 1, −1]#. So #y = x#: every #(t, t)#. Check: #A (1, 1) = (3, 3)#. These are eigenvectors: next week!">Show solution</button></div></div>
+ <div class="cm clear"><span class="sfx">Chapter clear!</span>
+  <svg class="fig" viewBox="0 0 360 122" id="clearArt"></svg>
+  <p style="font-weight:700">Stars this chapter: <span class="startotal">0</span></p>
+  <div class="say j" data-mood="proud"><div>Arrows, grids, moves and undo. I can build my game!</div></div>
+  <div class="say d" data-mood="laugh"><div>Next, Chapter 8: eigenvalues, the arrows a matrix only stretches.</div></div></div>
+</section>
+</div>
+
+<nav id="bar"><button id="prev">‹</button><button id="cbtn">Contents</button><span id="pno"></span><button class="nx" id="next">Next ›</button></nav><div id="toc"><div><h3>Contents</h3><div id="tocl"></div></div></div>
+<script src="book.js"></script>
+<script src="toon.js"></script>
+<script>
+/* pictures and the tool */
+const u7_R='#ef5f6b',u7_B='#2f7de1',u7_G='#16a39a',u7_Y='#ffc93c',u7_V='#7a5cd6',u7_D='#5b6576';
+const u7_n=v=>String(+v.toFixed(3)).replace('-','−');
+/* square paper: one unit is as wide as it is high. cx, cy = pixel of the origin, u = pixels per unit, box = [x, y, w, h] */
+function u7_g(cx,cy,u,[bx,by,bw,bh],ax=true){const X=x=>+(cx+x*u).toFixed(1),Y=y=>+(cy-y*u).toFixed(1);let s=`<rect x="${bx}" y="${by}" width="${bw}" height="${bh}" rx="10" fill="#f4f6f9"/>`;
+ for(let i=Math.ceil((bx-cx)/u);X(i)<=bx+bw;i++)s+=stroke(`M${X(i)} ${by+2}V${by+bh-2}`,i||!ax?'#dde3ec':'#8b94a5',i||!ax?1:1.6);
+ for(let j=Math.ceil((cy-by-bh)/u);Y(j)>=by;j++)s+=stroke(`M${bx+2} ${Y(j)}H${bx+bw-2}`,j||!ax?'#dde3ec':'#8b94a5',j||!ax?1:1.6);
+ return {X,Y,s}}
+const u7_a=(g,x0,y0,x1,y1,c=u7_R,w=3.5)=>x0===x1&&y0===y1?`<circle cx="${g.X(x0)}" cy="${g.Y(y0)}" r="4" fill="${c}"/>`:arrow(g.X(x0),g.Y(y0),g.X(x1),g.Y(y1),c,w);
+const u7_path=(g,pts)=>'M'+pts.map(([x,y])=>g.X(x)+' '+g.Y(y)).join('L')+'Z';
+const u7_poly=(g,pts,fill,line='#1d2433',x='')=>`<path d="${u7_path(g,pts)}" fill="${fill}" stroke="${line}" stroke-width="2" stroke-linejoin="round" ${x}/>`;
+const u7_dash=(g,x0,y0,x1,y1,c='#9aa3b2')=>stroke(`M${g.X(x0)} ${g.Y(y0)}L${g.X(x1)} ${g.Y(y1)}`,c,2,'stroke-dasharray="5 4"');
+const u7_t=(x,y,t,c=INK,s=13)=>label(x,y,t,{c,s,halo:true});
+const u7_m=(x,y,t,o={})=>label(x,y,t,{w:600,s:16,x:'font-family="STIX Two Text,serif"',...o});
+const u7_box=(x,y,w,h,f,r=8)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${f}" stroke="#1d2433" stroke-width="2"/>`;
+/* a matrix or column written with square brackets; rows = [[..],..]; fills[r][c] optional */
+function u7_mat(x,y,rows,fills,cw=28,ch=26,col=INK){const n=rows[0].length,w=n*cw,h=rows.length*ch;let s=stroke(`M${x+5} ${y}H${x}V${y+h}H${x+5}M${x+w-5} ${y}H${x+w}V${y+h}H${x+w-5}`,col,2);
+ rows.forEach((r,i)=>r.forEach((v,j)=>{const f=fills&&fills[i]&&fills[i][j];if(f)s+=`<rect x="${x+j*cw+3}" y="${y+i*ch+2}" width="${cw-6}" height="${ch-4}" rx="5" fill="${f}"/>`;s+=u7_m(x+j*cw+cw/2,y+i*ch+ch/2+6,v)}));return s}
+const u7_sq=[[0,0],[1,0],[1,1],[0,1]],u7_mv=(A,[x,y])=>[A[0]*x+A[1]*y,A[2]*x+A[3]*y];
+const u7_house=[[0,0],[2,0],[2,2],[1,3],[0,2]],u7_F=[[0,0],[.5,0],[.5,.8],[1,.8],[1,1.2],[.5,1.2],[.5,1.6],[1.3,1.6],[1.3,2],[0,2]];
+
+/* opener */
+{const g=u7_g(180,150,30,[10,6,340,178],false);
+ S('coverArt',g.s+u7_poly(g,[[-5,0],[-3,0],[-3,2],[-5,2]],'#fff')+u7_poly(g,[[-2,0],[0,0],[1,2],[-1,2]],'#ffe48a')+u7_a(g,1.5,0,3.5,2,u7_R,5)+u7_a(g,3.5,2,5.2,1,u7_B,5)+u7_a(g,1.5,0,5.2,1,u7_G,5)+toonAt('j','wow',40,6,.9)+toonAt('d','cheer',120,6,.9)+u7_t(g.X(4.6),g.Y(3),'u + v',u7_G,18))}
+/* 01 */
+{const g=u7_g(120,160,30,[0,0,360,190],false);
+ S('island',bg(190,'#cfeaf8')+`<path d="M40 175Q30 70 130 40Q250 10 320 70Q350 140 280 175Z" fill="#ffe9a8" stroke="#1d2433" stroke-width="2.5"/>`+u7_dash(g,0,0,4,0,u7_D)+u7_dash(g,4,0,4,3,u7_D)+u7_a(g,0,0,4,3,u7_R,4)+toonAt('j','think',80,128,.6)+stroke(`M${g.X(4)-8} ${g.Y(3)-8}l16 16M${g.X(4)+8} ${g.Y(3)-8}l-16 16`,u7_R,5)+u7_t(g.X(2),g.Y(0)+18,'4 east')+u7_t(g.X(4)+34,g.Y(1.5),'3 north')+u7_t(g.X(4),g.Y(3)-16,'treasure')+stroke('M320 160v-34M314 134l6-10 6 10',INK,2.5)+u7_t(320,174,'N'))}
+{const g=u7_g(60,150,32,[0,0,360,180],false);let s=g.s;
+ [[0,0,u7_R],[4,1,u7_B],[6,-.2,u7_G]].forEach(([x,y,c])=>{s+=u7_dash(g,x,y,x+3,y,c)+u7_dash(g,x+3,y,x+3,y+2,c)+u7_a(g,x,y,x+3,y+2,c)});
+ S('parts',s+u7_t(g.X(1.5),g.Y(0)+17,'3 right')+u7_t(g.X(3)+4,g.Y(.45),'2 up')+u7_t(g.X(1),g.Y(1.3),'(3, 2)',u7_R,15)+u7_t(g.X(0)-4,g.Y(0)+17,'tail',u7_D,12)+u7_t(g.X(3),g.Y(2)-9,'tip',u7_D,12))}
+{const g=u7_g(90,160,42,[0,0,360,180],false);S('addFig',g.s+u7_a(g,0,0,3,1,u7_R)+u7_a(g,3,1,4,3,u7_B)+u7_a(g,0,0,4,3,u7_G,4)+u7_t(g.X(2),g.Y(.4)+8,'u = (3, 1)',u7_R)+u7_t(g.X(3.6)+46,g.Y(2),'v = (1, 2)',u7_B)+u7_t(g.X(1.5),g.Y(1.9),'u + v = (4, 3)',u7_G))}
+{const g=u7_g(150,85,30,[0,0,360,140]);S('scaleFig',g.s+u7_a(g,0,0,4,2,u7_R)+u7_a(g,0,0,2,1,INK,5)+u7_a(g,0,0,-2,-1,u7_B)+u7_t(g.X(4)+34,g.Y(2)+8,'2v',u7_R,15)+u7_t(g.X(2)+8,g.Y(1)+20,'v = (2, 1)')+u7_t(g.X(-2)-22,g.Y(-1),'−v',u7_B,15))}
+{const g=u7_g(110,155,32,[0,0,360,180],false);S('lenFig',g.s+u7_poly(g,[[0,0],[3,0],[3,4]],'#fff6d9','#9aa3b2')+stroke(`M${g.X(3)-12} ${g.Y(0)}v-12h12`,INK,2)+u7_a(g,0,0,3,4,u7_R,4)+u7_t(g.X(1.5),g.Y(0)+18,'3')+u7_t(g.X(3)+14,g.Y(2),'4')+u7_t(g.X(1)-4,g.Y(2.2),'5',u7_R,18)+u7_m(g.X(5.7),g.Y(2),'3² + 4² = 5²'))}
+{const g=u7_g(80,145,52,[0,0,360,170],false);S('cosFig',g.s+u7_dash(g,1,2,3,1,u7_V)+u7_a(g,0,0,3,1,u7_R)+u7_a(g,0,0,1,2,u7_B)+stroke(`M${g.X(.6)} ${g.Y(.2)}A33 33 0 0 0 ${g.X(.28)} ${g.Y(.56)}`,INK,2)+u7_t(g.X(.65),g.Y(.55),'θ',INK,16)+u7_t(g.X(3)+10,g.Y(1)+18,'u = (3, 1)',u7_R)+u7_t(g.X(1),g.Y(2)-9,'v = (1, 2)',u7_B)+u7_t(g.X(2)+30,g.Y(1.6),'u − v',u7_V))}
+S('signFig',[[60,[1,1.2],'&lt; 90°','u · v &gt; 0',u7_G],[180,[0,1.4],'= 90°','u · v = 0',INK],[300,[-1,1.2],'&gt; 90°','u · v &lt; 0',u7_R]].map(([x,v,a,b,c])=>{const g=u7_g(x-10,78,36,[x-56,4,112,112],false);return g.s+u7_a(g,0,0,1.5,0,INK)+u7_a(g,0,0,v[0],v[1],c)+u7_t(x,96,a,c)+u7_t(x,112,b,c)}).join(''));
+/* 02 */
+S('bills',bg(150,'#fff7e0')+[[30,'2 teas + 1 bun','$13',2],[196,'1 tea + 1 bun','$8',1]].map(([x,t,v,n])=>{let s=u7_box(x,8,134,134,'#fff',4);for(let k=0;k<n;k++){const a=x+(n===2?22:44)+k*38;s+=`<path d="M${a} 34h24l-4 40h-16z" fill="#e8c39e" stroke="#1d2433" stroke-width="2"/>`+stroke(`M${a+16} 34l7-18`,u7_R,4)+[5,12,19].map(d=>`<circle cx="${a+d}" cy="68" r="3" fill="#1d2433"/>`).join('')}
+ s+=`<ellipse cx="${x+(n===2?107:92)}" cy="62" rx="17" ry="13" fill="#ffd9a0" stroke="#1d2433" stroke-width="2"/>`;return s+label(x+67,100,t,{s:13})+label(x+67,128,'total '+v,{s:18,c:u7_R})}).join(''));
+S('aug',bg(120,'#fff')+u7_m(70,48,'2x + y = 13')+u7_m(70,80,'x + y = 8')+arrow(132,60,170,60)+u7_mat(188,32,[['2','1','13'],['1','1','8']],[['#e8f1fd','#fdecee','#fff6d9'],['#e8f1fd','#fdecee','#fff6d9']],44,30)+stroke('M276 34V90',INK,2)+label(210,22,'x',{c:u7_B,s:14})+label(254,22,'y',{c:u7_R,s:14})+label(298,22,'total',{c:'#8a5a00'})+label(180,112,'row = equation,  column = unknown',{c:u7_D,s:11}));
+S('stairs',bg(120,'#f0ebff')+u7_mat(100,16,[['1','1','1','6'],['0','1','−1','−1'],['0','0','3','9']],[['#ffc93c'],['#e8f1fd','#ffc93c'],['#e8f1fd','#e8f1fd','#ffc93c']],40,30)+stroke('M219 18V104',INK,2)+stroke('M102 46H141V76H181V104',u7_R,3)+u7_t(48,36,'pivots',u7_D,12)+arrow(72,36,100,32,u7_D,2)+arrow(322,96,322,24,u7_G,3)+label(322,112,'solve up',{c:'#0e7c75',s:11}));
+S('lines3',bg(140,'#fff')+[[62,'one'],[180,'none'],[298,'endless']].map(([x,t],k)=>{const g=u7_g(x-30,92,20,[x-54,6,108,106],false);let l=[[[-1,3],[4,-1]],[[-1,-1],[4,2]]];if(k===1)l=[[[-1,1],[4,4]],[[-1,-.8],[4,2.2]]];const L=(q,c,w,d='')=>stroke(`M${g.X(q[0][0])} ${g.Y(q[0][1])}L${g.X(q[1][0])} ${g.Y(q[1][1])}`,c,w,d);
+ let s=g.s;if(k===2)s+=L([[-1,0],[4,3]],u7_R,6)+L([[-1,0],[4,3]],u7_B,3,'stroke-dasharray="8 7"');else s+=L(l[0],u7_R,3)+L(l[1],u7_B,3);if(k===0)s+=`<circle cx="${g.X(1.75)}" cy="${g.Y(.8)}" r="5" fill="#1d2433"/>`;return s+label(x,132,t,{s:14})}).join(''));
+S('water',bg(100,'#e8f1fd')+(()=>{const O=(x,y,c,r)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" stroke="#1d2433" stroke-width="2"/>`;const H=(x,y)=>O(x,y,'#fff',9),Ox=(x,y)=>O(x,y,u7_R,13);
+ return [28,60].map(y=>H(36,y)+H(52,y)).join('')+label(84,49,'+',{s:22})+Ox(122,44)+Ox(146,44)+arrow(176,44,218,44)+[[268,40],[322,40]].map(([x,y])=>H(x-16,y+12)+Ox(x,y)+H(x+16,y+12)).join('')+label(44,92,'2 H₂',{s:13})+label(134,92,'1 O₂',{s:13})+label(295,92,'2 H₂O',{s:13})})());
+/* 03 */
+S('game',(()=>{const dog=(x,f)=>`<g transform="translate(${x} 40) scale(${f} 1)"><rect x="-30" y="30" width="55" height="34" rx="14" fill="#d9a066" stroke="#1d2433" stroke-width="2.5"/><circle cx="28" cy="24" r="22" fill="#e8b57a" stroke="#1d2433" stroke-width="2.5"/><path d="M14 8l-6 24 16-12z" fill="#8a5a34" stroke="#1d2433" stroke-width="2"/><circle cx="36" cy="20" r="3" fill="#1d2433"/><circle cx="49" cy="28" r="5" fill="#1d2433"/>`+stroke('M-22 64v16M14 64v16M-30 36q-16-6-12-20',INK,5)+'</g>';
+ return bg(150,'#dff5e3')+stroke('M10 122H350','#5a9e66',4)+dog(80,1)+dog(280,-1)+`<path d="M180 12V140" stroke="#7a5cd6" stroke-width="2.5" stroke-dasharray="6 5"/>`+u7_t(180,140,'mirror',u7_V)})());
+S('rowDot',bg(130,'#fff')+u7_mat(30,30,[['a','b'],['c','d']],[['#ffe48a','#ffe48a'],['#cdeeea','#cdeeea']],36,32)+u7_mat(116,30,[['x'],['y']],[['#fdecee'],['#fdecee']],36,32)+label(172,68,'=',{s:22})+u7_box(194,30,146,30,'#ffe48a')+u7_m(267,51,'ax + by')+u7_box(194,66,146,30,'#cdeeea')+u7_m(267,87,'cx + dy')+label(66,114,'matrix',{c:u7_D})+label(134,114,'vector',{c:u7_D})+label(267,114,'new vector',{c:u7_D})+label(267,20,'row · vector',{c:u7_D,s:11}));
+{const g=u7_g(80,200,30,[0,0,360,220],false);S('combo',g.s+u7_a(g,0,0,2,0,u7_R,4)+u7_a(g,2,0,3,3,u7_B)+u7_a(g,3,3,4,6,u7_B)+u7_a(g,0,0,4,6,u7_G,4)+u7_t(g.X(1),g.Y(0)+16,'(2, 0)',u7_R)+u7_t(g.X(2.5)+36,g.Y(1.5),'(1, 3)',u7_B)+u7_t(g.X(3.5)+36,g.Y(4.5),'(1, 3)',u7_B)+u7_t(g.X(4)+36,g.Y(6)+6,'(4, 6)',u7_G,15)+u7_t(g.X(1.2),g.Y(3.4),'answer',u7_G))}
+S('four',[[0,0,'stretch',[2,0,0,1],'[2, 0; 0, 1]'],[182,0,'quarter turn',[0,-1,1,0],'[0, −1; 1, 0]'],[0,152,'flip',[1,0,0,-1],'[1, 0; 0, −1]'],[182,152,'shear',[1,1,0,1],'[1, 1; 0, 1]']].map(([x,y,t,A,w],k)=>{const g=u7_g(x+74,y+84,34,[x,y,178,148]),img=u7_sq.map(p=>u7_mv(A,p));
+ return g.s+u7_poly(g,u7_sq,'none','#8b94a5','stroke-dasharray="4 3"')+u7_poly(g,img,['#ffe48a','#cdeeea','#f0ebff','#fdecee'][k],INK,'fill-opacity=".8"')+u7_a(g,0,0,A[0],A[2],u7_R)+u7_a(g,0,0,A[1],A[3],u7_B)+u7_t(x+89,y+20,t)+u7_m(x+89,y+141,w,{s:14,halo:true})}).join(''));
+S('prodFig',bg(130,'#fff')+u7_mat(14,30,[['1','2'],['0','1']],[['#ffc93c','#ffc93c']])+u7_mat(92,30,[['3','0'],['1','2']],[['#ffc93c'],['#ffc93c']])+label(166,62,'=',{s:22})+u7_mat(182,30,[['5','4'],['1','2']],[['#ffc93c']])+label(42,104,'A (left)',{c:u7_D})+label(120,104,'B (first)',{c:u7_D})+label(210,104,'AB',{c:u7_D})+u7_m(298,48,'1·3 + 2·1')+u7_m(298,72,'= 5')+label(298,98,'row · column',{c:u7_D,s:11}));
+S('order',(()=>{const Sm=[2,0,0,1],Rm=[0,-1,1,0],sh=[[0,0],[1,0],[1,1],[.5,1.5],[0,1]],panel=(x,first,second,name)=>{const g=u7_g(x+112,148,32,[x,0,176,190]),p1=sh.map(p=>u7_mv(first,p)),p2=p1.map(p=>u7_mv(second,p));return g.s+u7_poly(g,sh,'#d8dee8')+u7_poly(g,p2,'#8fc0f5',INK,'fill-opacity=".85"')+u7_t(x+88,18,name)+u7_t(x+88,183,'ends here',u7_B,11)};
+ return panel(0,Sm,Rm,'stretch, then turn')+panel(184,Rm,Sm,'turn, then stretch')})());
+{const g=u7_g(60,170,48,[0,0,360,200]),img=u7_house.map(p=>u7_mv([1,1,0,1],p));S('shearHouse',g.s+u7_poly(g,u7_house,'#d8dee8')+u7_poly(g,img,'#8fc0f5',INK,'fill-opacity=".7"')+u7_a(g,0,2,2,2,u7_R)+u7_a(g,1,3,4,3,u7_R)+u7_t(g.X(1),g.Y(.4),'before')+u7_t(g.X(3),g.Y(.4),'after',u7_B)+u7_t(g.X(4)+30,g.Y(3)+4,'+3',u7_R)+u7_t(g.X(2)+18,g.Y(2)+18,'+2',u7_R))}
+/* 04 */
+S('undo',(()=>{const dog=(x,k)=>`<g transform="translate(${x} 100) matrix(1 0 ${-k} 1 0 0)">`+u7_box(-24,-30,48,30,'#d9a066')+`<circle cx="16" cy="-44" r="17" fill="#e8b57a" stroke="#1d2433" stroke-width="2"/><circle cx="21" cy="-47" r="2.5" fill="#1d2433"/><circle cx="33" cy="-41" r="4" fill="#1d2433"/><path d="M4 -58l-4 20 13-10z" fill="#8a5a34" stroke="#1d2433" stroke-width="2"/></g>`;
+ return bg(150,'#f0ebff')+dog(40,0)+dog(146,.6)+dog(310,0)+arrow(70,70,108,70)+u7_m(90,58,'A',{s:18})+arrow(230,70,276,70)+u7_m(253,58,'A⁻¹',{s:18})+label(44,132,'start')+label(182,132,'bent')+label(310,132,'fixed!',{c:'#0e7c75'})})());
+S('recipe',bg(140,'#fff')+u7_mat(36,40,[['a','b'],['c','d']],[['#ffe48a','#fdecee'],['#fdecee','#ffe48a']],38,34)+arrow(148,76,228,76)+u7_m(188,62,'÷ (ad − bc)',{s:14})+u7_mat(248,40,[['d','−b'],['−c','a']],[['#ffe48a','#fdecee'],['#fdecee','#ffe48a']],38,34)+label(74,26,'A',{c:u7_D,s:14})+label(286,26,'A⁻¹',{c:u7_D,s:14})+label(180,128,'yellow: swap     pink: flip the sign',{c:u7_D,s:11}));
+{const g=u7_g(90,190,28,[0,0,360,230],false),img=u7_sq.map(p=>u7_mv([1,2,2,4],p));S('flat',g.s+u7_poly(g,u7_sq,'#d8dee8')+u7_dash(g,-.5,-1,3.3,6.6,u7_V)+stroke(`M${g.X(0)} ${g.Y(0)}L${g.X(3)} ${g.Y(6)}`,u7_Y,11)+u7_a(g,0,0,2,4,u7_B)+u7_a(g,0,0,1,2,u7_R,4.5)+u7_t(g.X(1)-30,g.Y(2),'(1, 2)',u7_R)+u7_t(g.X(2)+34,g.Y(4),'(2, 4)',u7_B)+u7_t(g.X(3)+38,g.Y(6)+8,'(3, 6)',INK)+u7_t(g.X(2.6),g.Y(.5),'square before',u7_D,12)+u7_t(g.X(6.4),g.Y(4.4),'flat: all on',u7_V)+u7_t(g.X(6.4),g.Y(3.7),'one line!',u7_V))}
+S('back',bg(110,'#e8f1fd')+u7_box(14,34,90,42,'#fff')+u7_m(59,61,'v = (1, 2)')+u7_box(256,34,90,42,'#fff')+u7_m(301,61,'w = (5, 9)')+stroke('M108 40Q180 4 250 40',u7_B,3)+arrow(236,31,254,43,u7_B,3)+u7_m(180,17,'A',{s:17})+stroke('M252 72Q180 110 112 72',u7_R,3)+arrow(126,80,106,69,u7_R,3)+u7_m(180,106,'A⁻¹',{s:17})+label(180,58,'there and back',{c:u7_D}));
+S('socks',(()=>{const foot=(x,sock,shoe)=>`<path d="M${x} 40h24v36q28 2 30 22h-54z" fill="${sock?'#9fd3ff':'#ffd9b8'}" stroke="#1d2433" stroke-width="2.5"/>`+(shoe?`<path d="M${x-4} 80h28q30 2 34 24h-62z" fill="#ef5f6b" stroke="#1d2433" stroke-width="2.5"/>`:'');
+ return bg(170,'#fff7e0')+foot(30,0,0)+foot(154,1,0)+foot(278,1,1)+arrow(92,70,140,70)+u7_m(116,60,'B',{s:18})+arrow(216,70,264,70)+u7_m(240,60,'A',{s:18})+label(56,128,'bare')+label(180,128,'socks')+label(304,128,'shoes')+label(180,156,'undo: A⁻¹ first, then B⁻¹',{c:u7_R,s:13})})());
+/* explore */
+{const g=u7_g(180,118,36,[0,0,360,200]),sh=[[0,2],[-1,-1],[1,-1]],img=sh.map(p=>u7_mv([0,-1,1,0],p));S('ship',g.s+u7_poly(g,sh,'#d8dee8')+u7_poly(g,img,'#8fc0f5',INK,'fill-opacity=".85"')+stroke(`M${g.X(0)} ${g.Y(2)-12}Q${g.X(-2)-4} ${g.Y(2)-6} ${g.X(-2)-2} ${g.Y(0)-14}`,u7_R,3)+arrow(g.X(-2)-7,g.Y(.7),g.X(-2)-2,g.Y(0)-7,u7_R,3)+u7_t(g.X(0)+34,g.Y(2)+4,'(0, 2)')+u7_t(g.X(-2)-30,g.Y(0)+4,'(−2, 0)',u7_B)+u7_t(g.X(2.6),g.Y(-.7),'before',u7_D)+u7_t(g.X(2.6),g.Y(.7),'after turn',u7_B))}
+{const g=u7_g(150,140,38,[0,0,360,180]);S('words',g.s+u7_a(g,0,0,3,1,u7_R)+u7_a(g,0,0,2,1,u7_V)+u7_a(g,0,0,-1,3,u7_B)+u7_t(g.X(3)+18,g.Y(1)+12,'cat',u7_R,14)+u7_t(g.X(2),g.Y(1)-12,'kitten',u7_V,14)+u7_t(g.X(-1)-26,g.Y(3)+14,'truck',u7_B,14))}
+/* review */
+S('mapW',bg(150,'#f0ebff')+[[8,10,'#fdecee','arrows','(a, b)'],[188,10,'#fff6d9','systems','rows'],[188,86,'#e3f6f4','matrices','A v, AB'],[8,86,'#e8f1fd','inverses','A⁻¹']].map(([x,y,f,a,b])=>u7_box(x,y,164,54,f)+label(x+82,y+23,a,{s:15})+u7_m(x+82,y+44,b,{s:14})).join('')+arrow(172,37,186,37)+arrow(270,66,270,84)+arrow(188,113,174,113)+arrow(90,84,90,66));
+S('bossArt',bg(150,'#2b1a2e')+`<path d="M110 26h140l-12 26h-116z" fill="#8b94a5" stroke="#000" stroke-width="3"/>`+stroke('M180 0v26','#8b94a5',12)+`<path d="M116 52l8 14 10-14 10 14 10-14 10 14 10-14 10 14 10-14 10 14 10-14 10 14 8-14z" fill="#fff"/><circle cx="150" cy="38" r="7" fill="#ffc93c"/><circle cx="210" cy="38" r="7" fill="#ffc93c"/><circle cx="150" cy="39" r="3" fill="#000"/><circle cx="210" cy="39" r="3" fill="#000"/>`+stroke('M136 24l24 8M224 24l-24 8','#000',4)+u7_box(100,126,160,14,'#8fc0f5',3)+stroke('M70 66v30M290 66v30','#ffc93c',4)+stroke('M62 88l8 10 8-10M282 88l8 10 8-10','#ffc93c',4)+toonAt('j','wow',8,80,.85)+toonAt('d','point',284,80,.85)+label(180,104,'SQUASH!',{c:u7_Y,s:20,x:'font-family="Bangers,Impact"'}));
+S('clearArt',[['#ef5f6b',40],['#ffc93c',100],['#16a39a',260],['#2f7de1',320],['#7a5cd6',70],['#ef5f6b',290]].map(([c,x],k)=>`<rect x="${x}" y="${8+(k%3)*14}" width="9" height="9" fill="${c}" transform="rotate(${k*27} ${x} ${12+(k%3)*14})"/>`).join('')+toonAt('j','cheer',105,24,1.1)+toonAt('d','cheer',178,24,1.1));
+
+/* tech tool: a letter F under [a, b; c, d] */
+{const K=['a','b','c','d'],el=k=>document.getElementById('u7'+k),out=(k,h)=>el(k).innerHTML=h;
+ const pre=[['start',[1,0,0,1]],['shear',[1,1,0,1]],['turn',[0,-1,1,0]],['mirror',[-1,0,0,1]],['stretch',[2,0,0,1]],['squash',[1,2,.5,1]]];
+ const draw=()=>{const A=K.map(k=>+el(k).value),[a,b,c,d]=A,det=a*d-b*c,g=u7_g(180,170,32,[0,0,360,340]),img=u7_F.map(p=>u7_mv(A,p));
+  K.forEach((k,i)=>el(k+'v').textContent=u7_n(A[i]));
+  S('tool',g.s+u7_poly(g,u7_F,'#c3cad6','#8b94a5')+u7_poly(g,u7_sq,'none','#8b94a5','stroke-dasharray="4 3"')+u7_poly(g,img,'#2f7de1',INK,'fill-opacity=".55"')+u7_poly(g,u7_sq.map(p=>u7_mv(A,p)),'none',u7_V,'stroke-dasharray="4 3"')+u7_a(g,0,0,a,c,u7_R)+u7_a(g,0,0,b,d,u7_B)+u7_t(12+70,20,'red: column 1',u7_R,12)+u7_t(280,20,'blue: column 2',u7_B,12));
+  out('m',`[${u7_n(a)}, ${u7_n(b)}; ${u7_n(c)}, ${u7_n(d)}]`);out('det',u7_n(det));
+  const r=v=>u7_n(Math.round(v/det*100)/100+0);
+  out('inv',det?`[${r(d)}, ${r(-b)}; ${r(-c)}, ${r(a)}]`:'none');
+  out('msg',det===0?'Flat! Everything lands on one line or one point. No inverse.':det<0?'Mirrored: the F is back to front. It can still be undone.':a===1&&d===1&&!b&&!c?'The identity: nothing moves.':'Not flat, so an undo button exists.');};
+ K.forEach(k=>el(k).oninput=draw);
+ pre.forEach(([t,A])=>{const q=document.createElement('button');q.textContent=t;q.style.cssText='border:1.5px solid #1d2433;border-radius:99px;background:#fff;padding:3px 11px;font-size:13px;font-weight:700';q.onclick=()=>{K.forEach((k,i)=>el(k).value=A[i]);draw()};el('pre').append(q)});
+ draw()}
+</script>
+</body>
+</html>

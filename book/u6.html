@@ -1,0 +1,893 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>University Chapter 6: Taylor series</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=STIX+Two+Text:ital,wght@0,500;1,500&family=Bangers&display=swap">
+<link rel="stylesheet" href="book.css">
+<style>
+/* this chapter only: a sum sign with its limits above and below, and the tool's function buttons */
+.u6s{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1;margin:0 4px;font-family:"STIX Two Text",Georgia,serif}
+.u6s small{font-size:11px}.u6s b{font-size:25px;font-weight:500;line-height:1}
+.u6fn{display:flex;flex-wrap:wrap;gap:6px}.u6fn button{border:2px solid var(--ink);border-radius:10px;background:#fff;padding:3px 10px;font-weight:700;font-size:14px}.u6fn button.on{background:var(--blue);color:#fff}
+</style>
+</head>
+<body>
+<div id="book">
+
+<!-- 1 cover -->
+<section class="pg" data-t="Cover">
+ <div class="cm cover">
+  <span class="six">6</span>
+  <span class="ep">UNIVERSITY · CHAPTER 6</span>
+  <h1>Taylor<br>series</h1>
+  <p style="color:#1d2433;font-weight:700">Polynomials that never stop</p>
+  <svg class="fig" viewBox="0 0 360 200" id="coverArt"></svg>
+ </div>
+ <div class="quote">Your calculator can only add, subtract, multiply and divide. So how does it find sin 30°?<small>You will answer this on page 31.</small></div>
+ <div class="cast">
+  <div><svg viewBox="0 0 80 80" data-who="j" data-mood="happy"></svg><span><b>Jun</b><br>Likes polynomials. Does not trust “and so on”.</span></div>
+  <div><svg viewBox="0 0 80 80" data-who="d" data-mood="proud"></svg><span><b>Professor Delta</b><br>A cat shaped like Δ. Adds forever, stays calm.</span></div>
+ </div>
+ <div class="mapc">
+  <div><b>01</b>Power series<em style="margin-left:auto;color:var(--dim);font-style:normal">p. 3</em></div>
+  <div><b>02</b>Taylor polynomials<em style="margin-left:auto;color:var(--dim);font-style:normal">p. 11</em></div>
+  <div><b>03</b>The four famous series ★<em style="margin-left:auto;color:var(--dim);font-style:normal">p. 17</em></div>
+  <div><b>04</b>How big is the error?<em style="margin-left:auto;color:var(--dim);font-style:normal">p. 26</em></div>
+  <div><b style="color:var(--coral)">✦</b>Explore: the pendulum<em style="margin-left:auto;color:var(--dim);font-style:normal">p. 31</em></div>
+  <div><b style="color:var(--blue)">⚙</b>Tech tool: add terms<em style="margin-left:auto;color:var(--dim);font-style:normal">p. 32</em></div>
+  <div><b style="color:var(--violet)">✔</b>Review and boss battle<em style="margin-left:auto;color:var(--dim);font-style:normal">p. 33</em></div>
+ </div>
+ <div class="hint">Swipe left or tap Next to turn the page →</div>
+</section>
+
+<!-- 2 get ready -->
+<section class="pg" data-t="Get ready">
+ <div class="cm">
+  <span class="nar">Monday, the library</span>
+  <div class="say j" data-mood="confused"><div><b class="who">JUN</b>“Add infinitely many terms”? I would be here until I am 900 years old.</div></div>
+  <div class="say d" data-mood="happy"><div><b class="who">PROF. DELTA</b>You will not add them all. You will see where the totals are heading. First, eight warm-ups.</div></div>
+ </div>
+ <div class="ready"><div class="from">University · <a href="../lesson.html#u22">Geometric series</a></div>
+  <h4>1 &nbsp;Find <m>1 + \frac{1}{2} + \frac{1}{4} + \frac{1}{8} + ...</m></h4>
+  <div class="part"><button class="reveal" data-a="#2#. First term over 1 minus the ratio: #1 ÷ (1 − \frac{1}{2}) = 2#.">Show answer</button></div></div>
+ <div class="ready"><div class="from">University · <a href="../lesson.html#u24">Ratio test</a></div>
+  <h4>2 &nbsp;Next term ÷ this term tends to <m>0.4</m>. Converge or diverge?</h4>
+  <div class="part"><button class="reveal" data-a="Converges: the limit of the ratio is below 1. (Converge = the totals settle on one number. Diverge = they do not.)">Show answer</button></div></div>
+ <div class="ready"><div class="from">University · <a href="../lesson.html#u24">Alternating series</a></div>
+  <h4>3 &nbsp;Does <m>1 − \frac{1}{2} + \frac{1}{3} − \frac{1}{4} + ...</m> converge?</h4>
+  <div class="part"><button class="reveal" data-a="Yes. The signs swap and the sizes fall steadily to 0: the alternating test.">Show answer</button></div></div>
+ <div class="ready"><div class="from">University · <a href="../lesson.html#u1">How close?</a></div>
+  <h4>4 &nbsp;Solve <m>|x − 2| &lt; 3</m>.</h4>
+  <div class="part"><button class="reveal" data-a="#−1 &lt; x &lt; 5#: all points closer than 3 to the number 2.">Show answer</button></div></div>
+ <div class="ready"><div class="from">University · <a href="../lesson.html#u6">Chain rule</a></div>
+  <h4>5 &nbsp;Differentiate <m>e^{2x}</m>.</h4>
+  <div class="part"><button class="reveal" data-a="#2e^{2x}#: outside slope times the inside slope 2.">Show answer</button></div></div>
+ <div class="ready"><div class="from">University · <a href="../lesson.html#u9">Linear approximation</a></div>
+  <h4>6 &nbsp;The tangent line to <m>y = e^x</m> at <m>x = 0</m>?</h4>
+  <div class="part"><button class="reveal" data-a="#y = 1 + x#: height 1, slope 1.">Show answer</button></div></div>
+ <div class="ready"><div class="from">Calculus 12 · <a href="../lesson.html#d21">Power rule</a></div>
+  <h4>7 &nbsp;Differentiate <m>x^4</m> again and again until a plain number is left.</h4>
+  <div class="part"><button class="reveal" data-a="#4x^3#, #12x^2#, #24x#, #24#. Notice #24 = 4 · 3 · 2 · 1#.">Show answer</button></div></div>
+ <div class="ready"><div class="from">Calculus 12 · <a href="../lesson.html#d46">Antiderivatives</a></div>
+  <h4>8 &nbsp;Find <m>∫ x^3 dx</m>.</h4>
+  <div class="part"><button class="reveal" data-a="#\frac{x^4}{4} + C#: raise the power, divide by the new power.">Show answer</button></div></div>
+</section>
+
+<!-- 3 episode 1 -->
+<section class="pg" data-t="01 Power series" data-day="u26" data-ep="1">
+ <div class="strip"><div class="n">01</div><div><small>Episode 1 <span class="stars" data-ep="1"></span></small><h1>Power series</h1></div></div>
+ <a class="les" href="../lesson.html#u26"><b>Lesson</b>Day 26: power series ›</a>
+ <div class="goal"><b>Learning<br>goal</b><div>Read a power series, and find which <m>x</m> give it a finite total.</div></div>
+ <p class="lead">Polynomials are the friendliest functions. A power series lets you write hard functions in the same friendly shape. Calculators and physics use this every day.</p>
+ <div class="cm">
+  <span class="nar">The polynomial that would not stop</span>
+  <svg class="fig" viewBox="0 0 360 120" id="train"></svg>
+  <div class="say j" data-mood="happy"><div><m>1 + x + x^2</m>. Nice. A polynomial. Finished.</div></div>
+  <div class="say d shout" data-mood="cheer"><div><span class="sfx">And more!</span> <m>+ x^3 + x^4 + x^5 + ...</m> with no last term.</div></div>
+  <div class="say j" data-mood="wow"><div>Then what is the total? It never ends!</div></div>
+  <div class="say d" data-mood="point"><div>Choose an <m>x</m> first. Then watch the running totals. Do they settle?</div></div>
+ </div>
+ <div class="think">
+  <div class="tag">Think first</div>
+  <div class="q"><b>1</b><div>Put <m>x = 0.5</m> and add the first four terms. <button class="reveal" data-a="#1 + 0.5 + 0.25 + 0.125 = 1.875#. It creeps towards 2.">Answer</button></div></div>
+  <div class="q"><b>2</b><div>Now <m>x = 2</m>, first four terms. Settling? <button class="reveal" data-a="#1 + 2 + 4 + 8 = 15#. No: the totals run away.">Answer</button></div></div>
+ </div>
+</section>
+
+<!-- 4 definition -->
+<section class="pg" data-t="01 What a power series is" data-ep="1">
+ <div class="box"><h4>Definition: power series</h4><div>
+  A <b>power series centred at</b> <m>a</m> is
+  <span class="m eq">c_0 + c_1 (x − a) + c_2 (x − a)^2 + ...</span>
+  In short: <span class="u6s"><small>∞</small><b>Σ</b><small>n = 0</small></span> <m>c_n (x − a)^n</m>
+  <p style="font-size:14px;color:var(--dim)">The <b>coefficients</b> <m>c_n</m> are fixed numbers. The <b>centre</b> <m>a</m> is fixed. You choose <m>x</m>. The sign <b>Σ</b> (“sigma”) means “add them all”; the small numbers say where <m>n</m> starts and ends.</p>
+ </div></div>
+ <div class="box"><h4>Definition: converge</h4><div>
+  Let <m>S_N</m> be the total up to the <m>x^N</m> term (a <b>partial sum</b>). The series <b>converges</b> at <m>x</m> if <m>S_N</m> gets as close as you like to one number as <m>N</m> grows. That number is the <b>sum</b>. If not, it <b>diverges</b>.
+ </div></div>
+ <svg class="fig" viewBox="0 0 360 150" id="hops"></svg>
+ <div class="cap">At <m>x = 0.5</m> each hop is half the last one. The totals 1, 1.5, 1.75, 1.875 close in on 2 and never pass it.</div>
+ <div class="side"><b>Recall</b><span>Once <m>x</m> is chosen, a power series is just a series of numbers. All your week 5 tests work on it.</span></div>
+ <div class="see"><b>See</b><div>
+  <div class="row"><m>x = 0</m><small>every series gives <m>c_0</m> (at its centre it always works)</small></div>
+  <div class="row"><m>c_n = 1</m><small><m>1 + x + x^2 + ...</m>, the geometric series</small></div>
+  <div class="row"><m>c_n = n</m><small><m>x + 2x^2 + 3x^3 + ...</m></small></div>
+ </div></div>
+</section>
+
+<!-- 5 geometric and why -->
+<section class="pg" data-t="01 The star series and why" data-ep="1">
+ <div class="board"><h4>The one to remember</h4>
+  <span class="m eq">1 + x + x^2 + x^3 + ... = \frac{1}{1 − x}</span>
+  <small>True exactly when <m>|x| &lt; 1</m> (that is, <m>−1 &lt; x &lt; 1</m>). Here <m>x</m> is the ratio: each term is the one before times <m>x</m>.</small>
+ </div>
+ <h2 class="sec">Why it is true</h2>
+ <div class="proof"><h4>Proof</h4><ol>
+  <li>Stop early: <m>S = 1 + x + x^2 + ... + x^N</m>.</li>
+  <li>Multiply by <m>x</m>: <m>xS = x + x^2 + ... + x^{N + 1}</m>.</li>
+  <li>Subtract. Almost everything cancels: <m>S − xS = 1 − x^{N + 1}</m>.</li>
+  <li>So <m>S = \frac{1 − x^{N + 1}}{1 − x}</m> (when <m>x ≠ 1</m>).</li>
+  <li>If <m>|x| &lt; 1</m>, then <m>x^{N + 1} → 0</m>. So <m>S → \frac{1}{1 − x}</m>.</li>
+ </ol><div class="qed">∎</div></div>
+ <table class="tbl tblx"><tr><th><i>N</i></th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th></tr>
+  <tr><td><i>x</i> = 0.5</td><td>1</td><td>1.5</td><td>1.75</td><td>1.875</td><td>1.9375</td></tr>
+  <tr><td><i>x</i> = 2</td><td>1</td><td>3</td><td>7</td><td>15</td><td>31</td></tr></table>
+ <svg class="fig" viewBox="0 0 360 190" id="geo"></svg>
+ <div class="cap">Blue: <m>\frac{1}{1 − x}</m>. Red: <m>S_2 = 1 + x + x^2</m>. Gold: <m>S_6</m>. More terms hug the blue curve, but only between −1 and 1.</div>
+ <div class="cm"><div class="say j" data-mood="think"><div>At <m>x = 2</m> the formula says <m>\frac{1}{1 − 2} = −1</m>. But my totals are 31!</div></div>
+ <div class="say d big" data-mood="facepalm"><div>The formula is a promise with a condition. No <m>|x| &lt; 1</m>, no promise.</div></div></div>
+</section>
+
+<!-- 6 radius -->
+<section class="pg" data-t="01 Radius of convergence" data-ep="1">
+ <div class="thm"><h4>Theorem: the radius of convergence</h4><div>
+  For a power series centred at <m>a</m>, exactly one of these is true:
+  <p>① it converges only at <m>x = a</m> (we say <m>R = 0</m>);<br>② it converges for every <m>x</m> (<m>R = ∞</m>);<br>③ there is <m>R > 0</m>: it converges when <m>|x − a| &lt; R</m> and diverges when <m>|x − a| > R</m>.</p>
+  <p style="font-size:14px;color:var(--dim)"><m>R</m> is the <b>radius of convergence</b>. At the two ends <m>x = a ± R</m> the theorem says nothing. The set of all good <m>x</m> is the <b>interval of convergence</b>.</p>
+ </div></div>
+ <svg class="fig" viewBox="0 0 360 100" id="radius"></svg>
+ <p style="font-size:15px"><b>Why one block?</b> Say it converges at distance <m>d</m> from the centre. Then those terms shrink to 0, so their sizes stay below some number <m>B</m>. At a closer point, term <m>n</m> is at most <m>B r^n</m> with <m>r &lt; 1</m>: smaller than a geometric series. So every closer <m>x</m> works too. No gaps.</p>
+ <div class="board"><h4>Finding R: the ratio test</h4>
+  <small>Suppose <m>|\frac{c_{n + 1}}{c_n}| → L</m>. Next term over this term then tends to <m>L · |x − a|</m>. It must be below 1:</small>
+  <span class="m eq">R = \frac{1}{L}</span>
+  <small>If <m>L = 0</m>, <m>R = ∞</m>. If the ratio grows without end, <m>R = 0</m>. Then test each end by hand.</small>
+ </div>
+ <table class="tbl tblx"><tr><th>series</th><th>ratio of terms</th><th><i>R</i></th></tr>
+  <tr><td><m>x^n</m></td><td><m>|x|</m></td><td>1</td></tr>
+  <tr><td><m>\frac{x^n}{n!}</m></td><td><m>\frac{|x|}{n + 1} → 0</m></td><td>∞</td></tr>
+  <tr><td><m>n! x^n</m></td><td><m>(n + 1)|x| → ∞</m></td><td>0</td></tr></table>
+ <div class="side"><b>New word</b><span><m>n!</m>, “n <b>factorial</b>”, is <m>n · (n − 1) · ... · 1</m>. So <m>3! = 6</m>, <m>4! = 24</m>, and by agreement <m>0! = 1</m>.</span></div>
+</section>
+
+<!-- 7 examples 1-4 -->
+<section class="pg" data-t="01 Examples 1–4" data-ep="1">
+ <div class="ex"><h4><span>Example 1</span>Sum <span class="u6s"><small>∞</small><b>Σ</b><small>n = 0</small></span> <m>x^n</m> at <m>x = \frac{1}{3}</m> <em class="on">on-ramp</em></h4><div class="sol">
+  <b>Solution</b><m>1 + \frac{1}{3} + \frac{1}{9} + ...</m>. First check: <m>|\frac{1}{3}| &lt; 1</m>. So the formula is allowed.
+  <span class="m eq">\frac{1}{1 − 1/3} = \frac{3}{2}</span>
+  <span class="why">Check: <m>1 + 0.333 + 0.111 + 0.037 = 1.481</m>, heading to 1.5.</span>
+  <div class="ans"><m>\frac{3}{2}</m></div></div></div>
+ <div class="ex"><h4><span>Example 2</span>Write <m>\frac{1}{1 − 2x}</m> as a series <em>standard</em></h4><div class="sol">
+  <b>Solution</b>Put a box in place of <m>x</m>: <m>\frac{1}{1 − □} = 1 + □ + □^2 + ...</m> with <m>□ = 2x</m>.
+  <span class="m eq">1 + 2x + 4x^2 + 8x^3 + ...</span>
+  <span class="why">The whole box is squared: <m>(2x)^2 = 4x^2</m>. The condition is <m>|2x| &lt; 1</m>, so <m>|x| &lt; \frac{1}{2}</m>.</span>
+  <span class="why">At <m>x = 0.1</m>: <m>\frac{1}{0.8} = 1.25</m>, and four terms give <m>1.248</m>.</span>
+  <div class="ans"><m>1 + 2x + 4x^2 + ...</m></div></div></div>
+ <div class="ex"><h4><span>Example 3</span>Find <m>R</m> for <span class="u6s"><small>∞</small><b>Σ</b><small>n = 0</small></span> <m>\frac{x^n}{3^n}</m> <em>standard</em></h4><div class="sol">
+  <b>Solution</b>Next term over this term is <m>\frac{x}{3}</m>. We need <m>\frac{|x|}{3} &lt; 1</m>.
+  <span class="why">So <m>|x| &lt; 3</m>. At <m>x = 3</m> the terms are all 1; at <m>x = −3</m> they are 1, −1, 1, … Neither end works.</span>
+  <div class="ans"><m>R = 3</m>, interval <m>−3 &lt; x &lt; 3</m></div></div></div>
+ <div class="ex"><h4><span>Example 4</span>Interval of <span class="u6s"><small>∞</small><b>Σ</b><small>n = 1</small></span> <m>\frac{x^n}{n}</m> <em class="tr">trap</em></h4><div class="sol">
+  <b>Solution</b>The ratio is <m>\frac{n}{n + 1}|x| → |x|</m>, so <m>R = 1</m>. Now test each end.
+  <span class="why"><m>x = 1</m>: <m>1 + \frac{1}{2} + \frac{1}{3} + ...</m>, the harmonic series. It diverges.</span>
+  <span class="why"><m>x = −1</m>: <m>−1 + \frac{1}{2} − \frac{1}{3} + ...</m>, alternating and shrinking. It converges.</span>
+  <div class="ans"><m>−1 ≤ x &lt; 1</m></div></div></div>
+ <svg class="fig" viewBox="0 0 360 80" id="ends"></svg>
+ <div class="cap">Filled dot: the end is in. Empty dot: the end is out.</div>
+</section>
+
+<!-- 8 practice -->
+<section class="pg" data-t="01 Practice" data-ep="1">
+ <div class="prob"><div class="goalmini">You can use the geometric series.</div>
+  <h4>Problem 1 &nbsp;Warm up <span class="stars" data-ep="1"></span></h4>
+  <div class="parts">
+   <div class="part">(1) Sum of <m>1 + \frac{1}{4} + \frac{1}{16} + ...</m> <button class="reveal" data-a="#\frac{1}{1 − 1/4} = \frac{4}{3}#">Answer</button></div>
+   <div class="part">(2) The <m>x^2</m> term of <span class="u6s"><small>∞</small><b>Σ</b><small>n = 0</small></span> <m>\frac{2^n x^n}{n + 1}</m> <button class="reveal" data-a="Put #n = 2# everywhere: #\frac{4x^2}{3}#.">Answer</button></div>
+   <div class="part">(3) Write <m>\frac{1}{1 + x}</m> as a series. <button class="reveal" data-a="Box #−x#: #1 − x + x^2 − x^3 + ...# for #|x| &lt; 1#.">Answer</button></div>
+   <div class="part">(4) <m>R</m> for <m>1 + \frac{x}{5} + \frac{x^2}{25} + ...</m> <button class="reveal" data-a="#|\frac{x}{5}| &lt; 1#, so #R = 5#.">Answer</button></div>
+   <div class="part">(5) Which <m>x</m> make <m>1 + (x − 2) + (x − 2)^2 + ...</m> converge? <button class="reveal" data-a="#|x − 2| &lt; 1#, so #1 &lt; x &lt; 3#. The centre is 2.">Answer</button></div>
+  </div></div>
+ <div class="prob"><div class="goalmini">You can find a radius and test the ends.</div>
+  <h4>Problem 2 &nbsp;Step it up</h4>
+  <div class="parts">
+   <div class="part">(1) <m>R</m> for terms <m>\frac{n x^n}{4^n}</m> <button class="reveal" data-a="Ratio #\frac{n + 1}{n} · \frac{|x|}{4} → \frac{|x|}{4}#. #R = 4#.">Answer</button></div>
+   <div class="part">(2) <m>R</m> for terms <m>\frac{x^n}{(2n)!}</m> <button class="reveal" data-a="Ratio #\frac{|x|}{(2n + 1)(2n + 2)} → 0#. #R = ∞#.">Answer</button></div>
+   <div class="part">(3) <m>R</m> for terms <m>\frac{n! x^n}{2^n}</m> <button class="reveal" data-a="Ratio #\frac{(n + 1)|x|}{2}# grows without end if #x ≠ 0#. #R = 0#.">Answer</button></div>
+   <div class="part">(4) Interval for terms <m>\frac{(x + 2)^n}{n}</m> <button class="reveal" data-a="Centre #−2#, #R = 1#. #x = −3# alternates (in); #x = −1# is harmonic (out). #−3 ≤ x &lt; −1#.">Answer</button></div>
+   <div class="part">(5) Interval for terms <m>\frac{(x − 3)^n}{n^2}</m> <button class="reveal" data-a="#R = 1#. Both ends have sizes #\frac{1}{n^2}#, which converge. #2 ≤ x ≤ 4#.">Answer</button></div>
+  </div></div>
+ <div class="cm"><div class="say d" data-mood="proud"><div>Next page: a team-up, the classic trap, and a bouncing ball.</div></div></div>
+</section>
+
+<!-- 9 together, mistake, further -->
+<section class="pg" data-t="01 Together and mistakes" data-ep="1">
+ <div class="together">
+  <div class="tag">Together</div>
+  <p>Find the interval of <span class="u6s"><small>∞</small><b>Σ</b><small>n = 0</small></span> <m>\frac{(x − 1)^n}{2^n}</m>. Tap a tile, then a box.</p>
+  <p style="margin-top:8px"><b>1</b> The centre is <span class="blank" data-k="1"></span></p>
+  <p><b>2</b> The ratio is <span class="blank" data-k="(x − 1)/2"></span>, so <m>R =</m> <span class="blank" data-k="2"></span></p>
+  <p><b>3</b> Interval: <span class="blank" data-k="−1 &lt; x &lt; 3"></span></p>
+  <div class="picks"><button>2</button><button>−1 &lt; x &lt; 3</button><button>1</button><button>(x − 1)/2</button><button>−2 &lt; x &lt; 2</button><button>−1</button></div>
+  <p class="done">Start at the centre 1 and walk 2 each way. The ends give terms of size 1, so they are out.</p>
+ </div>
+ <div class="cm"><span class="nar">On the quiz</span>
+  <div class="say j" data-mood="proud"><div>At <m>x = 3</m>: <m>1 + 3 + 9 + ... = \frac{1}{1 − 3} = −\frac{1}{2}</m>.</div></div>
+  <div class="say d shout" data-mood="sad"><div><span class="sfx">Boom!</span> Positive numbers with a negative total?</div></div></div>
+ <div class="warn"><h4>Common mistake: the formula used anywhere</h4>
+  <p class="no"><m>1 + 3 + 9 + ... = −\frac{1}{2}</m></p>
+  <p class="yes"><m>|3| ≥ 1</m>, so the series diverges</p>
+  <p style="font-size:14.5px"><b>Rule:</b> check <m>x</m> is inside the interval first. Then use the formula.</p></div>
+ <div class="further"><div class="tag">Think further</div>
+  <p>A ball drops 2 m. Each bounce reaches 0.6 of the height before. It bounces forever. How far does it travel in total?</p>
+  <svg class="fig" viewBox="0 0 360 120" id="ball"></svg>
+  <div class="part"><button class="reveal" data-a="Down 2, then up and down for heights #1.2, 0.72, ...#. Total #2 + 2(1.2 + 0.72 + ...) = 2 + 2 · \frac{1.2}{1 − 0.6} = 8# m. Forever bounces, finite distance.">Show idea</button></div></div>
+</section>
+
+<!-- 10 term by term -->
+<section class="pg" data-t="01 Calculus, one term at a time" data-ep="1">
+ <div class="thm"><h4>Theorem: term by term</h4><div>
+  If <m>f(x) = c_0 + c_1 x + c_2 x^2 + ...</m> has radius <m>R > 0</m>, then for <m>|x| &lt; R</m> you may differentiate or integrate one term at a time, and the radius stays <m>R</m>.
+  <span class="m eq">f′(x) = c_1 + 2c_2 x + 3c_3 x^2 + ...</span>
+ </div></div>
+ <p style="font-size:15px"><b>Why it is safe:</b> well inside the radius the terms shrink like a geometric series. The left-over tail is tiny at all those <m>x</m> at once, so slopes and areas of the partial sums settle too. (The full proof is in first-year analysis.) The ratio test also shows why <m>R</m> stays: the extra factor <m>\frac{n + 1}{n}</m> tends to 1.</p>
+ <svg class="fig" viewBox="0 0 360 140" id="tbt"></svg>
+ <div class="ex"><h4><span>Example 5</span>New series from the star series <em>Detailed</em></h4><div class="sol">
+  <b>Solution</b><b style="color:var(--ink)">Differentiate</b> <m>\frac{1}{1 − x} = 1 + x + x^2 + x^3 + ...</m>
+  <span class="m eq">\frac{1}{(1 − x)^2} = 1 + 2x + 3x^2 + ...</span>
+  <b style="color:var(--ink)">Integrate</b> from 0 to <m>x</m>:
+  <span class="m eq">−ln(1 − x) = x + \frac{x^2}{2} + \frac{x^3}{3} + ...</span>
+  <span class="why">Both hold for <m>|x| &lt; 1</m>. Ends must be retested: the second one also works at <m>x = −1</m> (by Abel’s theorem, page 20).</span></div></div>
+ <div class="ex"><h4><span>Example 6</span>Find <m>\frac{1}{2} + \frac{2}{4} + \frac{3}{8} + \frac{4}{16} + ...</m> <em>Detailed</em></h4><div class="sol">
+  <b>Solution</b>The terms are <m>n x^n</m> at <m>x = \frac{1}{2}</m>. Take <m>\frac{1}{(1 − x)^2}</m> and multiply by <m>x</m>:
+  <div class="al"><span><m>\frac{x}{(1 − x)^2}</m></span><span><m>= \frac{1/2}{1/4} = 2</m></span></div>
+  <span class="why">Check: <m>0.5 + 0.5 + 0.375 + 0.25 + 0.156 + 0.094 = 1.875</m>, still climbing to 2.</span>
+  <div class="ans">2</div></div></div>
+</section>
+
+<!-- 11 episode 2 -->
+<section class="pg" data-t="02 Copy a curve" data-day="u27" data-ep="2">
+ <div class="strip"><div class="n">02</div><div><small>Episode 2 <span class="stars" data-ep="2"></span></small><h1>Taylor polynomials</h1></div></div>
+ <a class="les" href="../lesson.html#u27"><b>Lesson</b>Day 27: build Taylor polynomials ›</a>
+ <div class="goal"><b>Learning<br>goal</b><div>Build a polynomial that copies a function near one point, and explain why we divide by factorials.</div></div>
+ <p class="lead">A tangent line is a straight copy of a curve. It cannot bend. Add bending terms and the copy stays close much longer. That is how roots and <m>e^x</m> are estimated.</p>
+ <div class="cm"><span class="nar">Art class</span>
+  <svg class="fig" viewBox="0 0 360 140" id="artist"></svg>
+  <div class="say j" data-mood="sad"><div>I have to copy this curve, and you only gave me a ruler.</div></div>
+  <div class="say d" data-mood="point"><div>First match the <b>height</b>. Then the <b>slope</b>. Then the <b>bend</b>. Then how the bend changes…</div></div>
+  <div class="say j" data-mood="wow"><div>One more matching derivative, one more term!</div></div></div>
+ <div class="think"><div class="tag">Think first</div>
+  <div class="q"><b>1</b><div>The line <m>1 + x</m> copies <m>e^x</m> at 0. What does it say <m>e^{0.5}</m> is? (True: 1.6487) <button class="reveal" data-a="#1.5#. Too low: #e^x# bends upwards and the line does not.">Answer</button></div></div>
+  <div class="q"><b>2</b><div>Add <m>\frac{x^2}{2}</m> to it. Now? <button class="reveal" data-a="#1.5 + 0.125 = 1.625#. Much closer.">Answer</button></div></div></div>
+</section>
+
+<!-- 12 recipe -->
+<section class="pg" data-t="02 The Taylor recipe" data-ep="2">
+ <div class="box"><h4>Definition: Taylor polynomial</h4><div>
+  If <m>f</m> has <m>n</m> derivatives at <m>a</m>, its <b>Taylor polynomial of degree n</b> at <m>a</m> is
+  <span class="eq"><m>P_n(x) = f(a) + f′(a)(x − a)</m><br><m>+ \frac{f″(a)}{2!}(x − a)^2 + ...</m><br><m>+ \frac{f^{(n)}(a)}{n!}(x − a)^n</m></span>
+  <span style="font-size:14px;color:var(--dim)"><m>f^{(n)}</m> means “the <m>n</m>-th derivative” (differentiate <m>n</m> times). When <m>a = 0</m> it is also called a <b>Maclaurin polynomial</b>. Letting <m>n</m> go on forever gives the <b>Taylor series</b>.</span>
+ </div></div>
+ <svg class="fig" viewBox="0 0 360 210" id="expCopy"></svg>
+ <div class="cap">Blue: <m>e^x</m>. Grey: <m>P_1</m>. Red: <m>P_2</m>. Gold: <m>P_3</m>. All meet at (0, 1); each new one stays close longer.</div>
+ <table class="tbl tblx"><tr><th>copy of <i>e</i><sup><i>x</i></sup></th><th>at <i>x</i> = 0.5</th><th>error</th></tr>
+  <tr><td><m>P_0 = 1</m></td><td>1</td><td>0.6487</td></tr>
+  <tr><td><m>P_1 = 1 + x</m></td><td>1.5</td><td>0.1487</td></tr>
+  <tr><td><m>P_2 = P_1 + \frac{x^2}{2}</m></td><td>1.625</td><td>0.0237</td></tr>
+  <tr><td><m>P_3 = P_2 + \frac{x^3}{6}</m></td><td>1.6458</td><td>0.0029</td></tr></table>
+ <div class="side tip"><b>Note</b><span>“Degree n” is not “n terms”. If a derivative at <m>a</m> is 0, that power is missing.</span></div>
+</section>
+
+<!-- 13 why factorials -->
+<section class="pg" data-t="02 Why divide by n!" data-ep="2">
+ <h2 class="sec">Why divide by factorials?</h2>
+ <div class="cm"><div class="say j" data-mood="think"><div>Why not just <m>f″(0) x^2</m>? Where does the 2 come from?</div></div>
+ <div class="say d" data-mood="happy"><div>Differentiate <m>x^3</m> three times and look what falls out.</div></div></div>
+ <svg class="fig" viewBox="0 0 360 100" id="fall"></svg>
+ <div class="proof"><h4>Proof: the coefficients are forced</h4><ol>
+  <li>Write <m>P(x) = c_0 + c_1(x − a) + ... + c_n(x − a)^n</m>. We want <m>P^{(k)}(a) = f^{(k)}(a)</m>.</li>
+  <li>Differentiate <m>k</m> times. Every term with power below <m>k</m> has become 0.</li>
+  <li>The term <m>c_k(x − a)^k</m> has become <m>k! c_k</m>.</li>
+  <li>Every higher term still carries <m>(x − a)</m>, which is 0 at <m>x = a</m>.</li>
+  <li>So <m>P^{(k)}(a) = k! c_k</m>. Set it equal to <m>f^{(k)}(a)</m>:</li></ol>
+  <span class="m eq">c_k = \frac{f^{(k)}(a)}{k!}</span><div class="qed">∎</div></div>
+ <div class="see"><b>See</b><div style="font-size:14.5px"><m>f(x) = x^3</m> around <m>a = 1</m>: <m>f, f′, f″, f‴</m> at 1 are <m>1, 3, 6, 6</m>. With <m>h = x − 1</m>:
+  <span class="m eq">1 + 3h + \frac{6}{2}h^2 + \frac{6}{6}h^3 = (1 + h)^3</span>
+  That is <m>x^3</m> again, exactly. A cubic has nothing left to miss.</div></div>
+ <div class="box"><h4>Around another centre</h4><div style="font-size:15px">To copy near <m>x = a</m>, take every derivative <b>at a</b> and use powers of <b><m>(x − a)</m></b>. At <m>x = a</m> every bracket is 0, so only <m>f(a)</m> is left, as it should be. Choose an <m>a</m> where <m>f</m> is easy and close to your <m>x</m>.</div></div>
+</section>
+
+<!-- 14 examples 7-10 -->
+<section class="pg" data-t="02 Examples 7–10" data-ep="2">
+ <div class="ex"><h4><span>Example 7</span><m>P_2</m> of <m>cos x</m> at 0; estimate <m>cos 0.2</m> <em class="on">on-ramp</em></h4><div class="sol">
+  <b>Solution</b><m>cos x, −sin x, −cos x</m> at 0 give <m>1, 0, −1</m>.
+  <span class="m eq">P_2 = 1 − \frac{x^2}{2}</span>
+  <span class="why"><m>P_2(0.2) = 1 − 0.02 = 0.98</m>. True: 0.980067.</span>
+  <div class="ans">0.98</div></div></div>
+ <div class="ex"><h4><span>Example 8</span><m>P_3</m> of <m>\frac{1}{1 − x}</m> at 0 <em>standard</em></h4><div class="sol">
+  <b>Solution</b>Derivatives: <m>(1 − x)^{−2}, 2(1 − x)^{−3}, 6(1 − x)^{−4}</m> (the chain rule makes each sign plus). At 0: <m>1, 1, 2, 6</m>.
+  <span class="m eq">1 + x + \frac{2}{2}x^2 + \frac{6}{6}x^3</span>
+  <span class="why">The geometric series again. Two roads, one answer.</span>
+  <div class="ans"><m>1 + x + x^2 + x^3</m></div></div></div>
+ <div class="ex"><h4><span>Example 9</span><m>P_2</m> of <m>ln x</m> at <m>a = 1</m> <em class="tr">trap</em></h4><div class="sol">
+  <b>Solution</b><m>ln x, \frac{1}{x}, −\frac{1}{x^2}</m> at 1 give <m>0, 1, −1</m>.
+  <span class="m eq">P_2 = (x − 1) − \frac{(x − 1)^2}{2}</span>
+  <span class="why">Powers of <m>x − 1</m>, not of <m>x</m>. <m>P_2(1.1) = 0.095</m>. True: 0.09531.</span>
+  <div class="ans"><m>(x − 1) − \frac{(x − 1)^2}{2}</m></div></div></div>
+ <div class="ex"><h4><span>Example 10</span>Estimate <m>\sqrt{5}</m> with <m>P_2</m> <em>Detailed</em></h4><div class="sol">
+  <b>Solution</b>Centre <m>a = 4</m>, since <m>\sqrt{4}</m> is easy. <m>f = x^{1/2}</m>, <m>f′ = \frac{1}{2}x^{−1/2}</m>, <m>f″ = −\frac{1}{4}x^{−3/2}</m>. At 4: <m>2, \frac{1}{4}, −\frac{1}{32}</m>.
+  <span class="m eq">P_2 = 2 + \frac{x − 4}{4} − \frac{(x − 4)^2}{64}</span>
+  <span class="why"><m>P_2(5) = 2 + 0.25 − 0.015625 = 2.234375</m>. True: 2.236068.</span>
+  <div class="ans">about 2.234</div></div></div>
+ <svg class="fig" viewBox="0 0 360 170" id="rootCopy"></svg>
+ <div class="cap">Blue: <m>\sqrt{x}</m>. Red: <m>P_2</m> at 4. Near 4 you cannot tell them apart.</div>
+</section>
+
+<!-- 15 practice -->
+<section class="pg" data-t="02 Practice" data-ep="2">
+ <div class="prob"><div class="goalmini">You can build a Taylor polynomial.</div>
+  <h4>Problem 3 &nbsp;Build <span class="stars" data-ep="2"></span></h4><div class="parts">
+   <div class="part">(1) <m>f(0) = 4, f′(0) = −1, f″(0) = 8</m>. Write <m>P_2</m>. <button class="reveal" data-a="#4 − x + \frac{8}{2}x^2 = 4 − x + 4x^2#">Answer</button></div>
+   <div class="part">(2) <m>P_2</m> of <m>e^{2x}</m> at 0 <button class="reveal" data-a="Values #1, 2, 4#: #1 + 2x + 2x^2#.">Answer</button></div>
+   <div class="part">(3) <m>P_2</m> of <m>x^3</m> at <m>a = 1</m> <button class="reveal" data-a="#1 + 3(x − 1) + 3(x − 1)^2#">Answer</button></div>
+   <div class="part">(4) <m>f^{(4)}(0) = 12</m>. Coefficient of <m>x^4</m>? <button class="reveal" data-a="#\frac{12}{4!} = \frac{12}{24} = \frac{1}{2}#">Answer</button></div>
+   <div class="part">(5) <m>P_2 = 2 + 3x − 5x^2</m>. What is <m>f″(0)</m>? <button class="reveal" data-a="#\frac{f″(0)}{2} = −5#, so #f″(0) = −10#.">Answer</button></div>
+  </div></div>
+ <div class="prob"><div class="goalmini">You can use it.</div>
+  <h4>Problem 4 &nbsp;Go deeper</h4><div class="parts">
+   <div class="part">(1) <m>P_2</m> of <m>sin x</m> at <m>a = \frac{π}{2}</m> <button class="reveal" data-a="Values #1, 0, −1#: #1 − \frac{(x − π/2)^2}{2}#.">Answer</button></div>
+   <div class="part">(2) <m>P_2</m> of <m>\sqrt{1 + x}</m> at 0 <button class="reveal" data-a="Values #1, \frac{1}{2}, −\frac{1}{4}#: #1 + \frac{x}{2} − \frac{x^2}{8}#.">Answer</button></div>
+   <div class="part">(3) Use it for <m>\sqrt{1.1}</m>. <button class="reveal" data-a="#1 + 0.05 − 0.00125 = 1.04875#. True: 1.048809.">Answer</button></div>
+   <div class="part">(4) <m>\lim_{x->0} \frac{e^x − 1 − x}{x^2}</m> <button class="reveal" data-a="Top is #\frac{x^2}{2} + ...#, so the limit is #\frac{1}{2}#.">Answer</button></div>
+   <div class="part">(5) <m>P_2</m> of <m>ln(cos x)</m> at 0 <button class="reveal" data-a="#f = 0#, #f′ = −tan x# gives 0, #f″ = −\frac{1}{cos^2 x}# gives #−1#. So #−\frac{x^2}{2}#.">Answer</button></div>
+  </div></div>
+</section>
+
+<!-- 16 together, mistake, further -->
+<section class="pg" data-t="02 Together and mistakes" data-ep="2">
+ <div class="together"><div class="tag">Together</div>
+  <p>Estimate <m>\sqrt{9.6}</m> with a line copy at <m>a = 9</m>. Tap a tile, then a box.</p>
+  <p style="margin-top:8px"><b>1</b> Height: <m>f(9) =</m> <span class="blank" data-k="3"></span></p>
+  <p><b>2</b> Slope: <m>f′(9) = \frac{1}{2\sqrt{9}} =</m> <span class="blank" data-k="1/6"></span></p>
+  <p><b>3</b> Distance: <m>x − a =</m> <span class="blank" data-k="0.6"></span></p>
+  <p><b>4</b> <m>P_1 =</m> <span class="blank" data-k="3.1"></span></p>
+  <div class="picks"><button>0.6</button><button>9.6</button><button>1/6</button><button>3.1</button><button>3</button><button>1/3</button></div>
+  <p class="done">3 + (1/6)(0.6) = 3.1. The calculator says 3.0984.</p></div>
+ <div class="cm"><div class="say j" data-mood="happy"><div><m>ln x ≈ x − \frac{x^2}{2}</m> near 1. So <m>ln 1 ≈ 0.5</m>!</div></div>
+  <div class="say d shout" data-mood="sad"><div><span class="sfx">Beep!</span> <m>ln 1</m> is 0.</div></div></div>
+ <div class="warn"><h4>Common mistake: plain x with centre 1</h4>
+  <p class="no"><m>x − \frac{x^2}{2}</m></p><p class="yes"><m>(x − 1) − \frac{(x − 1)^2}{2}</m></p>
+  <p style="font-size:14.5px"><b>Rule:</b> centre <m>a</m> means powers of <m>(x − a)</m>. Test it: at <m>x = a</m> you must get <m>f(a)</m>.</p></div>
+ <div class="warn"><h4>Common mistake: the factorial forgotten</h4>
+  <p class="no"><m>f(0) + f′(0)x + f″(0)x^2</m></p><p class="yes"><m>f(0) + f′(0)x + \frac{f″(0)}{2}x^2</m></p>
+  <p style="font-size:14.5px"><b>Rule:</b> term <m>k</m> is divided by <m>k!</m>.</p></div>
+ <div class="further"><div class="tag">Think further</div>
+  <p>At a point <m>a</m> we have <m>f′(a) = 0</m> and <m>f″(a) > 0</m>. Use <m>P_2</m> to say what kind of point it is.</p>
+  <svg class="fig" viewBox="0 0 360 120" id="bowl"></svg>
+  <div class="part"><button class="reveal" data-a="#f(x) ≈ f(a) + \frac{f″(a)}{2}(x − a)^2#. A square is never negative, so near #a# the values are at least #f(a)#: a local minimum. That is the second derivative test.">Show idea</button></div></div>
+</section>
+
+<!-- 17 episode 3 -->
+<section class="pg" data-t="03 The four famous series" data-day="u28" data-ep="3">
+ <div class="strip"><div class="n">03</div><div><small>Episode 3 ★ weak spot <span class="stars" data-ep="3"></span></small><h1>Four famous series</h1></div></div>
+ <a class="les" href="../lesson.html#u28"><b>Lesson</b>Day 28: series of e, sin, cos and ln ›</a>
+ <div class="goal"><b>Learning<br>goal</b><div>Write the series of <m>e^x</m>, <m>sin x</m>, <m>cos x</m> and <m>ln(1 + x)</m>, and make new ones from them.</div></div>
+ <p class="lead">These four come up all through first year. They turn hard limits into easy fractions, and they handle integrals that have no formula.</p>
+ <div class="cm"><span class="nar">Meet the band</span>
+  <svg class="fig" viewBox="0 0 360 140" id="band"></svg>
+  <div class="say d" data-mood="cheer"><div>Ladies and gentlemen: <b>e to the x</b>, <b>sine</b>, <b>cosine</b> and <b>natural log</b>!</div></div>
+  <div class="say j" data-mood="confused"><div>Four more things to memorise?</div></div>
+  <div class="say d" data-mood="point"><div>Four things to <i>understand</i>. Each one is the Taylor recipe at 0. Then a fifth, sixth and hundredth series come free.</div></div></div>
+ <div class="think"><div class="tag">Think first</div>
+  <div class="q"><b>1</b><div>Every derivative of <m>e^x</m> at 0 equals what? <button class="reveal" data-a="#e^0 = 1#, every time.">Answer</button></div></div>
+  <div class="q"><b>2</b><div>So what is the Taylor recipe’s <m>x^3</m> term? <button class="reveal" data-a="#\frac{1}{3!}x^3 = \frac{x^3}{6}#">Answer</button></div></div></div>
+</section>
+
+<!-- 18 e^x -->
+<section class="pg" data-t="03 The series of e^x" data-ep="3">
+ <div class="board"><h4>Series 1: e to the x</h4>
+  <span class="m eq">e^x = 1 + x + \frac{x^2}{2!} + \frac{x^3}{3!} + \frac{x^4}{4!} + ...</span>
+  <small>True for <b>every</b> <m>x</m>. Bottoms: 1, 1, 2, 6, 24, 120.</small></div>
+ <h2 class="sec">Why: it is its own slope</h2>
+ <svg class="fig" viewBox="0 0 360 120" id="own"></svg>
+ <p style="font-size:15px">Differentiate one term: <m>(\frac{x^3}{3!})′ = \frac{3x^2}{6} = \frac{x^2}{2!}</m>. It becomes the term before. So the whole sum is its own derivative (term by term, page 10), and at <m>x = 0</m> it equals 1. Only <m>e^x</m> does both: if <m>g′ = g</m> and <m>g(0) = 1</m>, then <m>(g e^{−x})′ = g′e^{−x} − g e^{−x} = 0</m>, so <m>g e^{−x}</m> stays 1.</p>
+ <table class="tbl tblx"><tr><th>terms at <i>x</i> = 1</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th></tr>
+  <tr><td>total</td><td>1</td><td>2</td><td>2.5</td><td>2.667</td><td>2.708</td><td>2.717</td></tr></table>
+ <svg class="fig" viewBox="0 0 360 150" id="bars"></svg>
+ <div class="cap">Totals climbing to <m>e = 2.71828...</m> (dashed line).</div>
+ <div class="side"><b>Why all x?</b><span>The ratio of terms is <m>\frac{|x|}{n + 1}</m>, which tends to 0. Factorials beat every power. (That the total really is <m>e^x</m> is proved on page 30.)</span></div>
+</section>
+
+<!-- 19 sin cos -->
+<section class="pg" data-t="03 Sine and cosine" data-ep="3">
+ <h2 class="sec">Series 2 and 3: the derivative wheel</h2>
+ <svg class="fig" viewBox="0 0 360 210" id="wheel"></svg>
+ <p style="font-size:15px">The derivatives of sine go round in four steps. At 0 they read <m>0, 1, 0, −1</m>, again and again. So sine keeps only <b>odd</b> powers. Cosine starts one step later: <m>1, 0, −1, 0</m>, only <b>even</b> powers.</p>
+ <div class="board"><h4>Sine and cosine (all x, in radians)</h4>
+  <span class="m eq">sin x = x − \frac{x^3}{3!} + \frac{x^5}{5!} − ...</span>
+  <span class="m eq">cos x = 1 − \frac{x^2}{2!} + \frac{x^4}{4!} − ...</span></div>
+ <svg class="fig" viewBox="0 0 360 180" id="sinCopy"></svg>
+ <div class="cap">Blue: <m>sin x</m>. Red: 1 term. Gold: 2 terms. Green: 4 terms.</div>
+ <div class="see"><b>See</b><div style="font-size:14.5px"><m>sin 0.1 ≈ 0.1 − \frac{0.001}{6} = 0.099833</m>.<br><m>cos 0.5 ≈ 1 − 0.125 + 0.002604 = 0.877604</m> (true 0.877583).</div></div>
+ <div class="side tip"><b>Check</b><span><m>sin(−x) = −sin x</m>: only odd powers do that. <m>cos(−x) = cos x</m>: only even powers.</span></div>
+</section>
+
+<!-- 20 ln -->
+<section class="pg" data-t="03 The series of ln(1 + x)" data-ep="3">
+ <div class="board"><h4>Series 4: ln(1 + x)</h4>
+  <span class="m eq">ln(1 + x) = x − \frac{x^2}{2} + \frac{x^3}{3} − \frac{x^4}{4} + ...</span>
+  <small>Only for <m>−1 &lt; x ≤ 1</m>. The bottoms are <b>plain</b> 1, 2, 3, 4. No factorials.</small></div>
+ <h2 class="sec">Why: integrate the star series</h2>
+ <div class="proof"><h4>Derivation</h4><ol>
+  <li>Put <m>−t</m> in the geometric series: <m>\frac{1}{1 + t} = 1 − t + t^2 − ...</m> for <m>|t| &lt; 1</m>.</li>
+  <li>Integrate from 0 to <m>x</m>. The left side is <m>ln(1 + x)</m>.</li>
+  <li>The right side, term by term: <m>x − \frac{x^2}{2} + \frac{x^3}{3} − ...</m></li>
+  <li>At <m>x = 1</m> it still converges (alternating test), and the sum is <m>ln 2</m> (Abel’s theorem, a first-year result).</li></ol></div>
+ <p style="font-size:15px"><b>Why the factorial vanished:</b> the <m>n</m>-th derivative of <m>ln(1 + x)</m> at 0 is <m>±(n − 1)!</m>. Divide by <m>n!</m> and only <m>\frac{1}{n}</m> is left.</p>
+ <svg class="fig" viewBox="0 0 360 190" id="lnCopy"></svg>
+ <div class="cap">Blue: <m>ln(1 + x)</m>. Red: 3 terms. Gold: 6 terms. Past <m>x = 1</m> they fly off: more terms make it worse.</div>
+ <div class="cm"><div class="say j" data-mood="think"><div>Why not a series for <m>ln x</m> at 0?</div></div>
+  <div class="say d" data-mood="wow"><div><m>ln 0</m> does not exist. No height, no recipe. So we shift: <m>ln(1 + x)</m>.</div></div></div>
+</section>
+
+<!-- 21 box -->
+<section class="pg" data-t="03 Put a box in place of x" data-ep="3">
+ <h2 class="sec">New series for free</h2>
+ <svg class="fig" viewBox="0 0 360 150" id="boxMap"></svg>
+ <div class="box"><h4>Three legal moves</h4><div style="font-size:15px">
+  <b>1. Substitute:</b> replace every <m>x</m> in a known series by a new inside, brackets and all. The inside must be in the allowed range.<br>
+  <b>2. Differentiate or integrate</b> term by term (same radius).<br>
+  <b>3. Add or multiply</b> two series inside both radii.</div></div>
+ <p style="font-size:15px"><b>Why this gives the Taylor series:</b> a function has only one power series at a centre, because <m>c_k</m> must equal <m>\frac{f^{(k)}(0)}{k!}</m>. Any honest road ends at the same series. You never have to differentiate the hard function.</p>
+ <table class="tbl tblx"><tr><th>new</th><th>box</th><th>starts</th></tr>
+  <tr><td><m>e^{2x}</m></td><td><m>2x</m></td><td><m>1 + 2x + 2x^2</m></td></tr>
+  <tr><td><m>e^{−x}</m></td><td><m>−x</m></td><td><m>1 − x + \frac{x^2}{2}</m></td></tr>
+  <tr><td><m>sin(x^2)</m></td><td><m>x^2</m></td><td><m>x^2 − \frac{x^6}{6}</m></td></tr>
+  <tr><td><m>ln(1 − x)</m></td><td><m>−x</m></td><td><m>−x − \frac{x^2}{2}</m></td></tr></table>
+ <div class="side"><b>Range</b><span><m>ln(1 + 3x)</m> needs <m>−1 &lt; 3x ≤ 1</m>, so <m>−\frac{1}{3} &lt; x ≤ \frac{1}{3}</m>.</span></div>
+ <div class="cm"><div class="say j" data-mood="laugh"><div>It is copy and paste for mathematicians. <span class="sfx s">Yes!</span></div></div></div>
+</section>
+
+<!-- 22 examples 11-14 -->
+<section class="pg" data-t="03 Examples 11–15" data-ep="3">
+ <div class="ex"><h4><span>Example 11</span>Estimate <m>e^{0.1}</m> <em class="on">on-ramp</em></h4><div class="sol">
+  <b>Solution</b><div class="al"><span><m>e^{0.1}</m></span><span><m>≈ 1 + 0.1 + \frac{0.01}{2} + \frac{0.001}{6}</m></span><span></span><span><m>≈ 1.105167</m></span></div>
+  <span class="why">True value 1.105171. Four terms, five good figures.</span><div class="ans">1.105167</div></div></div>
+ <div class="ex"><h4><span>Example 12</span>Series of <m>e^{2x}</m> up to <m>x^3</m> <em>standard</em></h4><div class="sol">
+  <b>Solution</b><m>□ = 2x</m>: <m>1 + (2x) + \frac{(2x)^2}{2} + \frac{(2x)^3}{6}</m>
+  <span class="why"><m>\frac{4}{2} = 2</m> and <m>\frac{8}{6} = \frac{4}{3}</m>.</span>
+  <div class="ans"><m>1 + 2x + 2x^2 + \frac{4x^3}{3}</m></div></div></div>
+ <div class="ex"><h4><span>Example 13</span>Series of <m>cos(x^2)</m> <em>standard</em></h4><div class="sol">
+  <b>Solution</b><m>1 − \frac{(x^2)^2}{2!} + \frac{(x^2)^4}{4!}</m>
+  <span class="why">A power of a power multiplies: <m>(x^2)^2 = x^4</m>.</span>
+  <div class="ans"><m>1 − \frac{x^4}{2} + \frac{x^8}{24} − ...</m></div></div></div>
+ <div class="ex"><h4><span>Example 14</span>Differentiate the sine series <em>standard</em></h4><div class="sol">
+  <b>Solution</b>Term by term:
+  <span class="m eq">(x − \frac{x^3}{6} + \frac{x^5}{120})′</span><span class="m eq">= 1 − \frac{3x^2}{6} + \frac{5x^4}{120}</span>
+  <span class="why"><m>\frac{3}{6} = \frac{1}{2}</m> and <m>\frac{5}{120} = \frac{1}{24}</m>. It is the cosine series.</span>
+  <div class="ans"><m>cos x</m>, as it must be</div></div></div>
+ <div class="ex"><h4><span>Example 15</span>Estimate <m>ln 1.1</m> <em class="tr">trap</em></h4><div class="sol">
+  <b>Solution</b><m>1.1 = 1 + 0.1</m>, so <m>x = 0.1</m> (not 1.1).
+  <div class="al"><span><m>ln 1.1</m></span><span><m>≈ 0.1 − 0.005 + 0.000333 = 0.095333</m></span></div>
+  <span class="why">True value 0.095310.</span><div class="ans">0.0953</div></div></div>
+</section>
+
+<!-- 23 examples 16-18 -->
+<section class="pg" data-t="03 Examples 16–18: superpowers" data-ep="3">
+ <div class="ex"><h4><span>Example 16</span>A limit: <m>\lim_{x->0} \frac{sin x − x}{x^3}</m> <em>Detailed</em></h4><div class="sol">
+  <b>Solution</b>Go one term past what cancels.
+  <div class="al"><span><m>\frac{sin x − x}{x^3}</m></span><span><m>= \frac{−x^3/6 + x^5/120 − ...}{x^3}</m></span><span></span><span><m>= −\frac{1}{6} + \frac{x^2}{120} − ...</m></span></div>
+  <span class="why">L’Hôpital would need three rounds. Check at <m>x = 0.1</m>: the fraction is about −0.16658.</span>
+  <div class="ans"><m>−\frac{1}{6}</m></div></div></div>
+ <div class="ex"><h4><span>Example 17</span>An integral with no formula: <m>∫_0^1 e^{−x^2} dx</m> <em>Detailed</em></h4><div class="sol">
+  <b>Solution</b>Box <m>−x^2</m>: <m>1 − x^2 + \frac{x^4}{2} − \frac{x^6}{6} + ...</m>
+  Integrate each term from 0 to 1:
+  <span class="m eq">1 − \frac{1}{3} + \frac{1}{10} − \frac{1}{42} ≈ 0.743</span>
+  <span class="why">Alternating and shrinking, so the error is at most the next term, <m>\frac{1}{216} ≈ 0.005</m>. True value 0.7468.</span>
+  <div class="ans">about 0.743</div></div></div>
+ <svg class="fig" viewBox="0 0 360 150" id="area"></svg>
+ <div class="cap">The shaded area is the integral. It feeds the bell curve in statistics.</div>
+ <div class="ex"><h4><span>Example 18</span>The <m>x^3</m> coefficient of <m>e^x sin x</m> <em>Detailed</em></h4><div class="sol">
+  <b>Solution</b>Multiply <m>(1 + x + \frac{x^2}{2})(x − \frac{x^3}{6})</m>. Collect <b>every</b> pair whose powers add to 3:
+  <div class="al"><span><m>1 · (−\frac{x^3}{6})</m></span><span>and <m>\frac{x^2}{2} · x</m></span></div>
+  <span class="why"><m>−\frac{1}{6} + \frac{1}{2} = \frac{1}{3}</m>.</span><div class="ans"><m>\frac{1}{3}</m></div></div></div>
+</section>
+
+<!-- 24 practice -->
+<section class="pg" data-t="03 Practice" data-ep="3">
+ <div class="prob"><div class="goalmini">You can use the box.</div>
+  <h4>Problem 5 &nbsp;First terms <span class="stars" data-ep="3"></span></h4><div class="parts">
+   <div class="part">(1) <m>e^{−2x}</m>, three terms <button class="reveal" data-a="#1 − 2x + 2x^2#, since #(−2x)^2 = 4x^2#.">Answer</button></div>
+   <div class="part">(2) <m>sin(3x)</m>, two terms <button class="reveal" data-a="#3x − \frac{27x^3}{6} = 3x − \frac{9x^3}{2}#">Answer</button></div>
+   <div class="part">(3) <m>cos(3x)</m>, the <m>x^2</m> coefficient <button class="reveal" data-a="#−\frac{9}{2}#">Answer</button></div>
+   <div class="part">(4) <m>ln(1 + x^2)</m>, two terms <button class="reveal" data-a="#x^2 − \frac{x^4}{2}#">Answer</button></div>
+   <div class="part">(5) <m>x e^x</m>, the <m>x^3</m> coefficient <button class="reveal" data-a="#x · \frac{x^2}{2} = \frac{x^3}{2}#, so #\frac{1}{2}#.">Answer</button></div>
+   <div class="part">(6) <m>ln 1.2</m> with two terms <button class="reveal" data-a="#0.2 − 0.02 = 0.18#. True: 0.1823.">Answer</button></div>
+  </div></div>
+ <div class="prob"><div class="goalmini">You can read a series backwards, and use it.</div>
+  <h4>Problem 6 &nbsp;Name it</h4><div class="parts">
+   <div class="part">(1) <m>1 + 2 + \frac{4}{2!} + \frac{8}{3!} + ...</m> <button class="reveal" data-a="#e^x# at #x = 2#: the sum is #e^2#.">Answer</button></div>
+   <div class="part">(2) <m>1 − \frac{π^2}{2!} + \frac{π^4}{4!} − ...</m> <button class="reveal" data-a="#cos π = −1#">Answer</button></div>
+   <div class="part">(3) <m>1 − \frac{1}{2} + \frac{1}{3} − \frac{1}{4} + ...</m> <button class="reveal" data-a="#ln(1 + x)# at #x = 1#: #ln 2#.">Answer</button></div>
+   <div class="part">(4) <m>\lim_{x->0} \frac{1 − cos x}{x^2}</m> <button class="reveal" data-a="Top is #\frac{x^2}{2} − \frac{x^4}{24}#, so the limit is #\frac{1}{2}#.">Answer</button></div>
+   <div class="part">(5) <m>\lim_{x->0} \frac{e^{2x} − 1 − 2x}{x^2}</m> <button class="reveal" data-a="Top is #2x^2 + ...#, so the limit is 2.">Answer</button></div>
+  </div></div>
+</section>
+
+<!-- 25 together, mistakes, further -->
+<section class="pg" data-t="03 Together and mistakes" data-ep="3">
+ <div class="together"><div class="tag">Together</div>
+  <p>Build the start of <m>cos(3x)</m>. Tap a tile, then a box.</p>
+  <p style="margin-top:8px"><b>1</b> <m>cos □ = 1 −</m> <span class="blank" data-k="□²/2"></span></p>
+  <p><b>2</b> The box is <span class="blank" data-k="3x"></span>, so <m>□^2 =</m> <span class="blank" data-k="9x²"></span></p>
+  <p><b>3</b> <m>cos(3x) ≈ 1 −</m> <span class="blank" data-k="9x²/2"></span></p>
+  <div class="picks"><button>9x²</button><button>3x²</button><button>3x</button><button>□²/2</button><button>9x²/2</button><button>□/2</button></div>
+  <p class="done">The 3 is squared too: cos(3x) ≈ 1 − 9x²/2.</p></div>
+ <div class="cm"><div class="say j" data-mood="happy"><div><m>e^{2x} = 1 + 2x + \frac{2x^2}{2} + ...</m> Easy.</div></div>
+  <div class="say d big" data-mood="facepalm"><div>Only half of the box got squared. The <b>whole</b> box, please.</div></div></div>
+ <div class="warn"><h4>Common mistake 1: half a box</h4>
+  <p class="no"><m>\frac{2x^2}{2} = x^2</m></p><p class="yes"><m>\frac{(2x)^2}{2} = 2x^2</m></p>
+  <p style="font-size:14.5px"><b>Rule:</b> write brackets round the box before you take any power.</p></div>
+ <div class="warn"><h4>Common mistake 2: factorials inside ln</h4>
+  <p class="no"><m>x − \frac{x^2}{2!} + \frac{x^3}{3!}</m></p><p class="yes"><m>x − \frac{x^2}{2} + \frac{x^3}{3}</m></p>
+  <p style="font-size:14.5px">At <m>x = 0.5</m>: wrong 0.396, right 0.417, true <m>ln 1.5 = 0.405</m> (the next term is −0.016). <b>Rule:</b> ln has plain bottoms.</p></div>
+ <div class="warn"><h4>Common mistake 3: the range forgotten</h4>
+  <p class="no"><m>ln 4 = 3 − \frac{9}{2} + 9 − ...</m></p><p class="yes"><m>x = 3</m> is outside <m>−1 &lt; x ≤ 1</m></p>
+  <p style="font-size:14.5px">Use <m>ln 4 = 2 ln 2</m> instead. <b>Rule:</b> check the range first.</p></div>
+ <div class="further"><div class="tag">Think further</div>
+  <p>Find the series of <m>ln(\frac{1 + x}{1 − x})</m>. Then use <m>x = \frac{1}{3}</m> to get <m>ln 2</m> fast.</p>
+  <div class="part"><button class="reveal" data-a="Log law: #ln(1 + x) − ln(1 − x)#. Even powers cancel: #2(x + \frac{x^3}{3} + \frac{x^5}{5} + ...)#. At #x = \frac{1}{3}#, three terms give 0.69300. True #ln 2 = 0.69315#.">Show idea</button></div></div>
+</section>
+
+<!-- 26 episode 4 -->
+<section class="pg" data-t="04 How big is the error?" data-day="u29" data-ep="4">
+ <div class="strip"><div class="n">04</div><div><small>Episode 4 <span class="stars" data-ep="4"></span></small><h1>How big is the error?</h1></div></div>
+ <a class="les" href="../lesson.html#u29"><b>Lesson</b>Day 29: error bounds ›</a>
+ <div class="goal"><b>Learning<br>goal</b><div>Promise how far a Taylor estimate can be from the truth, and choose enough terms.</div></div>
+ <p class="lead">An estimate is useless if you do not know how good it is. Engineers, calculator makers and exam markers all ask: “how wrong can it be?”</p>
+ <div class="cm"><span class="nar">Bridge day</span>
+  <svg class="fig" viewBox="0 0 360 140" id="bridge"></svg>
+  <div class="say j" data-mood="happy"><div>The plank must be <m>\sqrt{5}</m> m. I cut 2.234. About right!</div></div>
+  <div class="say d" data-mood="point"><div>“About” is not a number. Say: “wrong by <b>at most</b> this much.”</div></div></div>
+ <div class="box"><h4>Definitions: error and bound</h4><div>
+  <b>Error</b> <m>= |f(x) − P_n(x)|</m>: the size of (true − estimate).<br>
+  A <b>bound</b> is a number the error cannot pass. We rarely know the error exactly, but we can often find a bound.</div></div>
+ <div class="think"><div class="tag">Think first</div>
+  <div class="q"><b>1</b><div><m>sin 0.2 ≈ 0.2</m>. What is the first term you left out? <button class="reveal" data-a="#\frac{0.2^3}{6} ≈ 0.00133#. The true error is 0.00133 too.">Answer</button></div></div></div>
+</section>
+
+<!-- 27 Lagrange -->
+<section class="pg" data-t="04 The Lagrange remainder" data-ep="4">
+ <div class="thm"><h4>Theorem: Taylor with remainder (Lagrange)</h4><div>
+  Let <m>f</m> have <m>n + 1</m> derivatives on an interval containing <m>a</m> and <m>x</m> (<m>x ≠ a</m>). Then <m>f(x) = P_n(x) + R_n</m>, where for some <m>c</m> strictly between <m>a</m> and <m>x</m>:
+  <span class="m eq">R_n = \frac{f^{(n + 1)}(c)}{(n + 1)!}(x − a)^{n + 1}</span>
+  So if <m>|f^{(n + 1)}| ≤ M</m> between <m>a</m> and <m>x</m>:
+  <span class="m eq">\t{error} ≤ \frac{M |x − a|^{n + 1}}{(n + 1)!}</span></div></div>
+ <div class="side"><b>Read it</b><span>It looks like the next Taylor term, but the derivative is taken at an unknown point <m>c</m>. <m>M</m> is a <b>ceiling</b> for that derivative.</span></div>
+ <h2 class="sec">Why it is true</h2>
+ <p style="font-size:15px">With <m>n = 0</m> it says <m>f(x) − f(a) = f′(c)(x − a)</m>: the <b>mean value theorem</b> (somewhere the slope equals the average slope), from <a href="../lesson.html#d39">Calculus 12 day 39</a> and <a href="w8.html">chapter 8</a>.</p>
+ <svg class="fig" viewBox="0 0 360 170" id="mvt"></svg>
+ <div class="cap"><m>f = x^2</m> from 0 to 2: the average slope is 2, and the tangent at <m>c = 1</m> has that slope.</div>
+ <div class="proof"><h4>Proof for any n</h4><ol>
+  <li>Let <m>g(t) = f(t) − P_n(t) − K(t − a)^{n + 1}</m>, choosing the number <m>K</m> so that <m>g(x) = 0</m>.</li>
+  <li><m>g</m> and its first <m>n</m> derivatives are all 0 at <m>a</m>.</li>
+  <li><b>Rolle’s theorem</b> (<a href="../lesson.html#d39">Calculus 12 day 39</a>): between two zeros of a smooth function there is a flat point. <m>g(a) = g(x) = 0</m> gives a zero of <m>g′</m>.</li>
+  <li><m>g′(a) = 0</m> too, so <m>g″</m> has a zero between. Repeat <m>n + 1</m> times: some <m>c</m> has <m>g^{(n + 1)}(c) = 0</m>.</li>
+  <li>That says <m>f^{(n + 1)}(c) − (n + 1)! K = 0</m>. Put this <m>K</m> into <m>g(x) = 0</m>.</li></ol><div class="qed">∎</div></div>
+</section>
+
+<!-- 28 choose M, two bounds -->
+<section class="pg" data-t="04 Two bounds and how to use them" data-ep="4">
+ <div class="box"><h4>Bound 1: the next term</h4><div style="font-size:15px">If the series <b>alternates</b> (signs swap) and the term sizes <b>fall steadily to 0</b>, then the error is at most the <b>first term left out</b>.<br>
+  <span style="color:var(--dim);font-size:14px">Why: the totals jump above and below the answer, and each jump is smaller than the one before.</span></div></div>
+ <svg class="fig" viewBox="0 0 360 130" id="jumps"></svg>
+ <div class="cap">Totals of <m>1 − \frac{1}{2} + \frac{1}{3} − \frac{1}{4} + ...</m> swing round <m>ln 2</m>.</div>
+ <div class="box"><h4>Bound 2: Lagrange (always works)</h4><div style="font-size:15px"><m>\frac{M |x − a|^{n + 1}}{(n + 1)!}</m>. Choosing <m>M</m>:
+  <table class="tbl tblx"><tr><th>derivatives of</th><th>safe <i>M</i></th></tr>
+   <tr><td><m>sin x, cos x</m></td><td>1</td></tr>
+   <tr><td><m>e^x</m> for <m>x</m> from 0 to 0.5</td><td>2</td></tr>
+   <tr><td><m>e^x</m> for <m>x</m> from 0 to 1</td><td>3</td></tr>
+   <tr><td><m>e^x</m> for <m>x ≤ 0</m></td><td>1</td></tr></table>
+  <m>M</m> only has to be big enough, never exact.</div></div>
+ <div class="cm"><div class="say j" data-mood="think"><div>For <m>e^x</m> from 0 to 1, can I take <m>M = e^0 = 1</m>?</div></div>
+  <div class="say d" data-mood="point"><div>No. <m>c</m> can be anywhere on the way, and <m>e^c</m> climbs to 2.72. Take the <b>biggest</b>.</div></div></div>
+ <div class="together"><div class="tag">Together</div>
+  <p>Bound the error of <m>cos 0.3 ≈ 1</m>. Tap a tile, then a box.</p>
+  <p style="margin-top:8px"><b>1</b> First term left out: <span class="blank" data-k="x²/2"></span></p>
+  <p><b>2</b> At <m>x = 0.3</m>: <span class="blank" data-k="0.045"></span></p>
+  <p><b>3</b> So the error is <span class="blank" data-k="at most"></span> 0.045.</p>
+  <div class="picks"><button>0.09</button><button>x²/2</button><button>exactly</button><button>0.045</button><button>x</button><button>at most</button></div>
+  <p class="done">A bound is a ceiling. The true error is 0.0447.</p></div>
+</section>
+
+<!-- 29 examples 19-22 -->
+<section class="pg" data-t="04 Examples 19–22" data-ep="4">
+ <div class="ex"><h4><span>Example 19</span><m>sin 0.5</m> with two terms <em class="on">on-ramp</em></h4><div class="sol">
+  <b>Solution</b><m>0.5 − \frac{0.125}{6} = 0.479167</m>. Alternating, so bound = next term:
+  <span class="m eq">\frac{0.5^5}{120} ≈ 0.00026</span>
+  <span class="why">True <m>sin 0.5 = 0.479426</m>: real error 0.000259, just inside.</span><div class="ans">0.4792, error ≤ 0.00026</div></div></div>
+ <div class="ex"><h4><span>Example 20</span><m>e^{0.5} ≈ 1.625</m>: bound it <em>standard</em></h4><div class="sol">
+  <b>Solution</b>Degree <m>n = 2</m>. The third derivative is <m>e^x ≤ e^{0.5} &lt; 2</m>, so <m>M = 2</m>.
+  <span class="m eq">\frac{2 · 0.5^3}{3!} ≈ 0.042</span>
+  <span class="why">True error 0.024. The next term alone, 0.021, would be too small: all signs are plus!</span><div class="ans">error ≤ 0.042</div></div></div>
+ <div class="ex"><h4><span>Example 21</span>When is <m>sin x ≈ x</m> good to 0.001? <em>standard</em></h4><div class="sol">
+  <b>Solution</b>Bound: <m>\frac{|x|^3}{6} &lt; 0.001</m>, so <m>|x|^3 &lt; 0.006</m>.
+  <span class="why"><m>0.18^3 = 0.005832</m>. So <m>|x| ≤ 0.18</m> (about 10°) is safe.</span><div class="ans"><m>|x| ≤ 0.18</m></div></div></div>
+ <div class="ex"><h4><span>Example 22</span>Find <m>e</m> with error below 0.001 <em>Detailed</em></h4><div class="sol">
+  <b>Solution</b><m>x = 1</m>, <m>M = 3</m>: bound <m>\frac{3}{(n + 1)!}</m>.
+  <div class="al"><span><m>n = 5</m>:</span><span><m>\frac{3}{720} = 0.0042</m>, too big</span><span><m>n = 6</m>:</span><span><m>\frac{3}{5040} = 0.0006</m> ✓</span></div>
+  <span class="why"><m>P_6(1) = 2.71806</m>. True <m>e = 2.71828</m>: error 0.00023.</span><div class="ans">use degree 6</div></div></div>
+ <svg class="fig" viewBox="0 0 360 150" id="gap"></svg>
+ <div class="cap">Blue: <m>sin x</m>. Red: <m>x</m>. The gap between them is the error. It grows fast: about like <m>\frac{x^3}{6}</m>.</div>
+</section>
+
+<!-- 30 practice, mistake, further -->
+<section class="pg" data-t="04 Practice and mistakes" data-ep="4">
+ <div class="prob"><div class="goalmini">You can bound an error.</div>
+  <h4>Problem 7 &nbsp;Promise <span class="stars" data-ep="4"></span></h4><div class="parts">
+   <div class="part">(1) <m>cos 0.2 ≈ 0.98</m> <button class="reveal" data-a="Next term #\frac{0.2^4}{24} ≈ 0.000067#.">Answer</button></div>
+   <div class="part">(2) <m>sin 0.1 ≈ 0.1</m> <button class="reveal" data-a="#\frac{0.001}{6} ≈ 0.00017#">Answer</button></div>
+   <div class="part">(3) <m>e^{0.1} ≈ 1.1</m>, use <m>M = 2</m> <button class="reveal" data-a="#\frac{2 · 0.01}{2} = 0.01#. True error 0.0052.">Answer</button></div>
+   <div class="part">(4) <m>ln 1.2 ≈ 0.18</m> <button class="reveal" data-a="Alternating: next term #\frac{0.008}{3} ≈ 0.0027#.">Answer</button></div>
+   <div class="part">(5) <m>\sqrt{1.1} ≈ 1.05</m> <button class="reveal" data-a="#|f″| = \frac{1}{4}(1 + x)^{−3/2} ≤ \frac{1}{4}#. Bound #\frac{(1/4)(0.01)}{2} = 0.00125#.">Answer</button></div>
+   <div class="part">(6) <m>1 − \frac{1}{3} + \frac{1}{5} − ...</m>: how many terms for a bound below 0.01? <button class="reveal" data-a="After #N# terms the next is #\frac{1}{2N + 1}#. Need #2N + 1 > 100#: #N = 50#.">Answer</button></div>
+  </div></div>
+ <div class="warn"><h4>Common mistake: next term when all signs are plus</h4>
+  <p class="no"><m>e − P_2(1) ≤ \frac{1}{6}</m></p><p class="yes"><m>e − P_2(1) ≤ \frac{3}{6}</m></p>
+  <p style="font-size:14.5px">The true error is <m>2.718 − 2.5 = 0.218</m>, bigger than <m>\frac{1}{6}</m>. <b>Rule:</b> next-term bound only when signs swap.</p></div>
+ <div class="further"><div class="tag">Think further</div>
+  <p>Show that the <m>e^x</m> series really equals <m>e^x</m>, for any fixed <m>x</m>.</p>
+  <div class="part"><button class="reveal" data-a="#c# is between 0 and #x#, so #e^c ≤ e^{|x|}#. The error is at most #e^{|x|} · \frac{|x|^{n + 1}}{(n + 1)!}#. The first factor is fixed; the second goes to 0. So the error goes to 0.">Show idea</button></div></div>
+ <div class="side"><b>Warning</b><span>Not every smooth function equals its series. <m>e^{−1/x^2}</m> (value 0 at 0) has every derivative 0 there, so its series is 0, but the function is not.</span></div>
+</section>
+
+<!-- 32 explore -->
+<section class="pg explore" data-t="Explore: the pendulum">
+ <div class="strip"><div class="n">✦</div><div><small>Explore &amp; connect · Physics</small><h1>The swing and the calculator</h1></div></div>
+ <div class="cm"><span class="nar">At the old clock shop</span>
+  <svg class="fig" viewBox="0 0 360 190" id="pend"></svg>
+  <div class="say j" data-mood="think"><div>Physics class says the pull on a pendulum is like <m>sin θ</m>, but then writes <m>θ</m>. Cheating?</div></div>
+  <div class="say d" data-mood="point"><div>Taylor! <m>sin θ = θ − \frac{θ^3}{6} + ...</m> For small swings the second term is tiny.</div></div></div>
+ <table class="tbl tblx"><tr><th>swing</th><th><i>θ</i> (rad)</th><th><i>sin θ</i></th><th>error</th></tr>
+  <tr><td>5°</td><td>0.0873</td><td>0.0872</td><td>0.1%</td></tr>
+  <tr><td>10°</td><td>0.1745</td><td>0.1736</td><td>0.5%</td></tr>
+  <tr><td>30°</td><td>0.5236</td><td>0.5000</td><td>4.7%</td></tr>
+  <tr><td>90°</td><td>1.5708</td><td>1.0000</td><td>57%</td></tr></table>
+ <p style="font-size:15px">With <m>θ</m> in place of <m>sin θ</m> the equation can be solved, and the swing time comes out the same for every small swing. That is why pendulum clocks keep time.</p>
+ <div class="board"><h4>The cover question: sin 30°</h4>
+  <small>30° is <m>x = \frac{π}{6} = 0.523599</m>. A calculator needs only <m>+, −, ×, ÷</m>:</small>
+  <span class="m eq">x − \frac{x^3}{6} + \frac{x^5}{120} = 0.500002</span>
+  <small>Next term <m>\frac{x^7}{5040}</m> is about 0.000002. Many maths libraries use polynomials like this, tuned a little. Some calculators use other add-and-shift tricks instead.</small></div>
+ <div class="further"><div class="tag">Explore</div><p>How many terms of the sine series would a phone need to get <m>sin 30°</m> with error below <m>0.000001</m>?</p>
+  <div class="part"><button class="reveal" data-a="Three terms leave about 0.000002, too big. Four terms leave at most #\frac{x^9}{362880} ≈ 0.000000008#. So four.">Show idea</button></div></div>
+</section>
+
+<!-- 33 tech tool -->
+<section class="pg tool" data-t="Tech tool: add terms">
+ <div class="strip"><div class="n">⚙</div><div><small>Tech tool</small><h1>Add Taylor terms</h1></div></div>
+ <p style="font-size:15px">Pick a function. Slide to add terms. <b style="color:var(--blue)">Blue</b> is the true curve, <b style="color:var(--coral)">red</b> is your polynomial.</p>
+ <div class="u6fn" id="u6fn"><button data-f="sin" class="on">sin x</button><button data-f="cos">cos x</button><button data-f="exp">eˣ</button><button data-f="ln">ln(1 + x)</button><button data-f="geo">1/(1 − x)</button></div>
+ <svg class="fig" viewBox="0 0 360 240" id="tool"></svg>
+ <label>number of terms: <span id="u6nv">2</span></label><input type="range" id="u6n" min="1" max="10" step="1" value="2">
+ <label>point <m>x</m> = <span id="u6xv">2</span></label><input type="range" id="u6x" min="-6" max="6" step="0.1" value="2">
+ <div class="read">
+  <div>true value<b id="u6t">0</b></div><div>your sum<b id="u6p">0</b></div>
+  <div>error<b id="u6e">0</b></div><div>size of next term<b id="u6nx">0</b></div></div>
+ <p id="u6msg" style="font-size:14.5px;font-weight:700"></p>
+ <div class="cm"><div class="say j" data-mood="wow"><div>For sine, more terms win everywhere. For ln, past <m>x = 1</m>, more terms make it worse!</div></div>
+  <div class="say d" data-mood="proud"><div>That is the radius of convergence, seen with your own eyes. Try <m>x = 1.5</m> on ln.</div></div></div>
+</section>
+
+<!-- 34 review summary -->
+<section class="pg review" data-t="Review: summary" data-day="u30">
+ <div class="strip"><div class="n">✔</div><div><small>Chapter 6 · Taylor series</small><h1>Review</h1></div></div>
+ <a class="les" href="../lesson.html#u30"><b>Lesson</b>Day 30: weekly test ›</a>
+ <div class="board"><h4>Delta's summary</h4>
+  <small>❶ Geometric: <m>\frac{1}{1 − x} = 1 + x + x^2 + ...</m> for <m>|x| &lt; 1</m>. Radius: <m>R = \frac{1}{L}</m>, then test ends.</small><br>
+  <small>❷ Taylor term: <m>\frac{f^{(k)}(a)}{k!}(x − a)^k</m></small><br>
+  <small>❸ <m>e^x = 1 + x + \frac{x^2}{2!} + ...</m><br><m>sin x = x − \frac{x^3}{3!} + ...</m><br><m>cos x = 1 − \frac{x^2}{2!} + ...</m><br><m>ln(1 + x) = x − \frac{x^2}{2} + ...</m></small><br>
+  <small>❹ Error <m>≤ \frac{M |x − a|^{n + 1}}{(n + 1)!}</m>. Alternating: at most the next term.</small></div>
+ <div class="sum"><h4>Day by day: the trap to dodge</h4>
+  <p style="font-size:14.5px"><b>26</b> <span class="hl">check |x| first</span>, and test each end by hand.</p>
+  <p style="font-size:14.5px"><b>27</b> <span class="hl">divide by k!</span> and use powers of <m>(x − a)</m>.</p>
+  <p style="font-size:14.5px"><b>28</b> <span class="hl">the whole box</span> takes the power; ln has plain bottoms and a range.</p>
+  <p style="font-size:14.5px"><b>29</b> <span class="hl">one power higher</span> than your degree, and <m>M</m> = the biggest.</p></div>
+ <svg class="fig" viewBox="0 0 360 120" id="sumMap"></svg>
+ <div class="cm"><div class="say d" data-mood="point"><div>Next: 10 Basic, 10 Standard, then the <b>Boss</b>. Write answers on paper first, then tap.</div></div></div>
+</section>
+
+<!-- 35 basic -->
+<section class="pg review" data-t="Review: Basic 01–10">
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>01 &nbsp;Sum of <m>1 − \frac{1}{3} + \frac{1}{9} − ...</m></h4>
+  <div class="mc">
+   <button data-w="Used ratio #+\frac{1}{3}#. Totals 1, 0.67, 0.78 stay at most 1, but you got 1.5. Ratio is #−\frac{1}{3}#: #\frac{1}{1 + 1/3} = 0.75#. Rule: keep the sign of the ratio.">3/2</button>
+   <button data-r="Ratio #−\frac{1}{3}#: #\frac{1}{1 − (−1/3)} = \frac{3}{4}#.">3/4</button>
+   <button data-w="That is #1 − r = 4/3#, not 1 over it. Totals 1, 0.67, 0.78 head to 0.75. Rule: sum = #\frac{1}{1 − r}#.">4/3</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>02 &nbsp;Find the radius for terms <m>\frac{x^n}{5^n}</m>.</h4>
+  <div class="part"><button class="reveal" data-a="Ratio #\frac{|x|}{5} &lt; 1#, so #R = 5#.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>03 &nbsp;<m>4!</m> equals</h4>
+  <div class="mc">
+   <button data-w="Added: #4 + 3 + 2 + 1 = 10#. A factorial multiplies: #4 · 3 = 12#, #12 · 2 = 24#. Rule: n! multiplies all whole numbers down to 1.">10</button>
+   <button data-w="That is #4^2 = 16#. A factorial is #4 · 3 · 2 · 1 = 24#. Rule: n! multiplies all whole numbers down to 1.">16</button>
+   <button data-r="#4 · 3 · 2 · 1 = 24#.">24</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>04 &nbsp;<m>f(0) = 3, f′(0) = 2, f″(0) = 10</m>. Write <m>P_2</m>.</h4>
+  <div class="part"><button class="reveal" data-a="#3 + 2x + \frac{10}{2}x^2 = 3 + 2x + 5x^2#.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>05 &nbsp;The <m>x^4</m> term of <m>e^x</m> is</h4>
+  <div class="mc">
+   <button data-r="#\frac{x^4}{4!} = \frac{x^4}{24}#.">x⁴/24</button>
+   <button data-w="Bottom 4 instead of 4!. Differentiate #x^4# four times: 24, not 4. At #x = 1# the term is 0.042, not 0.25. Rule: the term is #\frac{x^n}{n!}#.">x⁴/4</button>
+   <button data-w="Dropped the factorial. At #x = 1# that term would be 1, but it is #1 ÷ 24 = 0.042#. Rule: the term is #\frac{x^n}{n!}#.">x⁴</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>06 &nbsp;Write the first two terms of <m>sin x</m> and use them for <m>sin 0.2</m>.</h4>
+  <div class="part"><button class="reveal" data-a="#x − \frac{x^3}{6}#: #0.2 − \frac{0.008}{6} ≈ 0.198667#.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>07 &nbsp;Which begins <m>1 − \frac{x^2}{2} + ...</m>?</h4>
+  <div class="mc">
+   <button data-w="#sin 0 = 0#, so sine cannot start with 1. #sin 0.1 = 0.0998#, but #1 − 0.005 = 0.995#. Rule: cos uses even powers, sin odd.">sin x</button>
+   <button data-r="Cosine: even powers, swapping signs.">cos x</button>
+   <button data-w="#e^{−x}# starts #1 − x#: at #x = 0.1# it is 0.905, not 0.995. Rule: cos uses even powers; #e^x# uses all powers.">e⁻ˣ</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>08 &nbsp;Write the first three terms of <m>e^{3x}</m>.</h4>
+  <div class="part"><button class="reveal" data-a="#1 + 3x + \frac{(3x)^2}{2} = 1 + 3x + \frac{9x^2}{2}#.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>09 &nbsp;The ln(1 + x) series may be used at</h4>
+  <div class="mc">
+   <button data-w="At #x = 2# the terms are 2, −2, 2.67, −4 and grow. The range is #−1 &lt; x ≤ 1#. Rule: check the range first.">x = 2</button>
+   <button data-w="That is #ln 0#, which does not exist. The sum #−1 − 0.5 − 0.33 − ...# runs away. Rule: the range is #−1 &lt; x ≤ 1#.">x = −1</button>
+   <button data-r="0.5 is inside #−1 &lt; x ≤ 1#: terms 0.5, −0.125, 0.042 shrink.">x = 0.5</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>10 &nbsp;Bound the error of <m>cos 0.1 ≈ 1</m>.</h4>
+  <div class="part"><button class="reveal" data-a="Next term #\frac{0.1^2}{2} = 0.005#.">Show solution</button></div></div>
+</section>
+
+<!-- 36 standard -->
+<section class="pg review" data-t="Review: Standard 11–20">
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>11 &nbsp;Interval for terms <m>\frac{(x − 1)^n}{n · 3^n}</m></h4>
+  <div class="mc">
+   <button data-w="Left end lost: at #x = −2# the terms are #\frac{(−1)^n}{n}#, which converge. #−1 + 0.5 − 0.33# settles. Rule: test each end by hand.">−2 &lt; x &lt; 4</button>
+   <button data-r="Centre 1, #R = 3#. #x = −2# alternates (in), #x = 4# is harmonic (out).">−2 ≤ x &lt; 4</button>
+   <button data-w="Centre taken as 0: #−3 ≤ x &lt; 3#. The bracket #x − 1# is 0 at 1, so add 1: #−2# to #4#. Rule: the centre makes the bracket 0.">−3 ≤ x &lt; 3</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>12 &nbsp;Find <m>P_2</m> of <m>ln(1 + 2x)</m> at 0.</h4>
+  <div class="part"><button class="reveal" data-a="Box #2x#: #2x − \frac{(2x)^2}{2} = 2x − 2x^2#.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>13 &nbsp;<m>f = e^{x^2}</m>. Then <m>f^{(4)}(0)</m> is</h4>
+  <div class="mc">
+   <button data-w="That is the coefficient of #x^4#. The derivative is 4! times it: #\frac{1}{2} · 24 = 12#. Rule: derivative at 0 = k! × coefficient.">1/2</button>
+   <button data-w="Took coefficient 1. The series is #1 + x^2 + \frac{x^4}{2}#, so #24 · \frac{1}{2} = 12#. Rule: derivative at 0 = k! × coefficient.">24</button>
+   <button data-r="Coefficient of #x^4# is #\frac{1}{2}#, times #4! = 24#, gives 12.">12</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>14 &nbsp;Estimate <m>\sqrt{4.4}</m> with <m>P_1</m> at 4.</h4>
+  <div class="part"><button class="reveal" data-a="#2 + \frac{0.4}{4} = 2.1#. True: 2.0976.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>15 &nbsp;<m>\lim_{x->0} \frac{cos 2x − 1}{x^2}</m></h4>
+  <div class="mc">
+   <button data-r="#cos 2x = 1 − 2x^2 + ...#, so the fraction tends to #−2#.">−2</button>
+   <button data-w="Forgot #2!#: #(2x)^2 = 4x^2# must be halved. At #x = 0.01# the fraction is −2.0, not −4. Rule: the whole box, then divide.">−4</button>
+   <button data-w="Used #cos x#, not #cos 2x#. At #x = 0.01#, #(cos 0.02 − 1) ÷ 0.0001 = −2.0#. Rule: put the whole box into the series.">−1/2</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>16 &nbsp;Find the sum of <m>\frac{n}{3^n}</m> from <m>n = 1</m>.</h4>
+  <div class="part"><button class="reveal" data-a="#\frac{x}{(1 − x)^2}# at #x = \frac{1}{3}#: #\frac{1/3}{4/9} = \frac{3}{4}#.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>17 &nbsp;Degree 3 was used. The Lagrange bound has</h4>
+  <div class="mc">
+   <button data-w="Power 3 is already inside #P_3#. For #e^x# at 0.1 the first missing piece is #0.0001 ÷ 24#, a 4th power. Rule: degree n needs power n + 1 over (n + 1)!.">x³ over 3!</button>
+   <button data-r="Power #n + 1 = 4# over #4!#.">x⁴ over 4!</button>
+   <button data-w="The factorial goes up too: #4! = 24#, not #3! = 6#. Rule: degree n needs power n + 1 over (n + 1)!.">x⁴ over 3!</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>18 &nbsp;Bound <m>e^{0.2} ≈ 1.22</m> with <m>M = 2</m>.</h4>
+  <div class="part"><button class="reveal" data-a="#n = 2#: #\frac{2 · 0.2^3}{6} ≈ 0.0027#. True error 0.0014.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>19 &nbsp;Three terms of <m>∫_0^1 e^{−x^2} dx</m></h4>
+  <div class="mc">
+   <button data-w="Not integrated: #1 − 1 + 0.5 = 0.5# is the integrand at #x = 1#. Integrate first: #1 − 0.333 + 0.1 = 0.767#. Rule: substitute, then integrate each term.">0.5</button>
+   <button data-w="Sign of the third term: #(−x^2)^2 = +x^4#. #1 − 0.333 − 0.1 = 0.567# is too low. Rule: an even power removes the minus.">0.567</button>
+   <button data-r="#1 − \frac{1}{3} + \frac{1}{10} = \frac{23}{30} ≈ 0.767#.">0.767</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>20 &nbsp;Differentiate the series of <m>\frac{1}{1 − x}</m> and use it at <m>x = \frac{1}{2}</m> for <m>1 + 2x + 3x^2 + ...</m></h4>
+  <div class="part"><button class="reveal" data-a="#\frac{1}{(1 − x)^2}# at #\frac{1}{2}#: #\frac{1}{1/4} = 4#.">Show solution</button></div></div>
+</section>
+
+<!-- 37 boss -->
+<section class="pg review boss" data-t="Boss battle and chapter clear">
+ <div class="strip"><div class="n">☠</div><div><small>Challenge 21–25</small><h1>Boss battle!</h1></div></div>
+ <div class="cm">
+  <svg class="fig" viewBox="0 0 360 150" id="bossArt"></svg>
+  <div class="hp" data-hits="5">BOSS HP <i></i></div>
+  <div class="say d" data-mood="point"><div>The Seriesaurus: its tail never ends! Each problem you crack takes one fifth of its HP.</div></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>21 &nbsp;Find the interval for terms <m>\frac{(x + 1)^n}{n^2 · 2^n}</m>.</h4>
+  <div class="part"><button class="reveal" data-a="Ratio tends to #\frac{|x + 1|}{2}#: centre #−1#, #R = 2#. At both ends the sizes are #\frac{1}{n^2}#, which converge. #−3 ≤ x ≤ 1#.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>22 &nbsp;<m>\lim_{x->0} \frac{x − ln(1 + x)}{x^2}</m></h4>
+  <div class="mc">
+   <button data-w="Stopped too early: #ln(1 + x) ≈ x# makes the top 0. Keep #−\frac{x^2}{2}#: top #\frac{x^2}{2}#. Rule: go one term past what cancels.">0</button>
+   <button data-r="Top #= \frac{x^2}{2} − \frac{x^3}{3} + ...#, so the limit is #\frac{1}{2}#.">1/2</button>
+   <button data-w="Sign slip: #x > ln(1 + x)#, so the top is positive. At #x = 0.01# the fraction is +0.497. Rule: subtract every term of the series.">−1/2</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>23 &nbsp;Prove the sine series equals <m>sin x</m> for every <m>x</m>.</h4>
+  <div class="part"><button class="reveal" data-a="Every derivative of sine is #±sin# or #±cos#, so #M = 1#. Error #≤ \frac{|x|^{n + 1}}{(n + 1)!} → 0#, since factorials beat powers. So the totals tend to #sin x#.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>24 &nbsp;The <m>x^2</m> coefficient of <m>\frac{e^x}{1 − x}</m></h4>
+  <div class="mc">
+   <button data-w="Only #e^x# counted: #\frac{1}{2}#. Multiply by #1 + x + x^2#: pairs give #1 + 1 + \frac{1}{2}#. Rule: add every pair whose powers make 2.">1/2</button>
+   <button data-w="Missed one pair, #\frac{x^2}{2} · 1#: #1 + 1 = 2#. All three give #2.5#. Rule: add every pair whose powers make 2.">2</button>
+   <button data-r="#1 · x^2 + x · x + \frac{x^2}{2} · 1#: #1 + 1 + \frac{1}{2} = \frac{5}{2}#.">5/2</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>25 &nbsp;Find the series of <m>arctan x</m> and use it to write <m>\frac{π}{4}</m>.</h4>
+  <div class="part"><button class="reveal" data-a="#\frac{1}{1 + t^2} = 1 − t^2 + t^4 − ...#. Integrate: #x − \frac{x^3}{3} + \frac{x^5}{5} − ...#. At #x = 1# it converges (alternating), and Abel’s theorem (page 20, a first-year result) says the sum is #arctan 1 = \frac{π}{4}#. So #\frac{π}{4} = 1 − \frac{1}{3} + \frac{1}{5} − ...#.">Show solution</button></div></div>
+ <div class="cm clear">
+  <span class="sfx">Chapter clear!</span>
+  <svg class="fig" viewBox="0 0 360 122" id="clearArt"></svg>
+  <p style="font-weight:700">Stars this chapter: <span class="startotal">0</span></p>
+  <div class="say j" data-mood="proud"><div>Match the derivatives, divide by factorials, and say how wrong I can be!</div></div>
+  <div class="say d" data-mood="laugh"><div>Next, Chapter 7: a whole new subject, vectors and matrices.</div></div></div>
+</section>
+
+</div>
+
+<nav id="bar"><button id="prev">‹</button><button id="cbtn">Contents</button><span id="pno"></span><button class="nx" id="next">Next ›</button></nav>
+<div id="toc"><div><h3>Contents</h3><div id="tocl"></div></div></div>
+<script src="book.js"></script>
+<script src="toon.js"></script>
+<script>
+/* pictures */
+const u6_F=n=>n<2?1:n*u6_F(n-1);
+/* the k-th non-zero term (k = 0, 1, ..) of each series */
+const u6_T={sin:(x,k)=>(-1)**k*x**(2*k+1)/u6_F(2*k+1),cos:(x,k)=>(-1)**k*x**(2*k)/u6_F(2*k),exp:(x,k)=>x**k/u6_F(k),ln:(x,k)=>(-1)**k*x**(k+1)/(k+1),geo:(x,k)=>x**k};
+const u6_P=(f,N)=>x=>{let s=0;for(let k=0;k<N;k++)s+=u6_T[f](x,k);return s};
+/* one more curve on a plot(): clipped to the window y0..y1 */
+function u6_curve(p,f,x0,x1,y0,y1,c,w=2.8,d=''){let s='',on=false;for(let k=0;k<=300;k++){const x=x0+(x1-x0)*k/300,y=f(x);if(!(y>=y0&&y<=y1)){on=false;continue}s+=(on?'L':'M')+p.X(x).toFixed(1)+' '+p.Y(y).toFixed(1);on=true}return stroke(s,c,w,d?`stroke-dasharray="${d}"`:'')}
+/* axes only */
+const u6_axes=(id,x0,x1,y0,y1)=>{const p=plot(id,()=>0,x0,x1,y0,y1);p.svg=p.svg.replace(/<path d="M[^"]*" fill="none" stroke="#2f7de1"[^>]*\/>/,'');return p};
+const u6_box=(x,y,w,h,fill,r=10)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${fill}" stroke="#1d2433" stroke-width="2"/>`;
+const u6_eq=(x,y,t,o={})=>label(x,y,t,{w:600,s:15,x:'font-family="STIX Two Text,serif"',...o});
+/* a number line from a to b; lo..hi shaded, ends filled or empty */
+function u6_line(a,b,lo,hi,y,inLo,inHi,ticks){const X=v=>20+(v-a)/(b-a)*320;return stroke(`M14 ${y}H346`,'#1d2433',2)+stroke(`M${X(lo)} ${y}H${X(hi)}`,'#16a39a',9)+ticks.map(([v,l])=>stroke(`M${X(v)} ${y-6}v12`,'#1d2433',2)+label(X(v),y+22,l)).join('')+[[lo,inLo],[hi,inHi]].map(([v,f])=>`<circle cx="${X(v)}" cy="${y}" r="7" fill="${f?'#16a39a':'#fff'}" stroke="#1d2433" stroke-width="2.5"/>`).join('')}
+
+S('coverArt',(()=>{const names=['1','x','x²','x³','x⁴'],col=['#ffc93c','#ef5f6b','#fff','#e8f1fd','#f0ebff'];
+ return names.map((t,k)=>{const x=10+k*47,r=21-k*1.5;return `<circle cx="${x+22}" cy="${150+(k%2)*8}" r="${r}" fill="${col[k]}" stroke="#1d2433" stroke-width="2.5"/>`+u6_eq(x+22,155+(k%2)*8,t,{s:17})}).join('')+label(266,166,'+ . . .',{s:20,a:''})+toonAt('j','wow',20,30,1.15)+toonAt('d','cheer',250,30,1.2)+`<text x="180" y="50" text-anchor="middle" font-family="Bangers,Impact,sans-serif" font-size="30" fill="#1d2433">and on,</text><text x="180" y="84" text-anchor="middle" font-family="Bangers,Impact,sans-serif" font-size="30" fill="#1d2433">and on!</text>`})());
+S('train',bg(120,'#fff7e0')+stroke('M0 96H360','#5b6576',3)+['1','x','x²','x³','x⁴','x⁵'].map((t,k)=>{const x=8+k*56;return stroke(`M${x+44} 70h12`,'#1d2433',3)+u6_box(x,44,46,40,['#ffc93c','#ef5f6b','#9fd3ff','#c9b8ff','#9be7dd','#fff'][k],8)+u6_eq(x+23,70,t,{s:19})+[10,36].map(d=>`<circle cx="${x+d}" cy="90" r="7" fill="#1d2433"/>`).join('')}).join('')+label(180,24,'THE ENDLESS TRAIN: no last carriage',{s:13,c:'#c9414c'}));
+S('hops',(()=>{const X=v=>20+v*150,pts=[0,1,1.5,1.75,1.875];let s=bg(150)+stroke('M14 108H346');
+ [0,.5,1,1.5,2].forEach(v=>s+=stroke(`M${X(v)} 102v12`)+label(X(v),132,String(v)));
+ pts.slice(0,-1).forEach((a,k)=>{const b=pts[k+1],m=(X(a)+X(b))/2,h=[92,55,32,19][k];s+=stroke(`M${X(a)} 108Q${m} ${108-h*1.5} ${X(b)} 108`,['#ef5f6b','#2f7de1','#16a39a','#7a5cd6'][k],3)+label(m,108-h*.75-8,['+1','+0.5','+¼','+⅛'][k])});
+ return s+`<path d="M${X(2)} 40v68" stroke="#ef5f6b" stroke-width="2" stroke-dasharray="4 4"/>`+label(X(2),32,'sum 2',{c:'#c9414c'})})());
+{const p=plot('geo',x=>0,-1.3,1.3,-.6,5),H=p.svg.replace(/<path d="M[^"]*" fill="none" stroke="#2f7de1"[^>]*\/>/,'');
+ S('geo',H+`<path d="M${p.X(-1)} 10V${p.Y(0)}M${p.X(1)} 10V${p.Y(0)}" stroke="#16a39a" stroke-width="1.5" stroke-dasharray="4 4"/>`+u6_curve(p,x=>1/(1-x),-1.3,.99,-.6,5,'#2f7de1',3.5)+u6_curve(p,u6_P('geo',3),-1.3,1.3,-.6,5,'#ef5f6b')+u6_curve(p,u6_P('geo',7),-1.3,1.3,-.6,5,'#e79b00')+plotTicks(p,190,[[-1,'−1'],[1,'1']],[[1,'1'],[2,'2'],[4,'4']]))}
+S('radius',bg(100)+u6_line(0,10,2.5,7.5,50,false,false,[[2.5,'a − R'],[5,'a'],[7.5,'a + R']])+label(180,28,'converges',{c:'#0e7c75'})+label(45,28,'diverges',{c:'#c9414c'})+label(315,28,'diverges',{c:'#c9414c'})+label(85,92,'? test',{s:11,c:'#5b6576'})+label(275,92,'? test',{s:11,c:'#5b6576'}));
+S('ends',bg(80)+u6_line(-2,2,-1,1,40,true,false,[[-1,'−1'],[0,'0'],[1,'1']])+label(75,24,'x = −1 in',{c:'#0e7c75'})+label(285,24,'x = 1 out',{c:'#c9414c'}));
+S('ball',bg(120,'#fff')+stroke('M10 100H350','#5b6576',3)+(()=>{let s=stroke('M30 16V100','#ef5f6b',3),x=30,h=50.4,w=92;for(let k=0;k<6;k++){s+=stroke(`M${x} 100Q${x+w/2} ${100-2*h} ${x+w} 100`,'#2f7de1',2.5);if(k<3)s+=label(x+w/2,92-h,['1.2 m','0.72','0.43'][k],{halo:true});x+=w;h*=.6;w*=.75}return s+`<circle cx="30" cy="16" r="9" fill="#ef5f6b" stroke="#1d2433" stroke-width="2"/>`+label(48,20,'2 m',{a:''})+label(336,92,'...',{s:16})})());
+S('tbt',bg(140)+u6_box(100,52,160,36,'#ffe48a')+u6_eq(180,76,'1 + x + x² + ...',{s:16})+u6_box(8,6,190,32,'#e8f1fd')+u6_eq(103,27,'1 + 2x + 3x² + ...')+u6_box(150,102,202,32,'#fdecee')+u6_eq(251,123,'x + x²/2 + x³/3 + ...')+arrow(150,52,122,40)+arrow(212,88,240,100)+label(290,30,'differentiate',{c:'#2f7de1'})+label(76,122,'integrate',{c:'#c9414c'}));
+S('artist',bg(140,'#f0ebff')+stroke('M20 118Q110 116 160 80T240 20','#2f7de1',4)+stroke('M72 128L214 46','#9aa3b2',3)+stroke('M76 116Q130 110 164 76T214 24','#ef5f6b',2.5,'stroke-dasharray="6 4"')+`<circle cx="150" cy="87" r="5" fill="#ffc93c" stroke="#1d2433" stroke-width="2"/>`+label(204,132,'ruler: line only',{c:'#5b6576',a:''})+label(168,14,'the curve',{c:'#2f7de1'})+label(90,70,'with a bend',{c:'#c9414c'})+toonAt('j','confused',268,40,1.05));
+{const p=plot('expCopy',Math.exp,-2.4,2.2,-1,7);S('expCopy',p.svg+u6_curve(p,x=>1+x,-2.4,2.2,-1,7,'#9aa3b2',2.5)+u6_curve(p,u6_P('exp',3),-2.4,2.2,-1,7,'#ef5f6b',2.5)+u6_curve(p,u6_P('exp',4),-2.4,2.2,-1,7,'#e79b00',2.5,'7 3')+plotDot(p,0,1,'#1d2433')+plotTicks(p,210,[[-2,'−2'],[1,'1'],[2,'2']],[[1,'1'],[4,'4']])+label(p.X(1.55),p.Y(6.4),'eˣ',{c:'#2f7de1',s:15})+label(p.X(2),p.Y(2.4),'P₁',{c:'#5b6576'})+label(p.X(-2.1),p.Y(1.8),'P₂',{c:'#c9414c'})+label(p.X(-1.05),p.Y(-.7),'P₃',{c:'#a86f00'}))}
+S('fall',bg(100,'#fff6d9')+['x³','3x²','3·2x','3·2·1'].map((t,k)=>u6_box(8+k*92,30,68,40,['#fff','#e8f1fd','#f0ebff','#ffc93c'][k])+u6_eq(42+k*92,56,t,{s:18})+(k<3?arrow(78+k*92,50,98+k*92,50):'')).join('')+label(180,18,'differentiate three times',{c:'#5b6576'})+label(318,90,'= 3!',{s:14,c:'#c9414c'})+label(42,90,'one term',{s:11,c:'#5b6576'}));
+{const p=plot('rootCopy',x=>Math.sqrt(Math.max(x,0)),0,12,0,4);S('rootCopy',p.svg+u6_curve(p,x=>2+(x-4)/4-(x-4)**2/64,0,12,0,4,'#ef5f6b',2.5,'7 4')+plotDot(p,4,2,'#1d2433')+plotDot(p,5,Math.sqrt(5))+plotTicks(p,170,[[4,'4'],[9,'9']],[[2,'2'],[3,'3']])+label(p.X(4)-8,p.Y(2)-12,'centre (4, 2)',{a:'end'})+label(p.X(5)+8,p.Y(2.23)+20,'x = 5',{c:'#c9414c',a:''}))}
+S('bowl',(()=>{return bg(120,'#fff')+stroke('M60 20Q180 180 300 20','#2f7de1',4)+stroke('M110 100H250','#ef5f6b',2,'stroke-dasharray="5 4"')+`<circle cx="180" cy="100" r="7" fill="#ffc93c" stroke="#1d2433" stroke-width="2"/>`+label(180,118,'flat at a, bends up',{s:11.5})+label(52,60,'higher',{c:'#5b6576'})+label(308,60,'higher',{c:'#5b6576'})})());
+S('band',bg(140,'#3a1d2b')+[['eˣ','#ffc93c'],['sin','#ef5f6b'],['cos','#9fd3ff'],['ln','#9be7dd']].map(([t,c],k)=>{const x=48+k*88;return `<path d="M${x-30} 0L${x+30} 0L${x+40} 132H${x-40}Z" fill="#fff" opacity=".07"/><circle cx="${x}" cy="70" r="30" fill="${c}" stroke="#fff" stroke-width="2"/>`+u6_eq(x,62,t,{s:18})+`<circle cx="${x-9}" cy="73" r="3" fill="#1d2433"/><circle cx="${x+9}" cy="73" r="3" fill="#1d2433"/>`+stroke(`M${x-9} 82q9 9 18 0`)+stroke(`M${x} 100v22M${x-12} 130l12-8 12 8`,'#fff',3)+label(x-22,36,'♪',{s:18,c:'#ffe48a'})}).join(''));
+S('own',bg(120,'#fff')+['1','x','x²/2','x³/6','x⁴/24'].map((t,k)=>u6_box(6+k*72,20,60,36,'#ffe48a')+u6_eq(36+k*72,43,t)+u6_box(6+k*72,76,60,36,'#e8f1fd')+u6_eq(36+k*72,99,k<4?['1','x','x²/2','x³/6'][k]:'...')).join('')+[1,2,3,4].map(k=>arrow(36+k*72,58,36+(k-1)*72+8,75,'#ef5f6b',2)).join('')+label(354,71,'slope',{a:'end',c:'#c9414c',s:11}));
+S('bars',(()=>{const v=[1,2,2.5,2.667,2.708,2.717],Y=y=>130-y*40;return bg(150)+v.map((y,k)=>u6_box(22+k*56,Y(y),38,130-Y(y),['#9fd3ff','#9be7dd','#ffe48a','#ffc93c','#f6b4ba','#ef5f6b'][k],4)+label(41+k*56,145,String(k+1))+label(41+k*56,Y(y)+16,String(y),{s:11})).join('')+`<path d="M10 ${Y(Math.E)}H350" stroke="#c9414c" stroke-width="2" stroke-dasharray="6 4"/>`+label(12,14,'e = 2.718',{a:'',c:'#c9414c'})})());
+S('wheel',bg(210)+[['sin x','0',180,32,'#fdecee'],['cos x','1',290,105,'#e8f1fd'],['−sin x','0',180,178,'#fff6d9'],['−cos x','−1',70,105,'#f0ebff']].map(([t,v,x,y,c])=>u6_box(x-48,y-24,96,48,c,14)+u6_eq(x,y-3,t,{s:18})+label(x,y+17,'at 0: '+v,{c:'#c9414c'})).join('')+stroke('M232 36Q290 40 290 76','#1d2433',2.5,'marker-end="url(#ar)"')+stroke('M290 133Q290 174 232 176','#1d2433',2.5,'marker-end="url(#ar)"')+stroke('M128 176Q70 174 70 134','#1d2433',2.5,'marker-end="url(#ar)"')+stroke('M70 76Q70 36 128 34','#1d2433',2.5,'marker-end="url(#ar)"')+AR+label(180,110,'differentiate',{c:'#0e7c75',s:14}));
+{const p=plot('sinCopy',Math.sin,-7,7,-2.4,2.4);S('sinCopy',p.svg+u6_curve(p,u6_P('sin',1),-7,7,-2.4,2.4,'#ef5f6b',2)+u6_curve(p,u6_P('sin',2),-7,7,-2.4,2.4,'#e79b00',2)+u6_curve(p,u6_P('sin',4),-7,7,-2.4,2.4,'#16a39a',2.5,'7 3')+plotTicks(p,180,[[-Math.PI,'−π'],[Math.PI,'π']],[[1,'1'],[-1,'−1']]))}
+{const p=plot('lnCopy',()=>0,-1.1,2,-3,2.2);p.svg=p.svg.replace(/<path d="M[^"]*" fill="none" stroke="#2f7de1"[^>]*\/>/,'');S('lnCopy',p.svg+`<path d="M${p.X(1)} 10V180" stroke="#16a39a" stroke-width="1.5" stroke-dasharray="4 4"/>`+u6_curve(p,x=>Math.log(1+x),-.95,2,-3,2.2,'#2f7de1',3.5)+u6_curve(p,u6_P('ln',3),-1.1,2,-3,2.2,'#ef5f6b',2.2)+u6_curve(p,u6_P('ln',6),-1.1,2,-3,2.2,'#e79b00',2.2)+plotTicks(p,190,[[-1,'−1'],[1,'1'],[2,'2']],[[1,'1'],[-2,'−2']])+label(p.X(1.04),p.Y(-2.6),'edge x = 1',{a:'',c:'#0e7c75'}))}
+S('boxMap',bg(150,'#e8f1fd')+u6_box(8,50,100,50,'#fff')+u6_eq(58,72,'e to the □',{s:15})+label(58,90,'known',{s:11,c:'#5b6576'})+u6_box(128,44,90,62,'#ffc93c')+label(173,66,'□ = 2x',{s:14})+label(173,90,'paste it in',{s:11})+u6_box(238,50,114,50,'#fff')+u6_eq(295,72,'e to the 2x',{s:15})+label(295,90,'new, free',{s:11,c:'#0e7c75'})+arrow(109,75,126,75)+arrow(219,75,236,75)+u6_eq(180,30,'1 + □ + □²/2 + ...',{s:16})+u6_eq(180,134,'1 + 2x + (2x)²/2 + ...',{s:16,c:'#c9414c'}));
+{const f=x=>Math.exp(-x*x),p=plot('area',f,-2,2,-.15,1.25);let d=`M${p.X(0)} ${p.Y(0)}`;for(let k=0;k<=40;k++)d+=`L${p.X(k/40).toFixed(1)} ${p.Y(f(k/40)).toFixed(1)}`;
+ S('area',p.svg+`<path d="${d}L${p.X(1)} ${p.Y(0)}Z" fill="#ffc93c" opacity=".7" stroke="#1d2433"/>`+plotTicks(p,150,[[-1,'−1'],[1,'1']],[[1,'1']])+label(p.X(.5),p.Y(.3),'≈ 0.747')+label(p.X(1.3),p.Y(.8),'e to the −x²',{c:'#2f7de1',a:''}))}
+S('bridge',bg(140,'#e8f1fd')+`<path d="M0 100q30-8 60 0t60 0 60 0 60 0 60 0 60 0V140H0Z" fill="#9fd3ff"/>`+u6_box(0,70,80,70,'#c8a27a',4)+u6_box(280,70,80,70,'#c8a27a',4)+u6_box(66,58,214,14,'#e79b00',3)+stroke('M80 40H280','#1d2433',1.5,'stroke-dasharray="4 3"')+stroke('M80 32v16M280 32v16')+label(180,30,'√5 = 2.2360679... m')+label(180,90,'my plank: 2.234 m',{c:'#c9414c'})+label(312,56,'gap!',{c:'#c9414c',s:14})+toonAt('j','happy',8,8,.75));
+{const p=plot('mvt',x=>x*x,-.4,2.5,-1.2,5);S('mvt',p.svg+plotSeg(p,0,0,2,4,'#5b6576',2,'5 4')+plotSeg(p,.4,-.2,2,3,'#ef5f6b',2.5)+plotDot(p,0,0,'#1d2433')+plotDot(p,2,4,'#1d2433')+plotDot(p,1,1)+plotTicks(p,170,[[1,'c = 1'],[2,'2']],[[4,'4']])+label(p.X(1)-6,p.Y(3),'average slope 2',{a:'end',c:'#5b6576'})+label(p.X(2.45),p.Y(1.5),'tangent slope 2',{a:'end',c:'#c9414c'}))}
+S('jumps',(()=>{const t=[1,.5,.833,.583,.783,.617,.76,.635],Y=v=>112-(v-.45)*175,X=k=>26+k*44;return bg(130)+`<path d="M12 ${Y(Math.log(2))}H348" stroke="#16a39a" stroke-width="2" stroke-dasharray="6 4"/>`+stroke(t.map((v,k)=>(k?'L':'M')+X(k)+' '+Y(v).toFixed(1)).join(''),'#2f7de1',2)+t.map((v,k)=>`<circle cx="${X(k)}" cy="${Y(v)}" r="5" fill="#ef5f6b" stroke="#1d2433"/>`).join('')+label(348,Y(Math.log(2))-6,'ln 2',{a:'end',c:'#0e7c75',halo:true})+label(40,Y(1)+4,'1',{a:''})+label(X(1),Y(.5)+16,'0.5')})());
+{const p=plot('gap',Math.sin,0,2.4,-.2,2.4);let s=p.svg+u6_curve(p,x=>x,0,2.4,-.2,2.4,'#ef5f6b');[.5,1,1.5,2].forEach(x=>s+=plotSeg(p,x,Math.sin(x),x,x,'#1d2433',2,'3 3')+plotDot(p,x,x)+plotDot(p,x,Math.sin(x),'#2f7de1'));S('gap',s+plotTicks(p,150,[[.5,'0.5'],[1,'1'],[2,'2']],[[1,'1'],[2,'2']])+label(p.X(1.5)-6,p.Y(1.32),'error 0.5',{a:'end',halo:true})+label(p.X(2)+6,p.Y(1.45),'1.09',{a:'',halo:true}))}
+S('pend',bg(190,'#fff6d9')+u6_box(90,8,60,12,'#a8743f',3)+stroke('M120 20V150','#9aa3b2',1.5,'stroke-dasharray="4 4"')+stroke('M120 20L185 135','#1d2433',3)+stroke('M120 20L55 135','#9aa3b2',2,'stroke-dasharray="3 5"')+`<circle cx="185" cy="135" r="17" fill="#ffc93c" stroke="#1d2433" stroke-width="2.5"/><circle cx="55" cy="135" r="17" fill="#fff" stroke="#9aa3b2" stroke-width="2"/>`+stroke('M120 68Q133 70 145 63','#ef5f6b',2.5)+u6_eq(134,88,'θ',{s:19,c:'#c9414c'})+stroke('M55 165Q120 195 185 165','#2f7de1',2)+label(120,166,'tick … tock',{c:'#2f7de1'})+toonAt('d','think',255,92,1.05)+u6_eq(282,44,'pull ∝ sin θ',{s:17})+u6_eq(282,72,'≈ θ',{s:19,c:'#0e7c75'}));
+S('sumMap',bg(120)+AR+[['26','radius','|x|<R','#ffe48a'],['27','Taylor','÷ k!','#e8f1fd'],['28','four','eˣ','#f0ebff'],['29','error','≤ M','#fdecee']].map(([d,t,s,c],k)=>`<g transform="translate(${10+k*88} 18)">${u6_box(0,0,74,80,c,12)}${label(37,22,'Day '+d,{c:'#5b6576',w:900})}${u6_eq(37,50,s.replace('<','&lt;'),{s:19})}${label(37,70,t,{s:11.5})}</g>`).join('')+[0,1,2].map(k=>arrow(85+k*88,58,97+k*88,58)).join(''));
+S('bossArt',(()=>{let s=bg(150,'#3a1d2b');for(let k=0;k<7;k++){const x=342-k*24,y=104+18*Math.sin(k*1.1),r=8+k*3;s+=`<circle cx="${x}" cy="${y}" r="${r}" fill="${k%2?'#7a2335':'#ef5f6b'}" stroke="#1d2433" stroke-width="2"/>`}
+ s+=`<g transform="translate(196 70)"><circle r="34" fill="#ef5f6b" stroke="#1d2433" stroke-width="2.5"/><circle cx="-11" cy="-8" r="8" fill="#ffe48a"/><circle cx="12" cy="-8" r="8" fill="#ffe48a"/><circle cx="-13" cy="-7" r="3.5" fill="#1d2433"/><circle cx="10" cy="-7" r="3.5" fill="#1d2433"/><path d="M-22 12h40l-6 9-7-9-7 9-7-9-7 9z" fill="#fff" stroke="#1d2433" stroke-width="1.5"/><path d="M-24-24l4-22 12 16 8-20 8 20 12-16 4 22" fill="#ffc93c" stroke="#1d2433" stroke-width="2"/></g>`;
+ return s+toonAt('j','wow',10,66,.95)+toonAt('d','point',76,66,.95)+`<text x="12" y="32" font-family="Bangers,Impact,sans-serif" font-size="23" fill="#ffe48a" letter-spacing="1">SERIESAURUS</text><text x="348" y="50" text-anchor="end" font-family="Bangers,Impact,sans-serif" font-size="20" fill="#fff">+ . . . !</text>`})());
+S('clearArt',`${toonAt('j','cheer',84,14,1.3)}${toonAt('d','cheer',176,14,1.3)}<g fill="#ffc93c" stroke="#1d2433" stroke-width="1.2">${[[40,30,1],[320,40,1.2],[300,110,.8],[30,110,.9],[180,14,.7]].map(([x,y,s])=>`<path transform="translate(${x} ${y}) scale(${s})" d="M0-12l3.5 7.5 8 1-6 5.5 1.5 8-7-4-7 4 1.5-8-6-5.5 8-1z"/>`).join('')}</g>`);
+
+/* tech tool: add Taylor terms */
+{const C={sin:{f:Math.sin,w:[-7,7,-3,3],x:[-6,6,2],xt:[-6,-3,3,6],yt:[-2,2]},cos:{f:Math.cos,w:[-7,7,-3,3],x:[-6,6,2],xt:[-6,-3,3,6],yt:[-2,2]},
+  exp:{f:Math.exp,w:[-4,3,-3,12],x:[-3.5,2.5,2],xt:[-3,-1,1,2],yt:[2,6,10]},
+  ln:{f:x=>Math.log(1+x),w:[-1.1,2.2,-3,2.2],x:[-.9,2,.5],xt:[-1,1,2],yt:[-2,1],r:x=>x>-1&&x<=1},
+  geo:{f:x=>x<1?1/(1-x):NaN,w:[-1.5,1.2,-1,7],x:[-1.3,.8,.5],xt:[-1,1],yt:[1,3,5],r:x=>Math.abs(x)<1}};
+ let cur='sin';
+ const num=v=>(Math.abs(v)>=1e5?v.toExponential(1):String(Math.abs(v)<5e-7&&v!==0?v.toExponential(1):Math.round(v*1e6)/1e6)).replace(/-/g,'−');
+ const draw=()=>{const c=C[cur],N=+u6n.value,x=+u6x.value,[a,b,y0,y1]=c.w,p=u6_axes('tool',a,b,y0,y1),P=u6_P(cur,N),t=c.f(x),s=P(x),inY=v=>v>=y0&&v<=y1;
+  let h=p.svg+u6_curve(p,c.f,cur==='ln'?-.97:a,cur==='geo'?.99:b,y0,y1,'#2f7de1',3.5)+u6_curve(p,P,a,b,y0,y1,'#ef5f6b',2.5)+plotTicks(p,240,c.xt.map(v=>[v,num(v)]),c.yt.map(v=>[v,num(v)]))+`<path d="M${p.X(x)} 10V230" stroke="#1d2433" stroke-dasharray="3 4"/>`;
+  if(inY(t))h+=plotDot(p,x,t,'#2f7de1');if(inY(s))h+=plotDot(p,x,s);
+  S('tool',h);u6nv.textContent=N;u6xv.textContent=num(x);u6t.textContent=num(t);u6p.textContent=num(s);u6e.textContent=num(Math.abs(t-s));u6nx.textContent=num(Math.abs(u6_T[cur](x,N)));
+  u6msg.textContent=c.r&&!c.r(x)?'This x is outside the interval of convergence: more terms will not help.':'This x is inside: add terms and the error shrinks.';u6msg.style.color=c.r&&!c.r(x)?'#c9414c':'#0e7c75'};
+ u6fn.querySelectorAll('button').forEach(btn=>btn.onclick=()=>{cur=btn.dataset.f;u6fn.querySelectorAll('button').forEach(k=>k.classList.toggle('on',k===btn));const [lo,hi,v]=C[cur].x;u6x.min=lo;u6x.max=hi;u6x.value=v;draw()});
+ u6n.oninput=draw;u6x.oninput=draw;draw()}
+</script>
+</body>
+</html>

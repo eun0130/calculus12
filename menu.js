@@ -13,6 +13,13 @@ body>#app{height:100%!important}
 #gm-bar{position:fixed;left:0;right:0;top:0;height:var(--gm-h);padding:env(safe-area-inset-top,0px) 8px 0;display:flex;align-items:center;gap:8px;background:var(--gm-bg);color:var(--gm-ink);box-shadow:0 1px 0 var(--gm-line);z-index:8;line-height:1.3}
 #gm-bar button{flex:none;height:44px;min-height:44px;display:flex;align-items:center;gap:6px;padding:0 8px;border:0;border-radius:8px;background:none;color:inherit;font-size:14px;font-weight:800;cursor:pointer}
 #gm-crumb{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px;font-weight:600;color:var(--gm-dim);text-align:right}
+#gm-crumb i{font-style:normal}
+/* lessons: their own top row shares the bar's line, so the screen keeps its height (no overflow on small phones) */
+#gm-bar.gm-lesson #gm-open{width:40px;justify-content:center;padding:0}
+#gm-bar.gm-lesson #gm-open span,#gm-bar.gm-lesson #gm-crumb i,#gm-bar.gm-lesson #gm-crumb span:first-child:not(:only-child){display:none}
+#gm-bar.gm-lesson #gm-crumb{flex:0 0 52px;text-align:left;font-size:11px;line-height:1.25}
+#gm-bar.gm-lesson #gm-crumb span{display:block;overflow:hidden;text-overflow:ellipsis}
+#gm-bar.gm-lesson~#app>#top{position:fixed;top:env(safe-area-inset-top,0px);height:44px;left:max(112px,calc(50% - 264px));right:max(0px,calc(50% - 280px));padding:0 8px 0 0;gap:6px;z-index:9}
 #gm-sheet{position:fixed;inset:0;width:min(560px,100%);max-width:100%;height:100%;max-height:100%;margin:0 auto;border:0;background:var(--gm-bg);color:var(--gm-ink);font-size:15px;line-height:1.35;text-align:left;overflow:hidden}
 #gm-sheet[open]{display:flex;flex-direction:column}
 #gm-sheet::backdrop{background:#0009}
@@ -46,9 +53,10 @@ body>#app{height:100%!important}
 document.head.append(css);
 
 const bar=document.createElement('nav');bar.id='gm-bar';bar.setAttribute('aria-label','Site');
-bar.innerHTML='<button type="button" id="gm-open" aria-haspopup="dialog" aria-label="Contents: jump to any page">☰ Contents</button><span id="gm-crumb"></span>';
+bar.innerHTML='<button type="button" id="gm-open" aria-haspopup="dialog" aria-label="Contents: jump to any page">☰<span>Contents</span></button><span id="gm-crumb"></span>';
 const D=document.createElement('dialog');D.id='gm-sheet';D.setAttribute('aria-label','Contents');
 document.body.prepend(bar);document.body.append(D);
+if(document.querySelector('#app>#foot'))bar.classList.add('gm-lesson');
 /* push the page down by the bar's height, keeping the padding it already had */
 document.body.style.paddingTop=`calc(${getComputedStyle(document.body).paddingTop} + var(--gm-h))`;
 /* dark only where the page itself is dark (textbooks stay white) */
@@ -91,7 +99,7 @@ function here(courses){
   const c=courses[o.c===1?1:0],w=o.w>=0&&o.w<13?o.w:null;return w===null?at(c.key,null,null,'Home',c.name):at(c.key,String(w),null,c.name,`Week ${w+1}`)}
  return at(courses[0].key,null,null,'Contents');
 }
-const crumb=()=>data.then(c=>{const t=here(c).crumb.join(' › '),el=bar.lastChild;el.textContent=t;el.title=t});
+const crumb=()=>data.then(c=>{const t=here(c).crumb,el=bar.lastChild;el.innerHTML=t.map(p=>`<span>${esc(p)}</span>`).join('<i> › </i>');el.title=t.join(' › ')});
 crumb();
 addEventListener('hashchange',()=>setTimeout(crumb));addEventListener('load',crumb);
 /* some screens change place without changing the address (week list, next day) */

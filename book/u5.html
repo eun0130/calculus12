@@ -1,0 +1,1001 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>University Chapter 5: Sequences and series</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=STIX+Two+Text:ital,wght@0,500;1,500&family=Bangers&display=swap">
+<link rel="stylesheet" href="book.css">
+<style>
+/* sigma with its limits stacked: <span class="sg" data-a="n = 1"></span> */
+.sg{display:inline-grid;vertical-align:middle;justify-items:center;line-height:1;margin:0 3px;font-family:"STIX Two Text",Georgia,serif}
+.sg b{font-size:1.45em;font-weight:500;line-height:1}
+.sg small{font-size:.62em;line-height:1.1;white-space:nowrap}
+.u5sum{display:block;text-align:center;margin:8px 0;font-size:1.15em}
+</style>
+</head>
+<body>
+<div id="book">
+
+<!-- 1 cover -->
+<section class="pg" data-t="Cover">
+ <div class="cm cover">
+  <span class="six">5</span>
+  <span class="ep">UNIVERSITY · CHAPTER 5</span>
+  <h1>Sequences<br>and series</h1>
+  <p style="color:#1d2433;font-weight:700">Add forever, and still get a number</p>
+  <svg class="fig" viewBox="0 0 360 190" id="u5coverArt"></svg>
+ </div>
+ <div class="quote">Walk half way to the door. Then half of what is left. Then half again, forever. Do you ever arrive?<small>You will answer this on page 12.</small></div>
+ <div class="cast">
+  <div><svg viewBox="0 0 80 80" data-who="j" data-mood="happy"></svg><span><b>Jun</b><br>Getting ready for university. Thinks “forever” means “too big”.</span></div>
+  <div><svg viewBox="0 0 80 80" data-who="d" data-mood="proud"></svg><span><b>Professor Delta</b><br>A cat shaped like Δ. Has nine lives, and counts them as a sequence.</span></div>
+ </div>
+ <div class="mapc">
+  <div><b>01</b>Sequences<em style="margin-left:auto;color:var(--dim);font-style:normal">p. 3</em></div>
+  <div><b>02</b>Geometric series<em style="margin-left:auto;color:var(--dim);font-style:normal">p. 10</em></div>
+  <div><b>03</b>Comparison and integral tests<em style="margin-left:auto;color:var(--dim);font-style:normal">p. 16</em></div>
+  <div><b>04</b>Ratio and alternating tests<em style="margin-left:auto;color:var(--dim);font-style:normal">p. 23</em></div>
+  <div><b style="color:var(--coral)">✦</b>Explore: medicine in the body<em style="margin-left:auto;color:var(--dim);font-style:normal">p. 30</em></div>
+  <div><b style="color:var(--blue)">⚙</b>Tech tool: watch the totals<em style="margin-left:auto;color:var(--dim);font-style:normal">p. 31</em></div>
+  <div><b style="color:var(--violet)">✔</b>Review and boss battle<em style="margin-left:auto;color:var(--dim);font-style:normal">p. 32</em></div>
+ </div>
+ <div class="hint">Swipe left or tap Next to turn the page →</div>
+</section>
+
+<!-- 2 get ready -->
+<section class="pg" data-t="Get ready">
+ <div class="cm">
+  <span class="nar">Monday, before class</span>
+  <div class="say j" data-mood="confused"><div><b class="who">JUN</b>“Add infinitely many numbers.” Infinitely many! My calculator will melt.</div></div>
+  <div class="say d" data-mood="happy"><div><b class="who">PROF. DELTA</b>No melting. We only ask where the totals are heading. First, eight warm-ups. Tap to check.</div></div>
+ </div>
+ <div class="ready">
+  <div class="from">Calculus 12 · <a href="../lesson.html#d16">Limits at infinity</a></div>
+  <h4>1 &nbsp;Find <m>\lim_{x->∞} \frac{3x}{x + 1}</m>.</h4>
+  <div class="part"><button class="reveal" data-a="Divide by #x#: #\frac{3}{1 + 1/x}#, which heads to #3#.">Show answer</button></div>
+ </div>
+ <div class="ready">
+  <div class="from">Calculus 12 · <a href="../lesson.html#d6">Exponential growth</a></div>
+  <h4>2 &nbsp;Work out <m>(\frac{1}{2})^{10}</m>.</h4>
+  <div class="part"><button class="reveal" data-a="#\frac{1}{1024}#, about #0.001#. Halving ten times makes things tiny.">Show answer</button></div>
+ </div>
+ <div class="ready">
+  <div class="from">Calculus 12 · <a href="../lesson.html#d8">The number e and ln</a></div>
+  <h4>3 &nbsp;What is <m>ln(e^3)</m>?</h4>
+  <div class="part"><button class="reveal" data-a="#3#. ln asks: e to which power?">Show answer</button></div>
+ </div>
+ <div class="ready">
+  <div class="from">Calculus 12 · <a href="../lesson.html#d36">Rising and falling</a></div>
+  <h4>4 &nbsp;Is <m>y = \frac{1}{x}</m> rising or falling for <m>x > 0</m>?</h4>
+  <div class="part"><button class="reveal" data-a="Falling: its slope #−\frac{1}{x^2}# is negative.">Show answer</button></div>
+ </div>
+ <div class="ready">
+  <div class="from">University week 2 · <a href="../lesson.html#u7">L’Hôpital’s rule</a></div>
+  <h4>5 &nbsp;Find <m>\lim_{x->∞} \frac{ln x}{x}</m>.</h4>
+  <div class="part"><button class="reveal" data-a="Type #\frac{∞}{∞}#, so differentiate top and bottom: #\frac{1/x}{1}#, which heads to #0#.">Show answer</button></div>
+ </div>
+ <div class="ready">
+  <div class="from">University week 4 · <a href="../lesson.html#u17">Improper integrals</a></div>
+  <h4>6 &nbsp;Find <m>∫_1^∞ \frac{1}{x^2} dx</m>.</h4>
+  <div class="part"><button class="reveal" data-a="#∫_1^B x^{−2} dx = 1 − \frac{1}{B}#. As #B# grows this heads to #1#.">Show answer</button></div>
+ </div>
+ <div class="ready">
+  <div class="from">Calculus 12 · <a href="../lesson.html#d51">Substitution</a></div>
+  <h4>7 &nbsp;Find <m>∫ \frac{2x}{x^2 + 1} dx</m>.</h4>
+  <div class="part"><button class="reveal" data-a="The top is the slope of the bottom, so it is #ln(x^2 + 1) + C#.">Show answer</button></div>
+ </div>
+ <div class="ready">
+  <div class="from">Algebra you know</div>
+  <h4>8 &nbsp;For which <m>x</m> is <m>|x − 1| < 2</m>?</h4>
+  <div class="part"><button class="reveal" data-a="#x# is less than 2 away from 1: #−1 < x < 3#.">Show answer</button></div>
+ </div>
+ <div class="cm"><div class="say j" data-mood="proud"><div>Eight out of eight. Bring on forever.</div></div>
+ <div class="say d" data-mood="point"><div>First, forever in a <b>list</b>. Turn the page.</div></div></div>
+</section>
+
+<!-- 3 episode 1 -->
+<section class="pg" data-t="01 Sequences" data-day="u21" data-ep="1">
+ <div class="strip"><div class="n">01</div><div><small>Episode 1 <span class="stars" data-ep="1"></span></small><h1>Sequences: a list that never ends</h1></div></div>
+ <a class="les" href="../lesson.html#u21"><b>Lesson</b>Day 21: practise with steps, drills and a test ›</a>
+ <div class="goal"><b>Learning<br>goal</b><div>Read a sequence from its formula, find the number it heads to, and spot when there is none.</div></div>
+ <p class="lead">Computers guess, then improve the guess, again and again. Banks count money month after month. Both make an endless list. The big question is: where does the list end up?</p>
+ <div class="cm">
+  <span class="nar">In the computer lab</span>
+  <div class="say j" data-mood="think"><div>My phone finds <m>\sqrt{2}</m> by guessing: 1.5, then 1.4167, then 1.41422…</div></div>
+  <div class="say d" data-mood="point"><div>That list is a <b>sequence</b>: numbers in order, one for each counting number 1, 2, 3, …</div></div>
+ </div>
+ <div class="think">
+  <div class="tag">Think first</div>
+  <svg class="fig" viewBox="0 0 360 170" id="u5first"></svg>
+  <div class="cap">The dots are <m>a_n = 2 + \frac{1}{n}</m> for <m>n = 1</m> to 10.</div>
+  <div class="q"><b>1</b><div>What are the first three numbers? <button class="reveal" data-a="#3#, #2.5#, #2.33…#: put #n = 1, 2, 3#.">Answer</button></div></div>
+  <div class="q"><b>2</b><div>Which number do the dots creep towards? Do they ever reach it? <button class="reveal" data-a="#2#. They never equal 2, since #\frac{1}{n}# is never 0. But they get as close as you like.">Answer</button></div></div>
+ </div>
+ <div class="side"><b>New word</b><span><m>a_n</m> is read “a n”. It means <b>term number n</b>. The small <m>n</m> is a position, not a power.</span></div>
+</section>
+
+<!-- 4 definition -->
+<section class="pg" data-t="01 What a limit means" data-ep="1">
+ <div class="box"><h4>Definition: sequence, limit, convergence</h4><div style="font-size:15px">
+  A <b>sequence</b> is a list <m>a_1, a_2, a_3, …</m> with one number for each <m>n = 1, 2, 3, …</m><br>
+  The number <m>L</m> is the <b>limit</b>, written <m>\lim_{n->∞} a_n = L</m>, if <b>for every <m>ε > 0</m></b> there is a number <m>N</m> such that <m>|a_n − L| < ε</m> for <b>every</b> <m>n > N</m>.<br>
+  Then the sequence <b>converges</b>. If no such <m>L</m> exists, it <b>diverges</b>.
+ </div></div>
+ <div class="side tip"><b>Plain words</b><span><m>ε</m> (epsilon) is how much error you allow. <m>N</m> is the place after which <b>every</b> term stays within that error. A smaller <m>ε</m> needs a later <m>N</m>.</span></div>
+ <svg class="fig" viewBox="0 0 360 190" id="u5band"></svg>
+ <div class="cap">Here <m>a_n = 2 + (−1)^n \frac{2}{n}</m>. Allow error <m>ε = 0.5</m> around 2: <m>\frac{2}{n} &lt; 0.5</m> when <m>n > 4</m>. So every dot after <m>N = 4</m> stays inside the yellow band.</div>
+ <div class="see"><b>See</b><div style="font-size:14.5px">For <m>a_n = \frac{n}{n + 1}</m> the limit is 1, since the error is <m>1 − a_n = \frac{1}{n + 1}</m>.
+  <table class="tbl tblx"><tr><th>error allowed <i>ε</i></th><th>0.1</th><th>0.01</th><th>0.001</th></tr>
+  <tr><td>all terms after <i>N</i></td><td>9</td><td>99</td><td>999</td></tr></table>
+  For any <m>ε</m> we can name an <m>N</m>. That is the whole proof.</div></div>
+ <div class="cm">
+  <div class="say j" data-mood="think"><div>So being close <i>sometimes</i> is not enough?</div></div>
+  <div class="say d" data-mood="proud"><div>Right. After <m>N</m>, <b>every</b> term must behave. No naughty kittens.</div></div>
+ </div>
+</section>
+
+<!-- 5 tools and why -->
+<section class="pg" data-t="01 Tools and why they work" data-ep="1">
+ <h2 class="sec">Two building blocks</h2>
+ <div class="box"><h4>Two facts</h4><div style="font-size:15px">
+  <span class="eq"><m>\frac{1}{n} → 0</m></span>
+  <span class="eq"><m>r^n → 0</m> when <m>|r| < 1</m></span>
+ </div></div>
+ <p style="font-size:15px"><b>Why the first?</b> Someone picks <m>ε = 0.001</m>. We answer <m>N = 1000</m>: if <m>n > 1000</m> then <m>\frac{1}{n} < 0.001</m>. In general take <m>N = \frac{1}{ε}</m>. It never fails.</p>
+ <p style="font-size:15px"><b>Why the second?</b> Take <m>r = \frac{1}{2}</m>: the terms are 0.5, 0.25, 0.125, … After 10 steps we are below 0.001. Each step cuts what is left in half, so we pass under any <m>ε</m>.</p>
+ <div class="box"><h4>Limit laws</h4><div style="font-size:15px">
+  If <m>a_n → A</m> and <m>b_n → B</m>, then
+  <span class="eq"><m>a_n + b_n → A + B</m>, <m>a_n b_n → AB</m></span>
+  <span class="eq"><m>\frac{a_n}{b_n} → \frac{A}{B}</m> if <m>B != 0</m></span>
+  <b>Why:</b> if <m>a_n</m> is a tiny bit off <m>A</m> and <m>b_n</m> a tiny bit off <m>B</m>, their sum is at most both tiny bits off <m>A + B</m>.
+ </div></div>
+ <div class="board"><h4>Delta’s fraction trick</h4>
+  Divide top and bottom by the <b>biggest power</b> of <m>n</m>:
+  <span class="eq"><m>\frac{3n + 1}{n + 2} = \frac{3 + 1/n}{1 + 2/n} → 3</m></span>
+  <small>Check <m>n = 1000</m>: <m>\frac{3001}{1002} = 2.995</m>.</small>
+ </div>
+ <div class="box"><h4>Squeeze and function rules</h4><div style="font-size:15px">
+  <b>Squeeze:</b> if <m>b_n <= a_n <= c_n</m> and <m>b_n, c_n → L</m>, then <m>a_n → L</m>.<br>
+  <b>Function:</b> if <m>f(x) → L</m> as <m>x → ∞</m>, then <m>f(n) → L</m>. So L’Hôpital may be used on <m>x</m>, never on <m>n</m> itself, because <m>n</m> jumps in whole steps.
+ </div></div>
+ <svg class="fig" viewBox="0 0 360 140" id="u5squeeze"></svg>
+ <div class="cap">Squeeze: <m>a_n = \frac{sin n}{n}</m> is trapped between <m>−\frac{1}{n}</m> and <m>\frac{1}{n}</m>, so it goes to 0.</div>
+</section>
+
+<!-- 6 examples -->
+<section class="pg" data-t="01 Examples 1–4" data-ep="1">
+ <div class="ex"><h4><span>Example 1</span>Find <m>\lim_{n->∞} \frac{4n^2 + n}{2n^2 + 3}</m> <em class="on">on-ramp</em></h4><div class="sol">
+  <b>Solution</b>The biggest power is <m>n^2</m>. Divide every term by it.
+  <span class="eq"><m>\frac{4 + 1/n}{2 + 3/n^2} → \frac{4}{2}</m></span>
+  <span class="why">The small pieces <m>1/n</m> and <m>3/n^2</m> go to 0. Check <m>n = 100</m>: <m>40100 ÷ 20003 ≈ 2.005</m>.</span>
+  <div class="ans"><m>2</m></div>
+ </div></div>
+ <div class="ex"><h4><span>Example 2</span>Does <m>a_n = (−1)^n</m> converge? <em class="tr">trap</em></h4><div class="sol">
+  <svg class="fig" viewBox="0 0 360 90" id="u5jump"></svg>
+  <b>Solution</b>The terms are <m>−1, 1, −1, 1, …</m>
+  <span class="why">Allow error <m>ε = 0.5</m>. Any single <m>L</m> is at least 1 away from either −1 or 1, forever. So no <m>N</m> can work.</span>
+  <div class="ans">diverges</div>
+ </div></div>
+ <div class="ex"><h4><span>Example 3</span>Find <m>\lim_{n->∞} \frac{ln n}{n}</m> <em>standard</em></h4><div class="sol">
+  <b>Solution</b>Use the real variable <m>f(x) = \frac{ln x}{x}</m>. Its type is <m>\frac{∞}{∞}</m>.
+  <span class="eq"><m>\lim_{x->∞} \frac{1/x}{1} = 0</m></span>
+  <span class="why">L’Hôpital on <m>x</m>, then the function rule brings it back to <m>n</m>.</span>
+  <div class="ans"><m>0</m></div>
+ </div></div>
+ <div class="ex"><h4><span>Example 4</span>Find <m>\lim_{n->∞} (1 + \frac{2}{n})^n</m> <em>Detailed</em></h4><div class="sol">
+  <b>Solution</b><m>n</m> is in the power, so take <m>ln</m>.
+  <span class="eq"><m>ln a_n = n ln(1 + \frac{2}{n})</m></span>
+  Put <m>t = \frac{1}{n}</m>: this is <m>\frac{ln(1 + 2t)}{t}</m>, type <m>\frac{0}{0}</m>, so it heads to <m>2</m>.
+  <span class="why">L’Hôpital: <m>\frac{2/(1 + 2t)}{1} → 2</m>. Then undo ln: <m>a_n → e^2</m>. Check: <m>1.002^{1000} ≈ 7.37</m> and <m>e^2 ≈ 7.39</m>.</span>
+  <div class="ans"><m>e^2</m></div>
+ </div></div>
+</section>
+
+<!-- 7 practice -->
+<section class="pg" data-t="01 Practice" data-ep="1">
+ <div class="prob"><div class="goalmini">You can read terms and limits.</div>
+  <h4>Problem 1 &nbsp;Warm up <span class="stars" data-ep="1"></span></h4>
+  <div class="parts">
+   <div class="part">(1) <m>a_n = 3n − 1</m>: first three terms, and does it converge? <button class="reveal" data-a="#2, 5, 8#. It grows without end, so it diverges.">Answer</button></div>
+   <div class="part">(2) <m>a_n = 5 + \frac{1}{n}</m> <button class="reveal" data-a="#\frac{1}{n} → 0#, so the limit is #5#.">Answer</button></div>
+   <div class="part">(3) <m>\frac{6n + 5}{2n − 1}</m> <button class="reveal" data-a="#\frac{6 + 5/n}{2 − 1/n} → 3#.">Answer</button></div>
+   <div class="part">(4) <m>\frac{2n + 9}{n^2}</m> <button class="reveal" data-a="#\frac{2}{n} + \frac{9}{n^2} → 0#. The bottom has the bigger power.">Answer</button></div>
+   <div class="part">(5) Which converges: <m>0.9^n</m> or <m>1.1^n</m>? <button class="reveal" data-a="#0.9^n → 0#. But #1.1^n# grows: #1.1^{50} ≈ 117#.">Answer</button></div>
+  </div>
+ </div>
+ <div class="prob"><div class="goalmini">You can use the tools.</div>
+  <h4>Problem 2 &nbsp;Step it up</h4>
+  <div class="parts">
+   <div class="part">(1) <m>\frac{n^2 − 4}{5n^2 + n}</m> <button class="reveal" data-a="Divide by #n^2#: #\frac{1}{5}#.">Answer</button></div>
+   <div class="part">(2) <m>\frac{(−1)^n}{n}</m> <button class="reveal" data-a="Squeezed between #−\frac{1}{n}# and #\frac{1}{n}#, so #0#.">Answer</button></div>
+   <div class="part">(3) <m>4 + (−1)^n</m> <button class="reveal" data-a="It jumps #3, 5, 3, 5#. It diverges.">Answer</button></div>
+   <div class="part">(4) <m>n ln(1 + \frac{3}{n})</m> <button class="reveal" data-a="#\frac{ln(1 + 3t)}{t} → 3# with #t = \frac{1}{n}#. At #n = 100# it is about #2.96#.">Answer</button></div>
+   <div class="part">(5) Find the smallest <m>N</m> so that every <m>n > N</m> has <m>\frac{1}{n} < 0.05</m>. <button class="reveal" data-a="#\frac{1}{n} < 0.05# means #n > 20#, so #N = 20#.">Answer</button></div>
+  </div>
+ </div>
+</section>
+
+<!-- 8 growth and monotone -->
+<section class="pg" data-t="01 Growth and monotone" data-ep="1">
+ <h2 class="sec">Who grows fastest?</h2>
+ <svg class="fig" viewBox="0 0 360 170" id="u5race"></svg>
+ <div class="box"><h4>Growth order (p > 0, r > 1)</h4><div>
+  <span class="eq"><m>ln n ≪ n^p ≪ r^n ≪ n!</m></span>
+  <span style="font-size:14.5px"><m>≪</m> means “grows much more slowly”: slower ÷ faster goes to 0. <m>n!</m> (“n factorial”) is <m>1 · 2 · 3 ⋯ n</m>.</span>
+ </div></div>
+ <table class="tbl tblx"><tr><th><i>n</i></th><th>ln <i>n</i></th><th><i>n</i><sup>2</sup></th><th>2<sup><i>n</i></sup></th><th><i>n</i>!</th></tr>
+  <tr><td>10</td><td>2.3</td><td>100</td><td>1024</td><td>3 628 800</td></tr>
+  <tr><td>20</td><td>3.0</td><td>400</td><td>about 10<sup>6</sup></td><td>about 2 × 10<sup>18</sup></td></tr></table>
+ <div class="thm"><h4>Theorem: monotone and bounded</h4><div>
+  A sequence that <b>never decreases</b> and has a <b>ceiling</b> (some number it never passes) converges. The same is true for never increasing with a floor.
+ </div></div>
+ <p style="font-size:15px"><b>Why:</b> take the lowest possible ceiling <m>M</m>. A bit below it, <m>M − ε</m> is not a ceiling, so some term passes it. Later terms never go down, so they all sit between <m>M − ε</m> and <m>M</m>. That is the definition of limit <m>M</m>.</p>
+ <div class="ex"><h4><span>Example 5</span><m>a_1 = 1</m>, <m>a_{n+1} = \sqrt{2 + a_n}</m> <em class="tr">trap</em></h4><div class="sol">
+  <svg class="fig" viewBox="0 0 360 150" id="u5mono"></svg>
+  <b>Solution</b>Terms: <m>1, 1.73, 1.93, 1.98, …</m>
+  <span class="why">Ceiling 2: if <m>a_n < 2</m> then <m>a_{n+1} < \sqrt{4} = 2</m>. Rising: <m>a_{n+1}^2 − a_n^2 = (2 − a_n)(1 + a_n) > 0</m>. So a limit <m>L</m> exists.</span>
+  Then both <m>a_n</m> and <m>a_{n+1}</m> head to <m>L</m>, so <m>L = \sqrt{2 + L}</m>, giving <m>L^2 − L − 2 = 0</m>.
+  <span class="why">The roots are 2 and −1. All terms are positive.</span>
+  <div class="ans"><m>L = 2</m></div>
+ </div></div>
+</section>
+
+<!-- 9 together, mistake, further -->
+<section class="pg" data-t="01 Together and mistakes" data-ep="1">
+ <div class="together">
+  <div class="tag">Together</div>
+  <p>Find <m>\lim_{n->∞} \frac{3n^2 + 1}{n^2 + 4n}</m>. Tap a tile, then tap a box.</p>
+  <p style="margin-top:8px"><b>1</b> Divide top and bottom by <span class="blank" data-k="n²"></span>.</p>
+  <p><b>2</b> We get <m>\frac{3 + 1/n^2}{1 + 4/n}</m>. As <m>n</m> grows, <m>\frac{1}{n^2} →</m> <span class="blank" data-k="0"></span> and <m>\frac{4}{n} →</m> <span class="blank" data-k="0"></span>.</p>
+  <p><b>3</b> So the limit is <span class="blank" data-k="3"></span>.</p>
+  <div class="picks"><button>0</button><button>3</button><button>n</button><button>n²</button><button>4</button><button>0</button></div>
+  <p class="done">The limit is 3, the ratio of the front numbers.</p>
+ </div>
+ <div class="cm">
+  <span class="nar">On the quiz</span>
+  <div class="say j" data-mood="happy"><div>Top goes to ∞, bottom goes to ∞. So <m>\frac{3n}{n + 2} → 1</m>!</div></div>
+  <div class="say d shout" data-mood="sad"><div><span class="sfx">Meow-no!</span> At <m>n = 100</m> it is <m>\frac{300}{102} = 2.94</m>.</div></div>
+ </div>
+ <div class="warn"><h4>Common mistake: “∞ over ∞ is 1”</h4>
+  <p class="no"><m>\frac{∞}{∞} = 1</m></p>
+  <p class="yes">Compare how fast each side grows: <m>\frac{3}{1 + 2/n} → 3</m></p>
+  <p style="font-size:14.5px"><b>Rule:</b> ∞ over ∞ decides nothing. Rewrite first.</p>
+ </div>
+ <div class="further"><div class="tag">Think further</div>
+  <p>The phone’s trick for <m>\sqrt{2}</m>: <m>a_{n+1} = \frac{1}{2}(a_n + \frac{2}{a_n})</m>, <m>a_1 = 2</m>. It converges. Why must the limit be <m>\sqrt{2}</m>?</p>
+  <div class="part"><button class="reveal" data-a="Put #L# on both sides: #L = \frac{1}{2}(L + \frac{2}{L})#, so #L^2 = 2#. All terms are positive, so #L = \sqrt{2}#. The terms are #2, 1.5, 1.4167, 1.414216#.">Show idea</button></div>
+ </div>
+</section>
+
+<!-- 10 episode 2 -->
+<section class="pg" data-t="02 Geometric series" data-day="u22" data-ep="2">
+ <div class="strip"><div class="n">02</div><div><small>Episode 2 <span class="stars" data-ep="2"></span></small><h1>Geometric series</h1></div></div>
+ <a class="les" href="../lesson.html#u22"><b>Lesson</b>Day 22: add forever, step by step ›</a>
+ <div class="goal"><b>Learning<br>goal</b><div>Read a series as a running total, add a geometric series with one formula, and know when it has no sum.</div></div>
+ <p class="lead">Loans, bouncing balls, repeating decimals and medicine in your blood all add up smaller and smaller pieces, forever.</p>
+ <div class="cm">
+  <span class="nar">At the cake shop</span>
+  <svg class="fig" viewBox="0 0 360 140" id="u5cake"></svg>
+  <div class="say j" data-mood="happy"><div>I eat half the cake. Then half of the rest. Then half again. Forever!</div></div>
+  <div class="say d" data-mood="point"><div>How much cake do you eat in total? Guess before you calculate.</div></div>
+ </div>
+ <div class="think">
+  <div class="tag">Think first</div>
+  <div class="q"><b>1</b><div>How much after 3 bites? <button class="reveal" data-a="#\frac{1}{2} + \frac{1}{4} + \frac{1}{8} = \frac{7}{8}#.">Answer</button></div></div>
+  <div class="q"><b>2</b><div>Can you ever eat more than one cake? <button class="reveal" data-a="No. There is only one cake. After #N# bites you have eaten #1 − \frac{1}{2^N}#.">Answer</button></div></div>
+ </div>
+</section>
+
+<!-- 11 series and partial sums -->
+<section class="pg" data-t="02 Series and partial sums" data-ep="2">
+ <div class="box"><h4>Definition: series and partial sum</h4><div style="font-size:15px">
+  A <b>series</b> is the sum of a sequence, written with <b>sigma</b> <m>Σ</m> (“add up”):
+  <span class="u5sum"><span class="sg" data-a="n = 1"></span><m>a_n = a_1 + a_2 + a_3 + …</m></span>
+  The <b>partial sum</b> <m>S_N</m> adds only the first <m>N</m> terms. If <m>S_N → S</m>, the series <b>converges</b> and its sum is <m>S</m>. Otherwise it <b>diverges</b>.
+ </div></div>
+ <div class="side"><b>Read it</b><span>Below <m>Σ</m> is where <m>n</m> starts. Above is where it stops. <m>∞</m> means it never stops.</span></div>
+ <svg class="fig" viewBox="0 0 360 180" id="u5stairs"></svg>
+ <div class="cap">Partial sums of <m>\frac{1}{2} + \frac{1}{4} + \frac{1}{8} + …</m>: 0.5, 0.75, 0.875, … The dashed gap to 1 halves each time.</div>
+ <div class="cm">
+  <div class="say j" data-mood="think"><div>So the “sum of infinitely many” is just the limit of a sequence? The sequence of totals!</div></div>
+  <div class="say d big" data-mood="cheer"><div><span class="sfx">Yes!</span> No last addition exists. Only a limit.</div></div>
+ </div>
+</section>
+
+<!-- 12 geometric theorem -->
+<section class="pg" data-t="02 The geometric formula" data-ep="2">
+ <div class="thm"><h4>Theorem: geometric series</h4><div>
+  In a <b>geometric</b> series each term is the one before times the same <b>ratio</b> <m>r</m>. Let the first term be <m>a != 0</m>. If <m>|r| < 1</m>,
+  <span class="eq"><m>a + ar + ar^2 + … = \frac{a}{1 − r}</m></span>
+  If <m>|r| >= 1</m> the series diverges.
+ </div></div>
+ <h2 class="sec">Why: shift and subtract</h2>
+ <svg class="fig" viewBox="0 0 360 120" id="u5shift"></svg>
+ <div class="al" style="font-size:15px">
+  <span><m>S_N</m></span><span><m>= a + ar + … + ar^{N−1}</m></span>
+  <span><m>rS_N</m></span><span><m>= ar + … + ar^{N−1} + ar^N</m></span>
+  <span><m>S_N − rS_N</m></span><span><m>= a − ar^N</m></span>
+  <span><m>S_N</m></span><span><m>= \frac{a(1 − r^N)}{1 − r}</m></span>
+ </div>
+ <p style="font-size:15px">The middle cancels (we need <m>r != 1</m> to divide). If <m>|r| < 1</m> then <m>r^N → 0</m>, so <m>S_N → \frac{a}{1 − r}</m>.</p>
+ <svg class="fig" viewBox="0 0 360 200" id="u5square"></svg>
+ <div class="cap">The square has area 1. Halves, quarters, eighths fill it up and never spill.</div>
+ <div class="cm">
+  <span class="nar">The door on the cover</span>
+  <div class="say j" data-mood="wow"><div><m>a = \frac{1}{2}</m>, <m>r = \frac{1}{2}</m>, so the sum is <m>\frac{1/2}{1/2} = 1</m>. I arrive!</div></div>
+  <div class="say d" data-mood="proud"><div>If each half takes half the time, the time adds up to a finite number too.</div></div>
+ </div>
+</section>
+
+<!-- 13 examples -->
+<section class="pg" data-t="02 Examples 6–9" data-ep="2">
+ <div class="ex"><h4><span>Example 6</span>Add <m>6 + 2 + \frac{2}{3} + …</m> <em class="on">on-ramp</em></h4><div class="sol">
+  <b>Solution</b><m>a = 6</m>, <m>r = \frac{2}{6} = \frac{1}{3}</m>, and <m>|r| < 1</m>.
+  <span class="eq"><m>S = \frac{6}{1 − 1/3} = 9</m></span>
+  <span class="why">Totals 6, 8, 8.67, 8.89 creep up to 9.</span>
+  <div class="ans"><m>9</m></div>
+ </div></div>
+ <div class="ex"><h4><span>Example 7</span>Write <m>0.272727…</m> as a fraction <em>standard</em></h4><div class="sol">
+  <b>Solution</b>It is <m>0.27 + 0.0027 + …</m>, with <m>a = 0.27</m>, <m>r = 0.01</m>.
+  <span class="eq"><m>\frac{0.27}{0.99} = \frac{3}{11}</m></span>
+  <span class="why">One block of two digits is one term. <m>3 ÷ 11 = 0.2727…</m></span>
+  <div class="ans"><m>\frac{3}{11}</m></div>
+ </div></div>
+ <div class="ex"><h4><span>Example 8</span>Add <m>9 − 3 + 1 − \frac{1}{3} + …</m> <em class="tr">trap</em></h4><div class="sol">
+  <b>Solution</b><m>r = −\frac{1}{3}</m> keeps its sign. Then <m>1 − r = \frac{4}{3}</m>.
+  <span class="eq"><m>S = 9 ÷ \frac{4}{3} = \frac{27}{4}</m></span>
+  <span class="why">The totals 9, 6, 7, 6.67 jump around <m>6.75</m>, closer each time.</span>
+  <div class="ans"><m>6.75</m></div>
+ </div></div>
+ <div class="ex"><h4><span>Example 9</span>A ball falls 2 m and bounces to half the height each time. Total distance? <em>Detailed</em></h4><div class="sol">
+  <svg class="fig" viewBox="0 0 360 150" id="u5ball"></svg>
+  <b>Solution</b>First 2 m down. Then every bounce goes up and down: <m>2 · 1</m>, <m>2 · \frac{1}{2}</m>, <m>2 · \frac{1}{4}</m>, …
+  <span class="eq"><m>2 + 2(1 + \frac{1}{2} + \frac{1}{4} + …) = 2 + 4</m></span>
+  <span class="why">The bracket is geometric: <m>\frac{1}{1 − 1/2} = 2</m>. Endlessly many bounces, finite path.</span>
+  <div class="ans"><m>6 \t{ m}</m></div>
+ </div></div>
+</section>
+
+<!-- 14 term test, telescoping, x -->
+<section class="pg" data-t="02 Term test, telescoping, x" data-ep="2">
+ <div class="box"><h4>Theorem: the term test</h4><div style="font-size:15px">
+  If the series <m>Σ a_n</m> converges, then <m>a_n → 0</m>. So if <m>a_n</m> does <b>not</b> go to 0, the series <b>diverges</b>.<br>
+  <b>Why:</b> <m>a_n = S_n − S_{n−1}</m>, and both totals head to the same <m>S</m>, so <m>a_n → S − S = 0</m>.
+ </div></div>
+ <div class="side tip"><b>One way only</b><span>Terms going to 0 does <b>not</b> prove convergence. You will see <m>Σ \frac{1}{n}</m> in Episode 3.</span></div>
+ <h2 class="sec">Telescoping: collapse like a spyglass</h2>
+ <svg class="fig" viewBox="0 0 360 110" id="u5tele"></svg>
+ <p style="font-size:15px">Because <m>\frac{1}{n(n + 1)} = \frac{1}{n} − \frac{1}{n + 1}</m>, the middle pieces cancel:</p>
+ <span class="eq"><m>S_N = 1 − \frac{1}{N + 1} → 1</m></span>
+ <h2 class="sec">With x inside</h2>
+ <div class="box"><h4>A range of x</h4><div style="font-size:15px">
+  Here <m>r = x</m>, so
+  <span class="u5sum"><span class="sg" data-a="n = 0"></span><m>x^n = \frac{1}{1 − x}</m></span>
+  only when <m>−1 < x < 1</m>.
+ </div></div>
+ <div class="see"><b>See</b><div style="font-size:14.5px">Sum from <m>n = 2</m> of <m>(\frac{2}{3})^n</m>: first term <m>\frac{4}{9}</m>, so <m>\frac{4/9}{1 − 2/3} = \frac{4}{3}</m>. Safe form: <b>first term ÷ (1 − r)</b>, whatever <m>n</m> starts at.</div></div>
+</section>
+
+<!-- 15 practice, mistake, further -->
+<section class="pg" data-t="02 Practice and mistakes" data-ep="2">
+ <div class="prob"><div class="goalmini">You can add geometric series.</div>
+  <h4>Problem 3 &nbsp;Add, or say “diverges” <span class="stars" data-ep="2"></span></h4>
+  <div class="parts">
+   <div class="part">(1) <m>8 + 4 + 2 + 1 + …</m> <button class="reveal" data-a="#\frac{8}{1 − 1/2} = 16#.">Answer</button></div>
+   <div class="part">(2) <m>10 + 2 + 0.4 + …</m> <button class="reveal" data-a="#r = 0.2#: #\frac{10}{0.8} = 12.5#.">Answer</button></div>
+   <div class="part">(3) <m>12 − 6 + 3 − …</m> <button class="reveal" data-a="#r = −\frac{1}{2}#: #\frac{12}{1.5} = 8#.">Answer</button></div>
+   <div class="part">(4) <m>1 + 3 + 9 + …</m> <button class="reveal" data-a="#r = 3#, which is too big. It diverges.">Answer</button></div>
+   <div class="part">(5) <m>0.444…</m> as a fraction <button class="reveal" data-a="#\frac{0.4}{0.9} = \frac{4}{9}#.">Answer</button></div>
+  </div>
+ </div>
+ <div class="prob"><div class="goalmini">You can handle other starts and other shapes.</div>
+  <h4>Problem 4</h4>
+  <div class="parts">
+   <div class="part">(1) Sum from <m>n = 1</m> of <m>(\frac{1}{5})^n</m> <button class="reveal" data-a="First term #\frac{1}{5}#: #\frac{1/5}{4/5} = \frac{1}{4}#.">Answer</button></div>
+   <div class="part">(2) Sum from <m>n = 1</m> of <m>\frac{2^n + 3^n}{5^n}</m> <button class="reveal" data-a="Two series: #\frac{2}{3} + \frac{3}{2} = \frac{13}{6}#.">Answer</button></div>
+   <div class="part">(3) Sum from <m>n = 1</m> of <m>\frac{1}{(n + 1)(n + 2)}</m> <button class="reveal" data-a="Telescopes: #S_N = \frac{1}{2} − \frac{1}{N + 2} → \frac{1}{2}#.">Answer</button></div>
+   <div class="part">(4) For which <m>x</m> does <m>Σ (3x)^n</m> converge? <button class="reveal" data-a="Need #|3x| < 1#, so #|x| < \frac{1}{3}#.">Answer</button></div>
+  </div>
+ </div>
+ <div class="warn"><h4>Common mistake: the formula with r too big</h4>
+  <p class="no"><m>1 + 2 + 4 + … = \frac{1}{1 − 2} = −1</m></p>
+  <p class="yes"><m>|r| = 2 >= 1</m>, so it diverges.</p>
+  <p style="font-size:14.5px">Positive numbers cannot add to a negative one. <b>Rule:</b> check <m>|r| < 1</m> first.</p>
+ </div>
+ <div class="further"><div class="tag">Think further</div>
+  <p>Is <m>0.999…</m> really equal to 1?</p>
+  <div class="part"><button class="reveal" data-a="Yes. It is #0.9 + 0.09 + …# with #r = 0.1#: #\frac{0.9}{1 − 0.1} = 1#. Two names, one number.">Show idea</button></div>
+ </div>
+</section>
+
+<!-- 16 episode 3 -->
+<section class="pg" data-t="03 Comparison and integral" data-day="u23" data-ep="3">
+ <div class="strip"><div class="n">03</div><div><small>Episode 3 <span class="stars" data-ep="3"></span></small><h1>Judge a sum you cannot add</h1></div></div>
+ <a class="les" href="../lesson.html#u23"><b>Lesson</b>Day 23: comparison and integral tests ›</a>
+ <div class="goal"><b>Learning<br>goal</b><div>Use p-series, comparison and integrals to decide if a series of positive terms converges.</div></div>
+ <p class="lead">Most series have no sum formula. But we can still ask: is it finite? That matters for total energy, computer running time, and, next week, Taylor series.</p>
+ <div class="cm">
+  <span class="nar">At the library</span>
+  <svg class="fig" viewBox="0 0 360 170" id="u5books"></svg>
+  <div class="say j" data-mood="confused"><div>Terms get tiny: <m>1, \frac{1}{2}, \frac{1}{3}, \frac{1}{4}, …</m> So the total must stop growing, right?</div></div>
+  <div class="say d" data-mood="laugh"><div>Ha! Turn the page and watch them refuse to stop.</div></div>
+ </div>
+ <div class="think">
+  <div class="tag">Think first</div>
+  <div class="q"><b>1</b><div>Which is bigger, <m>\frac{1}{3} + \frac{1}{4}</m> or <m>\frac{1}{2}</m>? <button class="reveal" data-a="#\frac{1}{3} + \frac{1}{4} = \frac{7}{12}#, more than #\frac{6}{12}#.">Answer</button></div></div>
+  <div class="q"><b>2</b><div>And <m>\frac{1}{5} + \frac{1}{6} + \frac{1}{7} + \frac{1}{8}</m>? <button class="reveal" data-a="Each is at least #\frac{1}{8}#, so the group is at least #\frac{4}{8} = \frac{1}{2}#.">Answer</button></div></div>
+ </div>
+</section>
+
+<!-- 17 harmonic and p-series -->
+<section class="pg" data-t="03 Harmonic and p-series" data-ep="3">
+ <h2 class="sec">The harmonic series never stops</h2>
+ <p style="font-size:15px">Put the terms in groups that double in size. Each group is at least one half:</p>
+ <div class="board"><h4>Group and count</h4>
+  <span class="eq"><m>1 + \frac{1}{2} + (\frac{1}{3} + \frac{1}{4})</m></span>
+  <span class="eq"><m>+ (\frac{1}{5} + … + \frac{1}{8}) + …</m></span>
+  <small>After <m>k</m> doublings (that is <m>2^k</m> terms) the total is at least <m>1 + \frac{k}{2}</m>. It passes every number. So it <b>diverges</b>.</small>
+ </div>
+ <table class="tbl tblx"><tr><th>terms added</th><th>2</th><th>4</th><th>8</th><th>1024</th></tr>
+  <tr><td>at least</td><td>1.5</td><td>2</td><td>2.5</td><td>6</td></tr></table>
+ <div class="side tip"><b>Slow</b><span>After 1000 terms the true total is only about 7.5. Endless does not mean fast.</span></div>
+ <div class="box"><h4>The p-series rule</h4><div style="font-size:15px">
+  A <b>p-series</b> is
+  <span class="u5sum"><span class="sg" data-a="n = 1"></span><m>\frac{1}{n^p}</m></span>
+  It <b>converges if <m>p > 1</m></b> and <b>diverges if <m>p <= 1</m></b>. With <m>p = 1</m> it is the <b>harmonic series</b>.
+ </div></div>
+ <div class="see"><b>See</b><div style="font-size:14.5px">
+  <div class="row"><m>Σ \frac{1}{n^2}</m><small><m>p = 2</m>: converges</small></div>
+  <div class="row"><m>Σ \frac{1}{\sqrt{n}}</m><small><m>p = 0.5</m>: diverges</small></div>
+  <div class="row"><m>Σ \frac{1}{n\sqrt{n}}</m><small><m>p = 1.5</m>: converges</small></div>
+ </div></div>
+ <p style="font-size:14.5px">We prove the rule with the integral test on the next pages.</p>
+</section>
+
+<!-- 18 comparison -->
+<section class="pg" data-t="03 Comparison tests" data-ep="3">
+ <div class="thm"><h4>Theorem: comparison test</h4><div>
+  Let <m>0 <= a_n <= b_n</m> (at least from some <m>n</m> on).<br>
+  If <m>Σ b_n</m> converges, then <m>Σ a_n</m> converges.<br>
+  If <m>Σ a_n</m> diverges, then <m>Σ b_n</m> diverges.
+ </div></div>
+ <svg class="fig" viewBox="0 0 360 170" id="u5comp"></svg>
+ <div class="cap">Small terms (teal) stay under the total of the big ones (yellow ceiling).</div>
+ <p style="font-size:15px"><b>Why:</b> positive terms only push the totals up. The small totals stay below <m>Σ b_n</m>, a ceiling. Monotone and bounded (page 8), so they converge.</p>
+ <div class="side"><b>Positive!</b><span><m>a_n = −1</m> is below <m>\frac{1}{n^2}</m> but <m>Σ (−1)</m> goes to −∞. The test needs <m>a_n >= 0</m>.</span></div>
+ <div class="thm"><h4>Theorem: limit comparison</h4><div>
+  For positive terms, if <m>\frac{a_n}{b_n} → c</m> with <m>0 < c < ∞</m>, then both series converge or both diverge.
+ </div></div>
+ <p style="font-size:15px"><b>Proof sketch:</b> since <m>\frac{a_n}{b_n} → c</m>, take the error <m>ε = \frac{c}{2}</m>. From some <m>N</m> on, <m>\frac{c}{2} &lt; \frac{a_n}{b_n} &lt; \frac{3c}{2}</m>, so <m>\frac{c}{2} b_n &lt; a_n &lt; \frac{3c}{2} b_n</m>. If <m>Σ b_n</m> converges, <m>Σ a_n</m> sits under <m>\frac{3c}{2} Σ b_n</m>: converges. If <m>Σ b_n</m> diverges, <m>Σ a_n</m> sits over <m>\frac{c}{2} Σ b_n</m>: diverges.</p>
+ <div class="side tip"><b>Tip</b><span>Keep the strongest power on top and bottom: <m>\frac{3n}{n^3 − 2}</m> behaves like <m>\frac{1}{n^2}</m>.</span></div>
+</section>
+
+<!-- 19 integral test -->
+<section class="pg" data-t="03 The integral test" data-ep="3">
+ <div class="thm"><h4>Theorem: integral test</h4><div>
+  Let <m>f</m> be <b>positive, continuous and decreasing</b> for <m>x >= 1</m>, and <m>a_n = f(n)</m>. Then <m>Σ a_n</m> converges exactly when <m>∫_1^∞ f(x) dx</m> converges.
+ </div></div>
+ <svg class="fig" viewBox="0 0 360 170" id="u5over"></svg>
+ <div class="cap">Boxes <b>on the left end</b> stick above the curve: <m>S_N >= ∫_1^{N+1} f</m>.</div>
+ <svg class="fig" viewBox="0 0 360 170" id="u5under"></svg>
+ <div class="cap">Boxes <b>on the right end</b> hide under it: <m>S_N <= a_1 + ∫_1^N f</m>.</div>
+ <p style="font-size:15px"><b>Why it works:</b> the two pictures trap the totals between two areas. Infinite area means infinite total, finite area means a ceiling.</p>
+ <div class="side"><b>Note</b><span>The test tells you <b>if</b> it converges, not the sum. The sum is not the integral.</span></div>
+ <div class="board"><h4>p-series, proved</h4>
+  <span class="eq"><m>∫_1^B x^{−p} dx = \frac{1 − B^{1−p}}{p − 1}</m></span>
+  <small>If <m>p > 1</m>, <m>B^{1−p} → 0</m>: finite. If <m>p < 1</m>, it blows up. If <m>p = 1</m>, the area is <m>ln B</m>: blows up.</small>
+ </div>
+ <div class="box"><h4>How much is left?</h4><div style="font-size:15px">
+  The tail <m>R_N = S − S_N</m> is trapped the same way: <m>∫_{N+1}^∞ f(x) dx <= R_N <= ∫_N^∞ f(x) dx</m>. For <m>\frac{1}{n^2}</m>: <m>\frac{1}{N + 1} <= R_N <= \frac{1}{N}</m>.
+ </div></div>
+</section>
+
+<!-- 20 examples -->
+<section class="pg" data-t="03 Examples 10–13" data-ep="3">
+ <div class="ex"><h4><span>Example 10</span><m>Σ \frac{1}{n^2 + 5}</m> <em class="on">on-ramp</em></h4><div class="sol">
+  <b>Solution</b>A bigger bottom means a smaller term: <m>\frac{1}{n^2 + 5} < \frac{1}{n^2}</m>.
+  <span class="why">The <m>p = 2</m> series converges, and ours is below it.</span>
+  <div class="ans">converges</div>
+ </div></div>
+ <div class="ex"><h4><span>Example 11</span>Sum from <m>n = 2</m> of <m>\frac{1}{n − 1}</m> <em class="on">on-ramp</em></h4><div class="sol">
+  <b>Solution</b><m>n − 1 < n</m>, so <m>\frac{1}{n − 1} > \frac{1}{n}</m>.
+  <span class="why">Bigger than the harmonic series, which is endless.</span>
+  <div class="ans">diverges</div>
+ </div></div>
+ <div class="ex"><h4><span>Example 12</span>Sum from <m>n = 2</m> of <m>\frac{3n + 1}{n^3 − 2}</m> <em>standard</em></h4><div class="sol">
+  <b>Solution</b>Strongest powers give <m>b_n = \frac{1}{n^2}</m>.
+  <span class="eq"><m>\frac{a_n}{b_n} = \frac{3n^3 + n^2}{n^3 − 2} → 3</m></span>
+  <span class="why">Positive and finite, so it behaves like <m>p = 2</m>.</span>
+  <div class="ans">converges</div>
+ </div></div>
+ <div class="ex"><h4><span>Example 13</span>Sum from <m>n = 2</m> of <m>\frac{1}{n ln n}</m> <em class="tr">trap</em></h4><div class="sol">
+  <b>Solution</b><m>f(x) = \frac{1}{x ln x}</m> is positive and falling. Let <m>u = ln x</m>.
+  <span class="eq"><m>∫ \frac{dx}{x ln x} = ∫ \frac{du}{u} = ln u + C</m></span>
+  <span class="why"><m>ln(ln B)</m> still grows without end, very slowly. The terms are even smaller than <m>\frac{1}{n}</m>, yet it diverges.</span>
+  <div class="ans">diverges</div>
+ </div></div>
+</section>
+
+<!-- 21 practice -->
+<section class="pg" data-t="03 Practice" data-ep="3">
+ <div class="prob"><div class="goalmini">You can read the p and compare.</div>
+  <h4>Problem 5 &nbsp;Converge or diverge? <span class="stars" data-ep="3"></span></h4>
+  <div class="parts">
+   <div class="part">(1) <m>Σ \frac{1}{n^3}</m> <button class="reveal" data-a="#p = 3 > 1#: converges.">Answer</button></div>
+   <div class="part">(2) <m>Σ \frac{1}{\sqrt{n}}</m> <button class="reveal" data-a="#p = \frac{1}{2} <= 1#: diverges.">Answer</button></div>
+   <div class="part">(3) <m>Σ \frac{1}{2^n + 5}</m> <button class="reveal" data-a="Below #\frac{1}{2^n}#, a geometric series: converges.">Answer</button></div>
+   <div class="part">(4) <m>Σ \frac{n + 1}{n^2}</m> <button class="reveal" data-a="It is #\frac{1}{n} + \frac{1}{n^2} > \frac{1}{n}#: diverges.">Answer</button></div>
+   <div class="part">(5) <m>Σ \frac{1}{n^2 + 3n}</m> <button class="reveal" data-a="Below #\frac{1}{n^2}#: converges.">Answer</button></div>
+  </div>
+ </div>
+ <div class="prob"><div class="goalmini">You can use integrals and limit comparison.</div>
+  <h4>Problem 6</h4>
+  <div class="parts">
+   <div class="part">(1) <m>Σ \frac{n}{n^2 + 1}</m> <button class="reveal" data-a="#∫ \frac{x}{x^2 + 1} dx = \frac{1}{2} ln(x^2 + 1)#, which grows forever: diverges.">Answer</button></div>
+   <div class="part">(2) <m>Σ \frac{1}{n^2 − n + 1}</m> <button class="reveal" data-a="Ratio to #\frac{1}{n^2}# heads to #1#: converges.">Answer</button></div>
+   <div class="part">(3) <m>Σ \frac{ln n}{n}</m> <button class="reveal" data-a="For #n >= 3#, #ln n > 1#, so it is above #\frac{1}{n}#: diverges.">Answer</button></div>
+   <div class="part">(4) <m>Σ n e^{−n}</m> <button class="reveal" data-a="#∫_1^∞ x e^{−x} dx = \frac{2}{e}# (by parts), finite: converges.">Answer</button></div>
+   <div class="part">(5) For <m>Σ \frac{1}{n^3}</m>, bound the tail after 10 terms. <button class="reveal" data-a="#R_{10} <= ∫_{10}^∞ x^{−3} dx = \frac{1}{200} = 0.005#.">Answer</button></div>
+  </div>
+ </div>
+</section>
+
+<!-- 22 together, mistake, further -->
+<section class="pg" data-t="03 Together and mistakes" data-ep="3">
+ <div class="together">
+  <div class="tag">Together</div>
+  <p>Judge <m>Σ \frac{1}{n^2 + 1}</m>. Tap a tile, then tap a box.</p>
+  <p style="margin-top:8px"><b>1</b> The bottom <m>n^2 + 1</m> is <span class="blank" data-k="bigger"></span> than <m>n^2</m>.</p>
+  <p><b>2</b> So each term is <span class="blank" data-k="smaller"></span> than <m>\frac{1}{n^2}</m>.</p>
+  <p><b>3</b> <m>Σ \frac{1}{n^2}</m> has <m>p =</m> <span class="blank" data-k="2"></span>, so ours <span class="blank" data-k="converges"></span>.</p>
+  <div class="picks"><button>smaller</button><button>2</button><button>diverges</button><button>bigger</button><button>converges</button><button>1</button></div>
+  <p class="done">Under a finite ceiling, so it converges.</p>
+ </div>
+ <div class="cm">
+  <span class="nar">On the test</span>
+  <div class="say j" data-mood="proud"><div><m>\frac{1}{n^2} < \frac{1}{n}</m>, and <m>Σ \frac{1}{n}</m> diverges. So <m>Σ \frac{1}{n^2}</m> diverges too!</div></div>
+  <div class="say d shout" data-mood="facepalm"><div><span class="sfx">Wrong way!</span> Being <i>under</i> a giant says nothing.</div></div>
+ </div>
+ <div class="warn"><h4>Common mistake: comparing in the wrong direction</h4>
+  <p class="no">Below a divergent series, so divergent.</p>
+  <p class="yes">Below a <b>convergent</b> one: converges. Above a <b>divergent</b> one: diverges.</p>
+  <p style="font-size:14.5px"><b>Rule:</b> small under finite, big over infinite. Otherwise: no conclusion.</p>
+ </div>
+ <div class="further"><div class="tag">Think further</div>
+  <p>How many terms of <m>Σ \frac{1}{n^2}</m> give an error of at most 0.01?</p>
+  <div class="part"><button class="reveal" data-a="#R_N <= \frac{1}{N} <= 0.01# is safe with #N = 100#. The lower bound #R_N >= \frac{1}{N + 1}# shows about 100 terms really are needed. The slow tail costs a lot.">Show idea</button></div>
+ </div>
+</section>
+
+<!-- 23 episode 4 -->
+<section class="pg" data-t="04 Ratio and alternating" data-day="u24" data-ep="4">
+ <div class="strip"><div class="n">04</div><div><small>Episode 4 <span class="stars" data-ep="4"></span></small><h1>Ratio and alternating tests</h1></div></div>
+ <a class="les" href="../lesson.html#u24"><b>Lesson</b>Day 24: two more tools ›</a>
+ <div class="goal"><b>Learning<br>goal</b><div>Use the ratio test, test a series whose signs swap, and know when a test says nothing.</div></div>
+ <p class="lead">Calculators work out <m>sin</m> and <m>cos</m> with series that have factorials and swapping signs. These two tests handle exactly such series.</p>
+ <div class="cm">
+  <span class="nar">A race at the park</span>
+  <svg class="fig" viewBox="0 0 360 170" id="u5ratio"></svg>
+  <div class="say j" data-mood="wow"><div>In <m>Σ \frac{2^n}{n!}</m> the top grows fast. Surely it explodes?</div></div>
+  <div class="say d" data-mood="point"><div>Watch how each term compares with the one <b>before</b> it.</div></div>
+ </div>
+ <div class="think">
+  <div class="tag">Think first</div>
+  <div class="q"><b>1</b><div>What is <m>4!</m>? And <m>\frac{5!}{4!}</m>? <button class="reveal" data-a="#4! = 1 · 2 · 3 · 4 = 24#. #\frac{5!}{4!} = \frac{120}{24} = 5#.">Answer</button></div></div>
+  <div class="q"><b>2</b><div>The terms of <m>\frac{2^n}{n!}</m> are 2, 2, 1.33, 0.67, … What multiplies each step? <button class="reveal" data-a="#\frac{2}{n + 1}#. It gets smaller than 1 from #n = 2# on.">Answer</button></div></div>
+ </div>
+</section>
+
+<!-- 24 ratio test -->
+<section class="pg" data-t="04 The ratio test" data-ep="4">
+ <div class="thm"><h4>Theorem: ratio test</h4><div>
+  Let <m>L = \lim_{n->∞} |\frac{a_{n+1}}{a_n}|</m>.<br>
+  <b><m>L < 1</m>:</b> converges (even the sum of the sizes).<br>
+  <b><m>L > 1</m></b> (or <m>∞</m>): diverges.<br>
+  <b><m>L = 1</m>:</b> the test says <b>nothing</b>.
+ </div></div>
+ <h2 class="sec">Proof sketch: it becomes geometric</h2>
+ <p style="font-size:15px">Pick a number <m>r</m> between <m>L</m> and 1 (for <m>L = 0.5</m> take <m>r = 0.6</m>). Far out, from some <m>N</m> on, <m>|a_{n+1}| &lt;= r |a_n|</m>. So <m>|a_{N+k}| &lt;= |a_N| r^k</m>, and the tail is under <m>|a_N|(1 + r + r^2 + …) = \frac{|a_N|}{1 − r}</m>, a finite geometric sum. Comparison does the rest.</p>
+ <p style="font-size:15px">If <m>L > 1</m> the sizes grow, so the terms do not go to 0. The term test says diverge.</p>
+ <svg class="fig" viewBox="0 0 360 150" id="u5shrink"></svg>
+ <div class="cap">Terms of <m>\frac{n}{2^n}</m> against a geometric ceiling with ratio 0.75 (from <m>n = 2</m>).</div>
+ <div class="board"><h4>Why L = 1 is silent</h4>
+  <span class="eq"><m>Σ \frac{1}{n}: \frac{n}{n + 1} → 1</m></span>
+  <span class="eq"><m>Σ \frac{1}{n^2}: \frac{n^2}{(n + 1)^2} → 1</m></span>
+  <small>The first diverges, the second converges. Same <m>L</m>!</small>
+ </div>
+ <div class="side tip"><b>Factorials</b><span><m>(n + 1)! = (n + 1) · n!</m>, so <m>\frac{(n + 1)!}{n!} = n + 1</m>. Also <m>0! = 1</m>.</span></div>
+</section>
+
+<!-- 25 alternating -->
+<section class="pg" data-t="04 The alternating test" data-ep="4">
+ <div class="thm"><h4>Theorem: alternating series test</h4><div>
+  A series <m>b_1 − b_2 + b_3 − b_4 + …</m> with every <m>b_n > 0</m> converges if the sizes <m>b_n</m> <b>never grow</b> and <b>go to 0</b>.<br>
+  Error bound: <m>|S − S_N| <= b_{N+1}</m>.
+ </div></div>
+ <svg class="fig" viewBox="0 0 360 180" id="u5zig"></svg>
+ <div class="cap">Totals of <m>1 − \frac{1}{2} + \frac{1}{3} − \frac{1}{4} + …</m>: up 1, back ½, up ⅓, back ¼.</div>
+ <p style="font-size:15px"><b>Why:</b> each step is smaller than the last, so you never jump back past where you were. The odd totals only fall, the even totals only rise, and the gap between them is <m>b_n → 0</m>. They meet.</p>
+ <div class="see"><b>See</b><div style="font-size:14.5px">
+  <table class="tbl tblx"><tr><th><i>N</i></th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th></tr>
+  <tr><td><i>S</i><sub>N</sub></td><td>1</td><td>0.5</td><td>0.83</td><td>0.58</td><td>0.78</td><td>0.62</td></tr></table>
+  The sum lies between 0.58 and 0.78. It is in fact <m>ln 2 ≈ 0.693</m> (you will learn why in Chapter 6).</div></div>
+ <div class="side"><b>Note</b><span>The sum lies between any two neighbour totals. That is why the error is at most the next size.</span></div>
+</section>
+
+<!-- 26 absolute -->
+<section class="pg" data-t="04 Absolute or conditional" data-ep="4">
+ <div class="box"><h4>Definition</h4><div style="font-size:15px">
+  <m>Σ a_n</m> converges <b>absolutely</b> if <m>Σ |a_n|</m> converges.<br>
+  It converges <b>conditionally</b> if it converges but <m>Σ |a_n|</m> does not.
+ </div></div>
+ <div class="thm"><h4>Theorem</h4><div>Absolute convergence implies convergence.</div></div>
+ <p style="font-size:15px"><b>Why:</b> <m>a_n + |a_n|</m> lies between 0 and <m>2|a_n|</m>. So by comparison its series converges. Now subtract <m>Σ |a_n|</m>.</p>
+ <div class="see"><b>See</b><div style="font-size:14.5px">
+  <div class="row"><m>Σ \frac{(−1)^{n+1}}{n^2}</m><small>sizes give <m>p = 2</m>: <b>absolute</b></small></div>
+  <div class="row"><m>Σ \frac{(−1)^{n+1}}{n}</m><small>sizes give harmonic: <b>conditional</b></small></div>
+ </div></div>
+ <h2 class="sec">Which test? A map</h2>
+ <svg class="fig" viewBox="0 0 360 338" id="u5flow"></svg>
+ <div class="cm"><div class="say j" data-mood="think"><div>So first I check the terms. Then I look for a shape.</div></div>
+ <div class="say d" data-mood="proud"><div>Exactly. Factorials and powers like <m>r^n</m> love the ratio test.</div></div></div>
+</section>
+
+<!-- 27 examples -->
+<section class="pg" data-t="04 Examples 14–17" data-ep="4">
+ <div class="ex"><h4><span>Example 14</span><m>Σ \frac{n}{3^n}</m> <em class="on">on-ramp</em></h4><div class="sol">
+  <b>Solution</b>
+  <span class="eq"><m>\frac{a_{n+1}}{a_n} = \frac{n + 1}{3n} → \frac{1}{3}</m></span>
+  <span class="why">One 3 stays on the bottom. <m>L < 1</m>.</span>
+  <div class="ans">converges</div>
+ </div></div>
+ <div class="ex"><h4><span>Example 15</span><m>Σ \frac{2^n}{n!}</m> <em>standard</em></h4><div class="sol">
+  <b>Solution</b>
+  <span class="eq"><m>\frac{a_{n+1}}{a_n} = \frac{2}{n + 1} → 0</m></span>
+  <span class="why"><m>2^{n+1}</m> gives one extra 2, <m>(n + 1)!</m> one extra <m>n + 1</m>.</span>
+  <div class="ans">converges</div>
+ </div></div>
+ <div class="ex"><h4><span>Example 16</span><m>Σ \frac{(n!)^2}{(2n)!}</m> <em class="tr">trap</em></h4><div class="sol">
+  <b>Solution</b><m>(2n + 2)! = (2n + 2)(2n + 1)(2n)!</m>, two new factors.
+  <span class="eq"><m>\frac{(n + 1)^2}{(2n + 2)(2n + 1)} → \frac{1}{4}</m></span>
+  <span class="why">Front numbers of <m>n^2</m>: 1 over 4.</span>
+  <div class="ans">converges</div>
+ </div></div>
+ <div class="ex"><h4><span>Example 17</span>How many terms of <m>Σ \frac{(−1)^{n+1}}{n}</m> give error below 0.01? <em>Detailed</em></h4><div class="sol">
+  <b>Solution</b>The sizes <m>b_n = \frac{1}{n}</m> fall to 0, so it converges and <m>\t{error} <= b_{N+1}</m>.
+  <span class="eq"><m>\frac{1}{N + 1} < 0.01</m></span>
+  <span class="why">So <m>N + 1 > 100</m>. Note: absolute it is not, so the ratio test (<m>L = 1</m>) could not help.</span>
+  <div class="ans"><m>N = 100</m></div>
+ </div></div>
+</section>
+
+<!-- 28 practice -->
+<section class="pg" data-t="04 Practice" data-ep="4">
+ <div class="prob"><div class="goalmini">You can use the ratio test.</div>
+  <h4>Problem 7 &nbsp;Converge or diverge? <span class="stars" data-ep="4"></span></h4>
+  <div class="parts">
+   <div class="part">(1) <m>Σ \frac{5^n}{n!}</m> <button class="reveal" data-a="Ratio #\frac{5}{n + 1} → 0#: converges.">Answer</button></div>
+   <div class="part">(2) <m>Σ \frac{n^2}{3^n}</m> <button class="reveal" data-a="Ratio #\frac{(n + 1)^2}{3n^2} → \frac{1}{3}#: converges.">Answer</button></div>
+   <div class="part">(3) <m>Σ \frac{n!}{2^n}</m> <button class="reveal" data-a="Ratio #\frac{n + 1}{2} → ∞#: diverges.">Answer</button></div>
+   <div class="part">(4) <m>Σ \frac{3^n}{n}</m> <button class="reveal" data-a="Ratio #\frac{3n}{n + 1} → 3 > 1#: diverges.">Answer</button></div>
+   <div class="part">(5) <m>Σ \frac{1}{n^2}</m> with the ratio test <button class="reveal" data-a="Ratio heads to #1#: no answer. Use #p = 2#: converges.">Answer</button></div>
+   <div class="part">(6) <m>Σ \frac{n!}{n^n}</m> <button class="reveal" data-a="Ratio #\frac{(n + 1)! n^n}{(n + 1)^{n+1} n!} = (\frac{n}{n + 1})^n = \frac{1}{(1 + 1/n)^n}#.&lt;br&gt;Like Example 4, #(1 + \frac{1}{n})^n → e#, so #L = \frac{1}{e} ≈ 0.37 &lt; 1#: converges.">Answer</button></div>
+  </div>
+ </div>
+ <div class="prob"><div class="goalmini">You can handle swapping signs.</div>
+  <h4>Problem 8</h4>
+  <div class="parts">
+   <div class="part">(1) <m>Σ \frac{(−1)^n}{n^3}</m>: absolute, conditional or diverges? <button class="reveal" data-a="Sizes #\frac{1}{n^3}#, #p = 3#: absolute.">Answer</button></div>
+   <div class="part">(2) <m>Σ \frac{(−1)^n}{\sqrt{n}}</m> <button class="reveal" data-a="Sizes fall to 0, so it converges. But #p = \frac{1}{2}#: conditional.">Answer</button></div>
+   <div class="part">(3) <m>Σ (−1)^n \frac{n}{n + 1}</m> <button class="reveal" data-a="The sizes head to 1, not 0: diverges.">Answer</button></div>
+   <div class="part">(4) Positive start, shrinking sizes, <m>S_3 = 0.9</m>, <m>b_4 = 0.1</m>. Where is <m>S</m>? <button class="reveal" data-a="Between #S_4 = 0.8# and #S_3 = 0.9#.">Answer</button></div>
+  </div>
+ </div>
+</section>
+
+<!-- 29 x, mistake, further -->
+<section class="pg" data-t="04 Mistakes and beyond" data-ep="4">
+ <div class="cm">
+  <span class="nar">Office hours</span>
+  <div class="say j" data-mood="happy"><div><m>L = 1</m> for <m>Σ \frac{1}{n}</m>, and 1 is nearly less than 1. So it converges!</div></div>
+  <div class="say d shout" data-mood="sad"><div><span class="sfx">Hiss!</span> <m>L = 1</m> is “don’t know”. And this one diverges.</div></div>
+ </div>
+ <div class="warn"><h4>Common mistake 1: reading L = 1 as an answer</h4>
+  <p class="no"><m>L = 1</m>, so converges (or diverges).</p>
+  <p class="yes">Use another test: p-series, comparison, integral or alternating.</p>
+  <p style="font-size:14.5px"><b>Rule:</b> <m>L = 1</m> means no answer.</p>
+ </div>
+ <div class="warn"><h4>Common mistake 2: signs alone</h4>
+  <p class="no"><m>1 − 1 + 1 − 1 + …</m> swaps signs, so it converges.</p>
+  <p class="yes">The sizes must go to <b>0</b>. Here they stay 1: diverges.</p>
+  <p style="font-size:14.5px"><b>Rule:</b> alternating needs falling sizes that reach 0.</p>
+ </div>
+ <div class="ex"><h4><span>Example 18</span>For which <m>x</m> does <m>Σ \frac{x^n}{n}</m> converge? <em>Detailed</em></h4><div class="sol">
+  <b>Solution</b>Ratio <m>|x| · \frac{n}{n + 1} → |x|</m>. So it converges for <m>|x| < 1</m>, diverges for <m>|x| > 1</m>.
+  <span class="why">At <m>L = 1</m>, check the ends by hand. <m>x = 1</m>: harmonic, diverges. <m>x = −1</m>: alternating harmonic, converges.</span>
+  <div class="ans"><m>−1 <= x < 1</m></div>
+ </div></div>
+ <div class="further"><div class="tag">Think further</div>
+  <p>Where does <m>Σ \frac{x^n}{n!}</m> converge?</p>
+  <div class="part"><button class="reveal" data-a="Ratio #\frac{|x|}{n + 1} → 0# for every #x#: it converges everywhere. You will learn in Chapter 6 that it equals #e^x#: at #x = 1#, #1 + 1 + 0.5 + 0.167 + 0.042# is already #2.71#.">Show idea</button></div>
+ </div>
+</section>
+
+<!-- 30 explore -->
+<section class="pg explore" data-t="Explore: medicine">
+ <div class="strip"><div class="n">✦</div><div><small>Explore and connect</small><h1>Medicine in the body</h1></div></div>
+ <p style="font-size:15px">A patient takes 100 mg every day. By the next day, half of the medicine in the body is gone. Does the amount grow forever?</p>
+ <svg class="fig" viewBox="0 0 360 200" id="u5dose"></svg>
+ <div class="cap">Just after each dose: 100, 150, 175, … The line at 200 mg is the limit.</div>
+ <div class="cm">
+  <div class="say j" data-mood="confused"><div>Every day I add 100. That must reach a million!</div></div>
+  <div class="say d" data-mood="point"><div>Old doses fade. Just after dose <m>n</m> the body holds a geometric sum.</div></div>
+ </div>
+ <span class="eq"><m>100 + 50 + 25 + … + 100(\frac{1}{2})^{n−1}</m></span>
+ <span class="eq"><m>= 200(1 − (\frac{1}{2})^n) → 200</m></span>
+ <div class="box"><h4>General rule</h4><div style="font-size:15px">Dose <m>D</m>, and the fraction <m>q</m> still left a day later (<m>0 <= q < 1</m>): the peak heads to <m>\frac{D}{1 − q}</m>.</div></div>
+ <div class="prob"><h4>Your turn</h4>
+  <div class="parts">
+   <div class="part">(1) Only a quarter leaves each day, dose 100 mg. Peak level? <button class="reveal" data-a="#q = \frac{3}{4}#: #\frac{100}{1/4} = 400# mg.">Answer</button></div>
+   <div class="part">(2) Each person spends 80% of money they get. A student spends 100 dollars. Total spending in the town? <button class="reveal" data-a="#100 + 80 + 64 + … = \frac{100}{1 − 0.8} = 500# dollars. Economists call this the multiplier.">Answer</button></div>
+  </div>
+ </div>
+ <div class="side tip"><b>Also</b><span>The same sum gives the value of a payment that lasts forever, and the time of every bounce of a ball.</span></div>
+</section>
+
+<!-- 31 tech tool -->
+<section class="pg tool" data-t="Tech tool: watch totals">
+ <div class="strip"><div class="n">⚙</div><div><small>Tech tool</small><h1>Watch the totals</h1></div></div>
+ <p style="font-size:15px">Pick a series. Drag the number of terms. The dots are the partial sums <m>S_N</m>; the dashed line is the limit, when there is one.</p>
+ <svg class="fig" viewBox="0 0 360 220" id="u5tool"></svg>
+ <label>series: <span id="u5sv"></span></label><input type="range" id="u5s" min="1" max="4" step="1" value="1">
+ <label>number of terms <m>N</m> = <span id="u5nv"></span></label><input type="range" id="u5n" min="1" max="40" step="1" value="6">
+ <div class="read">
+  <div>last term<b id="u5t"></b></div>
+  <div>total <m>S_N</m><b id="u5tot"></b></div>
+  <div>limit<b id="u5lim"></b></div>
+  <div>distance to limit<b id="u5gap"></b></div>
+ </div>
+ <div class="cm"><div class="say j" data-mood="wow"><div>Series 2 keeps climbing. Series 3 slows and settles. Their terms both go to 0!</div></div>
+ <div class="say d" data-mood="proud"><div>That is the lesson of the week: <b>how fast</b> the terms shrink decides.</div></div></div>
+</section>
+
+<!-- 32 review summary -->
+<section class="pg review" data-t="Review: summary" data-day="u25">
+ <div class="strip"><div class="n">✔</div><div><small>University chapter 5</small><h1>Review</h1></div></div>
+ <a class="les" href="../lesson.html#u25"><b>Lesson</b>Day 25: weekly test ›</a>
+ <svg class="fig" viewBox="0 0 360 110" id="u5map"></svg>
+ <div class="board"><h4>Delta’s summary</h4>
+  <small>❶ Sequence: <m>\lim a_n = L</m> means all late terms are as close to <m>L</m> as you like.</small><br>
+  <small>❷ Divide by the biggest power. Order: <m>ln n ≪ n^p ≪ r^n ≪ n!</m></small><br>
+  <small>❸ Geometric, <m>|r| < 1</m>:</small>
+  <span class="eq"><m>a + ar + ar^2 + … = \frac{a}{1 − r}</m></span>
+  <small>❹ <m>a_n</m> does not go to 0: the series diverges.</small>
+ </div>
+ <div class="sum"><h4>Tests for convergence</h4>
+  <table class="tbl"><tr><th>series</th><th>rule</th></tr>
+  <tr><td>p-series <m>\frac{1}{n^p}</m></td><td><span class="hl">converges only if <m>p > 1</m></span></td></tr>
+  <tr><td>comparison</td><td><span class="hl">under finite: converges. Over infinite: diverges</span></td></tr>
+  <tr><td>integral</td><td>same answer as <m>∫_1^∞ f</m> (positive, falling)</td></tr>
+  <tr><td>ratio</td><td><span class="hl"><m>L < 1</m> yes, <m>L > 1</m> no, <m>L = 1</m> unknown</span></td></tr>
+  <tr><td>alternating</td><td><span class="hl">sizes fall to 0: converges</span></td></tr></table>
+ </div>
+ <p style="font-size:14.5px">Now 25 questions: 10 Basic, 10 Standard and a 5-question boss.</p>
+</section>
+
+<!-- 33 basic -->
+<section class="pg review" data-t="Review: Basic 01–10">
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>01 &nbsp;<m>a_n = \frac{2n + 1}{n}</m>: first three terms and limit.</h4>
+  <div class="part"><button class="reveal" data-a="Step 1: put #n = 1, 2, 3#: #\frac{3}{1} = 3#, #\frac{5}{2} = 2.5#, #\frac{7}{3} ≈ 2.33#.&lt;br&gt;Step 2: split the fraction: #\frac{2n + 1}{n} = 2 + \frac{1}{n}#.&lt;br&gt;Step 3: #\frac{1}{n} → 0#, so #a_n → 2#. Check #n = 100#: 2.01.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>02 &nbsp;<m>\lim_{n->∞} \frac{5n − 2}{n + 4}</m></h4>
+  <div class="mc">
+   <button data-w="Flipped to constants: #−2 ÷ 4 = −0.5#. But at #n = 100# the value is #498 ÷ 104 = 4.8#. Rule: far out, only the n terms matter.">−0.5</button>
+   <button data-r="Divide by n: #\frac{5 − 2/n}{1 + 4/n} → 5#.">5</button>
+   <button data-w="Said ∞ over ∞ is 1. At #n = 100#: #498 ÷ 104 = 4.8#, not 1. Rule: divide by n before you decide.">1</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>03 &nbsp;<m>\lim_{n->∞} (0.7^n + 4)</m></h4>
+  <div class="part"><button class="reveal" data-a="Step 1: #r = 0.7# and #|r| &lt; 1#, so #0.7^n → 0# (check: #0.7^{10} ≈ 0.028#).&lt;br&gt;Step 2: the constant 4 stays 4.&lt;br&gt;Step 3: limit law for sums: #0 + 4 = 4#.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>04 &nbsp;<m>1 + \frac{1}{3} + \frac{1}{9} + … = ?</m></h4>
+  <div class="mc">
+   <button data-w="Used only two terms: #1 + \frac{1}{3} = \frac{4}{3}#. The third term adds #\frac{1}{9}#, so the total is bigger. Rule: sum is first term ÷ (1 − r).">4/3</button>
+   <button data-w="Divided by r: #1 ÷ \frac{1}{3} = 3#. But the totals are #1, 1.33, 1.44#, far below 3. Rule: divide by #1 − r#.">3</button>
+   <button data-r="#\frac{1}{1 − 1/3} = \frac{3}{2}#.">3/2</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>05 &nbsp;For <m>2 + 4 + 6 + 8 + …</m>: find <m>S_3</m>. Is there a sum?</h4>
+  <div class="part"><button class="reveal" data-a="Step 1: #S_3# adds the first three terms: #2 + 4 + 6 = 12#.&lt;br&gt;Step 2: the terms are #a_n = 2n#, which grow, so #a_n# does not go to 0.&lt;br&gt;Step 3: term test: the series diverges. No sum. (Totals 2, 6, 12, 20, … pass every number.)">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>06 &nbsp;Which one converges?</h4>
+  <div class="mc">
+   <button data-w="#p = 1#, the harmonic series. Blocks #\frac{1}{3} + \frac{1}{4} > \frac{1}{2}# never stop. Rule: a p-series needs p above 1.">Σ 1/n</button>
+   <button data-r="#p = 1.5 > 1#, so it converges.">Σ 1/(n√n)</button>
+   <button data-w="#p = 0.5#: at #n = 4# the term is 0.5, bigger than 1/4. So it diverges faster than harmonic. Rule: converges only if p > 1.">Σ 1/√n</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>07 &nbsp;Write <m>0.777…</m> as a fraction.</h4>
+  <div class="part"><button class="reveal" data-a="Step 1: #0.777… = 0.7 + 0.07 + 0.007 + …#&lt;br&gt;Step 2: geometric with #a = 0.7#, #r = 0.1#, and #|r| &lt; 1#.&lt;br&gt;Step 3: #\frac{0.7}{1 − 0.1} = \frac{0.7}{0.9} = \frac{7}{9}#. Check: #7 ÷ 9 = 0.777…#">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>08 &nbsp;For <m>Σ \frac{2^n}{n!}</m>, the ratio limit <m>L</m> is</h4>
+  <div class="mc">
+   <button data-w="Took the base of #2^n# only. The bottom also grows: ratio #\frac{2}{n + 1}#, which is 0.2 at n = 9. Rule: use all factors of the next term over this one.">2</button>
+   <button data-r="Ratio #\frac{2}{n + 1} → 0 < 1#: converges.">0</button>
+   <button data-w="Confused with no answer. The ratio is #\frac{2}{n + 1}#: at n = 99 it is 0.02, not 1. Rule: take the limit of the whole ratio.">1</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>09 &nbsp;Does <m>Σ \frac{n}{n + 1}</m> converge?</h4>
+  <div class="part"><button class="reveal" data-a="Step 1: divide by #n#: #\frac{n}{n + 1} = \frac{1}{1 + 1/n} → 1#.&lt;br&gt;Step 2: the terms head to 1, not 0 (at #n = 99# the term is 0.99).&lt;br&gt;Step 3: term test: it diverges. Each new term adds almost 1.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>10 &nbsp;Which series converges?</h4>
+  <div class="mc">
+   <button data-w="Sizes stay 1: totals #1, 0, 1, 0# never settle. Swapping signs is not enough. Rule: the sizes must go to 0.">Σ (−1)ⁿ</button>
+   <button data-w="Sizes #\frac{n}{n + 1}# head to 1, not 0: at n = 9 the term is −0.9. Rule: terms must go to 0 for any series.">Σ (−1)ⁿ n/(n+1)</button>
+   <button data-r="Sizes #\frac{1}{n}# fall to 0, so the alternating test says it converges.">Σ (−1)ⁿ/n</button>
+  </div></div>
+</section>
+
+<!-- 34 standard a -->
+<section class="pg review" data-t="Review: Standard 11–15">
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>11 &nbsp;<m>\lim_{n->∞} \frac{ln n}{\sqrt{n}}</m></h4>
+  <div class="part"><button class="reveal" data-a="Step 1: use the real variable: #f(x) = \frac{ln x}{\sqrt{x}}#, type #\frac{∞}{∞}#.&lt;br&gt;Step 2: L’Hôpital: #\frac{1/x}{1/(2\sqrt{x})} = \frac{2\sqrt{x}}{x} = \frac{2}{\sqrt{x}}#.&lt;br&gt;Step 3: #\frac{2}{\sqrt{x}} → 0#, and the function rule gives the same for #n#. Limit #0#.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>12 &nbsp;<m>\lim_{n->∞} (1 + \frac{3}{n})^n</m></h4>
+  <div class="mc">
+   <button data-w="Said the base goes to 1, so 1. The power grows too: at n = 3 it is #2^3 = 8#. Rule: for n in a power, take ln first.">1</button>
+   <button data-r="#n ln(1 + 3/n) → 3#, so the limit is #e^3 ≈ 20.1#.">e³</button>
+   <button data-w="Put 3 outside the power: #3e ≈ 8.15#. At #n = 1000# the value is about 20. Rule: #(1 + k/n)^n → e^k#.">3e</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>13 &nbsp;Sum from <m>n = 2</m> of <m>3^{−n}</m>.</h4>
+  <div class="part"><button class="reveal" data-a="Step 1: #3^{−n} = (\frac{1}{3})^n#, so #r = \frac{1}{3}#, and #|r| &lt; 1#.&lt;br&gt;Step 2: the first term is at #n = 2#: #\frac{1}{9}#.&lt;br&gt;Step 3: first term ÷ #(1 − r)#: #\frac{1/9}{2/3} = \frac{3}{18} = \frac{1}{6}#.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>14 &nbsp;Sum from <m>n = 1</m> of <m>\frac{4}{n(n + 1)}</m>.</h4>
+  <div class="mc">
+   <button data-w="Added only the first term #\frac{4}{2} = 2#. The next is #\frac{4}{6}#, so the total passes 2. Rule: telescope with #\frac{4}{n} − \frac{4}{n + 1}#.">2</button>
+   <button data-r="It is #Σ (\frac{4}{n} − \frac{4}{n + 1})#, so #S_N = 4 − \frac{4}{N + 1} → 4#.">4</button>
+   <button data-w="Forgot the 4: the sum of #\frac{1}{n(n + 1)}# is 1. Times 4 gives 4. Check #S_2 = 2 + \frac{2}{3}#, already above 1. Rule: a constant factor stays.">1</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>15 &nbsp;Does <m>Σ \frac{1}{n^3 + n}</m> converge?</h4>
+  <div class="part"><button class="reveal" data-a="Step 1: terms are positive, and #n^3 + n > n^3#.&lt;br&gt;Step 2: a bigger bottom gives a smaller term: #\frac{1}{n^3 + n} &lt; \frac{1}{n^3}#.&lt;br&gt;Step 3: #Σ \frac{1}{n^3}# is a p-series with #p = 3 > 1#: converges.&lt;br&gt;Step 4: comparison: ours is under a finite total, so it converges.">Show solution</button></div></div>
+</section>
+
+<!-- 35 standard b -->
+<section class="pg review" data-t="Review: Standard 16–20">
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>16 &nbsp;<m>Σ \frac{5n^2}{n^4 + 7}</m></h4>
+  <div class="mc">
+   <button data-w="Took #\frac{n^2}{n^4}# as #\frac{1}{n}#. It is #\frac{1}{n^2}#: at n = 10 the term is about 0.05, near 5/100. Rule: subtract the powers.">diverges like 1/n</button>
+   <button data-w="Said the 5 makes terms large. The term still shrinks like #\frac{5}{n^2}#: 0.05 at n = 10. Rule: a constant factor never changes convergence.">diverges since 5 > 1</button>
+   <button data-r="Ratio to #\frac{1}{n^2}# heads to 5, so it behaves like #p = 2#.">converges</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>17 &nbsp;<m>Σ \frac{(−1)^{n+1}}{n^2}</m>: absolute? Error after 9 terms?</h4>
+  <div class="part"><button class="reveal" data-a="Step 1: sizes #|a_n| = \frac{1}{n^2}#, a p-series with #p = 2 > 1#, so it converges absolutely.&lt;br&gt;Step 2: it also alternates with sizes falling to 0, so the alternating bound holds: #|S − S_N| &lt;= b_{N+1}#.&lt;br&gt;Step 3: after 9 terms: error #&lt;= b_{10} = \frac{1}{100} = 0.01#.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>18 &nbsp;<m>Σ \frac{(x − 2)^n}{3^n}</m> converges exactly for</h4>
+  <div class="mc">
+   <button data-w="Used r = x. Here #r = \frac{x − 2}{3}#: at x = 4, r = 0.67 and it works, yet 4 is outside. Rule: solve |r| < 1.">−1 &lt; x &lt; 1</button>
+   <button data-r="#|x − 2| < 3#, so #−1 < x < 5#. At the ends #r = ±1#.">−1 &lt; x &lt; 5</button>
+   <button data-w="Included the ends. At #x = 5# every term is 1, and the sum grows forever. Rule: a geometric series needs |r| strictly below 1.">−1 ≤ x ≤ 5</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>19 &nbsp;Test <m>Σ \frac{n}{2^n}</m>.</h4>
+  <div class="part"><button class="reveal" data-a="Step 1: #a_n = \frac{n}{2^n}#, #a_{n+1} = \frac{n + 1}{2^{n+1}}#.&lt;br&gt;Step 2: ratio #\frac{n + 1}{2^{n+1}} · \frac{2^n}{n} = \frac{n + 1}{2n}#.&lt;br&gt;Step 3: divide by #n#: #\frac{1 + 1/n}{2} → \frac{1}{2}#.&lt;br&gt;Step 4: #L = \frac{1}{2} &lt; 1#: converges.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>20 &nbsp;Which is <b>conditionally</b> convergent?</h4>
+  <div class="mc">
+   <button data-w="Sizes #\frac{1}{n^2}# add to a finite total, so it is absolute. At n = 3 the size is 0.11. Rule: conditional means the sizes diverge.">Σ (−1)ⁿ/n²</button>
+   <button data-r="Alternating test: converges. Sizes #\frac{1}{n}#: harmonic, diverges.">Σ (−1)ⁿ/n</button>
+   <button data-w="Sizes stay 1, so it does not converge at all: totals −1, 0, −1, 0. Rule: conditional series must first converge.">Σ (−1)ⁿ</button>
+  </div></div>
+</section>
+
+<!-- 36 boss -->
+<section class="pg review boss" data-t="Boss battle and chapter clear">
+ <div class="strip"><div class="n">☠</div><div><small>Challenge 21–25</small><h1>Boss battle!</h1></div></div>
+ <div class="cm">
+  <svg class="fig" viewBox="0 0 360 150" id="u5boss"></svg>
+  <div class="hp">BOSS HP <i></i></div>
+  <div class="say d" data-mood="point"><div>The Infinitron! It has endless tails. Each solved problem cuts off one fifth of its HP.</div></div>
+ </div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>21 &nbsp;A ball drops 3 m and bounces to <m>\frac{2}{3}</m> of the height each time. Total distance?</h4>
+  <div class="part"><button class="reveal" data-a="Step 1: the first fall is 3 m.&lt;br&gt;Step 2: bounce heights are #3 · \frac{2}{3} = 2#, then #\frac{4}{3}#, #\frac{8}{9}#, …: geometric with #a = 2#, #r = \frac{2}{3}#.&lt;br&gt;Step 3: their sum is #\frac{2}{1 − 2/3} = 6#.&lt;br&gt;Step 4: each bounce goes up and down, so twice: #12#.&lt;br&gt;Total: #3 + 12 = 15# m.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>22 &nbsp;A geometric series starting at <m>n = 0</m> has first term 6 and sum 8. Find <m>r</m>.</h4>
+  <div class="mc">
+   <button data-w="Solved #6r = 8 − 6#, so #r = \frac{1}{3}#. Check: #6 ÷ \frac{2}{3} = 9#, not 8. Rule: solve #\frac{a}{1 − r} = S#.">1/3</button>
+   <button data-r="#\frac{6}{1 − r} = 8#, so #1 − r = \frac{3}{4}# and #r = \frac{1}{4}#.">1/4</button>
+   <button data-w="Took #1 − r = \frac{3}{4}# as r. Check: #6 ÷ \frac{1}{4} = 24#, not 8. Rule: subtract from 1 at the end.">3/4</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>23 &nbsp;<m>a_1 = 1</m>, <m>a_{n+1} = \sqrt{6 + a_n}</m>. Prove it converges and find the limit.</h4>
+  <div class="part"><button class="reveal" data-a="Step 1 (ceiling): #a_1 = 1 &lt; 3#. If #a_n &lt; 3#, then #a_{n+1} = \sqrt{6 + a_n} &lt; \sqrt{9} = 3#. So every term is below 3.&lt;br&gt;Step 2 (rising): #a_{n+1}^2 − a_n^2 = 6 + a_n − a_n^2 = (3 − a_n)(a_n + 2) > 0#, since #a_n &lt; 3# and #a_n > 0#.&lt;br&gt;Step 3: rising with a ceiling, so it converges to some #L#.&lt;br&gt;Step 4: let #n → ∞# in #a_{n+1} = \sqrt{6 + a_n}#: #L = \sqrt{6 + L}#, so #L^2 − L − 6 = 0#, #(L − 3)(L + 2) = 0#.&lt;br&gt;Step 5: all terms are positive, so #L = 3#. Terms: 1, 2.65, 2.94, 2.99, …">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>24 &nbsp;Sum from <m>n = 2</m> of <m>\frac{1}{n (ln n)^2}</m></h4>
+  <div class="mc">
+   <button data-w="Copied #\frac{1}{n ln n}#. With the square, #u = ln x# gives #∫ \frac{du}{u^2}#, which is finite. Rule: integrate the whole term.">diverges like 1/(n ln n)</button>
+   <button data-w="Said it is below #\frac{1}{n^2}#. It is not: at n = 100, #\frac{1}{2121}# is bigger than #\frac{1}{10000}#. Rule: check a comparison with numbers.">converges, below 1/n²</button>
+   <button data-r="With #u = ln x# the integral is #∫ \frac{du}{u^2}#, from #ln 2#: area #\frac{1}{ln 2} ≈ 1.44#, finite.">converges, finite area</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>25 &nbsp;Find all <m>x</m> where <m>Σ \frac{x^n}{n^2}</m> converges.</h4>
+  <div class="mc">
+   <button data-w="Dropped the ends. At #x = 1# the terms are #\frac{1}{n^2}#, and #p = 2# converges. Rule: at L = 1 test each end by hand.">−1 &lt; x &lt; 1</button>
+   <button data-r="Ratio heads to #|x|#. At #x = ±1# the sizes are #\frac{1}{n^2}#: both converge.">−1 ≤ x ≤ 1</button>
+   <button data-w="That answer belongs to #\frac{x^n}{n}#. With #n^2#, #x = 1# also works: #1 + \frac{1}{4} + \frac{1}{9}# stays under 2. Rule: recheck the ends for each series.">−1 ≤ x &lt; 1</button>
+  </div></div>
+ <div class="cm clear">
+  <span class="sfx">Chapter clear!</span>
+  <svg class="fig" viewBox="0 0 360 122" id="u5clear"></svg>
+  <p style="font-weight:700">Stars this chapter: <span class="startotal">0</span></p>
+  <div class="say j" data-mood="proud"><div>Forever is fine. I only need to know how fast the terms shrink!</div></div>
+  <div class="say d" data-mood="laugh"><div>Next, chapter 6: Taylor series. We build <m>e^x</m> and <m>sin x</m> out of powers of <m>x</m>.</div></div>
+ </div>
+</section>
+
+</div>
+<nav id="bar"><button id="prev">‹</button><button id="cbtn">Contents</button><span id="pno"></span><button class="nx" id="next">Next ›</button></nav>
+<div id="toc"><div><h3>Contents</h3><div id="tocl"></div></div></div>
+<script src="book.js"></script>
+<script src="toon.js"></script>
+<script>
+/* stacked sigma */
+document.querySelectorAll('.sg').forEach(e=>e.innerHTML=`<small>${e.dataset.b||'∞'}</small><b>Σ</b><small>${e.dataset.a}</small>`);
+/* pictures */
+const u5_T=(x,y,t,c=INK,s=12,a='middle')=>label(x,y,t,{c,s,a});
+const u5_box=(x,y,w,h,f,r=6,sw=2)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${f}" stroke="#1d2433" stroke-width="${sw}"/>`;
+const u5_hline=(p,y,c='#0e7c75')=>`<path d="M20 ${p.Y(y)}H340" stroke="${c}" stroke-width="2" stroke-dasharray="6 4"/>`;
+/* dots on a plot with no curve: fn is drawn far off screen */
+const u5_pl=(id,x0,x1,y0,y1)=>plot(id,()=>1e6,x0,x1,y0,y1);
+const u5_dots=(p,f,N,c)=>Array.from({length:N},(_,i)=>plotDot(p,i+1,f(i+1),c)).join('');
+const u5_curve=(p,f,a,b,c='#2f7de1')=>{let d='';for(let k=0;k<=120;k++){const x=a+(b-a)*k/120;d+=(k?'L':'M')+p.X(x).toFixed(1)+' '+p.Y(f(x)).toFixed(1)}return stroke(d,c,3)};
+
+S('u5coverArt',`${u5_box(14,20,150,150,'#fff',8,2.5)}${u5_box(14,20,75,150,'#ffc93c',0)}${u5_box(89,20,75,75,'#ef5f6b',0)}${u5_box(89,95,37.5,75,'#7a5cd6',0)}${u5_box(126.500,95,37.5,37.5,'#2f7de1',0)}${u5_box(126.500,132.5,18.75,37.5,'#fff',0,1.5)}
+ ${u5_T(51,100,'1/2',INK,18)}${u5_T(126,62,'1/4',INK,16)}${u5_T(108,137,'1/8','#fff',13)}
+ ${toonAt('d','point',250,80,1.35)}${toonAt('j','wow',176,104,1)}<text x="182" y="50" font-family="Bangers,Impact,sans-serif" font-size="30" fill="#1d2433">= 1 ?!</text><text x="182" y="76" font-family="Bangers,Impact,sans-serif" font-size="18" fill="#fff">forever and ever…</text>`);
+{const p=u5_pl('u5first',-.3,11,-.4,3.5);S('u5first',p.svg+u5_hline(p,2)+u5_dots(p,n=>2+1/n,10)+plotTicks(p,170,[[1,'1'],[5,'5'],[10,'10']],[[1,'1'],[2,'2'],[3,'3']])+u5_T(p.X(10),p.Y(2)+20,'y = 2','#0e7c75')+u5_T(p.X(1)+14,p.Y(3)+4,'a₁ = 3',INK,12,'start'))}
+{const f=n=>2+(n%2?-1:1)*2/n,p=u5_pl('u5band',-.3,11,-.4,3.6);
+ S('u5band',p.svg+`<rect x="20" y="${p.Y(2.5)}" width="320" height="${p.Y(1.5)-p.Y(2.5)}" fill="#ffe48a" opacity=".6"/>`+u5_hline(p,2)+`<path d="M${p.X(4)} 8V180" stroke="#7a5cd6" stroke-width="2" stroke-dasharray="3 3"/>`+u5_dots(p,f,10)+plotTicks(p,190,[[1,'1'],[4,'4'],[10,'10']],[[0,'0'],[1.5,'1.5'],[2.5,'2.5']])+u5_T(p.X(4)+6,22,'N = 4','#7a5cd6',13,'start')+u5_T(p.X(8),p.Y(2.5)-6,'band 2 ± 0.5','#a06a00',12))}
+{const p=u5_pl('u5squeeze',-.3,21,-.6,.9);
+ S('u5squeeze',p.svg+u5_curve(p,x=>1/x,1.2,20.5,'#9aa3b2')+u5_curve(p,x=>-1/x,1.8,20.5,'#9aa3b2')+u5_dots(p,n=>Math.sin(n)/n,20)+plotTicks(p,140,[],[[.5,'.5']])+[5,10,20].map(n=>u5_T(p.X(n),134,'n = '+n,'#5b6576',11)).join('')+u5_T(p.X(4),p.Y(.55),'1/n',INK,12)+u5_T(p.X(4),p.Y(-.5),'−1/n',INK,12))}
+S('u5jump',`${bg(90,'#f4f6f9')}<path d="M24 52H336" stroke="#1d2433" stroke-width="2"/>${[[-1,60],[0,180],[1,300]].map(([v,x])=>`<path d="M${x} 46v12" stroke="#1d2433" stroke-width="2"/>${u5_T(x,76,String(v).replace('-','−'))}`).join('')}
+ <circle cx="60" cy="52" r="9" fill="#ef5f6b" stroke="#1d2433" stroke-width="2"/><circle cx="300" cy="52" r="9" fill="#2f7de1" stroke="#1d2433" stroke-width="2"/>
+ <path d="M70 40Q180 2 290 40" fill="none" stroke="#1d2433" stroke-width="1.8" stroke-dasharray="4 3"/><path d="M282 30l10 11-14 3" fill="none" stroke="#1d2433" stroke-width="1.8"/>${u5_T(180,16,'jump… jump… jump…',"#5b6576")}`);
+S('u5race',`${bg(170,'#fff6d9')}${[['ln n','#9aa3b2',40,'walks'],['n²','#2f7de1',120,'jogs'],['2ⁿ','#7a5cd6',220,'drives'],['n!','#ef5f6b',300,'rockets']].map(([t,c,x,v],i)=>{const y=34+i*34;return `<path d="M20 ${y+12}H340" stroke="#d8dee8" stroke-width="2" stroke-dasharray="6 5"/><g>${u5_box(x-26,y-12,52,24,c,12,2)}${u5_T(x,y+5,t,'#fff',14)}</g>${u5_T(x<250?x+34:x-34,y+5,v,'#5b6576',11,x<250?'start':'end')}`}).join('')}<path d="M340 14v144" stroke="#1d2433" stroke-width="3" stroke-dasharray="5 4"/>`);
+{const a=[1];for(let i=0;i<7;i++)a.push(Math.sqrt(2+a[i]));const p=u5_pl('u5mono',-.3,8.6,-.2,2.5);
+ S('u5mono',p.svg+u5_hline(p,2,'#ef5f6b')+a.map((v,i)=>plotDot(p,i+1,v,'#16a39a')).join('')+plotTicks(p,150,[[1,'1'],[4,'4'],[8,'8']],[[1,'1'],[2,'2']])+u5_T(p.X(4),p.Y(2.3),'ceiling 2','#c9414c')+u5_T(p.X(1)+10,p.Y(1)+16,'a₁ = 1',INK,12,'start'))}
+S('u5cake',`${bg(140,'#fdecee')}<g transform="translate(90 70)"><circle r="56" fill="#ffd9b8" stroke="#1d2433" stroke-width="2.5"/><path d="M0 0V-56A56 56 0 0 0 0 56Z" fill="#ffc93c" stroke="#1d2433" stroke-width="2"/><path d="M0 0H56A56 56 0 0 0 0-56Z" fill="#ef5f6b" stroke="#1d2433" stroke-width="2"/><path d="M0 0L39.600 39.600A56 56 0 0 0 56 0Z" fill="#7a5cd6" stroke="#1d2433" stroke-width="2"/>
+ ${u5_T(-28,5,'1/2',INK,15)}${u5_T(24,-20,'1/4','#fff',14)}${u5_T(34,20,'1/8','#fff',11)}${u5_T(17,44,'…',INK,14)}</g>${toonAt('j','laugh',250,44,1.1)}<text x="166" y="40" font-family="Bangers,Impact,sans-serif" font-size="26" fill="#ef5f6b">NOM!</text><text x="180" y="66" font-family="Bangers,Impact,sans-serif" font-size="18" fill="#1d2433">nom… nom…</text>`);
+{const p=u5_pl('u5stairs',-.3,8.6,-.15,1.3),f=n=>1-1/2**n;
+ S('u5stairs',p.svg+u5_hline(p,1)+[1,2,3,4,5,6,7,8].map(n=>`<rect x="${p.X(n)-12}" y="${p.Y(f(n))}" width="24" height="${p.Y(0)-p.Y(f(n))}" fill="#ffc93c" stroke="#1d2433" stroke-width="1.5"/><path d="M${p.X(n)} ${p.Y(1)}V${p.Y(f(n))}" stroke="#ef5f6b" stroke-width="2" stroke-dasharray="3 3"/>`).join('')+plotTicks(p,180,[1,2,3,4,5,6,7,8].map(n=>[n,n]),[[.5,'.5'],[1,'1']])+u5_T(p.X(1),p.Y(f(1))+18,'0.5')+u5_T(p.X(2),p.Y(f(2))+18,'0.75',INK,10)+u5_T(p.X(7),p.Y(1.14),'limit 1','#0e7c75'))}
+S('u5shift',`${bg(120,'#f0ebff')}${[['S',20,['a','ar','ar²','ar³'],0],['rS',70,['ar','ar²','ar³','ar⁴'],1]].map(([n,y,t,s])=>u5_T(22,y+20,n,'#7a5cd6',15)+t.map((v,i)=>u5_box(46+(i+s)*60,y,52,30,i+s===0?'#ffc93c':i+s===4?'#ef5f6b':'#fff')+u5_T(72+(i+s)*60,y+20,v,INK,13)).join('')).join('')}
+ ${[1,2,3].map(i=>`<path d="M${72+i*60} 52v16" stroke="#16a39a" stroke-width="3"/>`).join('')}${u5_T(180,113,'matching boxes cancel: only a and ar⁴ are left','#5b6576',11.5)}`);
+{const c=['#ffc93c','#ef5f6b','#7a5cd6','#2f7de1','#16a39a','#ffc93c'];let x=90,y=10,w=180,h=180,o='';for(let i=0;i<6;i++){const hor=i%2===0,nw=hor?w/2:w,nh=hor?h:h/2;o+=u5_box(x,y,nw,nh,c[i],0,1.5);if(i<4)o+=u5_T(x+nw/2,y+nh/2+5,'1/'+2**(i+1),i===1||i===2||i===3?'#fff':INK,15-i*1.5);if(hor){x+=nw;w-=nw}else{y+=nh;h-=nh}}
+ S('u5square',bg(200)+o+`<rect x="90" y="10" width="180" height="180" fill="none" stroke="#1d2433" stroke-width="3"/>`+u5_T(44,104,'area 1')+u5_T(318,104,'no spill!','#0e7c75'))}
+{let o=`${bg(150,'#e8f1fd')}<path d="M16 130H344" stroke="#1d2433" stroke-width="3"/>`,x=50,h=100;o+=stroke(`M20 ${130-h}Q48 ${130-h} ${x} 130`,'#ef5f6b',2.5,'stroke-dasharray="5 3"');
+ [100,50,25,12.5,6.25].slice(1).forEach((b,i)=>{const w=[96,68,48,34][i];o+=stroke(`M${x} 130Q${x+w/2} ${130-2*b} ${x+w} 130`,'#2f7de1',2.5);o+=u5_T(x+w/2,122-b,['1 m','½','¼','⅛'][i],INK,i>1?10:12);x+=w});
+ S('u5ball',o+`<circle cx="20" cy="30" r="10" fill="#ef5f6b" stroke="#1d2433" stroke-width="2"/>`+u5_T(36,22,'2 m',INK,13,'start')+u5_T(x+18,124,'…',INK,18))}
+S('u5tele',`${bg(110,'#f4f6f9')}${[['1','#ffe48a'],['−½','#fff'],['+½','#fff'],['−⅓','#e8f1fd'],['+⅓','#e8f1fd'],['−¼','#fdecee'],['+¼','#fdecee'],['…','#fff']].map(([t,c],i)=>u5_box(10+i*43,26,38,36,c)+u5_T(29+i*43,49,t,INK,14)).join('')}
+ ${[1,3,5].map(i=>`<path d="M${14+i*43} 58l74-28" stroke="#ef5f6b" stroke-width="3"/>`).join('')}${u5_T(180,90,'only the first 1 (and the far tail) survive','#0e7c75',12)}`);
+{const cols=['#ef5f6b','#2f7de1','#ffc93c','#7a5cd6','#16a39a'];let o=bg(170,'#fff6d9')+`<path d="M14 150H346" stroke="#1d2433" stroke-width="4"/>`;
+ for(let i=0;i<12;i++){const h=120/(i+1);o+=u5_box(24+i*26,150-h,22,h,cols[i%5],2,1.5);if(i<6)o+=u5_T(35+i*26,145-h,i?'1/'+(i+1):'1',INK,10.5)}
+ S('u5books',o+u5_T(350,142,'…',INK,16,'end')+`<text x="220" y="50" font-family="Bangers,Impact,sans-serif" font-size="22" fill="#ef5f6b">total: ∞ !</text>`+u5_T(220,70,'(very, very slowly)','#5b6576'))}
+{const f=n=>1/2**n,g=n=>1.5/2**n;let o=bg(170)+`<path d="M24 140H340" stroke="#1d2433" stroke-width="2"/>`;
+ [1,2,3,4,5,6].forEach(n=>{const x=24+n*46-30;o+=u5_box(x,140-g(n)*150,34,g(n)*150,'#ffc93c',2,1.5)+u5_box(x+6,140-f(n)*150,22,f(n)*150,'#16a39a',2,1.5)+u5_T(x+17,156,'n='+n,'#5b6576',11)});
+ S('u5comp',o+u5_T(150,40,'big b: finite total',"#a06a00",12,'start')+u5_T(150,60,'small a ≤ b: finite too','#0e7c75',12,'start'))}
+{const f=x=>1/x,draw=(id,shift,col)=>{const p=u5_pl(id,-.3,7.5,-.18,1.25);let o=p.svg;[1,2,3,4,5,6].forEach(n=>{const l=n-shift;if(l<1&&shift)o+=`<rect x="${p.X(0)}" y="${p.Y(f(1))}" width="${p.X(1)-p.X(0)}" height="${p.Y(0)-p.Y(f(1))}" fill="#d8dee8" stroke="#1d2433" stroke-width="1.5"/>`;else o+=`<rect x="${p.X(l)}" y="${p.Y(f(n))}" width="${p.X(l+1)-p.X(l)}" height="${p.Y(0)-p.Y(f(n))}" fill="${col}" stroke="#1d2433" stroke-width="1.5"/>`});
+  o+=u5_curve(p,f,.85,7.3,'#ef5f6b')+plotTicks(p,170,[1,2,3,4,5,6,7].map(n=>[n,n]),[[1,'1']])+u5_T(p.X(5.5),p.Y(.55),'curve y = 1/x','#c9414c');S(id,o+u5_T(p.X(5.5),p.Y(.95),shift?'boxes below':'boxes above',INK,13)+(shift?u5_T(p.X(.5),p.Y(.45),'a₁',INK,12):''))};
+ draw('u5over',0,'#ffc93c');draw('u5under',1,'#9fd3ff')}
+{let o=bg(170,'#f0ebff')+`<path d="M30 130H340" stroke="#1d2433" stroke-width="2"/>`;const t=[1,2,3,4,5,6,7].map(n=>2**n/[1,2,6,24,120,720,5040][n-1]);
+ t.forEach((v,i)=>{const x=40+i*42,h=v*48;o+=u5_box(x,130-h,30,h,i<2?'#ef5f6b':'#16a39a',3,1.5)+u5_T(x+15,124-h,i<6?+v.toFixed(2):'0.03',INK,11)+u5_T(x+15,146,'n='+(i+1),'#5b6576',11)});
+ S('u5ratio',o+u5_T(240,40,'2ⁿ / n!','#7a5cd6',18)+u5_T(240,58,'each step shrinks more','#5b6576',11.5))}
+{const p=u5_pl('u5shrink',-.3,10.6,-.08,.65),f=n=>n/2**n,g=n=>.5*.75**(n-2);
+ S('u5shrink',p.svg+u5_curve(p,g,2,10,'#ffc93c')+u5_dots(p,f,10)+plotTicks(p,150,[[2,'2'],[5,'5'],[10,'10']],[[.5,'.5']])+u5_T(p.X(5),p.Y(.33),'ceiling: ratio 0.75','#a06a00',12,'start')+u5_T(p.X(2.6),p.Y(.13),'dots: n / 2ⁿ','#c9414c',12,'start'))}
+{const X=v=>30+(v-.4)*500;let t=0,prev=null,o=bg(180)+`<path d="M20 158H340" stroke="#1d2433" stroke-width="2"/>`+[[.5,'0.5'],[.7,''],[.8,'0.8'],[1,'1']].filter(q=>q[1]).map(([v,l])=>`<path d="M${X(v)} 154v8" stroke="#1d2433" stroke-width="2"/>`+u5_T(X(v),174,l)).join('')+`<path d="M${X(Math.LN2)} 8V158" stroke="#0e7c75" stroke-width="2" stroke-dasharray="6 4"/>`+u5_T(X(Math.LN2)+4,174,'ln 2','#0e7c75');
+ for(let n=1;n<=6;n++){t+=(n%2?1:-1)/n;const y=18+n*22,a=prev===null?X(.4):X(prev);o+=arrow(a,y,X(t),y,n%2?'#2f7de1':'#ef5f6b',2.5)+u5_T(X(t)+(n%2?8:-8),y+4,'S'+'₁₂₃₄₅₆'[n-1],INK,11,n%2?'start':'end');prev=t}
+ S('u5zig',o)}
+{const step=(y,q,a,c)=>u5_box(14,y,212,40,'#fff')+u5_T(120,y+25,q,INK,12)+arrow(228,y+20,250,y+20)+u5_box(252,y,96,40,c)+u5_T(300,y+25,a,INK,11.5)+(y<280?arrow(120,y+41,120,y+55):'');
+ S('u5flow',bg(338)+step(8,'Do the terms go to 0?','no: diverges','#fdecee')+step(64,'Geometric? p-series?','use the rule','#fff6d9')+step(120,'Factorials or rⁿ?','ratio test','#f0ebff')+step(176,'Signs swap?','alternating','#e8f1fd')+step(232,'Looks like a p-series?','compare','#e3f6f4')+step(288,'Easy to integrate?','integral test','#ffe48a')+u5_T(134,54,'yes','#0e7c75',10,'start'))}
+{const p=u5_pl('u5dose',-.5,8.4,-30,240);let o=p.svg+u5_hline(p,200,'#ef5f6b'),h=0,d='';
+ for(let n=1;n<=8;n++){const peak=h/2+100;d+=(n===1?`M${p.X(0)} ${p.Y(0)}`:'')+`L${p.X(n-1)} ${p.Y(peak)}`;if(n<8)d+=`L${p.X(n)} ${p.Y(peak/2)}`;h=peak}
+ let q=0,dots='';for(let n=1;n<=8;n++){q=q/2+100;dots+=plotDot(p,n-1,q,'#ffc93c')}
+ S('u5dose',o+stroke(d,'#2f7de1',2.5)+dots+plotTicks(p,200,[[1,'day 2'],[3,'day 4'],[5,'day 6'],[7,'day 8']],[[100,'100'],[200,'200']])+u5_T(p.X(6),p.Y(200)-8,'limit 200 mg','#c9414c'))}
+S('u5map',`${bg(110)}${[['21','lists','aₙ','#ffe48a'],['22','geometric','a/(1−r)','#e8f1fd'],['23','compare','∫','#f0ebff'],['24','ratio','±','#fdecee']].map(([d,t,s,c],k)=>`<g transform="translate(${10+k*88} 14)">${u5_box(0,0,74,82,c,12)}${u5_T(37,20,'Day '+d,'#5b6576')}${u5_T(37,50,s,INK,k===1?16:22)}${u5_T(37,72,t,INK,11.5)}</g>`).join('')}${[0,1,2].map(k=>arrow(85+k*88,55,97+k*88,55,INK,2)).join('')}`);
+S('u5boss',`${bg(150,'#3a1d2b')}<g fill="#ffe48a">${[[30,20],[330,24],[320,130],[60,130],[180,12]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="1.8"/>`).join('')}</g>
+ ${[0,1,2,3,4,5,6].map(i=>`<circle cx="${232+i*18-(i>3?(i-3)*4:0)}" cy="${70+Math.sin(i)*14+i*4}" r="${34-i*4.4}" fill="${i%2?'#ef5f6b':'#7a2335'}" stroke="#1d2433" stroke-width="2"/>`).join('')}
+ <circle cx="222" cy="62" r="8" fill="#ffe48a"/><circle cx="244" cy="62" r="8" fill="#ffe48a"/><circle cx="224" cy="64" r="3.5" fill="#1d2433"/><circle cx="246" cy="64" r="3.5" fill="#1d2433"/><path d="M214 84h36l-6 8-6-8-6 8-6-8-6 8z" fill="#fff" stroke="#1d2433" stroke-width="1.5"/>
+ ${toonAt('j','wow',14,64,.95)}${toonAt('d','point',90,62,1)}<text x="16" y="34" font-family="Bangers,Impact,sans-serif" font-size="24" fill="#ffe48a" letter-spacing="1">INFINITRON</text>`);
+S('u5clear',`${toonAt('j','cheer',84,14,1.3)}${toonAt('d','cheer',176,14,1.3)}<g fill="#ffc93c" stroke="#1d2433" stroke-width="1.2">${[[40,30,1],[320,40,1.2],[300,100,.8],[30,100,.9],[180,14,.7]].map(([x,y,s])=>`<path transform="translate(${x} ${y}) scale(${s})" d="M0-12l3.5 7.5 8 1-6 5.5 1.5 8-7-4-7 4 1.5-8-6-5.5 8-1z"/>`).join('')}</g>`);
+/* tech tool: partial sums */
+{const K=[['1/2 + 1/4 + 1/8 + …',n=>.5**n,1,'1'],['1 + 1/2 + 1/3 + …',n=>1/n,null,'none'],['1 + 1/4 + 1/9 + …',n=>1/(n*n),Math.PI**2/6,'about 1.645'],['1 − 1/2 + 1/3 − …',n=>(n%2?1:-1)/n,Math.LN2,'about 0.693']];
+ const f=v=>(Math.round(v*1e4)/1e4).toString().replace('-','−');
+ const draw=()=>{const [name,a,L,txt]=K[u5s.value-1],N=+u5n.value,s=[];let t=0;for(let n=1;n<=40;n++){t+=a(n);s.push(t)}
+  const top=u5s.value==='2'?4.6:2,p=u5_pl('u5tool',-1.5,41,-.25,top);
+  S('u5tool',p.svg+(L===null?'':u5_hline(p,L,'#ef5f6b'))+s.slice(0,N).map((v,i)=>`<circle cx="${p.X(i+1)}" cy="${p.Y(v)}" r="3.6" fill="#2f7de1"/>`).join('')+plotTicks(p,220,[[10,'10'],[20,'20'],[30,'30'],[40,'40']],u5s.value==='2'?[[1,'1'],[2,'2'],[3,'3'],[4,'4']]:[[.5,'.5'],[1,'1'],[1.5,'1.5']]));
+  u5sv.textContent=name;u5nv.textContent=N;u5t.textContent=f(a(N));u5tot.textContent=f(s[N-1]);u5lim.textContent=txt;u5gap.textContent=L===null?'—':f(Math.abs(L-s[N-1]))};
+ u5s.oninput=draw;u5n.oninput=draw;draw()}
+</script>
+</body>
+</html>
