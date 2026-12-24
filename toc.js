@@ -38,5 +38,5 @@ const dayInfo=(c,n)=>{const k=C.findIndex(q=>q.id===c),w=C[k].w[Math.floor((n-1)
 const after=(c,n)=>n<65?[c,n+1]:c==='d'?['u',1]:null;
 const before=(c,n)=>n>1?[c,n-1]:c==='u'?['d',65]:null;
 
-/* textbook pages that go with a lesson day: day id -> [chapter file in book/, page]. Mock-up: chapter 6 only (2026-12-24). */
-const BOOK={d26:['chain',3,'Gears: why we multiply'],d27:['chain',4,'Composite functions'],d28:['chain',9,'Chain with powers and roots']};
+/* textbook chapters that exist: book/w6.html is Calculus 12 week 6, book/u3.html university week 3. A lesson day opens its chapter at the page marked data-day="d26". */
+const BOOKS=['w6'];
