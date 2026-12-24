@@ -1,0 +1,924 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Chapter 11: Vector calculus</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=STIX+Two+Text:ital,wght@0,500;1,500&family=Bangers&display=swap">
+<link rel="stylesheet" href="book.css">
+</head>
+<body>
+<div id="book">
+
+<!-- 1 cover -->
+<section class="pg" data-t="Cover">
+ <div class="cm cover">
+  <span class="six">11</span>
+  <span class="ep">CHAPTER 11 · UNIVERSITY</span>
+  <h1>Vector<br>calculus</h1>
+  <p style="color:#1d2433;font-weight:700">Wind, water and force as arrows</p>
+  <svg class="fig" viewBox="0 0 360 200" id="coverArt"></svg>
+ </div>
+ <div class="quote">A ferry crosses the Strait of Georgia. The wind is different at every point. Did the wind help the ferry, or fight it?<small>You will answer this on page 11.</small></div>
+ <div class="cast">
+  <div><svg viewBox="0 0 80 80" data-who="j" data-mood="happy"></svg><span><b>Jun</b><br>On the ferry. Thinks wind is one number.</span></div>
+  <div><svg viewBox="0 0 80 80" data-who="d" data-mood="proud"></svg><span><b>Professor Delta</b><br>A cat shaped like Δ. Hates getting wet.</span></div>
+ </div>
+ <div class="mapc">
+  <div><b>01</b>Vector fields<em style="margin-left:auto;color:var(--dim);font-style:normal">p. 3</em></div>
+  <div><b>02</b>Line integrals<em style="margin-left:auto;color:var(--dim);font-style:normal">p. 10</em></div>
+  <div><b>03</b>Green’s theorem<em style="margin-left:auto;color:var(--dim);font-style:normal">p. 17</em></div>
+  <div><b>04</b>Flux, Stokes, divergence<em style="margin-left:auto;color:var(--dim);font-style:normal">p. 23</em></div>
+  <div><b style="color:var(--coral)">✦</b>Explore: read a weather map<em style="margin-left:auto;color:var(--dim);font-style:normal">p. 29</em></div>
+  <div><b style="color:var(--blue)">⚙</b>Tech tools: paths and loops<em style="margin-left:auto;color:var(--dim);font-style:normal">p. 30</em></div>
+  <div><b style="color:var(--violet)">✔</b>Review and boss battle<em style="margin-left:auto;color:var(--dim);font-style:normal">p. 32</em></div>
+ </div>
+ <div class="hint">Swipe left or tap Next to turn the page →</div>
+</section>
+
+<!-- 2 get ready -->
+<section class="pg" data-t="Get ready">
+ <div class="cm">
+  <span class="nar">Tsawwassen terminal, 7 a.m.</span>
+  <div class="say j" data-mood="happy"><div>Ferry day! Ninety minutes of doing nothing.</div></div>
+  <div class="say d" data-mood="laugh"><div>Ninety minutes of <b>arrows</b>. First, eight quick warm-ups. Tap to check.</div></div>
+ </div>
+ <div class="ready"><div class="from">University week 7 · <a href="../lesson.html#u31">Vectors and the dot product</a></div>
+  <h4>1 &nbsp;Find <m>(3, 4) · (2, 1)</m>.</h4>
+  <div class="part"><button class="reveal" data-a="#3 · 2 + 4 · 1 = 10#">Show answer</button></div></div>
+ <div class="ready"><div class="from">University week 7 · <a href="../lesson.html#u31">Vectors</a></div>
+  <h4>2 &nbsp;How long is <m>(6, 8)</m>?</h4>
+  <div class="part"><button class="reveal" data-a="#\sqrt{36 + 64} = 10#: Pythagoras.">Show answer</button></div></div>
+ <div class="ready"><div class="from">University week 9 · <a href="../lesson.html#u42">Partial derivatives</a> · <a href="u9.html">Chapter 9</a></div>
+  <h4>3 &nbsp;<m>f = x^2 y</m>. Find <m>f_x</m> and <m>f_y</m>.</h4>
+  <div class="part"><button class="reveal" data-a="#f_x = 2xy# (freeze #y#). #f_y = x^2# (freeze #x#).">Show answer</button></div></div>
+ <div class="ready"><div class="from">University week 9 · <a href="../lesson.html#u44">The gradient</a></div>
+  <h4>4 &nbsp;Find <m>∇f</m> at <m>(1, 2)</m> for <m>f = x^2 + y^2</m>.</h4>
+  <div class="part"><button class="reveal" data-a="#∇f = (2x, 2y) = (2, 4)#, the arrow pointing uphill.">Show answer</button></div></div>
+ <div class="ready"><div class="from">Calculus 12, week 6 · <a href="../lesson.html#d26">Chain rule</a></div>
+  <h4>5 &nbsp;<m>x = cos 2t</m>. Find <m>x′</m>.</h4>
+  <div class="part"><button class="reveal" data-a="#−sin 2t · 2 = −2 sin 2t#: outside rate times inside rate.">Show answer</button></div></div>
+ <div class="ready"><div class="from">Calculus 12 · <a href="../lesson.html#d46">Integrals</a></div>
+  <h4>6 &nbsp;Find <m>∫_0^1 (16t + 6) dt</m>.</h4>
+  <div class="part"><button class="reveal" data-a="#[8t^2 + 6t]_0^1 = 14#">Show answer</button></div></div>
+ <div class="ready"><div class="from">University week 10 · <a href="../lesson.html#u46">Double integrals</a> · <a href="u10.html">Chapter 10</a></div>
+  <h4>7 &nbsp;Find <m>∫_0^1 ∫_0^1 (3 − 2y) dy dx</m>.</h4>
+  <div class="part"><button class="reveal" data-a="Inner: #3 − 1 = 2#. Outer: #∫_0^1 2 dx = 2#.">Show answer</button></div></div>
+ <div class="ready"><div class="from">University week 10 · <a href="../lesson.html#u48">Polar coordinates</a></div>
+  <h4>8 &nbsp;In polar coordinates, what is <m>dA</m>? What is <m>x^2 + y^2</m>?</h4>
+  <div class="part"><button class="reveal" data-a="#dA = r dr dθ# and #x^2 + y^2 = r^2#.">Show answer</button></div></div>
+</section>
+
+<!-- 3 episode 1 -->
+<section class="pg" data-t="01 The windy strait" data-day="u51" data-ep="1">
+ <div class="strip"><div class="n">01</div><div><small>Episode 1 <span class="stars" data-ep="1"></span></small><h1>Vector fields</h1></div></div>
+ <a class="les" href="../lesson.html#u51"><b>Lesson</b>Day 51: vector fields ›</a>
+ <div class="goal"><b>Learning<br>goal</b><div>Read the arrow of a field at any point, find its length, and build the field of a hill.</div></div>
+ <p class="lead">In week 9 a hill gave one arrow at each point. Wind, rivers and gravity do the same: a rule that hands out arrows. Weather maps and flight plans use it every day.</p>
+ <div class="cm">
+  <span class="nar">On the car deck, looking at the wind map (made-up wind)</span>
+  <svg class="fig" viewBox="0 0 360 200" id="strait"></svg>
+  <div class="say j" data-mood="confused"><div>Which way is the wind blowing today?</div></div>
+  <div class="say d" data-mood="point"><div>Which way <b>where</b>? Every point on the water has its own arrow.</div></div>
+  <div class="say j big" data-mood="wow"><div><span class="sfx s">Whoosh!</span> Thousands of winds at once.</div></div>
+ </div>
+ <div class="think"><div class="tag">Think first</div>
+  <div class="q"><b>1</b><div>A rule says: the wind at <m>(x, y)</m> is <m>(−y, x)</m>. What is it at <m>(3, 4)</m>? <button class="reveal" data-a="#(−4, 3)#: 4 to the left and 3 up.">Answer</button></div></div>
+  <div class="q"><b>2</b><div>How strong is that wind? (An arrow is two legs of a triangle.) <button class="reveal" data-a="#\sqrt{16 + 9} = 5#.">Answer</button></div></div>
+ </div>
+</section>
+
+<!-- 4 definition -->
+<section class="pg" data-t="01 The definition" data-ep="1">
+ <div class="box"><h4>Definition: vector field</h4><div>
+  A <b>vector</b> is an arrow: it has a size and a direction. A <b>vector field</b> on a region <m>D</m> is a function that gives each point of <m>D</m> a vector:
+  <span class="m eq">F(x, y) = (P, Q)</span>
+  <m>P</m> is the sideways part, <m>Q</m> the upward part. Both can depend on <m>x</m> and <m>y</m>. In space there are three parts, <m>(P, Q, R)</m>. The field is <b>continuous</b> when every part is.
+ </div></div>
+ <svg class="fig" viewBox="0 0 360 170" id="legs"></svg>
+ <div class="cap">At the point (1, 3) the field <m>(x + y, 2x)</m> is <m>(4, 2)</m>: go 4 right, 2 up.</div>
+ <div class="box"><h4>Rule: the length of an arrow</h4><div>
+  <span class="m eq">|F| = \sqrt{P^2 + Q^2}</span>
+  <b>Why?</b> <m>P</m> across and <m>Q</m> up meet at a right angle. They are the legs of a right triangle, and the arrow is the long side. Pythagoras does the rest. Here: <m>\sqrt{16 + 4} = \sqrt{20} ≈ 4.47</m>.
+ </div></div>
+ <div class="side"><b>Note</b><span>The arrow <b>starts</b> at the point. The numbers <m>(4, 2)</m> are the move, not where it ends. It ends at <m>(5, 5)</m>.</span></div>
+ <div class="see"><b>See</b><div>
+  <div class="row"><m>F = (x, y)</m><small>points away from the middle: spreading</small></div>
+  <div class="row"><m>F = (−y, x)</m><small>turns around the middle: spinning</small></div>
+  <div class="row"><m>F = (−x, −y)</m><small>points to the middle: pulling in</small></div>
+  <div class="row"><m>F = (1, 0)</m><small>the same everywhere: a steady wind</small></div>
+ </div></div>
+ <svg class="fig" viewBox="0 0 360 180" id="patterns"></svg>
+</section>
+
+<!-- 5 gradient fields -->
+<section class="pg" data-t="01 Arrows from a hill" data-ep="1">
+ <div class="box"><h4>Definition: gradient field and potential</h4><div>
+  <m>F</m> is <b>conservative</b> (a <b>gradient field</b>) on <m>D</m> if there is a function <m>f</m> with
+  <span class="m eq">F = ∇f = (f_x, f_y)</span>
+  Then <m>f</m> is called a <b>potential</b> of <m>F</m>. On a region in one piece, two potentials differ only by a constant.
+ </div></div>
+ <svg class="fig" viewBox="0 0 360 190" id="hillGrad"></svg>
+ <div class="cap">Rings of equal height <m>f = x^2 + y^2</m>. The gradient <m>(2x, 2y)</m> crosses every ring at a right angle, pointing uphill.</div>
+ <div class="thm"><h4>Theorem: the mixed-partials test</h4><div>
+  If <m>F = (P, Q) = ∇f</m> and <m>P, Q</m> have continuous partial derivatives, then
+  <span class="m eq">P_y = Q_x</span>
+ </div></div>
+ <div class="proof"><h4>Why</h4>
+  <m>P = f_x</m>, so <m>P_y = f_{xy}</m>. <m>Q = f_y</m>, so <m>Q_x = f_{yx}</m>. Week 9: mixed partials are equal when continuous.<div class="qed">∎</div></div>
+ <div class="warn"><h4>Careful with the other direction</h4>
+  <p style="font-size:14.5px">“<m>P_y = Q_x</m>, so there is a potential” needs a region <b>with no holes</b> (simply connected). Page 6 shows a trap.</p></div>
+ <div class="see"><b>See</b><div>
+  <div class="row"><m>F = (2x, 2y)</m><small><m>P_y = 0 = Q_x</m>, potential <m>x^2 + y^2</m></small></div>
+  <div class="row"><m>F = (y, −x)</m><small><m>P_y = 1</m>, <m>Q_x = −1</m>: no potential</small></div>
+ </div></div>
+</section>
+
+<!-- 6 flow lines, ln, hole -->
+<section class="pg" data-t="01 Flow lines and a hole" data-ep="1">
+ <div class="box"><h4>Definition: flow line</h4><div>
+  A <b>flow line</b> is a path whose velocity is the field, like a leaf floating: <m>x′ = P</m>, <m>y′ = Q</m>. Where <m>P != 0</m> its slope is
+  <span class="m eq">\frac{dy}{dx} = \frac{Q}{P}</span>
+ </div></div>
+ <svg class="fig" viewBox="0 0 360 180" id="flow"></svg>
+ <div class="cap">Flow lines. Left: <m>(−y, x)</m>, circles. Right: <m>(x, −y)</m>, curves <m>xy = C</m>.</div>
+ <p style="font-size:15px"><b>Why circles?</b> For <m>(−y, x)</m>: <m>\frac{dy}{dx} = −\frac{x}{y}</m>, so <m>y dy = −x dx</m>. Integrate both sides: <m>x^2 + y^2 = C</m>.</p>
+ <h2 class="sec">A field made with ln</h2>
+ <p style="font-size:15px">Take <m>f = ln(x^2 + y^2)</m>. Chain rule: 1 over the inside, times the inside rate.</p>
+ <span class="m eq">∇f = (\frac{2x}{x^2 + y^2}, \frac{2y}{x^2 + y^2})</span>
+ <p style="font-size:15px">With <m>r = \sqrt{x^2 + y^2}</m> (the distance from the origin), the length is <m>\frac{2r}{r^2} = \frac{2}{r}</m>: strong near the middle, weak far out.</p>
+ <div class="side tip"><b>Trap</b><span><m>G = (\frac{−y}{r^2}, \frac{x}{r^2})</m> passes the test <m>P_y = Q_x</m> everywhere except at <m>(0, 0)</m>. But that one missing point is a <b>hole</b>, and <m>G</m> has no potential around it. We prove it on page 19.</span></div>
+</section>
+
+<!-- 7 examples -->
+<section class="pg" data-t="01 Examples 1–4" data-ep="1">
+ <div class="ex"><h4><span>Example 1</span><m>F = (x + 2y, x − y)</m>. Find the arrow at <m>(2, 1)</m> and its length <em class="on">on-ramp</em></h4><div class="sol">
+  <b>Solution</b><m>P = 2 + 2 · 1 = 4</m>, <m>Q = 2 − 1 = 1</m>.
+  <span class="why">Put the point into each part. Multiply before adding.</span>
+  <m>|F| = \sqrt{16 + 1} = \sqrt{17} ≈ 4.12</m>
+  <div class="ans"><m>(4, 1)</m>, length <m>\sqrt{17}</m></div></div></div>
+ <div class="ex"><h4><span>Example 2</span>Gradient field of <m>f = x^2 y^3</m>. Value at <m>(2, 1)</m>? <em>standard</em></h4><div class="sol">
+  <b>Solution</b><m>f_x = 2x y^3</m>, <m>f_y = 3x^2 y^2</m>.
+  <span class="why">Freeze one letter. Power comes down, then goes down by 1.</span>
+  At <m>(2, 1)</m>: <m>(4, 12)</m>, length <m>\sqrt{160} ≈ 12.6</m>.
+  <div class="ans"><m>(2x y^3, 3x^2 y^2)</m>; at (2, 1): <m>(4, 12)</m></div></div></div>
+ <div class="ex"><h4><span>Example 3</span>Find a potential of <m>F = (2xy, x^2 + 3y^2)</m> <em class="tr">trap</em></h4><div class="sol">
+  <b>Solution</b>Test first: <m>P_y = 2x = Q_x</m>. Plane, no holes, so <m>f</m> exists.
+  <m>f = ∫ 2xy dx = x^2 y + g(y)</m>
+  <span class="why">The trap: the “constant” may depend on <m>y</m>. Never write just <m>+ C</m> here.</span>
+  Now <m>f_y = x^2 + g′(y)</m> must equal <m>x^2 + 3y^2</m>. So <m>g′ = 3y^2</m> and <m>g = y^3</m>.
+  <span class="why">Check: <m>∇(x^2 y + y^3) = (2xy, x^2 + 3y^2)</m>. ✓</span>
+  <div class="ans"><m>f = x^2 y + y^3 + C</m></div></div></div>
+ <div class="ex"><h4><span>Example 4</span>The flow line of <m>F = (x, −y)</m> through <m>(2, 3)</m> <em>detailed</em></h4><div class="sol">
+  <b>Solution</b><m>\frac{dy}{dx} = −\frac{y}{x}</m>, so <m>\frac{dy}{y} = −\frac{dx}{x}</m>.
+  <span class="why">Slope = <m>Q</m> over <m>P</m>, then separate the letters.</span>
+  <m>ln |y| = −ln |x| + c</m>, so <m>xy</m> is constant.
+  <span class="why">At <m>(2, 3)</m>: <m>xy = 6</m>. Check point <m>(3, 2)</m>: slope <m>−\frac{2}{3}</m>, arrow <m>(3, −2)</m>. ✓</span>
+  <div class="ans"><m>xy = 6</m></div></div></div>
+</section>
+
+<!-- 8 practice -->
+<section class="pg" data-t="01 Practice" data-ep="1">
+ <div class="prob"><div class="goalmini">You can read arrows and measure them.</div>
+  <h4>Problem 1 &nbsp;Warm up <span class="stars" data-ep="1"></span></h4>
+  <div class="parts">
+   <div class="part">(1) <m>F = (y, x − 1)</m>. Arrow and length at <m>(4, 4)</m>? <button class="reveal" data-a="#(4, 3)#, length #\sqrt{25} = 5#.">Answer</button></div>
+   <div class="part">(2) Length of <m>(−9, 12)</m>? <button class="reveal" data-a="#\sqrt{81 + 144} = 15#. A square is never negative.">Answer</button></div>
+   <div class="part">(3) Where is <m>(x − 2, y + 1)</m> the zero arrow? <button class="reveal" data-a="At #(2, −1)#: both parts must be 0.">Answer</button></div>
+   <div class="part">(4) <m>∇(x^2 + 5y)</m> at <m>(3, 1)</m>? <button class="reveal" data-a="#(2x, 5) = (6, 5)#">Answer</button></div>
+   <div class="part">(5) Which way does <m>(−y, x)</m> point at <m>(0, 2)</m>? <button class="reveal" data-a="#(−2, 0)#: to the left. Part of a counterclockwise spin.">Answer</button></div>
+  </div></div>
+ <div class="prob"><h4>Problem 2 &nbsp;Step it up</h4>
+  <div class="parts">
+   <div class="part">(1) <m>∇f</m> for <m>f = x^3 y</m>? <button class="reveal" data-a="#(3x^2 y, x^3)#">Answer</button></div>
+   <div class="part">(2) Is <m>(y, −x)</m> a gradient field? <button class="reveal" data-a="No: #P_y = 1# but #Q_x = −1#.">Answer</button></div>
+   <div class="part">(3) A potential of <m>(y + 2x, x)</m>? <button class="reveal" data-a="#f = xy + x^2#. Check: #f_x = y + 2x#, #f_y = x#.">Answer</button></div>
+   <div class="part">(4) For which <m>k</m> is <m>(kxy, x^2)</m> a gradient field? <button class="reveal" data-a="#P_y = kx# equals #Q_x = 2x# when #k = 2#.">Answer</button></div>
+   <div class="part">(5) <m>∇ln(x^2 + y^2)</m> at <m>(3, 4)</m>? <button class="reveal" data-a="#(\frac{6}{25}, \frac{8}{25})#: inside is 25, inside rates 6 and 8.">Answer</button></div>
+  </div></div>
+ <div class="cm"><div class="say d" data-mood="proud"><div>Ten arrows caught. Now build a potential together.</div></div></div>
+</section>
+
+<!-- 9 together, mistake, further -->
+<section class="pg" data-t="01 Together and mistakes" data-ep="1">
+ <div class="together"><div class="tag">Together</div>
+  <p><m>F = (2x + y, x + 2)</m> and <m>f(0, 0) = 0</m>. Find <m>f(1, 3)</m>. Tap a tile, then a box.</p>
+  <p style="margin-top:8px"><b>1</b> Test: <m>P_y = Q_x =</m> <span class="blank" data-k="1"></span></p>
+  <p><b>2</b> Integrate <m>P</m> in <m>x</m>: <m>f =</m> <span class="blank" data-k="x² + xy"></span> <m>+ g(y)</m></p>
+  <p><b>3</b> Match <m>Q</m>: <m>x + g′ = x + 2</m>, so <m>g′ =</m> <span class="blank" data-k="2"></span></p>
+  <p><b>4</b> <m>f(1, 3) = 1 + 3 + 6 =</m> <span class="blank" data-k="10"></span></p>
+  <div class="picks"><button>2</button><button>10</button><button>x² + y</button><button>1</button><button>x² + xy</button><button>8</button></div>
+  <p class="done">f = x² + xy + 2y, so f(1, 3) = 10.</p>
+ </div>
+ <div class="cm"><span class="nar">On the upper deck</span>
+  <div class="say j" data-mood="proud"><div>Wind <m>(6, 8)</m>. Strength is <m>6 + 8 = 14</m> knots!</div></div>
+  <div class="say d shout" data-mood="facepalm"><div><span class="sfx">Meow no!</span> Walking 6 then 8 is 14. The straight arrow is shorter.</div></div>
+ </div>
+ <div class="warn"><h4>Common mistake: adding the parts</h4>
+  <p class="no"><m>|(6, 8)| = 14</m></p>
+  <p class="yes"><m>\sqrt{36 + 64} = 10</m></p>
+  <p style="font-size:14.5px"><b>Rule:</b> square, add, then take the root. Also: test a gradient with the <b>crossed</b> rates <m>P_y</m> and <m>Q_x</m>, not <m>P_x</m> and <m>Q_y</m>.</p></div>
+ <div class="further"><div class="tag">Think further</div>
+  <p>Two potentials of the same field on the whole plane: <m>x^2 y</m> and <m>x^2 y + 7</m>. Why is the 7 invisible in the arrows?</p>
+  <div class="part"><button class="reveal" data-a="The rate of a constant is 0, so both have gradient #(2xy, x^2)#. Only differences of #f# matter. That is why height can be measured from any sea level.">Show idea</button></div></div>
+</section>
+
+<!-- 10 episode 2 -->
+<section class="pg" data-t="02 Work on the water" data-day="u52" data-ep="2">
+ <div class="strip"><div class="n">02</div><div><small>Episode 2 <span class="stars" data-ep="2"></span></small><h1>Line integrals</h1></div></div>
+ <a class="les" href="../lesson.html#u52"><b>Lesson</b>Day 52: line integrals ›</a>
+ <div class="goal"><b>Learning<br>goal</b><div>Add up the push of a field along a path, and know when the path does not matter.</div></div>
+ <p class="lead"><b>Work</b> is push times distance moved <i>in the direction of the push</i>. It gives the energy a cyclist spends, a crane uses, or a battery delivers.</p>
+ <div class="cm"><span class="nar">Where the wind matches the move, and where it does not</span>
+  <svg class="fig" viewBox="0 0 360 170" id="push"></svg>
+  <div class="say j" data-mood="think"><div>Wind from the side. Does it help the ferry move forward?</div></div>
+  <div class="say d" data-mood="point"><div>Not at all. Only the part <b>along</b> the step counts. That is the dot product.</div></div>
+ </div>
+ <div class="think"><div class="tag">Think first</div>
+  <div class="q"><b>1</b><div>Force <m>(5, 0)</m>, step <m>(2, 0)</m>. Work? And with force <m>(−5, 0)</m>? <button class="reveal" data-a="#10#, then #−10#: pushing against you takes energy away.">Answer</button></div></div>
+  <div class="q"><b>2</b><div>Force <m>(0, 5)</m>, step <m>(2, 0)</m>. Work? <button class="reveal" data-a="#0 · 2 + 5 · 0 = 0#. A sideways push does no work.">Answer</button></div></div>
+ </div>
+</section>
+
+<!-- 11 definition and why -->
+<section class="pg" data-t="02 The definition and why" data-ep="2">
+ <svg class="fig" viewBox="0 0 360 180" id="pieces"></svg>
+ <div class="cap">Cut the path into tiny straight steps. On each one the wind is almost constant.</div>
+ <div class="box"><h4>Definition: line integral of a field</h4><div>
+  For a smooth path <m>r(t) = (x(t), y(t))</m>, <m>a &lt;= t &lt;= b</m>:
+  <span class="m eq">∫_C F · dr = ∫_a^b F(r(t)) · r′(t) dt</span>
+  <span class="m eq">= ∫_a^b (P x′ + Q y′) dt</span>
+  <b>Smooth</b> means <m>r′</m> is continuous. A path made of smooth pieces is added piece by piece.
+ </div></div>
+ <p style="font-size:15px"><b>Why?</b> In a tiny time <m>dt</m> the path moves <m>(x′ dt, y′ dt)</m>. Force dot step is <m>P x′ dt + Q y′ dt</m>. The integral adds them all.</p>
+ <div class="board"><h4>Name your path</h4>
+  <small>Straight from <m>A</m> to <m>B</m></small><span class="m eq">r = A + t(B − A), 0 &lt;= t &lt;= 1</span>
+  <small>Circle of radius <m>R</m>, counterclockwise</small><span class="m eq">r = (R cos t, R sin t)</span></div>
+ <div class="see"><b>See</b><div style="font-size:14.5px"><b>The ferry question.</b> Three straight legs, with an almost steady push on each:
+  <table class="tbl"><tr><th>leg</th><th>push</th><th>step</th><th>work</th></tr>
+  <tr><td>1</td><td>(2, 1)</td><td>(3, 0)</td><td>6</td></tr>
+  <tr><td>2</td><td>(−1, 2)</td><td>(2, 2)</td><td>2</td></tr>
+  <tr><td>3</td><td>(−3, 0)</td><td>(3, 1)</td><td>−9</td></tr></table>
+  Total <m>6 + 2 − 9 = −1</m>. Overall, the wind <b>fought</b> the ferry, a little.</div></div>
+</section>
+
+<!-- 12 gradient theorem -->
+<section class="pg" data-t="02 The shortcut: potentials" data-ep="2">
+ <div class="thm"><h4>Theorem: line integral of a gradient</h4><div>
+  If <m>f</m> has continuous partial derivatives and <m>C</m> goes from <m>A</m> to <m>B</m>, then
+  <span class="m eq">∫_C ∇f · dr = f(B) − f(A)</span>
+ </div></div>
+ <div class="proof"><h4>Proof</h4><ol>
+  <li>Week 9 chain rule: <m>\frac{d}{dt} f(r(t)) = f_x x′ + f_y y′ = ∇f · r′</m>.</li>
+  <li>So the thing we integrate is already a derivative.</li>
+  <li>Integrate from <m>a</m> to <m>b</m>: <m>f(r(b)) − f(r(a))</m>.</li></ol><div class="qed">∎</div></div>
+ <svg class="fig" viewBox="0 0 360 180" id="climb"></svg>
+ <div class="cap">Like climbing: the height gained depends only on where you start and end.</div>
+ <div class="see"><b>See</b><div style="font-size:14.5px"><m>F = (y, x) = ∇(xy)</m>, from <m>(0, 0)</m> to <m>(2, 3)</m>: <m>6 − 0 = 6</m>, on <b>every</b> path.</div></div>
+ <div class="box"><h4>Three ways to say “conservative”</h4><div>
+  For a continuous field on an open region in one piece, these are all the same:
+  <div style="margin-top:6px">❶ <m>F = ∇f</m><br>❷ every closed loop gives 0<br>❸ the work does not depend on the path</div>
+  <small style="display:block;color:var(--dim)">A <b>closed loop</b> ends where it starts, so <m>f(B) − f(A) = 0</m>.</small></div></div>
+</section>
+
+<!-- 13 ds and direction -->
+<section class="pg" data-t="02 Length and direction" data-ep="2">
+ <div class="box"><h4>Definition: integral with respect to length</h4><div>
+  <span class="m eq">∫_C f ds = ∫_a^b f(r(t)) |r′(t)| dt</span>
+  <m>ds</m> is a tiny piece of <b>length</b>. <m>|r′|</m> is the speed: it turns time <m>dt</m> into distance. So <m>∫_C 1 ds</m> is the length of the path.
+ </div></div>
+ <svg class="fig" viewBox="0 0 360 170" id="reverse"></svg>
+ <table class="tbl"><tr><th>if you</th><th><m>∫ F · dr</m></th><th><m>∫ f ds</m></th></tr>
+  <tr><td>walk backwards</td><td>changes sign</td><td>same</td></tr>
+  <tr><td>walk faster</td><td>same</td><td>same</td></tr>
+  <tr><td>change the road</td><td>may change</td><td>may change</td></tr></table>
+ <p style="font-size:15px"><b>Why the sign flips:</b> backwards, every step <m>dr</m> points the other way, but a length <m>ds</m> is never negative.</p>
+ <div class="see"><b>See</b><div style="font-size:14.5px"><m>∫_C x ds</m> from <m>(0, 0)</m> to <m>(3, 4)</m>: <m>r = (3t, 4t)</m>, speed <m>\sqrt{9 + 16} = 5</m>.
+  <span class="m eq">∫_0^1 3t · 5 dt = \frac{15}{2}</span>Average <m>x</m> is 1.5, length is 5. ✓</div></div>
+</section>
+
+<!-- 14 examples -->
+<section class="pg" data-t="02 Examples 5–8" data-ep="2">
+ <div class="ex"><h4><span>Example 5</span><m>F = (x, 2)</m>, straight from <m>(0, 0)</m> to <m>(4, 3)</m> <em class="on">on-ramp</em></h4><div class="sol">
+  <b>Solution</b><m>r = (4t, 3t)</m>, <m>r′ = (4, 3)</m>, <m>F(r) = (4t, 2)</m>.
+  <span class="why">Put the path into the field <b>before</b> integrating.</span>
+  <m>∫_0^1 (16t + 6) dt = 8 + 6</m>
+  <div class="ans"><m>14</m></div></div></div>
+ <div class="ex"><h4><span>Example 6</span><m>F = (y, 0)</m> from <m>(0, 0)</m> to <m>(1, 1)</m>, on three roads <em>standard</em></h4><div class="sol">
+  <svg class="fig" viewBox="0 0 360 140" id="roads3"></svg>
+  <b>Solution</b>Line <m>y = x</m>: <m>∫_0^1 x dx = \frac{1}{2}</m>.<br>Right, then up: <m>y = 0</m> below, <m>dx = 0</m> going up: <m>0</m>.<br>Curve <m>y = x^2</m>: <m>∫_0^1 x^2 dx = \frac{1}{3}</m>.
+  <span class="why">Same ends, three answers. So <m>(y, 0)</m> is not a gradient: <m>P_y = 1</m>, <m>Q_x = 0</m>.</span>
+  <div class="ans"><m>\frac{1}{2}</m>, <m>0</m>, <m>\frac{1}{3}</m></div></div></div>
+ <div class="ex"><h4><span>Example 7</span><m>F = (−y, x)</m>, <m>r = (cos 2t, sin 2t)</m>, <m>0 &lt;= t &lt;= \frac{π}{2}</m> <em class="tr">trap</em></h4><div class="sol">
+  <b>Solution</b><m>r′ = (−2 sin 2t, 2 cos 2t)</m>.
+  <span class="why">The trap: the chain rule. The inside <m>2t</m> gives a factor 2.</span>
+  <m>F · r′ = 2 sin^2 2t + 2 cos^2 2t = 2</m>
+  <span class="why">Half a circle of radius 1: push 1 times length <m>π</m>. ✓ Without the 2 you would get half.</span>
+  <div class="ans"><m>∫_0^{π/2} 2 dt = π</m></div></div></div>
+ <div class="ex"><h4><span>Example 8</span><m>F = (\frac{x}{x^2 + y^2}, \frac{y}{x^2 + y^2})</m> from <m>(1, 0)</m> to <m>(3, 4)</m> <em>detailed</em></h4><div class="sol">
+  <b>Solution</b><m>f = \frac{1}{2} ln(x^2 + y^2) = ln r</m>.
+  <span class="why">Check by chain rule: <m>f_x = \frac{1}{2} · \frac{2x}{x^2 + y^2}</m>. ✓ Any path that avoids the origin gives the same answer.</span>
+  <m>r = 1</m> at the start, <m>r = 5</m> at the end: <m>ln 5 − ln 1</m>.
+  <div class="ans"><m>ln 5</m></div></div></div>
+</section>
+
+<!-- 15 practice -->
+<section class="pg" data-t="02 Practice" data-ep="2">
+ <div class="prob"><div class="goalmini">You can find work along a path.</div>
+  <h4>Problem 3 &nbsp;Warm up <span class="stars" data-ep="2"></span></h4>
+  <div class="parts">
+   <div class="part">(1) Force <m>(2, 7)</m>, step <m>(3, 1)</m>. Work? <button class="reveal" data-a="#2 · 3 + 7 · 1 = 13#">Answer</button></div>
+   <div class="part">(2) <m>F = (y, 0)</m>, <m>r = (t, t)</m>, <m>0 &lt;= t &lt;= 2</m>. <button class="reveal" data-a="#∫_0^2 t dt = 2#">Answer</button></div>
+   <div class="part">(3) <m>F = ∇(x^2 + y)</m> from <m>(1, 0)</m> to <m>(3, 5)</m>. <button class="reveal" data-a="#f(3, 5) − f(1, 0) = 14 − 1 = 13#">Answer</button></div>
+   <div class="part">(4) <m>F = (−y, x)</m> once round the unit circle. <button class="reveal" data-a="#F · r′ = 1# all the way, so #∫_0^{2π} 1 dt = 2π#.">Answer</button></div>
+   <div class="part">(5) Gravity <m>(0, −10)</m> on a box slid <m>(6, 0)</m>. Work by gravity? <button class="reveal" data-a="#0#: gravity is at right angles to the motion.">Answer</button></div>
+  </div></div>
+ <div class="prob"><h4>Problem 4 &nbsp;Step it up</h4>
+  <div class="parts">
+   <div class="part">(1) <m>∫_C y ds</m>, <m>(0, 0)</m> to <m>(6, 8)</m>. <button class="reveal" data-a="Speed 10: #∫_0^1 8t · 10 dt = 40#.">Answer</button></div>
+   <div class="part">(2) <m>F = (y, x)</m> on <m>(t, t^2)</m>, <m>0 &lt;= t &lt;= 2</m>. <button class="reveal" data-a="#t^2 · 1 + t · 2t = 3t^2#, and #∫_0^2 3t^2 dt = 8#.">Answer</button></div>
+   <div class="part">(3) <m>F = (0, x)</m>: <m>(0, 0)</m> to <m>(2, 0)</m> to <m>(2, 3)</m>. <button class="reveal" data-a="Bottom: #dy = 0#, gives 0. Side: #x = 2#, length 3, gives 6.">Answer</button></div>
+   <div class="part">(4) <m>F = (−y, x)</m> round a circle of radius 3. <button class="reveal" data-a="#F · r′ = 9#, so #∫_0^{2π} 9 dt = 18π#.">Answer</button></div>
+   <div class="part">(5) <m>∫_C F · dr = 7</m>, <m>∫_C f ds = 4</m>. On the reversed path? <button class="reveal" data-a="#−7# and #4#.">Answer</button></div>
+  </div></div>
+</section>
+
+<!-- 16 together, mistake, further -->
+<section class="pg" data-t="02 Together and mistakes" data-ep="2">
+ <div class="together"><div class="tag">Together</div>
+  <p>Work of <m>F = (y, x)</m> straight from <m>(0, 0)</m> to <m>(2, 3)</m>, two ways.</p>
+  <p style="margin-top:8px"><b>1</b> <m>r = (2t, 3t)</m>, so <m>F(r) =</m> <span class="blank" data-k="(3t, 2t)"></span></p>
+  <p><b>2</b> <m>F · r′ = 6t + 6t =</m> <span class="blank" data-k="12t"></span></p>
+  <p><b>3</b> <m>∫_0^1 12t dt =</m> <span class="blank" data-k="6"></span></p>
+  <p><b>4</b> Shortcut: <m>f = xy</m>, <m>f(2, 3) − f(0, 0) =</m> <span class="blank" data-k="6"></span></p>
+  <div class="picks"><button>6</button><button>(2t, 3t)</button><button>12t</button><button>(3t, 2t)</button><button>6</button><button>13</button></div>
+  <p class="done">Long way 6, shortcut 6. The potential saves the whole calculation.</p>
+ </div>
+ <div class="cm"><span class="nar">Jun’s notebook</span>
+  <div class="say j" data-mood="happy"><div><m>F = (x, y)</m> to <m>(2, 4)</m>. End wind <m>(2, 4)</m> times step <m>(2, 4)</m>: work 20!</div></div>
+  <div class="say d shout" data-mood="wow"><div><span class="sfx">Stop!</span> At the start the wind was <m>(0, 0)</m>.</div></div></div>
+ <div class="warn"><h4>Common mistake: end arrow times step</h4>
+  <p class="no"><m>F(B) · (B − A) = 20</m></p>
+  <p class="yes"><m>∫_0^1 (4t + 16t) dt = 10</m></p>
+  <p style="font-size:14.5px">The push grows from nothing, so it averages half. <b>Rule:</b> put <m>r(t)</m> into <m>F</m>, dot with <m>r′</m>, then integrate.</p></div>
+ <div class="further"><div class="tag">Think further</div>
+  <p>Walk the unit square once, counterclockwise, in the field <m>(y, 0)</m>. What is the total work? Why can this not happen with a gradient field?</p>
+  <div class="part"><button class="reveal" data-a="Bottom: #y = 0#. Sides: #dx = 0#. Top: #y = 1#, moving left 1, gives #−1#. Total #−1#. A gradient loop gives #f(A) − f(A) = 0#. Remember the #−1#: Green explains it next.">Show idea</button></div></div>
+</section>
+
+<!-- 17 episode 3 -->
+<section class="pg" data-t="03 Round the island" data-day="u53" data-ep="3">
+ <div class="strip"><div class="n">03</div><div><small>Episode 3 <span class="stars" data-ep="3"></span></small><h1>Green’s theorem</h1></div></div>
+ <a class="les" href="../lesson.html#u53"><b>Lesson</b>Day 53: Green’s theorem ›</a>
+ <div class="goal"><b>Learning<br>goal</b><div>Turn a loop integral into an area integral, keep the direction rule, and measure area from the edge.</div></div>
+ <p class="lead">A loop round a square needs four line integrals. Green’s theorem swaps them all for one double integral over the inside. Map tools use it to measure land by tracing its edge.</p>
+ <div class="cm"><span class="nar">Passing a small island</span>
+  <svg class="fig" viewBox="0 0 360 170" id="island"></svg>
+  <div class="say j" data-mood="think"><div>A boat goes all round the island. To add the wind’s work, must I follow the whole coast?</div></div>
+  <div class="say d" data-mood="proud"><div>Or add up the <b>swirl</b> inside the loop. Same number.</div></div>
+ </div>
+ <div class="think"><div class="tag">Think first</div>
+  <p style="font-size:15px"><m>F = (−y, x)</m> round the unit square, counterclockwise.</p>
+  <svg class="fig" viewBox="0 0 360 180" id="sq"></svg>
+  <div class="q"><b>1</b><div>Work on the bottom, then the right side? <button class="reveal" data-a="Bottom: #y = 0#, #F = (0, x)#, moving right: 0. Right: #x = 1#, #F = (−y, 1)#, moving up 1: 1.">Answer</button></div></div>
+  <div class="q"><b>2</b><div>Top and left? Total? <button class="reveal" data-a="Top: #F = (−1, x)#, moving left 1: 1. Left: #F = (−y, 0)#, moving down: 0. Total #2#.">Answer</button></div></div>
+ </div>
+</section>
+
+<!-- 18 statement and why -->
+<section class="pg" data-t="03 The theorem and why" data-ep="3">
+ <div class="thm"><h4>Green’s theorem</h4><div>
+  Let <m>C</m> be a <b>simple</b> closed curve (it does not cross itself), made of smooth pieces, walked <b>counterclockwise</b>, around the region <m>R</m>. Let <m>P, Q</m> have continuous partial derivatives on an open set containing <m>R</m>. Then
+  <span class="m eq">∮_C P dx + Q dy = ∬_R (Q_x − P_y) dA</span>
+ </div></div>
+ <p style="font-size:15px"><m>∮</m> means “line integral round a closed loop”. <m>P dx + Q dy</m> is another way to write <m>F · dr</m>. Counterclockwise keeps the inside on your <b>left</b>.</p>
+ <div class="box"><h4>Definition: curl in the plane</h4><div>
+  <span class="m eq">\t{curl} F = Q_x − P_y</span>
+  It measures <b>turning</b>: put a tiny paddle wheel in the water. <m>Q_x</m>: does the upward flow grow to the right? <m>P_y</m>: does the rightward flow grow going up?
+ </div></div>
+ <h2 class="sec">Why: tiny squares</h2>
+ <p style="font-size:15px">Round a tiny square of side <m>h</m>: right and left sides give about <m>Q_x h · h</m>. Top and bottom give about <m>−P_y h · h</m>. So the loop is about curl × area.</p>
+ <svg class="fig" viewBox="0 0 360 200" id="cells"></svg>
+ <div class="cap">Each inner side is walked twice, in opposite directions. It cancels. Only the red outer edge is left.</div>
+ <p style="font-size:15px">Add all the tiny squares: left side gives the outer loop, right side gives <m>∬ \t{curl} dA</m>. That is Green.</p>
+ <div class="see"><b>See</b><div style="font-size:14.5px"><m>(−y, x)</m>: curl <m>= 1 − (−1) = 2</m>. Unit square area 1: <m>2 · 1 = 2</m>. Same as the four sides. ✓</div></div>
+</section>
+
+<!-- 19 proof, area, hole -->
+<section class="pg" data-t="03 Proof, area and the hole" data-ep="3">
+ <svg class="fig" viewBox="0 0 360 170" id="slab"></svg>
+ <div class="proof"><h4>Proof for a simple region <m>a &lt;= x &lt;= b</m>, <m>g_1(x) &lt;= y &lt;= g_2(x)</m></h4><ol>
+  <li>Inside: <m>∬ P_y dA = ∫_a^b [P(x, g_2) − P(x, g_1)] dx</m>.</li>
+  <li>On <m>C</m> the bottom goes right and the top goes left, and the sides have <m>dx = 0</m>.</li>
+  <li>So <m>∮ P dx = ∫_a^b [P(x, g_1) − P(x, g_2)] dx</m>.</li>
+  <li>Hence <m>∮ P dx = −∬ P_y dA</m>.</li>
+  <li>The same, sideways, gives <m>∮ Q dy = ∬ Q_x dA</m>. Add.</li></ol><div class="qed">∎</div></div>
+ <div class="box"><h4>Rule: area from the edge (counterclockwise)</h4><div>
+  <span class="m eq">A = ∮ x dy = −∮ y dx</span>
+  <span class="m eq">A = \frac{1}{2} ∮ (x dy − y dx)</span>
+  <b>Why?</b> <m>(0, x)</m> has curl 1, so the double integral is just the area.
+ </div></div>
+ <div class="see"><b>See</b><div style="font-size:14.5px">Ellipse <m>x = a cos t</m>, <m>y = b sin t</m>: <m>x dy − y dx = ab dt</m>. So <m>A = \frac{1}{2} · ab · 2π = πab</m>.</div></div>
+ <div class="warn"><h4>The hole trap</h4>
+  <p style="font-size:14.5px"><m>G = (\frac{−y}{r^2}, \frac{x}{r^2})</m> has curl 0 away from the origin. Yet on the unit circle <m>G · r′ = 1</m>, so the loop is <m>2π</m>, not 0. <m>G</m> does not exist at <m>(0, 0)</m>, so Green does <b>not</b> apply to the disc. That is also why <m>G</m> has no potential.</p>
+  <svg class="fig" viewBox="0 0 360 150" id="hole"></svg></div>
+ <div class="side tip"><b>Holes</b><span>With a ring-shaped region, add both edges: outer counterclockwise, inner <b>clockwise</b>. Then Green works again.</span></div>
+</section>
+
+<!-- 20 examples -->
+<section class="pg" data-t="03 Examples 9–12" data-ep="3">
+ <div class="ex"><h4><span>Example 9</span><m>∮ (y^2 dx + 3x dy)</m> round <m>0 &lt;= x, y &lt;= 1</m> <em class="on">on-ramp</em></h4><div class="sol">
+  <b>Solution</b><m>P = y^2</m>, <m>Q = 3x</m>: curl <m>3 − 2y</m>.
+  <m>∫_0^1 ∫_0^1 (3 − 2y) dy dx = 2</m>
+  <span class="why">Check by sides: bottom 0, right 3, top −1, left 0. Total 2. ✓</span>
+  <div class="ans"><m>2</m></div></div></div>
+ <div class="ex"><h4><span>Example 10</span><m>F = (−y, x)</m>, circle of radius 3 <em>standard</em></h4><div class="sol">
+  <b>Solution</b>Curl is 2 everywhere. Disc area <m>9π</m>.
+  <span class="why">A constant curl: just multiply by the area.</span>
+  <div class="ans"><m>18π</m></div></div></div>
+ <div class="ex"><h4><span>Example 11</span><m>∮ (5y dx + 2x dy)</m>, <b>clockwise</b>, area 4 <em class="tr">trap</em></h4><div class="sol">
+  <b>Solution</b>Curl <m>= 2 − 5 = −3</m>. Counterclockwise: <m>−12</m>.
+  <span class="why">The trap: Green is for counterclockwise. Clockwise flips the sign.</span>
+  <div class="ans"><m>+12</m></div></div></div>
+ <div class="ex"><h4><span>Example 12</span><m>∮ (−y^3 dx + x^3 dy)</m> on the unit circle <em>detailed</em></h4><div class="sol">
+  <b>Solution</b>Curl <m>= 3x^2 + 3y^2 = 3r^2</m>.
+  <span class="why"><m>Q_x − P_y = 3x^2 − (−3y^2)</m>. Minus a negative adds.</span>
+  <m>∫_0^{2π} ∫_0^1 3r^2 · r dr dθ = 2π · \frac{3}{4}</m>
+  <span class="why">Polar area is <m>r dr dθ</m>: do not lose the extra <m>r</m>.</span>
+  <div class="ans"><m>\frac{3π}{2}</m></div></div></div>
+</section>
+
+<!-- 21 practice -->
+<section class="pg" data-t="03 Practice" data-ep="3">
+ <div class="prob"><div class="goalmini">You can use curl × area.</div>
+  <h4>Problem 5 &nbsp;Warm up <span class="stars" data-ep="3"></span></h4>
+  <div class="parts">
+   <div class="part">(1) Curl of <m>(3y, 7x)</m>? <button class="reveal" data-a="#7 − 3 = 4#">Answer</button></div>
+   <div class="part">(2) <m>∮ (y dx + 4x dy)</m>, square of side 2. <button class="reveal" data-a="Curl #3#, area #4#: #12#.">Answer</button></div>
+   <div class="part">(3) <m>∮ x dy</m> round a 3 by 4 rectangle. <button class="reveal" data-a="The area: #12#.">Answer</button></div>
+   <div class="part">(4) <m>∮ y dx</m> round a 2 by 7 rectangle. <button class="reveal" data-a="Curl #−1#, so #−14#.">Answer</button></div>
+   <div class="part">(5) Area of <m>\frac{x^2}{9} + \frac{y^2}{4} = 1</m>? <button class="reveal" data-a="#π · 3 · 2 = 6π#">Answer</button></div>
+  </div></div>
+ <div class="prob"><h4>Problem 6 &nbsp;The curl changes</h4>
+  <div class="parts">
+   <div class="part">(1) <m>∮ xy dy</m>, <m>0 &lt;= x &lt;= 1</m>, <m>0 &lt;= y &lt;= 2</m>. <button class="reveal" data-a="Curl #y#: #∫_0^1 ∫_0^2 y dy dx = 2#.">Answer</button></div>
+   <div class="part">(2) <m>∮ xy dy</m>, triangle <m>(0, 0), (1, 0), (1, 1)</m>. <button class="reveal" data-a="#∫_0^1 ∫_0^x y dy dx = \frac{1}{6}#">Answer</button></div>
+   <div class="part">(3) <m>∮ x^2 y dy</m>, <m>[0, 2] × [0, 3]</m>. <button class="reveal" data-a="Curl #2xy#: #4 · \frac{9}{2} = 18#.">Answer</button></div>
+   <div class="part">(4) <m>∮ (−x^2 y dx + x y^2 dy)</m>, unit circle. <button class="reveal" data-a="Curl #r^2#: #2π · \frac{1}{4} = \frac{π}{2}#.">Answer</button></div>
+   <div class="part">(5) <m>G</m> (hole field) round a circle of radius 1 centred at <m>(5, 0)</m>. <button class="reveal" data-a="#0#: the origin is outside, curl is 0, Green applies.">Answer</button></div>
+  </div></div>
+</section>
+
+<!-- 22 together, mistake, further -->
+<section class="pg" data-t="03 Together and mistakes" data-ep="3">
+ <div class="together"><div class="tag">Together</div>
+  <p><m>∮ (−2y dx + x dy)</m> round a 3 by 2 rectangle.</p>
+  <p style="margin-top:8px"><b>1</b> <m>Q_x =</m> <span class="blank" data-k="1"></span> and <m>P_y =</m> <span class="blank" data-k="−2"></span></p>
+  <p><b>2</b> curl <m>= Q_x − P_y =</m> <span class="blank" data-k="3"></span></p>
+  <p><b>3</b> area <m>=</m> <span class="blank" data-k="6"></span>, so the loop <m>=</m> <span class="blank" data-k="18"></span></p>
+  <div class="picks"><button>6</button><button>−1</button><button>−2</button><button>18</button><button>1</button><button>3</button></div>
+  <p class="done">Curl 3 times area 6 is 18.</p>
+ </div>
+ <div class="cm"><span class="nar">Homework on a napkin</span>
+  <div class="say j" data-mood="happy"><div>Curl of <m>(3y, 7x)</m>: <m>P_y − Q_x = −4</m>.</div></div>
+  <div class="say d" data-mood="facepalm"><div>Backwards. <b>Q</b>ueue first: <m>Q_x</m>, then subtract <m>P_y</m>.</div></div></div>
+ <div class="warn"><h4>Common mistake: curl backwards</h4>
+  <p class="no"><m>P_y − Q_x</m></p>
+  <p class="yes"><m>Q_x − P_y</m></p>
+  <p style="font-size:14.5px">Test with <m>(−y, x)</m>: it spins counterclockwise, so its curl must be <b>+</b>2. <b>Rule:</b> <m>Q_x</m> first. And before using Green, look for a hole inside.</p></div>
+ <div class="further"><div class="tag">Think further</div>
+  <p>The straight wind <m>(y, 0)</m> never turns a corner. Why is its curl not 0?</p>
+  <svg class="fig" viewBox="0 0 360 140" id="shear"></svg>
+  <div class="part"><button class="reveal" data-a="It blows harder higher up. A paddle wheel is pushed more on top than below, so it turns clockwise: curl #= 0 − 1 = −1#. That is the #−1# from page 16.">Show idea</button></div></div>
+</section>
+
+<!-- 23 episode 4 -->
+<section class="pg" data-t="04 Through the net" data-day="u54" data-ep="4">
+ <div class="strip"><div class="n">04</div><div><small>Episode 4 <span class="stars" data-ep="4"></span></small><h1>Flux, divergence, Stokes</h1></div></div>
+ <a class="les" href="../lesson.html#u54"><b>Lesson</b>Day 54: flux, Stokes and divergence ›</a>
+ <div class="goal"><b>Learning<br>goal</b><div>Find how much flows through a surface, and use divergence and curl to get it the easy way.</div></div>
+ <p class="lead">A fishing net in the tide: only the water that crosses <b>through</b> the net counts. This amount is the <b>flux</b>. It measures heat leaving a house and electric charge inside a box.</p>
+ <div class="cm"><span class="nar">A door, and three winds of strength 1</span>
+  <svg class="fig" viewBox="0 0 360 150" id="door"></svg>
+  <div class="say j" data-mood="think"><div>Same wind strength, but different amounts get through?</div></div>
+  <div class="say d" data-mood="point"><div>Yes. Take <m>F · n</m>, where <m>n</m> is the <b>unit normal</b>: length 1, at a right angle to the surface.</div></div>
+ </div>
+ <div class="think"><div class="tag">Think first</div>
+  <div class="q"><b>1</b><div><m>F = (3, 1, 5)</m> through a floor in the plane <m>z = 0</m>, upward. <m>F · n</m>? <button class="reveal" data-a="#n = (0, 0, 1)#, so #F · n = 5#.">Answer</button></div></div>
+  <div class="q"><b>2</b><div>The floor is 2 by 4. How much crosses per second? <button class="reveal" data-a="#5 · 8 = 40#">Answer</button></div></div>
+ </div>
+ <div class="box"><h4>Definition: flux</h4><div>
+  <span class="m eq">\t{flux} = ∬_S F · n dS</span>
+  <m>dS</m> is a tiny piece of surface area. For a <b>closed</b> surface (no edge, like a ball or a box) <m>n</m> points <b>outward</b>, and we write <m>∯</m>. Positive flux: more flows out than in.
+ </div></div>
+</section>
+
+<!-- 24 divergence -->
+<section class="pg" data-t="04 Divergence theorem" data-ep="4">
+ <div class="box"><h4>Definition: divergence</h4><div>
+  <span class="m eq">\t{div} F = P_x + Q_y + R_z</span>
+  Each part is differentiated in its <b>own</b> letter. It is a number at each point, not an arrow. Positive: a <b>source</b> (spreading out). Negative: a <b>drain</b>.
+ </div></div>
+ <div class="thm"><h4>Divergence theorem</h4><div>
+  <m>E</m> is a solid bounded by a closed, piecewise smooth surface <m>S</m> with outward normal <m>n</m>, and <m>F</m> has continuous partial derivatives on an open set containing <m>E</m>. Then
+  <span class="m eq">∯_S F · n dS = ∭_E \t{div} F dV</span>
+ </div></div>
+ <svg class="fig" viewBox="0 0 360 180" id="tiny"></svg>
+ <p style="font-size:15px"><b>Why:</b> take a tiny box. Through its two <m>x</m> faces the net outflow is about <m>P(x + h) − P(x)</m> times the face area, which is <m>P_x dV</m>. The <m>y</m> and <m>z</m> faces give <m>Q_y dV</m> and <m>R_z dV</m>. Between neighbouring boxes, what leaves one enters the next, so inner faces cancel. Only the outer skin remains.</p>
+ <div class="see"><b>See</b><div style="font-size:14.5px"><m>F = (x, 2y, 3z)</m>, cube <m>0 &lt;= x, y, z &lt;= 2</m>: <m>\t{div} = 1 + 2 + 3 = 6</m>, volume 8, flux <m>48</m>. No need for six face integrals.</div></div>
+ <div class="box"><h4>The flat version (flux across a loop)</h4><div>
+  <span class="m eq">∮_C F · n ds = ∬_R (P_x + Q_y) dA</span>
+  Green used on <m>(−Q, P)</m>. Check <m>(x, y)</m> on radius 2: <m>2 · 4π = 8π</m>, and <m>F · n = 2</m> times length <m>4π</m> is <m>8π</m>. ✓
+ </div></div>
+</section>
+
+<!-- 25 curl in space, Stokes, identities -->
+<section class="pg" data-t="04 Curl and Stokes" data-ep="4">
+ <div class="box"><h4>Definition: curl in space</h4><div>
+  <span class="m eq">∇ × F = (R_y − Q_z, P_z − R_x, Q_x − P_y)</span>
+  An arrow: it points along the spin axis. Its third part is the flat curl of Green.
+ </div></div>
+ <div class="thm"><h4>Stokes’ theorem</h4><div>
+  <m>S</m> is a piecewise smooth surface with one chosen side <m>n</m>, and its edge <m>C</m> is a closed curve walked by the <b>right-hand rule</b> (fingers along <m>C</m>, thumb shows <m>n</m>). <m>F</m> has continuous partials near <m>S</m>. Then
+  <span class="m eq">∮_C F · dr = ∬_S (∇ × F) · n dS</span>
+ </div></div>
+ <svg class="fig" viewBox="0 0 360 180" id="stokes"></svg>
+ <div class="cap">A dome and a flat disc with the same rim give the same number. Pick the flat one.</div>
+ <p style="font-size:15px"><b>Why:</b> tiny patches again. Each inner side is walked both ways and cancels, leaving the rim. On a flat surface in the <m>xy</m>-plane it <i>is</i> Green.</p>
+ <div class="see"><b>See</b><div style="font-size:14.5px"><m>F = (−y, x, 0)</m>, rim <m>x^2 + y^2 = 4</m>: <m>∇ × F = (0, 0, 2)</m>, <m>n = (0, 0, 1)</m>, loop <m>= 2 · 4π = 8π</m>.</div></div>
+ <div class="box"><h4>Two identities (mixed partials cancel)</h4><div>
+  <span class="m eq">\t{div}(∇ × F) = 0</span><span class="m eq">∇ × (∇f) = 0</span>
+  <b>Why:</b> <m>\t{div}(∇ × F)</m> is<span class="m eq">(R_{yx} − Q_{zx}) + (P_{zy} − R_{xy})</span><span class="m eq">+ (Q_{xz} − P_{yz})</span> Equal mixed partials cancel in three pairs. In <m>∇ × ∇f</m> each slot is like <m>f_{zy} − f_{yz} = 0</m>.
+ </div></div>
+</section>
+
+<!-- 26 examples -->
+<section class="pg" data-t="04 Examples 13–16" data-ep="4">
+ <div class="ex"><h4><span>Example 13</span><m>F = (x^2, xy, z)</m>. Find <m>\t{div} F</m> and <m>∇ × F</m> <em class="on">on-ramp</em></h4><div class="sol">
+  <b>Solution</b><m>\t{div} = 2x + x + 1 = 3x + 1</m>.
+  <span class="why">Each part in its own letter.</span>
+  <m>∇ × F = (0 − 0, 0 − 0, y − 0)</m>
+  <span class="why">Only <m>Q_x = y</m> survives.</span>
+  <div class="ans"><m>3x + 1</m> and <m>(0, 0, y)</m></div></div></div>
+ <div class="ex"><h4><span>Example 14</span><m>F = (x^2, 0, 0)</m>, flux out of the unit cube <em>standard</em></h4><div class="sol">
+  <b>Solution</b><m>\t{div} = 2x</m>, so <m>∫_0^1 2x dx · 1 · 1 = 1</m>.
+  <span class="why">Face check: right face <m>x = 1</m> gives 1, left face gives 0. ✓</span>
+  <div class="ans"><m>1</m></div></div></div>
+ <div class="ex"><h4><span>Example 15</span><m>F = (0, 0, z)</m> through the dome <m>z = \sqrt{1 − x^2 − y^2}</m>, outward <em class="tr">trap</em></h4><div class="sol">
+  <svg class="fig" viewBox="0 0 360 150" id="lid"></svg>
+  <b>Solution</b>The dome is <strong>open</strong>. Add the flat lid disc <m>z = 0</m> to close it.
+  <span class="why">The trap: the divergence theorem needs a closed surface.</span>
+  Total <m>= ∭ 1 dV = \frac{2π}{3}</m> (half a ball). Lid flux: <m>F = 0</m> there, so 0.
+  <div class="ans">dome <m>= \frac{2π}{3} − 0 = \frac{2π}{3}</m></div></div></div>
+ <div class="ex"><h4><span>Example 16</span><m>F = (x^3, y^3, z^3)</m>, flux out of the unit sphere <em>detailed</em></h4><div class="sol">
+  <b>Solution</b><m>\t{div} = 3x^2 + 3y^2 + 3z^2 = 3r^2</m>.
+  <span class="why">It depends only on <m>r</m>: cut the ball into thin shells of volume <m>4π r^2 dr</m> (spherical coordinates, Chapter 10: <m>∫∫ sin φ dφ dθ = 4π</m>).</span>
+  <m>∫_0^1 3r^2 · 4π r^2 dr = 12π ∫_0^1 r^4 dr</m>
+  <div class="ans"><m>\frac{12π}{5}</m></div></div></div>
+</section>
+
+<!-- 27 practice -->
+<section class="pg" data-t="04 Practice" data-ep="4">
+ <div class="prob"><div class="goalmini">You can find flux with divergence.</div>
+  <h4>Problem 7 &nbsp;Flux <span class="stars" data-ep="4"></span></h4>
+  <div class="parts">
+   <div class="part">(1) <m>\t{div}(xy, y^2, z^3)</m> at <m>(1, 2, 1)</m>? <button class="reveal" data-a="#y + 2y + 3z^2 = 2 + 4 + 3 = 9#">Answer</button></div>
+   <div class="part">(2) Flux of <m>(x, y, z)</m> out of a cube of side 2? <button class="reveal" data-a="#3 · 8 = 24#">Answer</button></div>
+   <div class="part">(3) Flux of <m>(x, y, z)</m> out of the unit sphere? <button class="reveal" data-a="#3 · \frac{4}{3}π = 4π#">Answer</button></div>
+   <div class="part">(4) Flux of <m>(x, 3y)</m> across the unit circle? <button class="reveal" data-a="#\t{div} = 4#, area #π#: #4π#.">Answer</button></div>
+   <div class="part">(5) Flux of <m>(−y, x)</m> across a circle of radius 2? <button class="reveal" data-a="#0#: the arrows run along the circle, none cross.">Answer</button></div>
+  </div></div>
+ <div class="prob"><h4>Problem 8 &nbsp;Curl and Stokes</h4>
+  <div class="parts">
+   <div class="part">(1) <m>∇ × (y, z, x)</m>? <button class="reveal" data-a="#(−1, −1, −1)#">Answer</button></div>
+   <div class="part">(2) <m>∇ × (z, x, y)</m>? <button class="reveal" data-a="#(1, 1, 1)#">Answer</button></div>
+   <div class="part">(3) Loop of <m>(−3y, 3x, 0)</m> on the unit circle? <button class="reveal" data-a="Curl #z# part #6#, area #π#: #6π#.">Answer</button></div>
+   <div class="part">(4) Loop of <m>(y, z, x)</m> on the unit circle, <m>z = 0</m>? <button class="reveal" data-a="#(−1, −1, −1) · (0, 0, 1) = −1#, times #π#: #−π#.">Answer</button></div>
+   <div class="part">(5) Flux of <m>∇ × F</m> out of a whole sphere? <button class="reveal" data-a="#0#: no edge, and #\t{div}(∇ × F) = 0#.">Answer</button></div>
+  </div></div>
+</section>
+
+<!-- 28 together, mistake, further -->
+<section class="pg" data-t="04 Together and mistakes" data-ep="4">
+ <div class="together"><div class="tag">Together</div>
+  <p>Flux of <m>(2x + sin y, 3y, −z)</m> out of the unit cube.</p>
+  <p style="margin-top:8px"><b>1</b> <m>P_x =</m> <span class="blank" data-k="2"></span> (<m>sin y</m> is frozen)</p>
+  <p><b>2</b> <m>Q_y =</m> <span class="blank" data-k="3"></span> and <m>R_z =</m> <span class="blank" data-k="−1"></span></p>
+  <p><b>3</b> flux <m>=</m> div × volume <m>=</m> <span class="blank" data-k="4"></span></p>
+  <div class="picks"><button>3</button><button>1</button><button>4</button><button>−1</button><button>6</button><button>2</button></div>
+  <p class="done">2 + 3 − 1 = 4, and the cube has volume 1.</p>
+ </div>
+ <div class="cm"><span class="nar">Back on the car deck</span>
+  <div class="say j" data-mood="proud"><div><m>F = (2x, y, z)</m>. On the far face <m>x = 1</m> it is 2. So the flux is 2!</div></div>
+  <div class="say d" data-mood="wow"><div>One face out of six. The <m>y</m> and <m>z</m> faces leak too!</div></div></div>
+ <div class="warn"><h4>Common mistake: F on one face</h4>
+  <p class="no">flux <m>= F</m> at the far face <m>= 2</m></p>
+  <p class="yes"><m>∭ (2 + 1 + 1) dV = 4</m></p>
+  <p style="font-size:14.5px"><b>Rule:</b> take the rates, add them, then integrate over the solid. For an open surface, add the lid and subtract its flux.</p></div>
+ <div class="further"><div class="tag">Think further</div>
+  <p><m>F = \frac{(x, y, z)}{r^3}</m> (like the pull of a point charge) has <m>\t{div} F = 0</m> away from 0. Yet the flux out of the unit sphere is <m>4π</m>. Explain.</p>
+  <div class="part"><button class="reveal" data-a="#F# does not exist at the origin, which is inside, so the theorem does not apply. On the sphere #F · n = 1#, times area #4π#. It is the hole trap again, in space.">Show idea</button></div></div>
+</section>
+
+<!-- 29 explore -->
+<section class="pg explore" data-t="Explore: read a weather map">
+ <div class="strip"><div class="n">✦</div><div><small>Explore &amp; connect</small><h1>Read a weather map</h1></div></div>
+ <p style="font-size:15px">A forecaster looks at two numbers of the wind field <m>(P, Q)</m>: the divergence <m>P_x + Q_y</m> (spreading) and the curl <m>Q_x − P_y</m> (spinning).</p>
+ <svg class="fig" viewBox="0 0 360 250" id="weather"></svg>
+ <div class="cap">Toy model winds from the table below, not real weather data.</div>
+ <table class="tbl"><tr><th>toy wind</th><th>div</th><th>curl</th><th>picture</th></tr>
+  <tr><td><m>(x, y)</m></td><td>2</td><td>0</td><td>air spreading out</td></tr>
+  <tr><td><m>(−x, −y)</m></td><td>−2</td><td>0</td><td>air piling in</td></tr>
+  <tr><td><m>(−y, x)</m></td><td>0</td><td>2</td><td>pure eddy</td></tr>
+  <tr><td><m>(−x − y, x − y)</m></td><td>−2</td><td>2</td><td>in and around</td></tr></table>
+ <p style="font-size:15px">Real lows off the BC coast look like the last row: air flows <b>in</b> and turns <b>counterclockwise</b> (Northern Hemisphere, because the Earth rotates). Air piling in near the ground has to rise; rising air cools, and clouds and rain often form.</p>
+ <div class="side"><b>Other uses</b><span>Gauss’s law: electric charge shows up as divergence of the electric field. A <b>planimeter</b> traces a map’s edge and reads the area: Green’s theorem made of metal.</span></div>
+ <div class="cm"><div class="say j" data-mood="wow"><div>So a rain forecast is partly a divergence?</div></div>
+ <div class="say d" data-mood="laugh"><div>Bring an umbrella when the arrows point in.</div></div></div>
+</section>
+
+<!-- 30 tool 1 -->
+<section class="pg tool" data-t="Tech tool: two roads">
+ <div class="strip"><div class="n">⚙</div><div><small>Tech tool 1</small><h1>Does the road matter?</h1></div></div>
+ <p style="font-size:15px">Sail from <m>(0, 0)</m> to <m>(2, 2)</m> on <m>y = x + b x(2 − x)</m>. Slide the bulge <m>b</m>.</p>
+ <svg class="fig" viewBox="0 0 360 260" id="tool1"></svg>
+ <label>bulge <m>b</m> = <span id="u11bv">0</span></label><input type="range" id="u11b" min="-1" max="1" step="0.25" value="0">
+ <div class="read">
+  <div>work in <m>(y, 0)</m><b id="u11w1">0</b></div>
+  <div>work in <m>(y, x)</m><b id="u11w2">0</b></div>
+  <div>area between road and line<b id="u11ar">0</b></div>
+  <div>change from the straight road<b id="u11ch">0</b></div>
+ </div>
+ <p style="font-size:14px"><m>(y, 0)</m>: <m>∫_0^2 y dx = 2 + \frac{4b}{3}</m>. <m>(y, x) = ∇(xy)</m>: always <m>f(2, 2) − f(0, 0) = 4</m>.</p>
+ <div class="cm"><div class="say d" data-mood="point"><div>Look: the change in work equals the area in size. Green again: the curl of <m>(y, 0)</m> is <m>−1</m>.</div></div>
+ <div class="say j" data-mood="wow"><div>And the gradient field does not care at all!</div></div></div>
+</section>
+
+<!-- 31 tool 2 -->
+<section class="pg tool" data-t="Tech tool: the loop meter">
+ <div class="strip"><div class="n">⚙</div><div><small>Tech tool 2</small><h1>The loop meter</h1></div></div>
+ <p style="font-size:15px">Wind <m>F = (d x − s y, s x + d y)</m>. <m>d</m> spreads it, <m>s</m> spins it. Drop a round loop anywhere.</p>
+ <svg class="fig" viewBox="0 0 360 260" id="tool2"></svg>
+ <label>spread <m>d</m> = <span id="u11dv">0</span></label><input type="range" id="u11d" min="-2" max="2" step="0.5" value="0">
+ <label>spin <m>s</m> = <span id="u11sv">1</span></label><input type="range" id="u11s" min="-2" max="2" step="0.5" value="1">
+ <label>radius <m>R</m> = <span id="u11rv">1</span></label><input type="range" id="u11r" min="0.5" max="2" step="0.5" value="1">
+ <label>move the loop: centre <m>x</m> = <span id="u11cv">0</span></label><input type="range" id="u11c" min="-2" max="2" step="0.5" value="0">
+ <div class="read">
+  <div>curl <m>= 2s</m><b id="u11cu">0</b></div>
+  <div>div <m>= 2d</m><b id="u11di">0</b></div>
+  <div>work round the loop<b id="u11wk">0</b></div>
+  <div>flux out of the loop<b id="u11fx">0</b></div>
+ </div>
+ <div class="cm"><div class="say j" data-mood="think"><div>I move the loop and nothing changes?</div></div>
+ <div class="say d" data-mood="proud"><div>Curl and div are the same everywhere here. Only the <b>area</b> <m>πR^2</m> matters.</div></div></div>
+</section>
+
+<!-- 32 review summary -->
+<section class="pg review" data-t="Review: summary" data-day="u55">
+ <div class="strip"><div class="n">✔</div><div><small>Chapter 11 · Vector calculus</small><h1>Review</h1></div></div>
+ <a class="les" href="../lesson.html#u55"><b>Lesson</b>Day 55: weekly test ›</a>
+ <svg class="fig" viewBox="0 0 360 120" id="sumMap"></svg>
+ <div class="board"><h4>Delta’s summary</h4>
+  <small>❶ Field and length</small><span class="m eq">F = (P, Q), |F| = \sqrt{P^2 + Q^2}</span>
+  <small>Gradient test (no holes): <m>P_y = Q_x</m></small>
+  <br><small>❷ Work</small><span class="m eq">∫_C F · dr = ∫ F(r) · r′ dt</span>
+  <small>Length version: <m>ds = |r′| dt</m></small>
+  <br><small>❸ Green (counterclockwise)</small><span class="m eq">∮ P dx + Q dy = ∬ (Q_x − P_y) dA</span>
+  <small>❹ Divergence and curl</small><span class="m eq">\t{div} F = P_x + Q_y + R_z</span></div>
+ <div class="sum"><h4>One pattern: a derivative inside = values on the edge</h4>
+  <table class="tbl"><tr><th>theorem</th><th>edge = inside</th></tr>
+  <tr><td>gradient</td><td><m>f(B) − f(A) = ∫ ∇f · dr</m></td></tr>
+  <tr><td>Green</td><td><m>∮ F · dr = ∬ (Q_x − P_y) dA</m></td></tr>
+  <tr><td>Stokes</td><td><m>∮ F · dr = ∬ (∇ × F) · n dS</m></td></tr>
+  <tr><td>divergence</td><td><m>∯ F · n dS = ∭ \t{div} F dV</m></td></tr></table></div>
+ <p style="font-size:15px"><span class="hl">Check before you use one:</span> smooth on the <b>whole</b> inside (no hole), a <b>closed</b> surface for divergence, the right <b>direction</b> for loops, and speed <m>|r′|</m> for <m>ds</m>.</p>
+</section>
+
+<!-- 33 basic -->
+<section class="pg review" data-t="Review: Basic 01–10">
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>01 &nbsp;<m>F = (x − y, 2y)</m>. How long is the arrow at <m>(10, 4)</m>?</h4>
+  <div class="mc">
+   <button data-w="Added the parts: #6 + 8 = 14#. Walking 6 then 8 is 14, but the straight arrow is #\sqrt{36 + 64} = 10#. Rule: length is the root of the sum of squares.">14</button>
+   <button data-r="The arrow is #(6, 8)#, and #\sqrt{36 + 64} = 10#.">10</button>
+   <button data-w="Stopped before the root: #6^2 + 8^2 = 100#, and #10^2 = 100#, so the length is 10. Rule: take the square root last.">100</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>02 &nbsp;Find <m>∇f</m> for <m>f = x y^2</m> at <m>(1, 2)</m>.</h4>
+  <div class="part"><button class="reveal" data-a="#f_x = y^2 = 4#, #f_y = 2xy = 4#: #(4, 4)#.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>03 &nbsp;Which field is conservative?</h4>
+  <div class="mc">
+   <button data-w="#P_y = −1#, #Q_x = 1#: it spins. Its unit-circle loop is #2π#, not 0. Rule: compare #P_y# with #Q_x#.">(−y, x)</button>
+   <button data-w="#P_y = 3# but #Q_x = 2#. Round a unit square this gives #2 − 3 = −1#, not 0. Rule: the two crossed rates must be equal.">(3y, 2x)</button>
+   <button data-r="#P_y = 0 = Q_x#, and it is #∇(x^2 + 3y)#.">(2x, 3)</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>04 &nbsp;Work of <m>F = (x, 1)</m> straight from <m>(0, 0)</m> to <m>(4, 2)</m>.</h4>
+  <div class="part"><button class="reveal" data-a="#r = (4t, 2t)#, #F · r′ = 16t + 2#, #∫_0^1 = 8 + 2 = 10#.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>05 &nbsp;<m>F = (2x, 2y)</m>. Work from <m>(1, 1)</m> to <m>(3, 4)</m>.</h4>
+  <div class="mc">
+   <button data-w="Only the end value of #f = x^2 + y^2#: 25. The start #f(1, 1) = 2# was already there. Rule: end minus start.">25</button>
+   <button data-r="#f = x^2 + y^2#: #25 − 2 = 23#.">23</button>
+   <button data-w="End arrow times step: #(6, 8) · (2, 3) = 36#. The arrow was only #(2, 2)# at the start. Rule: use the potential or integrate.">36</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>06 &nbsp;Find the curl of <m>(5y, x^3)</m>.</h4>
+  <div class="part"><button class="reveal" data-a="#Q_x − P_y = 3x^2 − 5#.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>07 &nbsp;<m>∮ (4y dx + 9x dy)</m> round a region of area 2, counterclockwise.</h4>
+  <div class="mc">
+   <button data-r="Curl #9 − 4 = 5#, times area 2.">10</button>
+   <button data-w="Added: #(9 + 4) · 2 = 26#. Green subtracts: a unit square gives top #−4#, right #+9#, total 5. Rule: curl is #Q_x − P_y#.">26</button>
+   <button data-w="That is only the curl, #9 − 4 = 5#. With area 2 there is twice as much: 10. Rule: a constant curl times the area.">5</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>08 &nbsp;<m>F = (x^3, y^2, xz)</m>. Find <m>\t{div} F</m> at <m>(1, 3, 5)</m>.</h4>
+  <div class="part"><button class="reveal" data-a="#3x^2 + 2y + x = 3 + 6 + 1 = 10#.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>09 &nbsp;Flux of <m>(x, 5y, 0)</m> out of a box of volume 3.</h4>
+  <div class="mc">
+   <button data-w="Only #Q_y = 5#: #5 · 3 = 15#. #P_x = 1# also pushes flow out of the #x# faces. Rule: div adds all the rates.">15</button>
+   <button data-w="That is #\t{div} = 6# alone. Each unit of volume gives out 6, and there are 3. Rule: integrate div over the solid.">6</button>
+   <button data-r="#\t{div} = 1 + 5 = 6#, times volume 3.">18</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>10 &nbsp;<m>∇ × F = (0, 0, 3)</m>. Loop of <m>F</m> round the unit circle, counterclockwise from above.</h4>
+  <div class="part"><button class="reveal" data-a="Stokes: #3# times disc area #π#, so #3π#.">Show solution</button></div></div>
+</section>
+
+<!-- 34 standard -->
+<section class="pg review" data-t="Review: Standard 11–20">
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>11 &nbsp;Find <m>∇f</m> at <m>(1, 1)</m> for <m>f = ln(x^2 + 3y)</m>.</h4>
+  <div class="mc">
+   <button data-w="Only the inside rates #(2, 3)#. The ln also divides by the inside, #1 + 3 = 4#. Rule: rate of ln u is u′ over u.">(2, 3)</button>
+   <button data-r="Inside 4, inside rates 2 and 3: #(\frac{2}{4}, \frac{3}{4})#.">(1/2, 3/4)</button>
+   <button data-w="Forgot the inside rates: #\frac{1}{4}# in both slots. Moving #y# changes the inside 3 times as fast as 1. Rule: multiply by the inside rate.">(1/4, 1/4)</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>12 &nbsp;Find a potential of <m>(e^x y, e^x + 2y)</m>.</h4>
+  <div class="part"><button class="reveal" data-a="#P_y = e^x = Q_x#. #f = y e^x + g(y)#, #g′ = 2y#: #f = y e^x + y^2#.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>13 &nbsp;Which curve is a flow line of <m>(1, 2x)</m> through <m>(1, 3)</m>?</h4>
+  <div class="mc">
+   <button data-w="No constant: #y = x^2# gives 1 at #x = 1#, not 3. Rule: use the point to fix the constant.">y = x²</button>
+   <button data-w="Kept the slope 2 forever. At #x = 2# the field slope is 4. Rule: the slope Q over P changes from point to point.">y = 2x + 1</button>
+   <button data-r="#\frac{dy}{dx} = 2x#, so #y = x^2 + C#, and #1 + C = 3#.">y = x² + 2</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>14 &nbsp;<m>∫_C (x^2 + y^2) ds</m> round the circle of radius 2.</h4>
+  <div class="part"><button class="reveal" data-a="On the circle the function is 4. Length #4π#. Answer #16π#.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>15 &nbsp;<m>F = (0, xy)</m>: go right to <m>(2, 0)</m>, then up to <m>(2, 2)</m>. Work?</h4>
+  <div class="mc">
+   <button data-w="That is the straight line #y = x#. On this road #x = 2# all the way up. Rule: follow the given path.">8/3</button>
+   <button data-r="Bottom: #dy = 0#. Side: #∫_0^2 2y dy = 4#.">4</button>
+   <button data-w="Used #y = 2# on the whole side: #4 · 2 = 8#. #y# runs from 0 to 2, average 1, so push 2 over length 2. Rule: integrate a changing push.">8</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>16 &nbsp;Work of <m>(y + 1, x)</m> along any path from <m>(0, 0)</m> to <m>(4, 2)</m>.</h4>
+  <div class="part"><button class="reveal" data-a="#f = xy + x#: #8 + 4 = 12#.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>17 &nbsp;<m>∮ (x dy − y dx)</m> <b>clockwise</b> on <m>\frac{x^2}{16} + \frac{y^2}{9} = 1</m>.</h4>
+  <div class="mc">
+   <button data-w="That is counterclockwise: curl 2 times area #12π#. Walking the other way reverses every step. Rule: clockwise flips the sign.">24π</button>
+   <button data-w="Forgot the curl: #−12π# is minus the area. #(−y, x)# has curl #1 − (−1) = 2#. Rule: loop is curl times area.">−12π</button>
+   <button data-r="Curl 2, area #π · 4 · 3 = 12π#, clockwise: #−24π#.">−24π</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>18 &nbsp;<m>∮ (−y^3 dx + x^3 dy)</m> round the circle of radius 2.</h4>
+  <div class="part"><button class="reveal" data-a="Curl #3r^2#: #∫_0^{2π} ∫_0^2 3r^3 dr dθ = 12 · 2π = 24π#.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>19 &nbsp;Flux of <m>(x, y, z^2)</m> out of the unit cube.</h4>
+  <div class="mc">
+   <button data-w="Used #2z = 2#, its value on the top face only: #1 + 1 + 2 = 4#. #z# runs 0 to 1, so #2z# averages 1. Rule: integrate the divergence.">4</button>
+   <button data-r="#∭ (2 + 2z) dV = 2 + 1 = 3#.">3</button>
+   <button data-w="Dropped #R_z = 2z#: only #1 + 1 = 2#. The top face lets out #z^2 = 1#, the bottom 0, so that part is 1. Rule: add all three rates.">2</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>20 &nbsp;Loop of <m>(3y, −x, z)</m> on the unit circle in <m>z = 0</m>, counterclockwise from above.</h4>
+  <div class="part"><button class="reveal" data-a="Curl #z# part #−1 − 3 = −4#, times area #π#: #−4π#.">Show solution</button></div></div>
+</section>
+
+<!-- 35 boss -->
+<section class="pg review boss" data-t="Boss battle and chapter clear">
+ <div class="strip"><div class="n">☠</div><div><small>Challenge 21–25</small><h1>Boss battle!</h1></div></div>
+ <div class="cm">
+  <svg class="fig" viewBox="0 0 360 150" id="bossArt"></svg>
+  <div class="hp" data-hits="5">BOSS HP <i></i></div>
+  <div class="say d" data-mood="point"><div>The Curl Kraken, spinning up the strait! Each problem takes one fifth of its HP.</div></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>21 &nbsp;Loop of <m>3 (\frac{−y}{r^2}, \frac{x}{r^2})</m> round the unit circle, counterclockwise.</h4>
+  <div class="mc">
+   <button data-w="Used Green with curl 0. But the origin is inside, where the field does not exist. On the circle #F · r′ = 3#, not 0. Rule: check for holes first.">0</button>
+   <button data-r="On the unit circle #F · r′ = 3# at every point, over #2π#: #6π#.">6π</button>
+   <button data-w="That is 3 times the disc area #π#. No area integral is allowed with a hole: integrate #3# over #t# from 0 to #2π#. Rule: go round the loop itself.">3π</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>22 &nbsp;Prove <m>∮ ∇f · dr = 0</m> for any loop, in two different ways.</h4>
+  <div class="part"><button class="reveal" data-a="One: the loop ends at its start, so #f(B) − f(A) = 0#. Two: Stokes turns it into the flux of #∇ × ∇f#, which is 0, when the second partials are continuous.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>23 &nbsp;<m>F = (0, 0, z + 1)</m>. Flux up through the unit dome (no lid).</h4>
+  <div class="part"><button class="reveal" data-a="Closed total #= ∭ 1 dV = \frac{2π}{3}#. Lid: #n = (0, 0, −1)#, #F · n = −1#, flux #−π#. Dome #= \frac{2π}{3} − (−π) = \frac{5π}{3}#.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>24 &nbsp;<m>F = (x + y^2, y + z^2, z + x^2)</m>. Flux out of the sphere of radius 2.</h4>
+  <div class="mc">
+   <button data-w="That is the ball’s volume. #\t{div} = 3# multiplies it: each unit of volume gives out 3. Rule: flux is the integral of div.">32π/3</button>
+   <button data-w="Used the area #4π · 4 = 16π#. The theorem integrates over the solid: volume #\frac{32π}{3}#. Rule: #R^3# for volume.">16π</button>
+   <button data-r="#\t{div} = 3# (the squares use other letters). #3 · \frac{32π}{3} = 32π#.">32π</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>25 &nbsp;Show the area inside <m>x = cos^3 t</m>, <m>y = sin^3 t</m> is <m>\frac{3π}{8}</m>.</h4>
+  <div class="part"><button class="reveal" data-a="#x dy − y dx = 3 sin^2 t cos^2 t dt = \frac{3}{4} sin^2 2t dt#. Over #0# to #2π#, #sin^2 2t# integrates to #π#. So #A = \frac{1}{2} · \frac{3π}{4} = \frac{3π}{8}#.">Show solution</button></div></div>
+ <div class="cm clear">
+  <span class="sfx">Chapter clear!</span>
+  <svg class="fig" viewBox="0 0 360 122" id="clearArt"></svg>
+  <p style="font-weight:700">Stars this chapter: <span class="startotal">0</span></p>
+  <div class="say j" data-mood="cheer"><div>Arrows, loops, swirls and leaks. And the ferry has docked!</div></div>
+  <div class="say d" data-mood="laugh"><div>Next, Chapter 12: predict the future with differential equations.</div></div></div>
+</section>
+
+</div>
+
+<nav id="bar"><button id="prev">‹</button><button id="cbtn">Contents</button><span id="pno"></span><button class="nx" id="next">Next ›</button></nav>
+<div id="toc"><div><h3>Contents</h3><div id="tocl"></div></div></div>
+<script src="book.js"></script>
+<script src="toon.js"></script>
+<script>
+/* pictures and tools of chapter 11. Maps use the same scale on both axes, so angles are true. */
+const u11_tag=(x,y,t,c=INK,s=12,a='middle')=>label(x,y,t,{c,s,a,halo:true});
+const u11_dot=(x,y,c='#ffc93c',r=5)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" stroke="#1d2433" stroke-width="1.5"/>`;
+/* a small arrow from (x1, y1) to (x2, y2): head grows with the length */
+const u11_a=(x1,y1,x2,y2,c=INK,w=2)=>{const L=Math.hypot(x2-x1,y2-y1);if(L<1.5)return `<circle cx="${x1}" cy="${y1}" r="2" fill="${c}"/>`;const a=Math.atan2(y2-y1,x2-x1),h=Math.min(7,L*.45),p=d=>`${(x2-h*Math.cos(a+d)).toFixed(1)} ${(y2-h*Math.sin(a+d)).toFixed(1)}`;
+ return stroke(`M${(+x1).toFixed(1)} ${(+y1).toFixed(1)}L${(+x2).toFixed(1)} ${(+y2).toFixed(1)}M${p(.5)}L${(+x2).toFixed(1)} ${(+y2).toFixed(1)}L${p(-.5)}`,c,w)};
+/* field F around the centre (cx, cy), unit = u pixels; pts = list of points; k = pixels per unit of F */
+const u11_field=(F,cx,cy,u,pts,k,c='#2f7de1',w=2)=>pts.map(([x,y])=>{const[P,Q]=F(x,y),X=cx+u*x,Y=cy-u*y;return u11_a(X-P*k/2,Y+Q*k/2,X+P*k/2,Y-Q*k/2,c,w)}).join('');
+/* the same, but each arrow starts at its point */
+const u11_grid=(xs,ys)=>xs.flatMap(x=>ys.map(y=>[x,y]));
+const u11_ring=(n,r)=>Array.from({length:n},(_,i)=>[r*Math.cos(2*Math.PI*i/n),r*Math.sin(2*Math.PI*i/n)]);
+const u11_ferry=(x,y,k=1)=>`<g transform="translate(${x} ${y}) scale(${k})" stroke="#1d2433" stroke-width="1.5" stroke-linejoin="round"><path d="M-22 0H22L15 9H-15Z" fill="#fff"/><path d="M-14 0V-8H12V0" fill="#e8f1fd"/><rect x="-4" y="-16" width="8" height="8" fill="#ef5f6b"/></g>`;
+const u11_coast=h=>`<rect width="360" height="${h}" rx="10" fill="#bfe0f5"/><path d="M0 ${h*.3}L60 ${h*.38}L140 ${h*.62}L215 ${h*.86}L250 ${h}H0Z" fill="#b9dca8" stroke="#1d2433" stroke-width="1.5"/><path d="M262 0H360V${h}H318L300 ${h*.66}L322 ${h*.5}L286 ${h*.3}L296 ${h*.14}Z" fill="#e8dfc4" stroke="#1d2433" stroke-width="1.5"/>`;
+const u11_wind=(x,y)=>[22+10*Math.sin(y/34),12*Math.cos(x/50)+4];
+const u11_winds=(pts,c='#0e5fa8')=>pts.map(([x,y])=>{const[u,v]=u11_wind(x,y);return u11_a(x-u/2,y+v/2,x+u/2,y-v/2,c,2)}).join('');
+
+S('coverArt',u11_coast(200)+u11_winds([[30,30],[75,25],[120,30],[165,28],[210,25],[250,40],[70,70],[115,70],[160,75],[205,70],[250,85],[190,115],[240,125],[285,130],[240,165],[280,180]])+u11_ferry(150,112,1.2)+toonAt('j','wow',20,115,.95)+toonAt('d','point',275,8,.9)+u11_tag(132,188,'Vancouver Island',INK,11)+u11_tag(326,108,'Vancouver',INK,11));
+
+S('strait',u11_coast(200)+u11_winds(u11_grid([34,78,122,166,210,254],[26,58,90]).filter(([x,y])=>!(x<80&&y>60)).concat([[190,122],[234,122],[278,124],[240,156],[284,166]]))+stroke('M290 70Q236 130 128 116','#ef5f6b',2.5,'stroke-dasharray="7 5"')+u11_ferry(186,108)+u11_tag(62,186,'the Island')+u11_tag(324,104,'mainland')+u11_tag(120,150,'ferry route','#c9414c',11));
+
+{const O=[120,135],u=24,X=x=>O[0]+u*x,Y=y=>O[1]-u*y;let g='';for(let i=0;i<=8;i++)g+=stroke(`M${X(i)} 8V${O[1]}`,'#dde3ec',1);for(let j=0;j<=5;j++)g+=stroke(`M${O[0]} ${Y(j)}H${X(8)}`,'#dde3ec',1);
+ S('legs',bg(170)+g+stroke(`M${X(1)} ${Y(3)}H${X(5)}V${Y(5)}`,'#7a5cd6',2,'stroke-dasharray="5 4"')+arrow(X(1),Y(3),X(5),Y(5),'#ef5f6b',4)+u11_dot(X(1),Y(3))+u11_tag(X(1)-8,Y(3)+4,'(1, 3)',INK,12,'end')+u11_tag(X(3),Y(3)+17,'P = 4','#7a5cd6',13)+u11_tag(X(5)+8,Y(4)+4,'Q = 2','#7a5cd6',13,'start')+u11_tag(X(2.6),Y(4.5),'length √20','#c9414c',13)+u11_tag(60,28,'F = (x + y, 2x)',INK,13))}
+
+{const P=u11_ring(8,1.6).concat(u11_ring(4,.8));
+ S('patterns',bg(180)+u11_field((x,y)=>[x,y],90,82,40,P,13,'#2f7de1')+u11_field((x,y)=>[-y,x],270,82,40,P,15,'#ef5f6b')+u11_dot(90,82,'#1d2433',3)+u11_dot(270,82,'#1d2433',3)+u11_tag(90,170,'(x, y): spreading','#2f7de1')+u11_tag(270,170,'(−y, x): spinning','#c9414c'))}
+
+{const c=[180,95],u=34;let s=bg(190);[[2.4,'#dcefc9'],[1.8,'#cbe5ad'],[1.2,'#e8e2a8'],[.6,'#efd294']].forEach(([r,f])=>s+=`<circle cx="${c[0]}" cy="${c[1]}" r="${r*u}" fill="${f}" stroke="#7a5a3a" stroke-width="1.5"/>`);
+ s+=u11_ring(8,1.2).map(([x,y])=>u11_a(c[0]+u*x,c[1]-u*y,c[0]+u*x*1.5,c[1]-u*y*1.5,'#ef5f6b',2.5)).join('')+u11_ring(4,2.2).map(([x,y],i)=>{const X=x*.707-y*.707,Y=x*.707+y*.707;return u11_a(c[0]+u*X*.55,c[1]-u*Y*.55,c[0]+u*X*.55*1.5,c[1]-u*Y*.55*1.5,'#ef5f6b',1.8)}).join('')+u11_dot(c[0],c[1],'#1d2433',3)+u11_tag(314,30,'uphill','#c9414c')+u11_tag(52,30,'low in middle','#5b6576',11);S('hillGrad',s)}
+
+{let s=bg(180);[20,42,64].forEach(r=>s+=`<circle cx="90" cy="82" r="${r}" fill="none" stroke="#2f7de1" stroke-width="2"/>`+u11_a(90+4,82-r,90-5,82-r,'#2f7de1',2.5));
+ const X=x=>270+22*x,Y=y=>82-22*y;s+=stroke(`M${X(-3.3)} 82H${X(3.3)}M270 ${Y(-3.3)}V${Y(3.3)}`,'#9aa3b2',1.2);
+ [1,3].forEach(C=>[[1,1],[-1,1],[1,-1],[-1,-1]].forEach(([sx,sy])=>{let d='';for(let x=C/3;x<=3.001;x+=.05)d+=(d?'L':'M')+X(sx*x).toFixed(1)+' '+Y(sy*C/x).toFixed(1);s+=stroke(d,'#ef5f6b',2);const x=Math.sqrt(C),m=[sx*x,sy*C/x];s+=u11_a(X(m[0]),Y(m[1]),X(m[0])+10*sx*.707,Y(m[1])+10*sy*.707,'#ef5f6b',2.5)}));
+ S('flow',s+u11_tag(90,172,'circles','#2f7de1')+u11_tag(270,172,'xy = C','#c9414c'))}
+
+/* episode 2 */
+{const row=(y,f,t,c)=>u11_ferry(74,y+2,.9)+stroke(`M108 ${y}H178`,INK,2,'stroke-dasharray="5 4"')+u11_a(170,y,182,y)+u11_a(218-f[0]/2,y+f[1]/2,218+f[0]/2,y-f[1]/2,c,4)+u11_tag(258,y+5,t,c,13,'start');
+ S('push',bg(170,'#e8f1fd')+u11_tag(143,18,'the step')+u11_tag(218,18,'the wind','#2f7de1')+row(46,[36,0],'helps: +','#2e7d5b')+row(94,[0,32],'no work: 0','#5b6576')+row(142,[-36,0],'fights: −','#c9414c'))}
+
+{const B=t=>[30+300*t,150-95*Math.sin(t*Math.PI*.8)-20*t];let d='';for(let i=0;i<=50;i++)d+=(i?'L':'M')+B(i/50).map(v=>v.toFixed(1)).join(' ');let s=bg(180)+stroke(d,'#9aa3b2',2);
+ for(let i=0;i<7;i++){const a=B(i/7),b=B((i+1)/7);s+=u11_a(a[0],a[1],b[0],b[1],INK,2.5)+u11_dot(a[0],a[1],'#fff',3.5);const[u,v]=u11_wind(a[0]*1.3,a[1]*1.6);s+=u11_a(a[0],a[1],a[0]+u,a[1]-v,'#2f7de1',2.5)}
+ S('pieces',s+u11_dot(...B(0))+u11_dot(...B(1))+u11_tag(34,170,'start')+u11_tag(328,100,'end')+u11_tag(120,24,'blue: the push F','#2f7de1')+u11_tag(250,160,'black: tiny steps dr'))}
+
+{S('climb',bg(180,'#e8f1fd')+`<path d="M10 170L60 150L120 110L170 120L230 60L290 40L350 70V170Z" fill="#9bcb8f" stroke="#1d2433" stroke-width="2"/>`+stroke('M60 150L120 110L170 120L230 60L290 40','#ef5f6b',3)+stroke('M60 150Q150 170 200 140T290 40','#7a5cd6',3,'stroke-dasharray="7 5"')+u11_dot(60,150)+u11_dot(290,40)+u11_tag(52,140,'A',INK,15)+u11_tag(300,32,'B',INK,15)+stroke('M290 40H344M60 150H344M336 40V150','#1d2433',1.3,'stroke-dasharray="3 3"')+u11_tag(328,104,'f(B) − f(A)',INK,12,'end')+u11_tag(120,30,'two roads, same gain'))}
+
+{const d='M40 120Q110 20 180 70T320 50';const panel=(y,c,dir)=>stroke(`M60 ${y}Q120 ${y-44} 180 ${y}T300 ${y}`,c,3)+(dir>0?u11_a(292,y+4,302,y-1,c,3):u11_a(68,y-6,58,y+1,c,3))+u11_dot(60,y,'#fff')+u11_dot(300,y,'#fff');
+ S('reverse',bg(170)+panel(56,'#2f7de1',1)+panel(134,'#ef5f6b',-1)+u11_tag(30,60,'C',INK,15)+u11_tag(30,138,'−C',INK,15)+u11_tag(330,54,'+7','#2f7de1',15)+u11_tag(330,132,'−7','#c9414c',15)+u11_tag(180,166,'length-type integral: 4 both ways','#5b6576',12))}
+
+{const panel=(x,t,d,v)=>`<g transform="translate(${x} 0)">${stroke('M14 108H104M14 108V14','#9aa3b2',1.2)}${stroke(d,'#ef5f6b',3.5)}${u11_dot(14,108,'#ffc93c',4)}${u11_dot(94,28,'#ffc93c',4)}${u11_tag(58,128,t,INK,11)}${u11_tag(44,32,v,'#c9414c',15)}</g>`;
+ S('roads3',bg(140)+panel(5,'y = x','M14 108L94 28','1/2')+panel(125,'right, then up','M14 108H94V28','0')+panel(245,'y = x²','M14 108Q54 108 94 28','1/3'))}
+
+/* episode 3 */
+{const d='M110 60Q150 20 210 44Q280 62 254 112Q232 152 170 140Q96 134 92 104Q88 76 110 60Z';
+ S('island',bg(170,'#bfe0f5')+`<path d="${d}" fill="#b9dca8" stroke="#ef5f6b" stroke-width="3" stroke-dasharray="8 5"/>`+u11_field((x,y)=>[-y,x],176,88,60,u11_ring(9,1.75).filter(([x,y])=>Math.abs(y)<1.3),18,'#0e5fa8')+[[150,70],[210,80],[170,105],[130,100],[220,118]].map(([x,y])=>`<text x="${x}" y="${y}" font-size="20" text-anchor="middle" fill="#1d2433">↺</text>`).join('')+u11_ferry(262,88,.8)+u11_tag(40,20,'loop C','#c9414c',13))}
+
+{const X=x=>120+110*x,Y=y=>150-110*y,F=(x,y)=>[-y,x],P=[[.5,0],[1,.33],[1,.67],[.67,1],[.33,1],[0,.67],[0,.33],[1,1],[.5,.5]];
+ S('sq',bg(180)+stroke(`M${X(0)} ${Y(0)}H${X(1)}V${Y(1)}H${X(0)}Z`,'#2f7de1',3)+P.map(([x,y])=>{const[u,v]=F(x,y);return u11_a(X(x),Y(y),X(x)+u*30,Y(y)-v*30,'#ef5f6b',2.5)}).join('')+u11_tag(X(.5),Y(0)+18,'bottom →')+u11_tag(X(1)+30,Y(.5)+20,'right ↑',INK,12,'start')+u11_tag(X(.5),Y(1)+18,'← top')+u11_tag(X(0)-8,Y(.5)+4,'left ↓',INK,12,'end')+u11_tag(X(0)-6,Y(0)+6,'(0, 0)',INK,11,'end')+u11_tag(314,30,'F = (−y, x)','#c9414c',13))}
+
+{let s=bg(200);const L=100,T=20,a=80;for(let i=0;i<2;i++)for(let j=0;j<2;j++){const x=L+i*a,y=T+j*a;s+=`<rect x="${x}" y="${y}" width="${a}" height="${a}" fill="#e8f1fd" stroke="#9aa3b2"/>`+u11_a(x+22,y+a-10,x+a-22,y+a-10,'#2f7de1')+u11_a(x+a-10,y+a-22,x+a-10,y+22,'#2f7de1')+u11_a(x+a-22,y+10,x+22,y+10,'#2f7de1')+u11_a(x+10,y+22,x+10,y+a-22,'#2f7de1')+u11_tag(x+a/2,y+a/2+7,'↺',INK,22)}
+ s+=stroke(`M${L} ${T}h160v160h-160Z`,'#ef5f6b',4);S('cells',s+u11_tag(48,94,'outer edge','#c9414c',11)+u11_tag(312,94,'inner: cancel','#5b6576',11)+u11_tag(180,196,'4 small loops = 1 big loop',INK,12))}
+
+{const top=x=>52-22*Math.sin((x-70)/220*Math.PI),bot=x=>122+18*Math.sin((x-70)/220*Math.PI);let t='',b='';for(let x=70;x<=290;x+=11){t+=(t?'L':'M')+x+' '+top(x).toFixed(1);b+=(b?'L':'M')+x+' '+bot(x).toFixed(1)}
+ S('slab',bg(170)+`<path d="${b}L290 ${top(290)}${t.replace('M','L').split('L').filter(Boolean).reverse().map(p=>'L'+p).join('')}Z" fill="#e8f1fd"/>`+stroke(b,'#2f7de1',3)+stroke(t,'#ef5f6b',3)+stroke('M70 52V122M290 52V122','#9aa3b2',3)+u11_a(172,bot(172),190,bot(180),'#2f7de1',3)+u11_a(188,top(180),170,top(180),'#ef5f6b',3)+u11_tag(180,160,'bottom y = g₁(x), goes right','#2f7de1')+u11_tag(180,18,'top y = g₂(x), goes left','#c9414c')+u11_tag(180,92,'R',INK,18)+u11_tag(70,148,'a',INK,14)+u11_tag(290,148,'b',INK,14))}
+
+{const F=(x,y)=>{const r=x*x+y*y;return[-y/r,x/r]};
+ S('hole',bg(150,'#fdecee')+`<circle cx="180" cy="75" r="46" fill="none" stroke="#2f7de1" stroke-width="3"/>`+u11_field(F,180,75,46,u11_ring(8,1),18,'#ef5f6b',2.5)+u11_field(F,180,75,46,u11_ring(10,1.45),18,'#ef5f6b',1.8)+`<circle cx="180" cy="75" r="9" fill="#1d2433"/>`+u11_tag(180,100,'hole',INK,11)+u11_tag(54,75,'curl 0…',INK,13)+u11_tag(308,75,'…loop 2π','#c9414c',13))}
+
+{let s=bg(140,'#e8f1fd');[20,45,70,95,120].forEach(y=>[50,140,230].forEach(x=>{const len=(125-y)*.55;s+=u11_a(x,y,x+len+4,y,'#2f7de1',2.5)}));
+ S('shear',s+`<circle cx="315" cy="70" r="20" fill="#fff" stroke="#1d2433" stroke-width="2"/>${stroke('M315 50V90M295 70H335',INK,2)}${stroke('M304 40Q332 36 342 58','#ef5f6b',3)}${u11_a(340,52,343,62,'#ef5f6b',3)}`+u11_tag(315,112,'turns ↻','#c9414c',12)+u11_tag(300,134,'F = (y, 0)',INK,12))}
+
+/* episode 4 */
+{const door=(x,u,v,t,c)=>`<g transform="translate(${x} 0)"><rect x="-6" y="24" width="12" height="86" fill="#c99a7a" stroke="#1d2433" stroke-width="2"/>${arrow(6,67,42,67,'#5b6576',2)}${u11_tag(36,86,'n','#5b6576',13)}${arrow(0,67,46*u,67-46*v,'#ef5f6b',4.5)}${u11_tag(10,132,t,c,12)}</g>`;
+ S('door',bg(150)+door(40,1,0,'F·n = 1','#2e7d5b')+door(160,.6,.8,'F·n = 0.6','#1d2433')+door(292,0,1,'F·n = 0','#c9414c'))}
+
+{const box=(x,y,w,f)=>`<path d="M${x} ${y}h${w}v${w}h-${w}ZM${x} ${y}l26-18h${w}l-26 18M${x+w} ${y+w}l26-18v-${w}" fill="${f}" stroke="#1d2433" stroke-width="2" stroke-linejoin="round"/>`;
+ S('tiny',bg(180)+box(70,66,80,'#e8f1fd')+box(150,66,80,'#fff6d9')+u11_a(22,106,66,106,'#2f7de1',3)+u11_a(232,106,310,106,'#ef5f6b',4)+u11_a(130,106,170,106,'#9aa3b2',3)+u11_a(110,60,110,24,'#2e7d5b',3)+u11_a(190,150,190,174,'#2e7d5b',3)+u11_tag(34,96,'in: P','#2f7de1')+u11_tag(308,126,'out: P + more','#c9414c',11)+u11_tag(150,132,'shared face','#5b6576',10)+u11_tag(150,166,'cancels','#5b6576',10))}
+
+{S('stokes',bg(180)+`<path d="M50 130C60 10 180 10 190 130" fill="#f0ebff" stroke="#7a5cd6" stroke-width="2.5"/><ellipse cx="120" cy="130" rx="70" ry="22" fill="#fff" fill-opacity=".6" stroke="#ef5f6b" stroke-width="3.5"/><ellipse cx="275" cy="120" rx="70" ry="22" fill="#e8f1fd" stroke="#ef5f6b" stroke-width="3.5"/>`+u11_a(112,152,132,152,'#ef5f6b',3.5)+u11_a(268,142,288,142,'#ef5f6b',3.5)+u11_a(120,60,120,26,INK,3)+u11_a(275,120,275,72,INK,3)+u11_tag(132,34,'n',INK,14)+u11_tag(289,82,'n',INK,14)+u11_tag(120,174,'dome, rim C','#7a5cd6')+u11_tag(275,174,'flat disc, rim C','#2f7de1'))}
+
+{S('lid',bg(150)+`<path d="M110 104C114 4 246 4 250 104" fill="#e8f1fd" stroke="#2f7de1" stroke-width="3"/><ellipse cx="180" cy="104" rx="70" ry="18" fill="#fff6d9" stroke="#e79b00" stroke-width="2.5" stroke-dasharray="6 4"/>`+u11_a(180,66,180,40,'#ef5f6b',3)+u11_a(150,74,150,52,'#ef5f6b',2.5)+u11_a(212,74,212,52,'#ef5f6b',2.5)+u11_tag(302,42,'dome (open)','#2f7de1')+u11_tag(180,140,'add the lid: F = 0 on z = 0','#8a5a00'))}
+
+/* explore */
+{const P=u11_ring(8,1.5).concat(u11_ring(4,.7));const panel=(cx,cy,F,t,f)=>`<rect x="${cx-86}" y="${cy-60}" width="172" height="120" rx="10" fill="${f}"/>`+u11_field(F,cx,cy-7,26,P,10,'#1d2433',1.8)+u11_tag(cx,cy+54,t,INK,12);
+ S('weather',panel(91,62,(x,y)=>[x,y],'spreading','#fff6d9')+panel(269,62,(x,y)=>[-x,-y],'piling in','#e8f1fd')+panel(91,188,(x,y)=>[-y,x],'eddy','#f0ebff')+panel(269,188,(x,y)=>[(-x-y)*.75,(x-y)*.75],'a coast low','#e3f6f4'))}
+
+/* tech tools */
+const u11_n=(v,d=2)=>String(+v.toFixed(d)).replace('-','−');
+{const X=x=>80+100*x,Y=y=>215-72*y;
+ const draw=()=>{const b=+u11b.value,f=x=>x+b*x*(2-x);let d='';for(let i=0;i<=60;i++){const x=i/30;d+=(i?'L':'M')+X(x).toFixed(1)+' '+Y(f(x)).toFixed(1)}
+  let s=bg(260)+stroke(`M${X(-.4)} ${Y(0)}H${X(2.5)}M${X(0)} 252V14`,'#9aa3b2',1.2)+`<path d="${d}L${X(0)} ${Y(0)}Z" fill="#ffc93c" fill-opacity=".35"/>`;
+  for(const x of [.4,.8,1.2,1.6])for(const y of [.5,1,1.5,2,2.5])s+=u11_a(X(x),Y(y),X(x)+y*16,Y(y),'#9bbbe8',2);
+  s+=stroke(`M${X(0)} ${Y(0)}L${X(2)} ${Y(2)}`,'#5b6576',2,'stroke-dasharray="6 5"')+stroke(d,'#ef5f6b',4)+u11_dot(X(0),Y(0))+u11_dot(X(2),Y(2))+u11_tag(X(0)-8,Y(0)+16,'(0, 0)',INK,12,'end')+u11_tag(X(2)+10,Y(2)+4,'(2, 2)',INK,12,'start')+u11_tag(300,244,'blue: (y, 0)','#2f7de1');
+  S('tool1',s);u11bv.textContent=u11_n(b);u11w1.textContent=u11_n(2+4*b/3);u11w2.textContent='4';u11ar.textContent=u11_n(Math.abs(4*b/3));u11ch.textContent=(b>0?'+':'')+u11_n(4*b/3)};
+ u11b.oninput=draw;draw()}
+
+{const u=40,O=[180,130];
+ const draw=()=>{const d=+u11d.value,sp=+u11s.value,R=+u11r.value,c=+u11c.value,F=(x,y)=>[d*x-sp*y,sp*x+d*y];
+  const pts=u11_grid([-4,-3,-2,-1,0,1,2,3,4],[-2.5,-1.5,-.5,.5,1.5,2.5]);
+  S('tool2',bg(260)+u11_field(F,O[0],O[1],u,pts,3.6,'#2f7de1',1.8)+`<circle cx="${O[0]+u*c}" cy="${O[1]}" r="${u*R}" fill="#ffc93c" fill-opacity=".22" stroke="#ef5f6b" stroke-width="3.5"/>`+u11_dot(O[0],O[1],'#1d2433',3.5)+u11_tag(O[0]+u*c,O[1]-u*R+16,'area '+(R===1?'':u11_n(R*R))+'π','#c9414c'));
+  const A=R*R,w=2*sp*A,f=2*d*A,show=k=>k===0?'0':(Math.abs(k)===1?(k<0?'−':''):u11_n(k))+'π ≈ '+u11_n(k*Math.PI);
+  u11dv.textContent=u11_n(d);u11sv.textContent=u11_n(sp);u11rv.textContent=u11_n(R);u11cv.textContent=u11_n(c);u11cu.textContent=u11_n(2*sp);u11di.textContent=u11_n(2*d);u11wk.textContent=show(w);u11fx.textContent=show(f)};
+ [u11d,u11s,u11r,u11c].forEach(e=>e.oninput=draw);draw()}
+
+/* review */
+S('sumMap',bg(120)+[['51','arrows','F, ∇f','#ffe48a'],['52','work','∫ F·dr','#e8f1fd'],['53','swirl','∮ = ∬','#f0ebff'],['54','flux','div','#fdecee']].map(([d,t,m,c],k)=>`<g transform="translate(${10+k*88} 18)"><rect width="74" height="80" rx="10" fill="${c}" stroke="#1d2433" stroke-width="2"/><text x="37" y="22" text-anchor="middle" font-size="12" font-weight="900" fill="#5b6576">Day ${d}</text><text x="37" y="50" text-anchor="middle" font-family="STIX Two Text,serif" font-size="18">${m}</text><text x="37" y="70" text-anchor="middle" font-size="11.5" font-weight="800">${t}</text></g>`).join('')+[0,1,2].map(k=>arrow(85+k*88,58,97+k*88,58,INK,2)).join(''));
+
+{const arm=d=>`<path d="${d}" fill="none" stroke="#7a5cd6" stroke-width="13" stroke-linecap="round"/>`;
+ S('bossArt',`<rect width="360" height="150" rx="10" fill="#1f3350"/>${arm('M250 96Q196 92 190 130T168 146')}${arm('M270 104Q238 132 250 146')}${arm('M300 104Q330 136 312 146')}${arm('M318 92Q356 84 342 52')}<path d="M238 100q-8-80 46-82q56 2 48 82q-46 22-94 0Z" fill="#9b7ee8" stroke="#1d2433" stroke-width="2.5"/><circle cx="268" cy="62" r="11" fill="#ffe48a" stroke="#1d2433" stroke-width="2"/><circle cx="302" cy="62" r="11" fill="#ffe48a" stroke="#1d2433" stroke-width="2"/><circle cx="270" cy="64" r="4.5" fill="#1d2433"/><circle cx="300" cy="64" r="4.5" fill="#1d2433"/><path d="M254 46l24 8M316 46l-24 8M272 88q13-9 26 0" stroke="#1d2433" stroke-width="3" fill="none" stroke-linecap="round"/><g fill="none" stroke="#8fd8f2" stroke-width="2" opacity=".7"><path d="M150 134q70 18 200 0"/></g>${toonAt('j','wow',14,64,.95)}${toonAt('d','point',86,62,1)}<text x="16" y="36" font-family="Bangers,Impact,sans-serif" font-size="24" fill="#ffe48a" letter-spacing="1">CURL KRAKEN</text><text x="196" y="44" font-size="30" fill="#8fd8f2">↺</text>`)}
+
+S('clearArt',u11_coast(122)+u11_ferry(180,100,1.6)+toonAt('j','cheer',70,8,1.2)+toonAt('d','cheer',190,8,1.2));
+</script>
+</body>
+</html>

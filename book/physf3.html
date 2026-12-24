@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Physics F3: Motion in a line</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=STIX+Two+Text:ital,wght@0,500;1,500&family=Bangers&display=swap">
+<link rel="stylesheet" href="book.css">
+<style>
+/* this chapter only (shared look: book.css) */
+.ex h4 .m,.ex h4 .m span{color:inherit;font-weight:inherit;margin:0}
+.physf3go{display:block;margin-top:6px;font-size:13px;font-weight:700;color:var(--teal2)}
+</style>
+</head>
+<body>
+<div id="book">
+
+<!-- 1 -->
+<section class="pg" data-t="Cover">
+ <div class="cm cover">
+  <span class="six">F3</span>
+  <span class="ep">PHYSICS · FOUNDATIONS F3</span>
+  <h1>Motion in<br>a line</h1>
+  <p style="color:#1d2433;font-weight:700">Where, how fast, and how fast is that changing?</p>
+  <svg class="fig" viewBox="0 0 360 190" id="cover"></svg>
+ </div>
+ <div class="quote">A bus drives a full loop and ends where it began. Its speedometer showed 30 km/h. What was its average <b>velocity</b>?<small>You will answer this on page 7.</small></div>
+ <div class="cast">
+  <div><svg viewBox="0 0 80 80" data-who="j" data-mood="happy"></svg><span><b>Jun</b><br>Thinks “speed” and “velocity” are one word said two ways.</span></div>
+  <div><svg viewBox="0 0 80 80" data-who="d" data-mood="point"></svg><span><b>Professor Delta</b><br>A cat shaped like Δ, the sign for “change in”.</span></div>
+ </div>
+ <div class="mapc">
+  <div><b>?</b>Do you remember?<em style="margin-left:auto;color:var(--dim);font-style:normal">p. 2</em></div>
+  <div><b>01</b>Distance and displacement<em style="margin-left:auto;color:var(--dim);font-style:normal">p. 4</em></div>
+  <div><b>02</b>Speed and velocity<em style="margin-left:auto;color:var(--dim);font-style:normal">p. 7</em></div>
+  <div><b>03</b>Acceleration<em style="margin-left:auto;color:var(--dim);font-style:normal">p. 11</em></div>
+  <div><b>04</b>Motion graphs<em style="margin-left:auto;color:var(--dim);font-style:normal">p. 15</em></div>
+  <div><b style="color:var(--coral)">✦</b>Explore: trails and earthquakes<em style="margin-left:auto;color:var(--dim);font-style:normal">p. 20</em></div>
+  <div><b style="color:var(--blue)">⚙</b>Tech tool: drive the car<em style="margin-left:auto;color:var(--dim);font-style:normal">p. 21</em></div>
+  <div><b style="color:var(--violet)">✔</b>Review and boss battle<em style="margin-left:auto;color:var(--dim);font-style:normal">p. 22</em></div>
+ </div>
+ <div class="hint">Swipe left or tap Next to turn the page →</div>
+</section>
+
+<!-- 2 -->
+<section class="pg" data-t="Do you remember?">
+ <div class="cm"><span class="nar">Before we start</span>
+  <div class="say d" data-mood="happy"><div>Five quick ones from Science 10 and Physics 11. A wrong answer tells you exactly where to read.</div></div></div>
+ <div class="prob"><h4>1 &nbsp;You walk 5 m east, then 2 m west. Your displacement is…</h4>
+  <div class="mc">
+   <button data-w="You added the path: #5 + 2 = 7# m. That is the distance. You end only 3 m from the start. Rule: displacement = end position − start position.">7 m</button>
+   <button data-r="End − start: #5 − 2 = 3# m, east of where you began.">3 m east</button>
+   <button data-w="You wrote only the last move, 2 m west. From the start you went +5 then −2, which is +3 m. Rule: displacement compares the end with the very start.">2 m west</button>
+  </div>
+  <a class="physf3go" href="#p4">Missed it? Read 01, page 4 ›</a></div>
+ <div class="prob"><h4>2 &nbsp;Which one needs a direction?</h4>
+  <div class="mc">
+   <button data-w="Speed is only “how fast”, for example 20 m/s. It has no east or west. Rule: speed is a size, velocity is size plus direction.">speed</button>
+   <button data-r="Velocity is speed with a direction, for example 20 m/s north.">velocity</button>
+   <button data-w="Distance is the length of the path, for example 7 m. A length has no direction. Rule: displacement has direction, distance does not.">distance</button>
+  </div>
+  <a class="physf3go" href="#p7">Missed it? Read 02, page 7 ›</a></div>
+ <div class="prob"><h4>3 &nbsp;A car goes from 0 to 20 m/s in 5.0 s. Its acceleration is…</h4>
+  <div class="mc">
+   <button data-w="You multiplied: #20 × 5.0 = 100#. Then taking longer would mean more acceleration, which is backwards. Rule: #a = \frac{Δv}{Δt}#.">100 m/s²</button>
+   <button data-r="#a = \frac{20 − 0}{5.0} = 4.0# m/s².">4.0 m/s²</button>
+   <button data-w="You divided upside down: #5.0 ÷ 20 = 0.25#. Gaining 0.25 m/s each second gives only 1.25 m/s after 5 s. Rule: change in velocity goes on top.">0.25 m/s²</button>
+  </div>
+  <a class="physf3go" href="#p11">Missed it? Read 03, page 11 ›</a></div>
+ <div class="prob"><h4>4 &nbsp;A negative acceleration always means the object is slowing down.</h4>
+  <div class="mc">
+   <button data-w="You read “minus” as “slower”. Moving backward, v = −2 m/s with a = −3 m/s² becomes −5 m/s after 1 s: faster. Rule: compare the signs of v and a.">True</button>
+   <button data-r="False. It slows only when v and a have opposite signs.">False</button>
+   <button data-w="It exists: a negative sign is only a direction. A dropped rock with up as positive has a = −9.8 m/s², and it gets faster: 9.8 m/s after 1 s. Rule: the sign of a tells its direction.">Negative acceleration cannot exist</button>
+  </div>
+  <a class="physf3go" href="#p12">Missed it? Read 03, page 12 ›</a></div>
+ <div class="prob"><h4>5 &nbsp;On a position–time graph, a flat (horizontal) line means…</h4>
+  <div class="mc">
+   <button data-w="You read the graph as a picture of a road. Flat means position stays, say 40 m, as time goes on: 0 m/s. Rule: slope of position–time is velocity.">moving at constant speed</button>
+   <button data-r="Position does not change, so the slope, the velocity, is zero.">standing still</button>
+   <button data-w="A flat line on a velocity–time graph means zero acceleration. Here the vertical axis is position, so flat gives velocity 0. Rule: read the axis labels first.">zero acceleration but moving</button>
+  </div>
+  <a class="physf3go" href="#p15">Missed it? Read 04, page 15 ›</a></div>
+</section>
+
+<!-- 3 -->
+<section class="pg" data-t="Get ready">
+ <div class="cm"><span class="nar">Warm-up</span>
+  <div class="say j" data-mood="think"><div>Any maths hiding in here?</div></div>
+  <div class="say d" data-mood="happy"><div>A little: units, minus signs, slopes and areas. Think, then tap.</div></div></div>
+ <div class="ready"><div class="from">Chapter F1 · Measurement</div>
+  <h4>1 &nbsp;How many metres in 3.2 km? Seconds in 12 min?</h4>
+  <div class="part"><button class="reveal" data-a="3200 m, and #12 × 60 = 720# s.">Show answer</button></div></div>
+ <div class="ready"><div class="from">Grade 9 maths · integers</div>
+  <h4>2 &nbsp;Work out <m>−4 − 8</m> and <m>−5 − (−15)</m>.</h4>
+  <div class="part"><button class="reveal" data-a="#−4 − 8 = −12#, and #−5 − (−15) = −5 + 15 = 10#.">Show answer</button></div></div>
+ <div class="ready"><div class="from">Chapter F2 · Vectors</div>
+  <h4>3 &nbsp;What is the difference between a scalar and a vector?</h4>
+  <div class="part"><button class="reveal" data-a="A scalar has only size (mass, time). A vector has size and direction (displacement, force).">Show answer</button></div></div>
+ <div class="ready"><div class="from">Grade 10 maths · lines</div>
+  <h4>4 &nbsp;Slope of the line through (2, 6) and (6, 26)?</h4>
+  <div class="part"><button class="reveal" data-a="Rise over run: #\frac{26 − 6}{6 − 2} = \frac{20}{4} = 5#.">Show answer</button></div></div>
+ <div class="ready"><div class="from">Grade 8 maths · area</div>
+  <h4>5 &nbsp;Area of a triangle with base 6 and height 12?</h4>
+  <div class="part"><button class="reveal" data-a="#\frac{1}{2} × 6 × 12 = 36#.">Show answer</button></div></div>
+ <div class="ready"><div class="from">Chapter F1 · Significant figures</div>
+  <h4>6 &nbsp;Round 4.444… to two significant figures.</h4>
+  <div class="part"><button class="reveal" data-a="4.4. In physics, keep about as many figures as the measurements had.">Show answer</button></div></div>
+</section>
+
+<!-- 4 -->
+<section class="pg" data-ep="1" data-t="01 The long way to the bus">
+ <div class="strip"><div class="n">01</div><div><small>Episode 1 <span class="stars" data-ep="1"></span></small><h1>Distance and displacement</h1></div></div>
+ <div class="goal"><b>Learning<br>goal</b><div>Say where something is, how far it travelled, and how its position changed.</div></div>
+ <p class="lead">Every motion story starts with “where?”. To answer, you need a starting point and a direction.</p>
+ <div class="cm"><span class="nar">A rainy morning in Burnaby</span>
+  <svg class="fig" viewBox="0 0 360 170" id="walk"></svg>
+  <div class="say j" data-mood="happy"><div>I walked 400 m east to get a muffin, then 150 m back west to the bus stop. I did 550 m!</div></div>
+  <div class="say d" data-mood="point"><div>Your <b>shoes</b> did 550 m. Your <b>position</b> only moved 250 m east of home.</div></div>
+  <div class="say j" data-mood="confused"><div>Two answers to “how far”?</div></div>
+  <div class="say d" data-mood="happy"><div>Two questions. So physics gives them two names.</div></div></div>
+ <div class="think"><div class="tag">Think first</div>
+  <div class="q"><b>1</b><div>You walk on from the bus stop back to your door. New total distance? <button class="reveal" data-a="#550 + 250 = 800# m of walking.">Answer</button></div></div>
+  <div class="q"><b>2</b><div>Where are you now, compared with home? <button class="reveal" data-a="Right at home. The change in position is zero, although your legs did 800 m.">Answer</button></div></div></div>
+</section>
+
+<!-- 5 -->
+<section class="pg" data-ep="1" data-t="01 Position and Δ">
+ <p style="font-size:15px"><b>Position</b> <m>x</m> is where you are on a number line, measured from a chosen zero (the <b>origin</b>). You also choose which way is positive. East is usually <m>+</m>, so west is <m>−</m>.</p>
+ <div class="board"><h4>Two definitions</h4>
+  <b>Distance</b> <m>d</m>: the length of the whole path. A scalar, never negative.<br>
+  <b>Displacement</b> <m>Δx</m>: the change in position. A vector.
+  <span class="m eq">Δx = x_{\t{final}} − x_{\t{initial}}</span>
+  <small>Δ (“delta”) means: final minus initial.</small></div>
+ <h2 class="sec">Why “final minus initial”?</h2>
+ <svg class="fig" viewBox="0 0 360 120" id="line"></svg>
+ <p style="font-size:15px">Start at <m>x = 8</m> m and end at <m>x = −4</m> m. Count the steps: 8 m back to zero, then 4 m more, all to the west. That is 12 m west. The rule agrees: <m>−4 − 8 = −12</m> m. The minus sign <b>is</b> the direction.</p>
+ <p style="font-size:15px">Move the origin 100 m and the positions become 108 m and 96 m. The difference is still <m>−12</m> m. Where you put zero never changes a displacement.</p>
+ <div class="ex"><h4><span>Example 1</span>Jun goes from home 400 m east, then 150 m west. Distance and displacement?</h4><div class="sol">
+  <m>d = 400 + 150 = 550</m> m<span class="why">Distance adds every part of the path.</span>
+  <m>x_{\t{final}} = +400 − 150 = +250</m> m<span class="why">East is positive.</span>
+  <m>Δx = 250 − 0 = +250</m> m<span class="why">Home is the origin.</span>
+  <div class="ans">550 m; 250 m east</div></div></div>
+ <div class="ex"><h4><span>Example 2</span>A swimmer swims 3 lengths of a 50 m pool. Distance and displacement?</h4><div class="sol">
+  <svg class="fig" viewBox="0 0 360 130" id="pool"></svg>
+  <m>d = 3 × 50 = 150</m> m<span class="why">Every length counts.</span>
+  <m>Δx = +50 − 50 + 50 = +50</m> m<span class="why">Out, back, out again: she finishes at the far wall.</span>
+  <div class="ans">150 m; 50 m toward the far wall</div></div></div>
+</section>
+
+<!-- 6 -->
+<section class="pg" data-ep="1" data-t="01 Practice">
+ <div class="ex"><h4><span>Example 3</span>A hiker walks 3.0 km east, then 4.0 km north. Distance and size of displacement?</h4><div class="sol">
+  <m>d = 3.0 + 4.0 = 7.0</m> km<span class="why">Path length.</span>
+  <m>Δx</m> size <m>= \sqrt{3.0^2 + 4.0^2} = 5.0</m> km<span class="why">The straight arrow from start to end (chapter F2). This chapter stays on one line after today.</span>
+  <div class="ans">7.0 km; 5.0 km (at 53° north of east)</div></div></div>
+ <div class="prob"><h4>Problem set 1</h4><div class="parts">
+  <div class="part">(1) Walk 30 m north, then 30 m south. Distance and displacement? <button class="reveal" data-a="Distance 60 m, displacement 0.">Answer</button></div>
+  <div class="part">(2) From <m>x = −2</m> m to <m>x = 7</m> m. Displacement? <button class="reveal" data-a="#Δx = 7 − (−2) = +9# m.">Answer</button></div>
+  <div class="part">(3) A lift starts at height 12 m, goes up to 30 m, then down to 3 m. Distance and displacement (up is +)? <button class="reveal" data-a="Distance #18 + 27 = 45# m. #Δx = 3 − 12 = −9# m, that is 9 m down.">Answer</button></div>
+  <div class="part">(4) A ferry goes from Horseshoe Bay to Nanaimo and back. Displacement? <button class="reveal" data-a="Zero. It ends where it started.">Answer</button></div>
+  <div class="part">(5) Can the distance be smaller than the size of the displacement? <button class="reveal" data-a="No. The straight line is the shortest path, so distance is at least as big.">Answer</button></div>
+ </div></div>
+ <div class="cm"><span class="nar">Jun's homework</span>
+  <div class="say j" data-mood="happy"><div>One lap of the school track: displacement 400 m.</div></div>
+  <div class="say d" data-mood="sad"><div>Where did you stop? At the start line. Final minus initial is…</div></div></div>
+ <div class="warn"><h4>Common mistake: path length as displacement</h4>
+  <p class="no">One 400 m lap: <m>Δx = 400</m> m.</p>
+  <p class="yes"><m>d = 400</m> m, but <m>Δx = 0</m>.</p></div>
+ <div class="further"><div class="tag">Think further</div><p>When are distance and the size of displacement equal?</p>
+  <div class="part"><button class="reveal" data-a="When you move in one straight line and never turn back.">Show idea</button></div></div>
+</section>
+
+<!-- 7 -->
+<section class="pg" data-ep="2" data-t="02 The SeaBus">
+ <div class="strip"><div class="n">02</div><div><small>Episode 2 <span class="stars" data-ep="2"></span></small><h1>Speed and velocity</h1></div></div>
+ <div class="goal"><b>Learning<br>goal</b><div>Find average speed and average velocity, and change km/h into m/s.</div></div>
+ <div class="cm"><span class="nar">SeaBus, Waterfront to Lonsdale Quay</span>
+  <svg class="fig" viewBox="0 0 360 150" id="seabus"></svg>
+  <div class="say j" data-mood="happy"><div>About 3.2 km in 12 minutes. How fast is that?</div></div>
+  <div class="say d" data-mood="point"><div>Divide the metres by the seconds. That tells you the metres covered <b>each second</b>.</div></div></div>
+ <div class="board"><h4>Average speed and velocity</h4>
+  <span class="m eq">\t{average speed} = \frac{d}{Δt}</span>
+  <span class="m eq">v_{\t{av}} = \frac{Δx}{Δt}</span>
+  <small>Speed: scalar. Velocity: vector, same sign as <m>Δx</m>. SI unit: m/s.</small></div>
+ <p style="font-size:15px">So the loop bus on the cover: it ends where it began, <m>Δx = 0</m>, so its average velocity is <b>zero</b>, though its average speed was not.</p>
+ <div class="think"><div class="tag">Think first</div>
+  <div class="q"><b>1</b><div>The SeaBus crosses and comes back. Its average velocity? <button class="reveal" data-a="Zero: it is back at Waterfront, so #Δx = 0#.">Answer</button></div></div>
+  <div class="q"><b>2</b><div>Is its average speed zero too? <button class="reveal" data-a="No. It covered 6.4 km of water.">Answer</button></div></div></div>
+</section>
+
+<!-- 8 -->
+<section class="pg" data-ep="2" data-t="02 Units and timing">
+ <h2 class="sec">How we know: stopwatch marks</h2>
+ <p style="font-size:15px">Put a chalk mark every 5 m. A friend walks steadily while you record the time at each mark (model data).</p>
+ <table class="tbl"><tr><th>position (m)</th><td>0</td><td>5</td><td>10</td><td>15</td><td>20</td></tr><tr><th>time (s)</th><td>0</td><td>4.0</td><td>8.0</td><td>12.0</td><td>16.0</td></tr></table>
+ <svg class="fig" viewBox="0 0 360 200" id="timing"></svg>
+ <p style="font-size:15px">Every 5 m takes 4.0 s, so the velocity is <m>\frac{5}{4.0} = 1.25</m> m/s on every part. Constant velocity means equal displacements in equal times.</p>
+ <h2 class="sec">Why ÷ 3.6?</h2>
+ <p style="font-size:15px">1 km is 1000 m and 1 h is 3600 s.</p>
+ <div class="board"><h4>Unit change</h4><span class="m eq">1 \t{km/h} = \frac{1000 \t{m}}{3600 \t{s}} = \frac{1}{3.6} \t{m/s}</span>
+  km/h → m/s: divide by 3.6. &nbsp; m/s → km/h: multiply by 3.6.</div>
+ <div class="ex"><h4><span>Example 1</span>The SeaBus covers about 3.2 km in 12 min, nearly straight across the inlet. Take the way to Lonsdale Quay as +. Velocity in m/s and km/h?</h4><div class="sol">
+  <m>Δx = 3200</m> m, <m>Δt = 12 × 60 = 720</m> s<span class="why">SI units first.</span>
+  <m>v_{\t{av}} = \frac{3200}{720} = 4.4</m> m/s<span class="why">Displacement over time.</span>
+  <m>4.44 × 3.6 = 16</m> km/h<span class="why">About a relaxed bike ride.</span>
+  <div class="ans">4.4 m/s (16 km/h) toward Lonsdale Quay</div></div></div>
+</section>
+
+<!-- 9 -->
+<section class="pg" data-ep="2" data-t="02 Averages that trick you">
+ <div class="ex"><h4><span>Example 2</span>Jun's 400 m east and 150 m west took 500 s. Average speed and velocity?</h4><div class="sol">
+  Speed: <m>\frac{550}{500} = 1.1</m> m/s<span class="why">Uses distance.</span>
+  Velocity: <m>\frac{250}{500} = 0.50</m> m/s east<span class="why">Uses displacement.</span></div></div>
+ <div class="ex"><h4><span>Example 3</span>Sea to Sky trip (sample numbers): 60 km at 60 km/h, then 60 km at 100 km/h. Average speed?</h4><div class="sol">
+  <svg class="fig" viewBox="0 0 360 130" id="road"></svg>
+  <m>t_1 = \frac{60}{60} = 1.0</m> h, <m>t_2 = \frac{60}{100} = 0.60</m> h<span class="why">Find each time first.</span>
+  <m>\t{average} = \frac{120}{1.6} = 75</m> km/h<span class="why">Total distance over total time.</span>
+  <div class="ans">75 km/h, not 80</div></div></div>
+ <div class="cm"><div class="say j" data-mood="wow"><div>The middle of 60 and 100 is 80. Why not 80?</div></div>
+  <div class="say d" data-mood="point"><div>You spent <b>more time</b> being slow: 1.0 h slow, only 0.6 h fast. The slow speed gets more weight.</div></div></div>
+ <div class="warn"><h4>Common mistake: averaging the speeds</h4>
+  <p class="no">(60 + 100) ÷ 2 = 80 km/h.</p>
+  <p class="yes">Total distance ÷ total time = 75 km/h.</p></div>
+ <h2 class="sec">Right now: instantaneous velocity</h2>
+ <p style="font-size:15px">A car speedometer does not wait for the end of the trip. It shows the speed over a very tiny time: the <b>instantaneous</b> speed. Add a direction and you have instantaneous velocity <m>v</m>.</p>
+</section>
+
+<!-- 10 -->
+<section class="pg" data-ep="2" data-t="02 Practice">
+ <div class="prob"><h4>Problem set 2</h4><div class="parts">
+  <div class="part">(1) A sprinter runs 100 m in 12.5 s. Average speed? <button class="reveal" data-a="#\frac{100}{12.5} = 8.0# m/s.">Answer</button></div>
+  <div class="part">(2) Change 90 km/h into m/s. <button class="reveal" data-a="#90 ÷ 3.6 = 25# m/s.">Answer</button></div>
+  <div class="part">(3) A salmon gets 40 km up the Fraser River in 2.0 days (sample). Average speed? <button class="reveal" data-a="20 km per day, which is #20 000 ÷ 86 400 = 0.23# m/s.">Answer</button></div>
+  <div class="part">(4) One 400 m lap in 80 s. Average speed and velocity? <button class="reveal" data-a="Speed #400 ÷ 80 = 5.0# m/s. Velocity 0, because #Δx = 0#.">Answer</button></div>
+  <div class="part">(5) At 20 m/s, how far in 3.0 min? <button class="reveal" data-a="#d = vt = 20 × 180 = 3600# m.">Answer</button></div>
+  <div class="part">(6) A bike goes from <m>x = 50</m> m to <m>x = −10</m> m in 12 s. <m>v_{\t{av}}</m>? <button class="reveal" data-a="#\frac{−10 − 50}{12} = −5.0# m/s: 5.0 m/s in the negative direction.">Answer</button></div>
+ </div></div>
+ <div class="cm"><div class="say j" data-mood="happy"><div>Velocity −5 m/s is slower than +2 m/s, because it's smaller.</div></div>
+  <div class="say d shout" data-mood="wow"><div><span class="sfx s">Careful!</span> The minus is only a direction. 5 m/s west is faster than 2 m/s east.</div></div></div>
+ <div class="further"><div class="tag">Think further</div><p>Can you have a steady speed but a changing velocity?</p>
+  <div class="part"><button class="reveal" data-a="Yes. Go round a roundabout at 30 km/h: the direction keeps turning, so the velocity changes. Grade 12 circular motion lives on this.">Show idea</button></div></div>
+</section>
+
+<!-- 11 -->
+<section class="pg" data-ep="3" data-t="03 Leaving the station">
+ <div class="strip"><div class="n">03</div><div><small>Episode 3 <span class="stars" data-ep="3"></span></small><h1>Acceleration</h1></div></div>
+ <div class="goal"><b>Learning<br>goal</b><div>Measure how fast velocity changes, and read what its sign tells you.</div></div>
+ <div class="cm"><span class="nar">SkyTrain leaving Commercial–Broadway</span>
+  <svg class="fig" viewBox="0 0 360 170" id="train"></svg>
+  <div class="say j" data-mood="wow"><div>I felt a tug as we started, then nothing at 20 m/s. We're going faster now than during the tug!</div></div>
+  <div class="say d" data-mood="point"><div>You don't feel speed. You feel speed <b>changing</b>. That change has a name: acceleration.</div></div></div>
+ <div class="board"><h4>Acceleration</h4>
+  <span class="m eq">a = \frac{Δv}{Δt} = \frac{v_f − v_i}{Δt}</span>
+  <m>v_i</m>: initial velocity. <m>v_f</m>: final velocity.
+  <small><br>Unit: (m/s) per second, written m/s². A vector.</small></div>
+ <div class="think"><div class="tag">Think first</div>
+  <div class="q"><b>1</b><div>A jet cruises at a steady 250 m/s in a straight line. Acceleration? <button class="reveal" data-a="Zero. Very fast, but the velocity does not change.">Answer</button></div></div>
+  <div class="q"><b>2</b><div>What does “1.0 m/s²” mean in words? <button class="reveal" data-a="The velocity grows by 1.0 m/s during every second.">Answer</button></div></div></div>
+</section>
+
+<!-- 12 -->
+<section class="pg" data-ep="3" data-t="03 Signs and measuring">
+ <h2 class="sec">How we know: a cart on a ramp</h2>
+ <p style="font-size:15px">A motion sensor reads a cart's velocity each second (model data).</p>
+ <table class="tbl"><tr><th>t (s)</th><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td></tr><tr><th>v (m/s)</th><td>0</td><td>1.5</td><td>3.0</td><td>4.5</td><td>6.0</td></tr></table>
+ <svg class="fig" viewBox="0 0 360 190" id="ramp"></svg>
+ <p style="font-size:15px">Every second adds the same 1.5 m/s. So <m>a = 1.5</m> m/s², constant. This chapter uses constant acceleration.</p>
+ <h2 class="sec">What the sign means</h2>
+ <svg class="fig" viewBox="0 0 360 224" id="signs"></svg>
+ <div class="box"><h4>Sign rule (right is +)</h4><div style="font-size:15px">
+  <m>v</m> and <m>a</m> have the <b>same</b> sign: speeding up.<br>
+  <m>v</m> and <m>a</m> have <b>opposite</b> signs: slowing down.</div></div>
+ <p style="font-size:15px"><b>Why:</b> <m>a</m> is what gets added to <m>v</m> each second. Add <m>−3</m> to <m>−2</m> and you get <m>−5</m>, farther from zero, so faster. Add <m>+3</m> to <m>−5</m> and you get <m>−2</m>, nearer zero, so slower.</p>
+</section>
+
+<!-- 13 -->
+<section class="pg" data-ep="3" data-t="03 Examples">
+ <div class="ex"><h4><span>Example 1</span>A SkyTrain goes from 0 to 20 m/s in 20 s, then later brakes from 20 m/s to 0 in 16 s. Both accelerations?</h4><div class="sol">
+  Start: <m>a = \frac{20 − 0}{20} = 1.0</m> m/s²<span class="why">Forward is positive.</span>
+  Brake: <m>a = \frac{0 − 20}{16} = −1.25 ≈ −1.3</m> m/s²<span class="why">Negative: it points backward, against the motion.</span></div></div>
+ <div class="ex"><h4><span>Example 2</span>A car drives west (negative). It goes from <m>−15</m> m/s to <m>−5</m> m/s in 4.0 s. Acceleration?</h4><div class="sol">
+  <m>a = \frac{−5 − (−15)}{4.0} = \frac{10}{4.0} = +2.5</m> m/s²<span class="why">Final minus initial, minus signs included.</span>
+  Opposite signs: it is slowing.<span class="why">A positive acceleration can slow you down.</span>
+  <div class="ans">+2.5 m/s² (east)</div></div></div>
+ <div class="ex"><h4><span>Example 3</span>A ball hits a wall at <m>+8.0</m> m/s and bounces back at <m>−6.0</m> m/s. Contact lasts 0.050 s. Average acceleration?</h4><div class="sol">
+  <svg class="fig" viewBox="0 0 360 120" id="bounce"></svg>
+  <m>Δv = −6.0 − 8.0 = −14</m> m/s<span class="why">Not 2 m/s! The direction flipped.</span>
+  <m>a = \frac{−14}{0.050} = −280</m> m/s²<span class="why">Huge, because the time is tiny.</span>
+  <div class="ans">−2.8 × 10² m/s², away from the wall</div></div></div>
+ <div class="ex"><h4><span>Example 4</span>A bike at 5.0 m/s speeds up at 3.0 m/s² for 4.0 s. Final velocity?</h4><div class="sol">
+  <m>Δv = aΔt = 3.0 × 4.0 = 12</m> m/s<span class="why">Turn the definition around.</span>
+  <m>v_f = 5.0 + 12 = 17</m> m/s<span class="why">Start plus change.</span></div></div>
+</section>
+
+<!-- 14 -->
+<section class="pg" data-ep="3" data-t="03 Practice">
+ <div class="prob"><h4>Problem set 3</h4><div class="parts">
+  <div class="part">(1) A car goes from 0 to 27 m/s in 9.0 s. <m>a</m>? <button class="reveal" data-a="#\frac{27}{9.0} = 3.0# m/s².">Answer</button></div>
+  <div class="part">(2) At 12 m/s you brake with <m>a = −3.0</m> m/s² for 2.0 s. New velocity? <button class="reveal" data-a="#12 + (−3.0)(2.0) = 6.0# m/s.">Answer</button></div>
+  <div class="part">(3) A dropped rock gains 9.8 m/s each second (no air). Speed after 3.0 s? <button class="reveal" data-a="#9.8 × 3.0 = 29# m/s.">Answer</button></div>
+  <div class="part">(4) <m>v</m> goes from <m>−2</m> to <m>−10</m> m/s in 4.0 s. <m>a</m>? Faster or slower? <button class="reveal" data-a="#\frac{−10 − (−2)}{4.0} = −2.0# m/s². Same sign as v: faster.">Answer</button></div>
+  <div class="part">(5) How long to go from 4.0 to 19 m/s at 2.5 m/s²? <button class="reveal" data-a="#Δt = \frac{Δv}{a} = \frac{15}{2.5} = 6.0# s.">Answer</button></div>
+ </div></div>
+ <div class="cm"><span class="nar">Jun's homework</span>
+  <div class="say j" data-mood="happy"><div>I toss a ball up. At the very top it stops, so <m>a = 0</m> there.</div></div>
+  <div class="say d" data-mood="think"><div>If <m>a</m> were zero, the velocity would stay zero. The ball would hang in the air.</div></div>
+  <div class="say j" data-mood="wow"><div>That would be a great party trick.</div></div></div>
+ <div class="warn"><h4>Common mistake: zero velocity means zero acceleration</h4>
+  <p class="no">At the top, <m>v = 0</m> so <m>a = 0</m>.</p>
+  <p class="yes">At the top <m>a</m> is still 9.8 m/s² downward: just before, <m>v</m> is up; just after, down.</p></div>
+ <div class="further"><div class="tag">Think further</div><p>Can something be very fast and have a tiny acceleration? Slow with a big one?</p>
+  <div class="part"><button class="reveal" data-a="Yes to both. A cruising jet: huge v, a = 0. A ball at the instant it turns around on a wall: v = 0, enormous a.">Show idea</button></div></div>
+</section>
+
+<!-- 15 -->
+<section class="pg" data-ep="4" data-t="04 Position–time graphs">
+ <div class="strip"><div class="n">04</div><div><small>Episode 4 <span class="stars" data-ep="4"></span></small><h1>Motion graphs</h1></div></div>
+ <div class="goal"><b>Learning<br>goal</b><div>Read position–time, velocity–time and acceleration–time graphs.</div></div>
+ <div class="cm"><span class="nar">Jun bikes to the library</span>
+  <svg class="fig" viewBox="0 0 360 220" id="xt"></svg>
+  <div class="say j" data-mood="happy"><div>So I climbed a hill, rested, then came down!</div></div>
+  <div class="say d" data-mood="point"><div>No hill! The graph is not a map. Up means <b>farther from home</b>.</div></div></div>
+ <div class="board"><h4>Position–time graph</h4>
+  <span class="m eq">\t{slope} = \frac{Δx}{Δt} = v</span>
+  Steeper: faster. Flat: at rest. Downhill: moving back.</div>
+ <div class="ex"><h4><span>Example 1</span>Find the velocity in parts A, B and C.</h4><div class="sol">
+  A: <m>\frac{100 − 0}{20 − 0} = 5.0</m> m/s<br>
+  B: <m>\frac{100 − 100}{30 − 20} = 0</m> m/s<br>
+  C: <m>\frac{40 − 100}{50 − 30} = −3.0</m> m/s<span class="why">Negative: heading back toward home.</span></div></div>
+ <div class="side tip"><b>Curve</b><span>A curved line means the slope, so the velocity, is changing: there is acceleration.</span></div>
+</section>
+
+<!-- 16 -->
+<section class="pg" data-ep="4" data-t="04 Velocity–time graphs">
+ <h2 class="sec">A drive between two lights</h2>
+ <svg class="fig" viewBox="0 0 360 210" id="vt"></svg>
+ <div class="cap">Velocity against time: speed up (P), cruise (Q), brake (R).</div>
+ <div class="board"><h4>Velocity–time graph</h4>
+  <span class="m eq">\t{slope} = \frac{Δv}{Δt} = a</span>
+  <span class="m eq">\t{area under the line} = Δx</span>
+  <small>Area below the time axis counts as negative displacement.</small></div>
+ <div class="ex"><h4><span>Example 2</span>Find the acceleration in P, Q and R.</h4><div class="sol">
+  P: <m>\frac{12 − 0}{6} = 2.0</m> m/s²<br>
+  Q: <m>\frac{12 − 12}{8} = 0</m><br>
+  R: <m>\frac{0 − 12}{4} = −3.0</m> m/s²<span class="why">Each is a slope.</span></div></div>
+ <h2 class="sec">The same drive, as acceleration–time</h2>
+ <svg class="fig" viewBox="0 0 360 180" id="at"></svg>
+ <p style="font-size:15px">Each slope of the velocity graph becomes a height on the acceleration graph.</p>
+</section>
+
+<!-- 17 -->
+<section class="pg" data-ep="4" data-t="04 Why area is displacement">
+ <h2 class="sec">Why is the area a distance?</h2>
+ <p style="font-size:15px">At a steady velocity, <m>Δx = vΔt</m>. On the graph, <m>v</m> is a height and <m>Δt</m> is a width. Height × width is the area of a rectangle: (m/s) × s = m.</p>
+ <p style="font-size:15px">If <m>v</m> changes, cut the time into thin strips. In each strip <m>v</m> hardly changes, so each strip is nearly a rectangle. Add them all. Thinner strips fit better.</p>
+ <svg class="fig" viewBox="0 0 360 190" id="strips"></svg>
+ <p style="font-size:15px">Check with numbers on part P. Three 2 s strips, using the middle speed of each (2, 6, 10 m/s): <m>4 + 12 + 20 = 36</m> m. The triangle gives <m>\frac{1}{2} × 6 × 12 = 36</m> m. They agree.</p>
+ <div class="ex"><h4><span>Example 3</span>How far is it between the two lights? What is the average velocity?</h4><div class="sol">
+  <svg class="fig" viewBox="0 0 360 180" id="area"></svg>
+  P: <m>\frac{1}{2} × 6 × 12 = 36</m> m<span class="why">Triangle.</span>
+  Q: <m>8 × 12 = 96</m> m<span class="why">Rectangle.</span>
+  R: <m>\frac{1}{2} × 4 × 12 = 24</m> m<span class="why">Triangle.</span>
+  <m>Δx = 36 + 96 + 24 = 156</m> m<br>
+  <m>v_{\t{av}} = \frac{156}{18} = 8.7</m> m/s<span class="why">Less than the top speed, 12 m/s.</span>
+  <div class="ans">156 m, about 1.6 × 10² m; 8.7 m/s</div></div></div>
+</section>
+
+<!-- 18 -->
+<section class="pg" data-ep="4" data-t="04 Together">
+ <svg class="fig" viewBox="0 0 360 200" id="tog"></svg>
+ <div class="together"><div class="tag">Together</div>
+  <p>A skier's velocity rises steadily from 4 m/s to 10 m/s in 3 s. Tap a tile, then a box.</p>
+  <p style="margin-top:8px"><b>1</b> Slope: acceleration = <span class="blank" data-k="2 m/s²"></span></p>
+  <p><b>2</b> Rectangle area: <span class="blank" data-k="12 m"></span></p>
+  <p><b>3</b> Triangle area: <span class="blank" data-k="9 m"></span></p>
+  <p><b>4</b> Displacement: <span class="blank" data-k="21 m"></span></p>
+  <div class="picks"><button>9 m</button><button>30 m</button><button>2 m/s²</button><button>21 m</button><button>18 m</button><button>12 m</button></div>
+  <p class="done">Slope gives a. Area gives Δx. That is the whole secret of a velocity graph.</p></div>
+ <div class="cm"><div class="say j" data-mood="proud"><div>Why not just 10 × 3 = 30 m?</div></div>
+  <div class="say d" data-mood="happy"><div>The skier was only at 10 m/s at the very end. The average here is 7 m/s, and <m>7 × 3 = 21</m> m.</div></div></div>
+</section>
+
+<!-- 19 -->
+<section class="pg" data-ep="4" data-t="04 Practice">
+ <div class="prob"><h4>Problem set 4</h4><div class="parts">
+  <div class="part">(1) What does a flat line on a velocity–time graph mean? <button class="reveal" data-a="Constant velocity, so zero acceleration. (If it lies on the time axis: at rest.)">Answer</button></div>
+  <div class="part">(2) A position–time line goes through (2 s, 6 m) and (6 s, 26 m). Velocity? <button class="reveal" data-a="#\frac{26 − 6}{6 − 2} = 5.0# m/s.">Answer</button></div>
+  <div class="part">(3) <m>v</m> falls steadily from 10 m/s to 0 in 5.0 s. <m>a</m> and <m>Δx</m>? <button class="reveal" data-a="#a = −2.0# m/s². #Δx = \frac{1}{2} × 5.0 × 10 = 25# m.">Answer</button></div>
+  <div class="part">(4) A velocity–time line is below the time axis. Meaning? <button class="reveal" data-a="The velocity is negative: moving backward.">Answer</button></div>
+  <div class="part">(5) +6 m/s for 4 s, then −6 m/s for 4 s. Displacement and distance? <button class="reveal" data-a="#Δx = 24 − 24 = 0#. Distance #24 + 24 = 48# m.">Answer</button></div>
+ </div></div>
+ <div class="cm"><div class="say j" data-mood="happy"><div>The line is high on my velocity graph, so the acceleration is big.</div></div>
+  <div class="say d" data-mood="sad"><div>High means fast. <b>Steep</b> means big acceleration.</div></div></div>
+ <div class="warn"><h4>Common mistake: height for slope</h4>
+  <p class="no">A flat line at 30 m/s shows large acceleration.</p>
+  <p class="yes">Flat: <m>a = 0</m>. Acceleration is the slope.</p></div>
+ <div class="further"><div class="tag">Think further</div><p>Two runners' position–time lines cross. What happened?</p>
+  <div class="part"><button class="reveal" data-a="They were at the same place at the same time: one passed the other. Their velocities differ if the slopes differ.">Show idea</button></div></div>
+</section>
+
+<!-- 20 -->
+<section class="pg explore" data-t="Explore: trails and earthquakes">
+ <div class="strip"><div class="n">✦</div><div><small>Explore &amp; connect</small><h1>Trails and earthquakes</h1></div></div>
+ <div class="cm"><span class="nar">Grease trails, BC</span>
+  <svg class="fig" viewBox="0 0 360 180" id="trail"></svg>
+  <p style="font-size:14.5px">First Peoples used long trade trails between the coast and the interior. They are called <b>grease trails</b>, for the eulachon (a small oily fish) grease traded along them. The Nuxalk–Carrier Grease Trail runs about 420 km from the Bella Coola Valley to the Fraser River near Quesnel. Trails follow rivers and passes, so the walked <b>distance</b> is longer than the straight-line <b>displacement</b>.</p>
+  <p style="font-size:14.5px">Sample numbers: a 90 km trail walked at 18 km per day takes 5 days. If the ends are 60 km apart in a straight line, the average velocity is only 12 km per day.</p></div>
+ <div class="cm"><span class="nar">Practising for the Big One</span>
+  <svg class="fig" viewBox="0 0 360 170" id="quake"></svg>
+  <p style="font-size:14.5px">An earthquake sends out fast, gentler <b>P waves</b> (about 6 km/s) and slower, shaking <b>S waves</b> (about 3.5 km/s). Sensors near the source catch the P waves and can send a warning by radio, which is far faster than both.</p>
+  <p style="font-size:14.5px">From 120 km away: P arrives after <m>\frac{120}{6} = 20</m> s, S after <m>\frac{120}{3.5} = 34</m> s.</p></div>
+ <div class="further"><div class="tag">Try it</div><p>About how many seconds lie between the two waves at 120 km? What could you do with them?</p>
+  <div class="part"><button class="reveal" data-a="About #34 − 20 = 14# s: time to drop, cover and hold on.">Show idea</button></div></div>
+</section>
+
+<!-- 21 -->
+<section class="pg tool" data-t="Tech tool: drive the car">
+ <div class="strip"><div class="n">⚙</div><div><small>Tech tool</small><h1>Drive the car</h1></div></div>
+ <div class="cm"><svg class="fig" viewBox="0 0 360 290" id="sim"></svg>
+  <label>Starting velocity v<sub>i</sub>: <b id="physf3vu"></b><input type="range" id="physf3u" min="-10" max="10" value="8"></label>
+  <label>Acceleration a: <b id="physf3va"></b><input type="range" id="physf3a" min="-4" max="4" value="-2"></label>
+  <label>Time t: <b id="physf3vt"></b><input type="range" id="physf3t" min="0" max="8" value="6"></label>
+  <div class="read"><div>Velocity<b id="physf3rv"></b></div><div>Displacement<b id="physf3rx"></b></div><div>Distance<b id="physf3rd"></b></div><div>Right now<b id="physf3rs"></b></div></div></div>
+ <div class="think"><div class="tag">Try these</div>
+  <div class="q"><b>1</b><div>Set <m>v_i = 8</m>, <m>a = −2</m>. When does the car turn round? <button class="reveal" data-a="At t = 4 s, where v = 0.">Answer</button></div></div>
+  <div class="q"><b>2</b><div>Same settings, <m>t = 8</m> s. Displacement and distance? <button class="reveal" data-a="Displacement 0 m, distance 32 m: #16# m out and #16# m back.">Answer</button></div></div></div>
+ <div class="side"><b>Model</b><span>Constant acceleration. Right is positive. Displacement is the coloured area.</span></div>
+</section>
+
+<!-- 22 -->
+<section class="pg review" data-t="Review: summary">
+ <div class="strip"><div class="n">✔</div><div><small>Chapter review</small><h1>The whole chapter</h1></div></div>
+ <div class="board"><h4>Four ideas</h4>
+  <span class="m eq">Δx = x_f − x_i</span><span class="m eq">v_{\t{av}} = \frac{Δx}{Δt}</span><span class="m eq">a = \frac{v_f − v_i}{Δt}</span>
+  <small>average speed = distance ÷ time · km/h ÷ 3.6 = m/s</small></div>
+ <div class="sum"><h4>Scalar or vector?</h4><table class="tbl"><tr><th>scalar (size)</th><th>vector (size + direction)</th></tr>
+  <tr><td>distance</td><td>displacement</td></tr><tr><td>speed</td><td>velocity</td></tr><tr><td>time</td><td>acceleration</td></tr></table></div>
+ <div class="sum"><h4>Graphs</h4><table class="tbl"><tr><th>graph</th><th>slope gives</th><th>area gives</th></tr>
+  <tr><td>position–time</td><td>velocity</td><td>—</td></tr><tr><td>velocity–time</td><td>acceleration</td><td>displacement</td></tr><tr><td>acceleration–time</td><td>—</td><td>change in velocity</td></tr></table></div>
+ <div class="sum"><h4>Sign check</h4><p style="font-size:15px"><span class="hl">Same signs for v and a: faster. Opposite signs: slower.</span></p></div>
+ <svg class="fig" viewBox="0 0 360 110" id="flow"></svg>
+</section>
+
+<!-- 23 -->
+<section class="pg review" data-t="Review: 1–6">
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>1 &nbsp;Walk 3 m east, then 4 m west. Displacement?</h4>
+  <div class="mc">
+   <button data-w="You added: #3 + 4 = 7#. That is distance. With east positive, #+3 − 4 = −1# m. Rule: opposite directions subtract.">7 m</button>
+   <button data-r="#+3 − 4 = −1# m, which is 1 m west.">1 m west</button>
+   <button data-w="Right size, wrong way. #+3 − 4 = −1# and minus means west. You went farther west (4) than east (3). Rule: keep the sign.">1 m east</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>2 &nbsp;Change 72 km/h into m/s.</h4>
+  <div class="part"><button class="reveal" data-a="#72 ÷ 3.6 = 20# m/s.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>3 &nbsp;Velocity goes from 10 to 22 m/s in 4.0 s. Acceleration?</h4>
+  <div class="mc">
+   <button data-w="You used only the final velocity: #22 ÷ 4.0 = 5.5#. But 10 m/s was there already: #22 − 10 = 12#, and #12 ÷ 4.0 = 3.0#. Rule: use the change.">5.5 m/s²</button>
+   <button data-r="#\frac{22 − 10}{4.0} = 3.0# m/s².">3.0 m/s²</button>
+   <button data-w="You forgot to divide: #22 − 10 = 12# m/s is the whole change over 4 s. Each second gets #12 ÷ 4 = 3#. Rule: #a = \frac{Δv}{Δt}#.">12 m/s²</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>4 &nbsp;A cyclist rides 200 m in 25 s. Average speed, in m/s and km/h?</h4>
+  <div class="part"><button class="reveal" data-a="#\frac{200}{25} = 8.0# m/s, and #8.0 × 3.6 = 29# km/h.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>5 &nbsp;A runner does one 400 m lap in 50 s. Average velocity?</h4>
+  <div class="mc">
+   <button data-w="That is average speed: #400 ÷ 50 = 8.0#. She ends at the start, so #Δx = 0# and #0 ÷ 50 = 0#. Rule: velocity uses displacement.">8.0 m/s</button>
+   <button data-r="#Δx = 0#, so #v_{\t{av}} = \frac{0}{50} = 0#.">0 m/s</button>
+   <button data-w="You flipped it: #50 ÷ 400 = 0.125#. That is seconds per metre, and #Δx# is 0 anyway. Rule: #v_{\t{av}} = \frac{Δx}{Δt}#.">0.13 m/s</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>6 &nbsp;A car goes 30 km north in 0.50 h, then 10 km south in 0.25 h. Average speed and velocity?</h4>
+  <div class="part"><button class="reveal" data-a="Speed #\frac{40}{0.75} = 53# km/h. Velocity #\frac{30 − 10}{0.75} = 27# km/h north.">Show solution</button></div></div>
+</section>
+
+<!-- 24 -->
+<section class="pg review boss" data-t="Review: 7–12 boss battle">
+ <div class="strip"><div class="n">☠</div><div><small>Problems 7–12</small><h1>Boss battle!</h1></div></div>
+ <div class="hp">BOSS HP <i></i></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>7 &nbsp;<m>v = −12</m> m/s and <m>a = +3.0</m> m/s². After 2.0 s…</h4>
+  <div class="mc">
+   <button data-w="You ignored the minus on v: #12 + 6 = 18#. Start at −12, add #3 × 2 = 6#, get −6. Rule: put signs into #v_f = v_i + aΔt#.">18 m/s, faster</button>
+   <button data-r="#v = −12 + 3.0 × 2.0 = −6.0# m/s: still backward, but slower.">−6.0 m/s, slower</button>
+   <button data-w="The number −6 is right, but speed is its size: 12 m/s before, 6 m/s after, so it slowed. Rule: opposite signs of v and a mean slowing.">−6.0 m/s, faster</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>8 &nbsp;A bus goes from 0 to 15 m/s in 5.0 s, then holds 15 m/s for 10 s. First acceleration and total displacement?</h4>
+  <div class="part"><button class="reveal" data-a="#a = 3.0# m/s². Areas: #37.5# m, then #150# m. Total #187.5 ≈ 190# m.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>9 &nbsp;You run the first 120 m at 4.0 m/s and the next 120 m at 6.0 m/s. Average speed?</h4>
+  <div class="mc">
+   <button data-w="You averaged the speeds: #\frac{4 + 6}{2} = 5.0#. Times are 30 s and 20 s, so #240 ÷ 50 = 4.8#. Rule: total distance over total time.">5.0 m/s</button>
+   <button data-r="Times: #120 ÷ 4.0 = 30# s and #120 ÷ 6.0 = 20# s. Average #\frac{240}{50} = 4.8# m/s.">4.8 m/s</button>
+   <button data-w="You added them: #4 + 6 = 10#. No part of the run was faster than 6 m/s, so the average lies between 4 and 6. Rule: total distance over total time.">10 m/s</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>10 &nbsp;A ball is thrown up at 14.7 m/s. Up is +, <m>a = −9.8</m> m/s². Velocity at 1.0 s and 2.0 s?</h4>
+  <div class="part"><button class="reveal" data-a="#14.7 − 9.8 = +4.9# m/s (still rising). #14.7 − 19.6 = −4.9# m/s (falling). It turned at #14.7 ÷ 9.8 = 1.5# s.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>11 &nbsp;A position–time graph curves upward, getting steeper. The object is…</h4>
+  <div class="mc">
+   <button data-w="A steady speed gives a straight line, the same slope everywhere. Here slopes might go 2, then 5, then 9 m/s. Rule: changing slope means changing velocity.">moving at constant velocity</button>
+   <button data-r="The slope is the velocity, and it keeps growing: speeding up.">speeding up</button>
+   <button data-w="You pictured a hill that tires you. Steeper means more metres each second, say 2 then 9 m/s. Rule: steeper position–time line means faster.">slowing down</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>12 &nbsp;<m>v</m> changes steadily from <m>+8</m> m/s to <m>−4</m> m/s in 6.0 s. Find <m>a</m>, the turning time, the displacement and the distance.</h4>
+  <div class="part"><button class="reveal" data-a="#a = \frac{−4 − 8}{6.0} = −2.0# m/s². #v = 0# at 4.0 s. Areas: #+16# m, then #−4# m. #Δx = +12# m, distance 20 m.">Show solution</button></div></div>
+ <div class="cm clear"><span class="sfx">Chapter clear!</span>
+  <div class="say j" data-mood="cheer"><div>Where, how fast, and how fast that changes. Three words for any trip!</div></div></div>
+</section>
+
+<!-- 25 -->
+<section class="pg" data-t="Where you will use this">
+ <h2 class="sec">Where you will use this</h2>
+ <div class="cm"><svg class="fig" viewBox="0 0 360 150" id="next4"></svg></div>
+ <div class="sum"><h4>Next: <a href="physf4.html">Equations of motion (F4)</a></h4><p style="font-size:15px">The slope and area of a velocity graph become four formulas.</p></div>
+ <div class="sum"><h4>Grade 12: Graphs, the physicist's tool</h4><p style="font-size:15px">Slopes with units, and areas under curves.</p></div>
+ <div class="sum"><h4>Grade 12: Frames of reference</h4><p style="font-size:15px">Velocity depends on who is watching: boats on rivers, planes in wind.</p></div>
+ <div class="sum"><h4>Grade 12: Momentum and circular motion</h4><p style="font-size:15px">A sign flip in a bounce (Example 3 of 03) drives impulse. A turning velocity is an acceleration in <a href="phys7.html">circular motion</a>.</p></div>
+ <div class="cm"><div class="say d" data-mood="happy"><div>Signs are directions. Keep them and physics stays friendly.</div></div>
+  <div class="say j" data-mood="proud"><div>I walked 550 m, my displacement was 250 m, and I still ate the muffin.</div></div></div>
+</section>
+</div>
+
+<nav id="bar"><button id="prev">‹</button><button id="cbtn">Contents</button><span id="pno"></span><button class="nx" id="next">Next ›</button></nav>
+<div id="toc"><div><h3>Contents</h3><div id="tocl"></div></div></div>
+<script src="book.js"></script>
+<script src="toon.js"></script>
+<script>
+toonFeedback.right=['j','happy'];
+
+/* picture helpers */
+const physf3_P='#2f7de1',physf3_N='#0e7c75',physf3_F='#d23c4a',physf3_T='#c77700',physf3_G='#7a5cd6',physf3_D='#5b6576';
+const physf3_t=(x,y,t,c,a,s)=>label(x,y,t,{c,a,s});
+const physf3_r=(x,y,w,h,f,o='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}" ${o}/>`;
+const physf3_box=(x,y,w,h,f='#ffc93c')=>physf3_r(x,y,w,h,f,`rx="5" stroke="${INK}" stroke-width="2"`);
+const physf3_c=(x,y,r,f)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" stroke="${INK}" stroke-width="2"/>`;
+const physf3_ar=(x1,y1,x2,y2,c,w=3.5)=>arrow(x1,y1,x2,y2,c,w);
+const physf3_car=(x,y,c=physf3_P,dir=1)=>`<g transform="translate(${x} ${y}) scale(${dir} 1)"><path d="M-22 -6v-8h8l7-9h16l8 9h7v8z" fill="${c}" stroke="${INK}" stroke-width="2" stroke-linejoin="round"/>${physf3_c(-11,-5,5,'#5b6576')}${physf3_c(12,-5,5,'#5b6576')}</g>`;
+/* graph frame: x from x0..x1 px 46..340, y values y0..y1 px bot..top */
+function physf3_ax(H,xm,y0,ym,xs,ys,xl,yl){const X=v=>46+v/xm*290,Y=v=>H-38-(v-y0)/(ym-y0)*(H-66);
+ let s=bg(H)+stroke(`M46 ${Y(ym)-8}V${Y(y0)}`,INK,2)+stroke(`M46 ${Y(0)}H344`,INK,2);
+ xs.forEach(v=>{s+=stroke(`M${X(v)} ${Y(0)-4}v8`,INK,1.5)+physf3_t(X(v),Y(y0)+16,v,physf3_D,'middle',11)});
+ ys.forEach(v=>{s+=stroke(`M42 ${Y(v)}h8`,INK,1.5)+physf3_t(38,Y(v)+4,String(v).replace('-','−'),physf3_D,'end',11)});
+ s+=physf3_t(195,H-6,xl)+physf3_t(12,15,yl,INK,'start');return {X,Y,s}}
+const physf3_path=(g,pts,c=physf3_P,w=3.5)=>stroke('M'+pts.map(([x,y])=>g.X(x)+' '+g.Y(y)).join('L'),c,w);
+const physf3_poly=(g,pts,f)=>`<path d="M${pts.map(([x,y])=>g.X(x)+' '+g.Y(y)).join('L')}Z" fill="${f}"/>`;
+
+/* cover */
+S('cover',`${bg(190,'#eaf6ff')}${stroke('M0 158H360','#9cc7e8',3)}${physf3_car(178,156,'#ef5f6b')}${stroke('M108 138h32M100 148h40',physf3_D,3)}
+${physf3_ar(208,140,262,140,physf3_P,5)}${toonAt('j','wow',8,66,1.2)}${toonAt('d','point',262,58,1.3)}
+<text x="180" y="48" text-anchor="middle" font-family="Bangers,Impact,sans-serif" font-size="30" fill="${INK}">WHERE? HOW FAST?</text>${physf3_t(180,80,'x · v · a',physf3_N,'middle',17)}${physf3_t(180,178,'motion in a line')}`);
+
+/* Jun's walk: 1 m = 0.62 px, home at x=40 */
+{const X=m=>40+m*.66;S('walk',`${bg(170)}${stroke(`M20 110H340`,INK,3)}${[0,100,200,300,400].map(m=>stroke(`M${X(m)} 104v12`)+physf3_t(X(m),134,m+' m',physf3_D,'middle',11)).join('')}
+<path d="M${X(0)-13} 100V84l13-12 13 12v16z" fill="#ef5f6b" stroke="${INK}" stroke-width="2"/>${physf3_box(X(400)-12,80,24,22,'#ffc93c')}${physf3_box(X(250)-5,72,10,28,'#2f7de1')}
+${physf3_t(X(0),156,'home')}${physf3_t(X(400),156,'muffin')}${physf3_t(X(250),156,'bus stop')}
+${physf3_ar(X(0),20,X(400),20,physf3_P)}${physf3_t(X(200),13,'1: 400 m east',physf3_P)}${physf3_ar(X(400),42,X(250),42,physf3_T)}${physf3_t(X(325),35,'2: 150 m west',physf3_T)}
+${physf3_ar(X(0),64,X(250),64,physf3_F,4)}${physf3_t(X(110),57,'Δx = 250 m',physf3_F)}${physf3_t(348,104,'E →',INK,'end')}`)}
+
+/* number line -6..10 */
+{const X=m=>30+(m+6)*19;S('line',`${bg(120)}${stroke('M18 80H344',INK,2.5)}${[-6,-4,-2,0,2,4,6,8,10].map(m=>stroke(`M${X(m)} 74v12`)+physf3_t(X(m),102,String(m).replace('-','−'),physf3_D,'middle',11)).join('')}
+${physf3_ar(X(8),56,X(-4),56,physf3_F,4)}${physf3_c(X(8),80,6,'#2f7de1')}${physf3_c(X(-4),80,6,'#ef5f6b')}${physf3_t(X(8),40,'start 8')}${physf3_t(X(-4),40,'end −4')}${physf3_t(X(2),24,'Δx = −12 m',physf3_F,'middle',13)}${physf3_t(180,116,'position x (m), east is +')}`)}
+
+/* pool 50 m */
+S('pool',`${bg(130,'#cfe8fb')}${stroke('M30 12V112M330 12V112',INK,5)}${physf3_ar(36,28,324,28,physf3_P)}${physf3_ar(324,58,36,58,physf3_T)}${physf3_ar(36,88,324,88,physf3_P)}
+${physf3_t(180,22,'1: +50 m')}${physf3_t(180,52,'2: −50 m')}${physf3_t(180,82,'3: +50 m')}${physf3_t(30,125,'start')}${physf3_t(330,125,'finish')}${physf3_t(180,115,'pool: 50 m long')}`);
+
+/* SeaBus */
+S('seabus',`${bg(150,'#dff0fb')}${physf3_r(0,108,360,42,'#8cc4ea')}${physf3_r(0,80,38,70,'#c9b79c')}${physf3_r(322,80,38,70,'#c9b79c')}
+<path d="M140 100h80l-10 18h-60z" fill="#fff" stroke="${INK}" stroke-width="2"/>${physf3_box(156,80,48,20,'#2f7de1')}${[164,180].map(x=>physf3_r(x,85,12,8,'#fff')).join('')}
+${physf3_ar(52,44,308,44,physf3_F,4)}${physf3_t(180,32,'about 3.2 km, 12 min',physf3_F,'middle',14)}${physf3_t(6,70,'Waterfront',INK,'start')}${physf3_t(354,70,'Lonsdale Quay',INK,'end')}${physf3_t(180,142,'Burrard Inlet')}`);
+
+/* timing */
+{const g=physf3_ax(200,16,0,20,[0,4,8,12,16],[0,5,10,15,20],'time (s)','position (m)');
+ S('timing',g.s+physf3_path(g,[[0,0],[16,20]])+[0,4,8,12,16].map(t=>physf3_c(g.X(t),g.Y(t*1.25),4.5,'#ef5f6b')).join('')+physf3_t(250,130,'slope 1.25 m/s',physf3_P,'start'))}
+
+/* two-part road */
+S('road',`${bg(130)}${physf3_r(20,58,320,16,'#5b6576')}${stroke('M180 46V86',INK,3)}${stroke('M24 66H336','#fff',2,'stroke-dasharray="10 8"')}${physf3_car(80,58,'#ef5f6b')}${physf3_car(262,58,'#2f7de1')}
+${physf3_t(100,22,'60 km at 60 km/h')}${physf3_t(260,22,'60 km at 100 km/h')}${physf3_t(100,100,'takes 1.0 h',physf3_F,'middle',14)}${physf3_t(260,100,'takes 0.60 h',physf3_P,'middle',14)}${physf3_t(180,122,'total: 120 km in 1.6 h')}`);
+
+/* SkyTrain */
+S('train',`${bg(170,'#e8f1fd')}${physf3_box(20,58,200,66,'#fff')}${physf3_r(20,104,200,10,'#2f7de1')}${[34,84,134].map(x=>physf3_r(x,68,38,28,'#bfe0f7',`rx="4" stroke="${INK}"`)).join('')}${physf3_r(184,68,24,44,'#ffc93c',`stroke="${INK}"`)}${[50,90,150,190].map(x=>physf3_c(x,128,7,'#5b6576')).join('')}${stroke('M6 137H354',INK,3)}
+${toonAt('j','wow',242,56,1)}${physf3_ar(36,36,190,36,physf3_F,5)}${physf3_t(115,22,'a = +1.0 m/s²',physf3_F,'middle',14)}${physf3_t(180,160,'0 → 20 m/s in 20 s')}`);
+
+/* cart data graph */
+{const g=physf3_ax(190,4,0,6,[0,1,2,3,4],[0,1.5,3,4.5,6],'time (s)','velocity (m/s)');
+ S('ramp',g.s+physf3_path(g,[[0,0],[4,6]])+[0,1,2,3,4].map(t=>physf3_c(g.X(t),g.Y(1.5*t),4.5,'#ef5f6b')).join('')+physf3_t(232,125,'+1.5 m/s each second',physf3_P,'start',11))}
+
+/* four sign cases */
+{const row=(y,d,ad,txt)=>physf3_car(d>0?70:110,y,d>0?physf3_P:'#ef5f6b',d)
+ +physf3_ar(d>0?100:80,y-13,d>0?150:30,y-13,physf3_P)+physf3_ar(ad>0?180:232,y-13,ad>0?232:180,y-13,physf3_F)+physf3_t(348,y-9,txt,INK,'end');
+ S('signs',`${bg(224)}${physf3_t(90,20,'velocity v',physf3_P,'middle',13)}${physf3_t(206,20,'acceleration a',physf3_F,'middle',13)}
+ ${row(62,1,1,'faster')}${row(106,1,-1,'slower')}${row(150,-1,-1,'faster')}${row(194,-1,1,'slower')}${physf3_t(180,216,'right is +',physf3_D,'middle',11)}`)}
+
+/* bounce */
+S('bounce',`${bg(120)}${physf3_r(318,10,16,100,'#a8743f')}${physf3_c(296,36,13,'#ffc93c')}${physf3_c(296,86,13,'#ffc93c')}${physf3_ar(160,36,276,36,physf3_P)}${physf3_ar(276,86,186,86,physf3_F)}
+${physf3_t(20,40,'before: +8.0 m/s',physf3_P,'start')}${physf3_t(20,90,'after: −6.0 m/s',physf3_F,'start')}${physf3_t(326,118,'wall','#5b6576','middle',11)}`);
+
+/* x-t of the bike */
+{const g=physf3_ax(220,50,0,120,[0,10,20,30,40,50],[0,40,80,100],'time (s)','position from home (m)');
+ S('xt',g.s+stroke(`M46 ${g.Y(100)}H${g.X(20)}M46 ${g.Y(40)}H${g.X(50)}`,'#9aa3b2',1.2,'stroke-dasharray="4 4"')+physf3_path(g,[[0,0],[20,100],[30,100],[50,40]])+[[0,0],[20,100],[30,100],[50,40]].map(([x,y])=>physf3_c(g.X(x),g.Y(y),4.5,'#ef5f6b')).join('')
+ +physf3_t(g.X(13),g.Y(40),'A',physf3_P,'middle',15)+physf3_t(g.X(25),g.Y(108),'B',physf3_P,'middle',15)+physf3_t(g.X(41),g.Y(82),'C',physf3_P,'middle',15))}
+
+/* v-t drive */
+const physf3_drive=[[0,0],[6,12],[14,12],[18,0]];
+{const g=physf3_ax(210,18,0,14,[0,6,14,18],[0,4,8,12],'time (s)','velocity (m/s)');
+ S('vt',g.s+stroke(`M46 ${g.Y(12)}H${g.X(6)}`,'#9aa3b2',1.2,'stroke-dasharray="4 4"')+physf3_path(g,physf3_drive)+physf3_t(g.X(4.6),g.Y(5),'P',physf3_P,'middle',15)+physf3_t(g.X(10),g.Y(13),'Q',physf3_P,'middle',15)+physf3_t(g.X(17),g.Y(7),'R',physf3_P,'middle',15))}
+{const g=physf3_ax(180,18,-3,3,[6,14,18],[-3,0,2],'time (s)','acceleration (m/s²)');
+ S('at',g.s+physf3_path(g,[[0,2],[6,2]],physf3_F,4)+physf3_path(g,[[6,0],[14,0]],physf3_F,4)+physf3_path(g,[[14,-3],[18,-3]],physf3_F,4)+stroke(`M${g.X(6)} ${g.Y(2)}V${g.Y(0)}M${g.X(14)} ${g.Y(0)}V${g.Y(-3)}`,'#9aa3b2',1.2,'stroke-dasharray="4 4"')+physf3_t(g.X(3),g.Y(2)-8,'P: +2.0')+physf3_t(g.X(10),g.Y(0)-8,'Q: 0')+physf3_t(g.X(16),g.Y(-3)-8,'R: −3.0'))}
+/* strips on part P */
+{const g=physf3_ax(190,6,0,12,[0,2,4,6],[0,2,6,10,12],'time (s)','velocity (m/s)');
+ S('strips',g.s+[[0,2],[2,6],[4,10]].map(([t,v])=>physf3_r(g.X(t),g.Y(v),g.X(t+2)-g.X(t),g.Y(0)-g.Y(v),'#cfe3fb',`stroke="${physf3_P}" stroke-width="1.5"`)+physf3_t(g.X(t+1),g.Y(0)-7,2*v+' m')).join('')+physf3_path(g,[[0,0],[6,12]]))}
+{const g=physf3_ax(180,18,0,14,[0,6,14,18],[0,12],'time (s)','velocity (m/s)');
+ S('area',g.s+physf3_poly(g,[[0,0],[6,12],[6,0]],'#cfe3fb')+physf3_poly(g,[[6,0],[6,12],[14,12],[14,0]],'#ffe6a8')+physf3_poly(g,[[14,0],[14,12],[18,0]],'#d6f0ec')+physf3_path(g,physf3_drive)
+ +physf3_t(g.X(4),g.Y(3),'36 m')+physf3_t(g.X(10),g.Y(5),'96 m')+physf3_t(g.X(15.4),g.Y(3),'24 m'))}
+/* together */
+{const g=physf3_ax(200,3,0,11,[0,1,2,3],[0,4,7,10],'time (s)','velocity (m/s)');
+ S('tog',g.s+physf3_poly(g,[[0,0],[0,4],[3,4],[3,0]],'#ffe6a8')+physf3_poly(g,[[0,4],[3,10],[3,4]],'#cfe3fb')+stroke(`M46 ${g.Y(4)}H${g.X(3)}`,INK,1.5,'stroke-dasharray="5 4"')+physf3_path(g,[[0,4],[3,10]])
+ +physf3_t(g.X(1.5),g.Y(2),'rectangle')+physf3_t(g.X(2.45),g.Y(5.5),'triangle'))}
+
+/* grease trail */
+S('trail',`${bg(180,'#e3f1df')}<path d="M0 0h46q-10 50 8 90t-16 90H0z" fill="#8cc4ea"/><path d="M150 180l40-62 36 62zM230 180l44-80 46 80z" fill="#b9c4b4" stroke="${INK}" stroke-width="1.5"/>
+${stroke('M56 140C90 150 90 60 140 70S190 130 230 90S270 30 316 44',physf3_T,4,'')}${stroke('M56 140L316 44','#d23c4a',3,'stroke-dasharray="7 6"')}${physf3_c(56,140,7,'#2f7de1')}${physf3_c(316,44,7,'#ef5f6b')}
+${physf3_t(60,164,'coast',INK,'start')}${physf3_t(340,26,'interior',INK,'end')}${physf3_t(120,45,'trail: 90 km',physf3_T)}${physf3_t(122,150,'straight: 60 km',physf3_F)}`);
+
+/* quake */
+S('quake',`${bg(170)}${stroke('M20 120H340',INK,3)}<path d="M44 108l5 10 12-2-8 9 7 10-12-4-7 10-1-12-12-4 11-5z" fill="#ffc93c" stroke="${INK}" stroke-width="1.5"/>
+${[24,40,56].map(r=>`<path d="M${48+r} ${120}A${r} ${r} 0 0 0 ${48} ${120-r}" fill="none" stroke="${physf3_F}" stroke-width="2"/>`).join('')}
+<path d="M302 120V92l16-14 16 14v28z" fill="#2f7de1" stroke="${INK}" stroke-width="2"/>${physf3_ar(110,54,300,54,physf3_P)}${physf3_t(200,42,'P wave: arrives at 20 s',physf3_P)}${physf3_ar(110,92,240,92,physf3_F)}${physf3_t(176,80,'S wave: at 34 s',physf3_F)}
+${stroke('M48 138V146H318V138',INK,1.5)}${physf3_t(183,163,'120 km')}`);
+
+/* flow */
+S('flow',`${[['position',8],['velocity',130],['acceleration',252]].map(([t,x],i)=>physf3_box(x,30,100,40,['#fff6d9','#e8f1fd','#f0ebff'][i])+physf3_t(x+50,55,t)).join('')}
+${[110,232].map(x=>physf3_ar(x,50,x+19,50,INK,2.5)).join('')}${physf3_t(180,18,'slope of the graph →',physf3_N)}${physf3_t(180,96,'← area under the graph',physf3_G)}`);
+
+/* preview */
+S('next4',`${bg(150)}${physf3_box(14,40,90,62,'#fff')}${stroke('M22 94L96 50',physf3_P,3)}${physf3_t(59,128,'graphs')}
+${physf3_r(134,40,92,62,'#cfe8fb',`stroke="${INK}" stroke-width="2"`)}${physf3_car(172,84,'#ef5f6b')}${physf3_ar(150,92,212,92,physf3_N,2.5)}${physf3_t(180,128,'who watches?')}
+<circle cx="300" cy="72" r="32" fill="none" stroke="#9aa3b2" stroke-width="2" stroke-dasharray="5 5"/>${physf3_c(332,72,8,'#ef5f6b')}${physf3_ar(332,62,332,30,physf3_P)}${physf3_ar(322,72,296,72,physf3_F)}${physf3_t(300,128,'turning')}`);
+
+/* tool: road -210..210 m, v-t graph 0..8 s, -42..42 m/s */
+function physf3_sim(){const u=+physf3u.value,a=+physf3a.value,t=+physf3t.value,v=u+a*t,x=(u+v)/2*t,ts=a?-u/a:-1,turn=ts>0&&ts<t,
+ d=turn?Math.abs(u*ts/2)+Math.abs(v*(t-ts)/2):Math.abs(x),g=physf3_ax(190,8,-42,42,[2,4,6,8],[-40,-20,0,20,40],'time (s)','velocity (m/s)'),
+ area=turn?physf3_poly(g,[[0,0],[0,u],[ts,0]],u>0?'#bfe0f7':'#ffd0d3')+physf3_poly(g,[[ts,0],[t,v],[t,0]],v>0?'#bfe0f7':'#ffd0d3'):physf3_poly(g,[[0,0],[0,u],[t,v],[t,0]],x>0?'#bfe0f7':'#ffd0d3'),
+ X=m=>180+m*.7,len=Math.sign(v)*(14+Math.abs(v)*1.2),ax=Math.min(Math.max(X(x),8-Math.min(len,0)),352-Math.max(len,0)),m=n=>String(Math.round(n*10)/10).replace('-','−');
+ S('sim',`${bg(290,'#eaf6ff')}${stroke('M16 70H344',INK,3)}${[-200,-100,0,100,200].map(k=>stroke(`M${X(k)} 66v10`)+physf3_t(X(k),90,m(k)+(k===200?' m':''),physf3_D,'middle',11)).join('')}
+ ${stroke(`M180 24V70`,'#9aa3b2',1.5,'stroke-dasharray="4 4"')}${physf3_t(180,18,'start',physf3_D,'middle',11)}${physf3_car(X(x),68,'#ef5f6b',(v||a||1)<0?-1:1)}${v?physf3_ar(ax,34,ax+len,34,physf3_P):''}
+ <g transform="translate(0 100)">${g.s}${area}${physf3_path(g,[[0,u],[t,v]])}${physf3_c(g.X(t),g.Y(v),4.5,'#ef5f6b')}</g>`);
+ physf3vu.textContent=m(u)+' m/s';physf3va.textContent=m(a)+' m/s²';physf3vt.textContent=t+' s';
+ physf3rv.textContent=m(v)+' m/s';physf3rx.textContent=m(x)+' m';physf3rd.textContent=m(d)+' m';
+ physf3rs.textContent=!v?(a?'stopped for an instant':'at rest'):!a?'steady':v*a>0?'speeding up':'slowing down'}
+[physf3u,physf3a,physf3t].forEach(e=>e.oninput=physf3_sim);physf3_sim();
+</script>
+</body>
+</html>

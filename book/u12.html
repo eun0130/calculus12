@@ -1,0 +1,913 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>University chapter 12: Differential equations</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=STIX+Two+Text:ital,wght@0,500;1,500&family=Bangers&display=swap">
+<link rel="stylesheet" href="book.css">
+</head>
+<body>
+<div id="book">
+
+<!-- 1 cover -->
+<section class="pg" data-t="Cover">
+ <div class="cm cover">
+  <span class="six">12</span>
+  <span class="ep">UNIVERSITY · CHAPTER 12</span>
+  <h1>Differential<br>equations</h1>
+  <p style="color:#1d2433;font-weight:700">Hot cups, rabbits, springs and foxes</p>
+  <svg class="fig" viewBox="0 0 360 200" id="coverArt"></svg>
+ </div>
+ <div class="quote">A hot chocolate starts at 90 °C. Ten minutes later it is at 55 °C. When can Jun drink it at 30 °C?<small>You will answer this on page 6.</small></div>
+ <div class="cast">
+  <div><svg viewBox="0 0 80 80" data-who="j" data-mood="happy"></svg><span><b>Jun</b><br>Grade 12. Wants to know the future. Also wants cocoa.</span></div>
+  <div><svg viewBox="0 0 80 80" data-who="d" data-mood="proud"></svg><span><b>Professor Delta</b><br>A cat shaped like Δ, the sign for “change”.</span></div>
+ </div>
+ <div class="mapc">
+  <div><b>01</b>Separate and use ln ★<em style="margin-left:auto;color:var(--dim);font-style:normal">p. 3</em></div>
+  <div><b>02</b>First-order linear<em style="margin-left:auto;color:var(--dim);font-style:normal">p. 10</em></div>
+  <div><b>03</b>Springs<em style="margin-left:auto;color:var(--dim);font-style:normal">p. 17</em></div>
+  <div><b>04</b>Systems: foxes and rabbits<em style="margin-left:auto;color:var(--dim);font-style:normal">p. 24</em></div>
+  <div><b style="color:var(--coral)">✦</b>Explore: the pendulum<em style="margin-left:auto;color:var(--dim);font-style:normal">p. 31</em></div>
+  <div><b style="color:var(--blue)">⚙</b>Tech tool: the spring lab<em style="margin-left:auto;color:var(--dim);font-style:normal">p. 32</em></div>
+  <div><b style="color:var(--violet)">✔</b>Review and boss battle<em style="margin-left:auto;color:var(--dim);font-style:normal">p. 33</em></div>
+ </div>
+ <div class="hint">Swipe left or tap Next to turn the page →</div>
+</section>
+
+<!-- 2 get ready -->
+<section class="pg" data-t="Get ready">
+ <div class="cm">
+  <span class="nar">Monday, a cold morning</span>
+  <div class="say j" data-mood="confused"><div>The question says <m>y′ = 2y</m>. Where is <m>x</m>? What am I even solving for?</div></div>
+  <div class="say d" data-mood="happy"><div>For a whole <b>function</b>, not a number. First, eight warm-ups. Tap to check.</div></div>
+ </div>
+ <div class="ready"><div class="from">Calculus 12 · <a href="../lesson.html#d58">Equations of growth</a> · <a href="w12.html">book chapter 12</a></div>
+  <h4>1 &nbsp;Which function has slope <m>3</m> times its own height, and starts at 2?</h4>
+  <div class="part"><button class="reveal" data-a="#y = 2e^{3t}#. Its slope is #6e^{3t} = 3y#, and #y(0) = 2#.">Show answer</button></div></div>
+ <div class="ready"><div class="from">Calculus 12 · <a href="../lesson.html#d59">Slope fields</a> · <a href="w12.html">book chapter 12</a></div>
+  <h4>2 &nbsp;For <m>y′ = x − y</m>, what slope is drawn at the point <m>(2, 1)</m>?</h4>
+  <div class="part"><button class="reveal" data-a="#2 − 1 = 1#. A slope field draws a short mark with that slope at the point.">Show answer</button></div></div>
+ <div class="ready"><div class="from">University week 2 · <a href="../lesson.html#u6">Long chains</a></div>
+  <h4>3 &nbsp;Find <m>\frac{d}{dx} e^{x^2}</m> and <m>\frac{d}{dx} ln(x^2 + 1)</m>.</h4>
+  <div class="part"><button class="reveal" data-a="#2x e^{x^2}# and #\frac{2x}{x^2 + 1}#. Outside slope times inside slope.">Show answer</button></div></div>
+ <div class="ready"><div class="from">Calculus 12 · <a href="../lesson.html#d8">The number e and ln</a></div>
+  <h4>4 &nbsp;Undo the ln: if <m>ln y = 5</m>, what is <m>y</m>? Then split <m>e^{x + 2}</m>.</h4>
+  <div class="part"><button class="reveal" data-a="#y = e^5#, because #e# undoes #ln#. And #e^{x + 2} = e^x · e^2#: added powers become a product.">Show answer</button></div></div>
+ <div class="ready"><div class="from">University week 3 · <a href="../lesson.html#u11">Substitution</a></div>
+  <h4>5 &nbsp;Find <m>∫ \frac{dy}{y}</m>, <m>∫ y^{−2} dy</m> and <m>∫ e^{3x} dx</m>.</h4>
+  <div class="part"><button class="reveal" data-a="#ln|y| + C#, then #−\frac{1}{y} + C#, then #\frac{e^{3x}}{3} + C#.">Show answer</button></div></div>
+ <div class="ready"><div class="from">University week 4 · <a href="../lesson.html#u16">Partial fractions</a></div>
+  <h4>6 &nbsp;Add <m>\frac{1}{y} + \frac{1}{1 − y}</m>.</h4>
+  <div class="part"><button class="reveal" data-a="#\frac{(1 − y) + y}{y(1 − y)} = \frac{1}{y(1 − y)}#. So the one big fraction splits into two easy ones.">Show answer</button></div></div>
+ <div class="ready"><div class="from">University week 8 · <a href="../lesson.html#u38">Eigenvalues</a> · <a href="u8.html">book chapter 8</a></div>
+  <h4>7 &nbsp;<m>A = [2, 1; 1, 2]</m> (rows split by <m>;</m>). Work out <m>A(1, 1)</m>. What is the eigenvalue?</h4>
+  <div class="part"><button class="reveal" data-a="#A(1, 1) = (3, 3) = 3(1, 1)#. The arrow is only stretched, so #(1, 1)# is an eigenvector with eigenvalue 3.">Show answer</button></div></div>
+ <div class="ready"><div class="from">Calculus 12 · <a href="../lesson.html#d3">Factoring</a></div>
+  <h4>8 &nbsp;Solve <m>r^2 − 5r + 6 = 0</m>.</h4>
+  <div class="part"><button class="reveal" data-a="#(r − 2)(r − 3) = 0#, so #r = 2# or #r = 3#. You need this for springs.">Show answer</button></div></div>
+ <div class="cm"><div class="say d" data-mood="point"><div>A <b>differential equation</b> is an equation with a derivative inside. Solving it means finding the function. Let us go.</div></div></div>
+</section>
+
+<!-- 3 episode 1 -->
+<section class="pg" data-t="01 Separate and use ln" data-day="u56" data-ep="1">
+ <div class="strip"><div class="n">01</div><div><small>Episode 1 ★ weak spot: ln <span class="stars" data-ep="1"></span></small><h1>Separate and use ln</h1></div></div>
+ <a class="les" href="../lesson.html#u56"><b>Lesson</b>Day 56: separable equations, steps and drills ›</a>
+ <div class="goal"><b>Learning<br>goal</b><div>Sort the letters, integrate both sides, undo ln with e, and use a start value.</div></div>
+ <p class="lead">Cooling drinks, growing populations and leaking tanks all say the same thing: “my speed of change depends on how much there is now.” Solve that, and you can predict the future.</p>
+ <div class="cm">
+  <span class="nar">The cocoa stand</span>
+  <svg class="fig" viewBox="0 0 360 160" id="cups"></svg>
+  <div class="say j" data-mood="sad"><div>My cocoa lost 20 degrees in the first minutes. Then it cools slower and slower. Why?</div></div>
+  <div class="say d" data-mood="point"><div>The bigger the gap to the room, the faster the heat leaves. That sentence <b>is</b> a differential equation.</div></div>
+ </div>
+ <div class="think">
+  <div class="tag">Think first</div>
+  <div class="q"><b>1</b><div>The room is 20 °C. Which cup loses heat faster: one at 90 °C or one at 30 °C? <button class="reveal" data-a="The 90 °C cup. Its gap is 70 degrees, the other only 10.">Answer</button></div></div>
+  <div class="q"><b>2</b><div>Write it with symbols. <m>T</m> is temperature, <m>k</m> a positive number. <button class="reveal" data-a="#T′ = −k(T − 20)#. The minus sign says the temperature falls when #T > 20#.">Answer</button></div></div>
+ </div>
+ <div class="side"><b>New words</b><span><b>Solution</b>: a function that makes the equation true. <b>Start value</b> (or initial value): one known point, like <m>y(0) = 3</m>. It picks one solution out of many.</span></div>
+</section>
+
+<!-- 4 definition and the steps -->
+<section class="pg" data-t="01 The method" data-ep="1">
+ <div class="box"><h4>Definition: separable equation</h4><div>
+  A first-order equation is <b>separable</b> if it can be written as
+  <span class="m eq">\frac{dy}{dx} = g(x) · h(y)</span>
+  one part with only <m>x</m>, <b>times</b> one part with only <m>y</m>. <b>First-order</b> means the highest derivative is <m>y′</m>.
+ </div></div>
+ <div class="board"><h4>The four moves</h4>
+  <small>① <b>Constant solutions</b>: solve <m>h(y) = 0</m> first.<br>② <b>Sort</b>: <m>\frac{dy}{h(y)} = g(x) dx</m>.<br>③ <b>Integrate</b> both sides, one <m>+ C</m>.<br>④ <b>Undo</b> (often ln with <m>e</m>) and use the start value.</small>
+ </div>
+ <div class="see"><b>See</b><div style="font-size:14.5px">Is it separable?
+  <div class="row"><m>y′ = xy + x</m><small>yes: <m>x(y + 1)</m></small></div>
+  <div class="row"><m>y′ = e^{x + y}</m><small>yes: <m>e^x · e^y</m></small></div>
+  <div class="row"><m>y′ = x + y</m><small><b>no</b>: a sum does not split</small></div>
+ </div></div>
+ <svg class="fig" viewBox="0 0 360 210" id="family"></svg>
+ <div class="cap">The marks show the slope <m>y′ = xy</m> at each point. Every curve <m>y = Ae^{x^2/2}</m> follows the marks. One number <m>A</m>, one curve.</div>
+</section>
+
+<!-- 5 why -->
+<section class="pg" data-t="01 Why it works, and why ln" data-ep="1">
+ <h2 class="sec">Why “sorting” is allowed</h2>
+ <p style="font-size:15px">Writing <m>dy</m> and <m>dx</m> on two sides looks like a trick. Here is the honest version. Let <m>H</m> be a function with <m>H′ = \frac{1}{h}</m>. The chain rule gives</p>
+ <span class="m eq">\frac{d}{dx} H(y(x)) = \frac{y′}{h(y)} = g(x)</span>
+ <p style="font-size:15px">So <m>H(y)</m> and any antiderivative <m>G(x)</m> of <m>g</m> have the same slope. Two functions with the same slope differ by a constant:</p>
+ <span class="m eq">H(y) = G(x) + C</span>
+ <div class="see"><b>See</b><div style="font-size:14.5px"><m>y = 3e^{x^2}</m> at <m>x = 1</m>: <m>ln y = ln 3 + 1</m>. Its slope is <m>y′ / y = 2x = 2</m>. And <m>y′ = 2xy</m> says exactly that. ✓</div></div>
+ <h2 class="sec">Why ln shows up</h2>
+ <svg class="fig" viewBox="0 0 360 170" id="lnAbs"></svg>
+ <p style="font-size:15px">The slope of <m>ln y</m> is <m>\frac{1}{y}</m> for <m>y > 0</m>. For <m>y &lt; 0</m> the slope of <m>ln(−y)</m> is <m>\frac{−1}{−y} = \frac{1}{y}</m> too. So <m>∫ \frac{dy}{y} = ln|y| + C</m>. The power rule cannot do this one.</p>
+ <div class="box"><h4>Undo the ln</h4><div style="font-size:15px">
+  <div class="al"><span><m>ln|y|</m></span><span><m>= x + C</m></span><span><m>|y|</m></span><span><m>= e^{x + C} = e^C · e^x</m></span><span><m>y</m></span><span><m>= Ae^x</m></span></div>
+  <m>A = ±e^C</m> may be negative. <m>A = 0</m> gives the line <m>y = 0</m>. The constant <b>multiplies</b>; it does not add.
+ </div></div>
+ <div class="side tip"><b>Lost solutions</b><span>Step ② divides by <m>h(y)</m>. If <m>h(y) = 0</m> you cannot divide, so that flat line <m>y = c</m> must be checked by hand. For <m>y′ = y − 2</m> the line <m>y = 2</m> works: <m>0 = 2 − 2</m>.</span></div>
+</section>
+
+<!-- 6 examples -->
+<section class="pg" data-t="01 Examples 1–5" data-ep="1">
+ <div class="ex"><h4><span>Example 1</span><m>y′ = 2xy</m>, <m>y(0) = 3</m> <em class="on">on-ramp</em></h4><div class="sol">
+  <b>Solution</b><div class="al"><span>sort</span><span><m>\frac{dy}{y} = 2x dx</m></span><span>integrate</span><span><m>ln|y| = x^2 + C</m></span><span>undo</span><span><m>y = Ae^{x^2}</m></span></div>
+  <span class="why">Start: <m>3 = Ae^0</m>, so <m>A = 3</m>. Check: <m>y′ = 3e^{x^2} · 2x = 2xy</m>.</span>
+  <div class="ans"><m>y = 3e^{x^2}</m></div></div></div>
+ <div class="ex"><h4><span>Example 2</span><m>y′ = \frac{x}{y}</m>, <m>y(0) = 3</m>. Find <m>y(4)</m> <em>standard</em></h4><div class="sol">
+  <b>Solution</b><div class="al"><span>sort</span><span><m>y dy = x dx</m></span><span>integrate</span><span><m>\frac{y^2}{2} = \frac{x^2}{2} + C</m></span><span>start</span><span><m>y^2 = x^2 + 9</m></span></div>
+  <span class="why">No ln here: <m>y</m> is not under a fraction bar. Take the plus root, since <m>y</m> starts at +3. Then <m>y(4) = \sqrt{25}</m>.</span>
+  <div class="ans"><m>y = \sqrt{x^2 + 9}</m>, <m>y(4) = 5</m></div></div></div>
+ <div class="ex"><h4><span>Example 3</span><m>y′ = \frac{y}{x^2}</m>, <m>y(1) = 1</m>. Find <m>y(2)</m> <em class="tr">trap</em></h4><div class="sol">
+  <b>Solution</b><div class="al"><span>sort</span><span><m>\frac{dy}{y} = x^{−2} dx</m></span><span>integrate</span><span><m>ln|y| = −\frac{1}{x} + C</m></span></div>
+  <span class="why">Only <m>x^{−1}</m> gives ln. Here the power is −2, so the power rule: <m>\frac{x^{−1}}{−1}</m>. At <m>x = 1</m>: <m>0 = −1 + C</m>, so <m>C = 1</m>.</span>
+  <div class="ans"><m>y(2) = e^{−1/2 + 1} = e^{1/2} ≈ 1.65</m></div></div></div>
+ <div class="ex"><h4><span>Example 4</span><m>y′ = 2(y − 5)</m>, <m>y(0) = 8</m> <em>shifted</em></h4><div class="sol">
+  <b>Solution</b>The line <m>y = 5</m> is a constant solution. Else divide by the whole bracket:
+  <div class="al"><span></span><span><m>ln|y − 5| = 2x + C</m></span><span></span><span><m>y − 5 = Ae^{2x}</m></span></div>
+  <span class="why">At <m>x = 0</m> the bracket is <m>8 − 5 = 3</m>. So <m>A = 3</m>, not 8.</span>
+  <div class="ans"><m>y = 5 + 3e^{2x}</m></div></div></div>
+ <div class="ex"><h4><span>Example 5</span>The cocoa: <m>T(0) = 90</m>, <m>T(10) = 55</m>, room 20 °C <em>Detailed</em></h4><div class="sol">
+  <svg class="fig" viewBox="0 0 360 170" id="coolGraph"></svg>
+  <b>Solution</b><m>T′ = −k(T − 20)</m> gives <m>ln|T − 20| = −kt + C</m>, so <m>T = 20 + 70e^{−kt}</m>.
+  <div class="al"><span><m>t = 10</m></span><span><m>35 = 70e^{−10k}</m>, so <m>e^{−10k} = \frac{1}{2}</m></span><span></span><span><m>k = \frac{ln 2}{10} ≈ 0.069</m></span></div>
+  <span class="why">The gap halves every 10 minutes. We want <m>T = 30</m>, a gap of 10: <m>e^{−kt} = \frac{1}{7}</m>, so <m>t = \frac{10 ln 7}{ln 2}</m>.</span>
+  <div class="ans">about 28 minutes. The cover question, solved.</div></div></div>
+</section>
+
+<!-- 7 detailed -->
+<section class="pg" data-t="01 Detailed: logistic and limits" data-ep="1">
+ <h2 class="sec">Rabbits on an island</h2>
+ <svg class="fig" viewBox="0 0 360 180" id="logi"></svg>
+ <p style="font-size:15px">Growth slows when grass runs out. The <b>logistic equation</b> is <m>P′ = kP(1 − \frac{P}{M})</m>. <m>P</m> counts rabbits, <m>M</m> is the most the island can feed. Near 0 it grows like <m>e^{kt}</m>. At <m>M</m> it stops. Above <m>M</m> the slope is negative, so the curve falls back to <m>M</m>.</p>
+ <div class="ex"><h4><span>Example 6</span><m>y′ = y(1 − y)</m>, <m>y(0) = \frac{1}{3}</m> <em>Detailed</em></h4><div class="sol">
+  <b>Solution</b>Split with partial fractions:
+  <span class="m eq">(\frac{1}{y} + \frac{1}{1 − y}) dy = dt</span>
+  <div class="al"><span></span><span><m>ln y − ln(1 − y) = t + C</m></span><span></span><span><m>\frac{y}{1 − y} = Ae^t</m></span></div>
+  <span class="why">The second ln has a minus because its inside <m>1 − y</m> has slope −1. At <m>t = 0</m>: <m>A = \frac{1/3}{2/3} = \frac{1}{2}</m>. Now solve for <m>y</m>.</span>
+  <div class="ans"><m>y = \frac{1}{1 + 2e^{−t}}</m>, and <m>y → 1</m></div></div></div>
+ <div class="ex"><h4><span>Example 7</span><m>P′ = 0.5P(1 − \frac{P}{400})</m>, <m>P(0) = 100</m>. When are there 200? <em>standard</em></h4><div class="sol">
+  <b>Solution</b>The same steps give <m>P = \frac{400}{1 + 3e^{−0.5t}}</m> (start: <m>\frac{400}{4} = 100</m>).
+  <span class="why"><m>P = 200</m> needs <m>3e^{−0.5t} = 1</m>, so <m>t = 2 ln 3</m>. Half of <m>M</m> is where growth is fastest.</span>
+  <div class="ans"><m>t ≈ 2.2</m> years</div></div></div>
+ <div class="thm"><h4>Theorem (Picard): one curve per start</h4><div style="font-size:14.5px">If <m>F(x, y)</m> and its slope in the <m>y</m> direction, <m>\frac{∂F}{∂y}</m>, are continuous near the start point, then <m>y′ = F(x, y)</m> has <b>exactly one</b> solution through it, on some interval around the start. So two solution curves cannot cross, and a constant solution acts like a wall: <m>y′ = y(y − 3)</m> with <m>y(0) = 1</m> stays between 0 and 3 forever.<br><span style="color:var(--dim)">Stated without proof here; the proof comes in a university ODE course.</span></div></div>
+ <h2 class="sec">How long does a solution live?</h2>
+ <svg class="fig" viewBox="0 0 360 160" id="blow"></svg>
+ <p style="font-size:15px">The <b>interval of validity</b> is the biggest interval around the start where the solution exists. <m>y′ = y^2</m>, <m>y(0) = \frac{1}{3}</m> gives <m>y = \frac{1}{3 − x}</m>. It shoots to infinity at 3, so it lives only for <m>x &lt; 3</m>.</p>
+</section>
+
+<!-- 8 practice -->
+<section class="pg" data-t="01 Practice" data-ep="1">
+ <div class="prob"><div class="goalmini">You can sort, integrate and fit the start.</div>
+  <h4>Problem 1 &nbsp;Warm up <span class="stars" data-ep="1"></span></h4>
+  <div class="parts">
+   <div class="part">(1) <m>y′ = 4y</m>, <m>y(0) = 3</m> <button class="reveal" data-a="#ln|y| = 4x + C#, so #y = 3e^{4x}#.">Answer</button></div>
+   <div class="part">(2) <m>y′ = −2y</m>, <m>y(0) = 7</m>. Find <m>y(1)</m>. <button class="reveal" data-a="#y = 7e^{−2x}#, so #y(1) = 7e^{−2} ≈ 0.95#.">Answer</button></div>
+   <div class="part">(3) <m>y′ = \frac{2x}{y}</m>, <m>y(0) = 1</m>. Find <m>y(2)</m>. <button class="reveal" data-a="#\frac{y^2}{2} = x^2 + C#, so #y^2 = 2x^2 + 1#. Then #y(2) = \sqrt{9} = 3#.">Answer</button></div>
+   <div class="part">(4) <m>y′ = −\frac{x}{y}</m>, <m>y(0) = 10</m>. Find <m>y(6)</m>. <button class="reveal" data-a="#y^2 = 100 − x^2#, so #y(6) = \sqrt{64} = 8#. The curve is a circle.">Answer</button></div>
+   <div class="part">(5) Constant solutions of <m>y′ = y(y − 3)</m>? <button class="reveal" data-a="#y = 0# and #y = 3#: each makes the right side 0.">Answer</button></div>
+  </div></div>
+ <div class="prob"><div class="goalmini">You can handle brackets, ln and powers of e.</div>
+  <h4>Problem 2 &nbsp;Step it up</h4>
+  <div class="parts">
+   <div class="part">(1) <m>y′ = y^2</m>, <m>y(0) = \frac{1}{4}</m>. Find <m>y(2)</m>. <button class="reveal" data-a="#−\frac{1}{y} = x − 4#, so #y(2) = \frac{1}{2}#. No ln: the power is −2. (#y = 0# is also a constant solution, but it does not start at #\frac{1}{4}#.)">Answer</button></div>
+   <div class="part">(2) <m>y′ = x(y − 1)</m>, <m>y(0) = 3</m>. Find <m>y(2)</m>. <button class="reveal" data-a="#ln|y − 1| = \frac{x^2}{2} + C#, so #y = 1 + 2e^{x^2/2}# and #y(2) = 1 + 2e^2 ≈ 15.8#.">Answer</button></div>
+   <div class="part">(3) <m>y′ = e^{x − y}</m>, <m>y(0) = 0</m> <button class="reveal" data-a="#e^y dy = e^x dx# gives #e^y = e^x + 0#, so #y = x#.">Answer</button></div>
+   <div class="part">(4) <m>y′ = y ln y</m>, <m>y(0) = e</m>. Try <m>u = ln y</m>. Find <m>y(1)</m>. <button class="reveal" data-a="#u′ = \frac{y′}{y} = u#, so #u = e^x#. Then #y = e^u# and #y(1) = e^e ≈ 15.2#.">Answer</button></div>
+   <div class="part">(5) <m>y′ = 3x^2 y</m>, <m>y(0) = 4</m>. Find <m>y(1)</m>. <button class="reveal" data-a="#ln|y| = x^3 + C#, so #y = 4e^{x^3}# and #y(1) = 4e ≈ 10.9#.">Answer</button></div>
+  </div></div>
+</section>
+
+<!-- 9 together and mistakes -->
+<section class="pg" data-t="01 Together and mistakes" data-ep="1">
+ <div class="together"><div class="tag">Together</div>
+  <p>Solve <m>y′ = 3y</m> with <m>y(0) = 2</m>. Tap a tile, then a box.</p>
+  <p style="margin-top:8px"><b>1</b> Sort: <span class="blank" data-k="dy/y"></span> <m>= 3 dx</m></p>
+  <p><b>2</b> Integrate: <span class="blank" data-k="ln|y|"></span> <m>= 3x + C</m></p>
+  <p><b>3</b> Undo ln: <m>y =</m> <span class="blank" data-k="Ae³ˣ"></span></p>
+  <p><b>4</b> Start value: <m>A =</m> <span class="blank" data-k="2"></span></p>
+  <div class="picks"><button>ln|y|</button><button>2</button><button>y dy</button><button>Ae³ˣ</button><button>dy/y</button><button>e³ˣ + A</button></div>
+  <p class="done">y = 2e³ˣ. Check: y′ = 6e³ˣ = 3y.</p></div>
+ <div class="cm">
+  <span class="nar">On the quiz</span>
+  <div class="say j" data-mood="happy"><div><m>ln|y| = x + C</m>, so <m>y = e^x + C</m>. Done!</div></div>
+  <div class="say d shout" data-mood="sad"><div><span class="sfx">Beep!</span> The <m>C</m> was inside the power.</div></div>
+ </div>
+ <div class="warn"><h4>Mistake 1: adding the constant after e</h4>
+  <p class="no"><m>y = e^x + C</m></p><p class="yes"><m>y = Ae^x</m></p>
+  <p style="font-size:14.5px">Test <m>C = 5</m> in <m>y′ = y</m> at 0: slope 1, height 6. Not equal. <b>Rule:</b> after e, the constant is a factor.</p></div>
+ <div class="warn"><h4>Mistake 2: ln for every fraction</h4>
+  <p class="no"><m>∫ \frac{dy}{y^2} = ln y^2</m></p><p class="yes"><m>∫ y^{−2} dy = −\frac{1}{y}</m></p>
+  <p style="font-size:14.5px">The slope of <m>ln y^2</m> is <m>\frac{2}{y}</m>, not <m>\frac{1}{y^2}</m>. <b>Rule:</b> only <m>y^{−1}</m> gives ln.</p></div>
+ <div class="further"><div class="tag">Think further</div>
+  <p><m>y′ = 3y^{2/3}</m>, <m>y(0) = 0</m>. Show that <m>y = 0</m> and <m>y = x^3</m> both work. Why does Picard allow this?</p>
+  <div class="part"><button class="reveal" data-a="#y = 0#: #0 = 0#. #y = x^3#: slope #3x^2 = 3(x^3)^{2/3}#. The slope of #3y^{2/3}# in #y# is #2y^{−1/3}#, which blows up at #y = 0#. So Picard makes no promise there.">Show idea</button></div></div>
+</section>
+
+<!-- 10 episode 2 -->
+<section class="pg" data-t="02 First-order linear" data-day="u57" data-ep="2">
+ <div class="strip"><div class="n">02</div><div><small>Episode 2 <span class="stars" data-ep="2"></span></small><h1>When letters do not separate</h1></div></div>
+ <a class="les" href="../lesson.html#u57"><b>Lesson</b>Day 57: the integrating factor, steps and drills ›</a>
+ <div class="goal"><b>Learning<br>goal</b><div>Spot a linear equation, put it in standard form, multiply to make one derivative, and read the long-run level.</div></div>
+ <p class="lead">Salt in a tank, current in a circuit, money in a loan: something flows in at a fixed pace while some drains away in proportion to what is there.</p>
+ <div class="cm">
+  <span class="nar">The salty tank</span>
+  <svg class="fig" viewBox="0 0 360 170" id="tank"></svg>
+  <div class="say j" data-mood="confused"><div><m>y′ + 2y = x</m>. I try to sort, but <m>x</m> and <m>y</m> are glued by a plus!</div></div>
+  <div class="say d" data-mood="point"><div>Then do not sort. Make the left side <b>one derivative</b>, and integrate it in one go.</div></div>
+ </div>
+ <div class="think">
+  <div class="tag">Think first</div>
+  <div class="q"><b>1</b><div>Differentiate <m>x · y</m>, where <m>y</m> depends on <m>x</m>. <button class="reveal" data-a="#(xy)′ = x y′ + y# by the product rule.">Answer</button></div></div>
+  <div class="q"><b>2</b><div>So how would you solve <m>x y′ + y = 3x^2</m>? <button class="reveal" data-a="The left side is #(xy)′#. So #(xy)′ = 3x^2#, and #xy = x^3 + C#. One integral.">Answer</button></div></div>
+ </div>
+</section>
+
+<!-- 11 definition -->
+<section class="pg" data-t="02 The integrating factor" data-ep="2">
+ <div class="box"><h4>Definition: first-order linear</h4><div>
+  <span class="m eq">y′ + p(x) y = q(x)</span>
+  This is the <b>standard form</b>: <m>y′</m> has 1 in front. <b>Linear</b> means <m>y</m> and <m>y′</m> appear only to the first power, never multiplied together or inside another function. <m>p</m> and <m>q</m> may be anything in <m>x</m>.
+ </div></div>
+ <div class="see"><b>See</b><div>
+  <div class="row"><m>y′ + x^2 y = sin x</m><small>linear</small></div>
+  <div class="row"><m>y′ + y^2 = x</m><small>not linear: <m>y^2</m></small></div>
+  <div class="row"><m>y y′ = x</m><small>not linear: a product</small></div>
+ </div></div>
+ <div class="board"><h4>The method</h4>
+  <span class="m eq">μ = e^{∫p dx}</span>
+  <span class="m eq">(μ y)′ = μ q</span>
+  <span class="m eq">y = \frac{1}{μ}(∫μ q dx + C)</span>
+  <small><m>μ</m> (“mu”) is the <b>integrating factor</b>, a helper we multiply by. Then integrate, and divide by <m>μ</m>, the <m>C</m> too. Every step can be undone, so no solution is lost.</small>
+ </div>
+ <svg class="fig" viewBox="0 0 360 120" id="muMap"></svg>
+ <div class="cap">Four moves, in this order.</div>
+</section>
+
+<!-- 12 why -->
+<section class="pg" data-t="02 Why it works" data-ep="2">
+ <h2 class="sec">Why this μ</h2>
+ <p style="font-size:15px">We want <m>μ y′ + μ p y</m> to be <m>(μ y)′</m>. The product rule says <m>(μ y)′ = μ y′ + μ′ y</m>. Compare the two. We need</p>
+ <span class="m eq">μ′ = p μ</span>
+ <p style="font-size:15px">That is separable! <m>ln μ = ∫p dx</m>, so <m>μ = e^{∫p dx}</m>. Day 56 builds Day 57.</p>
+ <div class="see"><b>See</b><div style="font-size:14.5px">Numbers for <m>p = 2</m>: <m>μ = e^{2x}</m>, and <m>μ′ = 2e^{2x} = pμ</m>. ✓ Any antiderivative of <m>p</m> works: adding a constant only multiplies both sides by the same number.</div></div>
+ <h2 class="sec">Two parts in every answer</h2>
+ <p style="font-size:15px">Take two solutions <m>y_1</m>, <m>y_2</m>. Subtract their equations: <m>q</m> cancels, so <m>z = y_1 − y_2</m> solves <m>z′ + p z = 0</m>. Therefore</p>
+ <div class="box"><h4>Structure</h4><div>every solution = one particular solution <m>y_p</m> + all solutions of <m>y′ + p y = 0</m></div></div>
+ <svg class="fig" viewBox="0 0 360 180" id="settle"></svg>
+ <div class="cap"><m>y′ + y = 2</m> has <m>y = 2 + Ce^{−x}</m>. The part with <m>C</m> dies away, so every curve heads for 2.</div>
+ <div class="side tip"><b>Long run</b><span>At rest <m>y′ = 0</m>. For <m>y′ + 4y = 8</m> that means <m>4y = 8</m>, so <m>y → 2</m>.</span></div>
+ <div class="side"><b>Where it lives</b><span>Theorem (stated): if <m>p</m> and <m>q</m> are continuous on an interval around the start, the solution exists on all of it. A linear equation cannot blow up in the middle. (Reason: the formula above only uses integrals of continuous functions.)</span></div>
+</section>
+
+<!-- 13 examples -->
+<section class="pg" data-t="02 Examples 8–11" data-ep="2">
+ <div class="ex"><h4><span>Example 8</span><m>y′ + 2y = 6</m>, <m>y(0) = 1</m> <em class="on">on-ramp</em></h4><div class="sol">
+  <b>Solution</b><div class="al"><span>μ</span><span><m>e^{2x}</m></span><span>one derivative</span><span><m>(e^{2x} y)′ = 6e^{2x}</m></span><span>integrate</span><span><m>e^{2x} y = 3e^{2x} + C</m></span><span>divide</span><span><m>y = 3 + Ce^{−2x}</m></span></div>
+  <span class="why">At 0: <m>3 + C = 1</m>, so <m>C = −2</m>.</span>
+  <div class="ans"><m>y = 3 − 2e^{−2x}</m></div></div></div>
+ <div class="ex"><h4><span>Example 9</span><m>x y′ + y = 3x^2</m>, <m>y(1) = 3</m> <em>standard</em></h4><div class="sol">
+  <b>Solution</b>The left side is already <m>(xy)′</m>.
+  <div class="al"><span></span><span><m>xy = x^3 + C</m></span></div>
+  <span class="why">At <m>x = 1</m>: <m>3 = 1 + C</m>. Divide <b>every</b> term by <m>x</m>.</span>
+  <div class="ans"><m>y = x^2 + \frac{2}{x}</m></div></div></div>
+ <div class="ex"><h4><span>Example 10</span><m>x y′ + 3y = 5x^2</m>, <m>y(1) = 3</m>. Find <m>y(2)</m> <em class="tr">trap</em></h4><div class="sol">
+  <b>Solution</b>Standard form first: <m>y′ + \frac{3}{x} y = 5x</m>.
+  <div class="al"><span><m>μ</m></span><span><m>e^{3 ln x} = x^3</m></span><span></span><span><m>(x^3 y)′ = 5x^4</m></span><span></span><span><m>x^3 y = x^5 + 2</m></span></div>
+  <span class="why">The trap: reading <m>p = 3</m> before dividing by <m>x</m>. Start: <m>3 = 1 + C</m>.</span>
+  <div class="ans"><m>y = x^2 + \frac{2}{x^3}</m>, <m>y(2) = \frac{17}{4}</m></div></div></div>
+ <div class="ex"><h4><span>Example 11</span><m>y′ + 2y = e^x</m>, <m>y(0) = 1</m> <em>Detailed</em></h4><div class="sol">
+  <b>Solution</b><div class="al"><span></span><span><m>(e^{2x} y)′ = e^{3x}</m></span><span></span><span><m>e^{2x} y = \frac{e^{3x}}{3} + C</m></span></div>
+  <span class="why">Powers add: <m>e^{2x} · e^x = e^{3x}</m>. Integrating divides by the inside rate 3. Then <m>\frac{1}{3} + C = 1</m>.</span>
+  <div class="ans"><m>y = \frac{e^x}{3} + \frac{2}{3} e^{−2x}</m></div></div></div>
+</section>
+
+<!-- 14 tanks -->
+<section class="pg" data-t="02 Detailed: mixing tanks" data-ep="2">
+ <div class="box"><h4>Model a tank</h4><div style="font-size:15px">
+  <span class="m eq">\t{rate of salt} = \t{salt in} − \t{salt out}</span>
+  In: concentration (g per L) × flow in. Out: <m>\frac{s}{V}</m> × flow out, where <m>s</m> is the salt in grams and <m>V</m> the litres in the tank <b>now</b>.
+ </div></div>
+ <div class="ex"><h4><span>Example 12</span>50 L holds 100 g salt. Pure water in, mix out, 5 L per min <em>standard</em></h4><div class="sol">
+  <b>Solution</b>Nothing comes in. Out: <m>\frac{s}{50} · 5 = \frac{s}{10}</m>. So <m>s′ = −\frac{s}{10}</m>.
+  <span class="why">A tenth of what is there leaves each minute, so the loss shrinks. <m>s = 100e^{−t/10}</m>.</span>
+  <div class="ans">after 10 min: <m>\frac{100}{e} ≈ 36.8</m> g</div></div></div>
+ <div class="ex"><h4><span>Example 13</span>A filling tank <em>Detailed</em></h4><div class="sol">
+  100 L of pure water. Brine of 2 g/L comes in at 3 L/min. Mix leaves at 2 L/min.<br>
+  <b>Solution</b>Volume <m>V = 100 + t</m>. So <m>s′ + \frac{2s}{100 + t} = 6</m>.
+  <div class="al"><span><m>μ</m></span><span><m>(100 + t)^2</m></span><span></span><span><m>(μ s)′ = 6(100 + t)^2</m></span><span></span><span><m>s = 2V − \frac{2 · 10^6}{V^2}</m></span></div>
+  <span class="why">Check: at <m>t = 0</m>, <m>V = 100</m> and <m>200 − 200 = 0</m> g.</span>
+  <div class="ans">at <m>t = 100</m>: <m>400 − 50 = 350</m> g</div></div></div>
+ <svg class="fig" viewBox="0 0 360 180" id="fillGraph"></svg>
+ <div class="cap">Salt in the filling tank. It climbs and gets close to the line <m>2V</m>.</div>
+</section>
+
+<!-- 15 practice -->
+<section class="pg" data-t="02 Practice" data-ep="2">
+ <div class="prob"><div class="goalmini">You can find μ and solve.</div>
+  <h4>Problem 3 &nbsp;Basics <span class="stars" data-ep="2"></span></h4>
+  <div class="parts">
+   <div class="part">(1) <m>μ</m> for <m>y′ + 5y = x</m>? <button class="reveal" data-a="#e^{∫5 dx} = e^{5x}#. It comes from #p = 5#, not from #x#.">Answer</button></div>
+   <div class="part">(2) <m>y′ + 3y = 12</m>, <m>y(0) = 1</m>. Find <m>y(ln 2)</m>. <button class="reveal" data-a="#y = 4 − 3e^{−3x}#. #e^{−3 ln 2} = \frac{1}{8}#, so #4 − \frac{3}{8} = \frac{29}{8}#.">Answer</button></div>
+   <div class="part">(3) <m>y′ − y = 1</m>, <m>y(0) = 0</m>. Find <m>y(ln 3)</m>. <button class="reveal" data-a="#μ = e^{−x}#, keep the minus. #y = e^x − 1#, so #y(ln 3) = 2#.">Answer</button></div>
+   <div class="part">(4) <m>y′ + \frac{y}{x} = 4x^2</m>, <m>y(1) = 3</m>. Find <m>y(2)</m>. <button class="reveal" data-a="#(xy)′ = 4x^3#, so #xy = x^4 + 2#. #y(2) = \frac{18}{2} = 9#.">Answer</button></div>
+   <div class="part">(5) Long-run value of <m>y′ + 4y = 8</m>? <button class="reveal" data-a="At rest #4y = 8#, so #y → 2#.">Answer</button></div>
+  </div></div>
+ <div class="prob"><div class="goalmini">You can use harder p and think about where the answer lives.</div>
+  <h4>Problem 4 &nbsp;Go deeper</h4>
+  <div class="parts">
+   <div class="part">(1) <m>y′ + 2x y = 2x</m>, <m>y(0) = 3</m>. Find <m>y(1)</m>. <button class="reveal" data-a="#μ = e^{x^2}#, #y = 1 + 2e^{−x^2}#, so #y(1) = 1 + \frac{2}{e} ≈ 1.74#.">Answer</button></div>
+   <div class="part">(2) <m>y′ − \frac{2y}{x} = x^2</m>, <m>y(1) = 2</m> <button class="reveal" data-a="#μ = x^{−2}#, #(x^{−2} y)′ = 1#, so #y = x^3 + x^2#.">Answer</button></div>
+   <div class="part">(3) <m>y′ + y tan x = cos x</m>, <m>y(0) = 2</m>. Find <m>y(\frac{π}{3})</m>. <button class="reveal" data-a="#μ = \frac{1}{cos x}#, so #(\frac{y}{cos x})′ = 1# and #y = (x + 2) cos x#. At #\frac{π}{3}#: #\frac{π/3 + 2}{2} ≈ 1.52#.">Answer</button></div>
+   <div class="part">(4) One solution of <m>y′ + 2y = 4x</m> of the form <m>Ax + B</m>? <button class="reveal" data-a="#A + 2Ax + 2B = 4x#: #A = 2#, #B = −1#. So #2x − 1#.">Answer</button></div>
+   <div class="part">(5) <m>y′ + \frac{y}{x − 2} = \frac{1}{x − 5}</m>, <m>y(3) = 0</m>. Where does it surely live? <button class="reveal" data-a="#p# breaks at 2 and #q# at 5. The piece around 3 is #2 < x < 5#.">Answer</button></div>
+  </div></div>
+</section>
+
+<!-- 16 mistake -->
+<section class="pg" data-t="02 Together and mistakes" data-ep="2">
+ <div class="together"><div class="tag">Together</div>
+  <p>Solve <m>y′ + 4y = 8</m>. Tap a tile, then a box.</p>
+  <p style="margin-top:8px"><b>1</b> <m>μ =</m> <span class="blank" data-k="e⁴ˣ"></span></p>
+  <p><b>2</b> Left side becomes <span class="blank" data-k="(e⁴ˣy)′"></span></p>
+  <p><b>3</b> Right side becomes <span class="blank" data-k="8e⁴ˣ"></span></p>
+  <p><b>4</b> So <m>y =</m> <span class="blank" data-k="2 + Ce⁻⁴ˣ"></span></p>
+  <div class="picks"><button>8</button><button>e⁴ˣ</button><button>2 + Ce⁻⁴ˣ</button><button>(e⁴ˣy)′</button><button>8e⁴ˣ</button><button>2 + C</button></div>
+  <p class="done">e⁴ˣy = 2e⁴ˣ + C, so y = 2 + Ce⁻⁴ˣ. It tends to 2.</p></div>
+ <div class="cm">
+  <div class="say j" data-mood="happy"><div>For <m>y′ + 2y = 6</m> I wrote <m>(e^{2x} y)′ = 6</m>.</div></div>
+  <div class="say d big" data-mood="facepalm"><div><span class="sfx s">Half a job!</span> Multiply <b>both</b> sides.</div></div>
+ </div>
+ <div class="warn"><h4>Common mistake: the right side forgets μ</h4>
+  <p class="no"><m>(e^{2x} y)′ = 6</m></p><p class="yes"><m>(e^{2x} y)′ = 6e^{2x}</m></p>
+  <p style="font-size:14.5px">The wrong line gives <m>y = (6x + C)e^{−2x}</m>, which goes to 0. But at <m>y = 0</m> the slope is 6. <b>Rule:</b> multiply the whole equation by <m>μ</m>.</p></div>
+ <div class="further"><div class="tag">Think further</div>
+  <p><m>y_1</m> and <m>y_2</m> both solve <m>y′ + y = 2</m>. Does <m>y_1 + y_2</m> solve it? Does the average?</p>
+  <div class="part"><button class="reveal" data-a="The sum gives #2 + 2 = 4#, so no. The average gives #\frac{2 + 2}{2} = 2#, so yes. Weights must add to 1.">Show idea</button></div></div>
+</section>
+
+<!-- 17 episode 3 -->
+<section class="pg" data-t="03 Springs" data-day="u58" data-ep="3">
+ <div class="strip"><div class="n">03</div><div><small>Episode 3 <span class="stars" data-ep="3"></span></small><h1>Second-order: springs</h1></div></div>
+ <a class="les" href="../lesson.html#u58"><b>Lesson</b>Day 58: springs, steps and drills ›</a>
+ <div class="goal"><b>Learning<br>goal</b><div>Try <m>e^{rx}</m>, solve for <m>r</m>, and write the answer for two roots, one root or no real root.</div></div>
+ <p class="lead">Car shock absorbers, swaying towers, electric circuits: anything that is pulled back toward rest. The equation contains <m>y″</m>, the <b>second derivative</b> (the slope of the slope, or acceleration).</p>
+ <div class="cm">
+  <span class="nar">A spring with a lunch box on it</span>
+  <svg class="fig" viewBox="0 0 360 170" id="spring"></svg>
+  <div class="say j" data-mood="wow"><div>It goes up, down, up, down… <span class="sfx s">Boing!</span></div></div>
+  <div class="say d" data-mood="point"><div>The pull <m>−cy</m> drags it back. Friction <m>−by′</m> fights the speed. So <m>y″ = −cy − by′</m>.</div></div>
+ </div>
+ <div class="think">
+  <div class="tag">Think first</div>
+  <div class="q"><b>1</b><div>Which function is minus its own second derivative? <button class="reveal" data-a="#sin x# (and #cos x#): #(sin x)″ = −sin x#.">Answer</button></div></div>
+  <div class="q"><b>2</b><div>Which function keeps its shape when differentiated? <button class="reveal" data-a="#e^{rx}#: its slope is #r e^{rx}#, a copy times a number.">Answer</button></div></div>
+ </div>
+</section>
+
+<!-- 18 characteristic equation -->
+<section class="pg" data-t="03 The characteristic equation" data-ep="3">
+ <div class="box"><h4>Definition: characteristic equation</h4><div>
+  For <m>y″ + b y′ + c y = 0</m> (with numbers <m>b</m>, <m>c</m>) the <b>characteristic equation</b> is
+  <span class="m eq">r^2 + b r + c = 0</span>
+  Its roots <m>r</m> give the solutions.
+ </div></div>
+ <h2 class="sec">Why: just try it</h2>
+ <p style="font-size:15px">Put <m>y = e^{rx}</m> in. Then <m>y′ = r e^{rx}</m> and <m>y″ = r^2 e^{rx}</m>:</p>
+ <span class="m eq">e^{rx}(r^2 + br + c) = 0</span>
+ <p style="font-size:15px"><m>e^{rx}</m> is never 0, so the bracket must be 0.</p>
+ <div class="see"><b>See</b><div style="font-size:14.5px"><m>y″ − 5y′ + 6y = 0</m>, <m>r = 2</m>: <m>4e^{2x} − 10e^{2x} + 6e^{2x} = 0</m>. ✓</div></div>
+ <div class="thm"><h4>Theorem (structure): why two letters</h4><div style="font-size:14.5px">Each pair of start facts <m>y(0)</m> (position) and <m>y′(0)</m> (speed) gives <b>exactly one</b> solution. So the solutions form a <b>2-dimensional</b> space (dimension as in chapter 8), and the general answer is <m>A y_1 + B y_2</m>, with two solutions where neither is a multiple of the other. Sums work because derivatives respect sums and number factors.<br><span style="color:var(--dim)">The “exactly one” part is stated without proof, like Picard.</span></div></div>
+ <svg class="fig" viewBox="0 0 360 150" id="roots"></svg>
+ <div class="cap">The quadratic <m>r^2 + br + 4</m> for three frictions: two roots, one root, none.</div>
+</section>
+
+<!-- 19 three cases -->
+<section class="pg" data-t="03 The three cases" data-ep="3">
+ <table class="tbl tblx" style="font-size:12px"><tr><th>roots</th><th>solution</th></tr>
+  <tr><td>two real <m>r</m>, <m>s</m></td><td><m>A e^{rx} + B e^{sx}</m></td></tr>
+  <tr><td>one root <m>r</m></td><td><m>(A + Bx) e^{rx}</m></td></tr>
+  <tr><td><m>α ± βi</m></td><td><m>e^{αx}(A cos βx + B sin βx)</m></td></tr></table>
+ <svg class="fig" viewBox="0 0 360 200" id="cases"></svg>
+ <div class="cap">Same start (height 1, speed 0), same spring <m>c = 4</m>, three frictions.</div>
+ <div class="side"><b>Why x?</b><span>With a double root we only have <m>e^{rx}</m>. Write <m>y = u e^{rx}</m> and put it in: everything cancels except <m>u″ = 0</m>. So <m>u = A + Bx</m>.</span></div>
+ <div class="side tip"><b>Why cos and sin?</b><span><m>i</m> is the number with <m>i^2 = −1</m>. Euler's formula says <m>e^{iθ} = cos θ + i sin θ</m> (put <m>iθ</m> into the Taylor series of <m>e^x</m> from chapter 6 and sort the terms). So <m>e^{(α + βi)x}</m> is <m>e^{αx}</m> times <m>cos βx + i sin βx</m>. The equation has real numbers, so each part solves it on its own.</span></div>
+ <div class="board"><h4>Friction words</h4>
+  <small><b>Underdamped</b> <m>b^2 &lt; 4c</m>: swings that shrink.<br><b>Critical</b> <m>b^2 = 4c</m>: fastest return without swinging.<br><b>Overdamped</b> <m>b^2 > 4c</m>: creeps back slowly.</small></div>
+</section>
+
+<!-- 20 examples -->
+<section class="pg" data-t="03 Examples 14–18" data-ep="3">
+ <div class="ex"><h4><span>Example 14</span><m>y″ − 5y′ + 6y = 0</m>, <m>y(0) = 2</m>, <m>y′(0) = 5</m> <em class="on">on-ramp</em></h4><div class="sol">
+  <b>Solution</b><m>r^2 − 5r + 6 = 0</m> gives 2 and 3.
+  <div class="al"><span></span><span><m>y = Ae^{2x} + Be^{3x}</m></span><span>height</span><span><m>A + B = 2</m></span><span>speed</span><span><m>2A + 3B = 5</m></span></div>
+  <span class="why">Subtract twice the first from the second: <m>B = 1</m>, then <m>A = 1</m>.</span>
+  <div class="ans"><m>y = e^{2x} + e^{3x}</m></div></div></div>
+ <div class="ex"><h4><span>Example 15</span><m>y″ + 3y′ + 2y = 0</m>, <m>y(0) = 1</m>, <m>y′(0) = 0</m> <em>standard</em></h4><div class="sol">
+  <b>Solution</b><m>r = −1, −2</m>. Then <m>A + B = 1</m> and <m>−A − 2B = 0</m>.
+  <span class="why">Add them: <m>−B = 1</m>, so <m>B = −1</m>, <m>A = 2</m>.</span>
+  <div class="ans"><m>y = 2e^{−x} − e^{−2x}</m></div></div></div>
+ <div class="ex"><h4><span>Example 16</span><m>y″ + 4y = 0</m>, <m>y(0) = 3</m>, <m>y′(0) = 2</m> <em>no friction</em></h4><div class="sol">
+  <b>Solution</b><m>r^2 = −4</m>, so <m>r = ±2i</m> and <m>y = A cos 2t + B sin 2t</m>.
+  <span class="why">At 0: <m>A = 3</m>. Speed: <m>y′(0) = 2B = 2</m>, by the chain rule. One full swing takes <m>\frac{2π}{2} = π</m>.</span>
+  <div class="ans"><m>y = 3 cos 2t + sin 2t</m></div></div></div>
+ <div class="ex"><h4><span>Example 17</span><m>y″ + 4y′ + 4y = 0</m>, <m>y(0) = 1</m>, <m>y′(0) = 0</m> <em class="tr">trap</em></h4><div class="sol">
+  <b>Solution</b><m>(r + 2)^2 = 0</m>: only −2. So <m>y = (A + Bx)e^{−2x}</m>.
+  <span class="why"><m>A = 1</m>. Product rule: <m>y′(0) = B − 2A = 0</m>, so <m>B = 2</m>.</span>
+  <div class="ans"><m>y = (1 + 2x)e^{−2x}</m></div></div></div>
+ <div class="ex"><h4><span>Example 18</span><m>y″ + 2y′ + 10y = 0</m>, <m>y(0) = 1</m>, <m>y′(0) = 2</m> <em>Detailed</em></h4><div class="sol">
+  <b>Solution</b><m>(r + 1)^2 = −9</m>, so <m>r = −1 ± 3i</m>.
+  <div class="al"><span></span><span><m>y = e^{−x}(A cos 3x + B sin 3x)</m></span></div>
+  <span class="why"><m>A = 1</m>. Speed: <m>−A + 3B = 2</m>, so <m>B = 1</m>. The real part shrinks it, the imaginary part swings it.</span>
+  <div class="ans"><m>y = e^{−x}(cos 3x + sin 3x)</m></div></div></div>
+</section>
+
+<!-- 21 forced -->
+<section class="pg" data-t="03 Detailed: pushing and resonance" data-ep="3">
+ <div class="box"><h4>A push on the right side</h4><div style="font-size:15px">For <m>y″ + by′ + cy = f(x)</m>: find one particular solution <m>y_p</m> (guess the same shape as <m>f</m>), then add all solutions with <m>f = 0</m>.</div></div>
+ <div class="ex"><h4><span>Example 19</span><m>y″ − 3y′ + 2y = 4x</m> <em>standard</em></h4><div class="sol">
+  <b>Solution</b>Guess <m>y_p = Ax + B</m>: <m>−3A + 2Ax + 2B = 4x</m>.
+  <span class="why">Match <m>x</m> terms: <m>A = 2</m>. Constants: <m>2B = 6</m>, <m>B = 3</m>.</span>
+  <div class="ans"><m>y = Ce^x + De^{2x} + 2x + 3</m></div></div></div>
+ <div class="ex"><h4><span>Example 20</span>Push at the natural pace: <m>y″ + y = 2 cos t</m> <em>Detailed</em></h4><div class="sol">
+  <b>Solution</b><m>A cos t + B sin t</m> gives <b>0</b> on the left. So guess <m>t(A cos t + B sin t)</m>.
+  <span class="why">The left side becomes <m>2(B cos t − A sin t)</m>. So <m>B = 1</m>, <m>A = 0</m>.</span>
+  <div class="ans"><m>y_p = t sin t</m></div></div></div>
+ <svg class="fig" viewBox="0 0 360 180" id="reso"></svg>
+ <div class="cap">The swings grow without limit. This is <b>resonance</b>: pushing at the natural frequency.</div>
+ <div class="cm">
+  <span class="nar">At the playground</span>
+  <div class="say j" data-mood="laugh"><div>That is how I push a swing! A small push every time, and it flies.</div></div>
+  <div class="say d" data-mood="point"><div>Yes. Real friction keeps it large but not infinite. Engineers fear this for bridges.</div></div>
+ </div>
+</section>
+
+<!-- 22 practice -->
+<section class="pg" data-t="03 Practice" data-ep="3">
+ <div class="prob"><div class="goalmini">You can find roots and write the solution.</div>
+  <h4>Problem 5 &nbsp;Three cases <span class="stars" data-ep="3"></span></h4>
+  <div class="parts">
+   <div class="part">(1) Roots for <m>y″ − 4y′ + 3y = 0</m>? <button class="reveal" data-a="#(r − 1)(r − 3) = 0#: 1 and 3.">Answer</button></div>
+   <div class="part">(2) <m>y″ − y′ − 6y = 0</m>, <m>y(0) = 5</m>, <m>y′(0) = 0</m> <button class="reveal" data-a="#r = 3, −2#. #A + B = 5#, #3A − 2B = 0#: #y = 2e^{3x} + 3e^{−2x}#.">Answer</button></div>
+   <div class="part">(3) <m>y″ + 9y = 0</m>, <m>y(0) = 0</m>, <m>y′(0) = 6</m>. Find <m>y(\frac{π}{6})</m>. <button class="reveal" data-a="#y = 2 sin 3t#, and #2 sin \frac{π}{2} = 2#.">Answer</button></div>
+   <div class="part">(4) <m>y″ − 6y′ + 9y = 0</m>, <m>y(0) = 2</m>, <m>y′(0) = 7</m>. Find <m>y(1)</m>. <button class="reveal" data-a="#(2 + Bx)e^{3x}#, #B + 6 = 7#, #B = 1#. So #y(1) = 3e^3 ≈ 60.3#.">Answer</button></div>
+   <div class="part">(5) Period of <m>y″ + 4y = 0</m>? <button class="reveal" data-a="Frequency #ω = 2# (“omega”), period #\frac{2π}{2} = π#.">Answer</button></div>
+  </div></div>
+ <div class="prob"><div class="goalmini">You can handle friction and pushes.</div>
+  <h4>Problem 6 &nbsp;Go deeper</h4>
+  <div class="parts">
+   <div class="part">(1) <m>y″ + 2y′ + 5y = 0</m>, <m>y(0) = 1</m>, <m>y′(0) = −1</m> <button class="reveal" data-a="#r = −1 ± 2i#. #A = 1#, #−A + 2B = −1#, so #B = 0#: #y = e^{−t} cos 2t#.">Answer</button></div>
+   <div class="part">(2) Which friction <m>b > 0</m> is critical in <m>y″ + by′ + 4y = 0</m>? <button class="reveal" data-a="#b^2 = 4 · 4 = 16#, so #b = 4#.">Answer</button></div>
+   <div class="part">(3) General solution of <m>y″ − 16y = 0</m>? <button class="reveal" data-a="#r = ±4#: #Ae^{4x} + Be^{−4x}#. No cos or sin.">Answer</button></div>
+   <div class="part">(4) One solution of <m>y″ − 4y = e^{2x}</m>? <button class="reveal" data-a="#e^{2x}# gives 0, so try #Axe^{2x}#: it gives #4Ae^{2x}#. So #\frac{x}{4} e^{2x}#.">Answer</button></div>
+   <div class="part">(5) One solution of <m>y″ + y = 15e^{2x}</m>? <button class="reveal" data-a="Guess #Ae^{2x}#: #4A + A = 15#, so #3e^{2x}#.">Answer</button></div>
+  </div></div>
+</section>
+
+<!-- 23 mistake -->
+<section class="pg" data-t="03 Together and mistakes" data-ep="3">
+ <div class="together"><div class="tag">Together</div>
+  <p><m>y″ + 6y′ + 9y = 0</m>. Tap a tile, then a box.</p>
+  <p style="margin-top:8px"><b>1</b> Characteristic equation: <span class="blank" data-k="r² + 6r + 9 = 0"></span></p>
+  <p><b>2</b> Only root: <m>r =</m> <span class="blank" data-k="−3"></span></p>
+  <p><b>3</b> <m>y =</m> <span class="blank" data-k="(A + Bx)e⁻³ˣ"></span></p>
+  <div class="picks"><button>3</button><button>(A + Bx)e⁻³ˣ</button><button>r² + 6r + 9 = 0</button><button>Ae⁻³ˣ + Be⁻³ˣ</button><button>−3</button></div>
+  <p class="done">Two letters, two different solutions: e⁻³ˣ and xe⁻³ˣ.</p></div>
+ <div class="cm">
+  <div class="say j" data-mood="happy"><div>Root 2 twice? <m>Ae^{2x} + Be^{2x}</m>. Two letters!</div></div>
+  <div class="say d big" data-mood="facepalm"><div>That is just <m>(A + B)e^{2x}</m>. One letter in a costume.</div></div>
+ </div>
+ <div class="warn"><h4>Common mistake: the double root</h4>
+  <p class="no"><m>Ae^{2x} + Be^{2x}</m></p><p class="yes"><m>(A + Bx)e^{2x}</m></p>
+  <p style="font-size:14.5px">With <m>y(0) = 0</m> the wrong one forces speed 0, so it can never start moving. <b>Rule:</b> a double root needs the factor <m>x</m>.</p></div>
+ <div class="further"><div class="tag">Think further</div>
+  <p>Why can a spring never blow up in finite time, unlike <m>y′ = y^2</m>?</p>
+  <div class="part"><button class="reveal" data-a="Its solutions are made of exponentials, sines, cosines and #x#, which are finite for every #x#. Linear equations with constant numbers live on the whole line.">Show idea</button></div></div>
+</section>
+
+<!-- 24 episode 4 -->
+<section class="pg" data-t="04 Foxes and rabbits" data-day="u59" data-ep="4">
+ <div class="strip"><div class="n">04</div><div><small>Episode 4 <span class="stars" data-ep="4"></span></small><h1>Systems with eigenvalues</h1></div></div>
+ <a class="les" href="../lesson.html#u59"><b>Lesson</b>Day 59: systems, steps and drills ›</a>
+ <div class="goal"><b>Learning<br>goal</b><div>Write linked rates as one matrix equation, build solutions from eigenpairs, and say whether things settle or grow.</div></div>
+ <p class="lead">Often two amounts change each other: rabbits and foxes, two tanks, two currents. Then you must solve them together.</p>
+ <div class="cm">
+  <span class="nar">The meadow</span>
+  <svg class="fig" viewBox="0 0 360 150" id="meadow"></svg>
+  <div class="say j" data-mood="confused"><div>Rabbits depend on foxes. Foxes depend on rabbits. Which do I solve first?</div></div>
+  <div class="say d" data-mood="proud"><div>Neither. Find the special <b>directions</b> where the two move in step. Your week 8 eigenvectors!</div></div>
+ </div>
+ <div class="think">
+  <div class="tag">Think first</div>
+  <div class="q"><b>1</b><div>If <m>x′ = 3x</m> and <m>y′ = −y</m>, solve both. <button class="reveal" data-a="#x = Ce^{3t}#, #y = De^{−t}#. No link, so solve each alone.">Answer</button></div></div>
+  <div class="q"><b>2</b><div>Two linked tanks swap water and salt. What stays fixed? <button class="reveal" data-a="The total salt. What leaves one tank goes into the other.">Answer</button></div></div>
+ </div>
+</section>
+
+<!-- 25 eigen solutions -->
+<section class="pg" data-t="04 The idea and why" data-ep="4">
+ <div class="box"><h4>Linear system</h4><div>
+  <span class="m eq">x′ = A x</span>
+  <m>x</m> is a list of amounts (a <b>vector</b>), <m>A</m> a matrix. If <m>Av = λv</m> with <m>v ≠ 0</m> (<m>v</m> an <b>eigenvector</b>, <m>λ</m> its <b>eigenvalue</b>), then <m>x = e^{λt} v</m> is a solution.
+ </div></div>
+ <h2 class="sec">Why</h2>
+ <p style="font-size:15px">Differentiate: <m>x′ = λ e^{λt} v</m>. Multiply: <m>A x = e^{λt} A v = e^{λt} λ v</m>. The same. On that line the matrix acts like the single number <m>λ</m>.</p>
+ <div class="see"><b>See</b><div style="font-size:14.5px"><m>A = [2, 1; 1, 2]</m>, <m>v = (1, 1)</m>: <m>Av = (3, 3) = 3v</m>. So <m>e^{3t}(1, 1)</m> works.</div></div>
+ <div class="thm"><h4>General solution</h4><div style="font-size:15px">If an <m>n × n</m> matrix <m>A</m> has <m>n</m> independent eigenvectors, every solution is <span class="m eq">C_1 e^{λ_1 t} v_1 + … + C_n e^{λ_n t} v_n</span></div></div>
+ <div class="proof"><h4>Proof</h4><ol><li>Put the eigenvectors in the columns of <m>P</m> and set <m>x = Pz</m>.</li><li>Then <m>z′ = P^{−1}APz = Dz</m>, with <m>D</m> diagonal.</li><li>So the equations separate: <m>z_k′ = λ_k z_k</m>.</li></ol><div class="qed">∎</div></div>
+ <div class="board"><h4>Find λ for 2 by 2</h4><span class="m eq">λ^2 − (\t{trace}) λ + \t{det} = 0</span><small><b>Trace</b>: sum of the diagonal. <b>det</b>: <m>ad − bc</m> for <m>[a, b; c, d]</m>. Then solve <m>(A − λI)v = 0</m> for each <m>v</m>.</small></div>
+ <svg class="fig" viewBox="0 0 360 200" id="roads"></svg>
+ <div class="cap">Blue arrows show where a point moves next. On the red eigen lines the motion stays straight.</div>
+</section>
+
+<!-- 26 fate -->
+<section class="pg" data-t="04 The fate of the origin" data-ep="4">
+ <p style="font-size:15px">The point <m>(0, 0)</m> never moves. What happens near it? <m>e^{λt}</m> grows if <m>λ > 0</m> and fades if <m>λ &lt; 0</m>.</p>
+ <svg class="fig" viewBox="0 0 360 366" id="phases"></svg>
+ <table class="tbl"><tr><th>eigenvalues</th><th>the origin</th></tr>
+  <tr><td>both negative</td><td>pulls everything in</td></tr>
+  <tr><td>both positive</td><td>pushes everything out</td></tr>
+  <tr><td>one of each</td><td><b>saddle</b>: in one way, out another</td></tr>
+  <tr><td><m>α ± βi</m></td><td>spiral (in if <m>α &lt; 0</m>); closed loops if <m>α = 0</m></td></tr></table>
+ <div class="box"><h4>Shortcut: trace and det</h4><div style="font-size:14.5px"><m>\t{det} &lt; 0</m>: saddle. <m>\t{det} > 0</m>, <m>\t{trace} &lt; 0</m>: everything fades. <m>\t{trace}^2 &lt; 4 \t{det}</m>: it turns (spiral or loops). Why: <m>λ_1 + λ_2</m> = trace and <m>λ_1 λ_2</m> = det.</div></div>
+ <div class="side"><b>Complex pair</b><span>For a real matrix, complex eigenvalues come as <m>α ± βi</m>. The real and imaginary parts of <m>e^{λt}v</m> are two real solutions.</span></div>
+</section>
+
+<!-- 27 examples -->
+<section class="pg" data-t="04 Examples 21–23" data-ep="4">
+ <div class="ex"><h4><span>Example 21</span><m>x′ = 2x + y</m>, <m>y′ = x + 2y</m>, start <m>(4, 2)</m> <em class="on">on-ramp</em></h4><div class="sol">
+  <b>Solution</b>Trace 4, det 3: <m>λ = 3</m> with <m>(1, 1)</m>, <m>λ = 1</m> with <m>(1, −1)</m>.
+  <div class="al"><span></span><span><m>C_1 + C_2 = 4</m></span><span></span><span><m>C_1 − C_2 = 2</m></span></div>
+  <span class="why">So <m>C_1 = 3</m>, <m>C_2 = 1</m>. Each exponential keeps its own vector.</span>
+  <div class="ans"><m>x = 3e^{3t} + e^t</m>, <m>y = 3e^{3t} − e^t</m></div></div></div>
+ <div class="ex"><h4><span>Example 22</span><m>A = [1, 2; 3, 0]</m>, start <m>(3, −2)</m> <em>standard</em></h4><div class="sol">
+  <b>Solution</b><m>λ^2 − λ − 6 = 0</m> gives 3 and −2.
+  <div class="al"><span><m>λ = 3</m></span><span><m>(1, 1)</m></span><span><m>λ = −2</m></span><span><m>(2, −3)</m></span></div>
+  <span class="why"><m>(1, 1) + (2, −3) = (3, −2)</m>, so both constants are 1. One part grows, one fades: a saddle.</span>
+  <div class="ans"><m>x = e^{3t}(1, 1) + e^{−2t}(2, −3)</m></div></div></div>
+ <div class="ex"><h4><span>Example 23</span>Two tanks: <m>x′ = y − x</m>, <m>y′ = x − y</m>, start <m>(6, 2)</m> <em>standard</em></h4><div class="sol">
+  <svg class="fig" viewBox="0 0 360 170" id="twoTanks"></svg>
+  <b>Solution</b>Add: <m>(x + y)′ = 0</m>, so the total stays 8. Subtract: <m>(x − y)′ = −2(x − y)</m>.
+  <span class="why">The difference is <m>4e^{−2t}</m>. Half the total plus or minus half the difference.</span>
+  <div class="ans"><m>x = 4 + 2e^{−2t}</m>, <m>y = 4 − 2e^{−2t}</m></div></div></div>
+</section>
+
+<!-- 28 examples complex, repeated, spring -->
+<section class="pg" data-t="04 Detailed: spirals and springs" data-ep="4">
+ <div class="ex"><h4><span>Example 24</span><m>A = [−1, −2; 2, −1]</m>, start <m>(1, 0)</m> <em>Detailed</em></h4><div class="sol">
+  <b>Solution</b><m>(λ + 1)^2 = −4</m>, so <m>λ = −1 ± 2i</m>.
+  <div class="al"><span></span><span><m>x = e^{−t} cos 2t</m></span><span></span><span><m>y = e^{−t} sin 2t</m></span></div>
+  <span class="why">Check at 0: slope <m>(−1, 2)</m>, and <m>A(1, 0) = (−1, 2)</m>. ✓ The distance from the origin is <m>e^{−t}</m>.</span>
+  <svg class="fig" viewBox="0 0 360 180" id="spiral"></svg></div></div>
+ <div class="ex"><h4><span>Example 25</span>A spring as a system: <m>y″ + 3y′ + 2y = 0</m> <em>Detailed</em></h4><div class="sol">
+  <b>Solution</b>Name the speed <m>v = y′</m>. Then <m>y′ = v</m>, <m>v′ = −2y − 3v</m>, so <m>A = [0, 1; −2, −3]</m>.
+  <span class="why">Its eigen equation is <m>λ^2 + 3λ + 2 = 0</m>, the same as the characteristic equation. <m>λ = −1</m> has <m>(1, −1)</m>; <m>λ = −2</m> has <m>(1, −2)</m>.</span>
+  <div class="ans">both fade: overdamped</div></div></div>
+ <div class="ex"><h4><span>Example 26</span>Not enough eigenvectors: <m>x′ = x + y</m>, <m>y′ = y</m> <em class="tr">trap</em></h4><div class="sol">
+  <b>Solution</b><m>[1, 1; 0, 1]</m> has eigenvalue 1 twice but only <m>(1, 0)</m>. So go one by one: <m>y = y_0 e^t</m>.
+  <div class="al"><span></span><span><m>x′ − x = y_0 e^t</m></span><span></span><span><m>(e^{−t} x)′ = y_0</m></span></div>
+  <span class="why">That is Day 57's integrating factor. The missing vector brings a factor <m>t</m>, like the double root of a spring.</span>
+  <div class="ans"><m>x = (x_0 + y_0 t)e^t</m></div></div></div>
+</section>
+
+<!-- 29 practice -->
+<section class="pg" data-t="04 Practice" data-ep="4">
+ <div class="prob"><div class="goalmini">You can use eigenpairs and fit the start.</div>
+  <h4>Problem 7 &nbsp;Solve <span class="stars" data-ep="4"></span></h4>
+  <div class="parts">
+   <div class="part">(1) <m>x′ = 3x</m>, <m>y′ = y</m>, start <m>(2, 5)</m>. Find <m>x(1)</m>. <button class="reveal" data-a="#x = 2e^{3t}#, so #x(1) = 2e^3 ≈ 40.2#.">Answer</button></div>
+   <div class="part">(2) <m>A = [0, 1; 1, 0]</m>, start <m>(2, 0)</m>. First entry at <m>t = ln 2</m>? <button class="reveal" data-a="Eigenpairs 1 with (1, 1), −1 with (1, −1). #x = e^t + e^{−t} = 2 + \frac{1}{2} = \frac{5}{2}#.">Answer</button></div>
+   <div class="part">(3) <m>A = [4, 1; 2, 3]</m>, start <m>(3, 0)</m>. First entry at <m>t = ln 2</m>? <button class="reveal" data-a="#λ = 5# (1, 1) and #λ = 2# (1, −2). #(3, 0) = 2(1, 1) + (1, −2)#. So #2 · 32 + 4 = 68#.">Answer</button></div>
+   <div class="part">(4) <m>A = [1, 1; 4, 1]</m>, start <m>(2, 0)</m>. Second entry at <m>t = ln 2</m>? <button class="reveal" data-a="#λ = 3# (1, 2) and #λ = −1# (1, −2), constants 1 and 1. #y = 2e^{3t} − 2e^{−t} = 16 − 1 = 15#.">Answer</button></div>
+   <div class="part">(5) Eigenvalues of <m>[1, 2; 2, 1]</m>? <button class="reveal" data-a="#λ^2 − 2λ − 3 = 0#: 3 and −1.">Answer</button></div>
+  </div></div>
+ <div class="prob"><div class="goalmini">You can tell the fate without solving.</div>
+  <h4>Problem 8 &nbsp;Fate</h4>
+  <div class="parts">
+   <div class="part">(1) Eigenvalues of <m>[1, −1; 1, 1]</m>? What happens? <button class="reveal" data-a="#(1 − λ)^2 = −1#, so #1 ± i#. Real part 1 is positive: spiral out.">Answer</button></div>
+   <div class="part">(2) <m>[0, −1; 1, 0]</m>: velocity at <m>(2, 3)</m>, and the type? <button class="reveal" data-a="#(−3, 2)#. #λ = ±i#: closed loops (a centre).">Answer</button></div>
+   <div class="part">(3) <m>\t{det} = −6</m>. Type? <button class="reveal" data-a="Negative det means opposite signs: saddle.">Answer</button></div>
+   <div class="part">(4) Eigenvalues −1 and −4. As <m>t → ∞</m>? <button class="reveal" data-a="Both fade, so everything goes to #(0, 0)#.">Answer</button></div>
+   <div class="part">(5) <m>[0, 1; −4, 0]</m>, start <m>(1, 0)</m>. First entry at <m>t = \frac{π}{2}</m>? <button class="reveal" data-a="It is the spring #y″ = −4y#: #y = cos 2t#, so #cos π = −1#.">Answer</button></div>
+  </div></div>
+</section>
+
+<!-- 30 together mistake -->
+<section class="pg" data-t="04 Together and mistakes" data-ep="4">
+ <div class="together"><div class="tag">Together</div>
+  <p><m>A = [3, 1; 1, 3]</m>. Find the solutions. Tap a tile, then a box.</p>
+  <p style="margin-top:8px"><b>1</b> Trace <m>=</m> <span class="blank" data-k="6"></span>, det <m>=</m> <span class="blank" data-k="8"></span></p>
+  <p><b>2</b> Eigenvalues: <span class="blank" data-k="4 and 2"></span></p>
+  <p><b>3</b> Vector for 4: <span class="blank" data-k="(1, 1)"></span></p>
+  <div class="picks"><button>(1, −1)</button><button>8</button><button>4 and 2</button><button>10</button><button>(1, 1)</button><button>6</button></div>
+  <p class="done">x = C₁e⁴ᵗ(1, 1) + C₂e²ᵗ(1, −1).</p></div>
+ <div class="cm">
+  <div class="say j" data-mood="happy"><div>Matrix <m>A</m> has eigenvalue 3, so the solution is <m>x = e^{3t}</m>.</div></div>
+  <div class="say d big" data-mood="facepalm"><div><span class="sfx s">Where is the arrow?</span></div></div>
+ </div>
+ <div class="warn"><h4>Common mistake: dropping the eigenvector</h4>
+  <p class="no"><m>x = e^{3t}</m></p><p class="yes"><m>x = C_1 e^{3t} v + C_2 e^{t} w</m></p>
+  <p style="font-size:14.5px">A vector equation needs a vector answer. With <m>v = (1, 1)</m> and <m>w = (1, −1)</m> you can match any start. <b>Rule:</b> keep each exponential with its own vector.</p></div>
+ <div class="further"><div class="tag">Think further</div>
+  <p>Can two solution paths of <m>x′ = Ax</m> cross? Think about uniqueness.</p>
+  <div class="part"><button class="reveal" data-a="No. At a crossing point the arrow #Ax# is one arrow, so there is only one way forward and one way back. That is why the origin is never reached in finite time.">Show idea</button></div></div>
+</section>
+
+<!-- 31 explore -->
+<section class="pg explore" data-t="Explore: the pendulum">
+ <div class="strip"><div class="n">✦</div><div><small>Explore &amp; connect · Physics</small><h1>The grandfather clock</h1></div></div>
+ <div class="cm">
+  <span class="nar">At Grandma's house</span>
+  <svg class="fig" viewBox="0 0 360 190" id="pend"></svg>
+  <div class="say j" data-mood="think"><div>Tick… tock… Why does the clock keep such perfect time?</div></div>
+  <div class="say d" data-mood="point"><div>Gravity pulls the bob back. For angle <m>θ</m> and length <m>L</m>: <m>θ″ = −\frac{g}{L} sin θ</m>.</div></div>
+ </div>
+ <p style="font-size:15px">This one is not linear, because of <m>sin θ</m>. But for <b>small</b> swings <m>sin θ ≈ θ</m> (the linear approximation of <a href="../lesson.html#u9">Day 9</a>). At <m>θ = 0.2</m> radians, <m>sin θ = 0.1987</m>. So</p>
+ <div class="board"><h4>Small swings are a spring</h4>
+  <span class="m eq">θ″ + \frac{g}{L} θ = 0</span>
+  <small>By Day 58: <m>ω = \sqrt{g/L}</m> and one full swing takes</small>
+  <span class="m eq">T = 2π \sqrt{\frac{L}{g}}</span>
+ </div>
+ <table class="tbl tblx"><tr><th>length <m>L</m></th><th>period with <m>g = 9.8</m></th></tr>
+  <tr><td>0.25 m</td><td>about 1.0 s</td></tr><tr><td>1 m</td><td>about 2.0 s</td></tr><tr><td>4 m</td><td>about 4.0 s</td></tr></table>
+ <p style="font-size:15px">The angle does not appear in <m>T</m>! A wide swing and a tiny one take almost the same time (as long as both are small). That is why pendulums make good clocks.</p>
+ <div class="further"><div class="tag">Explore</div><p>You want a clock that swings twice as slowly. How much longer must the string be?</p>
+  <div class="part"><button class="reveal" data-a="#T# grows like #\sqrt{L}#. To double #T# you need 4 times the length.">Show idea</button></div></div>
+</section>
+
+<!-- 32 tech tool -->
+<section class="pg tool" data-t="Tech tool: the spring lab">
+ <div class="strip"><div class="n">⚙</div><div><small>Tech tool</small><h1>The spring lab</h1></div></div>
+ <p style="font-size:15px"><m>y″ + b y′ + c y = 0</m>, start <m>y(0) = 1</m>, <m>y′(0) = 0</m>. Change the friction <m>b</m> and the spring <m>c</m>. Slide the time <m>t</m>.</p>
+ <svg class="fig" viewBox="0 0 360 220" id="tool"></svg>
+ <label>friction <m>b</m> = <span id="u12bv">1</span></label><input type="range" id="u12b" min="0" max="8" step="0.5" value="1">
+ <label>spring <m>c</m> = <span id="u12cv">4</span></label><input type="range" id="u12c" min="1" max="16" step="1" value="4">
+ <label>time <m>t</m> = <span id="u12tv">2</span></label><input type="range" id="u12t" min="0" max="6" step="0.1" value="2">
+ <div class="read">
+  <div><m>b^2 − 4c</m><b id="u12d">−15</b></div>
+  <div>roots <m>r</m><b id="u12r">−0.5 ± 1.94i</b></div>
+  <div>type<b id="u12k">underdamped</b></div>
+  <div>formula <m>y(t)</m><b id="u12y">0</b></div>
+  <div>tiny-step computer <m>y(t)</m><b id="u12n">0</b></div>
+ </div>
+ <div class="cm"><div class="say j" data-mood="wow"><div>At <m>b = 0</m> it never calms down. At <m>b = 8</m> it just creeps!</div></div>
+ <div class="say d" data-mood="proud"><div>And the formula agrees with a computer taking tiny steps. Find the critical <m>b</m> for <m>c = 4</m>.</div></div></div>
+</section>
+
+<!-- 33 review summary -->
+<section class="pg review" data-t="Review: summary" data-day="u60">
+ <div class="strip"><div class="n">✔</div><div><small>Chapter 12 · Differential equations</small><h1>Review</h1></div></div>
+ <a class="les" href="../lesson.html#u60"><b>Lesson</b>Day 60: weekly test ›</a>
+ <div class="board"><h4>Delta's summary</h4>
+  <small>❶ Separable <m>y′ = g(x)h(y)</m>: check <m>h(y) = 0</m>, then <m>∫ \frac{dy}{h(y)} = ∫ g dx</m>.</small><br>
+  <small>❷ Linear <m>y′ + py = q</m>: times <m>μ = e^{∫p}</m>.</small><br>
+  <small>❸ Spring <m>y″ + by′ + cy = 0</m>: solve <m>r^2 + br + c = 0</m>.</small><br>
+  <small>❹ System <m>x′ = Ax</m>: pieces <m>e^{λt}v</m>.</small>
+ </div>
+ <div class="sum"><h4>The formulas to know by heart</h4>
+  <p style="font-size:14.5px"><span class="hl"><m>ln|y| = F(x) + C</m> gives <m>y = Ae^{F(x)}</m></span></p>
+  <p style="font-size:14.5px"><span class="hl"><m>(μy)′ = μq</m></span> and long run: set <m>y′ = 0</m></p>
+  <p style="font-size:14.5px"><span class="hl"><m>Ae^{rx} + Be^{sx}</m></span>, <span class="hl"><m>(A + Bx)e^{rx}</m></span>, <span class="hl"><m>e^{αx}(A cos βx + B sin βx)</m></span></p>
+  <p style="font-size:14.5px"><span class="hl"><m>λ^2 − \t{tr} λ + \t{det} = 0</m></span></p>
+ </div>
+ <svg class="fig" viewBox="0 0 360 120" id="sumMap"></svg>
+ <p style="font-size:14.5px">Always: <b>name the type</b>, use its method, fit the start values, then <b>check</b> by differentiating.</p>
+ <div class="cm"><div class="say d" data-mood="point"><div>10 Basic, 10 Standard, then the <b>Boss</b>. Paper first, then tap.</div></div></div>
+</section>
+
+<!-- 34 basic -->
+<section class="pg review" data-t="Review: Basic 01–10">
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>01 &nbsp;Which equation is separable?</h4>
+  <div class="mc">
+   <button data-w="A sum does not split into #g(x)h(y)#. #x + y# is 2, 4 at (1, 1), (2, 2) and 3, 3 at (1, 2), (2, 1). A product would need #2 · 4 = 3 · 3#, but 8 is not 9. Rule: separable means a product.">y′ = x + y</button>
+   <button data-r="#xy + x = x(y + 1)#: an x part times a y part.">y′ = xy + x</button>
+   <button data-w="The +1 blocks factoring: #xy + 1# gives 2, 5, 3, 3 at (1,1), (2,2), (1,2), (2,1), and #2 · 5# is not #3 · 3#. Rule: it must be #g(x)# times #h(y)#.">y′ = xy + 1</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>02 &nbsp;Solve <m>y′ = 5y</m>, <m>y(0) = 2</m>.</h4>
+  <div class="part"><button class="reveal" data-a="#ln|y| = 5x + C#, so #y = 2e^{5x}#. Check: #10e^{5x} = 5y#.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>03 &nbsp;<m>ln|y| = 3x + C</m> and <m>y(0) = 2</m>. So <m>y =</m></h4>
+  <div class="mc">
+   <button data-r="#y = Ae^{3x}# with #A = y(0) = 2#.">2e³ˣ</button>
+   <button data-w="You added the constant: at 0 this is #1 + 2 = 3#, not 2. Rule: after e, the constant multiplies.">e³ˣ + 2</button>
+   <button data-w="You used 2 as C: at 0 this is #e^2 ≈ 7.39#, not 2. Rule: the factor A equals #y(0)#.">e³ˣ⁺²</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>04 &nbsp;Constant solutions of <m>y′ = y^2 − 9</m>?</h4>
+  <div class="part"><button class="reveal" data-a="#y^2 − 9 = 0#, so #y = 3# and #y = −3#.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>05 &nbsp;Integrating factor of <m>y′ + \frac{y}{x} = 2</m>, <m>x > 0</m>?</h4>
+  <div class="mc">
+   <button data-w="That is #p# itself. With #y = 1#, #(y/x)′ = −\frac{1}{x^2}#, but #μ(y′ + py) = \frac{1}{x^2}#. Rule: #μ = e^{∫p}#.">1/x</button>
+   <button data-r="#∫\frac{dx}{x} = ln x#, and #e^{ln x} = x#.">x</button>
+   <button data-w="You stopped before e. #(y ln x)′ = y′ ln x + \frac{y}{x}#, which loses #y′# at #x = 1#. Rule: raise e to the integral.">ln x</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>06 &nbsp;Long-run value of <m>y′ + \frac{y}{2} = 3</m>?</h4>
+  <div class="part"><button class="reveal" data-a="At rest #\frac{y}{2} = 3#, so #y → 6#.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>07 &nbsp;Roots for <m>y″ + 5y′ + 4y = 0</m>?</h4>
+  <div class="mc">
+   <button data-w="Signs flipped: #1 + 5 + 4 = 10#, so 1 is not a root. Rule: #(r + 1) = 0# gives −1.">1 and 4</button>
+   <button data-w="You copied the numbers. #r = −5#: #25 − 25 + 4 = 4#, not 0. Rule: factor the quadratic first.">−5 and −4</button>
+   <button data-r="#(r + 1)(r + 4) = 0#.">−1 and −4</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>08 &nbsp;General solution of <m>y″ + 16y = 0</m>?</h4>
+  <div class="part"><button class="reveal" data-a="#r = ±4i#: #A cos 4t + B sin 4t#.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>09 &nbsp;<m>A = [2, 1; 1, 2]</m>. Which solves <m>x′ = Ax</m>?</h4>
+  <div class="mc">
+   <button data-r="#A(1, 1) = 3(1, 1)#, so 3 goes in the power.">e³ᵗ(1, 1)</button>
+   <button data-w="#A(1, −1) = (1, −1)#, rate 1, not 3. At t = 0 the slope is (1, −1), not (3, −3). Rule: keep each eigenpair together.">e³ᵗ(1, −1)</button>
+   <button data-w="3 in front is a constant, not a rate: slope #3e^t(1, 1)#, but #Ax = 9e^t(1, 1)#. Rule: the eigenvalue goes in the power.">3eᵗ(1, 1)</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>10 &nbsp;Eigenvalues −1 and −4: what happens as <m>t → ∞</m>?</h4>
+  <div class="part"><button class="reveal" data-a="Both #e^{−t}# and #e^{−4t}# fade, so #x → (0, 0)#.">Show solution</button></div></div>
+</section>
+
+<!-- 35 standard -->
+<section class="pg review" data-t="Review: Standard 11–20">
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>11 &nbsp;<m>y′ = \frac{y}{x}</m>, <m>y(2) = 6</m>, <m>x > 0</m>.</h4>
+  <div class="mc">
+   <button data-w="You used #A = y(2)#: at #x = 2# this gives 12, not 6. Rule: solve #6 = A · 2#.">y = 6x</button>
+   <button data-r="#ln y = ln x + C#, so #y = Ax# with #A = 3#.">y = 3x</button>
+   <button data-w="You added C after ln: slope 1, but #\frac{y}{x} = 3# at #x = 2#. Rule: #ln x + C# becomes #Ax#.">y = x + 4</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>12 &nbsp;<m>y′ = 2x(y + 1)</m>, <m>y(0) = 1</m>.</h4>
+  <div class="part"><button class="reveal" data-a="#ln|y + 1| = x^2 + C#, so #y + 1 = 2e^{x^2}# and #y = 2e^{x^2} − 1#.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>13 &nbsp;<m>y′ + 2y = 6</m>, <m>y(0) = 0</m>.</h4>
+  <div class="mc">
+   <button data-w="You used 6 as the level. At rest #2y = 6#, so 3. With 6, #y′ + 2y = 12#. Rule: level = #q ÷ p#.">6 − 6e⁻²ˣ</button>
+   <button data-w="C has the wrong sign: at 0 this is 6, not 0. Rule: #3 + C = y(0)#.">3 + 3e⁻²ˣ</button>
+   <button data-r="Level 3, and #3 + C = 0# gives #C = −3#.">3 − 3e⁻²ˣ</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>14 &nbsp;<m>x y′ + y = 4x^3</m>, <m>y(1) = 3</m>.</h4>
+  <div class="part"><button class="reveal" data-a="#(xy)′ = 4x^3#, so #xy = x^4 + 2# and #y = x^3 + \frac{2}{x}#.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>15 &nbsp;<m>y″ − 3y′ + 2y = 0</m>, <m>y(0) = 0</m>, <m>y′(0) = 1</m>.</h4>
+  <div class="mc">
+   <button data-r="#r = 1, 2#; #A + B = 0# and speed 1.">e²ˣ − eˣ</button>
+   <button data-w="Swapped: the speed at 0 is #1 − 2 = −1#, not 1. Rule: check #y′(0)# too.">eˣ − e²ˣ</button>
+   <button data-w="At 0 this is 2, not 0. Rule: #y(0) = A + B#.">e²ˣ + eˣ</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>16 &nbsp;<m>y″ + 2y′ + y = 0</m>, <m>y(0) = 1</m>, <m>y′(0) = 1</m>. Find <m>y(1)</m>.</h4>
+  <div class="part"><button class="reveal" data-a="#(r + 1)^2 = 0#, #y = (A + Bx)e^{−x}#. #A = 1#, #B − A = 1#, so #B = 2#. #y(1) = \frac{3}{e} ≈ 1.10#.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>17 &nbsp;Eigenvalues of <m>[4, 1; 2, 3]</m>?</h4>
+  <div class="mc">
+   <button data-w="You read the diagonal, but the matrix is not triangular: #4 · 3 = 12#, det is 10. Rule: solve #λ^2 − tr λ + det = 0#.">4 and 3</button>
+   <button data-r="Trace 7, det 10: #(λ − 5)(λ − 2) = 0#.">5 and 2</button>
+   <button data-w="Sum 7 is right, but #6 · 1 = 6# is not the det 10. Rule: check trace and det.">6 and 1</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>18 &nbsp;<m>A = [2, 1; 1, 2]</m>, start <m>(5, 1)</m>. Solve.</h4>
+  <div class="part"><button class="reveal" data-a="#C_1 + C_2 = 5#, #C_1 − C_2 = 1#: 3 and 2. So #x = 3e^{3t} + 2e^t#, #y = 3e^{3t} − 2e^t#.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>19 &nbsp;Half-life 5 years. Fraction left after 15 years?</h4>
+  <div class="mc">
+   <button data-w="You divided by the number of halvings. Count: 1/2, 1/4, 1/8. Rule: multiply by 1/2 once per half-life.">1/3</button>
+   <button data-w="You did #2 · 3 = 6#. Halving three times is #2 · 2 · 2 = 8#. Rule: the fraction is #(\frac{1}{2})^n#.">1/6</button>
+   <button data-r="#15 ÷ 5 = 3# halvings: #(\frac{1}{2})^3 = \frac{1}{8}#.">1/8</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>20 &nbsp;200 L of pure water. Brine 3 g/L in, mix out, both 4 L/min. Salt formula and long run?</h4>
+  <div class="part"><button class="reveal" data-a="#s′ = 12 − \frac{s}{50}#, so #s = 600(1 − e^{−t/50})#. Long run 600 g, that is 3 g/L.">Show solution</button></div></div>
+</section>
+
+<!-- 36 boss -->
+<section class="pg review boss" data-t="Boss battle and chapter clear">
+ <div class="strip"><div class="n">☠</div><div><small>Challenge 21–25</small><h1>Boss battle!</h1></div></div>
+ <div class="cm">
+  <svg class="fig" viewBox="0 0 360 150" id="bossArt"></svg>
+  <div class="hp">BOSS HP <i></i></div>
+  <div class="say d" data-mood="point"><div>The Time Hydra! Each problem you crack cuts off one head.</div></div>
+ </div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>21 &nbsp;<m>y′ = y^2</m>, <m>y(0) = 2</m>. The solution exists for…</h4>
+  <div class="mc">
+   <button data-w="#y = \frac{2}{1 − 2x}# divides by 0 at #x = \frac{1}{2}#. It does not pass that point. Rule: stop at the blow-up.">all x</button>
+   <button data-w="You used #y(0)# as the limit. At #x = 1# the formula is −2, after a jump. Rule: solve bottom = 0.">x &lt; 2</button>
+   <button data-r="#−\frac{1}{y} = x − \frac{1}{2}#, so #y = \frac{2}{1 − 2x}#, which blows up at #\frac{1}{2}#.">x &lt; ½</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>22 &nbsp;<m>y′ = y(2 − y)</m>, <m>y(0) = 1</m>. Solve, find the limit and the fastest growth.</h4>
+  <div class="part"><button class="reveal" data-a="#\frac{y}{2 − y} = e^{2t}#, so #y = \frac{2}{1 + e^{−2t}}#. #y → 2#. #y(2 − y)# is largest at #y = 1#, the start.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>23 &nbsp;Which push makes <m>y″ + 9y = f</m> resonate?</h4>
+  <div class="mc">
+   <button data-w="9 is #ω^2#, not #ω#. The natural waves are #cos 3t#, so #cos 9t# stays small (#y_p = −\frac{cos 9t}{72}#). Rule: #ω = \sqrt{c}#.">cos 9t</button>
+   <button data-r="The natural frequency is 3, the same as the push.">cos 3t</button>
+   <button data-w="Frequency 1 is not 3: a particular solution is #\frac{sin t}{8}#, which stays small. Rule: resonance needs equal frequencies.">sin t</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>24 &nbsp;<m>x′ = 2x</m>, <m>y′ = x + y</m>, start <m>(1, 0)</m>. Find <m>y(1)</m>.</h4>
+  <div class="part"><button class="reveal" data-a="#x = e^{2t}#. Then #(e^{−t} y)′ = e^t#, and #y(0) = 0# gives #y = e^{2t} − e^t#. So #y(1) = e^2 − e ≈ 4.67#.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>25 &nbsp;<m>x′ = Ax</m> with trace <m>−4</m> and det <m>3</m>. The origin…</h4>
+  <div class="mc">
+   <button data-w="A saddle needs det &lt; 0, but det is 3. Rule: check det first.">is a saddle</button>
+   <button data-w="Loops need trace 0. Here #λ# are real, −1 and −3, so nothing turns. Rule: loops need trace 0 and det > 0.">has closed loops</button>
+   <button data-r="#λ^2 + 4λ + 3 = 0# gives −1 and −3: everything fades.">pulls everything in</button>
+  </div></div>
+ <div class="cm clear">
+  <span class="sfx">Chapter clear!</span>
+  <svg class="fig" viewBox="0 0 360 122" id="clearArt"></svg>
+  <p style="font-weight:700">Stars this chapter: <span class="startotal">0</span></p>
+  <div class="say j" data-mood="proud"><div>Name the type, use its tool, fit the start, then check. I can see the future!</div></div>
+  <div class="say d" data-mood="laugh"><div>And your cocoa is ready. 28 minutes, remember?</div></div>
+ </div>
+</section>
+
+</div>
+
+<nav id="bar"><button id="prev">‹</button><button id="cbtn">Contents</button><span id="pno"></span><button class="nx" id="next">Next ›</button></nav>
+<div id="toc"><div><h3>Contents</h3><div id="tocl"></div></div></div>
+<script src="book.js"></script>
+<script src="toon.js"></script>
+<script>
+/* pictures for university chapter 12 */
+const u12_box=(h,c)=>`<rect width="360" height="${h}" rx="12" fill="${c||'#f4f6f9'}"/>`;
+const u12_t=(x,y,t,c,s,a)=>label(x,y,t,{c:c||INK,s:s||12,a:a===undefined?'middle':a});
+/* a curve on a plot(), broken where it leaves the window */
+const u12_path=(p,f,x0,x1,c,w,dash,ylo,yhi)=>{let d='',pen=false;for(let k=0;k<=300;k++){const x=x0+(x1-x0)*k/300,y=f(x);if(!isFinite(y)||y<ylo||y>yhi){pen=false;continue}d+=(pen?'L':'M')+p.X(x).toFixed(1)+' '+p.Y(y).toFixed(1);pen=true}return `<path d="${d}" fill="none" stroke="${c}" stroke-width="${w||2.5}" ${dash?`stroke-dasharray="${dash}"`:''}/>`};
+/* axes only */
+const u12_plot=(id,x0,x1,y0,y1)=>{const p=plot(id,()=>y0,x0,x1,y0,y1);p.svg=p.svg.replace(/<path d="M[^"]*" fill="none" stroke="#2f7de1" stroke-width="3"\/>$/,'');return p};
+/* a spring drawn from (x,y0) to (x,y1) */
+const u12_coil=(x,y0,y1,n)=>{let d=`M${x} ${y0}`;const h=(y1-y0)/n;for(let i=0;i<n;i++)d+=`L${x+(i%2?-14:14)} ${(y0+h*(i+.5)).toFixed(1)}`;return stroke(d+`L${x} ${y1}`,'#5b6576',3)};
+
+S('coverArt',`${[0,1,2].map(k=>stroke(`M${46+k*14} 100q-9-12 0-22t0-22`,'#ffffff',3)).join('')}<path d="M30 110h70l-7 60H37z" fill="#ef5f6b" stroke="#1d2433" stroke-width="2.5"/><path d="M98 122q24 6 0 30" fill="none" stroke="#1d2433" stroke-width="5"/>${u12_coil(170,24,126,10)}<rect x="146" y="126" width="48" height="36" rx="6" fill="#ffc93c" stroke="#1d2433" stroke-width="2.5"/><path d="M140 22h60" stroke="#1d2433" stroke-width="5"/>${toonAt('j','wow',208,100,1.15)}${toonAt('d','point',276,92,1.15)}<text x="270" y="52" text-anchor="middle" font-family="STIX Two Text,serif" font-style="italic" font-size="30" fill="#1d2433">y′ = ky</text>`);
+
+S('cups',u12_box(160,'#fff6d9')+[[62,'90 °C',3,'#ef5f6b','fast'],[180,'55 °C',2,'#ff9f5a','slower'],[298,'30 °C',1,'#2f7de1','slowest']].map(([x,t,n,c,w])=>`${Array.from({length:n},(_,k)=>stroke(`M${x-14+k*14+(3-n)*7} 58q-8-10 0-20t0-20`,c,3)).join('')}<path d="M${x-30} 66h60l-6 48h-48z" fill="${c}" stroke="#1d2433" stroke-width="2.5"/><path d="M${x+28} 76q20 6-2 26" fill="none" stroke="#1d2433" stroke-width="4"/>${u12_t(x,134,t,INK,15)}${u12_t(x,150,w,'#5b6576',12)}`).join(''));
+
+/* slope marks for y' = xy with a family of curves */
+{const p=u12_plot('family',-2,2,-4.5,4.5);let m='';for(let x=-1.8;x<=1.81;x+=.4)for(let y=-4;y<=4.1;y+=1){const sx=p.X(x+.1)-p.X(x),sy=p.Y(y+.1*x*y)-p.Y(y),l=Math.hypot(sx,sy),ux=sx/l*7,uy=sy/l*7;m+=`<path d="M${(p.X(x)-ux).toFixed(1)} ${(p.Y(y)-uy).toFixed(1)}l${(2*ux).toFixed(1)} ${(2*uy).toFixed(1)}" stroke="#9aa3b2" stroke-width="1.5"/>`}
+ S('family',p.svg+m+[-2,-1,.5,1,2].map(C=>u12_path(p,x=>C*Math.exp(x*x/2),-2,2,C>0?'#ef5f6b':'#2f7de1',2.5,'',-4.5,4.5)).join('')+u12_path(p,()=>0,-2,2,INK,2,'5 4',-4.5,4.5)+u12_t(p.X(0),p.Y(2)-10,'A = 2','#c9414c')+u12_t(p.X(0),p.Y(-2)+18,'A = −2','#2f7de1'))}
+
+{const p=u12_plot('lnAbs',-5,5,-2.6,2.4);S('lnAbs',p.svg+u12_path(p,Math.log,.03,5,'#ef5f6b',3,'',-2.6,2.4)+u12_path(p,x=>Math.log(-x),-5,-.03,'#2f7de1',3,'',-2.6,2.4)+u12_t(p.X(3),p.Y(1.7),'ln y (y > 0)','#c9414c')+u12_t(p.X(-3),p.Y(1.7),'ln(−y) (y &lt; 0)','#2f7de1')+plotTicks(p,170,[[1,'1'],[-1,'−1']],[])+u12_t(p.X(0)+8,20,'value',INK,11,'')+u12_t(340,p.Y(0)-6,'y',INK,13))}
+
+{const p=u12_plot('coolGraph',-2,34,0,100),T=t=>20+70*Math.pow(.5,t/10);S('coolGraph',p.svg+u12_path(p,()=>20,0,34,'#2f7de1',2,'5 4',0,100)+u12_path(p,T,0,34,'#ef5f6b',3,'',0,100)+[[0,90,'90'],[10,55,'55'],[20,37.5,'37.5']].map(([t,y,l])=>plotDot(p,t,y)+u12_t(p.X(t)+9,p.Y(y)-6,l,INK,12,'')).join('')+plotDot(p,28.07,30,'#ffc93c')+u12_t(p.X(28),p.Y(30)-12,'30 at t ≈ 28')+plotTicks(p,170,[[10,'10'],[20,'20'],[30,'30']],[])+u12_t(p.X(3),p.Y(20)+16,'room 20 °C','#2f7de1',11,'')+u12_t(340,24,'t in minutes','#5b6576',11,'end'))}
+
+{const p=u12_plot('logi',-1,14,-40,620);const P=A=>t=>400/(1+A*Math.exp(-.5*t));S('logi',p.svg+u12_path(p,()=>400,0,14,INK,1.8,'6 4',0,620)+u12_path(p,P(3),0,14,'#ef5f6b',3,'',0,620)+u12_path(p,P(-1/3),0,14,'#2f7de1',3,'',0,620)+plotDot(p,0,100)+plotDot(p,0,600,'#2f7de1')+plotDot(p,2.197,200,'#ffc93c')+u12_t(p.X(2.2)+10,p.Y(200)+6,'200: fastest growth',INK,12,'')+u12_t(p.X(10),p.Y(400)-8,'M = 400')+u12_t(p.X(0)+10,p.Y(600)-2,'too many: falls',' #2f7de1'.trim(),12,'')+u12_t(p.X(0)+10,p.Y(100)+14,'100','#c9414c',12,'')+u12_t(340,p.Y(0)-6,'t',INK,13))}
+
+{const p=u12_plot('blow',-2,5,-.6,5);S('blow',p.svg+u12_path(p,x=>1/(3-x),-2,2.99,'#ef5f6b',3,'',-.6,5)+stroke(`M${p.X(3)} 10V150`,INK,1.8,'stroke-dasharray="6 4"')+plotDot(p,0,1/3)+u12_t(p.X(0)+8,p.Y(1/3)-10,'start',INK,12,'')+u12_t(p.X(3)+8,40,'x = 3: boom!','#c9414c',13,'')+u12_t(p.X(1.2),30,'y = 1/(3 − x)','#c9414c'))}
+
+S('tank',u12_box(170,'#e8f1fd')+`<path d="M110 40v100q0 10 10 10h110q10 0 10-10V40" fill="#fff" stroke="#1d2433" stroke-width="3"/><path d="M113 80h124v60q0 8-8 8H121q-8 0-8-8z" fill="#9fd3ff"/>${[[135,105],[160,130],[190,100],[215,125],[150,92],[205,140],[175,118]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="3" fill="#fff" stroke="#1d2433"/>`).join('')}<path d="M40 30h100v26" fill="none" stroke="#5b6576" stroke-width="10"/>${arrow(140,56,140,78,'#2f7de1',4)}<path d="M240 135h60v20" fill="none" stroke="#5b6576" stroke-width="10"/>${arrow(300,142,300,166,'#ef5f6b',4)}`+u12_t(56,22,'salt water in',INK,12)+u12_t(56,58,'fixed pace','#5b6576',11)+u12_t(312,112,'mix out',INK,12)+u12_t(312,126,'share of s','#5b6576',11)+u12_t(194,70,'salt = s grams',INK,13));
+
+S('muMap',u12_box(120)+AR+[['standard','y′ + py','#e8f1fd'],['multiply','μ = e<tspan dy="-6" font-size="9">∫p</tspan>','#fff6d9'],['one piece','(μy)′ = μq','#f0ebff'],['finish','∫, ÷ μ','#fdecee']].map(([a,b,c],k)=>`<rect x="${6+k*89}" y="30" width="80" height="62" rx="10" fill="${c}" stroke="#1d2433" stroke-width="2"/>${u12_t(46+k*89,20,(k+1)+'. '+a,'#5b6576',11)}${u12_t(46+k*89,66,b,INK,12.5)}`).join('')+[0,1,2].map(k=>`<path d="M${87+k*89} 61h7" stroke="#1d2433" stroke-width="2" marker-end="url(#ar)"/>`).join(''));
+
+{const p=u12_plot('settle',-.3,5,-1.2,6);S('settle',p.svg+u12_path(p,()=>2,0,5,INK,2,'6 4',-1.2,6)+[[3,'#ef5f6b'],[1.5,'#ff9f5a'],[-1,'#16a39a'],[-2,'#2f7de1']].map(([C,c])=>u12_path(p,x=>2+C*Math.exp(-x),0,5,c,2.8,'',-1.2,6)+plotDot(p,0,2+C,c)).join('')+u12_t(p.X(4.3),p.Y(2)-9,'level y = 2')+plotTicks(p,180,[[1,'1'],[3,'3']],[[5,'5']])+u12_t(p.X(.2),p.Y(5.3),'C = 3',INK,12,'')+u12_t(p.X(.2),p.Y(0)-6,'C = −2',INK,12,''))}
+
+{const p=u12_plot('fillGraph',-8,110,-20,460),s=t=>2*(100+t)-2e6/(100+t)**2;S('fillGraph',p.svg+u12_path(p,t=>2*(100+t),0,110,'#9aa3b2',2,'6 4',-20,460)+u12_path(p,s,0,100,'#ef5f6b',3,'',-20,460)+plotDot(p,100,350)+u12_t(p.X(100)-6,p.Y(350)+20,'(100, 350 g)',INK,12,'end')+u12_t(p.X(30),p.Y(330),'2V = 200 + 2t','#5b6576')+u12_t(p.X(55),p.Y(150),'salt s(t)','#c9414c')+plotTicks(p,180,[[50,'50'],[100,'100']],[[200,'200']])+u12_t(340,p.Y(0)-20,'t',INK,13))}
+
+S('spring',u12_box(170,'#f0ebff')+`<path d="M60 18h120" stroke="#1d2433" stroke-width="7"/>${u12_coil(120,20,96,10)}${stroke('M40 116H200','#9aa3b2',1.5,'stroke-dasharray="5 4"')}<rect x="90" y="96" width="60" height="40" rx="7" fill="#ffc93c" stroke="#1d2433" stroke-width="2.5"/>`+u12_t(120,121,'lunch')+u12_t(42,110,'rest','#5b6576',11,'')+arrow(196,116,196,154,'#ef5f6b',3)+u12_t(206,152,'y: stretch','#c9414c',12,'')+arrow(168,150,168,122,'#2f7de1',3)+u12_t(214,60,'pull back: −cy','#2f7de1',13,'')+u12_t(214,82,'friction: −by′','#5b6576',13,''));
+
+{const p=u12_plot('roots',-5.5,1.5,-3,9);S('roots',p.svg+[[5,'#2f7de1'],[4,'#16a39a'],[2,'#ef5f6b']].map(([b,c])=>u12_path(p,r=>r*r+b*r+4,-5.5,1.5,c,2.8,'',-3,9)).join('')+plotDot(p,-4,0,'#2f7de1')+plotDot(p,-1,0,'#2f7de1')+plotDot(p,-2,0,'#16a39a')+u12_t(236,118,'b = 5: two roots','#2f7de1',12,'')+u12_t(236,132,'b = 4: one root','#0e7c75',12,'')+u12_t(236,146,'b = 2: none','#c9414c',12,'')+plotTicks(p,150,[[-4,'−4'],[-2,'−2'],[-1,'−1']],[])+u12_t(340,p.Y(0)-6,'r',INK,13))}
+
+/* solution of y'' + by' + cy = 0, y(0)=1, y'(0)=0 */
+const u12_spring=(b,c)=>{const D=b*b-4*c;if(D<0){const a=-b/2,w=Math.sqrt(-D)/2;return t=>Math.exp(a*t)*(Math.cos(w*t)-a/w*Math.sin(w*t))}if(D===0){const r=-b/2;return t=>(1-r*t)*Math.exp(r*t)}const r=(-b+Math.sqrt(D))/2,s=(-b-Math.sqrt(D))/2;return t=>(s*Math.exp(r*t)-r*Math.exp(s*t))/(s-r)};
+{const p=u12_plot('cases',-.3,6,-.8,1.3);S('cases',p.svg+[[.8,'#ef5f6b'],[4,'#16a39a'],[7,'#2f7de1']].map(([b,c])=>u12_path(p,u12_spring(b,4),0,6,c,2.8,'',-.8,1.3)).join('')+u12_t(p.X(3),24,'b = 0.8: swings','#c9414c',12,'')+u12_t(p.X(3),40,'b = 4: critical','#0e7c75',12,'')+u12_t(p.X(3),56,'b = 7: creeps','#2f7de1',12,'')+plotTicks(p,200,[[2,'2'],[4,'4']],[[1,'1']])+u12_t(340,p.Y(0)-6,'x',INK,13))}
+
+{const p=u12_plot('reso',0,19,-20,20);S('reso',p.svg+u12_path(p,t=>t,0,19,'#9aa3b2',1.5,'5 4',-20,20)+u12_path(p,t=>-t,0,19,'#9aa3b2',1.5,'5 4',-20,20)+u12_path(p,t=>t*Math.sin(t),0,18.8,'#ef5f6b',3,'',-20,20)+u12_t(30,26,'y = t sin t','#c9414c',13,'')+plotTicks(p,180,[[2*Math.PI,'2π'],[4*Math.PI,'4π']],[])+u12_t(p.X(14),p.Y(18),'edge: t','#5b6576',11))}
+
+{const bunny=(x,y)=>`<g transform="translate(${x} ${y})"><ellipse cx="-4" cy="-24" rx="4" ry="12" fill="#fff" stroke="#1d2433" stroke-width="1.8"/><ellipse cx="7" cy="-23" rx="4" ry="12" fill="#fff" stroke="#1d2433" stroke-width="1.8"/><circle r="15" fill="#fff" stroke="#1d2433" stroke-width="2"/><circle cx="-5" cy="-3" r="2" fill="#1d2433"/><circle cx="5" cy="-3" r="2" fill="#1d2433"/><path d="M-4 5q4 4 8 0" stroke="#1d2433" stroke-width="1.6" fill="none"/></g>`;
+ const fox=(x,y)=>`<g transform="translate(${x} ${y})"><path d="M-22-10L-18-32L-6-18H6L18-32L22-10L0 20Z" fill="#f08a3c" stroke="#1d2433" stroke-width="2"/><circle cx="-8" cy="-7" r="2.5" fill="#1d2433"/><circle cx="8" cy="-7" r="2.5" fill="#1d2433"/><circle cy="17" r="3.5" fill="#1d2433"/></g>`;
+ S('meadow',u12_box(150,'#e6f6e2')+bunny(46,70)+bunny(82,104)+bunny(36,122)+fox(292,72)+fox(318,116)+`<path d="M122 58q58-34 116 0" fill="none" stroke="#1d2433" stroke-width="2.5"/>`+arrow(228,52,240,60,INK)+`<path d="M238 108q-58 34-116 0" fill="none" stroke="#1d2433" stroke-width="2.5"/>`+arrow(132,114,120,106,INK)+u12_t(180,28,'more rabbits, more food',INK,12)+u12_t(180,146,'more foxes, fewer rabbits',INK,12)+u12_t(180,90,'linked!','#c9414c',16))}
+
+/* arrows of x' = Ax in a square, with eigen lines */
+const u12_field=(A,cx,cy,half,lines,paths)=>{const k=half/3,X=x=>cx+x*k,Y=y=>cy-y*k;let s=`<rect x="${cx-half-4}" y="${cy-half-4}" width="${2*half+8}" height="${2*half+8}" rx="10" fill="#fff" stroke="#cfd6e2"/>`;
+ for(let i=-2;i<=2;i++)for(let j=-2;j<=2;j++){if(!i&&!j)continue;const u=A[0]*i+A[1]*j,v=A[2]*i+A[3]*j,n=Math.hypot(u,v)||1,l=.42*k;s+=arrow(X(i*1.15)-u/n*l/2,Y(j*1.15)+v/n*l/2,X(i*1.15)+u/n*l/2+.01,Y(j*1.15)-v/n*l/2,'#2f7de1',1.3)}
+ lines.forEach(([a,b])=>{const m=3/Math.max(Math.abs(a),Math.abs(b));s+=stroke(`M${X(-a*m)} ${Y(-b*m)}L${X(a*m)} ${Y(b*m)}`,'#ef5f6b',2,'stroke-dasharray="6 4"')});
+ (paths||[]).forEach(([x,y])=>{let d=`M${X(x)} ${Y(y)}`;for(let n=0;n<900;n++){const u=A[0]*x+A[1]*y,v=A[2]*x+A[3]*y;x+=.006*u;y+=.006*v;if(Math.abs(x)>3||Math.abs(y)>3)break;d+=`L${X(x).toFixed(1)} ${Y(y).toFixed(1)}`}s+=stroke(d,'#1d2433',2)});
+ return s+`<circle cx="${cx}" cy="${cy}" r="3.5" fill="#1d2433"/>`};
+S('roads',u12_field([2,1,1,2],180,100,94,[[1,1],[1,-1]])+u12_t(284,24,'(1, 1)','#c9414c',12,'')+u12_t(284,40,'λ = 3','#c9414c',12,'')+u12_t(284,176,'(1, −1)','#c9414c',12,'')+u12_t(284,192,'λ = 1','#c9414c',12,''));
+S('phases',u12_field([-1,0,0,-2],92,90,76,[],[[2.8,2.6],[-2.8,2.6],[2.8,-2.6],[-2.8,-2.6]])+u12_field([1,0,0,-1],268,90,76,[[1,0],[0,1]],[[.25,2.9],[-.25,2.9],[.25,-2.9],[-.25,-2.9]])+u12_field([-.5,-2,2,-.5],92,268,76,[],[[2.8,0]])+u12_field([0,-1,1,0],268,268,76,[],[])+`<g fill="none" stroke="#1d2433" stroke-width="2"><circle cx="268" cy="268" r="28"/><circle cx="268" cy="268" r="55"/></g>`+u12_t(92,183,'all in (−1, −2)')+u12_t(268,183,'saddle (1, −1)')+u12_t(92,361,'spiral in')+u12_t(268,361,'loops (±i)'));
+
+{const p=u12_plot('twoTanks',-.15,2.5,0,7);S('twoTanks',p.svg+u12_path(p,()=>4,0,2.5,INK,1.8,'6 4',0,7)+u12_path(p,t=>4+2*Math.exp(-2*t),0,2.5,'#ef5f6b',3,'',0,7)+u12_path(p,t=>4-2*Math.exp(-2*t),0,2.5,'#2f7de1',3,'',0,7)+plotDot(p,0,6)+plotDot(p,0,2,'#2f7de1')+u12_t(p.X(.1),p.Y(6)-4,'x starts at 6','#c9414c',12,'')+u12_t(p.X(.1),p.Y(2)+14,'y starts at 2','#2f7de1',12,'')+u12_t(p.X(2),p.Y(4)-10,'both → 4')+plotTicks(p,170,[[1,'1'],[2,'2']],[])+u12_t(340,p.Y(0)-6,'t',INK,13))}
+
+{const k=110,X=x=>130+x*k,Y=y=>130-y*k;let d='';for(let i=0;i<=300;i++){const t=i/100;d+=(i?'L':'M')+X(Math.exp(-t)*Math.cos(2*t)).toFixed(1)+' '+Y(Math.exp(-t)*Math.sin(2*t)).toFixed(1)}
+ S('spiral',u12_box(180)+stroke('M20 130H340M130 10V172','#9aa3b2',1.2)+stroke(d,'#ef5f6b',3)+`<circle cx="${X(1)}" cy="${Y(0)}" r="5" fill="#ffc93c" stroke="#1d2433"/>`+arrow(X(1),Y(0),X(.8),Y(.4),INK,2.5)+u12_t(X(1)+8,Y(0)+18,'start (1, 0)')+u12_t(276,40,'velocity (−1, 2)',INK,12)+u12_t(276,70,'distance e<tspan dy="-6" font-size="9">−t</tspan>','#5b6576',12))}
+
+S('pend',u12_box(190,'#fff6d9')+`<rect x="40" y="10" width="120" height="172" rx="14" fill="#8a5a3b" stroke="#1d2433" stroke-width="2.5"/><circle cx="100" cy="48" r="28" fill="#fff" stroke="#1d2433" stroke-width="2.5"/>${stroke('M100 48V28M100 48L114 56',INK,3)}<rect x="62" y="84" width="76" height="90" rx="8" fill="#ffe7c2" stroke="#1d2433" stroke-width="2"/>${stroke('M100 84L122 152',INK,3)}<circle cx="122" cy="156" r="12" fill="#ffc93c" stroke="#1d2433" stroke-width="2"/>`+stroke('M258 16L258 150','#9aa3b2',1.5,'stroke-dasharray="5 4"')+stroke('M258 16L305 142',INK,3)+`<circle cx="305" cy="142" r="14" fill="#ffc93c" stroke="#1d2433" stroke-width="2"/>`+stroke('M258 74A58 58 0 0 0 278 70','#ef5f6b',2.5)+u12_t(272,92,'θ','#c9414c',16)+u12_t(295,70,'L',INK,15)+arrow(305,156,305,184,'#2f7de1',3)+u12_t(316,180,'g','#2f7de1',14,'')+arrow(292,150,264,160,'#ef5f6b',3)+u12_t(232,170,'pull back','#c9414c',12));
+
+S('sumMap',u12_box(120)+AR+[['56','separate','ln','#ffe48a'],['57','linear','μ','#e8f1fd'],['58','springs','r²','#f0ebff'],['59','systems','λv','#fdecee']].map(([d,t,s,c],k)=>`<rect x="${10+k*88}" y="18" width="74" height="84" rx="12" fill="${c}" stroke="#1d2433" stroke-width="2"/>${u12_t(47+k*88,38,'Day '+d,'#5b6576')}${u12_t(47+k*88,68,s,INK,22)}${u12_t(47+k*88,92,t,INK,11.5)}`).join('')+[0,1,2].map(k=>`<path d="M${85+k*88} 60h11" stroke="#1d2433" stroke-width="2" marker-end="url(#ar)"/>`).join(''));
+
+S('bossArt',u12_box(150,'#1f2d3d')+`${[[244,30],[290,18],[334,40]].map(([x,y])=>`<path d="M290 130Q${x} 90 ${x} ${y+18}" fill="none" stroke="#16a39a" stroke-width="14" stroke-linecap="round"/><circle cx="${x}" cy="${y+14}" r="16" fill="#16a39a" stroke="#fff" stroke-width="2"/><circle cx="${x-5}" cy="${y+10}" r="4" fill="#ffe48a"/><circle cx="${x+5}" cy="${y+10}" r="4" fill="#ffe48a"/><path d="M${x-7} ${y+22}l3-3 4 3 4-3 3 3" fill="none" stroke="#fff" stroke-width="1.5"/>`).join('')}<ellipse cx="290" cy="130" rx="38" ry="18" fill="#16a39a" stroke="#fff" stroke-width="2"/>${toonAt('j','wow',14,64,.95)}${toonAt('d','point',84,62,1)}<text x="16" y="34" font-family="Bangers,Impact,sans-serif" font-size="24" fill="#ffe48a" letter-spacing="1">THE TIME HYDRA</text>`);
+S('clearArt',`${toonAt('j','cheer',84,14,1.3)}${toonAt('d','cheer',176,14,1.3)}<g fill="#ffc93c" stroke="#1d2433" stroke-width="1.2">${[[40,30,1],[320,40,1.2],[300,110,.8],[30,110,.9],[180,14,.7]].map(([x,y,s])=>`<path transform="translate(${x} ${y}) scale(${s})" d="M0-12l3.5 7.5 8 1-6 5.5 1.5 8-7-4-7 4 1.5-8-6-5.5 8-1z"/>`).join('')}</g>`);
+
+/* tech tool: the spring lab */
+{const n=(v,d=3)=>(Math.round(v*10**d)/10**d+0).toString().replace('-','−');
+ /* the same value by tiny steps (RK4) */
+ const rk=(b,c,T)=>{const N=1200,h=T/N,F=(y,v)=>-b*v-c*y;let y=1,v=0;for(let i=0;i<N;i++){const a=v,A=F(y,v),B=v+h*A/2,Bf=F(y+h*a/2,B),C=v+h*Bf/2,Cf=F(y+h*B/2,C),D=v+h*Cf,Df=F(y+h*C,D);y+=h*(a+2*B+2*C+D)/6;v+=h*(A+2*Bf+2*Cf+Df)/6}return y};
+ const draw=()=>{const b=+u12b.value,c=+u12c.value,t=+u12t.value,D=b*b-4*c,f=u12_spring(b,c),p=u12_plot('tool',-.2,6,-1.15,1.25),y=f(t);
+  S('tool',p.svg+u12_path(p,f,0,6,'#2f7de1',3,'',-1.15,1.25)+stroke(`M${p.X(t)} 10V210`,'#9aa3b2',1.5,'stroke-dasharray="4 4"')+plotDot(p,t,y)+plotTicks(p,220,[[2,'2'],[4,'4'],[6,'6']],[[1,'1'],[-1,'−1']])+u12_t(340,p.Y(0)-6,'t',INK,13));
+  u12bv.textContent=b;u12cv.textContent=c;u12tv.textContent=n(t,1);u12d.textContent=n(D,2);
+  u12r.textContent=D<0?`${b?n(-b/2,2)+' ':''}± ${n(Math.sqrt(-D)/2,2)}i`:D===0?`${n(-b/2,2)} twice`:`${n((-b+Math.sqrt(D))/2,2)}, ${n((-b-Math.sqrt(D))/2,2)}`;
+  u12k.textContent=b===0?'no friction':D<0?'underdamped':D===0?'critical':'overdamped';
+  u12y.textContent=n(y);u12n.textContent=n(rk(b,c,t))};
+ u12b.oninput=u12c.oninput=u12t.oninput=draw;draw()}
+</script>
+</body>
+</html>

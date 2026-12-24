@@ -46,7 +46,7 @@
  <div class="ready"><div class="from">Calculus 12, week 1 · <a href="../lesson.html#d1">Functions</a></div>
   <h4>1 &nbsp;<m>f(x) = x^2 + 3x</m>. Find <m>f(2)</m>.</h4>
   <div class="part"><button class="reveal" data-a="#f(2) = 4 + 6 = 10#">Show answer</button></div></div>
- <div class="ready"><div class="from">Calculus 12, week 3 · <a href="../lesson.html#d11">Circles</a></div>
+ <div class="ready"><div class="from">Calculus 12, week 3 · <a href="../lesson.html#d11">Unit circle</a></div>
   <h4>2 &nbsp;What shape is <m>x^2 + y^2 = 9</m>?</h4>
   <div class="part"><button class="reveal" data-a="A circle with centre #(0, 0)# and radius #\sqrt{9} = 3#.">Show answer</button></div></div>
  <div class="ready"><div class="from">Calculus 12, week 5 · <a href="../lesson.html#d21">Power rule</a></div>
@@ -137,6 +137,7 @@
   <div class="say j" data-mood="happy"><div>Here I go up toward both peaks, and down to both valleys.</div></div>
   <div class="say d" data-mood="point"><div>That is a <b>saddle point</b>: like the seat on a horse. Remember it for episode 4.</div></div>
  </div>
+ <div class="side tip"><b>Sections</b><span>A <b>section</b> fixes one input instead of the height. For <m>z = x^2 − y^2</m>: <m>y = 0</m> gives <m>z = x^2</m> (up), <m>x = 0</m> gives <m>z = −y^2</m> (down). Up one way, down the other: a saddle.</span></div>
 </section>
 
 <!-- 7 examples -->
@@ -205,6 +206,9 @@
   <p class="no"><m>x^2 + y^2 = 9</m> has radius 9</p>
   <p class="yes">radius <m>\sqrt{9} = 3</m></p>
   <p style="font-size:14.5px">Check <m>(3, 0)</m>: <m>9 + 0 = 9</m>. <b>Rule:</b> the right side is the radius squared.</p></div>
+ <div class="box"><h4>Limits and continuity with two inputs</h4><div>
+  <m>\lim_{(x, y)->(a, b)} f = L</m> means: <m>f</m> is as close to <m>L</m> as we like at <b>all</b> points near enough to <m>(a, b)</m>, from every direction and along every curve. <m>f</m> is <b>continuous</b> at <m>(a, b)</m> if this limit equals <m>f(a, b)</m>.
+  <span style="font-size:14px;color:var(--dim)">Two paths with different limits: no limit. Equal answers on many paths prove nothing. To prove a limit, squeeze: <m>|\frac{x^2 y}{x^2 + y^2}| &lt;= |y| -> 0</m>, because <m>x^2 &lt;= x^2 + y^2</m>. Path test: <m>\frac{x^2 y}{x^4 + y^2}</m> is 0 on every straight line through <m>(0, 0)</m>, but <m>\frac{1}{2}</m> on <m>y = x^2</m>.</span></div></div>
  <div class="further"><div class="tag">Think further</div>
   <p>Look at <m>f = x^2 − y^2</m>. Draw its level curve <m>c = 0</m>. Do lines cross? Is that allowed?</p>
   <svg class="fig" viewBox="0 0 360 180" id="saddle"></svg>
@@ -280,7 +284,7 @@
   If <m>f_{xy}</m> and <m>f_{yx}</m> are both <b>continuous</b> (no jumps) near a point, then there
   <span class="m eq">f_{xy} = f_{yx}</span>
  </div></div>
- <div class="see"><b>See why, with numbers</b><div style="font-size:14.5px">Take a tiny square with side <m>s</m>. The number <m>f(a+s, b+s) − f(a+s, b) − f(a, b+s) + f(a, b)</m> can be grouped “x first” or “y first”. It is the same number. Divided by <m>s^2</m>, for a very small <m>s</m>, it gives <m>f_{xy}</m> one way and <m>f_{yx}</m> the other. For <m>f = xy</m>: exactly <m>s^2</m>, so both are 1.</div></div>
+ <div class="see"><b>See why (the idea)</b><div style="font-size:14.5px">Take a tiny square with side <m>s</m>. The number <m>f(a+s, b+s) − f(a+s, b) − f(a, b+s) + f(a, b)</m> can be grouped “x first” or “y first”. It is the same number. Divided by <m>s^2</m>, for a very small <m>s</m>, it gives <m>f_{xy}</m> one way and <m>f_{yx}</m> the other. For <m>f = xy</m>: exactly <m>s^2</m>, so both are 1. A full proof uses the mean value theorem twice. Without continuity the two can differ.</div></div>
  <div class="box"><h4>Tangent plane</h4><div>
   If <m>f_x</m> and <m>f_y</m> are continuous near <m>(a, b)</m>, then close to that point
   <span class="m eq">f(x, y) ≈ f(a, b) + f_x · (x − a) + f_y · (y − b)</span>
@@ -310,6 +314,8 @@
    <div class="part">(3) <m>f = \frac{x}{y}</m>. Find <m>f_y</m>. <button class="reveal" data-a="#f = x y^{−1}#, so #f_y = −\frac{x}{y^2}#.">Answer</button></div>
    <div class="part">(4) <m>f = xy^2 + x^3</m>. Find <m>f_{xy}</m>. <button class="reveal" data-a="#f_x = y^2 + 3x^2#, then #f_{xy} = 2y#.">Answer</button></div>
    <div class="part">(5) Tangent plane of <m>x^2 + y^2</m> at <m>(1, 2)</m>. <button class="reveal" data-a="#z = 5 + 2(x − 1) + 4(y − 2)#, so #z = 2x + 4y − 5#.">Answer</button></div>
+   <div class="part">(6) ★ <m>f = x^y</m> (<m>x &gt; 0</m>). Find <m>f_x</m> and <m>f_y</m>. <button class="reveal" data-a="Freeze #y#: a power, #f_x = y x^{y − 1}#. Freeze #x#: an exponential, #f_y = x^y ln x#.">Answer</button></div>
+   <div class="part">(7) Does <m>f_x(0, 0)</m> exist for <m>f = |x|</m>? Use the definition. <button class="reveal" data-a="#\frac{|h| − 0}{h}# is 1 for #h > 0# and −1 for #h &lt; 0#. No single limit, so #f_x(0, 0)# does not exist.">Answer</button></div>
   </div></div>
 </section>
 
@@ -420,7 +426,7 @@
   <span class="why">Both roads have the same outside slope.</span>
   <div class="ans"><m>75 · 2 + 75 · 4 = 450</m></div></div></div>
  <div class="ex"><h4><span>Example 15</span>Slope of the curve <m>x^3 + y^3 = 6xy</m> at <m>(3, 3)</m> <em class="tr">detailed</em></h4><div class="sol">
-  <b>Solution</b>Put <m>F = x^3 + y^3 − 6xy</m>. On the curve <m>F</m> stays 0, and <m>x</m> has two roles, so the chain rule gives <m>F_x + F_y y′ = 0</m>.
+  <b>Solution</b>Put <m>F = x^3 + y^3 − 6xy</m>. On the curve <m>F</m> stays 0 while <m>y</m> depends on <m>x</m>, so the chain rule gives <m>F_x + F_y y′ = 0</m>.
   <span class="m eq">y′ = −\frac{F_x}{F_y} \t{ (needs } F_y != 0)</span>
   <span class="why"><m>F_x = 3x^2 − 6y = 9</m>, <m>F_y = 3y^2 − 6x = 9</m>.</span>
   <div class="ans"><m>y′ = −1</m></div></div></div>
@@ -441,9 +447,13 @@
   <div class="parts">
    <div class="part">(1) Can: <m>r = 3</m>, <m>h = 4</m>, <m>r′ = −1</m>, <m>h′ = 2</m>. <m>V′</m>? <button class="reveal" data-a="#V_r = 24π#, #V_h = 9π#: #−24π + 18π = −6π#.">Answer</button></div>
    <div class="part">(2) <m>z = \frac{x}{y}</m>, <m>x = t^2</m>, <m>y = t + 1</m>, at <m>t = 1</m>. <button class="reveal" data-a="#z_x = \frac{1}{2}#, #z_y = −\frac{1}{4}#, #x′ = 2#, #y′ = 1#: #1 − \frac{1}{4} = \frac{3}{4}#.">Answer</button></div>
-   <div class="part">(3) Slope of <m>x^2 + y^2 = 25</m> at <m>(3, 4)</m>. <button class="reveal" data-a="#y′ = −\frac{2x}{2y} = −\frac{3}{4}#">Answer</button></div>
+   <div class="part">(3) Slope of <m>x^2 + y^2 = 25</m> at <m>(3, 4)</m>. <button class="reveal" data-a="#y′ = −\frac{2x}{2y}#, which is #−\frac{3}{4}#.">Answer</button></div>
    <div class="part">(4) <m>w = xyz</m> at <m>(1, 2, 3)</m>, all three rates equal 1. <button class="reveal" data-a="Three roads: #yz + xz + xy = 6 + 3 + 2 = 11#.">Answer</button></div>
    <div class="part">(5) <m>z = x^2 + y^2</m>, <m>x = cos t</m>, <m>y = sin t</m>. <button class="reveal" data-a="#2x(−sin t) + 2y cos t = 0#. You walk on a level circle.">Answer</button></div>
+   <div class="part">(6) <m>z = x^2 − y^2</m>, <m>x = s + t</m>, <m>y = s − t</m>. Find <m>z_s</m>. <button class="reveal" data-a="Freeze #t#: #x_s = y_s = 1#. #z_s = 2x − 2y = 4t#. Check: #z = 4st#.">Answer</button></div>
+   <div class="part">(7) Polar: <m>z = xy</m>, <m>x = r cos θ</m>, <m>y = r sin θ</m>. Find <m>z_θ</m>. <button class="reveal" data-a="#z_θ = y(−r sin θ) + x(r cos θ)#. Put in #x, y#: #r^2(cos^2 θ − sin^2 θ)#, which is #r^2 cos 2θ#.">Answer</button></div>
+   <div class="part">(8) ★ Slope of <m>t^t</m> by two roads: <m>z = x^y</m>, <m>x = y = t</m>. <button class="reveal" data-a="#y x^{y − 1} + x^y ln x#. With #x = y = t#: #t^t(1 + ln t)#.">Answer</button></div>
+   <div class="part">(9) <m>x^2 + y^2 + z^2 = 9</m> at <m>(1, 2, 2)</m>. Find <m>z_x</m>. <button class="reveal" data-a="#z_x = −\frac{F_x}{F_z} = −\frac{2}{4} = −\frac{1}{2}#.">Answer</button></div>
   </div></div>
 </section>
 
@@ -579,12 +589,12 @@
   <div class="ans">one bowl, one pass</div></div></div>
  <div class="box"><h4>Best values with a rule (Lagrange)</h4><div>To optimize <m>f</m> while staying on <m>g = c</m> (smooth <m>f, g</m>, with <m>∇g != 0</m>), solve
   <span class="m eq">∇f = λ ∇g \t{ and } g = c</span>
-  <m>λ</m> (lambda) is just an unknown number. <b>Why:</b> at the best spot, a step along the path gives no gain, so <m>∇f</m> is at right angles to the path, just like <m>∇g</m>.</div></div>
+  <m>λ</m> (lambda) is just an unknown number. <b>Why:</b> at the best spot, a step along the path gives no gain, so <m>∇f</m> is at right angles to the path, just like <m>∇g</m>. The solutions are only <b>candidates</b>: put each into <m>f</m> and compare.</div></div>
  <div class="ex"><h4><span>Example 21</span>Largest <m>xy</m> with <m>x + y = 10</m> <em>standard</em></h4><div class="sol">
   <b>Solution</b><m>(y, x) = λ (1, 1)</m>, so <m>x = y</m>. With <m>x + y = 10</m>: <m>x = y = 5</m>.
   <span class="why">Check: <m>4 · 6 = 24</m> and <m>6 · 4 = 24</m> are smaller.</span>
   <div class="ans"><m>25</m></div></div></div>
- <div class="side tip"><b>Edges</b><span>On a closed region with an edge, also compare the values on the edge and at corners. The D test never sees the edge.</span></div>
+ <div class="side tip"><b>Edges</b><span>A continuous <m>f</m> on a <b>closed and bounded</b> region has a largest and a smallest value. Compare flat points inside with the edge and corners; the D test never sees the edge. Example: <m>x^2 + y^2 − 2x</m> on <m>x^2 + y^2 &lt;= 4</m>. Inside: <m>(1, 0)</m>, value −1. Edge: <m>4 − 2x</m>, from 0 to 8. So min −1, max 8 at <m>(−2, 0)</m>.</span></div>
 </section>
 
 <!-- 29 practice -->
@@ -743,7 +753,7 @@
   <div class="part"><button class="reveal" data-a="#f_x = 2xy^3 + 1#, so #f_{xy} = 6xy^2#. #f_y = 3x^2 y^2#, so #f_{yx} = 6xy^2#. Equal.">Show solution</button></div></div>
  <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>14 &nbsp;Use a tangent plane at <m>(2, 1)</m> to estimate <m>f = x^2 y</m> at <m>(2.1, 0.9)</m>.</h4>
   <div class="mc">
-   <button data-w="Wrong sign for the y step: #0.9 − 1 = −0.1#. Then #4 + 0.4 − 0.4 = 4.0#, not 4.8. Rule: each step is new minus old.">4.8</button>
+   <button data-w="Used +0.1 for the y step: #4 + 0.4 + 0.4 = 4.8#. But #0.9 − 1 = −0.1#, so #4 + 0.4 − 0.4 = 4.0#. Rule: each step is new minus old.">4.8</button>
    <button data-r="#4 + 4(0.1) + 4(−0.1) = 4.0#. The true value is #4.41 · 0.9 = 3.969#.">4.0</button>
    <button data-w="Only the x step: #4 + 4 · 0.1 = 4.4#. The y step also counts: #4 · (−0.1) = −0.4#, giving 4.0. Rule: add one correction per input.">4.4</button></div></div>
  <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>15 &nbsp;<m>z = x^2 + xy</m>, <m>x = t^2</m>, <m>y = 2t</m>. Find <m>z′</m> at <m>t = 1</m>.</h4>
@@ -753,7 +763,7 @@
    <button data-w="Only the radius road: #\frac{2}{3}π · 3 · 4 = 8π#. The height shrinks too: #\frac{1}{3}π · 9 · (−2) = −6π#. Total #2π#. Rule: every changing input gets a road.">8π</button>
    <button data-w="Added a shrinking road as growth: #8π + 6π = 14π#. Since #h′ = −2#, that road is #3π · (−2) = −6π#. Rule: keep the sign of the rate.">14π</button>
    <button data-r="#V_r = \frac{2}{3}π r h = 8π#, #V_h = \frac{1}{3}π r^2 = 3π#: #8π · 1 + 3π · (−2) = 2π#.">2π</button></div></div>
- <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>17 &nbsp;Slope of <m>f = xy</m> at <m>(2, 3)</m> toward <m>(4, 3)</m> (the direction vector).</h4>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>17 &nbsp;Slope of <m>f = xy</m> at <m>(2, 3)</m> in the direction of the vector <m>v = (4, 3)</m>.</h4>
   <div class="part"><button class="reveal" data-a="#∇f = (3, 2)#. #u = (0.8, 0.6)#. #D_u f = 2.4 + 1.2 = 3.6#.">Show solution</button></div></div>
  <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>18 &nbsp;Temperature <m>T = 30 − x^2 − 2y^2</m>. A bug at <m>(2, 1)</m> wants to cool fastest. Which way?</h4>
   <div class="mc">
@@ -783,14 +793,14 @@
   <div class="mc">
    <button data-w="That is the uphill unit arrow: #6(0.6) − 8(−0.8) = 10#, not 0. A level walk is at a right angle. Rule: ∇f · u = 0.">(0.6, −0.8)</button>
    <button data-r="#6(0.8) − 8(0.6) = 4.8 − 4.8 = 0#, length 1, and both parts are positive.">(0.8, 0.6)</button>
-   <button data-w="Parts not swapped: #6(0.6) − 8(0.8) = −2.8#, not 0. Swap them and fix a sign: #(0.8, 0.6)#. Rule: a level walk has ∇f · u = 0.">(0.6, 0.8)</button></div></div>
+   <button data-w="Parts not swapped: #6(0.6) − 8(0.8) = −2.8#, not 0. Swap the two parts: #(0.8, 0.6)#. Rule: a level walk has ∇f · u = 0.">(0.6, 0.8)</button></div></div>
  <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>23 &nbsp;<m>u = F(x − 3t)</m> is a travelling wave. Show <m>u_t = −3u_x</m>.</h4>
   <div class="part"><button class="reveal" data-a="Put #s = x − 3t#. Roads: #u_t = F′(s) · (−3)# and #u_x = F′(s) · 1#. So #u_t = −3u_x#.">Show solution</button></div></div>
  <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>24 &nbsp;An open box (no lid) holds 32 cm³. Which base and height use the least card?</h4>
   <div class="part"><button class="reveal" data-a="Base #x × y#, height #\frac{32}{xy}#. Card #A = xy + \frac{64}{x} + \frac{64}{y}#. #A_x = y − \frac{64}{x^2} = 0#, #A_y = x − \frac{64}{y^2} = 0#: #x = y = 4#, height 2. #D = 2 · 2 − 1 = 3 > 0#: minimum, 48 cm².">Show solution</button></div></div>
  <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>25 &nbsp;Largest value of <m>f = xy</m> on <m>x^2 + y^2 = 8</m>?</h4>
   <div class="mc">
-   <button data-w="Put all on one side, #x = \sqrt{8}#, #y = 0#: then #xy = 0#. Try #(2, 2)#: #4 + 4 = 8# and #xy = 4#. Rule: solve ∇f = λ∇g, then compare.">0</button>
+   <button data-w="Put everything into #x#: #x = \sqrt{8}#, #y = 0#, so #xy = 0#. Try #(2, 2)#: #4 + 4 = 8# and #xy = 4#. Rule: solve ∇f = λ∇g, then compare.">0</button>
    <button data-r="#(y, x) = λ(2x, 2y)# gives #x^2 = y^2 = 4#. The largest #xy# is at #(2, 2)# or #(−2, −2)#: 4.">4</button>
    <button data-w="Took #x = y = \sqrt{8}#: that gives #xy = 8#, but then #x^2 + y^2 = 16#, off the circle. With #x^2 = y^2 = 4# we get 4. Rule: the point must obey g = c.">8</button></div></div>
  <div class="cm clear">

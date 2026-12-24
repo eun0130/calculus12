@@ -1,0 +1,1071 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Chapter 10: Multiple integrals</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=STIX+Two+Text:ital,wght@0,500;1,500&family=Bangers&display=swap">
+<link rel="stylesheet" href="book.css">
+</head>
+<body>
+<div id="book">
+
+<!-- 1 cover -->
+<section class="pg" data-t="Cover">
+ <div class="cm cover">
+  <span class="six">10</span>
+  <span class="ep">CHAPTER 10</span>
+  <h1>Multiple<br>integrals</h1>
+  <p style="color:#1d2433;font-weight:700">Volumes, slices, circles and blocks</p>
+  <svg class="fig" viewBox="0 0 360 200" id="coverArt"></svg>
+ </div>
+ <div class="quote">Rain falls harder on one side of a field than on the other. How much water landed on the whole field?<small>You will answer this on page 31.</small></div>
+ <div class="cast">
+  <div><svg viewBox="0 0 80 80" data-who="j" data-mood="happy"></svg><span><b>Jun</b><br>First-year student to be. Can add up one strip. Not two.</span></div>
+  <div><svg viewBox="0 0 80 80" data-who="d" data-mood="proud"></svg><span><b>Professor Delta</b><br>A cat shaped like Δ. Loves cutting things into slices.</span></div>
+ </div>
+ <div class="mapc">
+  <div><b>01</b>Double integrals<em style="margin-left:auto;color:var(--dim);font-style:normal">p. 3</em></div>
+  <div><b>02</b>Swapping the order<em style="margin-left:auto;color:var(--dim);font-style:normal">p. 11</em></div>
+  <div><b>03</b>Polar coordinates<em style="margin-left:auto;color:var(--dim);font-style:normal">p. 17</em></div>
+  <div><b>04</b>Triple integrals<em style="margin-left:auto;color:var(--dim);font-style:normal">p. 24</em></div>
+  <div><b style="color:var(--coral)">✦</b>Explore: rain and balance<em style="margin-left:auto;color:var(--dim);font-style:normal">p. 31</em></div>
+  <div><b style="color:var(--blue)">⚙</b>Tech tool: blocks and slices<em style="margin-left:auto;color:var(--dim);font-style:normal">p. 32</em></div>
+  <div><b style="color:var(--violet)">✔</b>Review and boss battle<em style="margin-left:auto;color:var(--dim);font-style:normal">p. 33</em></div>
+ </div>
+ <div class="hint">Swipe left or tap Next to turn the page →</div>
+</section>
+
+<!-- 2 get ready -->
+<section class="pg" data-t="Get ready">
+ <div class="cm">
+  <span class="nar">Monday morning</span>
+  <div class="say j" data-mood="confused"><div>Two integral signs side by side: <m>∫∫</m>. Did someone press the key twice?</div></div>
+  <div class="say d" data-mood="happy"><div>No. It means: add up in two directions. First, eight warm-ups. Tap to check.</div></div>
+ </div>
+ <div class="ready"><div class="from">Calculus 12, week 10 · <a href="../lesson.html#d46">Antiderivatives</a></div>
+  <h4>1 &nbsp;Find <m>∫_0^3 2x dx</m>.</h4>
+  <div class="part"><button class="reveal" data-a="#x^2# from 0 to 3 is #9 − 0 = 9#.">Show answer</button></div></div>
+ <div class="ready"><div class="from">Calculus 12, week 10 · <a href="../lesson.html#d49">Fundamental theorem</a></div>
+  <h4>2 &nbsp;Find <m>∫_1^2 3x^2 dx</m>.</h4>
+  <div class="part"><button class="reveal" data-a="#x^3# from 1 to 2 is #8 − 1 = 7#: top minus bottom.">Show answer</button></div></div>
+ <div class="ready"><div class="from">Calculus 12, week 11 · <a href="../lesson.html#d51">Substitution</a></div>
+  <h4>3 &nbsp;Find <m>∫_0^1 2x e^{x^2} dx</m>.</h4>
+  <div class="part"><button class="reveal" data-a="With #u = x^2#: #e^u# from 0 to 1 is #e − 1#.">Show answer</button></div></div>
+ <div class="ready"><div class="from">Calculus 12, week 12 · <a href="../lesson.html#d56">Area</a></div>
+  <h4>4 &nbsp;Area between <m>y = x</m> and <m>y = x^2</m> from 0 to 1?</h4>
+  <div class="part"><button class="reveal" data-a="#∫_0^1 (x − x^2) dx = \frac{1}{2} − \frac{1}{3} = \frac{1}{6}#: top minus bottom.">Show answer</button></div></div>
+ <div class="ready"><div class="from">Calculus 12, week 3 · <a href="../lesson.html#d11">Unit circle</a></div>
+  <h4>5 &nbsp;What are <m>cos \frac{π}{3}</m> and <m>sin \frac{π}{3}</m>?</h4>
+  <div class="part"><button class="reveal" data-a="#\frac{1}{2}# and #\frac{\sqrt{3}}{2}#. (#\frac{π}{3}# is 60°.)">Show answer</button></div></div>
+ <div class="ready"><div class="from">Calculus 12, week 12 · <a href="../lesson.html#d57">Volumes of solids</a></div>
+  <h4>6 &nbsp;A solid has slice area <m>A(x) = x^2</m> for <m>0 <= x <= 3</m>. Its volume?</h4>
+  <div class="part"><button class="reveal" data-a="#∫_0^3 x^2 dx = 9#. Add the slices.">Show answer</button></div></div>
+ <div class="ready"><div class="from">University week 9 · <a href="../lesson.html#u42">Partial derivatives</a></div>
+  <h4>7 &nbsp;<m>f = x^2 y</m>. In <m>\frac{∂f}{∂x}</m>, which letter stands still?</h4>
+  <div class="part"><button class="reveal" data-a="#y# stands still, like a number: #\frac{∂f}{∂x} = 2xy#. Today we use the same trick for integrals.">Show answer</button></div></div>
+ <div class="ready"><div class="from">Calculus 12, week 10 · <a href="../lesson.html#d47">Riemann sums</a></div>
+  <h4>8 &nbsp;What does a Riemann sum add?</h4>
+  <div class="part"><button class="reveal" data-a="Thin rectangles: height times a small width. The integral is the limit as the width shrinks.">Show answer</button></div></div>
+ <div class="cm"><div class="say d" data-mood="point"><div>All good? Want a review first? Flip back to <a href="w12.html">Calculus 12, chapter 12</a> (area and volume) or <a href="u9.html">University chapter 9</a> (two variables).</div></div></div>
+</section>
+
+<!-- 3 ep1 -->
+<section class="pg" data-t="01 Double integrals" data-day="u46" data-ep="1">
+ <div class="strip"><div class="n">01</div><div><small>Episode 1 <span class="stars" data-ep="1"></span></small><h1>Double integrals</h1></div></div>
+ <a class="les" href="../lesson.html#u46"><b>Lesson</b>Day 46: practise with steps, drills and a test ›</a>
+ <div class="goal"><b>Learning<br>goal</b><div>Read a double integral as a volume, and work it out one letter at a time.</div></div>
+ <p class="lead">In Calculus 12 you added thin strips to get an <b>area</b>. Now the height depends on two numbers. Adding gives a <b>volume</b>. It is used for rain on a field, the weight of a plate, and average temperature.</p>
+ <div class="cm">
+  <span class="nar">The bakery, 7 a.m.</span>
+  <div class="say j" data-mood="happy"><div>This cake has a flat floor, but the icing top is wavy. How much cake is there?</div></div>
+  <div class="say d" data-mood="point"><div>Cut it like a loaf of bread. Each slice has an <b>area</b>. Add the slices.</div></div>
+  <div class="say j big" data-mood="wow"><div><span class="sfx s">Chop!</span> So it is an integral of an integral?</div></div>
+ </div>
+ <div class="think">
+  <div class="tag">Think first</div>
+  <svg class="fig" viewBox="0 0 360 170" id="think1"></svg>
+  <div class="q"><b>1</b><div>A box cake has height 3 over a 2 by 4 floor. Volume? <button class="reveal" data-a="#3 · 2 · 4 = 24#: each of the 8 floor squares holds 3 cubes.">Answer</button></div></div>
+  <div class="q"><b>2</b><div>Cut it into slices 1 unit thick, along the side of length 2. What is one slice’s volume? <button class="reveal" data-a="Slice face area #3 · 4 = 12#, thickness 1, so 12. Two slices give 24.">Answer</button></div></div>
+ </div>
+</section>
+
+<!-- 4 definition -->
+<section class="pg" data-t="01 The definition" data-ep="1">
+ <h2 class="sec">Chop the floor into tiles</h2>
+ <p style="font-size:15px">Start with a flat floor region <m>R</m> and a height <m>f(x, y)</m> above each point. The top, <m>z = f(x, y)</m>, is a <b>surface</b> (a curved roof).</p>
+ <svg class="fig" viewBox="0 0 360 210" id="blocks"></svg>
+ <div class="cap">Cut the floor into small tiles of area ΔA. Put a column on each tile, height <m>f</m> at one point of the tile. Add the columns.</div>
+ <div class="box"><h4>Definition: double integral</h4><div>
+  Cut <m>R</m> into small rectangles of area <m>ΔA</m>, pick a point in each, and add <m>f · ΔA</m>. The limit, as all tiles shrink, is
+  <span class="m eq">∬_R f dA</span>
+  <span style="font-size:14px;color:var(--dim)"><m>∬</m> = “add over a floor”. <m>dA</m> = “a tiny piece of area”. For continuous <m>f</m> on a closed region with a smooth enough edge (in pieces), the limit exists.</span>
+ </div></div>
+ <div class="side"><b>Volume</b><span>If <m>f >= 0</m>, <m>∬_R f dA</m> is the volume under the surface and over <m>R</m>. Where <m>f</m> is negative, that volume counts as negative.</span></div>
+ <div class="see"><b>See</b><div style="font-size:14.5px">Height <m>f = x + 2y</m> over <m>0 <= x <= 2</m>, <m>0 <= y <= 1</m>, with just two tiles, each 1 by 1. Middle points <m>(0.5, 0.5)</m> and <m>(1.5, 0.5)</m>:
+  <span class="m eq">1.5 · 1 + 2.5 · 1 = 4</span>
+  More tiles give a finer answer. Here the height is flat (a tilted plane), so middle points are already exact.</div></div>
+</section>
+
+<!-- 5 why slicing -->
+<section class="pg" data-t="01 Why slicing works" data-ep="1">
+ <h2 class="sec">Why one letter at a time works</h2>
+ <p style="font-size:15px">Adding tiny columns one by one is hard. So add them in order: first all columns in one row, then add the rows.</p>
+ <svg class="fig" viewBox="0 0 360 200" id="slice"></svg>
+ <div class="cap">The slice at a fixed <m>x</m> of the roof <m>x + 2y</m>. It is a flat shape, and its area is an ordinary integral.</div>
+ <div class="proof"><h4>Why (the idea)</h4>
+  <ol>
+   <li>Hold <m>x</m> still. Cut the solid there. The cut face has area <m>A(x) = ∫_c^d f(x, y) dy</m>.</li>
+   <li>A thin slab next to the cut, of thickness <m>Δx</m>, has volume about <m>A(x) Δx</m>.</li>
+   <li>Add the slabs and let <m>Δx → 0</m>. You get <m>∫_a^b A(x) dx</m>.</li>
+  </ol>
+ </div>
+ <div class="thm"><h4>Theorem (Fubini), rectangle floor</h4><div>
+  If <m>f</m> is continuous on <m>a <= x <= b</m>, <m>c <= y <= d</m>, then
+  <span class="m eq">∬_R f dA = ∫_a^b ∫_c^d f dy dx</span>
+  <span style="font-size:14px;color:var(--dim)">The right side is an <b>iterated</b> integral (“done again and again”). Work the <b>inside</b> first. The other order, <m>dx dy</m>, gives the same number.</span>
+ </div></div>
+ <div class="see"><b>See</b><div style="font-size:14.5px">Numbers: <m>x + 2y</m> on the same floor. At <m>x = 1</m>: <m>A(1) = ∫_0^1 (1 + 2y) dy = 2</m>. In general <m>A(x) = x + 1</m>, and <m>∫_0^2 (x + 1) dx = 4</m>. The same 4 as the two tiles.</div></div>
+ <div class="side tip"><b>Hold still</b><span>In a <m>dy</m> integral, treat <m>x</m> as a plain number, just as you did for a partial derivative.</span></div>
+</section>
+
+<!-- 6 examples 1-4 -->
+<section class="pg" data-t="01 Examples 1–4" data-ep="1">
+ <div class="ex"><h4><span>Example 1</span>Find <m>∫_0^1 ∫_0^2 6xy dy dx</m> <em class="on">on-ramp</em></h4><div class="sol">
+  <b>Solution</b>Inside first. Only <m>y</m> moves, so <m>6x</m> waits outside:
+  <div class="al"><span><m>∫_0^2 6xy dy</m></span><span><m>= 6x · \frac{2^2}{2} = 12x</m></span></div>
+  <span class="why">12x is the area of the slice at x.</span>
+  <div class="al"><span><m>∫_0^1 12x dx</m></span><span><m>= 6</m></span></div>
+  <span class="why">Now add the slices over x.</span>
+  <div class="ans"><m>6</m></div></div></div>
+ <div class="ex"><h4><span>Example 2</span>Find <m>∫_0^2 ∫_0^1 (x + 2y) dy dx</m> <em class="on">on-ramp</em></h4><div class="sol">
+  <b>Solution</b>Inside, with <m>x</m> held still:
+  <div class="al"><span><m>∫_0^1 (x + 2y) dy</m></span><span><m>= x · 1 + 1^2 = x + 1</m></span></div>
+  <span class="why">A term without y is just multiplied by the length of the y range.</span>
+  <div class="al"><span><m>∫_0^2 (x + 1) dx</m></span><span><m>= 2 + 2 = 4</m></span></div>
+  <span class="why">Sense check: average height is 2, floor area is 2, and 2 · 2 = 4.</span>
+  <div class="ans"><m>4</m></div></div></div>
+ <div class="ex"><h4><span>Example 3</span>Find <m>∫_0^3 ∫_0^2 (x^2 + y) dy dx</m> <em>standard</em></h4><div class="sol">
+  <b>Solution</b><div class="al"><span>inner:</span><span><m>x^2 · 2 + \frac{2^2}{2} = 2x^2 + 2</m></span><span>outer:</span><span><m>∫_0^3 (2x^2 + 2) dx = 18 + 6</m></span></div>
+  <span class="why">18 is 2 · 27 ÷ 3, and 6 is 2 · 3.</span>
+  <div class="ans"><m>24</m></div></div></div>
+ <div class="ex"><h4><span>Example 4</span>A product splits: <m>∫_0^1 ∫_0^{ln 2} x e^y dy dx</m> <em>shortcut</em></h4><div class="sol">
+  <b>Solution</b>The floor is a rectangle and <m>f = g(x) · h(y)</m>, so
+  <span class="m eq">∫_0^1 x dx · ∫_0^{ln 2} e^y dy</span>
+  <span class="why">Inside, x is a constant, so it comes out. What is left is one number, which comes out too.</span>
+  <div class="al"><span></span><span><m>= \frac{1}{2} · (e^{ln 2} − e^0) = \frac{1}{2} · 1</m></span></div>
+  <div class="ans"><m>\frac{1}{2}</m></div></div></div>
+ <div class="side"><b>Careful</b><span>Splitting needs both: a <b>rectangle</b> floor and a <b>product</b>. It is not allowed for <m>x + y</m>.</span></div>
+</section>
+
+<!-- 7 slanted floors -->
+<section class="pg" data-t="01 Slanted floors and tools" data-ep="1">
+ <h2 class="sec">Floors with slanted or curved edges</h2>
+ <p style="font-size:15px">Draw the floor first. An upright strip at <m>x</m> starts at the bottom edge and stops at the top edge. Those two are the <b>inner limits</b>.</p>
+ <svg class="fig" viewBox="0 0 360 190" id="floors"></svg>
+ <div class="cap">Left: below <m>y = x</m>, strip from 0 to <m>x</m>. Right: between <m>y = x^2</m> and <m>y = 2x</m>.</div>
+ <div class="box"><h4>Upright strips (Type I region)</h4><div>
+  Region: <m>a <= x <= b</m>, <m>g_1(x) <= y <= g_2(x)</m>.
+  <span class="m eq">∬_R f dA = ∫_a^b ∫_{g_1(x)}^{g_2(x)} f dy dx</span>
+  <span style="font-size:14px;color:var(--dim)">The <b>outer</b> limits are always plain numbers. Only inner limits may hold <m>x</m>.</span>
+ </div></div>
+ <div class="box"><h4>Four tools</h4><div style="font-size:14.5px">
+  <table class="tbl"><tr><th>tool</th><th>rule</th></tr>
+  <tr><td>linear</td><td><m>∬ (af + bg) = a ∬ f + b ∬ g</m></td></tr>
+  <tr><td>area</td><td><m>∬_R 1 dA = \t{area of } R</m></td></tr>
+  <tr><td>average</td><td><m>\frac{1}{\t{area}} ∬_R f dA</m></td></tr>
+  <tr><td>symmetry</td><td><m>f</m> odd in <m>x</m>, mirrored <m>R</m>: 0</td></tr></table>
+ </div></div>
+ <svg class="fig" viewBox="0 0 360 140" id="odd"></svg>
+ <div class="cap">Symmetry: for <m>f = x</m> on a floor mirrored in the y-axis, each plus column has a matching minus column.</div>
+ <div class="side"><b>Why area</b><span>With height 1, the volume is floor area × 1. <b>Odd</b> in <m>x</m> means <m>f(−x, y) = −f(x, y)</m>.</span></div>
+</section>
+
+<!-- 8 examples 5-8 -->
+<section class="pg" data-t="01 Examples 5–8" data-ep="1">
+ <div class="ex"><h4><span>Example 5</span>Find <m>∫_0^2 ∫_0^x 2y dy dx</m> <em>standard</em></h4><div class="sol">
+  <b>Solution</b><div class="al"><span>inner:</span><span><m>∫_0^x 2y dy = x^2</m></span></div>
+  <span class="why">The top limit is x, so x goes where y was.</span>
+  <div class="al"><span>outer:</span><span><m>∫_0^2 x^2 dx = \frac{8}{3}</m></span></div>
+  <div class="ans"><m>\frac{8}{3}</m></div></div></div>
+ <div class="ex"><h4><span>Example 6</span><m>∬_R x dA</m>, <m>R</m> between <m>y = x^2</m> and <m>y = 2x</m> <em class="tr">two curves</em></h4><div class="sol">
+  <b>Solution</b>Meet: <m>x^2 = 2x</m> gives <m>x = 0, 2</m>. At <m>x = 1</m> the line (2) is above the curve (1).
+  <div class="al"><span></span><span><m>∫_0^2 ∫^{2x}_{x^2} x dy dx</m></span><span></span><span><m>= ∫_0^2 x(2x − x^2) dx</m></span><span></span><span><m>= \frac{16}{3} − 4 = \frac{4}{3}</m></span></div>
+  <span class="why">Strip length is top minus bottom; x waits in front.</span>
+  <div class="ans"><m>\frac{4}{3}</m></div></div></div>
+ <div class="ex"><h4><span>Example 7</span>Average of <m>f = xy</m> on <m>0 <= x <= 2</m>, <m>0 <= y <= 4</m> <em>average</em></h4><div class="sol">
+  <b>Solution</b><div class="al"><span><m>∬ f</m></span><span><m>= ∫_0^2 x dx · ∫_0^4 y dy = 2 · 8 = 16</m></span><span>area:</span><span><m>2 · 4 = 8</m></span></div>
+  <span class="why">Average = integral ÷ area: the flat roof height that holds the same volume.</span>
+  <div class="ans"><m>\frac{16}{8} = 2</m></div></div></div>
+ <div class="ex"><h4><span>Example 8</span><m>∬ (y + 5) dA</m> on <m>[0, 1] × [−2, 2]</m> <em>symmetry</em></h4><div class="sol">
+  <b>Solution</b>The floor mirrors top and bottom, and the term <m>y</m> changes sign from bottom to top, so it gives 0. The 5 part: <m>5 · \t{area} = 5 · 4</m>.
+  <span class="why">Symmetry works one term at a time. Only the odd term dies.</span>
+  <div class="ans"><m>20</m></div></div></div>
+</section>
+
+<!-- 9 practice 1 -->
+<section class="pg" data-t="01 Practice" data-ep="1">
+ <div class="prob"><div class="goalmini">You can work rectangle floors.</div>
+  <h4>Problem 1 &nbsp;Warm up <span class="stars" data-ep="1"></span></h4>
+  <div class="parts">
+   <div class="part">(1) <m>∫_0^2 ∫_0^3 4 dy dx</m> <button class="reveal" data-a="Inner #4 · 3 = 12#, outer #12 · 2 = 24#.">Answer</button></div>
+   <div class="part">(2) <m>∫_0^1 ∫_0^2 (x + y) dy dx</m> <button class="reveal" data-a="Inner #2x + 2#, outer #1 + 2 = 3#.">Answer</button></div>
+   <div class="part">(3) <m>∫_0^2 ∫_1^3 xy dy dx</m> <button class="reveal" data-a="Inner #x · \frac{9 − 1}{2} = 4x#, outer #8#. The bottom limit 1 counts.">Answer</button></div>
+   <div class="part">(4) <m>∫_0^2 ∫_0^3 2x dy dx</m> <button class="reveal" data-a="Inner #6x#, outer #3x^2# at 2 is #12#.">Answer</button></div>
+   <div class="part">(5) The inner part only: <m>∫_0^2 3x y^2 dy</m> <button class="reveal" data-a="#3x · \frac{2^3}{3} = 8x#. #x# stands still.">Answer</button></div>
+  </div>
+ </div>
+ <div class="prob"><div class="goalmini">You can set limits on slanted floors.</div>
+  <h4>Problem 2 &nbsp;Step it up</h4>
+  <div class="parts">
+   <div class="part">(1) <m>∫_0^3 ∫_0^x 1 dy dx</m>. What shape is the floor? <button class="reveal" data-a="A triangle: #∫_0^3 x dx = \frac{9}{2}#, which is #3 · 3 ÷ 2#.">Answer</button></div>
+   <div class="part">(2) <m>∫_0^2 ∫_0^x 6x dy dx</m> <button class="reveal" data-a="Inner #6x · x = 6x^2#, outer #2x^3# at 2 is #16#.">Answer</button></div>
+   <div class="part">(3) <m>∫_0^1 ∫_0^{2x} y dy dx</m> <button class="reveal" data-a="Inner #\frac{(2x)^2}{2} = 2x^2#, outer #\frac{2}{3}#.">Answer</button></div>
+   <div class="part">(4) Area between <m>y = x^2</m> and <m>y = x</m> as a double integral. <button class="reveal" data-a="#∫_0^1 ∫^x_{x^2} 1 dy dx = \frac{1}{2} − \frac{1}{3} = \frac{1}{6}#.">Answer</button></div>
+   <div class="part">(5) Volume under <m>z = 4 − x − y</m> over <m>[0, 1] × [0, 2]</m>. <button class="reveal" data-a="#∬ 4 = 8#, #∬ x = 1#, #∬ y = 2#, so #8 − 1 − 2 = 5#.">Answer</button></div>
+  </div>
+ </div>
+ <div class="cm"><div class="say d" data-mood="proud"><div>Ten done? Next: a team-up, a classic mistake, and a puzzle.</div></div></div>
+</section>
+
+<!-- 10 together, mistake, further -->
+<section class="pg" data-t="01 Together and mistakes" data-ep="1">
+ <div class="together">
+  <div class="tag">Together</div>
+  <p>Find <m>∫_0^3 ∫_0^x 2y dy dx</m>. Tap a tile, then a box.</p>
+  <p style="margin-top:8px"><b>1</b> Antiderivative in <m>y</m> of <m>2y</m>: <span class="blank" data-k="y²"></span></p>
+  <p><b>2</b> Put in the limits 0 and <m>x</m>: <span class="blank" data-k="x²"></span></p>
+  <p><b>3</b> Antiderivative in <m>x</m>: <span class="blank" data-k="x³/3"></span></p>
+  <p><b>4</b> Put in 0 and 3: <span class="blank" data-k="9"></span></p>
+  <div class="picks"><button>x²</button><button>x³/3</button><button>2x</button><button>9</button><button>y²</button><button>27</button></div>
+  <p class="done">The slice area is x², and the slices add to 9.</p>
+ </div>
+ <div class="cm">
+  <span class="nar">Jun’s homework</span>
+  <div class="say j" data-mood="happy"><div><m>∫_0^1 x dy = \frac{x^2}{2}</m>. Integral of <m>x</m>, easy!</div></div>
+  <div class="say d shout" data-mood="sad"><div><span class="sfx">Beep!</span> The letter says <m>dy</m>. Only <m>y</m> moves.</div></div>
+ </div>
+ <div class="warn"><h4>Common mistake: integrating the wrong letter</h4>
+  <p class="no"><m>∫_0^1 x dy = \frac{x^2}{2}</m></p>
+  <p class="yes"><m>∫_0^1 x dy = x · 1 = x</m></p>
+  <p style="font-size:14.5px">Try <m>x = 3</m>: <m>∫_0^1 3 dy = 3</m>, but <m>\frac{9}{2} = 4.5</m>. <b>Rule:</b> the letter after <m>d</m> is the one that moves.</p>
+ </div>
+ <div class="further"><div class="tag">Think further</div>
+  <p>For which <m>k > 0</m> is <m>∫_0^k ∫_0^k (x + y) dy dx = 27</m>?</p>
+  <div class="part"><button class="reveal" data-a="The #x# part: #k · \frac{k^2}{2}#. The #y# part is the same. Total #k^3 = 27#, so #k = 3#.">Show idea</button></div>
+ </div>
+</section>
+
+<!-- 11 ep2 -->
+<section class="pg" data-t="02 Swapping the order" data-day="u47" data-ep="2">
+ <div class="strip"><div class="n">02</div><div><small>Episode 2 <span class="stars" data-ep="2"></span></small><h1>Swapping the order</h1></div></div>
+ <a class="les" href="../lesson.html#u47"><b>Lesson</b>Day 47: redraw, then swap ›</a>
+ <div class="goal"><b>Learning<br>goal</b><div>Rewrite an integral in the other order, and use this to finish a “stuck” integral.</div></div>
+ <p class="lead">You may cut the floor into upright strips or flat strips. One way can be easy while the other is stuck. In probability and physics, you pick the handier one.</p>
+ <div class="cm">
+  <span class="nar">Mowing the triangle lawn</span>
+  <svg class="fig" viewBox="0 0 360 160" id="mower"></svg>
+  <div class="say j" data-mood="confused"><div>I mowed it up and down. Dad mows side to side. Did he cut a different lawn?</div></div>
+  <div class="say d" data-mood="laugh"><div>Same lawn, different strips. <span class="sfx s">Vroom!</span> But each strip’s ends change.</div></div>
+ </div>
+ <div class="think">
+  <div class="tag">Think first</div>
+  <div class="q"><b>1</b><div>A table has rows 1, 2 and 3, 4. Add by rows, then by columns. <button class="reveal" data-a="Rows: #3 + 7 = 10#. Columns: #4 + 6 = 10#. Same pieces, same total.">Answer</button></div></div>
+  <div class="q"><b>2</b><div>In the lawn below <m>y = x</m>, up to <m>x = 2</m>: at height <m>y = 1</m>, where does a flat strip start and stop? <button class="reveal" data-a="It starts on the line, #x = 1#, and stops at #x = 2#.">Answer</button></div></div>
+ </div>
+</section>
+
+<!-- 12 rule and why -->
+<section class="pg" data-t="02 The rule and why" data-ep="2">
+ <div class="thm"><h4>Theorem (Fubini), any order</h4><div>
+  If <m>f</m> is continuous on a closed, bounded region <m>R</m>, then both iterated integrals exist and both equal <m>∬_R f dA</m>:
+  <span class="m eq">∫_a^b ∫_{g_1(x)}^{g_2(x)} f dy dx</span><span class="m eq">= ∫_c^d ∫_{h_1(y)}^{h_2(y)} f dx dy</span>
+  <span style="font-size:14px;color:var(--dim)">(<b>Bounded</b> = fits inside a big circle. <b>Closed</b> = the edge belongs to the region.) Right side: flat strips (<b>Type II</b>), from <m>x = h_1(y)</m> to <m>x = h_2(y)</m>.</span>
+ </div></div>
+ <h2 class="sec">Why it is true</h2>
+ <svg class="fig" viewBox="0 0 360 120" id="table"></svg>
+ <p style="font-size:15px">Both orders add the <b>same</b> tiny pieces <m>f ΔA</m> over the same floor. One groups them by columns, one by rows. As the pieces shrink, both totals head to the same volume.</p>
+ <div class="board"><h4>Four moves</h4>
+  <small>① Read both pairs of limits as “≤” statements.</small><br>
+  <small>② Draw the region.</small><br>
+  <small>③ Draw a strip the other way.</small><br>
+  <small>④ Its two ends are the new inner limits. The new outer limits are the lowest and highest value of the outer letter.</small>
+ </div>
+ <svg class="fig" viewBox="0 0 360 180" id="swap"></svg>
+ <div class="cap">The same triangle: an upright strip from <m>y = x</m> to 2, or a flat strip from 0 to <m>x = y</m>.</div>
+ <div class="side tip"><b>Warning</b><span>The conditions matter. For <m>\frac{x^2 − y^2}{(x^2 + y^2)^2}</m> on the unit square (it blows up at the corner), one order gives <m>\frac{π}{4}</m> and the other <m>−\frac{π}{4}</m>. Safe cases: <m>f</m> continuous on closed <m>R</m>, or <m>f >= 0</m>, or <m>∬ |f| dA</m> finite.</span></div>
+</section>
+
+<!-- 13 examples 9-11 -->
+<section class="pg" data-t="02 Examples 9–11" data-ep="2">
+ <div class="ex"><h4><span>Example 9</span>Rewrite <m>∫_0^2 ∫_x^2 f dy dx</m> with <m>dx</m> inside <em class="on">on-ramp</em></h4><div class="sol">
+  <b>Solution</b>Read: <m>0 <= x <= 2</m> and <m>x <= y <= 2</m>: the triangle above <m>y = x</m>. A flat strip at height <m>y</m> starts at <m>x = 0</m> and stops on the line <m>x = y</m>.
+  <span class="why">Heights run from 0 to 2. Check with f = 1: both orders give area 2.</span>
+  <div class="ans"><m>∫_0^2 ∫_0^y f dx dy</m></div></div></div>
+ <div class="ex"><h4><span>Example 10</span>Find <m>∫_0^1 ∫_y^1 e^{x^2} dx dy</m> <em class="tr">stuck!</em></h4><div class="sol">
+  <b>Solution</b><m>e^{x^2}</m> has no antiderivative made of ordinary functions. So the inner <m>dx</m> step cannot be done. Region: <m>0 <= y <= x <= 1</m>. Swap:
+  <div class="al"><span></span><span><m>∫_0^1 ∫_0^x e^{x^2} dy dx</m></span><span></span><span><m>= ∫_0^1 x e^{x^2} dx</m></span></div>
+  <span class="why">In dy the height <m>e^{x^2}</m> is constant, so it is multiplied by the strip length x.</span>
+  <div class="al"><span></span><span><m>u = x^2, du = 2x dx</m></span><span></span><span><m>= \frac{e^1 − e^0}{2}</m></span></div>
+  <span class="why">The new x is half of the inside rate 2x, so substitution works.</span>
+  <div class="ans"><m>\frac{e − 1}{2} ≈ 0.86</m></div></div></div>
+ <div class="ex"><h4><span>Example 11</span>Find <m>∫_0^4 ∫^2_{\sqrt{x}} \frac{1}{1 + y^3} dy dx</m> <em>standard</em></h4><div class="sol">
+  <b>Solution</b>Region: <m>\sqrt{x} <= y <= 2</m>. Flat strips need <m>x</m> alone: <m>y = \sqrt{x}</m> means <m>x = y^2</m>. So <m>0 <= x <= y^2</m>, <m>0 <= y <= 2</m>.
+  <div class="al"><span></span><span><m>∫_0^2 \frac{y^2}{1 + y^3} dy</m></span><span></span><span><m>= \frac{1}{3} ln (1 + y^3) \t{ from 0 to 2}</m></span></div>
+  <span class="why">The top y² is one third of the bottom’s rate 3y², so it gives a third of ln.</span>
+  <div class="ans"><m>\frac{ln 9}{3} ≈ 0.73</m></div></div></div>
+ <svg class="fig" viewBox="0 0 360 160" id="curved"></svg>
+ <div class="cap">Example 11: above <m>y = \sqrt{x}</m>, below <m>y = 2</m>. The flat strip runs from the y-axis to the curve.</div>
+</section>
+
+<!-- 14 split, examples 12-14 -->
+<section class="pg" data-t="02 Splitting a region" data-ep="2">
+ <h2 class="sec">When one strip is not enough</h2>
+ <p style="font-size:15px">If an end of the strip jumps from one edge to another, cut the region at that corner and write two integrals. Choose the order with fewer pieces.</p>
+ <svg class="fig" viewBox="0 0 360 190" id="parab"></svg>
+ <div class="ex"><h4><span>Example 12</span>Area between <m>x = y^2</m> and <m>y = x − 2</m> <em class="tr">choose well</em></h4><div class="sol">
+  <b>Solution</b>Meet: <m>y^2 = y + 2</m> gives <m>y = −1, 2</m>. A flat strip always runs from the parabola to the line.
+  <div class="al"><span></span><span><m>∫_{−1}^2 (y + 2 − y^2) dy</m></span><span></span><span><m>= \frac{10}{3} − (−\frac{7}{6}) = \frac{9}{2}</m></span></div>
+  <span class="why">Right end minus left end. Upright strips would need two integrals (the bottom edge changes at x = 1).</span>
+  <div class="ans"><m>\frac{9}{2}</m></div></div></div>
+ <div class="ex"><h4><span>Example 13</span>Join <m>∫_0^1 ∫_0^x f dy dx + ∫_1^2 ∫_0^{2−x} f dy dx</m> <em>reverse</em></h4><div class="sol">
+  <b>Solution</b>Draw both: a triangle with corners <m>(0, 0)</m>, <m>(2, 0)</m>, <m>(1, 1)</m>. A flat strip goes from <m>x = y</m> to <m>x = 2 − y</m>.
+  <span class="why">Two upright pieces become one flat piece.</span>
+  <div class="ans"><m>∫_0^1 ∫_y^{2−y} f dx dy</m></div></div></div>
+ <div class="ex"><h4><span>Example 14</span>Find <m>∫_0^1 ∫^1_{\sqrt{x}} sin (y^3) dy dx</m></h4><div class="sol">
+  <b>Solution</b>Swap: <m>0 <= x <= y^2</m>, <m>0 <= y <= 1</m>.
+  <div class="al"><span></span><span><m>∫_0^1 y^2 sin (y^3) dy = \frac{1 − cos 1}{3}</m></span></div>
+  <span class="why">u = y³, so y² dy = du ÷ 3. The antiderivative of sin is −cos.</span>
+  <div class="ans"><m>\frac{1 − cos 1}{3} ≈ 0.15</m></div></div></div>
+</section>
+
+<!-- 15 practice 2 -->
+<section class="pg" data-t="02 Practice" data-ep="2">
+ <div class="prob"><div class="goalmini">You can rewrite a region the other way.</div>
+  <h4>Problem 3 &nbsp;Swap the order <span class="stars" data-ep="2"></span></h4>
+  <div class="parts">
+   <div class="part">(1) <m>∫_0^3 ∫_0^x f dy dx</m> <button class="reveal" data-a="#∫_0^3 ∫_y^3 f dx dy#: strip from the line to #x = 3#.">Answer</button></div>
+   <div class="part">(2) <m>∫_0^2 ∫_{2y}^4 f dx dy</m> <button class="reveal" data-a="Region right of #x = 2y#: #∫_0^4 ∫_0^{x/2} f dy dx#.">Answer</button></div>
+   <div class="part">(3) <m>∫_0^4 ∫_0^{\sqrt{x}} f dy dx</m> <button class="reveal" data-a="#x = y^2# on the curve: #∫_0^2 ∫^4_{y^2} f dx dy#.">Answer</button></div>
+   <div class="part">(4) <m>∫_0^2 ∫_0^3 f dy dx</m> (a box) <button class="reveal" data-a="#∫_0^3 ∫_0^2 f dx dy#: each pair of limits stays with its letter.">Answer</button></div>
+   <div class="part">(5) <m>∫_0^1 ∫_x^1 3y dy dx</m>: swap, then find it. <button class="reveal" data-a="#∫_0^1 ∫_0^y 3y dx dy = ∫_0^1 3y^2 dy = 1#.">Answer</button></div>
+  </div>
+ </div>
+ <div class="prob"><div class="goalmini">You can rescue a stuck integral.</div>
+  <h4>Problem 4 &nbsp;Swap to solve</h4>
+  <div class="parts">
+   <div class="part">(1) <m>∫_0^2 ∫_y^2 e^{x^2} dx dy</m> <button class="reveal" data-a="#∫_0^2 x e^{x^2} dx = \frac{e^4 − 1}{2}#.">Answer</button></div>
+   <div class="part">(2) <m>∫_0^1 ∫_x^1 cos (y^2) dy dx</m> <button class="reveal" data-a="#∫_0^1 y cos (y^2) dy = \frac{sin 1}{2}#.">Answer</button></div>
+   <div class="part">(3) <m>∫_0^1 ∫_x^1 \frac{sin y}{y} dy dx</m> <button class="reveal" data-a="The strip length #y# cancels the #y# below: #∫_0^1 sin y dy = 1 − cos 1#.">Answer</button></div>
+   <div class="part">(4) <m>∫_0^2 ∫_x^2 2y dy dx</m> <button class="reveal" data-a="Inner #4 − x^2#, then #8 − \frac{8}{3} = \frac{16}{3}#.">Answer</button></div>
+   <div class="part">(5) Area between <m>x = y^2</m> and <m>x = 4</m>. <button class="reveal" data-a="#∫_{−2}^2 (4 − y^2) dy = \frac{32}{3}#. Both roots, #−2# and #2#.">Answer</button></div>
+  </div>
+ </div>
+</section>
+
+<!-- 16 mistake, together, further -->
+<section class="pg" data-t="02 Together and mistakes" data-ep="2">
+ <div class="cm">
+  <span class="nar">Jun is fast</span>
+  <div class="say j" data-mood="happy"><div><m>∫_0^2 ∫_x^2 = ∫_x^2 ∫_0^2</m>. Swapped in one second!</div></div>
+  <div class="say d big shout" data-mood="facepalm"><div><span class="sfx">Crash!</span> Now <m>x</m> is stuck outside. The answer would still contain <m>x</m>.</div></div>
+ </div>
+ <div class="warn"><h4>Common mistake: swapping only the symbols</h4>
+  <p class="no"><m>∫_x^2 ∫_0^2 f dx dy</m></p>
+  <p class="yes"><m>∫_0^2 ∫_0^y f dx dy</m></p>
+  <p style="font-size:14.5px">With <m>f = 1</m> the area is 2. The wrong one gives <m>2(2 − x)</m>, which is not a number. <b>Rule:</b> draw first; outer limits are numbers.</p>
+ </div>
+ <div class="together">
+  <div class="tag">Together</div>
+  <p>Swap <m>∫_0^1 ∫^1_{x^2} f dy dx</m>. Tap a tile, then a box.</p>
+  <p style="margin-top:8px"><b>1</b> The curve <m>y = x^2</m> solved for <m>x</m>: <m>x =</m> <span class="blank" data-k="√y"></span></p>
+  <p><b>2</b> A flat strip starts at <m>x =</m> <span class="blank" data-k="0"></span></p>
+  <p><b>3</b> It stops at <m>x =</m> <span class="blank" data-k="√y"></span></p>
+  <p><b>4</b> Heights run from 0 to <span class="blank" data-k="1"></span></p>
+  <div class="picks"><button>y²</button><button>0</button><button>√y</button><button>1</button><button>√y</button><button>x²</button></div>
+  <p class="done">So the integral is ∫ from 0 to 1, ∫ from 0 to √y, f dx dy.</p>
+ </div>
+ <div class="further"><div class="tag">Think further</div>
+  <p>For the region between <m>x = y^2</m> and <m>y = x − 2</m>, write the <m>dy dx</m> version.</p>
+  <div class="part"><button class="reveal" data-a="#∫_0^1 ∫_{−\sqrt{x}}^{\sqrt{x}} f dy dx + ∫_1^4 ∫_{x−2}^{\sqrt{x}} f dy dx#. The bottom edge changes at #x = 1#.">Show idea</button></div>
+ </div>
+</section>
+
+<!-- 17 ep3 -->
+<section class="pg" data-t="03 Polar coordinates" data-day="u48" data-ep="3">
+ <div class="strip"><div class="n">03</div><div><small>Episode 3 <span class="stars" data-ep="3"></span></small><h1>Polar coordinates</h1></div></div>
+ <a class="les" href="../lesson.html#u48"><b>Lesson</b>Day 48: circles become simple limits ›</a>
+ <div class="goal"><b>Learning<br>goal</b><div>Name points by distance and angle, and integrate over discs with <m>dA = r dr dθ</m>.</div></div>
+ <p class="lead">A disc is awkward with <m>x</m> and <m>y</m>: its edges are square roots. Antennas, pipes and the bell curve of statistics are all round, so we use round names.</p>
+ <div class="cm">
+  <span class="nar">Pizza night</span>
+  <svg class="fig" viewBox="0 0 360 170" id="pizza"></svg>
+  <div class="say j" data-mood="confused"><div>Cutting a round pizza into square pieces? The edges are a mess.</div></div>
+  <div class="say d" data-mood="point"><div>Cut it with <b>rays</b> from the middle and <b>rings</b> around it. Then every piece fits.</div></div>
+ </div>
+ <div class="think">
+  <div class="tag">Think first</div>
+  <div class="q"><b>1</b><div>A point is 2 units from the middle, straight up. What are its <m>x</m> and <m>y</m>? <button class="reveal" data-a="#(0, 2)#.">Answer</button></div></div>
+  <div class="q"><b>2</b><div>Two pizza crumbs cover the same angle, one near the middle, one near the edge. Which is bigger? <button class="reveal" data-a="The one near the edge: the same angle covers a longer arc far out.">Answer</button></div></div>
+ </div>
+</section>
+
+<!-- 18 polar coords -->
+<section class="pg" data-t="03 Distance and angle" data-ep="3">
+ <div class="box"><h4>Definition: polar coordinates</h4><div>
+  A point has <b>polar coordinates</b> <m>(r, θ)</m>: <m>r >= 0</m> is its distance from the origin, and <m>θ</m> is the angle from the positive x-axis, turning counterclockwise, in radians.
+  <span class="m eq">x = r cos θ, y = r sin θ, x^2 + y^2 = r^2</span>
+ </div></div>
+ <svg class="fig" viewBox="0 0 360 190" id="point"></svg>
+ <div class="cap">Drop a line to the x-axis: a right triangle with slant side <m>r</m>.</div>
+ <p style="font-size:15px"><b>Why:</b> in that triangle, cosine = base ÷ slant side and sine = height ÷ slant side, so base <m>= r cos θ</m>, height <m>= r sin θ</m>. Pythagoras gives <m>x^2 + y^2 = r^2</m>.</p>
+ <div class="side"><b>Radians</b><span>A full turn is <m>2π</m>, half a turn <m>π</m>, a quarter turn <m>\frac{π}{2}</m>.</span></div>
+ <div class="ex"><h4><span>Example 15</span>Write <m>(x, y) = (1, \sqrt{3})</m> in polar form <em class="on">on-ramp</em></h4><div class="sol">
+  <b>Solution</b><div class="al"><span><m>r</m></span><span><m>= \sqrt{1 + 3} = 2</m></span><span><m>cos θ</m></span><span><m>= \frac{1}{2}</m></span></div>
+  <span class="why">The point is in the first quarter (both numbers positive), so θ = π/3.</span>
+  <div class="ans"><m>r = 2, θ = \frac{π}{3}</m></div></div></div>
+ <div class="box"><h4>Common regions</h4><div>
+  <table class="tbl"><tr><th>region</th><th><m>r</m></th><th><m>θ</m></th></tr>
+  <tr><td>disc, radius <m>a</m></td><td>0 to <m>a</m></td><td>0 to <m>2π</m></td></tr>
+  <tr><td>upper half</td><td>0 to <m>a</m></td><td>0 to <m>π</m></td></tr>
+  <tr><td>first quarter</td><td>0 to <m>a</m></td><td>0 to <m>\frac{π}{2}</m></td></tr>
+  <tr><td>ring <m>a</m> to <m>b</m></td><td><m>a</m> to <m>b</m></td><td>0 to <m>2π</m></td></tr></table>
+ </div></div>
+</section>
+
+<!-- 19 why r -->
+<section class="pg" data-t="03 Why dA = r dr dθ" data-ep="3">
+ <div class="board"><h4>The area piece</h4>
+  <span class="m eq">dA = r dr dθ</span>
+  <small>The most forgotten <m>r</m> in all of calculus. Do not lose it.</small>
+ </div>
+ <svg class="fig" viewBox="0 0 360 200" id="cell"></svg>
+ <div class="cap">One cell between two rings and two rays. Its sides: <m>Δr</m> straight, and an arc of length <m>r Δθ</m>.</div>
+ <div class="proof"><h4>Why, exactly</h4>
+  <ol>
+   <li>A disc of radius <m>r</m> has area <m>πr^2</m>. A wedge of angle <m>Δθ</m> is the share <m>\frac{Δθ}{2π}</m> of it: <m>\frac{r^2}{2} Δθ</m>.</li>
+   <li>A cell between radii <m>r_1</m> and <m>r_2</m> is a big wedge minus a small wedge: <m>\frac{r_2^2 − r_1^2}{2} Δθ</m>.</li>
+   <li>That equals <m>\frac{r_1 + r_2}{2} (r_2 − r_1) Δθ = r Δr Δθ</m>, where <m>r</m> is the middle radius.</li>
+  </ol>
+ </div>
+ <div class="thm"><h4>Theorem: change to polar</h4><div>
+  Let <m>R</m> be <m>α <= θ <= β</m>, <m>h_1(θ) <= r <= h_2(θ)</m>, with <m>h_1 >= 0</m> and <m>β − α <= 2π</m>, and let <m>f</m> be continuous. Then
+  <span class="m eq">∬_R f dA</span><span class="m eq">= ∫_α^β ∫_{h_1}^{h_2} f(r cos θ, r sin θ) r dr dθ</span>
+ </div></div>
+ <div class="see"><b>See</b><div style="font-size:14.5px">Disc of radius 2: <m>∫_0^{2π} ∫_0^2 r dr dθ = 2π · 2 = 4π = π · 2^2</m>. Without the <m>r</m> you would get <m>4π</m> here by luck, but for radius 3 you get <m>6π</m>, not <m>9π</m>.</div></div>
+ <div class="side tip"><b>Deeper</b><span>For any change of variables, <m>dA</m> picks up the area stretch, the <b>Jacobian</b>: the size of the determinant (<a href="u8.html">chapter 8</a>, <a href="../lesson.html#u36">Day 36</a>) of the derivative matrix. Here <m>[cos θ, −r sin θ; sin θ, r cos θ]</m> gives <m>r cos^2 θ + r sin^2 θ = r</m>.</span></div>
+</section>
+
+<!-- 20 examples 16-18 -->
+<section class="pg" data-t="03 Examples 16–18" data-ep="3">
+ <div class="ex"><h4><span>Example 16</span><m>∬ (x^2 + y^2) dA</m>, disc of radius 2 <em class="on">on-ramp</em></h4><div class="sol">
+  <b>Solution</b><m>x^2 + y^2 = r^2</m>, and <m>dA</m> brings one more <m>r</m>:
+  <div class="al"><span></span><span><m>∫_0^{2π} ∫_0^2 r^3 dr dθ</m></span><span></span><span><m>= ∫_0^{2π} 4 dθ = 8π</m></span></div>
+  <span class="why">r⁴/4 at 2 is 4. It does not depend on θ.</span>
+  <div class="ans"><m>8π</m></div></div></div>
+ <div class="ex"><h4><span>Example 17</span>Area of the quarter ring <m>1 <= r <= 3</m>, <m>0 <= θ <= \frac{π}{2}</m> <em>standard</em></h4><div class="sol">
+  <b>Solution</b><div class="al"><span>inner:</span><span><m>∫_1^3 r dr = \frac{9 − 1}{2} = 4</m></span><span>outer:</span><span><m>4 · \frac{π}{2} = 2π</m></span></div>
+  <span class="why">Height 1 gives area. Top value minus bottom value.</span>
+  <div class="ans"><m>2π</m></div></div></div>
+ <div class="ex"><h4><span>Example 18</span>Volume under <m>z = 4 − x^2 − y^2</m> and above <m>z = 0</m></h4><div class="sol">
+  <svg class="fig" viewBox="0 0 360 150" id="dome"></svg>
+  <b>Solution</b>It meets the floor where <m>4 − r^2 = 0</m>, so <m>r <= 2</m>.
+  <div class="al"><span></span><span><m>∫_0^2 (4 − r^2) r dr = 8 − 4 = 4</m></span><span></span><span><m>4 · 2π = 8π</m></span></div>
+  <span class="why">Height times r: 4r − r³. Then a full turn.</span>
+  <div class="ans"><m>8π</m></div></div></div>
+ <div class="side"><b>When polar?</b><span>When the floor is a disc, ring or sector, or <m>f</m> only depends on <m>x^2 + y^2</m>.</span></div>
+</section>
+
+<!-- 21 shifted circles, gaussian -->
+<section class="pg" data-t="03 Shifted circles and the bell" data-ep="3">
+ <h2 class="sec">Circles that miss the middle</h2>
+ <svg class="fig" viewBox="0 0 360 160" id="shift"></svg>
+ <p style="font-size:15px"><m>r = 2 cos θ</m>: multiply by <m>r</m> to get <m>r^2 = 2r cos θ</m>, so <m>x^2 + y^2 = 2x</m>, that is <m>(x − 1)^2 + y^2 = 1</m>. It is drawn <b>once</b> for <m>−\frac{π}{2} <= θ <= \frac{π}{2}</m>. Also <m>r = 2 sin θ</m> is centred at <m>(0, 1)</m>, drawn once for <m>0 <= θ <= π</m>.</p>
+ <div class="ex"><h4><span>Example 19</span>Area inside <m>r = 2 cos θ</m> <em class="tr">trap</em></h4><div class="sol">
+  <b>Solution</b><div class="al"><span></span><span><m>∫_{−π/2}^{π/2} ∫_0^{2 cos θ} r dr dθ</m></span><span></span><span><m>= ∫_{−π/2}^{π/2} 2 cos^2 θ dθ = π</m></span></div>
+  <span class="why">2 cos² θ = 1 + cos 2θ. The 1 gives π, the cos 2θ part gives 0.</span>
+  <span class="why">A circle of radius 1 has area π. Correct! Using 0 to 2π would count it twice.</span>
+  <div class="ans"><m>π</m></div></div></div>
+ <h2 class="sec">The bell curve integral</h2>
+ <svg class="fig" viewBox="0 0 360 130" id="bell"></svg>
+ <div class="ex"><h4><span>Example 20</span>Find <m>I = ∫_{−∞}^{∞} e^{−x^2} dx</m> <em>famous</em></h4><div class="sol">
+  <b>Solution</b><m>e^{−x^2}</m> has no ordinary antiderivative. Trick: square it, with <m>y</m> in the second copy.
+  <div class="al"><span><m>I^2</m></span><span><m>= ∬ e^{−(x^2 + y^2)} dA \t{ (whole plane)}</m></span><span></span><span><m>= ∫_0^{2π} ∫_0^∞ e^{−r^2} r dr dθ</m></span><span></span><span><m>= 2π · \frac{1}{2} = π</m></span></div>
+  <span class="why">The factor r is half the rate of r², so u = r² solves it. (∞ means: let the radius grow without end.)</span>
+  <div class="ans"><m>I = \sqrt{π} ≈ 1.77</m></div></div></div>
+ <div class="ex"><h4><span>Example 21</span><m>∬ \frac{1}{1 + r^2} dA</m> over <m>r <= \sqrt{3}</m></h4><div class="sol">
+  <b>Solution</b><div class="al"><span></span><span><m>∫_0^{\sqrt{3}} \frac{r}{1 + r^2} dr = \frac{ln 4}{2}</m></span><span></span><span><m>× 2π = π ln 4</m></span></div>
+  <span class="why">Top r is half the bottom’s rate 2r, so we get half of ln.</span>
+  <div class="ans"><m>π ln 4</m></div></div></div>
+</section>
+
+<!-- 22 practice 3 -->
+<section class="pg" data-t="03 Practice" data-ep="3">
+ <div class="prob"><div class="goalmini">You can convert points and set limits.</div>
+  <h4>Problem 5 &nbsp;Round names <span class="stars" data-ep="3"></span></h4>
+  <div class="parts">
+   <div class="part">(1) <m>r = 4</m>, <m>θ = \frac{π}{6}</m>: find <m>(x, y)</m>. <button class="reveal" data-a="#(4 cos \frac{π}{6}, 4 sin \frac{π}{6}) = (2\sqrt{3}, 2)#.">Answer</button></div>
+   <div class="part">(2) <m>(3, 3)</m> in polar form. <button class="reveal" data-a="#r = \sqrt{18} = 3\sqrt{2}#, #θ = \frac{π}{4}#.">Answer</button></div>
+   <div class="part">(3) Area of the upper half disc of radius 3. <button class="reveal" data-a="#∫_0^π ∫_0^3 r dr dθ = \frac{9π}{2}#.">Answer</button></div>
+   <div class="part">(4) Area of the ring <m>1 <= r <= 2</m>. <button class="reveal" data-a="#\frac{4 − 1}{2} · 2π = 3π#.">Answer</button></div>
+   <div class="part">(5) <m>∬ \sqrt{x^2 + y^2} dA</m>, unit disc. <button class="reveal" data-a="Integrand #r#, then another #r#: #∫_0^1 r^2 dr = \frac{1}{3}#, times #2π# is #\frac{2π}{3}#.">Answer</button></div>
+  </div>
+ </div>
+ <div class="prob"><div class="goalmini">You can use curves and volumes.</div>
+  <h4>Problem 6 &nbsp;Go further</h4>
+  <div class="parts">
+   <div class="part">(1) <m>∬ e^{x^2 + y^2} dA</m>, <m>r <= 1</m> <button class="reveal" data-a="#∫_0^1 r e^{r^2} dr = \frac{e − 1}{2}#, times #2π#: #π(e − 1)#.">Answer</button></div>
+   <div class="part">(2) Area inside <m>r = 2 sin θ</m> <button class="reveal" data-a="#∫_0^π 2 sin^2 θ dθ = π# (average of #sin^2# is #\frac{1}{2}#).">Answer</button></div>
+   <div class="part">(3) Volume under <m>z = 9 − x^2 − y^2</m>, <m>z >= 0</m> <button class="reveal" data-a="#r <= 3#: #∫_0^3 (9r − r^3) dr = \frac{81}{4}#, times #2π#: #\frac{81π}{2}#.">Answer</button></div>
+   <div class="part">(4) <m>∬ x dA</m>, quarter disc <m>r <= 2</m>, first quadrant <button class="reveal" data-a="#∫_0^{π/2} cos θ dθ · ∫_0^2 r^2 dr = 1 · \frac{8}{3}#.">Answer</button></div>
+   <div class="part">(5) Area inside <m>r = 1 + cos θ</m> <button class="reveal" data-a="#∫_0^{2π} \frac{(1 + cos θ)^2}{2} dθ#. The parts are #1 + 2 cos θ + cos^2 θ#: #\frac{2π + 0 + π}{2} = \frac{3π}{2}#.">Answer</button></div>
+  </div>
+ </div>
+</section>
+
+<!-- 23 mistake, together, further -->
+<section class="pg" data-t="03 Together and mistakes" data-ep="3">
+ <div class="cm">
+  <span class="nar">Measuring the round pool</span>
+  <div class="say j" data-mood="happy"><div>Radius 3. So the area is <m>∫_0^{2π} ∫_0^3 1 dr dθ = 6π</m>.</div></div>
+  <div class="say d big shout" data-mood="sad"><div><span class="sfx">Beep!</span> A disc of radius 3 has area <m>9π</m>. Where is your <m>r</m>?</div></div>
+ </div>
+ <div class="warn"><h4>Common mistake: forgetting the r</h4>
+  <p class="no"><m>dA = dr dθ</m></p>
+  <p class="yes"><m>dA = r dr dθ</m></p>
+  <p style="font-size:14.5px"><m>∫_0^3 r dr = \frac{9}{2}</m>, times <m>2π</m> is <m>9π</m>. <b>Rule:</b> convert <i>both</i> <m>f</m> and <m>dA</m>.</p>
+ </div>
+ <div class="together">
+  <div class="tag">Together</div>
+  <p><m>∬ (x^2 + y^2) dA</m> over the unit disc. Tap a tile, then a box.</p>
+  <p style="margin-top:8px"><b>1</b> <m>x^2 + y^2</m> becomes <span class="blank" data-k="r²"></span></p>
+  <p><b>2</b> <m>dA</m> becomes <span class="blank" data-k="r dr dθ"></span></p>
+  <p><b>3</b> <m>∫_0^1 r^3 dr =</m> <span class="blank" data-k="1/4"></span></p>
+  <p><b>4</b> Times <m>2π</m>: <span class="blank" data-k="π/2"></span></p>
+  <div class="picks"><button>r²</button><button>1/4</button><button>dr dθ</button><button>π/2</button><button>r dr dθ</button><button>1/3</button></div>
+  <p class="done">The answer is π/2: less than the floor area π, since r² is below 1 inside.</p>
+ </div>
+ <div class="further"><div class="tag">Think further</div>
+  <p>Use the bell result to find <m>∫_0^∞ e^{−x^2} dx</m>.</p>
+  <div class="part"><button class="reveal" data-a="The bell is mirrored in the y-axis, so half of the whole area: #\frac{\sqrt{π}}{2} ≈ 0.89#.">Show idea</button></div>
+ </div>
+</section>
+
+<!-- 24 ep4 -->
+<section class="pg" data-t="04 Triple integrals" data-day="u49" data-ep="4">
+ <div class="strip"><div class="n">04</div><div><small>Episode 4 <span class="stars" data-ep="4"></span></small><h1>Triple integrals</h1></div></div>
+ <a class="les" href="../lesson.html#u49"><b>Lesson</b>Day 49: adding over a solid ›</a>
+ <div class="goal"><b>Learning<br>goal</b><div>Add over a solid with three integrals, and find volume and mass.</div></div>
+ <p class="lead">A floor is flat. A solid has depth too. Triple integrals give the weight of an uneven part, the heat in a room, and the balance point of a solid.</p>
+ <div class="cm">
+  <span class="nar">Jun packs sugar cubes</span>
+  <svg class="fig" viewBox="0 0 360 170" id="cubes"></svg>
+  <div class="say j" data-mood="think"><div>3 along, 2 back, 2 up. That is <m>3 × 2 × 2 = 12</m> cubes.</div></div>
+  <div class="say d" data-mood="point"><div>Poles first, then walls, then the box. Three sums: three integrals.</div></div>
+ </div>
+ <div class="think">
+  <div class="tag">Think first</div>
+  <div class="q"><b>1</b><div>Each sugar cube weighs 5 g. How heavy is the box of 12? <button class="reveal" data-a="#12 · 5 = 60# g. Mass = density × volume.">Answer</button></div></div>
+  <div class="q"><b>2</b><div>If cubes near the top are lighter, can you still use one multiplication? <button class="reveal" data-a="No. The density changes, so add piece by piece: that is an integral.">Answer</button></div></div>
+ </div>
+</section>
+
+<!-- 25 definition -->
+<section class="pg" data-t="04 Blocks and poles" data-ep="4">
+ <div class="box"><h4>Definition: triple integral</h4><div>
+  Cut the solid <m>E</m> into tiny blocks of volume <m>ΔV</m>, add <m>f · ΔV</m>, and shrink all blocks. The limit is
+  <span class="m eq">∭_E f dV</span>
+  <span style="font-size:14px;color:var(--dim)">With <m>f = 1</m> it is the <b>volume</b> of <m>E</m>. With <m>f</m> = density (mass per unit of volume) it is the <b>mass</b>.</span>
+ </div></div>
+ <div class="thm"><h4>Theorem (Fubini), three letters</h4><div>
+  For continuous <m>f</m> on <m>a <= x <= b</m>, <m>g_1(x) <= y <= g_2(x)</m>, <m>h_1(x, y) <= z <= h_2(x, y)</m>:
+  <span class="m eq">∭_E f dV = ∫_a^b ∫_{g_1}^{g_2} ∫_{h_1}^{h_2} f dz dy dx</span>
+  <span style="font-size:14px;color:var(--dim)">Six orders are possible. Inner limits may use both outer letters, middle limits only the outermost, outer limits are numbers.</span>
+ </div></div>
+ <h2 class="sec">Project, then fill</h2>
+ <svg class="fig" viewBox="0 0 360 200" id="pole"></svg>
+ <div class="cap">Above each floor point stands a thin pole. Where the pole enters and leaves gives the <m>z</m> limits.</div>
+ <div class="board"><h4>Three steps</h4>
+  <small>① Find the floor shadow of the solid in the xy-plane.</small><br>
+  <small>② Above each floor point, find where the pole starts and ends.</small><br>
+  <small>③ The floor is now an ordinary double integral.</small>
+ </div>
+ <div class="side"><b>Why</b><span>Blocks stacked over one floor tile make a pole. Poles in a row make a wall. Walls make the solid. Each grouping is one integral.</span></div>
+ <div class="see"><b>See</b><div style="font-size:14.5px">A 2 by 3 by 4 box: <m>∫_0^2 ∫_0^3 ∫_0^4 1 dz dy dx = 24</m> unit cubes.</div></div>
+</section>
+
+<!-- 26 examples 22-24 -->
+<section class="pg" data-t="04 Examples 22–24" data-ep="4">
+ <div class="ex"><h4><span>Example 22</span>Find <m>∫_0^1 ∫_0^2 ∫_0^3 2x dz dy dx</m> <em class="on">on-ramp</em></h4><div class="sol">
+  <b>Solution</b><div class="al"><span>z:</span><span><m>2x · 3 = 6x</m></span><span>y:</span><span><m>6x · 2 = 12x</m></span><span>x:</span><span><m>∫_0^1 12x dx = 6</m></span></div>
+  <span class="why">2x does not change with z or y. If 2x is a density, the box weighs 6 units.</span>
+  <div class="ans"><m>6</m></div></div></div>
+ <div class="ex"><h4><span>Example 23</span>Find <m>∫_0^1 ∫_0^2 ∫_0^3 xyz dz dy dx</m> <em>standard</em></h4><div class="sol">
+  <b>Solution</b><div class="al"><span>inner:</span><span><m>xy · \frac{9}{2}</m></span><span>middle:</span><span><m>\frac{9}{2} x · 2 = 9x</m></span><span>outer:</span><span><m>∫_0^1 9x dx = \frac{9}{2}</m></span></div>
+  <span class="why">One letter per step: ½ · 3², then ½ · 2², then ½ · 1².</span>
+  <div class="ans"><m>\frac{9}{2}</m></div></div></div>
+ <div class="ex"><h4><span>Example 24</span>Volume under <m>z = x + y</m> over the unit square <em>roof</em></h4><div class="sol">
+  <b>Solution</b><m>∫_0^1 ∫_0^1 ∫_0^{x+y} 1 dz dy dx</m>.
+  <div class="al"><span>pole:</span><span><m>x + y</m></span><span>row:</span><span><m>x + \frac{1}{2}</m></span><span>all:</span><span><m>\frac{1}{2} + \frac{1}{2} = 1</m></span></div>
+  <span class="why">The pole height is the roof value. A moving top must be the inner upper limit.</span>
+  <div class="ans"><m>1</m></div></div></div>
+ <svg class="fig" viewBox="0 0 360 160" id="roof"></svg>
+ <div class="cap">Side view of a sloped top <m>z = 1 − x</m>: pole height <m>1 − x</m>, not 1.</div>
+</section>
+
+<!-- 27 tetrahedron -->
+<section class="pg" data-t="04 The tetrahedron" data-ep="4">
+ <p style="font-size:15px">A <b>tetrahedron</b> is a solid with four triangle faces. The corner one below is cut from a cube by a slanted plane.</p>
+ <svg class="fig" viewBox="0 0 360 210" id="tetra"></svg>
+ <div class="ex"><h4><span>Example 25</span>Volume: <m>x, y, z >= 0</m>, <m>x + y + z <= 1</m> <em class="tr">limits</em></h4><div class="sol">
+  <b>Solution</b>Roof: <m>z = 1 − x − y</m>. Floor (set <m>z = 0</m>): the triangle <m>0 <= y <= 1 − x</m>, <m>0 <= x <= 1</m>.
+  <div class="al"><span></span><span><m>∫_0^1 ∫_0^{1−x} (1 − x − y) dy dx</m></span><span></span><span><m>= ∫_0^1 \frac{(1 − x)^2}{2} dx = \frac{1}{6}</m></span></div>
+  <span class="why">The z and y integrals together give the area of each triangle slice.</span>
+  <div class="ans"><m>\frac{1}{6}</m></div></div></div>
+ <div class="box"><h4>Corner tetrahedron</h4><div>
+  If the plane meets the three axes at <m>a</m>, <m>b</m>, <m>c</m>, the volume is <span class="m eq">\frac{abc}{6}</span>
+  <span style="font-size:14px;color:var(--dim)">One sixth of the box, not one half: in 3D the cut is deeper than in 2D.</span>
+ </div></div>
+ <div class="side tip"><b>Check</b><span>For <m>x + y + z <= 6</m>: <m>a = b = c = 6</m>, volume <m>\frac{216}{6} = 36</m>.</span></div>
+</section>
+
+<!-- 28 cylindrical and spherical -->
+<section class="pg" data-t="04 Cylindrical and spherical" data-ep="4">
+ <h2 class="sec">Round solids need round blocks</h2>
+ <svg class="fig" viewBox="0 0 360 190" id="coords"></svg>
+ <div class="box"><h4>Cylindrical coordinates</h4><div>
+  <span class="m eq">x = r cos θ, y = r sin θ, z = z</span>
+  <span class="m eq">dV = r dz dr dθ</span>
+  <span style="font-size:14px;color:var(--dim)">Why: the block is a polar cell of area <m>r Δr Δθ</m> times the height <m>Δz</m>. Use it for cylinders, cones and bowls.</span>
+ </div></div>
+ <div class="box"><h4>Spherical coordinates</h4><div>
+  <m>ρ</m> (“rho”) = distance from the origin, <m>φ</m> (“phi”) = angle <b>down from the z-axis</b>, <m>0 <= φ <= π</m>.
+  <span class="m eq">x = ρ sin φ cos θ</span><span class="m eq">y = ρ sin φ sin θ, z = ρ cos φ</span>
+  <span class="m eq">dV = ρ^2 sin φ dρ dφ dθ</span>
+  <span style="font-size:14px;color:var(--dim)">Why: the block has three sides, <m>Δρ</m>, the arc <m>ρ Δφ</m>, and the arc <m>ρ sin φ Δθ</m> (the flat circle at that height has radius <m>ρ sin φ</m>). Multiply them.</span>
+ </div></div>
+ <div class="see"><b>See</b><div style="font-size:14.5px">Near the north pole <m>sin φ</m> is near 0: the circles are tiny, so the blocks are tiny.</div></div>
+</section>
+
+<!-- 29 examples 26-28 -->
+<section class="pg" data-t="04 Examples 26–28" data-ep="4">
+ <div class="ex"><h4><span>Example 26</span>Cone: above <m>z = r</m>, below <m>z = 1</m> <em>cylindrical</em></h4><div class="sol">
+  <svg class="fig" viewBox="0 0 360 140" id="cone"></svg>
+  <b>Solution</b>They meet where <m>r = 1</m>. Pole from <m>z = r</m> to <m>z = 1</m>.
+  <div class="al"><span></span><span><m>∫_0^{2π} ∫_0^1 (1 − r) r dr dθ</m></span><span></span><span><m>= 2π (\frac{1}{2} − \frac{1}{3}) = \frac{π}{3}</m></span></div>
+  <span class="why">Matches the cone formula πr²h/3 with r = h = 1.</span>
+  <div class="ans"><m>\frac{π}{3}</m></div></div></div>
+ <div class="ex"><h4><span>Example 27</span>Volume of a ball of radius <m>R</m> <em>spherical</em></h4><div class="sol">
+  <b>Solution</b><m>∫_0^{2π} ∫_0^π ∫_0^R ρ^2 sin φ dρ dφ dθ</m>
+  <div class="al"><span><m>ρ</m>:</span><span><m>\frac{R^3}{3}</m></span><span><m>φ</m>:</span><span><m>∫_0^π sin φ dφ = 2</m></span><span><m>θ</m>:</span><span><m>2π</m></span></div>
+  <span class="why">Multiply: the limits are numbers and the integrand is a product.</span>
+  <div class="ans"><m>\frac{4πR^3}{3}</m></div></div></div>
+ <div class="ex"><h4><span>Example 28</span><m>∭ z dV</m> over <m>r <= 2</m>, <m>0 <= z <= 3</m></h4><div class="sol">
+  <b>Solution</b><m>f</m> uses only <m>z</m>, and the solid is a cylinder:
+  <div class="al"><span></span><span><m>∫_0^3 z dz · \t{floor area} = \frac{9}{2} · 4π</m></span></div>
+  <div class="ans"><m>18π</m></div></div></div>
+</section>
+
+<!-- 30 practice 4, mistake, further -->
+<section class="pg" data-t="04 Practice and mistakes" data-ep="4">
+ <div class="prob"><div class="goalmini">You can do three integrals in a row.</div>
+  <h4>Problem 7 &nbsp;Boxes and roofs <span class="stars" data-ep="4"></span></h4>
+  <div class="parts">
+   <div class="part">(1) <m>∫_0^2 ∫_0^5 ∫_0^3 1 dz dy dx</m> <button class="reveal" data-a="#3 · 5 · 2 = 30#, the box volume.">Answer</button></div>
+   <div class="part">(2) <m>∫_0^1 ∫_0^1 ∫_0^2 z dz dy dx</m> <button class="reveal" data-a="Inner #2#, and the other sides are 1: #2#.">Answer</button></div>
+   <div class="part">(3) <m>∫_0^1 ∫_0^x ∫_0^y 6 dz dy dx</m> <button class="reveal" data-a="#6y#, then #3x^2#, then #1#.">Answer</button></div>
+   <div class="part">(4) Density 5, box 1 × 2 × 2. Mass? <button class="reveal" data-a="#5 · 4 = 20#.">Answer</button></div>
+   <div class="part">(5) <m>∫_0^2 ∫_0^3 ∫_0^{2−x} 1 dz dy dx</m> <button class="reveal" data-a="#∫_0^2 3(2 − x) dx = 6#.">Answer</button></div>
+  </div>
+ </div>
+ <div class="prob"><div class="goalmini">You can pick the right coordinates.</div>
+  <h4>Problem 8 &nbsp;Round and slanted</h4>
+  <div class="parts">
+   <div class="part">(1) <m>x, y, z >= 0</m>, <m>x + y + z <= 2</m>: volume <button class="reveal" data-a="#\frac{2 · 2 · 2}{6} = \frac{4}{3}#.">Answer</button></div>
+   <div class="part">(2) Volume between <m>z = r^2</m> and <m>z = 4</m> <button class="reveal" data-a="#2π ∫_0^2 (4 − r^2) r dr = 8π#.">Answer</button></div>
+   <div class="part">(3) Upper half ball of radius 3 <button class="reveal" data-a="Half of #\frac{4}{3}π · 27 = 36π#: #18π#.">Answer</button></div>
+   <div class="part">(4) <m>∭ ρ dV</m>, unit ball <button class="reveal" data-a="#4π ∫_0^1 ρ^3 dρ = π#.">Answer</button></div>
+   <div class="part">(5) <m>∭ (x^2 + y^2) dV</m>, <m>r <= 1</m>, <m>0 <= z <= 2</m> <button class="reveal" data-a="#2 · 2π ∫_0^1 r^3 dr = π#.">Answer</button></div>
+  </div>
+ </div>
+ <div class="warn"><h4>Common mistake: a flat lid on a slanted solid</h4>
+  <p class="no"><m>∫_0^1 ∫_0^1 ∫_0^1 1 dz dy dx = 1</m></p>
+  <p class="yes"><m>∫_0^1 ∫_0^1 ∫_0^{1−x} 1 dz dy dx = \frac{1}{2}</m></p>
+  <p style="font-size:14.5px">Under <m>z = 1 − x</m> the roof drops to 0. <b>Rule:</b> a moving top must be the inner upper limit.</p>
+ </div>
+ <div class="further"><div class="tag">Think further</div>
+  <p>Write the volume of the tetrahedron <m>x + 2y + z <= 4</m> (with <m>x, y, z >= 0</m>). Check it with <m>\frac{abc}{6}</m>.</p>
+  <div class="part"><button class="reveal" data-a="#∫_0^4 ∫_0^{(4−x)/2} (4 − x − 2y) dy dx = \frac{16}{3}#. Axes: #a = 4#, #b = 2#, #c = 4#, and #\frac{32}{6} = \frac{16}{3}#.">Show idea</button></div>
+ </div>
+</section>
+
+<!-- 31 explore -->
+<section class="pg explore" data-t="Explore: rain and balance">
+ <div class="strip"><div class="n">✦</div><div><small>Explore &amp; connect · Geography and physics</small><h1>Rain and balance</h1></div></div>
+ <div class="cm">
+  <span class="nar">After the storm</span>
+  <svg class="fig" viewBox="0 0 360 170" id="rain"></svg>
+  <div class="say j" data-mood="think"><div>The field is 4 km by 3 km. Rain depth was <m>2 + x</m> mm, where <m>x</m> is km from the west edge.</div></div>
+  <div class="say d" data-mood="point"><div>Integrate the depth over the floor. Then divide by the area for the average.</div></div>
+ </div>
+ <div class="board"><h4>The cover question</h4>
+  <span class="m eq">∫_0^4 ∫_0^3 (2 + x) dy dx</span><span class="m eq">= ∫_0^4 3(2 + x) dx = 48</span>
+  <small>48 (mm × km²). One mm of rain on 1 km² is 1000 m³ of water, so that is 48 000 m³. Average depth: <m>48 ÷ 12 = 4</m> mm.</small>
+ </div>
+ <h2 class="sec">Where does a plate balance?</h2>
+ <p style="font-size:15px">A thin, even plate balances at its <b>centroid</b>: the average <m>x</m> and the average <m>y</m> over the plate.</p>
+ <svg class="fig" viewBox="0 0 360 180" id="plate"></svg>
+ <div class="ex"><h4><span>Example 29</span>Triangle with corners <m>(0, 0)</m>, <m>(3, 0)</m>, <m>(0, 3)</m></h4><div class="sol">
+  <b>Solution</b><div class="al"><span>area:</span><span><m>\frac{9}{2}</m></span><span><m>∬ x dA</m></span><span><m>= ∫_0^3 x(3 − x) dx = \frac{9}{2}</m></span></div>
+  <span class="why">Average x = 9/2 ÷ 9/2 = 1. By mirror symmetry, average y is 1 too.</span>
+  <div class="ans">balance at <m>(1, 1)</m></div></div></div>
+ <div class="further"><div class="tag">Explore</div><p>Balance point of the upper half disc of radius 3?</p>
+  <div class="part"><button class="reveal" data-a="#x = 0# by symmetry. #∬ y = ∫_0^π sin θ dθ · ∫_0^3 r^2 dr = 2 · 9 = 18#. Area #\frac{9π}{2}#, so #y = \frac{4}{π} ≈ 1.27#.">Show idea</button></div></div>
+</section>
+
+<!-- 32 tech tool -->
+<section class="pg tool" data-t="Tech tool: blocks and slices">
+ <div class="strip"><div class="n">⚙</div><div><small>Tech tool</small><h1>Blocks and slices</h1></div></div>
+ <p style="font-size:15px">Floor <m>0 <= x <= 2</m>, <m>0 <= y <= 2</m>. Height <m>f = x^2 + y^2</m>. Darker tile = taller column. Each tile uses its middle point.</p>
+ <svg class="fig" viewBox="0 0 360 230" id="tool"></svg>
+ <label>tiles per side <span id="u10nv">2</span></label><input type="range" id="u10n" min="1" max="20" step="1" value="2">
+ <label>slice at <m>x</m> = <span id="u10kv">1</span></label><input type="range" id="u10k" min="0" max="2" step="0.1" value="1">
+ <svg class="fig" viewBox="0 0 360 150" id="toolA"></svg>
+ <div class="read">
+  <div>sum of columns<b id="u10s">10</b></div>
+  <div>exact <m>\frac{32}{3}</m><b id="u10e">10.6667</b></div>
+  <div>gap<b id="u10g">0.6667</b></div>
+  <div>slice area <m>A(x) = 2x^2 + \frac{8}{3}</m><b id="u10a">4.6667</b></div>
+ </div>
+ <div class="cm"><div class="say j" data-mood="wow"><div>10 tiles per side and the gap is under 0.03!</div></div>
+ <div class="say d" data-mood="proud"><div>Double the tiles per side, and the gap becomes 4 times smaller. The slice area is what the inner integral gives.</div></div></div>
+</section>
+
+<!-- 33 review summary -->
+<section class="pg review" data-t="Review: summary" data-day="u50">
+ <div class="strip"><div class="n">✔</div><div><small>Chapter 10 · Multiple integrals</small><h1>Review</h1></div></div>
+ <a class="les" href="../lesson.html#u50"><b>Lesson</b>Day 50: weekly test ›</a>
+ <div class="board"><h4>Delta’s summary</h4>
+  <small>❶ Inside first; other letters stand still.</small>
+  <span class="m eq">∬_R f dA = ∫_a^b ∫_{g_1}^{g_2} f dy dx</span>
+  <small>❷ Swap by drawing the region; outer limits are numbers.</small><br>
+  <small>❸ Round floor: <m>x^2 + y^2 = r^2</m>, and</small>
+  <span class="m eq">dA = r dr dθ</span>
+  <small>❹ Solids: poles, then floor.</small>
+  <span class="m eq">dV = r dz dr dθ</span><span class="m eq">dV = ρ^2 sin φ dρ dφ dθ</span>
+ </div>
+ <div class="sum"><h4>Day by day: the trap to dodge</h4>
+  <p style="font-size:14.5px"><b>46</b> <span class="hl">divide by the new power</span>; average = integral ÷ area.</p>
+  <p style="font-size:14.5px"><b>47</b> <span class="hl">redraw before you swap</span>.</p>
+  <p style="font-size:14.5px"><b>48</b> <span class="hl">keep the r</span>; trace each curve once.</p>
+  <p style="font-size:14.5px"><b>49</b> <span class="hl">moving top = inner limit</span>; keep <m>sin φ</m>.</p>
+ </div>
+ <svg class="fig" viewBox="0 0 360 120" id="sumMap"></svg>
+ <div class="cm"><div class="say d" data-mood="point"><div>Next: 10 Basic, 10 Standard, then the <b>Boss</b>. Write on paper first, then tap.</div></div></div>
+</section>
+
+<!-- 34 basic -->
+<section class="pg review" data-t="Review: Basic 01–10">
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>01 &nbsp;<m>∫_0^1 ∫_0^2 4xy dy dx</m></h4>
+  <div class="mc">
+   <button data-w="Skipped the y step: #∫_0^1 4x dx = 2#. The inner integral of #4xy# from 0 to 2 is #8x#, not #4x#. Check at #x = 1#: #∫_0^2 4y dy = 8#. Rule: inside first.">2</button>
+   <button data-r="Inner #8x#, outer #4x^2# at 1 is #4#.">4</button>
+   <button data-w="Not halved: you wrote #∫_0^1 8x dx = 8#. But #(4x^2)′ = 8x#, so the value is 4. Rule: divide by the new power.">8</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>02 &nbsp;<m>∫_0^3 ∫_0^1 (2x + 1) dy dx</m></h4>
+  <div class="part"><button class="reveal" data-a="Inner #2x + 1# (the #y# length is 1). Outer #x^2 + x# at 3 is #12#.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>03 &nbsp;<m>∫_0^2 ∫_0^{3x} 1 dy dx</m></h4>
+  <div class="mc">
+   <button data-w="Used a rectangle 2 by 6: #2 · 6 = 12#. At #x = 1# the strip is only 3 long, not 6. Rule: the curve is the inner limit.">12</button>
+   <button data-w="Dropped the 3: #∫_0^2 x dx = 2#. The strip at #x = 1# is 3 long, not 1. Rule: keep the whole limit.">2</button>
+   <button data-r="#∫_0^2 3x dx = 6#, the triangle #2 · 6 ÷ 2#.">6</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>04 &nbsp;Average of <m>x + 2y</m> on <m>[0, 2] × [0, 2]</m>?</h4>
+  <div class="part"><button class="reveal" data-a="#∬ (x + 2y) = 4 + 8 = 12#. Area 4. Average #12 ÷ 4 = 3#.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>05 &nbsp;Swap <m>∫_0^4 ∫_0^x f dy dx</m>.</h4>
+  <div class="mc">
+   <button data-r="Flat strip from the line #x = y# to #x = 4#, for #y# from 0 to 4."><m>∫_0^4 ∫_y^4 f dx dy</m></button>
+   <button data-w="Strip 0 to #y# is above the line. The point #(3, 1)# is in the region, but #3 <= 1# is false. Rule: test a point."><m>∫_0^4 ∫_0^y f dx dy</m></button>
+   <button data-w="That is the square, area #16#. The triangle has area #4 · 4 ÷ 2 = 8#. Rule: the slanted edge must appear."><m>∫_0^4 ∫_0^4 f dx dy</m></button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>06 &nbsp;<m>r = 4</m>, <m>θ = \frac{π}{3}</m>. Find <m>(x, y)</m>.</h4>
+  <div class="part"><button class="reveal" data-a="#x = 4 cos \frac{π}{3} = 2#, #y = 4 sin \frac{π}{3} = 2\sqrt{3}#.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>07 &nbsp;Area of the upper half disc of radius 4?</h4>
+  <div class="mc">
+   <button data-w="Left out the #r#: #∫_0^π ∫_0^4 1 dr dθ = 4π#. Half of #π · 16# is #8π#. Rule: #dA = r dr dθ#.">4π</button>
+   <button data-r="#∫_0^4 r dr = 8#, times the half turn #π#.">8π</button>
+   <button data-w="Full disc: θ ran to #2π#, giving #16π#. The upper half is #θ# from 0 to #π#: #8 · π#. Rule: match θ to the picture.">16π</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>08 &nbsp;<m>∫_0^{2π} ∫_0^1 5r dr dθ</m></h4>
+  <div class="part"><button class="reveal" data-a="Inner #\frac{5}{2}#, times #2π#: #5π#.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>09 &nbsp;<m>∫_0^2 ∫_0^2 ∫_0^2 z dz dy dx</m></h4>
+  <div class="mc">
+   <button data-w="Only the inner step: #∫_0^2 z dz = 2#. Two sides of length 2 remain: #2 · 2 · 2 = 8#. Rule: finish all three.">2</button>
+   <button data-w="Not halved: #z^2 = 4# gives #4 · 4 = 16#. But #(\frac{z^2}{2})′ = z#, so the inner value is 2. Rule: divide by the new power.">16</button>
+   <button data-r="Inner #2#, then #× 2 × 2 = 8#.">8</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>10 &nbsp;<m>∫_0^1 ∫_0^3 ∫_0^y 2 dz dy dx</m></h4>
+  <div class="part"><button class="reveal" data-a="Inner #2y#, then #∫_0^3 2y dy = 9#, then #x# length 1: #9#.">Show solution</button></div></div>
+</section>
+
+<!-- 35 standard -->
+<section class="pg review" data-t="Review: Standard 11–20">
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>11 &nbsp;<m>∬ xy dA</m> between <m>y = x^2</m> and <m>y = \sqrt{x}</m></h4>
+  <div class="mc">
+   <button data-w="Missing the ½ from #∫ y dy#: #∫_0^1 (x^2 − x^5) dx = \frac{1}{6}#. Check #(y^2)′ = 2y#. Rule: #∫ y dy = \frac{y^2}{2}#.">1/6</button>
+   <button data-w="Used the whole unit square: #\frac{1}{2} · \frac{1}{2} = \frac{1}{4}#. At #x = 0.25# the strip is only from 0.0625 to 0.5. Rule: curves are inner limits.">1/4</button>
+   <button data-r="Inner #\frac{x(x − x^4)}{2}#, outer #\frac{1}{2}(\frac{1}{3} − \frac{1}{6}) = \frac{1}{12}#.">1/12</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>12 &nbsp;<m>∫_0^3 ∫_y^3 e^{x^2} dx dy</m></h4>
+  <div class="part"><button class="reveal" data-a="Swap: #∫_0^3 ∫_0^x e^{x^2} dy dx = ∫_0^3 x e^{x^2} dx = \frac{e^9 − 1}{2}#.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>13 &nbsp;Average of <m>y^2</m> on <m>[0, 1] × [0, 3]</m>?</h4>
+  <div class="mc">
+   <button data-r="#∬ y^2 = 9#, area 3, average #3#.">3</button>
+   <button data-w="That is the integral #9#. #y^2# reaches 9 only at #y = 3#, so it cannot average 9. #9 ÷ 3 = 3#. Rule: average = integral ÷ area.">9</button>
+   <button data-w="Averaged the ends: #(0 + 9) ÷ 2 = 4.5#. That works only for straight lines; at #y = 1.5# the value is 2.25. Rule: integrate, then divide.">9/2</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>14 &nbsp;<m>∬ x dA</m> between <m>y = x</m> and <m>y = 4x − x^2</m></h4>
+  <div class="part"><button class="reveal" data-a="Meet at #x = 0, 3#. #∫_0^3 x(3x − x^2) dx = 27 − \frac{81}{4} = \frac{27}{4}#.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>15 &nbsp;<m>∬ (x^2 + y^2) dA</m>, upper half disc of radius 2</h4>
+  <div class="mc">
+   <button data-w="θ ran to #2π#: #4 · 2π = 8π#. The upper half stops at #π#: #4 · π#. Rule: match θ to the region.">8π</button>
+   <button data-r="#∫_0^2 r^3 dr = 4#, times #π#.">4π</button>
+   <button data-w="Left out the #r# of #dA#: #∫_0^2 r^2 dr = \frac{8}{3}#, times π. The true integrand times r is #r^3#. Rule: #dA = r dr dθ#.">8π/3</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>16 &nbsp;Area bounded by <m>y = \sqrt{x}</m>, <m>y = 2 − x</m>, <m>y = 0</m></h4>
+  <div class="part"><button class="reveal" data-a="Flat strips from #x = y^2# to #x = 2 − y#: #∫_0^1 (2 − y − y^2) dy = \frac{7}{6}#.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>17 &nbsp;Volume between <m>z = r^2</m> and <m>z = 2 − r^2</m></h4>
+  <div class="mc">
+   <button data-w="That is the whole cylinder #r <= 1#, height 2: #2π#. At #r = 0.5# the height is only #1.75 − 0.25 = 1.5#. Rule: height = top − bottom.">2π</button>
+   <button data-w="Left out the #r#: #∫_0^1 (2 − 2r^2) dr = \frac{4}{3}#, times 2π gives #\frac{8π}{3}#, more than the cylinder 2π. Rule: #dV = r dz dr dθ#.">8π/3</button>
+   <button data-r="Meet at #r = 1#. #2π ∫_0^1 (2 − 2r^2) r dr = π#.">π</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>18 &nbsp;Volume above <m>z = r</m> and below <m>z = 2</m></h4>
+  <div class="part"><button class="reveal" data-a="#r <= 2#: #2π ∫_0^2 (2 − r) r dr = 2π (4 − \frac{8}{3}) = \frac{8π}{3}#.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>19 &nbsp;<m>∭ z dV</m> over the upper half of the unit ball</h4>
+  <div class="mc">
+   <button data-r="#z = ρ cos φ#: #2π · \frac{1}{4} · \frac{1}{2} = \frac{π}{4}#.">π/4</button>
+   <button data-w="That is the volume #\frac{2π}{3}#, without #z#. Since #z <= 1#, the answer must be smaller. Rule: integrate f, not 1.">2π/3</button>
+   <button data-w="Took #∫_0^{π/2} sin φ cos φ dφ = 1#. With #u = sin φ# it is #\frac{u^2}{2} = \frac{1}{2}#, so you are twice too big. Rule: substitute u = sin φ.">π/2</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>20 &nbsp;<m>∬ xy dA</m>, <m>r <= 2</m>, first quadrant</h4>
+  <div class="part"><button class="reveal" data-a="#xy = r^2 cos θ sin θ#: #∫_0^2 r^3 dr = 4#, angle part #\frac{1}{2}#, so #2#.">Show solution</button></div></div>
+</section>
+
+<!-- 36 boss -->
+<section class="pg review boss" data-t="Boss battle and chapter clear">
+ <div class="strip"><div class="n">☠</div><div><small>Challenge 21–25</small><h1>Boss battle!</h1></div></div>
+ <div class="cm">
+  <svg class="fig" viewBox="0 0 360 150" id="bossArt"></svg>
+  <div class="hp" data-hits="5">BOSS HP <i></i></div>
+  <div class="say d" data-mood="point"><div>Sir Slice-a-lot! Each problem you crack takes off one fifth of his HP.</div></div>
+ </div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>21 &nbsp;<m>∫_0^8 ∫^2_{\root{3}{y}} e^{x^4} dx dy</m></h4>
+  <div class="mc">
+   <button data-w="Lost the ¼: #(e^{x^4})′ = 4x^3 e^{x^4}#, four times the new integrand #x^3 e^{x^4}#. Rule: divide by the inside rate."><m>e^{16} − 1</m></button>
+   <button data-r="Swap: #0 <= y <= x^3#, #x <= 2#. #∫_0^2 x^3 e^{x^4} dx = \frac{e^{16} − 1}{4}#."><m>\frac{e^{16} − 1}{4}</m></button>
+   <button data-w="Read #2^4# as 8. It is #2 · 2 · 2 · 2 = 16#. Rule: the power repeats the factor."><m>\frac{e^8 − 1}{4}</m></button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>22 &nbsp;<m>∫_0^1 ∫_x^1 \frac{x}{1 + y^3} dy dx</m></h4>
+  <div class="part"><button class="reveal" data-a="Swap: #∫_0^y x dx = \frac{y^2}{2}#. Then #\frac{1}{2} ∫_0^1 \frac{y^2}{1 + y^3} dy = \frac{1}{2} · \frac{ln 2}{3} = \frac{ln 2}{6}#.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>23 &nbsp;Area inside <m>r = 2 + 2 cos θ</m></h4>
+  <div class="mc">
+   <button data-w="Integrated #r# itself: #∫_0^{2π} (2 + 2 cos θ) dθ = 4π#. Area needs #\frac{r^2}{2}#; the circle #r = 1# would get 2π, not π. Rule: dA = r dr dθ.">4π</button>
+   <button data-w="Lost the ½: #∫_0^{2π} (2 + 2 cos θ)^2 dθ = 12π#. The circle #r = 1# would get #2π#, not #π#. Rule: area = #∫ \frac{r^2}{2} dθ#.">12π</button>
+   <button data-r="#\frac{1}{2} ∫_0^{2π} (4 + 8 cos θ + 4 cos^2 θ) dθ# #= \frac{8π + 0 + 4π}{2} = 6π#.">6π</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>24 &nbsp;<m>∭ z dV</m> above <m>z = r^2</m>, below <m>z = 1</m></h4>
+  <div class="part"><button class="reveal" data-a="At height #z# the slice is the disc #r^2 <= z#, area #πz#. #∫_0^1 z · πz dz = \frac{π}{3}#.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>25 &nbsp;<m>∫_{−∞}^{∞} e^{−x^2/2} dx</m></h4>
+  <div class="mc">
+   <button data-r="Put #x = \sqrt{2} u#, #dx = \sqrt{2} du#: #\sqrt{2} · \sqrt{π} = \sqrt{2π}#."><m>\sqrt{2π}</m></button>
+   <button data-w="That is #∫ e^{−x^2} dx ≈ 1.77#. Halving the exponent makes the bell wider, about #2.51#. Rule: substitute x = √2 u."><m>\sqrt{π}</m></button>
+   <button data-w="That is #I^2#, the integral over the plane: #2π ≈ 6.28#. The single integral is its root, #≈ 2.51#. Rule: I = √(I²).">2π</button>
+  </div></div>
+ <div class="cm clear">
+  <span class="sfx">Chapter clear!</span>
+  <svg class="fig" viewBox="0 0 360 122" id="clearArt"></svg>
+  <p style="font-weight:700">Stars this chapter: <span class="startotal">0</span></p>
+  <div class="say j" data-mood="proud"><div>Draw the region, cut it into slices, and add from the inside out!</div></div>
+  <div class="say d" data-mood="laugh"><div>Next, Chapter 11: arrows everywhere. Vector calculus uses all of this.</div></div>
+ </div>
+</section>
+
+</div>
+
+<nav id="bar"><button id="prev">‹</button><button id="cbtn">Contents</button><span id="pno"></span><button class="nx" id="next">Next ›</button></nav>
+<div id="toc"><div><h3>Contents</h3><div id="tocl"></div></div></div>
+<script src="book.js"></script>
+<script src="toon.js"></script>
+<script>
+/* pictures of chapter 10 */
+const u10_bg=(h,c='#f4f6f9')=>bg(h,c);
+const u10_tag=(x,y,t,c=INK,s=12,a='middle')=>label(x,y,t,{c,s,a,halo:true});
+const u10_poly=(pts,f,c=INK,w=2,x='')=>`<path d="M${pts.map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join('L')}Z" fill="${f}" stroke="${c}" stroke-width="${w}" stroke-linejoin="round" ${x}/>`;
+const u10_dot=(x,y,c='#ef5f6b',r=4.5)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" stroke="#1d2433" stroke-width="1.4"/>`;
+/* a slanted 3D view: x goes right, y goes back and up, z goes up; o = [ox, oy] screen origin, k = pixels per unit */
+const u10_3=(ox,oy,k,kz=k)=>(x,y,z)=>[ox+k*x+.55*k*y,oy-.4*k*y-kz*z];
+/* a column over the floor tile [x,x+w] × [y,y+d] with height h */
+const u10_col=(P,x,y,w,d,h,col=['#ffe48a','#ffc93c','#e6a91f'])=>u10_poly([P(x,y,0),P(x+w,y,0),P(x+w,y,h),P(x,y,h)],col[1],INK,1.4)+u10_poly([P(x+w,y,0),P(x+w,y+d,0),P(x+w,y+d,h),P(x+w,y,h)],col[2],INK,1.4)+u10_poly([P(x,y,h),P(x+w,y,h),P(x+w,y+d,h),P(x,y+d,h)],col[0],INK,1.4);
+/* a flat drawing with the same scale on both axes: {X, Y, k, axes} */
+const u10_m=(x0,x1,y0,y1,H,L=0,W=360)=>{const k=Math.min((W-40)/(x1-x0),(H-24)/(y1-y0)),lx=L+(W-k*(x1-x0))/2,ty=(H-k*(y1-y0))/2,X=x=>lx+(x-x0)*k,Y=y=>ty+(y1-y)*k;
+ return {X,Y,k,axes:arrow(X(x0),Y(0),X(x1),Y(0),'#9aa3b2',1.4)+arrow(X(0),Y(y0),X(0),Y(y1),'#9aa3b2',1.4)+label(X(x1)+8,Y(0)+4,'x',{c:'#5b6576'})+label(X(0)+10,Y(y1)+9,'y',{c:'#5b6576'})}};
+/* points of the curve (fx(t), fy(t)) on the map m */
+const u10_pts=(m,fx,fy,a,b,n=60)=>Array.from({length:n+1},(_,i)=>{const t=a+(b-a)*i/n;return [m.X(fx(t)),m.Y(fy(t))]});
+const u10_line=(pts,c='#2f7de1',w=3,x='')=>stroke('M'+pts.map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join('L'),c,w,x);
+const u10_arc=(m,r,a,b)=>u10_pts(m,t=>r*Math.cos(t),t=>r*Math.sin(t),a,b);
+const u10_seg=(m,a,b,c='#ef5f6b',w=4,x='')=>stroke(`M${m.X(a[0])} ${m.Y(a[1])}L${m.X(b[0])} ${m.Y(b[1])}`,c,w,x);
+const u10_stars=list=>`<g fill="#ffc93c" stroke="#1d2433" stroke-width="1.2">${list.map(([x,y,s])=>`<path transform="translate(${x} ${y}) scale(${s})" d="M0-12l3.5 7.5 8 1-6 5.5 1.5 8-7-4-7 4 1.5-8-6-5.5 8-1z"/>`).join('')}</g>`;
+
+/* cover: a wavy-roofed solid made of columns */
+{const P=u10_3(30,182,42,30),h=(x,y)=>1.2+.7*x-.18*x*x+.45*y;let s='';
+ for(let j=2;j>=0;j--)for(let i=0;i<4;i++)s+=u10_col(P,i*.9,j*.7,.9,.7,h(i*.9+.45,j*.7+.35));
+ S('coverArt',s+toonAt('j','wow',258,112,1.05)+toonAt('d','point',262,26,1.15)+`<text x="14" y="28" font-family="Bangers,Impact,sans-serif" font-size="26" fill="#1d2433">SLICE IT UP!</text>`)}
+
+/* think first: the box cake */
+{const P=u10_3(80,150,48,26);let s=u10_bg(170,'#fff')+u10_col(P,0,0,2,4*.6,3,['#ffd9de','#f7a8b0','#e8848f']);
+ s+=stroke(`M${P(1,0,0)}L${P(1,0,3)}L${P(1,2.4,3)}`,INK,2,'stroke-dasharray="5 4"')+u10_tag(P(1,0,0)[0],P(1,0,0)[1]+16,'2')+u10_tag(P(2,1.2,0)[0]+14,P(2,1.2,0)[1]+8,'4')+u10_tag(P(0,0,1.5)[0]-12,P(0,0,1.5)[1]+4,'3')+u10_tag(292,60,'one cut',INK,12)+arrow(268,62,P(1,1.6,3)[0]+10,P(1,1.6,3)[1],INK,2);S('think1',s)}
+
+/* Riemann columns over a floor */
+{const P=u10_3(34,190,62,44),f=(x,y)=>.8+.35*x*x/3+.45*y;let s=u10_bg(210,'#f4f6f9');
+ s+=u10_poly([P(0,0,0),P(3.6,0,0),P(3.6,2.4,0),P(0,2.4,0)],'#e8f1fd','#2f7de1',2);
+ for(let j=2;j>=0;j--)for(let i=0;i<4;i++)s+=u10_col(P,i*.9,j*.8,.9,.8,f(i*.9+.45,j*.8+.4),['#cfe0fb','#8fb7ee','#6a9be0']);
+ s+=u10_tag(160,205,'floor R')+u10_tag(52,30,'z = f(x, y)','#2f7de1',13)+u10_tag(318,196,'tile: ΔA');S('blocks',s)}
+
+/* a slice of the roof x + 2y at x = 1 */
+{const P=u10_3(40,176,110,28),F=(x,y)=>x+2*y;let s=u10_bg(200,'#f4f6f9');
+ const top=[P(0,0,0),P(2,0,2),P(2,1,4),P(0,1,2)];
+ s+=u10_poly([P(0,0,0),P(2,0,0),P(2,1,0),P(0,1,0)],'#e8f1fd','#5b6576',1.4);
+ s+=u10_poly([P(1,0,0),P(1,1,0),P(1,1,3),P(1,0,1)],'#ffc93c',INK,2.4);
+ s+=u10_poly(top,'#2f7de1','#2f7de1',2,'fill-opacity=".16"')+stroke(`M${P(2,0,0)}L${P(2,0,2)}`,'#5b6576',1.4)+stroke(`M${P(2,1,0)}L${P(2,1,4)}M${P(0,1,0)}L${P(0,1,2)}`,'#5b6576',1.4);
+ s+=u10_tag(P(1,0,0)[0],P(1,0,0)[1]+16,'x = 1')+u10_tag(P(2,0,0)[0],P(2,0,0)[1]+16,'x = 2')+u10_tag(196,18,'slice area A(1) = 2','#a06b00',13)+arrow(182,26,P(1,.7,1.8)[0]+2,P(1,.7,1.8)[1],'#a06b00',2)+u10_tag(62,66,'roof x + 2y','#2f7de1',13);S('slice',s)}
+
+/* two floors with an upright strip */
+{const a=u10_m(-.3,2.6,-.3,2.4,190,0,170),b=u10_m(-.3,2.6,-.3,4.4,190,185,175);let s=u10_bg(190,'#fff');
+ s+=u10_poly([[a.X(0),a.Y(0)],[a.X(2),a.Y(0)],[a.X(2),a.Y(2)]],'#e8f1fd','#2f7de1')+a.axes+u10_seg(a,[1.3,0],[1.3,1.3],'#ef5f6b',7)+u10_tag(a.X(.6),a.Y(1.3),'y = x')+u10_tag(a.X(1.3),a.Y(0)+15,'x')+u10_tag(a.X(2),a.Y(0)+15,'2');
+ const c=u10_pts(b,t=>t,t=>t*t,0,2),l=u10_pts(b,t=>t,t=>2*t,2,0);s+=u10_poly(c.concat(l),'#fdecee','#ef5f6b',1)+b.axes+u10_line(u10_pts(b,t=>t,t=>t*t,0,2.08))+u10_line(u10_pts(b,t=>t,t=>2*t,0,2.15),'#16a39a')+u10_seg(b,[1,1],[1,2],'#ef5f6b',7)+u10_tag(b.X(.35),b.Y(2.6),'y = 2x','#0e7c75')+u10_tag(b.X(2.1),b.Y(2.2),'y = x²','#2f7de1')+u10_tag(b.X(2)-12,b.Y(4)+2,'(2, 4)',INK,12,'end');S('floors',s)}
+
+/* odd symmetry */
+{const P=u10_3(176,78,62,34);let s=u10_bg(140,'#f4f6f9');
+ s+=u10_poly([P(-2,0,0),P(2,0,0),P(2,1,0),P(-2,1,0)],'#e8f1fd','#5b6576',1.4);
+ [-1.5,-.5].forEach(x=>{const d=-x*.9,p=[P(x-.4,0,0),P(x+.4,0,0),P(x+.4,0,-d),P(x-.4,0,-d)];s+=u10_poly(p,'#fdecee','#c9414c',1.6,'stroke-dasharray="4 3"')});
+ [.5,1.5].forEach(x=>s+=u10_col(P,x-.4,0,.8,.6,x*.9,['#d9f1d9','#9bcb8f','#7fb372']));
+ s+=u10_tag(58,24,'minus side','#c9414c')+u10_tag(302,128,'plus side','#2e7d5b')+u10_tag(176,134,'total: 0');S('odd',s)}
+
+/* mower: the same triangle, two kinds of strips */
+{const tri=(ox,v)=>{let s=u10_poly([[ox,130],[ox+130,130],[ox+130,20]],'#bfe6a8','#2e7d5b',2.5);
+  for(let i=1;i<7;i++){const t=i/7;s+=v?stroke(`M${ox+130*t} 130V${130-110*t}`,'#2e7d5b',5):stroke(`M${ox+130*t} ${130-110*t}H${ox+130}`,'#2e7d5b',5)}return s+u10_tag(ox+65,150,v?'Jun: upright':'Dad: flat',INK,13)};
+ S('mower',u10_bg(160,'#e8f1fd')+tri(22,true)+tri(206,false)+toonAt('j','confused',30,14,.75)+toonAt('d','happy',206,14,.75))}
+
+/* rows and columns give the same total */
+{const cell=(x,y,t,c)=>`<rect x="${x}" y="${y}" width="36" height="32" fill="${c}" stroke="#1d2433" stroke-width="1.8"/>`+label(x+18,y+21,t,{s:15});
+ const grid=ox=>cell(ox,22,'1','#fff6d9')+cell(ox+36,22,'2','#fff6d9')+cell(ox,54,'3','#fff6d9')+cell(ox+36,54,'4','#fff6d9');
+ S('table',u10_bg(120)+grid(36)+grid(228)+arrow(112,38,132,38)+arrow(112,70,132,70)+label(146,43,'3')+label(146,75,'7')+label(72,107,'rows: 3 + 7 = 10',{s:12})+arrow(246,88,246,100)+arrow(282,88,282,100)+label(246,113,'4')+label(282,113,'6')+label(322,58,'4 + 6',{s:12})+label(322,76,'= 10',{s:12}))}
+
+/* upright and flat strips on the triangle above y = x */
+{const draw=(L,flat)=>{const m=u10_m(-.3,2.4,-.35,2.5,180,L,170);return u10_poly([[m.X(0),m.Y(0)],[m.X(2),m.Y(2)],[m.X(0),m.Y(2)]],'#e8f1fd','#2f7de1')+m.axes+(flat?u10_seg(m,[0,1.2],[1.2,1.2],'#ef5f6b',7):u10_seg(m,[.8,.8],[.8,2],'#ef5f6b',7))+u10_tag(m.X(1.75),m.Y(1.3),'y = x')+u10_tag(m.X(-.18),m.Y(2)+4,'2')+u10_tag(m.X(1),m.Y(-.3)+2,flat?'flat: dx dy':'upright: dy dx',INK,13)};
+ S('swap',u10_bg(180,'#fff')+draw(0,false)+draw(185,true))}
+
+/* above y = sqrt(x) */
+{const m=u10_m(-.6,5,-.4,2.6,160),c=u10_pts(m,t=>t*t,t=>t,0,2);let s=u10_bg(160);
+ s+=u10_poly(c.concat([[m.X(0),m.Y(2)]]),'#e8f1fd','#2f7de1',1)+m.axes+u10_line(c)+u10_seg(m,[0,2],[4,2],'#5b6576',2)+u10_seg(m,[0,1.3],[1.69,1.3],'#ef5f6b',7)+u10_tag(m.X(4)+4,m.Y(2)-8,'(4, 2)')+u10_tag(m.X(3),m.Y(1.3),'y = √x','#2f7de1')+u10_tag(m.X(.8),m.Y(1.3)-10,'x: 0 to y²','#c9414c');S('curved',s)}
+
+/* parabola and line */
+{const m=u10_m(-.8,5.2,-1.6,2.6,190),par=u10_pts(m,t=>t*t,t=>t,-1,2);let s=u10_bg(190);
+ s+=u10_poly(par,'#fff6d9','#ffc93c',1)+m.axes+u10_line(u10_pts(m,t=>t*t,t=>t,-1.35,2.2))+u10_line(u10_pts(m,t=>t,t=>t-2,.6,4.5),'#16a39a')+u10_seg(m,[.25,.5],[2.5,.5],'#ef5f6b',7)+u10_dot(m.X(4),m.Y(2))+u10_dot(m.X(1),m.Y(-1))+u10_tag(m.X(4)+28,m.Y(2)+4,'(4, 2)')+u10_tag(m.X(1)+30,m.Y(-1)+10,'(1, −1)')+u10_tag(m.X(1.2),m.Y(1.8),'x = y²','#2f7de1')+u10_tag(m.X(3.9),m.Y(.6),'y = x − 2','#0e7c75');S('parab',s)}
+
+/* pizza: squares versus rays and rings */
+{const sq=()=>{let s=`<circle cx="90" cy="85" r="68" fill="#ffd27a" stroke="#a8652a" stroke-width="7"/><g stroke="#1d2433" stroke-width="1.4">`;for(let d=-51;d<=51;d+=34)s+=`<path d="M${90+d} 14V156M20 ${85+d}H160"/>`;return s+'</g>'};
+ let s=u10_bg(170,'#fdecee')+sq()+`<circle cx="270" cy="85" r="68" fill="#ffd27a" stroke="#a8652a" stroke-width="7"/><g stroke="#1d2433" stroke-width="1.6" fill="none"><circle cx="270" cy="85" r="23"/><circle cx="270" cy="85" r="45"/>`;
+ for(let i=0;i<8;i++){const t=i*Math.PI/4;s+=`<path d="M270 85L${270+68*Math.cos(t)} ${85+68*Math.sin(t)}"/>`}s+='</g>'+[[240,60],[298,108],[292,52],[66,70],[112,104]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="6" fill="#d8434f"/>`).join('');
+ S('pizza',s+u10_tag(90,167,'squares: messy edges','#c9414c',11)+u10_tag(270,167,'rays + rings: perfect fit','#2e7d5b',11))}
+
+/* a point by distance and angle */
+{const m=u10_m(-.5,4.6,-.5,3,190),x=3*Math.cos(.7)*1.25,y=3*Math.sin(.7)*1.25;let s=u10_bg(190);
+ s+=m.axes+u10_poly([[m.X(0),m.Y(0)],[m.X(x),m.Y(0)],[m.X(x),m.Y(y)]],'#e8f1fd','#5b6576',1.4)+u10_seg(m,[0,0],[x,y],'#ef5f6b',3.5)+u10_line(u10_arc(m,.8,0,.7),'#16a39a',2.5)+u10_dot(m.X(x),m.Y(y))+u10_tag(m.X(1.3),m.Y(1.5),'r','#c9414c',16)+u10_tag(m.X(1.05),m.Y(.3),'θ','#0e7c75',15)+u10_tag(m.X(1.6),m.Y(0)+16,'x = r cos θ')+u10_tag(m.X(x)+8,m.Y(1),'y = r sin θ',INK,12,'start')+u10_tag(m.X(x),m.Y(y)-10,'(x, y)');S('point',s)}
+
+/* one polar cell */
+{const m=u10_m(-.2,4.6,-.2,3.2,200),a=.4,b=.85,r1=2.2,r2=3.4;let s=u10_bg(200)+m.axes;
+ const ray=t=>u10_seg(m,[0,0],[4*Math.cos(t),4*Math.sin(t)].map(v=>v*.93),'#9aa3b2',1.2,'stroke-dasharray="4 3"');
+ s+=ray(a)+ray(b)+u10_poly(u10_arc(m,r1,a,b).concat(u10_arc(m,r2,b,a)),'#ffe48a',INK,2.5)+u10_line(u10_arc(m,r1,0,1.45),'#9aa3b2',1.2)+u10_line(u10_arc(m,r2,0,1.2),'#9aa3b2',1.2)+u10_line(u10_arc(m,.8,a,b),'#16a39a',2.5);
+ const at=(r,t)=>[m.X(r*Math.cos(t)),m.Y(r*Math.sin(t))];
+ s+=u10_tag(at(2.8,a-.14)[0],at(2.8,a-.14)[1]+6,'Δr','#c9414c',15)+u10_tag(at(3.75,.66)[0]+10,at(3.75,.66)[1],'arc r Δθ','#2f7de1',14,'start')+u10_tag(at(1.1,.62)[0],at(1.1,.62)[1]+5,'Δθ','#0e7c75',14)+u10_tag(at(2.8,.62)[0],at(2.8,.62)[1]+4,'cell',INK,12);S('cell',s)}
+
+/* paraboloid cap */
+{const X=x=>180+60*x,Y=z=>125-26*z;let d='';for(let x=-2;x<=2.001;x+=.1)d+=(d?'L':'M')+X(x).toFixed(1)+' '+Y(4-x*x).toFixed(1);
+ S('dome',u10_bg(150,'#fff7e0')+`<ellipse cx="180" cy="125" rx="120" ry="16" fill="#e8f1fd" stroke="#2f7de1" stroke-width="2"/><path d="${d}A120 16 0 0 1 60 125Z" fill="#ffc93c" fill-opacity=".6" stroke="#1d2433" stroke-width="2.5"/>`+arrow(180,125,296,125,'#c9414c',2)+u10_tag(238,119,'r = 2','#c9414c')+stroke('M180 125V21',INK,1.4,'stroke-dasharray="4 3"')+u10_tag(194,70,'4')+u10_tag(66,40,'z = 4 − r²',INK,13))}
+
+/* shifted circles */
+{const a=u10_m(-.4,2.4,-1.3,1.3,160,0,180),b=u10_m(-1.4,1.4,-.4,2.4,160,180,180);let s=u10_bg(160,'#fff');
+ s+=a.axes+`<circle cx="${a.X(1)}" cy="${a.Y(0)}" r="${a.k}" fill="#e8f1fd" fill-opacity=".8" stroke="#2f7de1" stroke-width="3"/>`+u10_dot(a.X(1),a.Y(0),'#ffc93c')+u10_tag(a.X(1),a.Y(.55),'r = 2 cos θ','#2f7de1')+u10_tag(a.X(2)+6,a.Y(0)+16,'2');
+ s+=b.axes+`<circle cx="${b.X(0)}" cy="${b.Y(1)}" r="${b.k}" fill="#fdecee" fill-opacity=".8" stroke="#ef5f6b" stroke-width="3"/>`+u10_dot(b.X(0),b.Y(1),'#ffc93c')+u10_tag(b.X(.5),b.Y(1.4),'r = 2 sin θ','#c9414c')+u10_tag(b.X(0)-10,b.Y(2)-4,'2');S('shift',s)}
+
+/* bell curve */
+{const p=plot('bell',x=>Math.exp(-x*x),-3,3,-.15,1.15);let d='';for(let x=-3;x<=3.001;x+=.1)d+=(d?'L':'M')+p.X(x).toFixed(1)+' '+p.Y(Math.exp(-x*x)).toFixed(1);
+ S('bell',p.svg+`<path d="${d}L${p.X(3)} ${p.Y(0)}L${p.X(-3)} ${p.Y(0)}Z" fill="#7a5cd6" fill-opacity=".25"/>`+u10_tag(p.X(1.7),p.Y(.55),'area = √π','#7a5cd6',13)+u10_tag(p.X(-1.7),p.Y(.55),'y = e<tspan dy="-6" font-size="10">−x²</tspan>','#2f7de1'))}
+
+/* sugar cubes: 3 along, 2 back, 2 up */
+{const P=u10_3(70,142,52,44);let s=u10_bg(170,'#e8f1fd');
+ for(let k=0;k<2;k++)for(let j=1;j>=0;j--)for(let i=0;i<3;i++){const Q=(x,y,z)=>P(x,y,z+k);s+=u10_col(Q,i,j,1,1,1,['#fff','#f4f6f9','#d8dee8'])}
+ s+=u10_tag(P(1.5,0,0)[0],P(1.5,0,0)[1]+18,'3 along')+u10_tag(P(3,1,0)[0]+28,P(3,1,0)[1]+6,'2 back')+u10_tag(P(0,0,1)[0]-28,P(0,0,1)[1]+4,'2 up');S('cubes',s)}
+
+/* a pole between floor and roof */
+{const P=u10_3(52,170,82,62),h=(x,y)=>1.6-.25*x*x*.6+.15*y;let s=u10_bg(200);
+ const edge=(f,n=20)=>Array.from({length:n+1},(_,i)=>f(i/n));
+ const floor=[P(0,0,0),P(2.4,0,0),P(2.4,1.6,0),P(0,1.6,0)];
+ const roof=edge(t=>P(2.4*t,0,h(2.4*t,0))).concat(edge(t=>P(2.4,1.6*t,h(2.4,1.6*t))),edge(t=>P(2.4*(1-t),1.6,h(2.4*(1-t),1.6))),edge(t=>P(0,1.6*(1-t),h(0,1.6*(1-t)))));
+ s+=u10_poly(floor,'#e8f1fd','#2f7de1')+stroke(floor.map((p,i)=>`M${p}L${[P(0,0,h(0,0)),P(2.4,0,h(2.4,0)),P(2.4,1.6,h(2.4,1.6)),P(0,1.6,h(0,1.6))][i]}`).join(''),'#9aa3b2',1.4)+u10_poly(roof,'#ffc93c','#a8652a',2,'fill-opacity=".35"');
+ s+=u10_col(P,1,.6,.2,.3,h(1.1,.75),['#ef5f6b','#ef5f6b','#c9414c'])+u10_dot(...P(1.1,.6,0),'#2f7de1')+u10_dot(...P(1.1,.6,h(1.1,.75)),'#2f7de1')+u10_tag(296,42,'top: z = h₂','#a06b00',13)+u10_tag(296,190,'floor: z = h₁','#2f7de1',13)+u10_tag(P(1.1,.6,.7)[0]+38,P(1.1,.6,.7)[1],'pole','#c9414c',13)+u10_tag(70,192,'shadow R');S('pole',s)}
+
+/* sloped top z = 1 - x, side view */
+{const m=u10_m(-.2,1.4,-.2,1.2,160);let s=u10_bg(160,'#fff7e0');
+ s+=u10_poly([[m.X(0),m.Y(0)],[m.X(1),m.Y(0)],[m.X(0),m.Y(1)]],'#ffc93c',INK,2,'fill-opacity=".5"')+stroke(`M${m.X(0)} ${m.Y(1)}H${m.X(1)}V${m.Y(0)}`,'#c9414c',2,'stroke-dasharray="6 4"')+m.axes.replace('>y<','>z<')+u10_seg(m,[.4,0],[.4,.6],'#2f7de1',7)+u10_tag(m.X(.4)-8,m.Y(.3),'1 − x','#2f7de1',13,'end')+u10_tag(m.X(1)+10,m.Y(.8),'not this lid','#c9414c',12,'start')+u10_tag(m.X(1),m.Y(0)+16,'1')+u10_tag(m.X(0)-10,m.Y(1)+4,'1');S('roof',s)}
+
+/* corner tetrahedron inside its cube */
+{const P=(x,y,z)=>[82+130*x+110*y,186-60*y-116*z];let s=u10_bg(210);
+ const O=P(0,0,0),A=P(1,0,0),B=P(0,1,0),C=P(0,0,1);
+ s+=stroke([[P(1,0,0),P(1,0,1)],[P(1,0,1),P(0,0,1)],[P(1,0,1),P(1,1,1)],[P(1,1,1),P(0,1,1)],[P(0,1,1),P(0,0,1)],[P(1,0,0),P(1,1,0)],[P(1,1,0),P(1,1,1)],[P(1,1,0),P(0,1,0)],[P(0,1,0),P(0,1,1)]].map(([a,b])=>`M${a}L${b}`).join(''),'#9aa3b2',1.3,'stroke-dasharray="5 4"');
+ s+=u10_poly([O,A,B],'#e8f1fd','#2f7de1')+u10_poly([A,B,C],'#ffc93c',INK,2.4,'fill-opacity=".55"')+stroke(`M${O}L${C}M${O}L${A}M${O}L${B}`,INK,2.2);
+ s+=u10_tag(A[0],A[1]+18,'x = 1')+u10_tag(B[0]+28,B[1]-2,'y = 1')+u10_tag(C[0]-28,C[1]+4,'z = 1')+u10_tag(46,150,'x + y + z = 1','#a06b00',12)+arrow(70,140,P(.34,.2,.46)[0]-10,P(.34,.2,.46)[1],'#a06b00',2)+u10_tag(298,190,'1/6 of the cube',INK,12);S('tetra',s)}
+
+/* cylinder block and sphere angles */
+{let s=u10_bg(190,'#fff');
+ s+=`<g stroke="#1d2433" stroke-width="2" fill="none"><path d="M24 50V150A62 18 0 0 0 148 150V50" fill="#e8f1fd"/><ellipse cx="86" cy="50" rx="62" ry="18" fill="#cfe0fb"/></g>`+stroke('M86 24V150M86 150H140','#5b6576',1.4)+u10_poly([[104,92],[134,88],[134,118],[104,122]],'#ef5f6b',INK,1.6)+stroke('M86 107L104 107','#c9414c',2)+u10_tag(95,101,'r','#c9414c',14)+u10_tag(142,106,'Δz',INK,12,'start')+u10_tag(86,184,'cylindrical',INK,13);
+ s+=`<circle cx="266" cy="96" r="68" fill="#fff6d9" stroke="#1d2433" stroke-width="2"/><ellipse cx="266" cy="96" rx="68" ry="17" fill="none" stroke="#9aa3b2" stroke-width="1.4"/><ellipse cx="266" cy="62" rx="59" ry="12" fill="none" stroke="#16a39a" stroke-width="2"/>`+stroke('M266 96V16','#5b6576',1.6)+u10_seg({X:v=>v,Y:v=>v},[266,96],[320,55],'#ef5f6b',3)+stroke('M266 70A26 26 0 0 1 287 80','#2f7de1',2.5)+u10_tag(281,66,'φ','#2f7de1',15)+u10_tag(302,85,'ρ','#c9414c',15)+u10_tag(266,12,'z')+u10_tag(232,56,'ρ sin φ','#0e7c75',11)+u10_tag(266,184,'spherical',INK,13);S('coords',s)}
+
+/* cone under a lid */
+{let s=u10_bg(140,'#f0ebff');
+ s+=`<path d="M180 118L96 36A84 14 0 0 0 264 36Z" fill="#ffc93c" fill-opacity=".55" stroke="#1d2433" stroke-width="2.5"/><ellipse cx="180" cy="36" rx="84" ry="14" fill="#fff6d9" stroke="#1d2433" stroke-width="2.5"/>`+stroke('M180 36V118','#5b6576',1.4,'stroke-dasharray="4 3"')+u10_seg({X:v=>v,Y:v=>v},[216,36],[216,83],'#ef5f6b',5)+u10_tag(232,66,'pole','#c9414c')+u10_tag(302,40,'lid z = 1')+u10_tag(108,96,'cone z = r')+u10_tag(180,134,'tip (0, 0, 0)','#5b6576',11);S('cone',s)}
+
+/* rain on the field */
+{let s=u10_bg(170,'#e8f1fd');s+=`<g fill="#cfd6e2" stroke="#5b6576" stroke-width="1.5"><ellipse cx="120" cy="30" rx="44" ry="17"/><ellipse cx="262" cy="28" rx="70" ry="22"/></g>`;
+ for(let i=0;i<34;i++){const x=80+i*7.6,n=1+Math.floor(i/9);for(let j=0;j<n;j++)s+=stroke(`M${x} ${56+j*15+(i%3)*4}l-3 8`,'#2f7de1',2)}
+ s+=u10_poly([[40,152],[280,152],[332,112],[92,112]],'#bfe6a8','#2e7d5b',2)+u10_tag(62,166,'x = 0: 2 mm')+u10_tag(278,166,'x = 4: 6 mm')+u10_tag(332,140,'3 km')+u10_tag(170,166,'4 km')+toonAt('j','think',4,70,.8);S('rain',s)}
+
+/* balance point of the triangle plate */
+{const m=u10_m(-.4,3.6,-1,3.3,180);let s=u10_bg(180,'#fff6d9')+m.axes;
+ s+=u10_poly([[m.X(0),m.Y(0)],[m.X(3),m.Y(0)],[m.X(0),m.Y(3)]],'#ffc93c',INK,2.5,'fill-opacity=".7"')+u10_dot(m.X(1),m.Y(1),'#ef5f6b',6)+u10_poly([[m.X(1),m.Y(1)+7],[m.X(1)-14,m.Y(-.7)],[m.X(1)+14,m.Y(-.7)]],'#7a5cd6')+u10_tag(m.X(1)-10,m.Y(1)-6,'(1, 1)',INK,13,'end')+u10_tag(m.X(3),m.Y(0)+16,'3')+u10_tag(m.X(0)-10,m.Y(3)+4,'3')+u10_tag(m.X(2.9),m.Y(2),'fingertip under (1, 1)','#7a5cd6',12);S('plate',s)}
+
+/* summary map */
+S('sumMap',u10_bg(120)+`${AR}${[['46','slices','∫∫','#ffe48a'],['47','swap','⇄','#e8f1fd'],['48','polar','r dr dθ','#f0ebff'],['49','solids','∭','#fdecee']].map(([d,t,y,c],k)=>`<g transform="translate(${10+k*88} 18)"><rect width="74" height="80" rx="12" fill="${c}" stroke="#1d2433" stroke-width="2"/><text x="37" y="22" text-anchor="middle" font-size="12" font-weight="900" fill="#5b6576">Day ${d}</text><text x="37" y="50" text-anchor="middle" font-family="STIX Two Text,serif" font-size="${y.length>3?16:24}">${y}</text><text x="37" y="70" text-anchor="middle" font-size="11.5" font-weight="800">${t}</text></g>`).join('')}<g stroke="#1d2433" stroke-width="2" marker-end="url(#ar)">${[0,1,2].map(k=>`<line x1="${85+k*88}" y1="58" x2="${97+k*88}" y2="58"/>`).join('')}</g>`);
+
+/* boss and clear */
+S('bossArt',`<rect width="360" height="150" rx="10" fill="#3a1d2b"/><g fill="#ffe48a">${[[30,20],[330,30],[322,130],[60,120],[186,12]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="1.8"/>`).join('')}</g>
+ <g transform="translate(264 80)"><rect x="-40" y="-48" width="80" height="104" rx="14" fill="#9aa3b2" stroke="#1d2433" stroke-width="2.5"/><path d="M-30-48q30-34 60 0z" fill="#ef5f6b" stroke="#1d2433" stroke-width="2"/><rect x="-28" y="-26" width="56" height="16" rx="6" fill="#1d2433"/><circle cx="-12" cy="-18" r="4" fill="#ffe48a"/><circle cx="12" cy="-18" r="4" fill="#ffe48a"/><path d="M-40 6H40M-40 26H40" stroke="#1d2433" stroke-width="2" stroke-dasharray="6 4"/><text y="49" text-anchor="middle" font-family="STIX Two Text,serif" font-size="26" fill="#1d2433">∭</text><path d="M-42 4L-74-52l10-4 32 58z" fill="#fff" stroke="#1d2433" stroke-width="2"/></g>
+ ${toonAt('j','wow',14,64,.95)}${toonAt('d','point',84,62,1)}<text x="16" y="34" font-family="Bangers,Impact,sans-serif" font-size="22" fill="#ffe48a" letter-spacing="1">SIR SLICE-A-LOT</text>`);
+S('clearArt',`${toonAt('j','cheer',84,14,1.3)}${toonAt('d','cheer',176,14,1.3)}${u10_stars([[40,30,1],[320,40,1.2],[300,100,.8],[30,100,.9],[180,14,.7]])}`);
+
+/* tech tool: columns over [0,2]×[0,2] for x² + y², and the slice at x = k */
+{const n4=v=>String(Math.round(v*1e4)/1e4).replace('-','−');
+ const draw=()=>{const n=+u10n.value,k=+u10k.value,h=2/n,m=u10_m(0,2,-.12,2.12,230);let sum=0,s=u10_bg(230);
+  for(let i=0;i<n;i++)for(let j=0;j<n;j++){const x=(i+.5)*h,y=(j+.5)*h,f=x*x+y*y;sum+=f*h*h;s+=`<rect x="${m.X(i*h).toFixed(1)}" y="${m.Y((j+1)*h).toFixed(1)}" width="${(h*m.k).toFixed(1)}" height="${(h*m.k).toFixed(1)}" fill="hsl(215,75%,${(95-f*7.5).toFixed(0)}%)" stroke="#fff" stroke-width="1"/>`}
+  s+=u10_seg(m,[k,0],[k,2],'#ef5f6b',4)+u10_tag(m.X(k),m.Y(2)-2,'slice','#c9414c',11)+u10_tag(m.X(0),m.Y(0)+12,'0')+u10_tag(m.X(2),m.Y(0)+12,'x = 2')+u10_tag(m.X(0)-18,m.Y(2)+8,'y = 2');
+  S('tool',s);
+  const p=plot('toolA',y=>k*k+y*y,-.2,2.3,-1,9);let d='';for(let y=0;y<=2.001;y+=.05)d+=(d?'L':'M')+p.X(y).toFixed(1)+' '+p.Y(k*k+y*y).toFixed(1);
+  const curve=p.svg.replace(/<path d="M[^"]*" fill="none" stroke="#2f7de1"[^>]*\/>/,'');
+  S('toolA',curve+`<path d="${d}L${p.X(2)} ${p.Y(0)}L${p.X(0)} ${p.Y(0)}Z" fill="#ef5f6b" fill-opacity=".3" stroke="#ef5f6b" stroke-width="2.5"/>`+plotTicks(p,150,[[1,'y = 1'],[2,'2']],[[4,'4'],[8,'8']])+u10_tag(p.X(.9),p.Y(8),'the slice: height over y','#c9414c',12));
+  u10nv.textContent=n;u10kv.textContent=n4(k);u10s.textContent=n4(sum);u10e.textContent=n4(32/3);u10g.textContent=n4(32/3-sum);u10a.textContent=n4(2*k*k+8/3)};
+ u10n.oninput=draw;u10k.oninput=draw;draw()}
+</script>
+</body>
+</html>
