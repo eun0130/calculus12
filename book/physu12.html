@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Physics U12: Magnetic fields from currents</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=STIX+Two+Text:ital,wght@0,500;1,500&family=Bangers&display=swap">
+<link rel="stylesheet" href="book.css">
+<style>
+/* this chapter only (shared look: book.css) */
+.say>div{min-width:0}
+.ex h4 .m,.ex h4 .m span{color:inherit;font-weight:inherit;margin:0}
+.parts .part>span{flex:1 1 100%}
+.physu12p{font-size:15px}
+.physu12go{display:block;margin-top:6px;font-size:13px;font-weight:700;color:var(--teal2)}
+.cover .six{font-size:46px;top:8px}
+.cover h1{font-size:40px}
+.mapc em{margin-left:auto;color:var(--dim);font-style:normal;white-space:nowrap}
+</style>
+</head>
+<body>
+<div id="book">
+
+<!-- 1 -->
+<section class="pg" data-t="Cover">
+ <div class="cm cover"><span class="six">U12</span><span class="ep">PHYSICS · UNIVERSITY YEAR 2</span><h1>Magnetic fields<br>from currents</h1>
+  <p style="color:#1d2433;font-weight:700">How an MRI magnet is built</p>
+  <svg class="fig" viewBox="0 0 360 190" id="u12cover"></svg></div>
+ <div class="quote">Which wire recipe turns a few hundred amps into a field about 30 000 times stronger than the Earth's?<small>You will answer this on <a href="#p16">page 16</a>.</small></div>
+ <div class="cast"><div><svg viewBox="0 0 80 80" data-who="j" data-mood="happy"></svg><span><b>Jun</b><br>Second year. Carries a compass everywhere now.</span></div>
+  <div><svg viewBox="0 0 80 80" data-who="d" data-mood="point"></svg><span><b>Professor Delta</b><br>A cat shaped like Δ. Adds tiny pieces, unless symmetry saves him.</span></div></div>
+ <div class="mapc">
+  <div><b>?</b>Get ready<em>p. 2</em></div>
+  <div><b>01</b>Biot–Savart law<em>p. 3</em></div>
+  <div><b>02</b>Ampère's law<em>p. 10</em></div>
+  <div><b style="color:var(--teal)">✎</b>Together<em>p. 19</em></div>
+  <div><b style="color:var(--coral)">✦</b>Explore: quiet cables<em>p. 20</em></div>
+  <div><b style="color:var(--blue)">⚙</b>Tech tool: build a wire<em>p. 21</em></div>
+  <div><b style="color:var(--violet)">✔</b>Review and boss battle<em>p. 22</em></div>
+  <div><b style="color:var(--violet)">⚑</b>Milestone check<em>p. 25</em></div></div>
+ <div class="hint">Swipe left or tap Next to turn the page →</div>
+</section>
+
+<!-- 2 -->
+<section class="pg" data-t="Get ready">
+ <div class="cm"><span class="nar">Warm-up</span>
+  <div class="say d" data-mood="happy"><div>This chapter stands on <a href="phys11.html#p3">Physics 12, magnetism</a> and <a href="physu9.html#p9">Gauss's law</a>. Six checks. Think, then tap.</div></div></div>
+ <div class="ready"><div class="from">Physics 12 · Chapter 11</div><h4>1 &nbsp;A long wire carries 10 A. How big is <m>B</m> at 5.0 cm?</h4>
+  <div class="part"><button class="reveal" data-a="#B = \frac{μ_0 I}{2πr} = (2 × 10^{−7}) \frac{10}{0.050} = 4.0 × 10^{−5}# T = 40 µT, circling the wire.">Show answer</button></div><a class="physu12go" href="phys11.html#p5">Rusty? Physics 12, the wire ›</a></div>
+ <div class="ready"><div class="from">Physics 12 · Chapter 11</div><h4>2 &nbsp;A long coil has 2000 turns per metre and 2.0 A. Field inside?</h4>
+  <div class="part"><button class="reveal" data-a="#B = μ_0 n I = 4π × 10^{−7} × 2000 × 2.0 = 5.0 × 10^{−3}# T = 5.0 mT.">Show answer</button></div><a class="physu12go" href="phys11.html#p18">Rusty? Physics 12, the coil ›</a></div>
+ <div class="ready"><div class="from">Physics, University · cross product</div><h4>3 &nbsp;Arrows of length 3 and 4 have 30° between them. How long is their cross product?</h4>
+  <div class="part"><button class="reveal" data-a="#3 × 4 × sin 30° = 6#. It points at right angles to both (right-hand rule).">Show answer</button></div><a class="physu12go" href="physu6.html#p4">Rusty? The cross product ›</a></div>
+ <div class="ready"><div class="from">Physics, University · Chapter 9</div><h4>4 &nbsp;What does Gauss's law say?</h4>
+  <div class="part"><button class="reveal" data-a="Flux of E out of a closed surface = charge inside ÷ ε₀. Easy to use only with symmetry. Today magnetism gets a twin law, on a closed loop.">Show answer</button></div><a class="physu12go" href="physu9.html#p9">Rusty? Gauss's law ›</a></div>
+ <div class="ready"><div class="from">Maths · Integrals</div><h4>5 &nbsp;Differentiate <m>\frac{x}{\sqrt{x^2 + r^2}}</m> (<m>r</m> constant).</h4>
+  <div class="part"><button class="reveal" data-a="#\frac{r^2}{(x^2 + r^2)^{3/2}}#. Read backwards, it gives the one integral you need today.">Show answer</button></div></div>
+ <div class="ready"><div class="from">Geometry</div><h4>6 &nbsp;Length of a quarter circle of radius 0.20 m?</h4>
+  <div class="part"><button class="reveal" data-a="#R φ = 0.20 × \frac{π}{2} = 0.31# m, with #φ# in radians.">Show answer</button></div></div>
+</section>
+
+<!-- 3 -->
+<section class="pg" data-ep="1" data-t="01 Under the power line">
+ <div class="strip"><div class="n">01</div><div><small>Episode 1 <span class="stars" data-ep="1"></span></small><h1>Biot–Savart law</h1></div></div>
+ <div class="goal"><b>Learning<br>goal</b><div>Find the magnetic field of any shape of wire by adding the fields of tiny pieces.</div></div>
+ <div class="cm"><span class="nar">Waiting for the ferry at Tsawwassen (a story)</span>
+  <svg class="fig" viewBox="0 0 360 170" id="u12ferry"></svg>
+  <div class="say j" data-mood="think"><div>There are power lines up there. My formula is for a long straight wire. What if the wire bends, or stops?</div></div>
+  <div class="say d" data-mood="point"><div>Cut it into pieces so small that each one is straight. Find one piece's field. Then add.</div></div></div>
+ <p class="lead">A formula for one shape is handy. A rule for <b>every</b> shape is power.</p>
+ <div class="think"><div class="tag">Think first</div>
+  <div class="q"><b>1</b><div>Two pieces of wire are the same, but one is twice as far from your compass. Guess its field: half, or a quarter? <button class="reveal" data-a="A quarter. One small piece falls off like 1/r². A whole long wire falls off like 1/r, because more of it becomes useful as you step back.">Answer</button></div></div>
+  <div class="q"><b>2</b><div>You stand straight ahead of a short piece, on the line it lies along. Field from it? <button class="reveal" data-a="Zero. A current piece makes no field along its own line.">Answer</button></div></div></div>
+</section>
+
+<!-- 4 -->
+<section class="pg" data-ep="1" data-t="01 The law">
+ <div class="board"><h4>Biot–Savart law</h4>
+  <span class="m eq">dB = \frac{μ_0}{4π} \frac{I dl × \t{r̂}}{r^2}</span>
+  <span class="m eq">size: dB = \frac{μ_0}{4π} \frac{I dl sin θ}{r^2}</span>
+  <small><br><m>dl</m>: a tiny piece of wire, as an arrow along the current (m). <m>\t{r̂}</m>: arrow of length 1 from the piece <b>to</b> your point P. <m>r</m>: distance from the piece to P. <m>θ</m>: angle between <m>dl</m> and <m>\t{r̂}</m>. <m>dB</m> and <m>dl</m> are arrows (vectors).<br><br><m>\frac{μ_0}{4π} = 1.00 × 10^{−7}</m> T·m/A. Total field: <m>B = ∫dB</m> over the whole circuit. For steady currents, in vacuum (air is fine).</small></div>
+ <svg class="fig" viewBox="0 0 360 200" id="u12piece"></svg>
+ <div class="cap">⊙ at P means the field points out of the page, toward you.</div>
+ <div class="see"><b>See</b><div class="physu12p">Right hand: fingers along <m>dl</m>, curl them toward <m>\t{r̂}</m>, thumb gives <m>dB</m>. This is the <a href="physu6.html#p4">cross product</a>.</div></div>
+ <div class="side tip"><b>Twin</b><span>Like Coulomb's <m>\frac{1}{r^2}</m>, but the source is a moving charge and the field turns sideways.</span></div>
+</section>
+
+<!-- 5 -->
+<section class="pg" data-ep="1" data-t="01 How we know">
+ <h2 class="sec">How we know: the swinging needle</h2>
+ <p class="physu12p">In 1820 Hans Christian Ørsted saw a current turn a compass needle. Within months Jean-Baptiste Biot and Félix Savart measured it. They hung a small magnet near a long wire and <b>timed its swings</b>: a stronger field makes quicker swings.</p>
+ <svg class="fig" viewBox="0 0 360 180" id="u12needle"></svg>
+ <div class="cap">The needle swings about the field direction. Distance <m>r</m> is changed, swings are timed.</div>
+ <p class="physu12p">For a long wire they found <m>B ∝ \frac{I}{r}</m>. Nobody can hold a single tiny piece of steady current, so the piece law is checked by what it <b>adds up to</b>.</p>
+ <table class="tbl"><tr><th>r (cm)</th><th>swing time T (s)</th><th>1/T² (1/s²)</th><th>r × 1/T²</th></tr>
+  <tr><td>5.0</td><td>1.00</td><td>1.00</td><td>5.0</td></tr><tr><td>10</td><td>1.41</td><td>0.50</td><td>5.0</td></tr><tr><td>20</td><td>2.00</td><td>0.25</td><td>5.0</td></tr></table>
+ <div class="cap">Model numbers (made-up), with the Earth's field cancelled. <m>B ∝ \frac{1}{T^2}</m>, and <m>rB</m> stays constant.</div>
+ <div class="side"><b>Also</b><span>Fields from all the pieces add as arrows: <b>superposition</b>. Every experiment since agrees.</span></div>
+</section>
+
+<!-- 6 -->
+<section class="pg" data-ep="1" data-t="01 Straight wires">
+ <div class="ex"><h4><span>Example 1</span>A 1.0 cm piece of wire carries 10 A. Find <m>dB</m> at 0.10 m, when <m>θ = 90°</m> and when <m>θ = 30°</m>. <em class="on">on-ramp</em></h4><div class="sol"><b>Solution</b>
+  <m>dB = 10^{−7} × \frac{10 × 0.010 × sin 90°}{0.10^2}</m><br><m>= 1.0 × 10^{−6}</m> T<span class="why">1.0 cm is small next to 10 cm, so one piece is enough.</span>
+  at 30°: <m>sin 30° = 0.5</m>, so half.
+  <div class="ans">1.0 µT and 0.50 µT</div></div></div>
+ <div class="ex"><h4><span>Example 2</span>A straight wire from <m>x = −a</m> to <m>a</m> carries <m>I</m>. Find <m>B</m> at distance <m>r</m> from its middle. Then use <m>I = 10</m> A, <m>a = r = 5.0</m> cm.</h4><div class="sol"><b>Solution</b>
+  <svg class="fig" viewBox="0 0 360 180" id="u12seg"></svg>
+  distance <m>s = \sqrt{x^2 + r^2}</m>, <m>sin θ = \frac{r}{s}</m><span class="why">All pieces push the same way (out of the page), so add sizes.</span>
+  <m>B = \frac{μ_0 I}{4π} ∫_{−a}^{a} \frac{r dx}{(x^2 + r^2)^{3/2}}</m>
+  <m>= \frac{μ_0 I}{4πr} \frac{2a}{\sqrt{a^2 + r^2}}</m><span class="why">Warm-up 5, read backwards.</span>
+  numbers: <m>10^{−7} × \frac{10}{0.050} × \frac{0.10}{0.0707} = 2.8 × 10^{−5}</m> T
+  <div class="ans">28 µT</div></div></div>
+ <div class="see"><b>See</b><div class="physu12p">Let <m>a</m> grow huge: <m>\frac{2a}{\sqrt{a^2 + r^2}}</m> tends to 2, so <m>B = \frac{μ_0 I}{2πr}</m>. That is your <a href="phys11.html#p5">Physics 12 formula</a> (40 µT here), now derived.</div></div>
+</section>
+
+<!-- 7 -->
+<section class="pg" data-ep="1" data-t="01 Loops and arcs">
+ <div class="ex"><h4><span>Example 3</span>A ring of radius <m>R = 0.10</m> m carries 5.0 A. Field at its centre?</h4><div class="sol"><b>Solution</b>
+  every piece: <m>θ = 90°</m>, distance <m>R</m><span class="why">A circle's radius meets it at right angles.</span>
+  <m>B = \frac{μ_0 I}{4πR^2} × 2πR = \frac{μ_0 I}{2R}</m>
+  <m>= \frac{1.257 × 10^{−6} × 5.0}{0.20} = 3.1 × 10^{−5}</m> T
+  <div class="ans">31 µT (with N turns, N times as much)</div></div></div>
+ <div class="ex"><h4><span>Example 4</span>Same ring. Field on its axis, a distance <m>x</m> from the centre? Try <m>x = R</m>.</h4><div class="sol"><b>Solution</b>
+  <svg class="fig" viewBox="0 0 360 180" id="u12ring"></svg>
+  each <m>dB = \frac{μ_0 I dl}{4π s^2}</m>, with <m>s^2 = R^2 + x^2</m>
+  sideways parts cancel in pairs; along the axis keep <m>\frac{R}{s}</m><span class="why">Opposite pieces tilt opposite ways.</span>
+  <m>B = \frac{μ_0 I R^2}{2 (R^2 + x^2)^{3/2}}</m>
+  at <m>x = R</m>: <m>31.4 ÷ 2^{3/2} = 11</m>
+  <div class="ans">11 µT</div></div></div>
+ <svg class="fig" viewBox="0 0 360 190" id="u12axis"></svg>
+ <div class="cap">Axis field of this ring. <m>R = 10</m> cm, <m>I = 5.0</m> A.</div>
+ <div class="board"><h4>Arc of angle φ, at its centre</h4><span class="m eq">B = \frac{μ_0 I φ}{4πR}</span><small><m>φ</m> in radians. Straight leads that point at the centre add nothing (<m>sin θ = 0</m>).</small></div>
+</section>
+
+<!-- 8 -->
+<section class="pg" data-ep="1" data-t="01 Practice">
+ <div class="prob"><div class="goalmini">You can add up current pieces.</div><h4>Problem set 1</h4><div class="parts">
+  <div class="part">(1) A 2.0 mm piece carries 5.0 A. Field 4.0 cm away, at 90°? <button class="reveal" data-a="#10^{−7} × \frac{5.0 × 0.0020}{0.040^2} = 6.3 × 10^{−7}# T (0.63 µT).">Answer</button></div>
+  <div class="part">(2) The same piece, at a point on its own line. <button class="reveal" data-a="Zero: #sin 0 = 0#.">Answer</button></div>
+  <div class="part">(3) Centre of a ring, <m>R = 4.0</m> cm, <m>I = 2.0</m> A. <button class="reveal" data-a="#B = \frac{μ_0 I}{2R} = \frac{1.257 × 10^{−6} × 2.0}{0.080} = 3.1 × 10^{−5}# T (31 µT).">Answer</button></div>
+  <div class="part">(4) Quarter-circle arc, <m>R = 0.20</m> m, 12 A. Field at its centre from the arc? <button class="reveal" data-a="#10^{−7} × \frac{12 × π/2}{0.20} = 9.4 × 10^{−6}# T (9.4 µT).">Answer</button></div>
+  <div class="part">(5) Straight wire with <m>a = 12</m> cm, <m>r = 5.0</m> cm, <m>I = 13</m> A. <button class="reveal" data-a="#\sqrt{a^2 + r^2} = 0.13# m, so #B = 10^{−7} × \frac{13}{0.050} × \frac{0.24}{0.13} = 4.8 × 10^{−5}# T (48 µT). An endless wire would give 52 µT.">Answer</button></div>
+  <div class="part">(6) Semicircle, <m>R = 5.0</m> cm, 8.0 A, with straight leads along the diameter. Field at the centre? <button class="reveal" data-a="Only the arc counts: #10^{−7} × \frac{8.0 × π}{0.050} = 5.0 × 10^{−5}# T (50 µT).">Answer</button></div>
+ </div></div>
+</section>
+
+<!-- 9 -->
+<section class="pg" data-ep="1" data-t="01 Mistakes and further">
+ <div class="cm"><span class="nar">Jun's homework: a long wire</span>
+  <div class="say j" data-mood="proud"><div>“Biot–Savart has <m>\frac{1}{r^2}</m>. So twice as far from my long wire, a quarter of the field.”</div></div>
+  <div class="say d shout" data-mood="wow"><div><span class="sfx s">Careful!</span> That <m>\frac{1}{r^2}</m> is for <b>one piece</b>. Add the whole line and you get <m>\frac{1}{r}</m>: 40 µT at 5 cm, 20 µT at 10 cm.</div></div></div>
+ <div class="warn"><h4>Common mistakes</h4>
+  <p class="no">Using the piece law as if it were the whole wire.</p>
+  <p class="yes">Integrate first. Long wire: <m>\frac{1}{r}</m>. Far from a ring: <m>\frac{1}{x^3}</m>.</p>
+  <p class="no">Forgetting <m>sin θ</m>.</p>
+  <p class="yes">Only the part of <m>dl</m> across the line to P counts.</p></div>
+ <div class="further"><div class="tag">Think further</div><p class="physu12p"><b>Helmholtz coils:</b> two rings of radius <m>R</m>, a distance <m>R</m> apart, currents the same way. Find <m>B</m> midway for 130 turns each, <m>R = 0.15</m> m, 2.0 A (made-up).</p>
+  <div class="part"><button class="reveal" data-a="Each ring is at #x = R/2#. Together #B = (\frac{4}{5})^{3/2} \frac{μ_0 N I}{R}#, which is #0.716 × \frac{μ_0 N I}{R}#, or #1.6 × 10^{−3}# T. The field is very even there, so labs use these coils.">Show idea</button></div></div>
+</section>
+
+<!-- 10 -->
+<section class="pg" data-ep="2" data-t="02 A walk round the wire">
+ <div class="strip"><div class="n">02</div><div><small>Episode 2 <span class="stars" data-ep="2"></span></small><h1>Ampère's law</h1></div></div>
+ <div class="goal"><b>Learning<br>goal</b><div>Link the field round any closed loop to the current through it, and use symmetry to get <m>B</m> in one line.</div></div>
+ <div class="cm"><span class="nar">A thought experiment</span>
+  <svg class="fig" viewBox="0 0 360 230" id="u12walk"></svg>
+  <div class="say j" data-mood="think"><div>I walk a circle round a wire, adding up “field along my step” × “step length”. A bigger circle has weaker field…</div></div>
+  <div class="say d" data-mood="happy"><div>…but more steps. Which wins?</div></div></div>
+ <div class="think"><div class="tag">Think first</div>
+  <div class="q"><b>1</b><div>Double the radius. What happens to <m>B × 2πr</m>? <button class="reveal" data-a="Nothing. B halves and the circle doubles.">Answer</button></div></div>
+  <div class="q"><b>2</b><div>Walk the circle backwards. What happens to the total? <button class="reveal" data-a="It changes sign: every step now goes against the field.">Answer</button></div></div></div>
+</section>
+
+<!-- 11 -->
+<section class="pg" data-ep="2" data-t="02 The law">
+ <div class="board"><h4>Ampère's law</h4>
+  <span class="m eq">∮B·dl = μ_0 I_{\t{in}}</span>
+  <small><br>Go once round <b>any</b> closed loop, adding <m>B·dl</m> (the part of <m>B</m> along each step, times the step). The total is <m>μ_0</m> times the net <b>steady</b> current passing through the loop.<br><br><m>μ_0 = 1.257 × 10^{−6}</m> T·m/A. <m>I_{\t{in}}</m>: current through any surface that has the loop as its edge. The loop is imaginary; you choose it (an <b>Ampèrian loop</b>).<br><br>Sign: curl your right fingers the way you walk. Current along your thumb counts +.</small></div>
+ <svg class="fig" viewBox="0 0 360 190" id="u12loop"></svg>
+ <div class="cap"><m>I_{\t{in}} = 8.0 − 3.0 = 5.0</m> A (⊙ counts +). The 5.0 A outside does not count.</div>
+ <p class="physu12p">So the total here is <m>1.257 × 10^{−6} × 5.0 = 6.3 × 10^{−6}</m> T·m. The sum round a loop is a <a href="u11.html#p11">line integral</a>.</p>
+ <table class="tbl"><tr><th>r (cm)</th><th>B (µT)</th><th>2πr (m)</th><th>B × 2πr (µT·m)</th></tr>
+  <tr><td>1.0</td><td>200</td><td>0.0628</td><td>12.6</td></tr><tr><td>2.0</td><td>100</td><td>0.126</td><td>12.6</td></tr><tr><td>10</td><td>20</td><td>0.628</td><td>12.6</td></tr></table>
+ <div class="cap">A long 10 A wire: <m>μ_0 I = 12.6</m> µT·m every time.</div>
+</section>
+
+<!-- 12 -->
+<section class="pg" data-ep="2" data-t="02 Why it is true">
+ <h2 class="sec">Why it is true</h2>
+ <p class="physu12p">Take one long straight wire and a lumpy loop around it. Look at one small step.</p>
+ <svg class="fig" viewBox="0 0 360 200" id="u12step"></svg>
+ <div class="cap">Only the part of the step that goes <b>round</b> counts: it has length <m>r dθ</m>.</div>
+ <div class="proof"><h4>Proof for straight wires</h4><ol>
+  <li><m>B·dl = B × (r dθ)</m>, since <m>B</m> points round.</li>
+  <li><m>B = \frac{μ_0 I}{2πr}</m>, so <m>B·dl = \frac{μ_0 I}{2π} dθ</m>. The distance has cancelled.</li>
+  <li>Once round the wire, <m>∮dθ = 2π</m>: total <m>μ_0 I</m>.</li>
+  <li><b>Wire outside the loop:</b> the angle swings out and back, <m>∮dθ = 0</m>.</li>
+  <li><b>Many wires:</b> fields add, so the totals add.</li></ol><div class="qed">∎</div></div>
+ <p class="physu12p">For wires of any shape, the same result follows from Biot–Savart with vector calculus (a longer proof). Point by point it reads <m>∇ × B = μ_0 J</m> (<m>J</m>: current per square metre), and <a href="u11.html#p25">Stokes' theorem</a> turns that back into the loop law.</p>
+</section>
+
+<!-- 13 -->
+<section class="pg" data-ep="2" data-t="02 How we know">
+ <h2 class="sec">How we know: the clamp meter</h2>
+ <p class="physu12p">An electrician closes the jaws of a clamp meter around <b>one</b> wire and reads the current without cutting anything. The jaws are a loop that senses the field all the way round.</p>
+ <svg class="fig" viewBox="0 0 360 180" id="u12clamp"></svg>
+ <div class="cap">The wire may sit anywhere inside the jaws.</div>
+ <table class="tbl"><tr><th>what is inside the jaws</th><th>reading (A)</th></tr>
+  <tr><td>wire in the middle</td><td>5.0</td></tr><tr><td>same wire near one jaw</td><td>5.0</td></tr><tr><td>a second 5.0 A wire <b>outside</b></td><td>5.0</td></tr><tr><td>both wires of the cord (out and back)</td><td>0.0</td></tr></table>
+ <div class="cap">Model readings (made-up, ideal meter).</div>
+ <p class="physu12p">Exactly Ampère: position does not matter, outside currents give zero, and only the <b>net</b> current counts. Real meters have small errors. Most clamps read AC only; DC models use a Hall sensor in the jaws.</p>
+ <div class="side"><b>Limit</b><span>This form needs <b>steady</b> currents. Maxwell later added a term for changing electric fields (<a href="physu13.html#p20">next chapter, page 20</a>).</span></div>
+</section>
+
+<!-- 14 -->
+<section class="pg" data-ep="2" data-t="02 Inside a thick wire">
+ <svg class="fig" viewBox="0 0 360 214" id="u12recipe"></svg>
+ <div class="ex"><h4><span>Example 5</span>A thick wire, radius <m>R = 2.0</m> mm, carries 20 A spread evenly. Find <m>B</m> at 1.0, 2.0 and 4.0 mm from its centre.</h4><div class="sol"><b>Solution</b>
+  loop: circle of radius <m>r</m>, so <m>∮B·dl = B × 2πr</m><span class="why">By symmetry B circles the axis, same size all round.</span>
+  inside: <m>I_{\t{in}} = I \frac{r^2}{R^2}</m><span class="why">Share of the area.</span>
+  <m>B = \frac{μ_0 I r}{2πR^2}</m> inside, <m>B = \frac{μ_0 I}{2πr}</m> outside<br>
+  at <m>r = R</m>: <m>(2 × 10^{−7}) \frac{20}{0.0020} = 2.0 × 10^{−3}</m> T
+  <div class="ans">1.0 mT, 2.0 mT, 1.0 mT</div></div></div>
+ <svg class="fig" viewBox="0 0 360 190" id="u12thick"></svg>
+ <div class="cap">It rises in a straight line, peaks at the surface, then falls like <m>\frac{1}{r}</m>.</div>
+</section>
+
+<!-- 15 -->
+<section class="pg" data-ep="2" data-t="02 Solenoid and toroid">
+ <h2 class="sec">The solenoid</h2>
+ <p class="physu12p">A <b>long, tightly wound</b> coil. Inside, <m>B</m> runs along the axis; outside it is nearly zero. Take a rectangle with one side of length <m>ℓ</m> inside.</p>
+ <svg class="fig" viewBox="0 0 360 190" id="u12sol"></svg>
+ <div class="proof"><h4>Solenoid</h4><ol>
+  <li>Inside side: <m>Bℓ</m>. Short sides: <m>B</m> is at 90° to them or zero. Outside side: zero.</li>
+  <li>Wires through the rectangle: <m>nℓ</m>, each with current <m>I</m>.</li>
+  <li><m>Bℓ = μ_0 n ℓ I</m>, so <m>B = μ_0 n I</m></li></ol><div class="qed">∎</div></div>
+ <p class="physu12p">So that is why Physics 12 has <m>μ_0</m> there. Also, <m>B</m> is the same <b>everywhere</b> inside, not just on the axis.</p>
+ <h2 class="sec">The toroid (a solenoid bent into a doughnut)</h2>
+ <svg class="fig" viewBox="0 0 360 180" id="u12toroid"></svg>
+ <div class="board"><h4>Toroid, N turns</h4><span class="m eq">B × 2πr = μ_0 N I, B = \frac{μ_0 N I}{2πr}</span><small>inside the winding. Outside it, zero (ideal).</small></div>
+ <div class="ex"><h4><span>Example 6</span><m>N = 500</m>, <m>I = 4.0</m> A. Field at <m>r = 0.20</m> m inside the winding?</h4><div class="sol"><b>Solution</b>
+  <m>B = (2 × 10^{−7}) \frac{500 × 4.0}{0.20}</m>
+  <div class="ans">2.0 mT</div></div></div>
+</section>
+
+<!-- 16 -->
+<section class="pg" data-ep="2" data-t="02 Building an MRI magnet">
+ <h2 class="sec">How an MRI magnet is built</h2>
+ <svg class="fig" viewBox="0 0 360 190" id="u12mri"></svg>
+ <p class="physu12p">A typical clinical scanner is 1.5 T. Its coil is usually <b>niobium–titanium</b> wire in liquid helium, near 4 K, where it becomes a <b>superconductor</b>: zero resistance, so the current keeps going with no power supply.</p>
+ <div class="ex"><h4><span>Example 7</span>Design a model magnet: 1.5 T with 400 A, coil length 1.5 m, radius 0.50 m (made-up sizes).</h4><div class="sol"><b>Solution</b>
+  first try, long solenoid: <m>n = \frac{B}{μ_0 I} = \frac{1.5}{1.257 × 10^{−6} × 400} = 3.0 × 10^3</m> per metre<br>
+  <m>N = n × 1.5 = 4.5 × 10^3</m> turns, wire <m>= N × 2π × 0.50 ≈ 14</m> km<br>
+  but it is not long! Add up ring fields (Example 4):
+  <m>B_{\t{mid}} = μ_0 n I × \frac{L}{\sqrt{L^2 + 4R^2}}</m>
+  <m>\frac{1.5}{\sqrt{1.5^2 + 1.0^2}} = 0.83</m>, so only <m>1.25</m> T<span class="why">A short fat coil leaks field. Wind 1/0.83 = 1.2 times as many turns.</span>
+  <div class="ans">about 3.6 × 10³ turns per metre, 17 km of wire</div></div></div>
+ <div class="see"><b>Why cold?</b><div class="physu12p">14 km of copper, 2.0 mm² (model), has about 120 Ω. At 400 A, <m>P = I^2 R</m> is about 19 MW of heat (<a href="physu11.html#p8">circuit power</a>).</div></div>
+ <div class="side"><b>Real one</b><span>Several coil sections are spaced to make the middle very even, and outer coils with reverse current cut the stray field.</span></div>
+</section>
+
+<!-- 17 -->
+<section class="pg" data-ep="2" data-t="02 Practice">
+ <div class="prob"><div class="goalmini">You can use Ampère's law.</div><h4>Problem set 2</h4><div class="parts">
+  <div class="part">(1) A loop goes once round a 3.0 A wire. <m>∮B·dl</m>? <button class="reveal" data-a="#μ_0 I = 1.257 × 10^{−6} × 3.0 = 3.8 × 10^{−6}# T·m.">Answer</button></div>
+  <div class="part">(2) A loop holds +4 A and −4 A. The total? <button class="reveal" data-a="Zero: the net current through it is zero.">Answer</button></div>
+  <div class="part">(3) <m>∮B·dl = 2.5 × 10^{−5}</m> T·m. Net current? <button class="reveal" data-a="#I = \frac{2.5 × 10^{−5}}{1.257 × 10^{−6}} = 20# A.">Answer</button></div>
+  <div class="part">(4) 800 turns over 0.40 m, 3.0 A. Field inside? <button class="reveal" data-a="#n = 2000# per metre, so #B = 1.257 × 10^{−6} × 2000 × 3.0 = 7.5 × 10^{−3}# T (7.5 mT).">Answer</button></div>
+  <div class="part">(5) Thick wire, <m>R = 1.0</m> mm, 5.0 A, even. <m>B</m> at 0.50 mm? <button class="reveal" data-a="#B = (2 × 10^{−7}) \frac{5.0 × 0.00050}{0.0010^2} = 5.0 × 10^{−4}# T (0.50 mT).">Answer</button></div>
+  <div class="part">(6) A long hollow copper pipe carries current. Field in the hollow? <button class="reveal" data-a="Zero: a circle there holds no current, and by symmetry B is the same all round it.">Answer</button></div>
+ </div></div>
+</section>
+
+<!-- 18 -->
+<section class="pg" data-ep="2" data-t="02 Mistakes and further">
+ <div class="cm"><span class="nar">Jun's homework: a loop beside a wire, not around it</span>
+  <svg class="fig" viewBox="0 0 360 150" id="u12beside"></svg>
+  <div class="say j" data-mood="proud"><div>“No current inside, so <m>∮B·dl = 0</m>, so <m>B = 0</m> on my loop.”</div></div>
+  <div class="say d shout" data-mood="wow"><div><span class="sfx s">Nope!</span> The near side adds one way, the far side the other. They cancel in the <b>sum</b>, not at each point.</div></div></div>
+ <div class="warn"><h4>Common mistake</h4>
+  <p class="no"><m>∮B·dl = 0</m> means <m>B = 0</m>.</p>
+  <p class="yes">It means zero net current through. Only <b>symmetry</b> lets you pull <m>B</m> out of the integral. (Same trap as with <a href="physu9.html#p14">Gauss</a>.)</p></div>
+ <div class="further"><div class="tag">Think further</div><p class="physu12p">A coaxial cable: <m>+I</m> in the core, <m>−I</m> in the metal tube round it. What is <m>B</m> outside the cable?</p>
+  <div class="part"><button class="reveal" data-a="Zero. A circle outside holds +I − I = 0, and symmetry makes B the same all round. The cable does not disturb its neighbours.">Show idea</button></div></div>
+</section>
+
+<!-- 19 -->
+<section class="pg" data-t="Together">
+ <div class="together"><div class="tag">Together</div>
+  <p class="physu12p">Find <m>B</m> inside an evenly filled thick wire (radius <m>R</m>, current <m>I</m>). Tap a tile, then its box.</p>
+  <p class="physu12p">Step 1. Loop: <span class="blank" data-k="circle, radius r"></span></p>
+  <p class="physu12p">Step 2. Loop sum: <m>∮B·dl =</m> <span class="blank" data-k="B × 2πr"></span></p>
+  <p class="physu12p">Step 3. Current inside: <m>I_{\t{in}} =</m> <span class="blank" data-k="I r²/R²"></span></p>
+  <p class="physu12p">Step 4. Ampère: loop sum <m>=</m> <span class="blank" data-k="μ₀ × I in"></span></p>
+  <p class="physu12p">Step 5. So <m>B =</m> <span class="blank" data-k="μ₀Ir/(2πR²)"></span></p>
+  <div class="picks"><button>I r²/R²</button><button>μ₀Ir/(2πR²)</button><button>circle, radius r</button><button>μ₀ × I in</button><button>B × 2πr</button></div>
+  <p class="done">Done! No integral over pieces at all.</p></div>
+ <svg class="fig" viewBox="0 0 360 190" id="u12core"></svg>
+ <div class="cap">Only the darker core, radius <m>r</m>, is inside the loop.</div>
+ <div class="cm"><div class="say j" data-mood="cheer"><div>Check at <m>r = R</m>: <m>\frac{μ_0 I}{2πR}</m>. It joins the outside formula!</div></div>
+  <div class="say d" data-mood="happy"><div>Always check the join.</div></div></div>
+</section>
+
+<!-- 20 -->
+<section class="pg explore" data-t="Explore: quiet cables">
+ <div class="strip"><div class="n">✦</div><div><small>Explore &amp; connect</small><h1>Quiet cables</h1></div></div>
+ <div class="cm"><span class="nar">A walk in the Lower Mainland (a story)</span>
+  <div class="say j" data-mood="wow"><div>Those lines carry hundreds of amps. Why is my compass still pointing north?</div></div>
+  <div class="say d" data-mood="point"><div>The wires come in groups whose currents add to about zero at every moment. Seen from far away, their fields nearly cancel. And AC flips 120 times a second, too fast for a needle to follow.</div></div></div>
+ <svg class="fig" viewBox="0 0 360 170" id="u12pair"></svg>
+ <div class="ex"><h4><span>Model</span>Two long wires 0.50 m apart carry 500 A in opposite directions (made-up). Compare with one wire, 10 m away.</h4><div class="sol"><b>Solution</b>
+  one wire: <m>(2 × 10^{−7}) \frac{500}{10} = 10</m> µT
+  pair, far away (<m>r</m> much bigger than <m>d</m>): <m>B ≈ \frac{μ_0 I d}{2πr^2}</m><span class="why">Two almost equal 1/r fields, subtracted.</span>
+  <m>= (2 × 10^{−7}) \frac{500 × 0.50}{10^2}</m>
+  <div class="ans">0.50 µT, twenty times less</div></div></div>
+ <p class="physu12p">The Earth's field is about 50 µT. Real lines use direct or alternating current and several wires, so their numbers differ.</p>
+ <div class="side"><b>Home</b><span>The two wires in a lamp cord run side by side for the same reason: they cancel.</span></div>
+ <div class="further"><div class="tag">Try it</div><p class="physu12p">Why are the two wires in many data cables <b>twisted</b>?</p>
+  <div class="part"><button class="reveal" data-a="Each half-twist swaps which wire is nearer, so what is left of the field (and the pickup of outside noise) tends to cancel from one twist to the next.">Show idea</button></div></div>
+</section>
+
+<!-- 21 -->
+<section class="pg tool" data-t="Tech tool: build a wire">
+ <div class="strip"><div class="n">⚙</div><div><small>Tech tool</small><h1>Build a wire from pieces</h1></div></div>
+ <div class="cm"><svg class="fig" viewBox="0 0 360 260" id="u12sim"></svg>
+  <label>Current I: <b id="physu12oi"></b><input type="range" id="physu12i" min="1" max="20" value="10"></label>
+  <label>Distance r: <b id="physu12or"></b><input type="range" id="physu12r" min="2" max="20" value="5"></label>
+  <label>Half-length a: <b id="physu12oa"></b><input type="range" id="physu12a" min="1" max="100" value="5"></label>
+  <label>Pieces N: <b id="physu12on"></b><input type="range" id="physu12n" min="2" max="100" step="2" value="10"></label>
+  <div class="read"><div>sum of N pieces<b id="physu12rs"></b></div><div>exact, this wire<b id="physu12re"></b></div><div>endless wire<b id="physu12rw"></b></div><div>this ÷ endless<b id="physu12rp"></b></div></div></div>
+ <div class="think"><div class="tag">Try these</div>
+  <div class="q"><b>1</b><div>Set <m>a = 100</m> cm and <m>N = 2</m>. Why is the sum so wrong? <button class="reveal" data-a="Two huge pieces both sit far from P, though the wire's middle is close. Pieces must be small compared with r.">Answer</button></div></div>
+  <div class="q"><b>2</b><div>Make <m>a = r</m>. What share of the endless value? <button class="reveal" data-a="#\frac{a}{\sqrt{a^2 + r^2}} = 0.71#, so 71%.">Answer</button></div></div>
+  <div class="q"><b>3</b><div>Which pieces matter most? <button class="reveal" data-a="The ones near the middle (darkest): they are closest and nearly at 90°.">Answer</button></div></div></div>
+ <div class="side"><b>Model</b><span>Each piece is treated as a dot at its middle. Only the wire shown counts, not the leads that feed it.</span></div>
+</section>
+
+<!-- 22 -->
+<section class="pg review" data-t="Review: summary">
+ <div class="strip"><div class="n">✔</div><div><small>Chapter review</small><h1>The whole chapter</h1></div></div>
+ <div class="board"><h4>Two laws</h4><span class="m eq">dB = \frac{μ_0}{4π} \frac{I dl × \t{r̂}}{r^2}</span><span class="m eq">∮B·dl = μ_0 I_{\t{in}}</span></div>
+ <table class="tbl"><tr><th>current</th><th>field B</th></tr>
+  <tr><td>long straight wire</td><td><m>\frac{μ_0 I}{2πr}</m></td></tr>
+  <tr><td>straight piece, middle</td><td><m>\frac{μ_0 I a}{2πr \sqrt{a^2 + r^2}}</m></td></tr>
+  <tr><td>arc, at its centre</td><td><m>\frac{μ_0 I φ}{4πR}</m></td></tr>
+  <tr><td>ring, centre</td><td><m>\frac{μ_0 I}{2R}</m></td></tr>
+  <tr><td>ring, on axis</td><td><m>\frac{μ_0 I R^2}{2(R^2 + x^2)^{3/2}}</m></td></tr>
+  <tr><td>inside thick wire</td><td><m>\frac{μ_0 I r}{2πR^2}</m></td></tr>
+  <tr><td>long solenoid, inside</td><td><m>μ_0 n I</m></td></tr>
+  <tr><td>toroid, inside</td><td><m>\frac{μ_0 N I}{2πr}</m></td></tr></table>
+ <div class="sum"><h4>Which tool?</h4><p class="physu12p"><span class="hl">High symmetry → Ampère.</span><br><span class="hl">Any other shape → Biot–Savart.</span></p></div>
+</section>
+
+<!-- 23 -->
+<section class="pg review" data-t="Review: 1–7">
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>1 &nbsp;A 1.0 cm piece carries 10 A. P is 0.10 m away, straight ahead on the piece's line. <m>dB</m> at P?</h4>
+  <div class="mc">
+   <button data-w="You left out sin θ. Here θ = 0, so #1.0 × sin 0 = 0#; 1.0 µT is the value at 90°. Rule: dB has a sin θ.">1.0 µT</button>
+   <button data-r="#θ = 0#, so #sin θ = 0#.">zero</button>
+   <button data-w="That uses 1/r and no angle: #10^{−7} × 10 × 0.010 ÷ 0.10 = 0.10# µT. On the line sin 0 = 0 anyway. Rule: no field along the piece's own line.">0.10 µT</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>2 &nbsp;A flat coil has 20 turns, <m>R = 5.0</m> cm, <m>I = 1.5</m> A. Field at the centre?</h4>
+  <div class="part"><button class="reveal" data-a="#B = \frac{μ_0 N I}{2R}#<br>#= \frac{1.257 × 10^{−6} × 20 × 1.5}{0.10}#<br>#= 3.8 × 10^{−4}# T (0.38 mT).">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>3 &nbsp;A circle round a long wire is made twice as big. <m>∮B·dl</m> …</h4>
+  <div class="mc">
+   <button data-w="B halves, but the path doubles: for 10 A, #100 µT × 0.126 m# and #50 µT × 0.251 m# both give 12.6 µT·m. Rule: the loop sum depends only on the current inside.">halves</button>
+   <button data-w="The path doubles but B halves: 2 × ½ = 1. Rule: the loop sum depends only on the current inside.">doubles</button>
+   <button data-r="Always #μ_0 I#.">stays the same</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>4 &nbsp;Find <m>∮B·dl</m> for a loop round a 15 A wire.</h4>
+  <div class="part"><button class="reveal" data-a="#1.257 × 10^{−6} × 15 = 1.9 × 10^{−5}# T·m.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>5 &nbsp;A ring's radius is doubled, same current. The field at its centre…</h4>
+  <div class="mc">
+   <button data-w="Each piece is ¼ as strong, but there are twice as many: ¼ × 2 = ½. With 31 µT before, now 16 µT, not 7.9. Rule: centre field μ₀I/(2R).">is a quarter</button>
+   <button data-r="#\frac{μ_0 I}{2R}# goes as #1/R#.">is half</button>
+   <button data-w="The pieces get farther: 5.0 A gives 31 µT at R = 10 cm but 16 µT at 20 cm. Rule: centre field goes as 1/R.">stays the same</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>6 &nbsp;Two half circles, radii 0.10 m and 0.20 m, same centre, joined by straight radial wires into one loop, 6.0 A. Field at the centre?</h4>
+  <div class="part"><button class="reveal" data-a="The radial wires add nothing. The arcs carry current opposite ways: #B = \frac{μ_0 I}{4}(\frac{1}{0.10} − \frac{1}{0.20})#<br>#= 9.4 × 10^{−6}# T. The inner arc wins.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>7 &nbsp;A long solenoid is stretched to twice its length (same turns, same current). The field inside…</h4>
+  <div class="mc">
+   <button data-w="Total turns are the same, but turns per metre halve: 2000 per m at 2.0 A gives 5.0 mT, 1000 gives 2.5 mT. Rule: B = μ₀nI with n = N/L.">stays the same</button>
+   <button data-w="Turns per metre fell, not rose: 2000 to 1000 per m, so 5.0 mT to 2.5 mT. Rule: B = μ₀nI with n = N/L.">doubles</button>
+   <button data-r="#n# halves, so #B# halves (still a long coil).">halves</button></div></div>
+</section>
+
+<!-- 24 -->
+<section class="pg review boss" data-t="Review: 8–14 boss battle">
+ <div class="strip"><div class="n">☠</div><div><small>Problems 8–14</small><h1>Boss battle!</h1></div></div>
+ <div class="hp">BOSS HP <i></i></div>
+ <svg class="fig" viewBox="0 0 360 130" id="u12boss"></svg>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>8 &nbsp;Coaxial cable: +3.0 A in the core, −3.0 A in the tube. <m>B</m> at 2.0 mm (between them) and outside?</h4>
+  <div class="part"><button class="reveal" data-a="Between: only the core counts, #(2 × 10^{−7}) \frac{3.0}{0.0020} = 3.0 × 10^{−4}# T (0.30 mT). Outside: net current 0, so B = 0.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>9 &nbsp;For which does Ampère's law give <m>B</m> in one line?</h4>
+  <div class="mc">
+   <button data-w="A short piece looks different at its ends and middle: with 10 A, at 5 cm from the middle of a 10 cm wire B is 28 µT, not the long-wire 40. Rule: Ampère needs B constant on an easy loop.">a short straight wire</button>
+   <button data-w="Near a corner of a square loop the field differs from mid-side, so no easy loop has constant B. Rule: the law is true, but not helpful, without symmetry.">a square loop</button>
+   <button data-r="#B# is along the axis inside and nearly zero outside, so a rectangle does it.">a very long solenoid</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>10 &nbsp;A square loop, side 0.20 m, 5.0 A. Field at its centre?</h4>
+  <div class="part"><button class="reveal" data-a="One side: #a = r = 0.10# m, #B_1 = 10^{−7} × \frac{5.0}{0.10} × \frac{0.20}{0.141} = 7.07 × 10^{−6}# T. Four sides point the same way: 28 µT. (A circle of radius 0.10 m gives 31 µT.)">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>11 &nbsp;A loop lies beside a long wire and does not go round it. Which is true?</h4>
+  <div class="mc">
+   <button data-w="A 10 A wire 5.0 cm away still gives 40 µT at that point. Only the total round the loop is zero. Rule: zero loop sum is not zero field.">B = 0 on the loop</button>
+   <button data-r="Positive and negative steps cancel.">∮B·dl = 0 but B ≠ 0</button>
+   <button data-w="Outside currents add nothing to the total: the angle swings out and back, #∮dθ = 0#, not μ₀ × 10 A = 12.6 µT·m. Rule: only current through the loop counts.">∮B·dl = μ₀I</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>12 &nbsp;For a ring of radius 0.10 m, at what <m>x</m> on the axis is <m>B</m> half its centre value?</h4>
+  <div class="part"><button class="reveal" data-a="#(\frac{R^2}{R^2 + x^2})^{3/2} = \frac{1}{2}#, so #x = R \sqrt{2^{2/3} − 1} = 0.766R = 7.7# cm.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>13 &nbsp;Two close parallel wires carry equal opposite currents. Far away, the field falls like…</h4>
+  <div class="mc">
+   <button data-w="That is one wire. Two opposite ones almost cancel: at 10 m, with 500 A and 0.50 m spacing, 0.50 µT, not 10 µT. Rule: subtract two nearly equal 1/r fields.">1/r</button>
+   <button data-r="#B ≈ \frac{μ_0 I d}{2πr^2}#.">1/r²</button>
+   <button data-w="It cancels exactly only if the wires sit on top of each other. With spacing d some is left (0.50 µT in the model). Rule: nearly zero is not zero.">it is exactly zero</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Boss</span>14 &nbsp;A wire of radius 2.0 mm carries 12 A, but unevenly: current per m² is <m>J = cs</m> (<m>s</m>: distance from the axis). Find <m>B</m> at 1.0 mm and at 4.0 mm.</h4>
+  <div class="part"><button class="reveal" data-a="Thin rings: #I_{\t{in}} = ∫_0^r cs × 2πs ds# grows like #r^3#. So #I_{\t{in}}#(1.0 mm) #= 12 × \frac{1}{8} = 1.5# A and #B = (2 × 10^{−7}) \frac{1.5}{0.0010} = 0.30# mT. Outside: #(2 × 10^{−7}) \frac{12}{0.0040} = 0.60# mT.">Show solution</button><a class="physu12go" href="u10.html#p19">Why 2πs ds? Maths U10, polar pieces ›</a></div></div>
+ <div class="cm clear"><span class="sfx">Chapter clear!</span>
+  <div class="say j" data-mood="proud"><div>Symmetry: Ampère. No symmetry: pieces.</div></div></div>
+</section>
+
+<!-- 25 -->
+<section class="pg" data-t="Milestone check">
+ <h2 class="sec">Milestone check</h2>
+ <div class="cm"><svg class="fig" viewBox="0 0 360 130" id="u12mile"></svg>
+  <div class="say d" data-mood="point"><div>Milestone 4, first-year electricity and magnetism. Its first goal is Gauss and Ampère: you now have both. Try without looking back.</div></div></div>
+ <div class="prob"><h4>I can add up pieces.</h4><div class="part">Derive the field at the centre of a ring. <button class="reveal" data-a="Each piece: #\frac{μ_0 I dl}{4πR^2}#, all along the axis. #∮dl = 2πR#, so #B = \frac{μ_0 I}{2R}#.">Check</button></div><a class="physu12go" href="#p7">Not yet? Page 7 ›</a></div>
+ <div class="prob"><h4>I can use Ampère's law.</h4><div class="part">Derive the solenoid field from memory. <button class="reveal" data-a="Rectangle of inside length #ℓ#: #Bℓ = μ_0 n ℓ I#, so #B = μ_0 n I#.">Check</button></div><a class="physu12go" href="#p15">Not yet? Page 15 ›</a></div>
+ <div class="prob"><h4>I can explain an MRI magnet.</h4><div class="part">Three reasons for its design. <button class="reveal" data-a="Many turns for a big nI; superconducting cold wire so there is no resistive heating; spaced coil sections for an even field (and reverse coils to contain it).">Check</button></div><a class="physu12go" href="#p16">Not yet? Page 16 ›</a></div>
+ <div class="cm"><div class="say j" data-mood="wow"><div>Next: change the field and something happens to the wire.</div></div>
+  <div class="say d" data-mood="happy"><div>Induction. It runs the whole power grid.</div></div></div>
+</section>
+</div>
+
+<nav id="bar"><button id="prev">‹</button><button id="cbtn">Contents</button><span id="pno"></span><button class="nx" id="next">Next ›</button></nav>
+<div id="toc"><div><h3>Contents</h3><div id="tocl"></div></div></div>
+<script src="book.js"></script>
+<script src="toon.js"></script>
+<script>
+toonFeedback.right=['j','happy'];
+/* keep a question's words and maths in one line of text */
+document.querySelectorAll('.parts .part').forEach(p=>{const b=p.querySelector('.reveal'),t=document.createElement('span');while(p.firstChild!==b)t.append(p.firstChild);p.prepend(t)});
+
+const physu12_K='#1d2433',physu12_B='#2f7de1',physu12_R='#d23c4a',physu12_G='#0e7c75',physu12_V='#7a5cd6',physu12_D='#5b6576',physu12_O='#d96b1f';
+const physu12_t=(x,y,t,c=physu12_K,a='middle',s=12)=>label(x,y,t,{c,a,s});
+const physu12_r=(x,y,w,h,f,o='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}" ${o}/>`;
+const physu12_c=(x,y,r,f,o=`stroke="${physu12_K}" stroke-width="2"`)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" ${o}/>`;
+/* current or field through the page: out (dot) or in (cross) */
+const physu12_out=(x,y,r=9,f='#ffd166')=>physu12_c(x,y,r,f)+physu12_c(x,y,r*.28,physu12_K,'');
+const physu12_in=(x,y,r=9,f='#8ec5ff')=>{const d=r*.55;return physu12_c(x,y,r,f)+stroke(`M${x-d} ${y-d}L${x+d} ${y+d}M${x+d} ${y-d}L${x-d} ${y+d}`,physu12_K,2)};
+const physu12_dash=(d,c=physu12_V,w=2)=>stroke(d,c,w,'stroke-dasharray="6 5"');
+const physu12_circ=(x,y,r)=>`M${x-r} ${y}a${r} ${r} 0 1 0 ${2*r} 0a${r} ${r} 0 1 0 ${-2*r} 0`;
+/* a circle of field with arrow heads, counterclockwise on screen */
+const physu12_bcirc=(x,y,r,c=physu12_B,w=2)=>stroke(physu12_circ(x,y,r),c,w)+[0,Math.PI].map(t=>{const px=x+r*Math.cos(t),py=y+r*Math.sin(t),tx=Math.sin(t),ty=-Math.cos(t);return arrow(+(px-tx*6).toFixed(1),+(py-ty*6).toFixed(1),+(px+tx*6).toFixed(1),+(py+ty*6).toFixed(1),c,w)}).join('');
+
+/* cover */
+S('u12cover',bg(190,'#eaf6ff')+[0,1,2,3,4,5].map(i=>`<ellipse cx="${120+i*24}" cy="108" rx="13" ry="46" fill="none" stroke="${physu12_O}" stroke-width="5"/>`).join('')+[92,108,124].map(y=>arrow(86,y,276,y,physu12_B,2.5)).join('')+toonAt('j','wow',2,100,1.05)+toonAt('d','point',276,100,1.05)+`<text x="180" y="34" text-anchor="middle" font-family="Bangers,Impact,sans-serif" font-size="26" fill="${physu12_K}">WIND IT UP!</text>`);
+
+/* power line at the ferry terminal */
+S('u12ferry',bg(170,'#dff1ff')+physu12_r(0,130,360,40,'#7cc4ff')+physu12_r(0,130,150,40,'#c9c2ae')+stroke('M60 130L75 28L90 130M63 108H87M68 70H82M50 40H100',physu12_K,2.5)+stroke('M290 130L302 28L314 130M293 108H311M298 70H306M280 40H324',physu12_K,2.5)+stroke('M50 40Q175 82 280 40M100 40Q212 82 324 40',physu12_K,1.5)+`<path d="M215 138h105l-14 20h-76z" fill="#fff" stroke="${physu12_K}" stroke-width="2"/>`+physu12_r(238,122,56,16,'#fff',`stroke="${physu12_K}" stroke-width="2"`)+toonAt('j','think',100,88,.75)+physu12_t(180,20,'power lines (story)',physu12_D));
+
+/* one current piece */
+S('u12piece',bg(200)+stroke('M30 160H330',physu12_K,3)+arrow(90,160,150,160,physu12_R,7)+physu12_t(120,184,'I dl',physu12_R)+arrow(120,160,246,62,physu12_D,2)+physu12_t(172,100,'r',physu12_D)+arrow(150,137,175,118,physu12_G,3.5)+physu12_t(184,135,'r̂',physu12_G)+stroke('M152 160A32 32 0 0 0 145 140',physu12_K,1.5)+physu12_t(166,152,'θ')+physu12_out(258,52,13)+physu12_t(276,56,'P: dB out',physu12_B,'start'));
+
+/* Biot and Savart's needle */
+S('u12needle',bg(180)+stroke('M70 10V170',physu12_O,7)+arrow(70,70,70,30,physu12_K,2.5)+physu12_t(58,40,'I',physu12_K,'end',14)+stroke('M250 8V70',physu12_K,1.2)+`<ellipse cx="250" cy="90" rx="62" ry="22" fill="none" stroke="${physu12_D}" stroke-dasharray="4 4"/><path d="M196 79L250 84L304 101L250 96Z" fill="#cfd6e2" stroke="${physu12_K}" stroke-width="1.5"/><path d="M250 84L304 101L250 96Z" fill="${physu12_R}"/>`+arrow(70,130,250,130,physu12_D,1.5)+arrow(250,130,70,130,physu12_D,1.5)+physu12_t(160,148,'r')+physu12_t(250,62,'thread',physu12_D,'start',11)+physu12_t(250,170,'count 20 swings',physu12_D));
+
+/* straight segment */
+S('u12seg',bg(180)+stroke('M60 140H300',physu12_O,7)+arrow(96,140,130,140,physu12_K,2.5)+physu12_t(60,166,'−a')+physu12_t(300,166,'a')+physu12_t(180,166,'0')+stroke('M180 140V40',physu12_D,1.5,'stroke-dasharray="4 4"')+physu12_t(190,96,'r',physu12_D,'start')+stroke('M250 140L180 40',physu12_G,2)+physu12_t(228,82,'s',physu12_G,'start')+stroke('M242 140H260',physu12_R,9)+physu12_t(250,158,'x, dx',physu12_R)+stroke('M268 140A18 18 0 0 0 239.7 125.3',physu12_K,1.5)+physu12_t(266,124,'θ')+physu12_out(180,30,10)+physu12_t(166,34,'P',physu12_K,'end',14));
+
+/* ring on its axis */
+S('u12ring',bg(180)+`<ellipse cx="80" cy="94" rx="24" ry="62" fill="none" stroke="${physu12_O}" stroke-width="6"/>`+stroke('M80 94H345',physu12_D,1.5,'stroke-dasharray="4 4"')+stroke('M80 32L240 94',physu12_G,2)+stroke('M80 156L240 94',physu12_G,1,'stroke-dasharray="3 3"')+arrow(240,94,264,32,physu12_B,2.5)+arrow(240,94,264,156,'#9fc0ee',2)+arrow(240,94,320,94,physu12_R,3.5)+physu12_out(80,32,7)+physu12_t(80,18,'dl out (top)')+stroke('M80 94V32',physu12_K,1.5)+physu12_t(66,66,'R',physu12_K,'end')+physu12_t(158,110,'x')+physu12_t(150,54,'s',physu12_G)+physu12_t(276,30,'dB',physu12_B,'start')+physu12_t(322,112,'total',physu12_R));
+
+/* axis graph */
+{const p=plot('u12axis',x=>31.4/Math.pow(1+(x/10)**2,1.5),-30,30,-4,38);
+S('u12axis',p.svg+plotTicks(p,190,[[-20,'−20'],[-10,'−10'],[10,'10'],[20,'20']],[[10,'10'],[20,'20']])+plotDot(p,0,31.4)+plotDot(p,10,11.1)+physu12_t(p.X(0)+40,p.Y(31.4)+4,'31 µT')+physu12_t(p.X(10)+28,p.Y(11.1)-4,'11 µT')+physu12_t(344,p.Y(0)-8,'x (cm)',physu12_D,'end',11)+physu12_t(p.X(0)-8,14,'B (µT)',physu12_D,'end',11))}
+
+/* walk round the wire */
+S('u12walk',bg(230)+physu12_bcirc(180,115,46)+physu12_bcirc(180,115,96,physu12_G)+physu12_out(180,115,12)+physu12_t(180,142,'I out')+toonAt('j','think',258,30,.7)+physu12_t(16,24,'radius r: field B',physu12_B,'start')+physu12_t(344,220,'radius 2r: field B/2',physu12_G,'end'));
+
+/* ampere loop with currents */
+S('u12loop',bg(190)+`<path d="M60 90C50 30 130 20 180 34C250 52 270 96 232 142C190 184 80 160 60 90Z" fill="rgba(122,92,214,.10)" stroke="${physu12_V}" stroke-width="3"/>`+arrow(134,27,112,32,physu12_V,3)+physu12_out(120,88,13)+physu12_t(120,120,'8.0 A out')+physu12_in(192,110,13)+physu12_t(192,142,'3.0 A in')+physu12_out(310,62,13)+physu12_t(310,94,'5.0 A out')+physu12_t(60,180,'loop, walked anticlockwise',physu12_V,'start'));
+
+/* one step of the loop */
+S('u12step',bg(200)+`<path d="M70 120C60 30 170 30 240 42C330 60 320 180 210 180C120 180 76 165 70 120Z" fill="none" stroke="${physu12_V}" stroke-width="2.5"/>`+physu12_out(140,120,10)+stroke('M140 120L295.6 75.4M140 120L261 47',physu12_D,1.2)+stroke('M261 47L295.6 75.4',physu12_R,4)+stroke('M261 47A141.3 141.3 0 0 1 275.8 81.1',physu12_B,4)+stroke('M186 107A48 48 0 0 0 181 95',physu12_K,1.5)+physu12_t(196,98,'dθ')+physu12_t(200,132,'r',physu12_D)+physu12_t(298,56,'dl',physu12_R)+physu12_t(250,100,'r dθ',physu12_B)+physu12_t(140,148,'wire',physu12_K));
+
+/* clamp meter */
+S('u12clamp',bg(180)+`<circle cx="100" cy="72" r="48" fill="none" stroke="${physu12_O}" stroke-width="14"/>`+physu12_r(86,120,28,48,'#ffd166',`stroke="${physu12_K}" stroke-width="2"`)+physu12_out(118,62,11)+physu12_dash(physu12_circ(118,62,24),physu12_B)+physu12_in(230,72,11)+physu12_t(230,100,'other wire: outside')+physu12_r(240,124,92,36,'#21473f','rx="6"')+`<text x="286" y="148" text-anchor="middle" font-size="18" font-weight="800" fill="#ffe48a">5.0 A</text>`+arrow(120,142,236,142,physu12_D,1.5));
+
+/* recipe */
+S('u12recipe',bg(214)+[['1. Symmetry: which way can B point?','#e3f6f4'],['2. Loop: B along it, or across it','#e8f1fd'],['3. Count the current through','#f0ebff'],['4. B × length = μ₀ × current in','#fff6d9']].map(([s,c],i)=>physu12_r(30,8+i*52,300,36,c,`rx="10" stroke="${physu12_K}" stroke-width="1.5"`)+physu12_t(180,31+i*52,s,physu12_K,'middle',13)+(i<3?arrow(180,44+i*52,180,60+i*52,physu12_K,2):'')).join(''));
+
+/* thick wire graph, R = 2 mm, I = 20 A */
+{const p=plot('u12thick',r=>r<=2?r:4/r,0,10,-.3,2.4);
+S('u12thick',p.svg+plotTicks(p,190,[[2,'2'],[4,'4'],[6,'6'],[8,'8']],[[1,'1'],[2,'2']])+plotSeg(p,2,0,2,2,'#9aa3b2',1.5,'4 4')+plotDot(p,1,1)+plotDot(p,2,2)+plotDot(p,4,1)+physu12_t(p.X(2)+8,p.Y(2)-4,'r = R',physu12_K,'start')+physu12_t(344,p.Y(0)-8,'r (mm)',physu12_D,'end',11)+physu12_t(p.X(0)+8,14,'B (mT)',physu12_D,'start',11))}
+
+/* solenoid with rectangle */
+S('u12sol',bg(190)+Array.from({length:12},(_,i)=>physu12_out(40+i*25.5,50,8)+physu12_in(40+i*25.5,140,8)).join('')+[82,110].map(y=>arrow(34,y,326,y,physu12_B,2.5)).join('')+physu12_dash('M110 24H250V96H110Z',physu12_R,3)+arrow(150,96,190,96,physu12_R,3)+physu12_t(284,101,'side ℓ',physu12_R)+physu12_t(180,16,'outside: B ≈ 0')+physu12_t(180,174,'top: current out ⊙, bottom: in ⊗',physu12_D,'middle',11)+physu12_t(312,76,'B',physu12_B,'middle',14));
+
+/* toroid */
+S('u12toroid',bg(180)+physu12_c(180,90,78,'#fde7cf')+physu12_c(180,90,40,'#f4f6f9')+Array.from({length:24},(_,i)=>{const t=i*Math.PI/12,p=r=>`${(180+r*Math.cos(t)).toFixed(1)} ${(90+r*Math.sin(t)).toFixed(1)}`;return stroke(`M${p(39)}L${p(79)}`,physu12_O,3)}).join('')+physu12_dash(physu12_circ(180,90,59),physu12_B,3)+stroke('M180 90L221.7 48.3',physu12_K,1.5)+physu12_t(186,74,'r')+physu12_t(300,32,'loop',physu12_B)+physu12_t(52,160,'N turns',physu12_O));
+
+/* MRI cutaway */
+S('u12mri',bg(190)+physu12_r(40,24,280,142,'#dfe7f2',`rx="30" stroke="${physu12_K}" stroke-width="2"`)+physu12_r(56,68,248,56,'#fff',`stroke="${physu12_K}" stroke-width="1.5"`)+[[72,26],[112,14],[166,28],[234,14],[264,26]].map(([x,w])=>physu12_r(x,46,w,18,physu12_O,`stroke="${physu12_K}"`)+physu12_r(x,128,w,18,physu12_O,`stroke="${physu12_K}"`)).join('')+arrow(86,86,274,86,physu12_B,2.5)+arrow(86,106,274,106,physu12_B,2.5)+physu12_t(180,101,'even field: 1.5 T',physu12_B)+physu12_t(180,39,'coils in liquid helium, 4 K',physu12_K,'middle',11)+physu12_t(180,162,'patient tube in the middle',physu12_D,'middle',11)+physu12_t(180,184,'cut along the length (simplified)',physu12_D,'middle',11));
+
+/* loop beside a wire */
+S('u12beside',bg(150)+physu12_out(70,76,12)+physu12_t(70,104,'10 A')+[[50,.9],[110,.45]].map(([r,h])=>stroke(`M${70+r*Math.cos(h)} ${76-r*Math.sin(h)}A${r} ${r} 0 0 1 ${70+r*Math.cos(h)} ${76+r*Math.sin(h)}`,physu12_B,1.5,'stroke-dasharray="3 4"')).join('')+(()=>{const q=(r,t)=>`${(70+r*Math.cos(t)).toFixed(1)} ${(76+r*Math.sin(t)).toFixed(1)}`;return `<path d="M${q(90,.42)}A90 90 0 0 0 ${q(90,-.42)}L${q(180,-.24)}A180 180 0 0 1 ${q(180,.24)}Z" fill="rgba(122,92,214,.10)" stroke="${physu12_V}" stroke-width="3"/>`})()+arrow(160,90,160,62,physu12_R,3)+arrow(250,66,250,86,physu12_R,3)+physu12_t(132,18,'near: strong B, short path',physu12_K,'start',11)+physu12_t(132,142,'far: weak B, long path',physu12_K,'start',11));
+
+/* core of the thick wire */
+S('u12core',bg(190)+physu12_c(180,95,76,'#fde7cf')+physu12_c(180,95,44,'#f7a85a','')+physu12_dash(physu12_circ(180,95,44),physu12_V,3)+stroke('M180 95H256',physu12_K,1.5)+stroke('M180 95L149 63.9',physu12_K,1.5)+physu12_t(224,89,'R')+physu12_t(160,92,'r')+physu12_out(180,95,7)+physu12_t(290,30,'wire',physu12_O)+physu12_t(64,30,'loop',physu12_V));
+
+/* two opposite wires */
+S('u12pair',bg(170)+physu12_bcirc(70,85,52,'#7cc4ff')+stroke(physu12_circ(118,85,52),'#ffb26b',2)+physu12_out(70,85,11)+physu12_in(118,85,11)+physu12_t(94,158,'d = 0.50 m')+physu12_c(320,85,5,physu12_R)+arrow(130,85,310,85,physu12_D,1.5)+physu12_t(236,76,'r = 10 m',physu12_D)+physu12_t(320,110,'0.50 µT',physu12_R)+physu12_t(236,28,'far away they almost cancel',physu12_K,'middle',11));
+
+/* boss and milestone */
+S('u12boss',bg(130,'#f0ebff')+`<path d="M180 16l52 30v42l-52 30-52-30V46z" fill="${physu12_V}" stroke="${physu12_K}" stroke-width="2.5"/>`+physu12_bcirc(180,67,28,'#ffe48a',3)+physu12_out(180,67,9)+toonAt('j','cheer',24,42,.95)+toonAt('d','point',262,42,.95));
+S('u12mile',bg(130,'#fff6d9')+stroke('M20 100H340',physu12_K,3)+[[60,'1'],[130,'2'],[200,'3'],[270,'4']].map(([x,n],i)=>physu12_c(x,100,13,i<3?'#37c6b6':'#ffc93c')+physu12_t(x,105,n)).join('')+stroke('M270 86V34',physu12_K,2.5)+`<path d="M271 34h40l-10 12 10 12h-40z" fill="${physu12_R}" stroke="${physu12_K}"/>`+toonAt('j','proud',282,62,.5)+physu12_t(130,44,'Gauss ✓   Ampère ✓',physu12_K,'middle',15));
+
+/* simulation: a finite straight wire cut into N pieces */
+{const $=i=>document.getElementById(i);
+const draw=()=>{const I=+$('physu12i').value,r=+$('physu12r').value,a=+$('physu12a').value,N=+$('physu12n').value;
+ const R=r/100,A=a/100,dx=2*A/N,dB=Array.from({length:N},(_,k)=>{const x=-A+(k+.5)*dx;return 1e-7*I*dx*R/Math.pow(x*x+R*R,1.5)*1e6});
+ const sum=dB.reduce((s,v)=>s+v,0),ex=1e-7*I/R*2*A/Math.hypot(A,R)*1e6,inf=2e-7*I/R*1e6,f=v=>v.toFixed(1)+' µT';
+ $('physu12oi').textContent=I+' A';$('physu12or').textContent=r+' cm';$('physu12oa').textContent=a+' cm';$('physu12on').textContent=N;
+ $('physu12rs').textContent=f(sum);$('physu12re').textContent=f(ex);$('physu12rw').textContent=f(inf);$('physu12rp').textContent=Math.round(ex/inf*100)+'%';
+ /* same scale both ways */
+ const s=Math.min(160/a,100/r),x0=180-a*s,w=2*a*s/N,wy=140,py=wy-r*s,max=Math.max(...dB);
+ let h=bg(260)+stroke(`M180 ${wy}V${py}`,physu12_D,1.5,'stroke-dasharray="4 4"');
+ dB.forEach((v,k)=>{h+=physu12_r(+(x0+k*w).toFixed(2),wy-5,+w.toFixed(2),10,`rgba(217,107,31,${(.15+.85*v/max).toFixed(2)})`,N<=40?`stroke="${physu12_K}" stroke-width=".8"`:'')+physu12_r(+(x0+k*w).toFixed(2),+(240-70*v/max).toFixed(1),+Math.max(.8,w-(w>4?1:0)).toFixed(2),+(70*v/max).toFixed(1),physu12_B)});
+ h+=physu12_c(180,py,6,physu12_R)+physu12_t(192,py+4,'P',physu12_K,'start',13)+physu12_t(180,162,'field from each piece (tallest = '+max.toPrecision(2)+' µT)',physu12_D,'middle',11)+stroke('M20 240H340','#9aa3b2',1.5)+physu12_t(16,22,'wire: '+(2*a)+' cm long',physu12_O,'start',11)+physu12_t(180,255,'along the wire →',physu12_D,'middle',11);
+ $('u12sim').innerHTML=h};
+['physu12i','physu12r','physu12a','physu12n'].forEach(i=>$(i).addEventListener('input',draw));draw()}
+</script>
+</body>
+</html>

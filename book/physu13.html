@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Physics U13: Induction and AC</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=STIX+Two+Text:ital,wght@0,500;1,500&family=Bangers&display=swap">
+<link rel="stylesheet" href="book.css">
+<style>
+/* this chapter only (shared look: book.css) */
+.ex h4 .m,.ex h4 .m span{color:inherit;font-weight:inherit;margin:0}
+.parts .part>span{flex:1 1 100%}
+.physu13p{font-size:15px}
+.physu13go{display:block;margin-top:6px;font-size:13px;font-weight:700;color:var(--teal2)}
+</style>
+</head>
+<body>
+<div id="book">
+
+<!-- 1 -->
+<section class="pg" data-t="Cover">
+<div class="cm cover">
+  <span class="six" style="font-size:44px">U13</span>
+  <span class="ep">PHYSICS · UNIVERSITY YEAR 2</span>
+  <h1 style="font-size:34px;margin-top:30px">Induction and AC</h1>
+  <p style="color:#1d2433;font-weight:700">The grid that powers your house</p>
+  <svg class="fig" viewBox="0 0 360 190" id="physu13_cover"></svg>
+ </div>
+ <div class="quote">Pull a running vacuum cleaner’s plug out of the wall and you may see a spark. The wall gives only about 170 V. What makes the jump?<small>You will answer this on pages 6 and 7.</small></div>
+ <div class="cast">
+  <div><svg viewBox="0 0 80 80" data-who="j" data-mood="happy"></svg><span><b>Jun</b><br>Knows Faraday’s law with Δ. Is about to meet it with an integral.</span></div>
+  <div><svg viewBox="0 0 80 80" data-who="d" data-mood="point"></svg><span><b>Professor Delta</b><br>A cat shaped like Δ. Today the Δ shrinks into a <m>d</m>.</span></div>
+ </div>
+ <div class="mapc">
+  <div><b>?</b>Get ready<em style="margin-left:auto;color:var(--dim);font-style:normal">p. 2</em></div>
+  <div><b>01</b>Inductance, RL and LC<em style="margin-left:auto;color:var(--dim);font-style:normal">p. 3</em></div>
+  <div><b style="color:var(--teal)">✎</b>Together<em style="margin-left:auto;color:var(--dim);font-style:normal">p. 12</em></div>
+  <div><b>02</b>AC circuits and phasors<em style="margin-left:auto;color:var(--dim);font-style:normal">p. 13</em></div>
+  <div><b>03</b>Maxwell’s equations<em style="margin-left:auto;color:var(--dim);font-style:normal">p. 19</em></div>
+  <div><b style="color:var(--coral)">✦</b>Explore: the BC grid<em style="margin-left:auto;color:var(--dim);font-style:normal">p. 21</em></div>
+  <div><b style="color:var(--blue)">⚙</b>Tech tool: the resonance lab<em style="margin-left:auto;color:var(--dim);font-style:normal">p. 22</em></div>
+  <div><b style="color:var(--violet)">✔</b>Review and boss battle<em style="margin-left:auto;color:var(--dim);font-style:normal">p. 23</em></div>
+  <div><b style="color:var(--violet)">⚑</b>Milestone check<em style="margin-left:auto;color:var(--dim);font-style:normal">p. 26</em></div>
+ </div>
+ <div class="hint">Swipe left or tap Next to turn the page →</div>
+</section>
+
+<!-- 2 -->
+<section class="pg" data-t="Get ready">
+<div class="cm"><span class="nar">Warm-up</span>
+  <div class="say j" data-mood="proud"><div>Induction? I did it in Grade 12. Move a magnet, get a voltage.</div></div>
+  <div class="say d" data-mood="happy"><div>Good. Six checks. Then we turn that into calculus.</div></div></div>
+ <div class="ready"><div class="from">Grade 12 · Magnetic flux</div>
+  <h4>1 &nbsp;A 0.060 m² loop faces a 0.50 T field straight on. Flux?</h4>
+  <div class="part"><button class="reveal" data-a="#Φ = BA cos 0° = 0.50 × 0.060 = 0.030# Wb (weber).">Show answer</button></div>
+  <a class="physu13go" href="phys12.html#p4">Rusty? Physics 12, flux ›</a></div>
+ <div class="ready"><div class="from">Grade 12 · Faraday’s law</div>
+  <h4>2 &nbsp;That flux drops to zero in 0.10 s through 100 turns. Average emf?</h4>
+  <div class="part"><button class="reveal" data-a="#ε = N\frac{|ΔΦ|}{Δt} = 100 × \frac{0.030}{0.10} = 30# V.">Show answer</button></div>
+  <a class="physu13go" href="phys12.html#p7">Rusty? Physics 12, Faraday ›</a></div>
+ <div class="ready"><div class="from">Grade 12 · Lenz’s law</div>
+  <h4>3 &nbsp;Which way does an induced current act?</h4>
+  <div class="part"><button class="reveal" data-a="So that its own magnetic field opposes the <b>change</b> in flux that made it.">Show answer</button></div>
+  <a class="physu13go" href="phys12.html#p12">Rusty? Physics 12, Lenz ›</a></div>
+ <div class="ready"><div class="from">Physics U11 · RC circuits</div>
+  <h4>4 &nbsp;For <m>R = 10</m> kΩ and <m>C = 200</m> µF, find <m>τ = RC</m>.</h4>
+  <div class="part"><button class="reveal" data-a="#τ = 10000 × 200 × 10^{−6} = 2.0# s.">Show answer</button></div>
+  <a class="physu13go" href="physu11.html#p15">Rusty? U11, time constant ›</a></div>
+ <div class="ready"><div class="from">Calculus · derivative of sine</div>
+  <h4>5 &nbsp;Differentiate <m>I(t) = 3 sin(100t)</m>.</h4>
+  <div class="part"><button class="reveal" data-a="#\frac{dI}{dt} = 300 cos(100t)#. The 100 comes out by the chain rule.">Show answer</button></div>
+  <a class="physu13go" href="w6.html">Rusty? Maths chapter 6 ›</a></div>
+ <div class="ready"><div class="from">Physics U7 · Oscillations</div>
+  <h4>6 &nbsp;What motion solves <m>x″ = −ω^2x</m>?</h4>
+  <div class="part"><button class="reveal" data-a="Simple harmonic motion: #x = A cos(ωt + φ)#, with period #\frac{2π}{ω}#.">Show answer</button></div>
+  <a class="physu13go" href="physu7.html#p4">Rusty? U7, the equation ›</a></div>
+</section>
+
+<!-- 3 -->
+<section class="pg" data-ep="1" data-t="01 The spark at the plug">
+<div class="strip"><div class="n">01</div><div><small>Episode 1 <span class="stars" data-ep="1"></span></small><h1>Inductance</h1></div></div>
+ <div class="goal"><b>Learning<br>goal</b><div>Write Faraday’s law with an integral, and use it to predict RL and LC circuits.</div></div>
+ <p class="lead">Every motor, charger and radio has coils of wire. A coil resists <b>sudden changes</b> of current, and that shapes how the circuit behaves.</p>
+ <div class="cm"><span class="nar">Cleaning day in a Burnaby apartment (story)</span>
+  <svg class="fig" viewBox="0 0 360 160" id="physu13_plug"></svg>
+  <div class="say j" data-mood="wow"><div>I pulled the plug while the vacuum was on. SNAP! A blue spark!</div></div>
+  <div class="say d" data-mood="point"><div>A motor is full of coils. The current was flowing, and you asked it to stop in an instant.</div></div>
+  <div class="say j" data-mood="confused"><div>So the coil… argues back?</div></div>
+  <div class="say d" data-mood="happy"><div>Yes. It makes its own voltage to keep the current going. Pull plugs only after switching off.</div></div></div>
+ <div class="think"><div class="tag">Think first</div>
+  <div class="q"><b>1</b><div>A coil’s current creates a magnetic field through the coil itself. If the current drops, what happens to that flux? <button class="reveal" data-a="It drops too. So the coil is in a changing flux, its own.">Answer</button></div></div>
+  <div class="q"><b>2</b><div>By Lenz’s law, which way does the coil’s own emf push while the current is falling? <button class="reveal" data-a="Forward, the same way as the current, trying to keep it going.">Answer</button></div></div></div>
+</section>
+
+<!-- 4 -->
+<section class="pg" data-ep="1" data-t="01 Faraday’s law with an integral">
+<h2 class="sec">Faraday, grown up</h2>
+ <p class="physu13p">In Grade 12 you used <m>Δ</m>: average change over a time. Shrink the time to zero and the average becomes a derivative. Flux through a surface is an integral, because <m>B</m> may differ from place to place.</p>
+ <div class="board"><h4>Faraday’s law</h4>
+  <span class="m eq">Φ_B = ∫ B · dA</span>
+  <span class="m eq">∮ E · dl = −\frac{dΦ_B}{dt}</span>
+  <small><br><m>∮ E · dl</m> means: walk once round a closed loop and add up (electric field along your step) × (step length). That total is the <b>emf</b> <m>ε</m>, in volts. The minus sign is Lenz’s law. A coil of <m>N</m> turns gets <m>N</m> times as much.</small></div>
+ <svg class="fig" viewBox="0 0 360 200" id="physu13_efield"></svg>
+ <div class="cap">A field <m>B</m> growing out of the page makes a clockwise electric field around it. No wire is needed.</div>
+ <p class="physu13p">In <a href="physu11.html#p5">U11</a> the loop rule said <m>∮ E · dl = 0</m>. That is only true while <m>B</m> is not changing. Now the walk round a loop can gain energy.</p>
+ <div class="side"><b>How we know</b><span>Model data: a 200-turn coil in a flux <m>Φ = Φ_0 sin(2πft)</m> with <m>Φ_0 = 1.0 × 10^{−4}</m> Wb. The peak voltage is predicted to be <m>2πf N Φ_0</m>. The made-up readings below follow it.</span></div>
+ <table class="tbl"><tr><th>f (Hz)</th><th>50</th><th>100</th><th>200</th></tr><tr><td>peak emf (V)</td><td>6.3</td><td>12.6</td><td>25.1</td></tr></table>
+ <p class="physu13p">Same flux, changed twice as fast, gives twice the voltage. The emf follows the <b>rate</b> <m>\frac{dΦ}{dt}</m>, not the flux.</p>
+</section>
+
+<!-- 5 -->
+<section class="pg" data-ep="1" data-t="01 Faraday examples">
+<div class="ex"><h4><span>Example 1</span>A 50-turn coil of area 0.020 m² faces a field <m>B = 0.30t^2</m> (tesla, t in seconds). Find the emf at <m>t = 2.0</m> s. (Made-up numbers.)</h4><div class="sol"><b>Solution</b>
+<m>Φ = BA = 0.0060t^2</m> Wb<span class="why">One turn.</span><m>|ε| = N\frac{dΦ}{dt} = 50 × 0.012t</m><span class="why">Power rule.</span>at 2.0 s: <m>50 × 0.012 × 2.0 = 1.2</m> V
+<div class="ans">1.2 V</div></div></div>
+ <div class="ex"><h4><span>Example 2</span>Inside a long solenoid of radius 5.0 cm the field grows at 4.0 T/s. Find <m>E</m> at <m>r = 3.0</m> cm from the axis.</h4><div class="sol"><b>Solution</b>
+<svg class="fig" viewBox="0 0 360 180" id="physu13_sol"></svg>By symmetry <m>E</m> circles the axis with one size on a circle of radius <m>r</m>.<span class="why">So the integral is just E times the circumference.</span><m>E · 2πr = πr^2 \frac{dB}{dt}</m><br><m>E = \frac{r}{2} \frac{dB}{dt} = \frac{0.030}{2} × 4.0</m><span class="why">Flux only through the circle you walk.</span><m>E = 0.060</m> V/m
+<div class="ans">0.060 V/m, opposing the growth</div></div></div>
+ <div class="think"><div class="tag">Test it</div>
+  <div class="q"><b>1</b><div>Same solenoid, but now <m>r = 10</m> cm, outside it. The field is zero there. Is <m>E</m> zero? <button class="reveal" data-a="No. The loop still surrounds changing flux: #E · 2πr = πR^2 \frac{dB}{dt}#, so #E = \frac{0.050^2 × 4.0}{2 × 0.10} = 0.050# V/m.">Answer</button></div></div></div>
+</section>
+
+<!-- 6 -->
+<section class="pg" data-ep="1" data-t="01 Self-inductance">
+<p class="physu13p">A coil’s field is proportional to its current, so the flux through its own turns is too. The constant of proportion has a name.</p>
+ <div class="box"><h4>Definition: inductance</h4><div><m>L = \frac{NΦ}{I}</m>. Unit: the <b>henry</b>, 1 H = 1 Wb/A = 1 V·s/A. By Faraday, <m>ε = −L\frac{dI}{dt}</m>. The voltage across an ideal coil has size <m>L\frac{dI}{dt}</m>.</div></div>
+ <p class="physu13p">Words: a coil does not care how big the current is. It cares how fast the current <b>changes</b>. Such a coil is called an <b>inductor</b>.</p>
+ <div class="proof"><h4>L of a long solenoid</h4>
+  <svg class="fig" viewBox="0 0 360 130" id="physu13_coil"></svg>
+  <ol><li><a href="physu12.html#p15">Ampère’s law</a> (U12, page 15) gives the field inside: <m>B = μ_0 \frac{N}{ℓ} I</m>, with <m>μ_0 = 4π × 10^{−7}</m> T·m/A.</li>
+  <li>Flux through one turn: <m>Φ = BA</m>.</li>
+  <li><m>L = \frac{NΦ}{I} = \frac{μ_0 N^2 A}{ℓ}</m></li></ol><div class="qed">∎</div></div>
+ <div class="ex"><h4><span>Example 3</span>500 turns, area <m>4.0 × 10^{−4}</m> m², length 0.25 m, air inside. Find <m>L</m>.</h4><div class="sol"><b>Solution</b>
+<m>L = \frac{4π × 10^{−7} × 500^2 × 4.0 × 10^{−4}}{0.25}</m><span class="why">Double the turns: four times L.</span><m>L = 5.0 × 10^{−4}</m> H
+<div class="ans">0.50 mH. An iron core raises it many times.</div></div></div>
+ <div class="ex"><h4><span>Example 4</span>A motor coil, modelled as <m>L = 0.50</m> H, carries 2.0 A. The plug is pulled and the current stops in 1.0 ms. Average voltage?</h4><div class="sol"><b>Solution</b>
+<m>|ε| = L\frac{|ΔI|}{Δt} = 0.50 × \frac{2.0}{0.0010}</m><span class="why">Very small time, very big rate.</span><m>= 1000</m> V
+<div class="ans">about 1000 V (made-up motor): enough to make a spark</div></div></div>
+</section>
+
+<!-- 7 -->
+<section class="pg" data-ep="1" data-t="01 Energy in a coil">
+<h2 class="sec">Where was the spark’s energy?</h2>
+ <p class="physu13p">To raise a current you must push against the coil’s emf. That work is stored in its magnetic field.</p>
+ <div class="proof"><h4>Energy stored</h4><ol>
+  <li>Power into the coil: <m>P = VI = L\frac{dI}{dt} I</m></li>
+  <li>Energy: <m>U = ∫ P dt = ∫_0^I L I′ dI′</m></li>
+  <li><m>U = \frac{1}{2} L I^2</m></li></ol><div class="qed">∎</div></div>
+ <div class="board"><h4>Coil and capacitor</h4>
+  <span class="m eq">U_L = \frac{1}{2} L I^2</span>
+  <span class="m eq">U_C = \frac{q^2}{2C} = \frac{1}{2} C V^2</span></div>
+ <div class="cm"><div class="say j" data-mood="think"><div>So my vacuum coil held <m>\frac{1}{2} × 0.50 × 2.0^2 = 1.0</m> J, and it had to go somewhere.</div></div>
+  <div class="say d" data-mood="happy"><div>Into the spark. That answers the cover question.</div></div></div>
+ <div class="ex"><h4><span>Example 5</span>The current in a 40 mH coil is <m>I = 3.0 sin(100t)</m> amperes. Find the voltage across it.</h4><div class="sol"><b>Solution</b>
+<m>V = L\frac{dI}{dt} = 0.040 × 3.0 × 100 cos(100t)</m><span class="why">Chain rule brings out 100.</span><m>V = 12 cos(100t)</m> V
+<div class="ans">12 cos(100t) V: it peaks when the current is zero</div></div></div>
+ <div class="think"><div class="tag">Test it</div>
+  <div class="q"><b>1</b><div>A steady 5 A flows through an ideal 2 H coil. Voltage across it? <button class="reveal" data-a="Zero. #\frac{dI}{dt} = 0#. A steady current sees a plain wire.">Answer</button></div></div>
+  <div class="q"><b>2</b><div>How much energy is it holding? <button class="reveal" data-a="#\frac{1}{2} × 2 × 5^2 = 25# J.">Answer</button></div></div></div>
+</section>
+
+<!-- 8 -->
+<section class="pg" data-ep="1" data-t="01 RL circuits">
+<h2 class="sec">RL: a current that takes its time</h2>
+ <svg class="fig" viewBox="0 0 360 180" id="physu13_rl"></svg>
+ <div class="cap">S at A: the battery drives the current. S at B: the battery is out, the coil keeps the current going.</div>
+ <p class="physu13p">S to A at <m>t = 0</m>. Walk the loop. The coil’s voltage is <m>L\frac{dI}{dt}</m>, a drop while the current grows.</p>
+ <div class="board"><h4>RL loop</h4><span class="m eq">ε − IR − L\frac{dI}{dt} = 0</span></div>
+ <p class="physu13p">It is the same shape as the RC equation, so the same method works: separate and use ln (<a href="u12.html#p3">maths U12, separate</a>; <a href="u12.html#p10">first-order linear</a>; <a href="physu11.html#p14">U11 solved RC</a>).</p>
+ <div class="proof"><h4>Solve it</h4><ol>
+  <li><m>\frac{dI}{ε/R − I} = \frac{R}{L} dt</m></li>
+  <li><m>−ln(ε/R − I) = \frac{R}{L} t + K</m></li>
+  <li><m>I(0) = 0</m> fixes <m>K</m>, giving <m>ε/R − I = (ε/R) e^{−Rt/L}</m></li></ol><div class="qed">∎</div></div>
+ <div class="board"><h4>Growth and decay, τ = L/R</h4>
+  <span class="m eq">I(t) = \frac{ε}{R} (1 − e^{−t/τ})</span>
+  <span class="m eq">\t{S to B:} I(t) = I_0 e^{−t/τ}</span></div>
+ <svg class="fig" viewBox="0 0 360 190" id="physu13_rlg"></svg>
+ <div class="cap"><m>ε = 12</m> V, <m>R = 30</m> Ω, <m>L = 0.60</m> H, so <m>τ = 20</m> ms and the final current is 0.40 A.</div>
+ <div class="side tip"><b>Two ends</b><span>At <m>t = 0</m> an inductor acts like a <b>break</b>. Much later it acts like a <b>wire</b>. A capacitor does the opposite.</span></div>
+</section>
+
+<!-- 9 -->
+<section class="pg" data-ep="1" data-t="01 RL: check and examples">
+<h2 class="sec">How we know: watch it decay</h2>
+ <p class="physu13p">Put S at B and record the resistor voltage <m>V = IR</m>. Ideal made-up readings:</p>
+ <table class="tbl"><tr><th>t (ms)</th><th>0</th><th>10</th><th>20</th><th>30</th><th>40</th></tr><tr><td>V (V)</td><td>12.0</td><td>7.28</td><td>4.41</td><td>2.68</td><td>1.62</td></tr></table>
+ <p class="physu13p">Every 10 ms the voltage is multiplied by about 0.61. A constant factor means an exponential, and <m>e^{−10/20} = 0.61</m>.</p>
+ <div class="ex"><h4><span>Example 6</span>For <m>ε = 12</m> V, <m>R = 30</m> Ω, <m>L = 0.60</m> H find τ, the current after one τ, and the first rate of rise.</h4><div class="sol"><b>Solution</b>
+<m>τ = \frac{L}{R} = \frac{0.60}{30} = 0.020</m> s<span class="why">Henry ÷ ohm = second.</span><m>I(τ) = 0.40(1 − e^{−1}) = 0.25</m> A<span class="why">63% of the final 0.40 A.</span><m>\frac{dI}{dt} = \frac{ε}{L} = 20</m> A/s at <m>t = 0</m><span class="why">No current yet, so all of ε is on the coil.</span>
+<div class="ans">20 ms, 0.25 A, 20 A/s</div></div></div>
+ <div class="ex"><h4><span>Example 7</span>When does this current reach 90% of its final value, and what energy is stored at the end?</h4><div class="sol"><b>Solution</b>
+<m>1 − e^{−t/τ} = 0.90</m>, so <m>e^{−t/τ} = 0.10</m><span class="why">Isolate the exponential.</span><m>t = τ ln 10 = 0.020 × 2.30 = 0.046</m> s<br><m>U = \frac{1}{2} × 0.60 × 0.40^2 = 0.048</m> J
+<div class="ans">46 ms, 48 mJ</div></div></div>
+ <div class="cm"><span class="nar">Jun’s first try</span>
+  <div class="say j" data-mood="proud"><div>“S goes to A, so instantly the current is <m>\frac{12}{30} = 0.40</m> A.”</div></div>
+  <div class="say d shout" data-mood="wow"><div><span class="sfx s">Not yet!</span> A jump in current means an infinite <m>\frac{dI}{dt}</m>, so an infinite coil voltage.</div></div>
+  <div class="say j" data-mood="think"><div>So a coil’s current cannot jump. It starts at what it was: zero.</div></div></div>
+ <div class="warn"><h4>Common mistake</h4>
+  <p class="no">At the instant of switching, a coil is just a wire.</p>
+  <p class="yes">The current through a coil is the same just before and just after switching.</p></div>
+</section>
+
+<!-- 10 -->
+<section class="pg" data-ep="1" data-t="01 LC circuits">
+<h2 class="sec">LC: electricity that swings</h2>
+ <p class="physu13p">Join a charged capacitor to a coil, with no resistance. The capacitor pushes current out. The coil will not let the current stop, so the capacitor charges the other way. Then back again.</p>
+ <svg class="fig" viewBox="0 0 360 170" id="physu13_lc"></svg>
+ <div class="cap">A quarter period apart: all energy in <m>C</m>, then all in <m>L</m>, then in <m>C</m> with the plates swapped.</div>
+ <p class="physu13p">Take <m>q</m> as the charge on one plate and <m>I = \frac{dq}{dt}</m>. The loop gives <m>L\frac{dI}{dt} + \frac{q}{C} = 0</m>.</p>
+ <div class="board"><h4>LC oscillation</h4>
+  <span class="m eq">q″ = −\frac{1}{LC} q</span>
+  <span class="m eq">q(t) = Q cos(ωt), ω = \frac{1}{\sqrt{LC}}</span></div>
+ <p class="physu13p">This is the spring equation again (<a href="physu7.html#p4">U7</a>, <a href="u12.html#p17">maths U12 springs</a>).</p>
+ <table class="tbl"><tr><th>spring</th><td>position x</td><td>speed v</td><td>mass m</td><td>1/k</td></tr><tr><th>circuit</th><td>charge q</td><td>current I</td><td>L</td><td>C</td></tr></table>
+ <svg class="fig" viewBox="0 0 360 180" id="physu13_lcg"></svg>
+ <div class="cap">Energy trades places, the total stays 0.25 mJ.</div>
+ <div class="ex"><h4><span>Example 8</span><m>L = 0.20</m> H, <m>C = 5.0</m> µF, first charged to 10 V. Find <m>ω</m>, <m>f</m> and the largest current.</h4><div class="sol"><b>Solution</b>
+<m>ω = \frac{1}{\sqrt{0.20 × 5.0 × 10^{−6}}} = 1000</m> rad/s<br><m>f = \frac{ω}{2π} = 159</m> Hz<br><m>Q = CV = 50</m> µC, <m>I_{\t{max}} = ωQ = 0.050</m> A<span class="why">Differentiate Q cos ωt.</span>Check: <m>\frac{1}{2}CV^2 = \frac{1}{2}LI^2 = 0.25</m> mJ
+<div class="ans">1000 rad/s, 159 Hz, 50 mA</div></div></div>
+</section>
+
+<!-- 11 -->
+<section class="pg" data-ep="1" data-t="01 Practice">
+<div class="prob"><div class="goalmini">You can use flux, L, RL and LC.</div><h4>Problem set 1</h4><div class="parts">
+  <div class="part">(1) One loop has <m>Φ = 0.040 − 0.010t</m> (Wb, s). Size of the emf? <button class="reveal" data-a="#|\frac{dΦ}{dt}| = 0.010# V, the same at every moment.">Answer</button></div>
+  <div class="part">(2) A coil shows 6.0 V while its current changes at 30 A/s. Find <m>L</m>. <button class="reveal" data-a="#L = \frac{6.0}{30} = 0.20# H.">Answer</button></div>
+  <div class="part">(3) Find τ for 50 mH and 200 Ω. <button class="reveal" data-a="#τ = \frac{0.050}{200} = 2.5 × 10^{−4}# s = 0.25 ms.">Answer</button></div>
+  <div class="part">(4) Energy in a 2.0 H coil carrying 3.0 A? <button class="reveal" data-a="#\frac{1}{2} × 2.0 × 9.0 = 9.0# J.">Answer</button></div>
+  <div class="part">(5) Natural frequency of 10 mH with 1.0 µF? <button class="reveal" data-a="#ω = \frac{1}{\sqrt{10^{−8}}} = 10^4# rad/s, so #f = 1.6# kHz.">Answer</button></div>
+  <div class="part">(6) A radio needs 1.0 MHz with <m>C = 100</m> pF. What <m>L</m>? <button class="reveal" data-a="#L = \frac{1}{(2πf)^2C} = 2.5 × 10^{−4}# H = 0.25 mH.">Answer</button></div>
+ </div></div>
+ <div class="further"><div class="tag">Think further</div><p class="physu13p">A real LC circuit has some resistance <m>R</m>. Write the loop equation and say what you expect.</p>
+  <div class="part"><button class="reveal" data-a="#Lq″ + Rq′ + \frac{q}{C} = 0#. A damped oscillator: it swings while dying away, if R is small.">Show idea</button></div>
+  <a class="physu13go" href="u12.html#p18">The characteristic equation: maths U12 ›</a>
+  <a class="physu13go" href="physu7.html#p16">Damping: U7 ›</a></div>
+</section>
+
+<!-- 12 -->
+<section class="pg" data-ep="1" data-t="Together">
+<div class="together"><div class="tag">Together</div>
+  <p class="physu13p">A 9.0 V battery, 15 Ω and a 0.30 H coil are joined at <m>t = 0</m>. Tap a tile, then its box.</p>
+  <svg class="fig" viewBox="0 0 360 160" id="physu13_tog"></svg>
+  <p class="physu13p">Step 1. Time constant: <span class="blank" data-k="0.020 s"></span></p>
+  <p class="physu13p">Step 2. Final current: <span class="blank" data-k="0.60 A"></span></p>
+  <p class="physu13p">Step 3. Rate of rise at the start: <span class="blank" data-k="30 A/s"></span></p>
+  <p class="physu13p">Step 4. Current after one τ: <span class="blank" data-k="0.38 A"></span></p>
+  <p class="physu13p">Step 5. Energy stored at the end: <span class="blank" data-k="54 mJ"></span></p>
+  <div class="picks"><button>0.38 A</button><button>30 A/s</button><button>54 mJ</button><button>0.020 s</button><button>0.60 A</button></div>
+  <p class="done">Done! At the start rate 30 A/s, the current would reach 0.60 A in exactly one τ. It slows down, so it only reaches 63%.</p></div>
+ <div class="cm"><div class="say d" data-mood="happy"><div>The recipe: find the start, find the end, find τ. Then join them with an exponential.</div></div></div>
+</section>
+
+<!-- 13 -->
+<section class="pg" data-ep="2" data-t="02 The wall socket">
+<div class="strip"><div class="n">02</div><div><small>Episode 2 <span class="stars" data-ep="2"></span></small><h1>AC circuits</h1></div></div>
+ <div class="goal"><b>Learning<br>goal</b><div>Describe alternating current with peak and rms values, and add voltages with phasors.</div></div>
+ <p class="lead">A BC wall socket gives <b>alternating current</b> (AC): it changes direction over and over, 60 full cycles each second.</p>
+ <div class="cm"><span class="nar">Jun meets a meter (story)</span>
+  <svg class="fig" viewBox="0 0 360 170" id="physu13_wall"></svg>
+ <div class="cap">Wall voltage against time. One cycle takes 16.7 ms.</div>
+  <div class="say j" data-mood="confused"><div>The meter says 120 V. The graph goes up to 170 V. Who is lying?</div></div>
+  <div class="say d" data-mood="happy"><div>Nobody. 170 V is the <b>peak</b>. 120 V is a kind of average, the <b>rms</b> value.</div></div></div>
+ <p class="physu13p"><b>Where the sine comes from.</b> A coil of <m>N</m> turns and area <m>A</m> spins in a field <m>B</m> with angular speed <m>ω</m> (<a href="phys12.html#p16">Physics 12 generators</a>).</p>
+ <div class="board"><h4>Generator</h4>
+  <span class="m eq">Φ = BA cos ωt</span>
+  <span class="m eq">ε = −N\frac{dΦ}{dt} = NBAω sin ωt</span></div>
+ <div class="ex"><h4><span>Example 9</span><m>N = 100</m>, <m>B = 0.50</m> T, <m>A = 0.0090</m> m², 60 Hz. Find the peak emf. (Made-up generator.)</h4><div class="sol"><b>Solution</b>
+<m>ω = 2πf = 377</m> rad/s<span class="why">One turn is 2π radians.</span><m>NBAω = 100 × 0.50 × 0.0090 × 377 = 170</m> V
+<div class="ans">170 V</div></div></div>
+</section>
+
+<!-- 14 -->
+<section class="pg" data-ep="2" data-t="02 Peak and rms">
+<h2 class="sec">Why divide by √2?</h2>
+ <p class="physu13p">The average of a sine wave is zero: as much up as down. But a heater warms either way, because power is <m>\frac{v^2}{R}</m>, never negative.</p>
+ <svg class="fig" viewBox="0 0 360 180" id="physu13_sq"></svg>
+ <div class="cap"><m>sin^2</m> swings between 0 and 1, and averages one half.</div>
+ <div class="proof"><h4>The average of sin² is ½</h4><ol>
+  <li>Over a whole cycle, <m>sin^2</m> and <m>cos^2</m> have the same shape, only shifted. So same average.</li>
+  <li><m>sin^2 + cos^2 = 1</m> at every instant.</li>
+  <li>Two equal averages add to 1, so each is <m>\frac{1}{2}</m>.</li></ol><div class="qed">∎</div></div>
+ <div class="box"><h4>Definition: rms (root mean square)</h4><div>Square, take the mean, take the root. For a sine: <m>V_{\t{rms}} = \frac{V_0}{\sqrt{2}}</m>, <m>I_{\t{rms}} = \frac{I_0}{\sqrt{2}}</m>. Mean power in a resistor: <m>P = I_{\t{rms}}^2 R</m>.</div></div>
+ <div class="ex"><h4><span>Example 10</span>A 1500 W kettle on 120 V rms. Find the rms current, peak current and resistance.</h4><div class="sol"><b>Solution</b>
+<m>I_{\t{rms}} = \frac{P}{V_{\t{rms}}} = \frac{1500}{120} = 12.5</m> A<span class="why">Resistor: voltage and current rise together.</span><m>I_0 = 12.5 × \sqrt{2} = 17.7</m> A<br><m>R = \frac{120}{12.5} = 9.6</m> Ω
+<div class="ans">12.5 A, 17.7 A, 9.6 Ω</div></div></div>
+</section>
+
+<!-- 15 -->
+<section class="pg" data-ep="2" data-t="02 Phasors">
+<div class="box"><h4>Definition: phasor</h4><div>An arrow as long as the peak value, turning anticlockwise at angular speed <m>ω</m>. Its <b>height</b> (vertical shadow) is the value right now.</div></div>
+ <svg class="fig" viewBox="0 0 360 170" id="physu13_spin"></svg>
+ <div class="cap">The turning arrow draws the sine wave.</div>
+ <p class="physu13p">Drive one part with current <m>i = I_0 sin ωt</m>. What voltage appears?</p>
+ <div class="proof"><h4>Three parts, three answers</h4><ol>
+  <li>Resistor: <m>v = iR = I_0R sin ωt</m>. In step with the current.</li>
+  <li>Coil: <m>v = L\frac{di}{dt} = I_0 ωL cos ωt</m>. A quarter cycle <b>ahead</b>.</li>
+  <li>Capacitor: <m>v = \frac{q}{C} = \frac{1}{C} ∫ i dt = −\frac{I_0}{ωC} cos ωt</m>. A quarter cycle <b>behind</b> (steady state).</li></ol><div class="qed">∎</div></div>
+ <svg class="fig" viewBox="0 0 360 150" id="physu13_three"></svg>
+ <div class="cap">Voltage phasors (colour) against the current phasor (black dashed).</div>
+ <div class="board"><h4>Reactance (in ohms)</h4>
+  <span class="m eq">X_L = ωL, X_C = \frac{1}{ωC}</span>
+  <small><br>Peak voltage = peak current × <m>X</m>. A coil blocks <b>high</b> frequencies. A capacitor blocks <b>low</b> ones.</small></div>
+ <table class="tbl"><tr><th>f</th><th>0.20 H coil</th><th>50 µF capacitor</th></tr><tr><td>60 Hz</td><td>75 Ω</td><td>53 Ω</td></tr><tr><td>600 Hz</td><td>754 Ω</td><td>5.3 Ω</td></tr></table>
+</section>
+
+<!-- 16 -->
+<section class="pg" data-ep="2" data-t="02 Series RLC">
+<h2 class="sec">All three in a row</h2>
+ <svg class="fig" viewBox="0 0 360 130" id="physu13_rlc"></svg>
+ <p class="physu13p">In series all parts carry the <b>same current</b>. At each instant the voltages add. Their phasors add like <b>vectors</b>, because the shadow of a vector sum is the sum of the shadows.</p>
+ <svg class="fig" viewBox="0 0 360 270" id="physu13_sum"></svg>
+ <div class="cap">Example 11. The coil and capacitor arrows point opposite ways, so subtract them first. Then use Pythagoras.</div>
+ <div class="board"><h4>Impedance</h4>
+  <span class="m eq">V_0 = I_0 Z, Z = \sqrt{R^2 + (X_L − X_C)^2}</span>
+  <span class="m eq">tan φ = \frac{X_L − X_C}{R}</span>
+  <small><br><m>Z</m> is the <b>impedance</b>. <m>φ</m> is how far the source voltage leads the current. The same works with rms values. Mean power: <m>P = V_{\t{rms}}I_{\t{rms}} cos φ</m>.</small></div>
+ <div class="box"><h4>Resonance</h4><div>When <m>X_L = X_C</m>, <m>Z = R</m> is as small as possible and the current is largest. That happens at <m>ω_0 = \frac{1}{\sqrt{LC}}</m>, the LC frequency.</div></div>
+ <a class="physu13go" href="physu7.html#p18">Same idea on a bridge: U7 resonance ›</a>
+ <a class="physu13go" href="u12.html#p21">Driving and resonance: maths U12 ›</a>
+</section>
+
+<!-- 17 -->
+<section class="pg" data-ep="2" data-t="02 AC examples">
+<div class="ex"><h4><span>Example 11</span><m>R = 40</m> Ω, <m>L = 0.20</m> H, <m>C = 50</m> µF in series on 120 V rms, 60 Hz. Find <m>Z</m>, current, φ and power.</h4><div class="sol"><b>Solution</b>
+<m>X_L = 377 × 0.20 = 75.4</m> Ω<br><m>X_C = \frac{1}{377 × 50 × 10^{−6}} = 53.1</m> Ω<br><m>Z = \sqrt{40^2 + 22.3^2} = 45.8</m> Ω<span class="why">22.3 is the difference of the reactances.</span><m>I_{\t{rms}} = \frac{120}{45.8} = 2.62</m> A<br><m>tan φ = \frac{22.3}{40}</m>, so <m>φ = 29°</m><span class="why">Positive: the coil wins, current lags.</span><m>P = 120 × 2.62 × cos 29° = 274</m> W<span class="why">Check: 2.62² × 40 = 274 W. Only R uses energy.</span>
+<div class="ans">45.8 Ω, 2.62 A, 29°, 274 W</div></div></div>
+ <div class="ex"><h4><span>Example 12</span>For the same parts, find the voltage across each one (rms).</h4><div class="sol"><b>Solution</b>
+<m>V_R = 2.62 × 40 = 105</m> V<br><m>V_L = 2.62 × 75.4 = 198</m> V<br><m>V_C = 2.62 × 53.1 = 139</m> V<br><m>\sqrt{105^2 + (198 − 139)^2} = 120</m> V<span class="why">Phasor addition gives back the source.</span>
+<div class="ans">105 V, 198 V, 139 V</div></div></div>
+ <div class="ex"><h4><span>Example 13</span>Find the resonance frequency, and the current there.</h4><div class="sol"><b>Solution</b>
+<m>ω_0 = \frac{1}{\sqrt{0.20 × 50 × 10^{−6}}} = 316</m> rad/s, <m>f_0 = 50.3</m> Hz<br><m>Z = R</m>, so <m>I_{\t{rms}} = \frac{120}{40} = 3.0</m> A<span class="why">The coil and capacitor cancel.</span>
+<div class="ans">50.3 Hz, 3.0 A</div></div></div>
+</section>
+
+<!-- 18 -->
+<section class="pg" data-ep="2" data-t="02 Practice and mistakes">
+<div class="prob"><div class="goalmini">You can work with AC.</div><h4>Problem set 2</h4><div class="parts">
+  <div class="part">(1) Peak voltage of a 240 V rms dryer socket? <button class="reveal" data-a="#240 × \sqrt{2} = 339# V, about 340 V.">Answer</button></div>
+  <div class="part">(2) Reactance of 10 µF at 60 Hz? <button class="reveal" data-a="#X_C = \frac{1}{377 × 10^{−5}} = 265# Ω.">Answer</button></div>
+  <div class="part">(3) A 0.50 H coil (no resistance) on 120 V rms, 60 Hz. Current? <button class="reveal" data-a="#X_L = 377 × 0.50 = 188# Ω, #I = \frac{120}{188} = 0.64# A.">Answer</button></div>
+  <div class="part">(4) <m>R = 30</m>, <m>X_L = 80</m>, <m>X_C = 40</m> Ω on 100 V rms. Z, I, φ, P? <button class="reveal" data-a="#Z = 50# Ω, #I = 2.0# A, #tan φ = \frac{40}{30}# so φ = 53°, #P = 2.0^2 × 30 = 120# W.">Answer</button></div>
+  <div class="part">(5) Resonance frequency of 0.10 H and 10 µF? <button class="reveal" data-a="#f_0 = \frac{1}{2π\sqrt{10^{−6}}} = 159# Hz.">Answer</button></div>
+ </div></div>
+ <div class="cm"><span class="nar">Jun checks Example 12</span>
+  <div class="say j" data-mood="proud"><div>“<m>105 + 198 + 139 = 442</m> V. From a 120 V source! Free energy!”</div></div>
+  <div class="say d shout" data-mood="laugh"><div><span class="sfx s">No!</span> They do not peak at the same moment. The coil and capacitor even cancel each other.</div></div>
+  <div class="say j" data-mood="think"><div>So rms values add as arrows, not as numbers.</div></div></div>
+ <div class="warn"><h4>Common mistake</h4>
+  <p class="no">AC voltages in series add like battery voltages.</p>
+  <p class="yes">Instant values add. Peak and rms values add as <b>phasors</b>.</p></div>
+ <div class="further"><div class="tag">Think further</div><p class="physu13p">At resonance with <m>R = 4.0</m> Ω instead of 40 Ω, what is <m>V_C</m>?</p>
+  <div class="part"><button class="reveal" data-a="#I = 30# A, #V_C = 30 × 63.2 = 1900# V from a 120 V source. Resonant circuits can be dangerous.">Show idea</button></div></div>
+</section>
+
+<!-- 19 -->
+<section class="pg" data-ep="3" data-t="03 Four equations">
+<div class="strip"><div class="n">03</div><div><small>Episode 3 <span class="stars" data-ep="3"></span></small><h1>Maxwell’s equations</h1></div></div>
+ <div class="goal"><b>Learning<br>goal</b><div>Say in words what each of the four equations means, and why light follows from them.</div></div>
+ <p class="lead">All of electricity and magnetism fits in four lines. This page is the big picture; later courses work with each one in detail.</p>
+ <div class="board"><h4>Maxwell’s equations (in vacuum)</h4>
+  <span class="m eq">1. ∮ E · dA = \frac{Q}{ε_0}</span>
+  <span class="m eq">2. ∮ B · dA = 0</span>
+  <span class="m eq">3. ∮ E · dl = −\frac{dΦ_B}{dt}</span>
+  <span class="m eq">4. ∮ B · dl = μ_0 I + μ_0 ε_0 \frac{dΦ_E}{dt}</span></div>
+ <svg class="fig" viewBox="0 0 360 250" id="physu13_max"></svg>
+ <div class="cap">The same four, as pictures.</div>
+ <table class="tbl"><tr><th></th><th>In words</th></tr>
+  <tr><td>1 Gauss</td><td>Charges are where electric field lines start and end (<a href="physu9.html">U9</a>).</td></tr>
+  <tr><td>2 Gauss, B</td><td>No magnetic charge: field lines of B never start or stop.</td></tr>
+  <tr><td>3 Faraday</td><td>Changing B makes a circling E.</td></tr>
+  <tr><td>4 Ampère–Maxwell (<a href="physu12.html#p11">U12</a>)</td><td>Current, or changing E, makes a circling B.</td></tr></table>
+ <div class="side"><b>New symbol</b><span><m>ε_0 = 8.85 × 10^{−12}</m> F/m is the electric constant. In equations 1 and 2 the integral is over a closed surface.</span></div>
+ <div class="think"><div class="tag">Think first</div>
+  <div class="q"><b>1</b><div>You cut a bar magnet in half. Do you get a lone north pole? <button class="reveal" data-a="No. You get two magnets, each with N and S. That is equation 2.">Answer</button></div></div></div>
+</section>
+
+<!-- 20 -->
+<section class="pg" data-ep="3" data-t="03 The missing term and light">
+<h2 class="sec">Why Maxwell added a term</h2>
+ <svg class="fig" viewBox="0 0 360 190" id="physu13_gap"></svg>
+ <div class="cap">One loop, two surfaces with that loop as their edge.</div>
+ <p class="physu13p">While a capacitor charges, current <m>I</m> pokes through the flat surface. The bulging surface passes between the plates, where no charge crosses. Old Ampère gives <m>μ_0 I</m> and 0 for the same loop. Contradiction!</p>
+ <p class="physu13p">But between the plates <m>E</m> is growing. With plate area <m>A</m>, <m>E = \frac{q}{ε_0 A}</m>, so <m>ε_0 \frac{dΦ_E}{dt} = \frac{dq}{dt} = I</m>. The new term fills the gap exactly. It is called the <b>displacement current</b>.</p>
+ <div class="ex"><h4><span>Example 14</span>Round plates of radius 0.10 m charge with 2.0 A. Find <m>B</m> between them at <m>r = 0.050</m> m. (Made-up set-up, edges ignored.)</h4><div class="sol"><b>Solution</b>
+Only the fraction <m>\frac{r^2}{R^2}</m> of the flux is inside the loop.<br><m>B · 2πr = μ_0 I \frac{r^2}{R^2}</m><br><m>B = \frac{μ_0 I r}{2πR^2} = 2.0 × 10^{−6}</m> T<span class="why">A quarter of the current, on half the circle.</span>
+<div class="ans">2.0 µT</div></div></div>
+ <div class="box"><h4>Light</h4><div>With no charges or currents, a changing E makes B and a changing B makes E. The pair travels as a wave with speed <m>c = \frac{1}{\sqrt{μ_0 ε_0}} = 3.00 × 10^8</m> m/s: the speed of light.</div></div>
+ <div class="cm"><span class="nar">A common mix-up</span>
+  <div class="say j" data-mood="think"><div>So a current really jumps across the capacitor gap?</div></div>
+  <div class="say d" data-mood="happy"><div>No charge crosses. The changing <b>E field</b> makes the same magnetic effect.</div></div></div>
+ <div class="prob"><h4>Problem set 3</h4><div class="parts">
+  <div class="part">(1) Charging current 0.30 A. Displacement current between the plates? <button class="reveal" data-a="0.30 A: the same.">Answer</button></div>
+  <div class="part">(2) Wavelength of a 1.0 MHz radio wave? <button class="reveal" data-a="#λ = \frac{c}{f} = \frac{3.00 × 10^8}{1.0 × 10^6} = 300# m.">Answer</button></div>
+  <div class="part">(3) Wavelength for 60 Hz? <button class="reveal" data-a="#\frac{3.00 × 10^8}{60} = 5.0 × 10^6# m = 5000 km.">Answer</button></div>
+  <div class="part">(4) Which equation explains a generator? <button class="reveal" data-a="Equation 3, Faraday: changing flux through the spinning coil.">Answer</button></div>
+ </div></div>
+</section>
+
+<!-- 21 -->
+<section class="pg explore" data-t="Explore: the BC grid">
+<div class="strip"><div class="n">✦</div><div><small>Explore &amp; connect</small><h1>From the dam to your plug</h1></div></div>
+ <div class="cm"><span class="nar">The trip of a volt (simplified)</span>
+  <svg class="fig" viewBox="0 0 360 160" id="physu13_grid"></svg>
+  <p class="physu13p">BC Hydro makes most of its power with water turning generators, for example at dams on the Peace and Columbia rivers. Transformers raise the voltage for the long trip (some main lines run at 500 kV) and lower it near your home (<a href="phys12.html#p18">Physics 12 transformers</a>).</p></div>
+ <p class="physu13p">Transformers need a <b>changing</b> flux. That is a big reason the grid uses AC.</p>
+ <div class="further"><div class="tag">Try it</div><p class="physu13p">Send 100 MW through a line of 5.0 Ω (made-up line, ignore phase). Compare the heat at 500 kV and at 25 kV.</p>
+  <div class="part"><button class="reveal" data-a="At 500 kV: #I = 200# A, loss #200^2 × 5.0 = 0.20# MW. At 25 kV: #I = 4000# A, loss #4000^2 × 5.0 = 80# MW. That is 400 times more.">Show idea</button></div></div>
+ <div class="box"><h4>Induction around you</h4><div>An induction cooktop makes a fast changing field, which drives currents in the metal pot, and the pot heats itself. SkyTrain’s Expo and Millennium lines are pushed by linear induction motors: coils on the train induce currents in a metal reaction rail laid between the running rails.</div></div>
+ <div class="further"><div class="tag">Try it</div><p class="physu13p">Why can a metal detector find a coin that is not magnetic?</p>
+  <div class="part"><button class="reveal" data-a="Its changing field induces currents in any metal. Those currents make their own field, which the detector senses.">Show idea</button></div></div>
+</section>
+
+<!-- 22 -->
+<section class="pg tool" data-t="Tech tool: the resonance lab">
+<div class="strip"><div class="n">⚙</div><div><small>Tech tool</small><h1>The resonance lab</h1></div></div>
+ <div class="cm">
+  <svg class="fig" viewBox="0 0 360 370" id="physu13_sim"></svg>
+  <label>Frequency f: <b id="physu13_of"></b><input type="range" id="physu13_f" min="10" max="200" value="60"></label>
+  <label>Resistance R: <b id="physu13_oR"></b><input type="range" id="physu13_R" min="10" max="100" step="5" value="40"></label>
+  <label>Inductance L: <b id="physu13_oL"></b><input type="range" id="physu13_L" min="0.05" max="0.5" step="0.05" value="0.2"></label>
+  <label>Capacitance C: <b id="physu13_oC"></b><input type="range" id="physu13_C" min="10" max="200" step="5" value="50"></label>
+  <div class="read"><div>X<sub>L</sub><b id="physu13_rxl"></b></div><div>X<sub>C</sub><b id="physu13_rxc"></b></div><div>impedance Z<b id="physu13_rz"></b></div><div>current (rms)<b id="physu13_ri"></b></div><div>phase φ<b id="physu13_rp"></b></div><div>mean power<b id="physu13_rw"></b></div><div>resonance f₀<b id="physu13_r0"></b></div><div>V across C (rms)<b id="physu13_rvc"></b></div></div></div>
+ <div class="think"><div class="tag">Try these</div>
+  <div class="q"><b>1</b><div>Keep 40 Ω, 0.20 H, 50 µF. Slide f to 50 Hz. What happens to φ? <button class="reveal" data-a="It is nearly 0: you are at resonance, f₀ = 50.3 Hz, and the current is almost 3.00 A.">Answer</button></div></div>
+  <div class="q"><b>2</b><div>Lower R to 10 Ω. What happens to the curve? <button class="reveal" data-a="The peak current becomes four times larger (read the axis: 12 A) and the peak much sharper. f₀ stays.">Answer</button></div></div>
+  <div class="q"><b>3</b><div>Go far below resonance. Which wins, coil or capacitor? <button class="reveal" data-a="The capacitor: X_C is large, φ is negative, the current leads.">Answer</button></div></div></div>
+ <div class="side"><b>Model</b><span>Ideal parts, 120 V rms source, steady state.</span></div>
+</section>
+
+<!-- 23 -->
+<section class="pg review" data-t="Review: summary">
+<div class="strip"><div class="n">✔</div><div><small>Chapter review</small><h1>The whole chapter</h1></div></div>
+ <div class="board"><h4>Induction</h4>
+  <m>∮ E · dl = −\frac{dΦ_B}{dt}</m><br>
+  <m>L = \frac{NΦ}{I}</m>, <m>ε = −L\frac{dI}{dt}</m>, <m>U = \frac{1}{2}LI^2</m></div>
+ <div class="sum"><h4>Circuits in time</h4><p class="physu13p">RL: <span class="hl"><m>τ = \frac{L}{R}</m></span>, growth <m>I = \frac{ε}{R}(1 − e^{−t/τ})</m><br>LC: <span class="hl"><m>ω = \frac{1}{\sqrt{LC}}</m></span></p></div>
+ <div class="sum"><h4>AC</h4><p class="physu13p"><span class="hl"><m>V_{\t{rms}} = \frac{V_0}{\sqrt{2}}</m></span>, <m>X_L = ωL</m>, <m>X_C = \frac{1}{ωC}</m><br><span class="hl"><m>Z = \sqrt{R^2 + (X_L − X_C)^2}</m></span><br><m>P = V_{\t{rms}}I_{\t{rms}} cos φ</m></p></div>
+ <div class="sum"><h4>Maxwell</h4><p class="physu13p">Charges make E. B has no ends. Changing B makes E. Current or changing E makes B.</p></div>
+ <table class="tbl"><tr><th>part</th><th>t = 0 (switch on)</th><th>very late (DC)</th><th>AC voltage</th></tr>
+  <tr><td>R</td><td>R</td><td>R</td><td>in step</td></tr><tr><td>L</td><td>break</td><td>wire</td><td>leads I</td></tr><tr><td>C (empty)</td><td>wire</td><td>break</td><td>lags I</td></tr></table>
+ <svg class="fig" viewBox="0 0 360 110" id="physu13_flow"></svg>
+</section>
+
+<!-- 24 -->
+<section class="pg review" data-t="Review: 1–7">
+<div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>1 &nbsp;The emf round a loop is set by…</h4><div class="mc">
+ <button data-w="A big steady flux gives nothing: a 2 Wb flux that never changes has #\frac{dΦ}{dt} = 0#, so 0 V. Rule: induction needs change.">the size of the flux</button>
+ <button data-r="#ε = −\frac{dΦ}{dt}#.">the rate of change of flux</button>
+ <button data-w="R sets the current, not the emf: 2 V on 4 Ω or 8 Ω is still 2 V. Rule: emf comes from the changing flux.">the resistance of the wire</button>
+</div></div>
+<div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>2 &nbsp;A coil has <m>L = 0.30</m> H and its current rises at 40 A/s. Size of its voltage?</h4><div class="part"> <button class="reveal" data-a="#0.30 × 40 = 12# V.">Show solution</button></div></div>
+<div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>3 &nbsp;τ for <m>L = 0.80</m> H and <m>R = 40</m> Ω?</h4><div class="mc">
+ <button data-r="#\frac{L}{R} = \frac{0.80}{40} = 0.020# s.">20 ms</button>
+ <button data-w="You multiplied: #0.80 × 40 = 32#. H × Ω is not seconds. Rule: RL time constant is L divided by R.">32 s</button>
+ <button data-w="You divided the wrong way: #\frac{40}{0.80} = 50#, which has units 1/s. Rule: τ = L/R.">50 s</button>
+</div></div>
+<div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>4 &nbsp;A wall outlet in Japan gives 100 V rms. Find the peak voltage.</h4><div class="part"> <button class="reveal" data-a="#100 × \sqrt{2} = 141# V.">Show solution</button></div></div>
+<div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>5 &nbsp;In an ideal capacitor on AC, the current…</h4><div class="mc">
+ <button data-r="Current must flow first to build up the charge that makes the voltage.">leads the voltage by 90°</button>
+ <button data-w="That is the coil. With #v = sin ωt# on C, #i = C\frac{dv}{dt}# is a cosine, which peaks a quarter cycle earlier. Rule: in a capacitor current leads.">lags the voltage by 90°</button>
+ <button data-w="Only a resistor is in step: at the capacitor’s peak voltage the current is 0, since the slope is 0. Rule: i = C dv/dt.">is in step with the voltage</button>
+</div></div>
+<div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>6 &nbsp;<m>ε = 24</m> V, <m>R = 8.0</m> Ω, <m>L = 0.16</m> H, switched on at <m>t = 0</m>. Current at <m>t = 40</m> ms?</h4><div class="part"> <button class="reveal" data-a="#τ = 0.020# s, #I = 3.0(1 − e^{−2}) = 2.6# A.">Show solution</button></div></div>
+<div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>7 &nbsp;You make <m>C</m> four times bigger in an LC circuit. The frequency becomes…</h4><div class="mc">
+ <button data-w="That forgets the root: #\frac{1}{\sqrt{4}} = \frac{1}{2}#, not 1/4. Rule: ω = 1/√(LC).">four times smaller</button>
+ <button data-r="#ω = \frac{1}{\sqrt{LC}}#, and √4 = 2.">half</button>
+ <button data-w="A bigger C fills and empties more slowly. With L = 1, C = 1 gives ω = 1, but C = 4 gives 0.5. Rule: bigger C, lower frequency.">twice as big</button>
+</div></div>
+</section>
+
+<!-- 25 -->
+<section class="pg review boss" data-t="Review: 8–14 boss battle">
+<div class="strip"><div class="n">☠</div><div><small>Problems 8–14</small><h1>Boss battle!</h1></div></div>
+<div class="hp">BOSS HP <i></i></div>
+<div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>8 &nbsp;A 200-turn coil of area 0.010 m² faces a field <m>B = 0.50 sin(100t)</m> T. Peak emf?</h4><div class="part"> <button class="reveal" data-a="#N A \frac{dB}{dt} = 200 × 0.010 × 50 cos(100t)#, so the peak is 100 V.">Show solution</button></div></div>
+<div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>9 &nbsp;Series: <m>R = 60</m> Ω, <m>X_L = 100</m> Ω, <m>X_C = 20</m> Ω. Impedance?</h4><div class="mc">
+ <button data-w="You added all three: #60 + 100 + 20 = 180#. Phasors point in different directions. Rule: Z is a vector length, not a sum.">180 Ω</button>
+ <button data-w="You added the reactances: #\sqrt{60^2 + 120^2} = 134#. L and C point opposite ways. Rule: subtract X_C from X_L first.">134 Ω</button>
+ <button data-r="#\sqrt{60^2 + 80^2} = 100# Ω.">100 Ω</button>
+</div></div>
+<div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>10 &nbsp;In an LC circuit with peak charge <m>Q</m>, what is <m>q</m> when the energy is shared equally?</h4><div class="part"> <button class="reveal" data-a="#\frac{q^2}{2C} = \frac{1}{2} · \frac{Q^2}{2C}#, so #q = \frac{Q}{\sqrt{2}} = 0.71Q#.">Show solution</button></div></div>
+<div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>11 &nbsp;The resistor in a series RLC circuit is doubled. At resonance, the mean power from a fixed source…</h4><div class="mc">
+ <button data-r="At resonance #P = \frac{V^2}{R}#.">halves</button>
+ <button data-w="You used #I^2R# with the old current. Current halves: #(\frac{1}{2})^2 × 2 = \frac{1}{2}#. Rule: at resonance I = V/R.">doubles</button>
+ <button data-w="With 120 V: #\frac{120^2}{40} = 360# W but #\frac{120^2}{80} = 180# W. Rule: at resonance the whole source voltage is across R.">is unchanged</button>
+</div></div>
+<div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>12 &nbsp;A 2.0 H coil carrying 0.50 A is switched onto a 100 Ω resistor (battery removed). How much heat does the resistor make in total?</h4><div class="part"> <button class="reveal" data-a="All the stored energy: #\frac{1}{2} × 2.0 × 0.25 = 0.25# J. The integral #∫_0^∞ I^2R dt = I_0^2R \frac{τ}{2}# gives the same.">Show solution</button></div></div>
+<div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>13 &nbsp;Between the plates of a charging capacitor there is…</h4><div class="mc">
+ <button data-w="The changing E field makes B: at r = 0.050 m in Example 14 it is 2.0 µT. Rule: Ampère–Maxwell has two sources.">no magnetic field, since no charge crosses</button>
+ <button data-r="That is the displacement current term.">a magnetic field made by the changing E field</button>
+ <button data-w="An ideal gap carries no charge: q on a plate only changes through its wire. Rule: displacement current is changing E, not moving charge.">a flow of electrons through the gap</button>
+</div></div>
+<div class="prob"><h4><span class="lvl" style="background:var(--violet)">Boss</span>14 &nbsp;A radio tuner: series RLC with <m>L = 0.25</m> mH and <m>R = 5.0</m> Ω. (a) What <m>C</m> tunes 1.0 MHz? (b) At resonance with a 1.0 mV rms signal, find the voltage across C.</h4><div class="part"> <button class="reveal" data-a="(a) #C = \frac{1}{ω^2L} = 1.01 × 10^{−10}# F = 101 pF. (b) #I = 0.20# mA, #X_C = ωL = 1571# Ω, #V_C = 0.31# V: about 310 times the signal.">Show solution</button></div></div>
+<div class="cm clear"><span class="sfx">Chapter clear!</span>
+  <div class="say j" data-mood="cheer"><div>Coils hate sudden change, capacitors swing with them, and light is in the equations.</div></div></div>
+</section>
+
+<!-- 26 -->
+<section class="pg" data-t="Milestone check">
+<h2 class="sec">Milestone check</h2>
+ <div class="cm"><svg class="fig" viewBox="0 0 360 130" id="physu13_mile"></svg>
+  <div class="say d" data-mood="point"><div>Milestone 4 is first-year electricity and magnetism. Its last goal: explain AC and induction. Try these without looking back.</div></div></div>
+ <div class="prob"><h4>I can use Faraday’s law with a derivative.</h4>
+  <div class="part"><m>Φ = 0.020t^2</m> Wb through 10 turns. emf at 3.0 s? <button class="reveal" data-a="#10 × 0.040 × 3.0 = 1.2# V.">Check</button></div>
+  <a class="physu13go" href="#p4">Not yet? Page 4 ›</a></div>
+ <div class="prob"><h4>I can handle a switched RL circuit.</h4>
+  <div class="part">6.0 V, 3.0 Ω, 1.5 H. Current right after switching, and long after? <button class="reveal" data-a="0 at first, #\frac{6.0}{3.0} = 2.0# A long after (τ = 0.50 s).">Check</button></div>
+  <a class="physu13go" href="#p8">Not yet? Page 8 ›</a></div>
+ <div class="prob"><h4>I can explain AC to a friend.</h4>
+  <div class="part">Why is the socket called 120 V when it reaches 170 V? <button class="reveal" data-a="120 V is the rms value: it heats a resistor like 120 V DC. #170/\sqrt{2} = 120#.">Check</button></div>
+  <a class="physu13go" href="#p14">Not yet? Page 14 ›</a></div>
+ <div class="prob"><h4>I can say what Maxwell added.</h4>
+  <div class="part">What is the extra term and why is it needed? <button class="reveal" data-a="#μ_0 ε_0 \frac{dΦ_E}{dt}#: without it, a charging capacitor gives two answers for one loop.">Check</button></div>
+  <a class="physu13go" href="#p20">Not yet? Page 20 ›</a></div>
+ <div class="cm"><div class="say j" data-mood="happy"><div>From a spark at a plug to the speed of light!</div></div>
+  <div class="say d" data-mood="happy"><div>That is a first-year E&amp;M finished. Well done.</div></div></div>
+ <a class="physu13go" href="physu11.html">Look back: U11 DC circuits ›</a>
+</section>
+</div>
+
+<nav id="bar"><button id="prev">‹</button><button id="cbtn">Contents</button><span id="pno"></span><button class="nx" id="next">Next ›</button></nav>
+<div id="toc"><div><h3>Contents</h3><div id="tocl"></div></div></div>
+<script src="book.js"></script>
+<script src="toon.js"></script>
+<script>
+toonFeedback.right=['j','happy'];
+const physu13_K='#1d2433',physu13_B='#2f7de1',physu13_R='#d23c4a',physu13_G='#0e7c75',physu13_D='#5b6576',physu13_bg='#f4f6f9';
+const physu13_r=(x,y,w,h,f,o='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}" ${o}/>`;
+const physu13_t=(x,y,t,c=physu13_K,a='middle',s=12)=>label(x,y,t,{c,a,s});
+const physu13_dot=(x,y,c=physu13_K,r=4)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" stroke="${physu13_K}" stroke-width="1.5"/>`;
+const physu13_w=d=>stroke(d,physu13_K,2.2);
+const physu13_S=(i,h)=>S('physu13_'+i,h);
+/* circuit parts centred at (x, y); v = in a vertical wire; each hides the wire behind it */
+const physu13_res=(x,y,v,f=physu13_bg)=>{const z=[[-22,0],[-18,-8],[-11,8],[-4,-8],[3,8],[10,-8],[17,8],[22,0]].map(([a,b],i)=>(i?'L':'M')+(v?`${x+b} ${y+a}`:`${x+a} ${y+b}`)).join('');
+ return (v?physu13_r(x-9,y-22,18,44,f):physu13_r(x-22,y-9,44,18,f))+physu13_w(z)};
+const physu13_coil=(x,y,v,f=physu13_bg)=>{let d=v?`M${x} ${y-24}`:`M${x-24} ${y}`;for(let k=0;k<4;k++)d+=v?'a6 6 0 0 1 0 12':'a6 6 0 0 1 12 0';
+ return (v?physu13_r(x-3,y-24,11,48,f):physu13_r(x-24,y-8,48,11,f))+stroke(d,physu13_K,2.4)};
+const physu13_bat=(x,y,f=physu13_bg)=>physu13_r(x-14,y-5,28,10,f)+stroke(`M${x-14} ${y-5}h28`,physu13_K,2)+stroke(`M${x-7} ${y+5}h14`,physu13_K,5);
+const physu13_cap=(x,y,v,f=physu13_bg)=>v?physu13_r(x-14,y-5,28,10,f)+stroke(`M${x-14} ${y-5}h28M${x-14} ${y+5}h28`,physu13_K,3)
+ :physu13_r(x-5,y-14,10,28,f)+stroke(`M${x-5} ${y-14}v28M${x+5} ${y-14}v28`,physu13_K,3);
+const physu13_ac=(x,y)=>`<circle cx="${x}" cy="${y}" r="15" fill="#fff" stroke="${physu13_K}" stroke-width="2.2"/>`+stroke(`M${x-9} ${y}q4.5-10 9 0t9 0`,physu13_K,2);
+const physu13_path=(f,a,b,c,w=3,n=240)=>{let d='';for(let k=0;k<=n;k++){const s=a+(b-a)*k/n,[x,y]=f(s);d+=(k?'L':'M')+x.toFixed(1)+' '+y.toFixed(1)}return stroke(d,c,w)};
+
+/* cover: dam, lines, house */
+physu13_S('cover',physu13_r(0,0,360,190,'#fff6d8','rx="12"')+`<text x="180" y="30" text-anchor="middle" font-family="Bangers,Impact,sans-serif" font-size="25" fill="${physu13_K}">CHANGE MAKES VOLTAGE!</text>`
++physu13_path(s=>[20+s,80-26*Math.sin(s/320*6*Math.PI)],0,320,physu13_B,3.5)
++`<path d="M16 168L34 118H84L96 168Z" fill="#cfd6e2" stroke="${physu13_K}" stroke-width="2"/>`+stroke('M44 140v24M60 140v24M76 140v24','#2f7de1',4)
++stroke('M172 168L187 112L202 168M177 150h20M172 120h30M300 130v38h40v-38M294 134l26-20 26 20',physu13_K,2.5)+stroke('M84 118Q130 140 172 120M202 120Q250 150 296 134',physu13_K,1.5)
++toonAt('j','wow',96,100,.95)+toonAt('d','point',214,98,.95));
+
+/* plug spark */
+physu13_S('plug',physu13_r(0,0,360,160,'#eef3fb','rx="10"')+physu13_r(36,36,56,80,'#fff',`rx="8" stroke="${physu13_K}" stroke-width="2.5"`)+physu13_r(52,56,6,18,physu13_K)+physu13_r(70,56,6,18,physu13_K)+`<circle cx="64" cy="92" r="5" fill="${physu13_K}"/>`
++physu13_r(150,56,40,40,'#5b6576',`rx="6" stroke="${physu13_K}" stroke-width="2"`)+stroke('M150 64h-18M150 84h-18','#b9770e',4)+stroke('M190 76C230 76 210 130 260 122',physu13_K,4)
++`<path d="M98 50l14 10-10 4 16 12-28-8 10-5-14-8z" fill="#ffc93c" stroke="${physu13_K}" stroke-width="1.5"/>`+physu13_r(256,100,70,34,'#ff8a70',`rx="14" stroke="${physu13_K}" stroke-width="2"`)+physu13_dot(272,138,'#cfd6e2',9)+physu13_dot(312,138,'#cfd6e2',9)
++`<text x="118" y="34" font-family="Bangers,Impact,sans-serif" font-size="24" fill="${physu13_R}">SNAP!</text>`+physu13_t(64,134,'wall')+physu13_t(292,92,'vacuum motor'));
+
+/* induced E circles */
+{let g=physu13_bg,s=bg(200,g)+`<circle cx="180" cy="100" r="48" fill="#dcebff" stroke="${physu13_B}" stroke-width="2"/>`;
+ for(const [x,y] of [[160,80],[200,80],[160,120],[200,120],[180,100]])s+=`<circle cx="${x}" cy="${y}" r="7" fill="#fff" stroke="${physu13_B}" stroke-width="2"/>`+physu13_dot(x,y,physu13_B,2);
+ s+=`<circle cx="180" cy="100" r="74" fill="none" stroke="${physu13_R}" stroke-width="2.5"/>`;
+ /* clockwise on screen: right at the top, down on the right */
+ s+=arrow(172,26,194,26,physu13_R,3)+arrow(254,92,254,114,physu13_R,3)+arrow(188,174,166,174,physu13_R,3)+arrow(106,108,106,86,physu13_R,3);
+ physu13_S('efield',s+physu13_t(268,56,'E circles',physu13_R,'start')+physu13_t(12,96,'B out of page,',physu13_B,'start')+physu13_t(12,112,'growing',physu13_B,'start'))}
+
+/* solenoid cross-section */
+physu13_S('sol',bg(180,physu13_bg)+`<circle cx="130" cy="90" r="70" fill="#dcebff" stroke="${physu13_K}" stroke-width="3"/><circle cx="130" cy="90" r="42" fill="none" stroke="${physu13_R}" stroke-width="2.5" stroke-dasharray="6 4"/>`
++physu13_dot(130,90,physu13_K,3)+stroke('M130 90L160 120',physu13_K,1.5)+physu13_t(150,100,'r',physu13_K)+stroke('M130 90H60',physu13_K,1.5)+physu13_t(90,83,'R')+arrow(120,48,146,48,physu13_R,3)+physu13_t(130,40,'E',physu13_R)
++physu13_t(230,60,'R = 5.0 cm',physu13_K,'start')+physu13_t(230,82,'r = 3.0 cm',physu13_R,'start')+physu13_t(230,110,'B out of page',physu13_B,'start')+physu13_t(230,126,'grows 4.0 T/s',physu13_B,'start'));
+
+/* solenoid side view */
+{let s=bg(130,physu13_bg)+physu13_r(70,40,220,50,'#fff',`stroke="${physu13_D}"`);for(let k=0;k<14;k++)s+=`<ellipse cx="${80+k*15}" cy="65" rx="7" ry="28" fill="none" stroke="#b9770e" stroke-width="2.5"/>`;
+ physu13_S('coil',s+arrow(110,65,250,65,physu13_B,3)+label(180,60,'B',{c:physu13_B,halo:true})+stroke('M72 108H288M72 103v10M288 103v10',physu13_K,1.5)+physu13_t(180,124,'length ℓ, N turns, area A')+arrow(20,65,62,65,physu13_R,3)+physu13_t(30,55,'I',physu13_R))}
+
+/* RL with switch */
+physu13_S('rl',bg(180,physu13_bg)+physu13_w('M50 40V150H300V40M50 40H120M300 40H168M160 76V150')+physu13_bat(50,100)+physu13_res(230,40,0)+physu13_coil(300,100,1)
++stroke('M168 40L126 40',physu13_R,3)+physu13_dot(168,40,'#fff')+physu13_dot(120,40,'#fff')+physu13_dot(160,76,'#fff')
++physu13_t(117,28,'A')+physu13_t(146,80,'B')+physu13_t(146,30,'S',physu13_R)+physu13_t(230,22,'R')+physu13_t(322,104,'L',physu13_K,'start')+physu13_t(70,104,'ε',physu13_K,'start',15)+physu13_t(34,96,'+',physu13_R,'middle',15));
+
+/* graph with its own axes: x 0..x1, y 0..y1 */
+function physu13_graph(id,H,x1,y1,xs,ys,title,body){
+ const X=x=>42+x/x1*300,Y=y=>H-30-y/y1*(H-60);let s=bg(H,physu13_bg)+stroke(`M42 ${Y(y1)-6}V${Y(0)}H348`,'#9aa3b2',1.5);
+ xs.forEach(([v,l])=>s+=stroke(`M${X(v)} ${Y(0)}v4`,physu13_D,1.5)+physu13_t(X(v),Y(0)+17,l,physu13_D,'middle',11));
+ ys.forEach(([v,l])=>s+=stroke(`M38 ${Y(v)}h4`,physu13_D,1.5)+physu13_t(35,Y(v)+4,l,physu13_D,'end',11));
+ physu13_S(id,s+body(X,Y)+physu13_t(350,15,title,physu13_B,'end'))}
+physu13_graph('rlg',190,100,.45,[[20,'τ = 20'],[40,'40'],[60,'60'],[80,'80'],[100,'100 ms']],[[.1,'0.1'],[.2,'0.2'],[.3,'0.3'],[.4,'0.4']],'current (A) against time',(X,Y)=>
+ stroke(`M42 ${Y(.4)}H342`,physu13_D,1.5,'stroke-dasharray="5 4"')+physu13_path(t=>[X(t),Y(.4*(1-Math.exp(-t/20)))],0,100,physu13_B)+physu13_path(t=>[X(t),Y(.4*Math.exp(-t/20))],0,100,physu13_R)
+ +physu13_dot(X(20),Y(.253),'#ffc93c',5)+physu13_t(X(20)+7,Y(.253)+14,'0.25 A',physu13_K,'start')+physu13_t(X(70),Y(.33),'S at A: growth',physu13_B)+physu13_t(X(70),Y(.07),'S at B: decay',physu13_R));
+
+/* LC three moments */
+{let s=bg(170,physu13_bg);[0,1,2].forEach(k=>{const x=14+k*116;s+=physu13_w(`M${x+14} 40H${x+86}V120H${x+14}Z`)+physu13_cap(x+14,80,1)+physu13_coil(x+86,80,1);
+  if(k===1)s+=arrow(x+36,40,x+62,40,physu13_R,3)+physu13_t(x+50,30,'I max',physu13_R);
+  else s+=physu13_t(x+36,70,k?'−':'+',k?physu13_B:physu13_R,'middle',16)+physu13_t(x+36,100,k?'+':'−',k?physu13_R:physu13_B,'middle',16);
+  s+=physu13_t(x+50,142,['t = 0','t = T/4','t = T/2'][k])+physu13_t(x+50,159,['energy in C','energy in L','energy in C'][k],physu13_D,'middle',11)});physu13_S('lc',s)}
+physu13_graph('lcg',180,6.283,.3,[[1.571,'1.6'],[3.142,'3.1'],[4.712,'4.7'],[6.283,'6.3 ms']],[[.25,'0.25']],'energy (mJ) against time',(X,Y)=>
+ stroke(`M42 ${Y(.25)}H342`,physu13_D,1.5,'stroke-dasharray="5 4"')+physu13_path(t=>[X(t),Y(.25*Math.cos(t)**2)],0,6.283,physu13_B)+physu13_path(t=>[X(t),Y(.25*Math.sin(t)**2)],0,6.283,physu13_R)
+ +physu13_t(54,15,'blue: in C',physu13_B,'start')+physu13_t(54,29,'red: in L',physu13_R,'start'));
+
+/* together circuit */
+physu13_S('tog',bg(160,physu13_bg)+physu13_w('M80 34H280V134H80Z')+physu13_bat(80,84)+physu13_res(180,34,0)+physu13_coil(280,84,1)+physu13_t(98,89,'9.0 V',physu13_K,'start')+physu13_t(64,80,'+',physu13_R,'middle',15)+physu13_t(180,18,'15 Ω')+physu13_t(266,89,'0.30 H',physu13_K,'end')+arrow(205,134,155,134,physu13_R,3)+physu13_t(180,153,'I(t)',physu13_R));
+
+/* wall voltage */
+{const X=t=>44+t*9,Y=v=>85-v*.33;let s=bg(170,physu13_bg)+stroke(`M44 20V150M44 ${Y(0)}H346`,'#9aa3b2',1.5);
+ [[170,'170'],[120,'120'],[0,'0'],[-170,'−170']].forEach(([v,l])=>s+=physu13_t(38,Y(v)+4,l,physu13_D,'end',11));
+ s+=stroke(`M44 ${Y(170)}H346M44 ${Y(-170)}H346`,physu13_D,1,'stroke-dasharray="3 4"')+stroke(`M44 ${Y(120)}H346`,physu13_R,1.5,'stroke-dasharray="6 4"')
+ +physu13_path(t=>[X(t),Y(170*Math.sin(2*Math.PI*t/16.667))],0,33.33,physu13_B)+[16.7,33.3].map(t=>stroke(`M${X(t)} ${Y(0)-4}v8`,physu13_D,1.5)+label(X(t)-4,Y(0)+17,t+' ms',{c:physu13_D,s:11,a:'end',halo:true})).join('')
+ +physu13_t(348,14,'volts; red line = 120 V rms',physu13_R,'end',11);physu13_S('wall',s)}
+/* sin squared */
+physu13_graph('sq',180,720,1.15,[[180,'½ cycle'],[360,'1 cycle'],[720,'2']],[[.5,'½'],[1,'1']],'sin² against time',(X,Y)=>
+ physu13_path(a=>[X(a),Y(Math.sin(a*Math.PI/180)**2)],0,720,physu13_B)+stroke(`M42 ${Y(.5)}H342`,physu13_R,2,'stroke-dasharray="6 4"')+label(X(540),Y(.5)-6,'average',{c:physu13_R,halo:true}));
+
+/* rotating phasor */
+{const cx=78,cy=85,A=55,th=50*Math.PI/180,X=a=>170+a/360*170,px=cx+A*Math.cos(th),py=cy-A*Math.sin(th);
+ physu13_S('spin',bg(170,physu13_bg)+`<circle cx="${cx}" cy="${cy}" r="${A}" fill="none" stroke="${physu13_D}" stroke-dasharray="3 4"/>`+stroke(`M14 ${cy}H346M170 20V150`,'#9aa3b2',1.5)+arrow(cx,cy,px,py,physu13_R,3.5)
+ +physu13_path(a=>[X(a),cy-A*Math.sin(a*Math.PI/180)],0,360,physu13_B)+stroke(`M${px} ${py}H${X(50)}`,physu13_K,1.5,'stroke-dasharray="4 4"')+physu13_dot(X(50),py,'#ffc93c',5)+stroke(`M${cx+20} ${cy}A20 20 0 0 0 ${cx+20*Math.cos(th)} ${cy-20*Math.sin(th)}`,physu13_K,1.5)
+ +physu13_t(cx+32,cy-9,'ωt',physu13_K)+physu13_t(cx,160,'arrow')+physu13_t(258,160,'its height against time'))}
+
+/* three phasors */
+{let s=bg(150,physu13_bg);[['resistor','in step',1,0,physu13_G],['coil','90° ahead',0,-1,physu13_R],['capacitor','90° behind',0,1,physu13_B]].forEach(([n,p,dx,dy,c],k)=>{const x=40+k*118,y=72;
+  s+=stroke(`M${x} ${y}h62`,physu13_K,2,'stroke-dasharray="5 4"')+physu13_t(x+68,y+4,'I')+(dx?arrow(x,y+8,x+48,y+8,c,4):arrow(x,y,x,y+dy*44,c,4))+physu13_dot(x,y)+label(x+8,dy<0?36:dy>0?112:y+24,'V',{c,a:'start'})+physu13_t(x+26,136,n)+physu13_t(x+26,16,p,c)});physu13_S('three',s)}
+
+/* series RLC circuit */
+physu13_S('rlc',bg(130,physu13_bg)+physu13_w('M50 30H310V104H50Z')+physu13_res(105,30,0)+physu13_coil(190,30,0)+physu13_cap(270,30,0)+physu13_ac(180,104)+physu13_t(105,62,'R = 40 Ω')+physu13_t(190,62,'L = 0.20 H')+physu13_t(270,62,'C = 50 µF')+physu13_t(180,82,'120 V rms, 60 Hz'));
+
+/* phasor sum, example 11, to scale: 1 V = 0.7 px */
+{const k=.7,x=70,y=155,R=105*k,L=198*k,C=139*k,X=L-C;
+ physu13_S('sum',bg(270,physu13_bg)+arrow(x,y,x+R,y,physu13_G,4)+arrow(x-4,y,x-4,y-L,physu13_R,4)+arrow(x-4,y,x-4,y+C,physu13_B,4)
+ +arrow(x+R,y,x+R,y-X,'#b9770e',4)+arrow(x,y,x+R,y-X,physu13_K,3.5)
+ +physu13_t(x+R/2+8,y+17,'V_R = 105',physu13_G)+physu13_t(x+4,y-L+10,'V_L = 198',physu13_R,'start')+physu13_t(x+4,y+C-2,'V_C = 139',physu13_B,'start')
+ +physu13_t(x+R+8,y-X/2+4,'V_L − V_C = 59',"#8a5a06",'start')+physu13_t(x+10,y-X-16,'source 120',physu13_K,'start')
+ +stroke(`M${x+32} ${y}A32 32 0 0 0 ${x+32*Math.cos(.51)} ${y-32*Math.sin(.51)}`,physu13_K,1.5)+physu13_t(x+48,y-6,'29°'))}
+
+/* four Maxwell pictures */
+{const card=(x,y,t)=>physu13_r(x,y,166,116,'#fff',`rx="10" stroke="${physu13_K}" stroke-width="2"`)+physu13_t(x+83,y+108,t);
+ let s=bg(250,physu13_bg)+card(8,6,'1 charge → E')+card(186,6,'2 B loops close')+card(8,128,'3 changing B → E')+card(186,128,'4 I, changing E → B');
+ for(let i=0;i<8;i++){const a=i*Math.PI/4;s+=arrow(91+14*Math.cos(a),52+14*Math.sin(a),91+40*Math.cos(a),52+40*Math.sin(a),physu13_R,2)}
+ s+=physu13_dot(91,52,'#ffc93c',11)+physu13_t(91,56,'+');
+ s+=physu13_r(243,42,52,20,physu13_R)+physu13_r(269,42,26,20,physu13_B)+physu13_t(256,56,'N','#fff')+physu13_t(282,56,'S','#fff')+stroke('M243 46C190 10 348 10 295 46M243 58C190 94 348 94 295 58',physu13_B,2)+arrow(262,19,278,19,physu13_B,2);
+ s+=arrow(91,204,91,158,physu13_B,3)+physu13_t(97,170,'B grows',physu13_B,'start',11)+`<ellipse cx="91" cy="175" rx="55" ry="32" fill="none" stroke="${physu13_R}" stroke-width="2.5"/>`+arrow(100,143.4,120,146.6,physu13_R,3);
+ s+=arrow(269,222,269,136,physu13_K,3)+physu13_t(280,150,'I',physu13_K,'start')+`<ellipse cx="269" cy="180" rx="55" ry="24" fill="none" stroke="${physu13_B}" stroke-width="2.5"/>`+arrow(260,204,282,204,physu13_B,2.5);
+ physu13_S('max',s)}
+
+/* capacitor gap: one loop, two surfaces */
+physu13_S('gap',bg(190,physu13_bg)+physu13_w('M14 90H170M230 90H346')+stroke('M170 40V140M230 40V140',physu13_K,5)
++`<path d="M100 45C240 10 240 170 100 135" fill="#ffe9a8" fill-opacity=".6" stroke="#b9770e" stroke-width="2" stroke-dasharray="5 4"/><ellipse cx="100" cy="90" rx="14" ry="45" fill="#bfe0ff" fill-opacity=".7" stroke="${physu13_R}" stroke-width="3"/>`
++physu13_w('M14 90H100')+arrow(30,90,62,90,physu13_R,3)+physu13_t(44,80,'I',physu13_R)+[60,90,120].map(y=>arrow(204,y,226,y,physu13_B,2)).join('')
++physu13_t(100,160,'loop + flat',physu13_R)+physu13_t(100,176,'surface',physu13_R)+physu13_t(226,26,'bulging surface','#8a5a06')+physu13_t(236,164,'E growing',physu13_B,'start'));
+
+/* grid flow */
+{const box=(x,a,b,c)=>physu13_r(x,40,76,70,c,`rx="10" stroke="${physu13_K}" stroke-width="2"`)+physu13_t(x+38,70,a,physu13_K,'middle',12)+physu13_t(x+38,92,b,physu13_D,'middle',11);
+ physu13_S('grid',bg(160,physu13_bg)+box(6,'dam','generator','#e8f1fd')+box(97,'step up','transformer','#fff6d8')+box(188,'long line','high V','#ffe4ea')+box(279,'step down','120 / 240 V','#e3f6f1')+[82,173,264].map(x=>arrow(x+1,75,x+14,75)).join('')+physu13_t(180,24,'voltage up, current down, less heat')+physu13_t(180,140,'P = VI carried, I²R lost',physu13_R))}
+{const box=(x,a,b,c)=>physu13_r(x,24,104,62,c,`rx="10" stroke="${physu13_K}" stroke-width="2"`)+physu13_t(x+52,50,a,physu13_K,'middle',13)+physu13_t(x+52,70,b,physu13_D,'middle',11);
+ physu13_S('flow',bg(110,physu13_bg)+box(8,'Faraday','−dΦ/dt','#e8f1fd')+box(128,'RL, LC','time and swing','#fff6d8')+box(248,'AC','phasors','#e3f6f1')+arrow(113,55,126,55)+arrow(233,55,246,55))}
+physu13_S('mile',bg(130,'#eef7f2')+stroke('M30 100C100 100 90 45 180 62S270 35 330 40',physu13_K,3,'stroke-dasharray="7 6"')
++physu13_dot(30,100,'#27b3a7',9)+physu13_dot(180,62,'#27b3a7',9)+physu13_dot(330,40,'#ffc93c',9)+physu13_t(12,124,'U9: Gauss',physu13_K,'start')+physu13_t(180,88,'U11: circuits')+physu13_t(350,68,'Milestone 4',physu13_K,'end')
++stroke('M330 40V12',physu13_K,2)+`<path d="M330 12h22l-6 7 6 7h-22z" fill="${physu13_R}"/>`+toonAt('j','cheer',244,68,.65));
+
+/* resonance lab */
+{const $=i=>document.getElementById('physu13_'+i);
+const draw=()=>{const f=+$('f').value,R=+$('R').value,L=+$('L').value,C=+$('C').value*1e-6,V=120;
+ const at=f=>{const w=2*Math.PI*f,XL=w*L,XC=1/(w*C),Z=Math.hypot(R,XL-XC);return {XL,XC,Z,I:V/Z,p:Math.atan((XL-XC)/R)}};
+ const a=at(f),f0=1/(2*Math.PI*Math.sqrt(L*C)),Im=V/R;
+ /* top: current against f; full height = V/R */
+ const X=f=>40+(f-10)/190*306,Y=i=>160-i/Im*122;
+ let g=bg(370,physu13_bg)+stroke('M40 30V160H348','#9aa3b2',1.5)+physu13_t(12,16,'current (A rms) against f (Hz)',physu13_B,'start')
+ +[10,50,100,150,200].map(v=>physu13_t(X(v),175,v,physu13_D,'middle',11)).join('')+physu13_t(35,Y(Im)+4,Im.toFixed(1),physu13_D,'end',11)+physu13_t(35,164,'0',physu13_D,'end',11)
+ +physu13_path(s=>[X(s),Y(at(s).I)],10,200,physu13_B,3,600)
+ +(f0>=10&&f0<=200?stroke(`M${X(f0)} 30V160`,physu13_G,1.5,'stroke-dasharray="4 4"')+physu13_t(X(f0)+4,32,'f₀',physu13_G,'start'):'')
+ +physu13_dot(X(f),Y(a.I),'#ffc93c',6);
+ /* bottom: impedance triangle (same shape as the voltage phasors), scaled to fit */
+ const X_=a.XL-a.XC,k=Math.min(150/R,70/Math.max(Math.abs(X_),1e-9)),x=70,y=280,x2=x+R*k,y2=y-X_*k;
+ g+=stroke('M12 188H348','#cfd6e2',1.5)+physu13_t(12,204,'phasors: R, X_L − X_C, Z',physu13_K,'start')+arrow(x,y,x2,y,physu13_G,4)+arrow(x2,y,x2,y2,'#b9770e',4)+arrow(x,y,x2,y2,physu13_K,3)
+ +physu13_t(350,364,X_>0.5?'coil wins: current lags':X_<-0.5?'capacitor wins: current leads':'resonance: in step',physu13_R,'end');
+ physu13_S('sim',g);
+ $('of').textContent=f+' Hz';$('oR').textContent=R+' Ω';$('oL').textContent=L.toFixed(2)+' H';$('oC').textContent=$('C').value+' µF';
+ $('rxl').textContent=a.XL.toFixed(1)+' Ω';$('rxc').textContent=a.XC.toFixed(1)+' Ω';$('rz').textContent=a.Z.toFixed(1)+' Ω';$('ri').textContent=a.I.toFixed(2)+' A';
+ $('rp').textContent=(a.p*180/Math.PI).toFixed(0).replace('-','−')+'°';$('rw').textContent=(a.I*a.I*R).toFixed(0)+' W';$('r0').textContent=f0.toFixed(1)+' Hz';$('rvc').textContent=(a.I*a.XC).toFixed(0)+' V'};
+['f','R','L','C'].forEach(i=>$(i).oninput=draw);draw()}
+</script>
+</body>
+</html>
