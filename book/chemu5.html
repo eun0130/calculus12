@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Chemistry U5: Thermochemistry</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=STIX+Two+Text:ital,wght@0,500;1,500&family=Bangers&display=swap">
+<link rel="stylesheet" href="book.css">
+<style>
+/* this chapter only (shared look: book.css) */
+.ex h4 .m,.ex h4 .m span{color:inherit;font-weight:inherit;margin:0}
+.chemu5p{font-size:15px}
+.chemu5go{display:block;margin-top:6px;font-size:13px;font-weight:700;color:var(--teal2)}
+.tbl td,.tbl th{font-size:13px;padding-left:4px;padding-right:4px}
+.ex .sol>b:not(:first-child){color:inherit;margin-right:0}
+.cover .ep{font-size:13px}
+.cover h1{font-size:34px;margin-top:22px}
+.mapc em{margin-left:auto;color:var(--dim);font-style:normal;white-space:nowrap}
+</style>
+</head>
+<body>
+<div id="book">
+
+<!-- 1 -->
+<section class="pg" data-t="Cover">
+ <div class="cm cover">
+  <span class="six">U5</span>
+  <span class="ep">CHEMISTRY · UNIVERSITY YEAR 1<br>GENERAL CHEMISTRY 1</span>
+  <h1>Thermochemistry</h1>
+  <p style="color:#1d2433;font-weight:700">Energy from food and fuel</p>
+  <svg class="fig" viewBox="0 0 360 180" id="chemu5_cover"></svg>
+ </div>
+ <div class="quote">A packet of iron dust keeps your hands warm on a ski hill. Where does the heat come from?<small>You will work it out on page 6.</small></div>
+ <div class="cast">
+  <div><svg viewBox="0 0 80 80" data-who="j" data-mood="happy"></svg><span><b>Jun</b><br>First year. Thinks heat is a kind of juice stored in things.</span></div>
+  <div><svg viewBox="0 0 80 80" data-who="d" data-mood="point"></svg><span><b>Professor Delta</b><br>A cat shaped like Δ. Today Δ<b>H</b> is the star.</span></div>
+ </div>
+ <div class="mapc">
+  <div><b>?</b>Get ready<em>p. 2</em></div>
+  <div><b>01</b>Enthalpy<em>p. 3</em></div>
+  <div><b>02</b>Calorimetry<em>p. 8</em></div>
+  <div><b>03</b>Hess’s law<em>p. 14</em></div>
+  <div><b style="color:var(--teal)">✎</b>Together<em>p. 20</em></div>
+  <div><b style="color:var(--coral)">✦</b>Explore: fuels<em>p. 21</em></div>
+  <div><b style="color:var(--blue)">⚙</b>Tech tool: heat lab<em>p. 22</em></div>
+  <div><b style="color:var(--violet)">✔</b>Review and boss battle<em>p. 23</em></div>
+  <div><b style="color:var(--violet)">⚑</b>Milestone check<em>p. 26</em></div>
+ </div>
+ <div class="hint">Swipe left or tap Next to turn the page →</div>
+</section>
+
+<!-- 2 -->
+<section class="pg" data-t="Get ready">
+ <div class="cm"><span class="nar">Warm-up (literally)</span>
+  <div class="say j" data-mood="laugh"><div>Heat is easy. Hot things have heat inside, cold things have cold inside.</div></div>
+  <div class="say d" data-mood="think"><div>Hmm. There is no “cold” to pour. Six checks first.</div></div></div>
+ <div class="ready"><div class="from">Chemistry 12 · Enthalpy</div>
+  <h4>1 &nbsp;An <b>exothermic</b> reaction does what to the surroundings?</h4>
+  <div class="part"><button class="reveal" data-a="It gives them energy, so they warm up. ΔH is negative.">Show answer</button></div>
+  <a class="chemu5go" href="chem2.html#p16">Rusty? Chemistry 12 chapter 2 ›</a></div>
+ <div class="ready"><div class="from">Chemistry F4 · The mole</div>
+  <h4>2 &nbsp;Moles in 11.0 g of <b>CO₂</b> (44.01 g/mol)?</h4>
+  <div class="part"><button class="reveal" data-a="#\frac{11.0}{44.01} = 0.250# mol.">Show answer</button></div>
+  <a class="chemu5go" href="chemf4.html#p10">Rusty? Chemistry F4 ›</a></div>
+ <div class="ready"><div class="from">Chemistry F5 · Balancing</div>
+  <h4>3 &nbsp;Balance: <b>C₃H₈ + O₂ → CO₂ + H₂O</b></h4>
+  <div class="part"><button class="reveal" data-a="C₃H₈ + 5O₂ → 3CO₂ + 4H₂O.">Show answer</button></div>
+  <a class="chemu5go" href="chemf5.html#p7">Rusty? Chemistry F5 ›</a></div>
+ <div class="ready"><div class="from">Chemistry U4 · Gases</div>
+  <h4>4 &nbsp;1 kPa × 1 L is how much energy?</h4>
+  <div class="part"><button class="reveal" data-a="1 J. That is why R = 8.314 works with kPa and L.">Show answer</button></div>
+  <a class="chemu5go" href="chemu4.html#p9">Rusty? Chemistry U4 ›</a></div>
+ <div class="ready"><div class="from">Chemistry U4 · Kinetic theory</div>
+  <h4>5 &nbsp;What does the temperature of a gas measure?</h4>
+  <div class="part"><button class="reveal" data-a="The average kinetic energy of its particles.">Show answer</button></div>
+  <a class="chemu5go" href="chemu4.html#p15">Rusty? Chemistry U4 ›</a></div>
+ <div class="ready"><div class="from">Calculus 12 · Integrals</div>
+  <h4>6 &nbsp;Find <m>∫(3 + 2T) dT</m>.</h4>
+  <div class="part"><button class="reveal" data-a="#3T + T^2 + C#.">Show answer</button></div>
+  <a class="chemu5go" href="w10.html#p5">Rusty? Maths chapter 10 ›</a></div>
+</section>
+
+<!-- 3 -->
+<section class="pg" data-ep="1" data-t="01 The hand warmer">
+ <div class="strip"><div class="n">01</div><div><small>Episode 1 <span class="stars" data-ep="1"></span></small><h1>Enthalpy</h1></div></div>
+ <div class="goal"><b>Learning<br>goal</b><div>Track energy in and out of a reaction, and use <m>ΔH</m>.</div></div>
+ <p class="lead">Furnaces, engines, cold packs and your own cells all trade energy with what is around them. Chemists keep the accounts.</p>
+ <div class="cm"><span class="nar">Cypress Mountain, a cold chairlift</span>
+  <svg class="fig" viewBox="0 0 360 160" id="chemu5_lift"></svg>
+  <div class="say j" data-mood="wow"><div>I opened the packet, shook it, and now it is hot. Free heat!</div></div>
+  <div class="say d" data-mood="happy"><div>Not free. Inside, iron is <b>rusting</b> fast. The energy was in the arrangement of iron and oxygen.</div></div></div>
+ <div class="think"><div class="tag">Think first</div>
+  <svg class="fig" viewBox="0 0 360 130" id="chemu5_think"></svg>
+  <div class="q"><b>1</b><div>The warmer heats your glove. Does the iron-and-oxygen mix gain or lose energy? <button class="reveal" data-a="It loses energy. Your glove gains exactly what the mix loses.">Answer</button></div></div>
+  <div class="q"><b>2</b><div>A snowflake melts on your cheek. Which way does energy flow? <button class="reveal" data-a="From your cheek into the snow. Melting takes energy in.">Answer</button></div></div></div>
+</section>
+
+<!-- 4 -->
+<section class="pg" data-ep="1" data-t="01 Energy and the first law">
+ <div class="board"><h4>Words for the accounts</h4>
+  <p><b>System</b>: the part you study (here, the reacting chemicals). <b>Surroundings</b>: everything else.</p>
+  <p style="margin-top:8px"><b>Heat</b> <m>q</m>: energy that moves because of a temperature difference. <b>Work</b> <m>w</m>: energy moved by a force over a distance.</p></div>
+ <svg class="fig" viewBox="0 0 360 180" id="chemu5_sys"></svg>
+ <div class="cap">Signs are from the system’s side: in is +, out is −.</div>
+ <div class="board"><h4>First law</h4>
+  <span class="m eq">ΔU = q + w</span>
+  <small><br><m>U</m> is the <b>internal energy</b>: all the kinetic and potential energy of the particles. <m>Δ</m> means “final minus start”. Energy is never made or destroyed. (Physics writes <m>ΔU = Q − W</m> with <m>W</m> done <i>by</i> the gas: the same law.)</small></div>
+ <h2 class="sec">Work when a gas pushes</h2>
+ <p class="chemu5p">A gas at outside pressure <m>P</m> pushes a piston of area <m>A</m> a tiny distance <m>dx</m>. It does force × distance <m>= P A dx = P dV</m> on the surroundings. So the work done <b>on</b> the system is:</p>
+ <span class="m eq">w = −∫P dV</span>
+ <p class="chemu5p">At constant <m>P</m> this is <m>w = −PΔV</m>. With <m>P</m> in kPa and <m>V</m> in L, <m>w</m> is in joules.</p>
+ <svg class="fig" viewBox="0 0 360 150" id="chemu5_work"></svg>
+ <a class="chemu5go" href="physu16.html#p9">The same work on a PV graph: Physics U16 ›</a>
+</section>
+
+<!-- 5 -->
+<section class="pg" data-ep="1" data-t="01 Enthalpy">
+ <p class="chemu5p">Most reactions happen in an open beaker, at constant pressure. Some energy then goes into pushing the air aside. So chemists use a quantity that handles this for us.</p>
+ <div class="board"><h4>Enthalpy</h4>
+  <span class="m eq">H = U + PV</span>
+  <small><br>At constant pressure, with only expansion work: <m>ΔH = q_p</m>, the heat absorbed.</small></div>
+ <div class="proof"><h4>Why ΔH is the heat</h4><ol>
+  <li>Product rule (<a href="w5.html#p26">chapter 5</a>): <m>dH = dU + P dV + V dP</m></li>
+  <li>First law, small step: <m>dU = δq − P dV</m> (<m>δq</m>: a tiny bit of heat)</li>
+  <li>Add them: <m>dH = δq + V dP</m></li>
+  <li>Constant pressure: <m>dP = 0</m>, so <m>dH = δq</m>, and <m>ΔH = q_p</m>.</li></ol><div class="qed">∎</div></div>
+ <p class="chemu5p"><b>Exothermic</b>: <m>ΔH</m> below 0, heat goes out. <b>Endothermic</b>: <m>ΔH</m> above 0, heat comes in.</p>
+ <svg class="fig" viewBox="0 0 360 190" id="chemu5_levels"></svg>
+ <div class="cap">Enthalpy levels for one mole of each change.</div>
+ <div class="board"><h4>Thermochemical equation</h4>
+  <p><b>CH₄(g) + 2O₂(g) → CO₂(g) + 2H₂O(l)</b><br><m>ΔH° = −890.3</m> kJ</p>
+  <p style="margin-top:8px">❶ Reverse it: flip the sign (+890.3).<br>❷ Double it: double <m>ΔH</m> (−1780.6).<br>❸ State symbols matter: making <b>H₂O(g)</b> gives only −802.3.</p>
+  <small><br>The ° means <b>standard state</b>: each substance pure, at 100 kPa, at a stated temperature (here 25 °C).</small></div>
+</section>
+
+<!-- 6 -->
+<section class="pg" data-ep="1" data-t="01 Worked examples">
+ <div class="ex"><h4><span>Example 1</span>How much heat comes from burning 8.02 g of methane, <b>CH₄</b> (16.04 g/mol)?</h4><div class="sol"><b>Solution</b>
+  <m>n = \frac{8.02}{16.04} = 0.500</m> mol<span class="why">ΔH is per mole of reaction, so count moles.</span>
+  <m>q = 0.500 × (−890.3) = −445</m> kJ<span class="why">From the equation on page 5.</span>
+  <div class="ans">445 kJ is given out</div></div></div>
+ <div class="ex"><h4><span>Example 2</span>A warmer holds 25 g of iron (made-up amount). <b>4Fe + 3O₂ → 2Fe₂O₃</b>, <m>ΔH = −1648</m> kJ. Heat if all of it rusts? Average power over 8 hours?</h4><div class="sol"><b>Solution</b>
+  <m>n = \frac{25}{55.85} = 0.448</m> mol Fe<span class="why">Grams to moles.</span>
+  <m>q = 0.448 × \frac{1648}{4} = 184</m> kJ<span class="why">1648 kJ is for 4 mol of Fe.</span>
+  power <m>= \frac{184 000}{8 × 3600} = 6.4</m> W<span class="why">Energy divided by time in seconds.</span>
+  <div class="ans"><span>about 1.8 × 10² kJ and 6 W</span></div>
+  <span class="why">A small, steady heater. (A simple model of a real warmer.)</span></div></div>
+ <div class="ex"><h4><span>Example 3</span>A reaction gives out 50.0 kJ of heat at constant 101.3 kPa while its gas grows by 12.0 L. Find <m>ΔH</m> and <m>ΔU</m>. <em class="on">first law</em></h4><div class="sol"><b>Solution</b>
+  <m>ΔH = q_p = −50.0</m> kJ<span class="why">Constant pressure; heat leaves.</span>
+  <m>w = −PΔV = −101.3 × 12.0 = −1216</m> J<span class="why">kPa × L = J. The gas does work, so w is negative.</span>
+  <m>ΔU = −50.0 − 1.22 = −51.2</m> kJ<span class="why">Same units before adding.</span>
+  <div class="ans"><m>ΔH = −50.0</m> kJ, <m>ΔU = −51.2</m> kJ</div></div></div>
+</section>
+
+<!-- 7 -->
+<section class="pg" data-ep="1" data-t="01 Practice and mistakes">
+ <div class="prob"><div class="goalmini">You can use ΔH and the first law.</div><h4>Problem set 1</h4>
+  <div class="parts">
+   <div class="part">(1) <b>2H₂ + O₂ → 2H₂O(l)</b>, <m>ΔH = −571.6</m> kJ. What is <m>ΔH</m> for splitting <b>2H₂O(l)</b>? <button class="reveal" data-a="+571.6 kJ. Reversing flips the sign.">Answer</button></div>
+   <div class="part">(2) Melting ice takes 6.01 kJ/mol. Heat to melt 36.0 g? <button class="reveal" data-a="#\frac{36.0}{18.02} = 2.00# mol, so #2.00 × 6.01 = 12.0# kJ.">Answer</button></div>
+   <div class="part">(3) A barbecue burns 22.0 g of propane (44.09 g/mol), <m>ΔH = −2220</m> kJ/mol. Heat out? <button class="reveal" data-a="#\frac{22.0}{44.09} × 2220 = 1.11 × 10^3# kJ.">Answer</button></div>
+   <div class="part">(4) A system gives out 400 J of heat and does 150 J of work. <m>ΔU</m>? <button class="reveal" data-a="#−400 − 150 = −550# J. Both leave the system.">Answer</button></div>
+   <div class="part">(5) Liquid water at −285.8 kJ/mol, vapour at −241.8. <m>ΔH</m> to evaporate 1 mol, and why does sweat cool you? <button class="reveal" data-a="+44.0 kJ. It is endothermic: the energy comes from your skin.">Answer</button></div>
+  </div></div>
+ <div class="cm"><span class="nar">Jun's notes</span>
+  <div class="say j" data-mood="proud"><div>“<m>ΔH</m> is negative, so the hand warmer makes my hand colder.”</div></div>
+  <div class="say d shout" data-mood="wow"><div><span class="sfx s">Brr?</span> The minus belongs to the <b>system</b>. What it loses, you gain.</div></div></div>
+ <div class="warn"><h4>Common mistake</h4>
+  <p class="no">Negative ΔH means things around the reaction get colder.</p>
+  <p class="yes">Negative ΔH: the system loses heat, the surroundings warm up.</p></div>
+ <div class="further"><div class="tag">Think further</div><p class="chemu5p"><b>N₂ + 3H₂ → 2NH₃(g)</b>, <m>ΔH = −91.8</m> kJ at 298 K. Gas moles go from 4 to 2. Using <m>H = U + PV</m> and <m>PV = nRT</m>, find <m>ΔU</m>.</p>
+  <div class="part"><button class="reveal" data-a="#ΔH = ΔU + RT Δn# with Δn = −2 and RT = 2.48 kJ/mol. So #ΔU = −91.8 + 4.96 = −86.8# kJ. The air does work on the shrinking gas, and that leaves as extra heat.">Show answer</button></div></div>
+</section>
+
+<!-- 8 -->
+<section class="pg" data-ep="2" data-t="02 Cocoa at the lake">
+ <div class="strip"><div class="n">02</div><div><small>Episode 2 <span class="stars" data-ep="2"></span></small><h1>Calorimetry</h1></div></div>
+ <div class="goal"><b>Learning<br>goal</b><div>Measure heat from a temperature change, in a cup and in a bomb calorimeter.</div></div>
+ <div class="cm"><span class="nar">Camping at Alice Lake</span>
+  <svg class="fig" viewBox="0 0 360 160" id="chemu5_camp"></svg>
+  <div class="say j" data-mood="confused"><div>My granola bar says “190 Calories”. How does anyone know that? Did they ask the bar?</div></div>
+  <div class="say d" data-mood="happy"><div>Nearly! You burn food in a sealed box and watch water warm up. That is <b>calorimetry</b>.</div></div></div>
+ <div class="think"><div class="tag">Think first</div>
+  <div class="q"><b>1</b><div>Same flame, same time: a pot with 1 cup of water, or with 4 cups. Which gets hotter? <button class="reveal" data-a="The 1-cup pot. The same heat is shared among fewer particles.">Answer</button></div></div>
+  <div class="q"><b>2</b><div>A metal spoon and water sit in the same pot. Why does the spoon need less heat per gram to warm up? <button class="reveal" data-a="Different substances store different amounts of energy per degree. Water stores a lot.">Answer</button></div></div></div>
+ <div class="side"><b>Food unit</b><span>1 food Calorie (capital C) = 1 kcal = 4.184 kJ.</span></div>
+</section>
+
+<!-- 9 -->
+<section class="pg" data-ep="2" data-t="02 Heat capacity">
+ <div class="board"><h4>Heat capacity</h4>
+  <p><b>Heat capacity</b> <m>C = \frac{δq}{dT}</m>: heat needed per kelvin.</p>
+  <p style="margin-top:8px"><b>Specific heat capacity</b> <m>c</m>: the same for 1 g.</p>
+  <span class="m eq">q = m c ΔT</span>
+  <small><br>Valid when <m>c</m> stays about constant and there is no change of state. A change of 1 K equals a change of 1 °C.</small></div>
+ <table class="tbl"><tr><th>substance</th><th>c (J/(g·K))</th></tr>
+  <tr><td>water (liquid)</td><td>4.18</td></tr><tr><td>ethanol</td><td>2.44</td></tr><tr><td>aluminium</td><td>0.897</td></tr><tr><td>iron</td><td>0.449</td></tr><tr><td>copper</td><td>0.385</td></tr></table>
+ <svg class="fig" viewBox="0 0 360 170" id="chemu5_bars"></svg>
+ <div class="cap">Temperature rise when 1.00 kJ goes into 100 g of each.</div>
+ <h2 class="sec">When c changes with T</h2>
+ <p class="chemu5p">Then add up tiny steps <m>δq = C(T) dT</m> with an <a href="w10.html#p24">integral</a>:</p>
+ <span class="m eq">q = ∫_{T_1}^{T_2} C(T) dT</span>
+ <svg class="fig" viewBox="0 0 360 180" id="chemu5_area"></svg>
+ <div class="cap">Made-up sample with <m>C = 25 + 0.040T</m> J/K. Shaded area from 300 K to 500 K is the heat: 8.2 kJ.</div>
+ <div class="side tip"><b>Also</b><span>At constant pressure <m>C_p = \frac{∂H}{∂T}</m>, a <a href="u9.html#p11">partial derivative</a>: change <m>T</m>, hold <m>P</m>.</span></div>
+</section>
+
+<!-- 10 -->
+<section class="pg" data-ep="2" data-t="02 Coffee-cup calorimeter">
+ <div class="board"><h4>The calorimetry rule</h4>
+  <span class="m eq">q_{\t{rxn}} + q_{\t{surr}} = 0</span>
+  <small><br>In a well-insulated cup, the surroundings are the solution and the cup. So <m>q_{\t{rxn}} = −(m c ΔT + C_{\t{cup}} ΔT)</m>. At constant pressure, <m>q_{\t{rxn}} = ΔH</m>.</small></div>
+ <svg class="fig" viewBox="0 0 360 180" id="chemu5_cup"></svg>
+ <h2 class="sec">How we know: a neutralization</h2>
+ <p class="chemu5p">50.0 mL of 1.00 mol/L <b>HCl</b> and 50.0 mL of 1.00 mol/L <b>NaOH</b> are mixed at 60 s (made-up class data). Both start at 21.0 °C.</p>
+ <svg class="fig" viewBox="0 0 360 210" id="chemu5_cool"></svg>
+ <div class="cap">The cup leaks a little. Extend the cooling line back to the mixing time: 27.7 °C.</div>
+ <p class="chemu5p">Take the mix as 100.0 g of water and ignore the cup:</p>
+ <span class="m eq">q_{\t{soln}} = 100.0 × 4.18 × 6.7 = 2.8 × 10^3 \t{ J}</span>
+ <div class="see"><b>See</b><div class="chemu5p">0.0500 mol of water formed, so <m>ΔH = −\frac{2.8}{0.0500} = −56</m> kJ per mole. Strong acid with strong base always gives about this, because the real reaction is <b>H⁺ + OH⁻ → H₂O</b>.</div></div>
+</section>
+
+<!-- 11 -->
+<section class="pg" data-ep="2" data-t="02 Bomb calorimeter">
+ <p class="chemu5p">Burning needs a strong sealed vessel: the <b>bomb calorimeter</b> (nothing explodes outward).</p>
+ <svg class="fig" viewBox="0 0 360 210" id="chemu5_bomb"></svg>
+ <div class="board"><h4>Constant volume</h4>
+  <p><m>ΔV = 0</m>, so <m>w = 0</m> and <m>ΔU = q_V</m>.</p>
+  <span class="m eq">q_{\t{rxn}} = −C_{\t{cal}} ΔT</span>
+  <small><br><m>C_{\t{cal}}</m> (the whole calorimeter) is found first by burning a sample of known energy, usually benzoic acid.</small></div>
+ <h2 class="sec">From ΔU to ΔH</h2>
+ <p class="chemu5p">Since <m>H = U + PV</m>, and for ideal gases <m>PV = nRT</m> (liquids and solids hardly count), at fixed <m>T</m>:</p>
+ <div class="board"><h4>The gas correction</h4>
+  <span class="m eq">ΔH = ΔU + Δn_g RT</span>
+  <small><br><m>Δn_g</m>: moles of gas in the products minus moles of gas in the reactants. <m>RT = 2.48</m> kJ/mol at 298 K.</small></div>
+ <table class="tbl"><tr><th></th><th>coffee cup</th><th>bomb</th></tr>
+  <tr><td>held fixed</td><td>pressure</td><td>volume</td></tr>
+  <tr><td>measures</td><td>ΔH</td><td>ΔU</td></tr>
+  <tr><td>good for</td><td>solutions</td><td>burning</td></tr></table>
+</section>
+
+<!-- 12 -->
+<section class="pg" data-ep="2" data-t="02 Worked examples">
+ <div class="ex"><h4><span>Example 4</span>Cocoa water: warm 350 g from 12 °C to 90 °C. How much propane at least?</h4><div class="sol"><b>Solution</b>
+  <m>q = 350 × 4.18 × 78 = 1.14 × 10^5</m> J<span class="why">q = mcΔT.</span>
+  <m>n = \frac{114}{2220} = 0.0514</m> mol<span class="why">Each mole of propane gives 2220 kJ.</span>
+  <m>m = 0.0514 × 44.09 = 2.3</m> g
+  <div class="ans">at least 2.3 g (a real stove loses a lot to the air)</div></div></div>
+ <div class="ex"><h4><span>Example 5</span>55.0 g of a metal at 99.5 °C drops into 100.0 g of water at 20.0 °C. Final: 23.8 °C. Which metal?</h4><div class="sol"><b>Solution</b>
+  <m>q_{\t{w}} = 100.0 × 4.18 × 3.8 = 1.59 × 10^3</m> J<span class="why">Heat the water gained.</span>
+  <m>c = \frac{1.59 × 10^3}{55.0 × 75.7} = 0.38</m> J/(g·K)<span class="why">The metal lost the same heat, cooling 75.7 K.</span>
+  <div class="ans">0.38 J/(g·K): copper</div></div></div>
+ <div class="ex"><h4><span>Example 6</span>1.000 g of glucose <b>C₆H₁₂O₆</b> (180.16 g/mol) burns in a bomb with <m>C_{\t{cal}} = 8.00</m> kJ/K (made-up). <m>ΔT = 1.94</m> K. Find <m>ΔH</m> per mole. <em class="tr">stretch</em></h4><div class="sol"><b>Solution</b>
+  <m>q = −8.00 × 1.94 = −15.5</m> kJ<span class="why">Heat released by 1.000 g.</span>
+  <m>ΔU = \frac{−15.52}{0.005551} = −2.80 × 10^3</m> kJ/mol<span class="why">Moles of glucose: 1.000 ÷ 180.16.</span>
+  <b>C₆H₁₂O₆(s) + 6O₂(g) → 6CO₂(g) + 6H₂O(l)</b><span class="why">Gas moles: 6 before, 6 after, so Δn = 0.</span>
+  <div class="ans"><span><m>ΔH = −2.80 × 10^3</m> kJ/mol</span></div>
+  <span class="why">That is 15.5 kJ, or 3.7 Calories, per gram.</span></div></div>
+</section>
+
+<!-- 13 -->
+<section class="pg" data-ep="2" data-t="02 Practice and mistakes">
+ <div class="prob"><div class="goalmini">You can turn ΔT into heat.</div><h4>Problem set 2</h4>
+  <div class="parts">
+   <div class="part">(1) Heat to warm 2.0 kg of water by 5.0 K? <button class="reveal" data-a="#2000 × 4.18 × 5.0 = 4.2 × 10^4# J = 42 kJ.">Answer</button></div>
+   <div class="part">(2) The granola bar, 190 Calories, in kJ? <button class="reveal" data-a="#190 × 4.184 = 795#, about 8.0 × 10² kJ.">Answer</button></div>
+   <div class="part">(3) Heat a 250 g aluminium pan from 20 °C to 180 °C? <button class="reveal" data-a="#250 × 0.897 × 160 = 3.6 × 10^4# J = 36 kJ.">Answer</button></div>
+   <div class="part">(4) A cold pack: 8.00 g <b>NH₄NO₃</b> (80.05 g/mol) in 100.0 g water, <m>ΔH = +25.7</m> kJ/mol. Temperature change? (all 108 g, <m>c = 4.18</m>) <button class="reveal" data-a="#n = 0.0999# mol, so #q = 2.57# kJ is taken from the solution. #ΔT = −\frac{2570}{108 × 4.18} = −5.7# K.">Answer</button></div>
+   <div class="part">(5) Burning benzoic acid releases 26.4 kJ and warms a bomb by 3.30 K (made-up reading). <m>C_{\t{cal}}</m>? <button class="reveal" data-a="#\frac{26.4}{3.30} = 8.00# kJ/K.">Answer</button></div>
+  </div></div>
+ <div class="cm"><span class="nar">Jun's lab report</span>
+  <div class="say j" data-mood="proud"><div>“The water warmed by 6.7 K, so <m>q</m> is positive, so <m>ΔH</m> is positive.”</div></div>
+  <div class="say d" data-mood="point"><div>The water’s <m>q</m> is positive. The reaction <b>paid</b> for it.</div></div>
+  <div class="say j" data-mood="facepalm"><div>Flip the sign. −56 kJ/mol.</div></div></div>
+ <div class="warn"><h4>Common mistake</h4>
+  <p class="no">ΔH = +mcΔT ÷ n.</p>
+  <p class="yes">ΔH = −mcΔT ÷ n. The thermometer reads the surroundings.</p></div>
+ <div class="further"><div class="tag">Think further</div><p class="chemu5p">A sample has <m>C = 30 + 0.020T</m> J/K (made-up). Heat from 300 K to 400 K?</p>
+  <div class="part"><button class="reveal" data-a="First part: #30 × 100 = 3000#. Second: #0.010 × (400^2 − 300^2) = 700#. So #q = 3.7 × 10^3# J.">Show answer</button></div></div>
+</section>
+
+<!-- 14 -->
+<section class="pg" data-ep="3" data-t="03 Two ways up">
+ <div class="strip"><div class="n">03</div><div><small>Episode 3 <span class="stars" data-ep="3"></span></small><h1>Hess’s law</h1></div></div>
+ <div class="goal"><b>Learning<br>goal</b><div>Find a <m>ΔH</m> you cannot measure, by adding ones you can.</div></div>
+ <div class="cm"><span class="nar">Grouse Mountain, North Vancouver</span>
+  <svg class="fig" viewBox="0 0 360 170" id="chemu5_grouse"></svg>
+  <div class="say j" data-mood="proud"><div>I hiked the Grouse Grind. You took the gondola. I went higher!</div></div>
+  <div class="say d" data-mood="laugh"><div>Same start, same top, same height gained. Only your <b>sweat</b> depends on the route.</div></div></div>
+ <p class="chemu5p">A <b>state function</b> depends only on the present state: height, <m>U</m>, <m>H</m>. Heat <m>q</m> and work <m>w</m> depend on the route.</p>
+ <div class="think"><div class="tag">Think first</div>
+  <div class="q"><b>1</b><div>Burning carbon to <b>CO</b> only is hard: some always becomes <b>CO₂</b>. How could you still find that <m>ΔH</m>? <button class="reveal" data-a="Measure two burns that are easy, then subtract: go to CO₂ directly, and come back from CO₂ to CO.">Answer</button></div></div></div>
+</section>
+
+<!-- 15 -->
+<section class="pg" data-ep="3" data-t="03 Hess’s law">
+ <div class="board"><h4>Hess’s law</h4>
+  <p>If a reaction can be written as a sum of steps, its <m>ΔH</m> is the sum of the steps’ <m>ΔH</m> (same temperature and states).</p></div>
+ <div class="proof"><h4>Why it is true</h4><ol>
+  <li><m>H</m> is a state function, so <m>ΔH = H_{\t{end}} − H_{\t{start}}</m>.</li>
+  <li>Through a middle state M: <m>(H_M − H_{\t{start}}) + (H_{\t{end}} − H_M)</m>.</li>
+  <li><m>H_M</m> cancels. If two routes gave different totals, going round a loop would make energy from nothing.</li></ol><div class="qed">∎</div></div>
+ <p class="chemu5p">Two burns that are easy to measure:</p>
+ <p class="chemu5p">A: <b>C + O₂ → CO₂</b>, <m>ΔH = −393.5</m> kJ<br>B: <b>CO + ½O₂ → CO₂</b>, <m>ΔH = −283.0</m> kJ</p>
+ <p class="chemu5p">Keep A. <b>Reverse</b> B (+283.0). Add, and cancel what appears on both sides:</p>
+ <div class="board"><h4>Sum</h4><p><b>C + ½O₂ → CO</b><br><m>ΔH = −393.5 + 283.0 = −110.5</m> kJ</p></div>
+ <svg class="fig" viewBox="0 0 360 220" id="chemu5_ladder"></svg>
+ <div class="cap">The same numbers as an enthalpy ladder. Direct arrow = two-step arrows.</div>
+</section>
+
+<!-- 16 -->
+<section class="pg" data-ep="3" data-t="03 Formation enthalpies">
+ <div class="board"><h4>Standard enthalpy of formation</h4>
+  <p><m>ΔH_f°</m>: the <m>ΔH</m> to make <b>1 mol</b> of a substance from its elements, each in its most stable form at 100 kPa.</p>
+  <p style="margin-top:8px">So <m>ΔH_f° = 0</m> for <b>O₂(g)</b>, <b>H₂(g)</b>, <b>C</b>(graphite) …</p></div>
+ <table class="tbl"><tr><th>substance</th><th>ΔHf° (kJ/mol, 25 °C)</th></tr>
+  <tr><td>H₂O(l)</td><td>−285.8</td></tr><tr><td>H₂O(g)</td><td>−241.8</td></tr><tr><td>CO₂(g)</td><td>−393.5</td></tr><tr><td>CO(g)</td><td>−110.5</td></tr><tr><td>CH₄(g)</td><td>−74.8</td></tr><tr><td>C₃H₈(g)</td><td>−103.8</td></tr><tr><td>C₂H₅OH(l)</td><td>−277.6</td></tr></table>
+ <svg class="fig" viewBox="0 0 360 190" id="chemu5_cycle"></svg>
+ <div class="cap">Any reaction can go “down to the elements, then up to the products”.</div>
+ <div class="board"><h4>The master formula</h4>
+  <span class="m eq">ΔH° = ∑n ΔH_f°(\t{products})</span><span class="m eq">− ∑n ΔH_f°(\t{reactants})</span>
+  <small><br><m>n</m> is the number in front of each formula. The minus is Hess’s law: the reactant formations are reversed.</small></div>
+ <div class="see"><b>See</b><div class="chemu5p">Methane: <m>[−393.5 + 2(−285.8)] − [−74.8 + 0] = −890.3</m> kJ, the value on page 5.</div></div>
+</section>
+
+<!-- 17 -->
+<section class="pg" data-ep="3" data-t="03 Bonds and temperature">
+ <h2 class="sec">A quick estimate from bonds</h2>
+ <p class="chemu5p">Breaking a bond <b>takes</b> energy. Making a bond <b>gives</b> energy. For gases:</p>
+ <div class="board"><h4>Bond enthalpy estimate</h4>
+  <span class="m eq">ΔH ≈ ∑(\t{broken}) − ∑(\t{made})</span>
+  <small><br>Average values, kJ/mol: C–H 413, O=O 498, C=O (in CO₂) 799, O–H 463.</small></div>
+ <svg class="fig" viewBox="0 0 360 220" id="chemu5_bonds"></svg>
+ <div class="cap">Methane burning to <b>water vapour</b>: estimate −802 kJ.</div>
+ <h2 class="sec">ΔH at another temperature</h2>
+ <p class="chemu5p">For each substance <m>\frac{∂H}{∂T} = C_p</m>. Subtract reactants from products and integrate:</p>
+ <div class="board"><h4>Kirchhoff’s law</h4>
+  <span class="m eq">ΔH(T_2) = ΔH(T_1) + ∫_{T_1}^{T_2} ΔC_p dT</span>
+  <small><br><m>ΔC_p</m> = total <m>C_p</m> of products − total <m>C_p</m> of reactants. If it is constant, the integral is <m>ΔC_p (T_2 − T_1)</m>.</small></div>
+ <svg class="fig" viewBox="0 0 360 160" id="chemu5_kirch"></svg>
+ <div class="cap">Two routes from reactants to products at <m>T_2</m>. Both must give the same total.</div>
+</section>
+
+<!-- 18 -->
+<section class="pg" data-ep="3" data-t="03 Worked examples">
+ <div class="ex"><h4><span>Example 7</span>Find <m>ΔH_f°</m> of methane from burns: C → CO₂ (−393.5), H₂ → H₂O(l) (−285.8), CH₄ (−890.3).</h4><div class="sol"><b>Solution</b>
+  <b>C + O₂ → CO₂</b>: −393.5<span class="why">Carbon is needed on the left.</span>
+  <b>2H₂ + O₂ → 2H₂O</b>: −571.6<span class="why">Doubled: we need 2H₂.</span>
+  <b>CO₂ + 2H₂O → CH₄ + 2O₂</b>: +890.3<span class="why">Reversed: CH₄ must be a product.</span>
+  <div class="ans"><span><b>C + 2H₂ → CH₄</b>: <m>−393.5 − 571.6 + 890.3 = −74.8</m> kJ/mol</span></div></div></div>
+ <div class="ex"><h4><span>Example 8</span><m>ΔH°</m> for burning ethanol: <b>C₂H₅OH(l) + 3O₂ → 2CO₂ + 3H₂O(l)</b>.</h4><div class="sol"><b>Solution</b>
+  products <m>= 2(−393.5) + 3(−285.8) = −1644.4</m><span class="why">Times the coefficients.</span>
+  reactants <m>= −277.6 + 0</m><span class="why">O₂ is an element: zero.</span>
+  <m>ΔH° = −1644.4 − (−277.6)</m><span class="why">Products minus reactants.</span>
+  <div class="ans"><m>ΔH° = −1366.8</m> kJ</div></div></div>
+ <div class="ex"><h4><span>Example 9</span><b>H₂ + ½O₂ → H₂O(g)</b> has <m>ΔH = −241.8</m> kJ at 298 K. Find it at 400 K. <m>C_p</m> in J/(mol·K): H₂O(g) 33.6, H₂ 28.8, O₂ 29.4. <em class="tr">stretch</em></h4><div class="sol"><b>Solution</b>
+  <m>ΔC_p = 33.6 − 28.8 − \frac{29.4}{2} = −9.9</m> J/K<span class="why">Products minus reactants; take as constant.</span>
+  <m>−9.9 × (400 − 298) = −1.0 × 10^3</m> J<span class="why">The Kirchhoff integral.</span>
+  <div class="ans"><m>ΔH(400) = −241.8 − 1.0 = −242.8</m> kJ</div></div></div>
+</section>
+
+<!-- 19 -->
+<section class="pg" data-ep="3" data-t="03 Practice and mistakes">
+ <div class="prob"><div class="goalmini">You can add reactions like sums.</div><h4>Problem set 3</h4>
+  <div class="parts">
+   <div class="part">(1) <b>CaCO₃ → CaO + CO₂</b>. <m>ΔH_f°</m>: CaCO₃ −1207.6, CaO −634.9. <m>ΔH°</m>? <button class="reveal" data-a="#(−634.9 − 393.5) − (−1207.6) = +179.2# kJ.">Answer</button></div>
+   <div class="part">(2) Bonds: H–H 436, Cl–Cl 243, H–Cl 431. Estimate <b>H₂ + Cl₂ → 2HCl</b>. <button class="reveal" data-a="#436 + 243 − 2 × 431 = −183# kJ.">Answer</button></div>
+   <div class="part">(3) <b>N₂ + O₂ → 2NO</b> (+180.6), <b>2NO + O₂ → 2NO₂</b> (−114.1). <m>ΔH_f°</m> of <b>NO₂</b>? <button class="reveal" data-a="The sum makes 2 mol: #180.6 − 114.1 = 66.5# kJ. Per mole, +33.2 kJ.">Answer</button></div>
+   <div class="part">(4) Graphite burns with −393.5 kJ, diamond with −395.4 kJ. <m>ΔH</m> for graphite → diamond? <button class="reveal" data-a="#−393.5 − (−395.4) = +1.9# kJ.">Answer</button></div>
+   <div class="part">(5) Why is <m>ΔH_f°</m> of <b>O₃(g)</b> not zero? <button class="reveal" data-a="Ozone is not the most stable form of oxygen. O₂ is.">Answer</button></div>
+  </div></div>
+ <div class="cm"><span class="nar">Jun's quiz</span>
+  <div class="say j" data-mood="proud"><div>“Reactants minus products. Left side first, like reading!”</div></div>
+  <div class="say d" data-mood="point"><div>Change is always <b>end minus start</b>. Products first.</div></div></div>
+ <div class="warn"><h4>Common mistake</h4>
+  <p class="no">ΔH° = reactants − products, and forget the 2 in 2H₂O.</p>
+  <p class="yes">Products − reactants, each times its coefficient.</p></div>
+ <div class="further"><div class="tag">Think further</div><p class="chemu5p">The bond estimate for methane (−802) matched −802.3 closely. Why is it often off by more for other molecules?</p>
+  <div class="part"><button class="reveal" data-a="Table values are averages over many molecules. A real bond is a bit stronger or weaker depending on its neighbours. The method also ignores liquids and solids.">Show idea</button></div></div>
+</section>
+
+<!-- 20 -->
+<section class="pg" data-t="Together">
+ <div class="together"><div class="tag">Together</div>
+  <p class="chemu5p">A patio heater burns propane: <b>C₃H₈ + 5O₂ → 3CO₂ + 4H₂O(l)</b>. Use the table on page 16. Tap a tile, then its box.</p>
+  <svg class="fig" viewBox="0 0 360 120" id="chemu5_heater"></svg>
+  <p class="chemu5p">Step 1. Products, kJ: <span class="blank" data-k="−2323.7"></span></p>
+  <p class="chemu5p">Step 2. Reactants, kJ: <span class="blank" data-k="−103.8"></span></p>
+  <p class="chemu5p">Step 3. Products − reactants, kJ: <span class="blank" data-k="−2219.9"></span></p>
+  <p class="chemu5p">Step 4. Heat given out per gram (44.09 g/mol), kJ/g: <span class="blank" data-k="50.3"></span></p>
+  <p class="chemu5p">Step 5. So burning propane is <span class="blank" data-k="exothermic"></span></p>
+  <div class="picks"><button>50.3</button><button>−103.8</button><button>exothermic</button><button>−2219.9</button><button>−2323.7</button></div>
+  <p class="done">Done! That is the −2220 kJ you used in Example 4.</p></div>
+ <div class="cm"><div class="say j" data-mood="happy"><div>Products first, reactants second, then per gram.</div></div>
+  <div class="say d" data-mood="happy"><div>And the minus sign says: warm patio.</div></div></div>
+</section>
+
+<!-- 21 -->
+<section class="pg explore" data-t="Explore: fuels">
+ <div class="strip"><div class="n">✦</div><div><small>Explore &amp; connect</small><h1>Which fuel?</h1></div></div>
+ <p class="chemu5p">Some BC Ferries ships (the Salish-class ferries and the two Spirit-class ferries) can run on liquefied natural gas, which is mostly methane. Why might a ship choose it? Compare fuels using <m>ΔH</m> (complete burning, liquid water formed).</p>
+ <table class="tbl"><tr><th>fuel</th><th>kJ/mol</th><th>kJ/g</th><th>mol CO₂</th></tr>
+  <tr><td>H₂</td><td>285.8</td><td>141.8</td><td>0</td></tr>
+  <tr><td>CH₄</td><td>890.3</td><td>55.5</td><td>1</td></tr>
+  <tr><td>C₃H₈</td><td>2220</td><td>50.3</td><td>3</td></tr>
+  <tr><td>C₂H₅OH</td><td>1367</td><td>29.7</td><td>2</td></tr>
+  <tr><td>glucose</td><td>2803</td><td>15.6</td><td>6</td></tr></table>
+ <svg class="fig" viewBox="0 0 360 200" id="chemu5_co2"></svg>
+ <div class="cap">Grams of CO₂ from burning, for each 1 MJ (1000 kJ) of heat.</div>
+ <p class="chemu5p">Methane gives the least <b>CO₂</b> per MJ of the carbon fuels here. This counts only the burning: leaked methane also warms the air strongly. <b>H₂</b> makes no <b>CO₂</b> when burned, but making it takes energy.</p>
+ <p class="chemu5p">Living things burn fuel too. A salmon swimming up the Fraser to spawn stops eating and lives on its stored fat and protein.</p>
+ <div class="further"><div class="tag">Try it</div><p class="chemu5p">Fat gives about 37 kJ/g. A fish uses 500 g of fat (made-up amount). Energy?</p>
+  <div class="part"><button class="reveal" data-a="#500 × 37 = 1.85 × 10^4# kJ, about 1.9 × 10⁴ kJ.">Show answer</button></div></div>
+</section>
+
+<!-- 22 -->
+<section class="pg tool" data-t="Tech tool: heat lab">
+ <div class="strip"><div class="n">⚙</div><div><small>Tech tool</small><h1>The heat lab</h1></div></div>
+ <div class="cm"><svg class="fig" viewBox="0 0 360 210" id="chemu5_sim"></svg>
+  <label>Salt: <span id="chemu5_oS"></span><input type="range" id="chemu5_S" min="0" max="1" step="1" value="0"></label>
+  <label>Mass of salt: <span id="chemu5_om"></span><input type="range" id="chemu5_m" min="0" max="20" step="1" value="8"></label>
+  <label>Water: <span id="chemu5_ow"></span><input type="range" id="chemu5_w" min="50" max="200" step="10" value="100"></label>
+  <div class="read"><div>ΔH for this much salt<b id="chemu5_rq"></b></div><div>final temperature<b id="chemu5_rT"></b></div></div></div>
+ <div class="cm"><svg class="fig" viewBox="0 0 360 150" id="chemu5_sim2"></svg>
+  <label>Fuel: <span id="chemu5_oF"></span><input type="range" id="chemu5_F" min="0" max="4" step="1" value="2"></label>
+  <label>Mass burned: <span id="chemu5_oG"></span><input type="range" id="chemu5_G" min="1" max="100" step="1" value="10"></label>
+  <div class="read"><div>heat released<b id="chemu5_rh"></b></div><div>CO₂ made<b id="chemu5_rc"></b></div></div></div>
+ <div class="think"><div class="tag">Try these</div>
+  <div class="q"><b>1</b><div>8 g of <b>NH₄NO₃</b> in 100 g of water. Then 200 g. What happens to the change? <button class="reveal" data-a="About half: −5.7 K becomes −3.0 K. The same heat is shared by nearly twice the mass.">Answer</button></div></div>
+  <div class="q"><b>2</b><div>Which fuel gives the most heat for 10 g? <button class="reveal" data-a="H₂: 1418 kJ.">Answer</button></div></div></div>
+ <div class="side"><b>Model</b><span>Start at 20 °C, <m>c = 4.18</m> for the whole mix, no heat lost to the cup. Fuels burn completely.</span></div>
+</section>
+
+<!-- 23 -->
+<section class="pg review" data-t="Review: summary">
+ <div class="strip"><div class="n">✔</div><div><small>Chapter review</small><h1>The whole chapter</h1></div></div>
+ <div class="board"><h4>Delta’s summary</h4>
+  <p>❶ <m>ΔU = q + w</m>, <m>w = −∫P dV</m></p>
+  <p>❷ <m>H = U + PV</m>; <m class="hl">ΔH = q_p</m></p>
+  <p>❸ <m>q = m c ΔT</m> or <m>∫C dT</m></p>
+  <p>❹ Cup: <m>ΔH</m>. Bomb: <m>ΔU</m>. <m>ΔH = ΔU + Δn_g RT</m></p>
+  <p>❺ Hess: steps add.</p>
+  <p>❻ <m>ΔH° = ∑n ΔH_f°(\t{prod}) − ∑n ΔH_f°(\t{react})</m></p>
+  <p>❼ Bonds: broken − made. Kirchhoff: add <m>∫ΔC_p dT</m>.</p></div>
+ <svg class="fig" viewBox="0 0 360 130" id="chemu5_map"></svg>
+ <table class="tbl"><tr><th>if you have…</th><th>use</th></tr>
+  <tr><td>a temperature change</td><td>calorimetry</td></tr>
+  <tr><td>other reactions</td><td>Hess</td></tr>
+  <tr><td>a data table</td><td>formation values</td></tr>
+  <tr><td>only structures</td><td>bond estimate</td></tr></table>
+</section>
+
+<!-- 24 -->
+<section class="pg review" data-t="Review: 1–7">
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>1 &nbsp;A reaction warms its beaker. Then…</h4>
+  <div class="mc">
+   <button data-r="Heat leaves the system, so ΔH is negative: exothermic.">ΔH is negative</button>
+   <button data-w="The beaker gaining heat means the system lost it: q = −(heat gained). Water gaining 2 kJ gives ΔH = −2 kJ. Rule: signs follow the system.">ΔH is positive</button>
+   <button data-w="Warming shows heat moved: 100 g of water up 1 K is 418 J. Rule: a temperature change means heat flowed.">ΔH is zero</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>2 &nbsp;Heat to warm 150 g of water from 25 °C to 85 °C?</h4>
+  <div class="part"><button class="reveal" data-a="#150 × 4.18 × 60 = 3.8 × 10^4# J = 38 kJ.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>3 &nbsp;<b>N₂ + 3H₂ → 2NH₃</b> has <m>ΔH = −91.8</m> kJ. For <b>2NH₃ → N₂ + 3H₂</b>?</h4>
+  <div class="mc">
+   <button data-w="You kept the sign. Going there and back would give #−91.8 × 2 = −183.6# kJ for no change. Rule: reverse the reaction, flip the sign.">−91.8 kJ</button>
+   <button data-r="Reversed, so the sign flips.">+91.8 kJ</button>
+   <button data-w="You halved it: #91.8 ÷ 2 = 45.9#, which is for 1 NH₃. This equation has 2. Rule: ΔH follows the coefficients.">+45.9 kJ</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>4 &nbsp;Heat from burning 4.00 g of <b>H₂</b> (2.016 g/mol) to liquid water?</h4>
+  <div class="part"><button class="reveal" data-a="#\frac{4.00}{2.016} × 285.8 = 567# kJ.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>5 &nbsp;Which has <m>ΔH_f° = 0</m> at 25 °C?</h4>
+  <div class="mc">
+   <button data-w="Bromine is a liquid at 25 °C. Making the gas takes +30.9 kJ/mol. Rule: zero only for the most stable form.">Br₂(g)</button>
+   <button data-r="The element in its most stable form.">Br₂(l)</button>
+   <button data-w="Water is a compound: H₂ + ½O₂ → H₂O(l) gives −285.8 kJ. Rule: zero is for elements only.">H₂O(l)</button>
+   <button data-w="Diamond is less stable than graphite: C(graphite) → C(diamond) is +1.9 kJ. Rule: only the most stable form is zero.">C(diamond)</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>6 &nbsp;A gas absorbs 500 J of heat and does 200 J of work. <m>ΔU</m>?</h4>
+  <div class="mc">
+   <button data-w="You added the work: #500 + 200 = 700#. Work done by the gas leaves it, so w = −200 J. Rule: ΔU = q + w, w on the system.">+700 J</button>
+   <button data-r="#500 + (−200) = 300# J.">+300 J</button>
+   <button data-w="You flipped both: #−500 + 200 = −300#. Heat came in, so q = +500. Rule: in is +, out is −.">−300 J</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>7 &nbsp;25.0 mL of 2.00 mol/L <b>HNO₃</b> and 25.0 mL of 2.00 mol/L <b>KOH</b> warm by 13.4 K (made-up). <m>ΔH</m> per mole of water? (50.0 g, <m>c = 4.18</m>)</h4>
+  <div class="part"><button class="reveal" data-a="#q_{\t{soln}} = 50.0 × 4.18 × 13.4 = 2.80 × 10^3# J. Water formed: 0.0500 mol. So #ΔH = −\frac{2.80}{0.0500} = −56.0# kJ/mol.">Show solution</button></div></div>
+</section>
+
+<!-- 25 -->
+<section class="pg review boss" data-t="Review: 8–14 boss battle">
+ <div class="strip"><div class="n">☠</div><div><small>Problems 8–14</small><h1>Boss battle!</h1></div></div>
+ <div class="hp">BOSS HP <i></i></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>8 &nbsp;<m>ΔC_p</m> of a reaction is positive. As <m>T</m> rises, <m>ΔH</m>…</h4>
+  <div class="mc">
+   <button data-r="#\frac{d ΔH}{dT} = ΔC_p#, which is above 0.">increases</button>
+   <button data-w="The slope of ΔH is #ΔC_p#: with +10 J/K, 100 K adds #10 × 100 = 1000# J. Rule: #\frac{d ΔH}{dT} = ΔC_p#.">decreases</button>
+   <button data-w="It stays fixed only if #ΔC_p = 0#. With +10 J/K it moves 1 kJ per 100 K. Rule: #\frac{d ΔH}{dT} = ΔC_p#.">stays the same</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>9 &nbsp;<m>ΔH°</m> for <b>2CO + O₂ → 2CO₂</b>?</h4>
+  <div class="part"><button class="reveal" data-a="#2(−393.5) − 2(−110.5) = −566.0# kJ.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>10 &nbsp;For which reaction is <m>ΔH = ΔU</m> (ideal gases, same <m>T</m>)?</h4>
+  <div class="mc">
+   <button data-w="Gas moles fall from 4 to 2: #Δn = −2#, so ΔH − ΔU = −4.96 kJ at 298 K. Rule: check gas moles.">N₂ + 3H₂ → 2NH₃</button>
+   <button data-r="2 mol of gas before and after: Δn = 0.">H₂ + Cl₂ → 2HCl</button>
+   <button data-w="One gas appears: #Δn = +1#, so ΔH − ΔU = 2.48 kJ at 298 K. Rule: solids do not count, gases do.">CaCO₃(s) → CaO(s) + CO₂(g)</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>11 &nbsp;0.500 g of ethanol (46.07 g/mol) warms a bomb, <m>C_{\t{cal}} = 8.00</m> kJ/K, by 1.85 K (made-up). Find <m>ΔH</m> per mole at 298 K.</h4>
+  <div class="part"><button class="reveal" data-a="#q = 8.00 × 1.85 = 14.8# kJ; n = 0.01085 mol; #ΔU = −1.364 × 10^3# kJ/mol. Gas: 3 mol before, 2 after, so Δn = −1. #ΔH = ΔU − 2.48 = −1.37 × 10^3# kJ/mol.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>12 &nbsp;20.0 g of ice at 0 °C goes into 200 g of water at 25.0 °C (no losses; melting 6.01 kJ/mol). Final temperature?</h4>
+  <div class="mc">
+   <button data-w="You skipped melting: #\frac{200 × 25}{220} = 22.7#. Melting 20 g alone takes 6.67 kJ. Rule: a change of state costs heat.">22.7 °C</button>
+   <button data-r="Melting: 6.67 kJ. Then #200 × 4.18 × (25 − T) = 6671 + 20 × 4.18 × T#, so T = 15.5 °C.">15.5 °C</button>
+   <button data-w="You did not warm the melted water: #25 − \frac{6671}{836} = 17.0#. Those 20 g also rise from 0 °C. Rule: follow every gram.">17.0 °C</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>13 &nbsp;Warm 1.00 mol of a gas with <m>C_p = 30.0 + 0.0100T</m> J/K (made-up) from 300 K to 600 K at constant pressure. <m>ΔH</m>?</h4>
+  <div class="part"><button class="reveal" data-a="#ΔH = ∫_{300}^{600} C_p dT#. First part: #30.0 × 300 = 9000#. Second: #0.00500 × (600^2 − 300^2) = 1350#. So #ΔH = 1.04 × 10^4# J.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Boss</span>14 &nbsp;Design a hot pack: what mass of <b>CaCl₂</b> (110.98 g/mol, <m>ΔH = −81.3</m> kJ/mol) warms 100 g of water from 20 °C to 45 °C? Count the salt’s mass too, <m>c = 4.18</m>.</h4>
+  <div class="part"><button class="reveal" data-a="Heat needed: #(100 + m) × 4.18 × 25 = 104.5(100 + m)# J. Heat given: #\frac{81 300}{110.98} m = 732.6 m# J. So #732.6 m = 10 450 + 104.5 m#, m = 16.6 g.">Show solution</button></div></div>
+ <div class="cm clear"><span class="sfx">Chapter clear!</span>
+  <div class="say j" data-mood="cheer"><div>I can account for every joule!</div></div></div>
+</section>
+
+<!-- 26 -->
+<section class="pg" data-t="Milestone check">
+ <h2 class="sec">Milestone check</h2>
+ <div class="cm"><svg class="fig" viewBox="0 0 360 130" id="chemu5_mile"></svg>
+  <div class="say d" data-mood="point"><div>Milestone 3: general chemistry 1. This is the last chapter of it. Try these without looking back.</div></div></div>
+ <div class="prob"><h4>I can write electron configurations.</h4>
+  <div class="part">Sulfur, 16 electrons? <button class="reveal" data-a="1s² 2s² 2p⁶ 3s² 3p⁴.">Check</button></div>
+  <a class="chemu5go" href="chemu1.html#p16">Not yet? Chapter U1 ›</a></div>
+ <div class="prob"><h4>I can predict shape and polarity.</h4>
+  <div class="part">Shape of <b>NH₃</b>, and is it polar? <button class="reveal" data-a="Trigonal pyramidal, and polar.">Check</button></div>
+  <a class="chemu5go" href="chemu2.html#p4">Not yet? Chapter U2 ›</a></div>
+ <div class="prob"><h4>I can solve gas and enthalpy problems.</h4>
+  <div class="part">(a) Volume of 1.00 mol of gas at 298 K, 100 kPa? <button class="reveal" data-a="#\frac{8.314 × 298}{100} = 24.8# L.">Check</button></div>
+  <a class="chemu5go" href="chemu4.html#p9">Not yet? Chapter U4 ›</a>
+  <div class="part">(b) <m>ΔH</m> for <b>CO + ½O₂ → CO₂</b>? <button class="reveal" data-a="#−393.5 − (−110.5) = −283.0# kJ.">Check</button></div>
+  <a class="chemu5go" href="#p16">Not yet? Page 16 ›</a></div>
+ <div class="side tip"><b>Also</b><span>Forces between molecules (why water boils far above methane): <a href="chemu3.html#p4">chapter U3</a>.</span></div>
+ <div class="cm"><div class="say j" data-mood="wow"><div>So exothermic reactions just happen by themselves?</div></div>
+  <div class="say d" data-mood="think"><div>Not always. Ice melts on its own and takes heat in. That riddle is <b>entropy</b>, in general chemistry 2.</div></div></div>
+ <a class="chemu5go" href="chemu6.html">Next: Chapter U6, rate laws ›</a>
+</section>
+</div>
+
+<nav id="bar"><button id="prev">‹</button><button id="cbtn">Contents</button><span id="pno"></span><button class="nx" id="next">Next ›</button></nav>
+<div id="toc"><div><h3>Contents</h3><div id="tocl"></div></div></div>
+<script src="book.js"></script>
+<script src="toon.js"></script>
+<script>
+toonFeedback.right=['j','happy'];
+const chemu5_K='#1d2433',chemu5_B='#2f7de1',chemu5_R='#d23c4a',chemu5_G='#0e7c75',chemu5_D='#5b6576';
+const chemu5_t=(x,y,t,c=chemu5_K,s=12,a='middle')=>label(x,y,t,{c,s,a});
+const chemu5_bx=`stroke="${chemu5_K}" stroke-width="2"`;
+const chemu5_r=(x,y,w,h,f,o='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}" ${o}/>`;
+const chemu5_box=(x,y,w,h,f,lines,s=12)=>chemu5_r(x,y,w,h,f,`rx="10" ${chemu5_bx}`)+lines.map((l,i)=>chemu5_t(x+w/2,y+h/2+4+(i-(lines.length-1)/2)*(s+4),l,chemu5_K,s)).join('');
+const chemu5_c=(x,y,r,f)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" stroke="${chemu5_K}" stroke-width="1.2"/>`;
+/* flame with its base centre at x,y */
+const chemu5_flame=(x,y,k=1)=>`<path d="M${x} ${y}c${-14*k} 0 ${-14*k} ${-14*k} ${-4*k} ${-24*k}c${1*k} ${7*k} ${5*k} ${6*k} ${5*k} ${2*k}c0 ${-8*k} ${2*k} ${-12*k} ${5*k} ${-16*k}c${1*k} ${12*k} ${12*k} ${16*k} ${11*k} ${26*k}c0 ${8*k} ${-7*k} ${12*k} ${-17*k} ${12*k}z" fill="#ff9d2e" stroke="${chemu5_K}" stroke-width="1.5"/>`;
+/* thermometer: bottom bulb at x,y1; fraction f of the tube filled */
+const chemu5_therm=(x,y0,y1,f,col=chemu5_R)=>chemu5_r(x-6,y0,12,y1-y0,'#fff',`rx="6" ${chemu5_bx}`)+chemu5_r(x-3,y1-(y1-y0-6)*f,6,(y1-y0-6)*f,col)+chemu5_c(x,y1+5,10,col);
+function chemu5_axes(p,x0,y0,xs,ys,xr=344){return stroke(`M${p.X(x0)} ${p.Y(y0)}H${xr}M${p.X(x0)} 12V${p.Y(y0)}`,'#9aa3b2',1.2)
+ +xs.map(([v,l])=>stroke(`M${p.X(v)} ${p.Y(y0)-4}v8`,chemu5_D,1.5)+chemu5_t(p.X(v),p.Y(y0)+15,l,chemu5_D,11)).join('')
+ +ys.map(([v,l])=>stroke(`M${p.X(x0)-4} ${p.Y(v)}h8`,chemu5_D,1.5)+chemu5_t(p.X(x0)-6,p.Y(v)+4,l,chemu5_D,11,'end')).join('')}
+
+/* cover */
+S('chemu5_cover',chemu5_r(0,0,360,180,'#fff1e6','rx="12"')+chemu5_flame(66,140,2.2)+chemu5_r(30,142,74,12,'#5b6576','rx="3"')
+ +chemu5_box(112,36,100,46,'#fff',['ΔH < 0','heat out'],13)+chemu5_therm(140,96,150,.75)+chemu5_therm(184,96,150,.3,chemu5_B)+toonAt('j','wow',220,100,.9)+toonAt('d','point',286,92,.9));
+
+/* chairlift */
+S('chemu5_lift',bg(160,'#eaf6ff')+`<path d="M0 160L90 70L150 120L230 50L360 160Z" fill="#fff" stroke="${chemu5_K}" stroke-width="2"/>`+stroke('M0 30L360 16',chemu5_K,2)
+ +stroke('M92 26v62M62 88h60M66 88v24h52v-24',chemu5_K,2.5)+toonAt('j','wow',68,44,.72)+chemu5_r(150,86,36,28,'#ffb3a1',`rx="6" ${chemu5_bx}`)+chemu5_t(168,105,'Fe',chemu5_K,13)
+ +[158,168,178].map(x=>stroke(`M${x} 82q-5 -6 0 -12t0 -12`,chemu5_R,2)).join('')+chemu5_t(168,134,'warmer',chemu5_R)+toonAt('d','happy',270,82,.9));
+
+/* system loses, surroundings gain */
+S('chemu5_think',bg(130)+chemu5_box(20,36,120,60,'#ffe3a8',['iron + oxygen','(the system)'])+chemu5_box(220,36,120,60,'#d9f0ff',['your glove','(around it)'])+arrow(146,66,214,66,chemu5_R,4)+chemu5_t(180,54,'heat',chemu5_R,13)+chemu5_t(180,20,'which side ends with less?',chemu5_D));
+
+/* system and signs */
+S('chemu5_sys',bg(180,'#eef7f2')+chemu5_box(118,58,124,64,'#fff',['SYSTEM','ΔU = q + w'],13)
+ +arrow(30,74,112,74,chemu5_R,3)+chemu5_t(68,64,'q > 0',chemu5_R)+chemu5_t(68,52,'heat in',chemu5_R)
+ +arrow(248,74,330,74,chemu5_R,3)+chemu5_t(292,64,'q < 0',chemu5_R)+chemu5_t(292,52,'heat out',chemu5_R)
+ +arrow(30,108,112,108,chemu5_B,3)+chemu5_t(68,126,'w > 0',chemu5_B)+chemu5_t(68,140,'squeezed',chemu5_B)
+ +arrow(248,108,330,108,chemu5_B,3)+chemu5_t(292,126,'w < 0',chemu5_B)+chemu5_t(292,140,'it pushes',chemu5_B)+chemu5_t(180,24,'surroundings',chemu5_D,13)+chemu5_t(180,166,'in: +     out: −',chemu5_D));
+
+/* piston */
+S('chemu5_work',bg(150)+chemu5_r(60,38,180,70,'#fff',chemu5_bx)+chemu5_r(60,38,100,70,'#d9f0ff')+chemu5_r(160,38,10,70,'#9aa3b2',chemu5_bx)+chemu5_r(170,68,110,10,'#9aa3b2',chemu5_bx)
+ +[[80,55],[105,85],[130,60],[90,95],[140,95]].map(([x,y])=>chemu5_c(x,y,5,chemu5_B)).join('')+chemu5_r(206,39,8,68,'none',`stroke="${chemu5_R}" stroke-width="1.5" stroke-dasharray="4 3"`)
+ +arrow(170,28,208,28,chemu5_R,2.5)+chemu5_t(190,18,'dx',chemu5_R,13)+chemu5_t(110,28,'gas',chemu5_B,13)+chemu5_t(316,58,'outside',chemu5_D)+arrow(344,73,288,73,chemu5_D,2.5)+chemu5_t(316,94,'pressure P',chemu5_D)+chemu5_t(180,134,'piston area A: volume grows by dV = A dx',chemu5_K,12));
+
+/* levels */
+S('chemu5_levels',bg(190)+chemu5_t(90,20,'methane burns',chemu5_G,13)+stroke('M20 46h140',chemu5_K,3)+chemu5_t(90,38,'CH₄ + 2O₂')+stroke('M20 150h140',chemu5_K,3)+chemu5_t(90,168,'CO₂ + 2H₂O(l)')+arrow(90,52,90,144,chemu5_R,4)+chemu5_t(98,102,'−890.3 kJ',chemu5_R,13,'start')
+ +chemu5_t(270,20,'ice melts',chemu5_G,13)+stroke('M200 76h140',chemu5_K,3)+chemu5_t(270,68,'H₂O(l)')+stroke('M200 128h140',chemu5_K,3)+chemu5_t(270,146,'H₂O(s)')+arrow(250,124,250,82,chemu5_B,4)+chemu5_t(260,107,'+6.01 kJ',chemu5_B,13,'start')
+ +chemu5_t(180,184,'(heights not to scale) higher = more enthalpy',chemu5_D,11));
+
+/* camp stove */
+S('chemu5_camp',bg(160,'#e8f4ea')+[[28,60],[60,44],[330,52]].map(([x,y])=>`<path d="M${x} ${y}l22 56h-44z" fill="#4f9d69" stroke="${chemu5_K}" stroke-width="1.5"/>`).join('')+chemu5_r(0,136,360,24,'#a9d4f5')
+ +chemu5_r(150,118,56,18,'#ffc93c',chemu5_bx)+chemu5_flame(178,116,.6)+chemu5_r(150,62,56,34,'#9aa3b2',`rx="4" ${chemu5_bx}`)+stroke('M206 70h22',chemu5_K,4)+[164,178,192].map(x=>stroke(`M${x} 56q-5 -6 0 -12t0 -12`,chemu5_D,1.8)).join('')
+ +toonAt('j','confused',82,72,.8)+toonAt('d','happy',244,72,.8));
+
+/* temperature rise for 1 kJ into 100 g */
+S('chemu5_bars',bg(170)+[['water',4.18,'#a9d4f5'],['ethanol',2.44,'#cfe9d9'],['Al',.897,'#dfe3ea'],['iron',.449,'#ffb3a1'],['copper',.385,'#ffd36b']].map(([n,c,f],i)=>{const d=1000/(100*c),h=d*4.4,x=22+i*66;
+ return chemu5_r(x,140-h,44,h,f,chemu5_bx)+chemu5_t(x+22,133-h,d.toFixed(1)+' K',chemu5_K,12)+chemu5_t(x+22,158,n)}).join('')+stroke('M14 140H348',chemu5_K,2));
+
+/* area under C(T) */
+{const f=T=>25+.04*T,p=plot('chemu5_area',f,230,560,0,55);
+ S('chemu5_area',bg(180)+`<path d="M${p.X(300)} ${p.Y(0)}L${p.X(300)} ${p.Y(f(300))}L${p.X(500)} ${p.Y(f(500))}L${p.X(500)} ${p.Y(0)}Z" fill="#ffe3a8"/>`
+ +chemu5_axes(p,250,0,[300,400,500].map(v=>[v,v]),[20,40].map(v=>[v,v]))+stroke(`M${p.X(260)} ${p.Y(f(260))}L${p.X(540)} ${p.Y(f(540))}`,chemu5_B,3)
+ +plotDot(p,300,37)+plotDot(p,500,45)+chemu5_t(p.X(300),p.Y(37)-10,'37',chemu5_R)+chemu5_t(p.X(500),p.Y(45)-10,'45',chemu5_R)+chemu5_t(p.X(400),p.Y(16),'q = 8.2 kJ',chemu5_K,14)
+ +chemu5_t(p.X(250)+8,20,'C (J/K)',chemu5_D,11,'start')+chemu5_t(344,p.Y(0)-8,'T (K)',chemu5_D,11,'end'))}
+
+/* coffee cup */
+S('chemu5_cup',bg(180)+`<path d="M108 50h114l-14 114h-86z" fill="#fff" stroke="${chemu5_K}" stroke-width="2.5"/><path d="M116 90h98l-9 68h-80z" fill="#d9f0ff"/>`+chemu5_r(100,40,130,12,'#9aa3b2',`rx="4" ${chemu5_bx}`)
+ +chemu5_therm(146,14,128,.55)+stroke('M190 20v118M178 138h24',chemu5_K,3)+chemu5_t(84,34,'thermometer',chemu5_K,12,'end')+stroke('M88 30H138',chemu5_D,1)+chemu5_t(244,24,'stirrer',chemu5_K,12,'start')+stroke('M240 20H194',chemu5_D,1)
+ +chemu5_t(244,48,'lid',chemu5_K,12,'start')+chemu5_t(244,90,'foam cups',chemu5_K,12,'start')+chemu5_t(244,106,'(insulator)',chemu5_D,11,'start')+stroke('M240 87H216',chemu5_D,1)+chemu5_t(244,142,'solution',chemu5_B,12,'start')+stroke('M240 139H208',chemu5_D,1)+chemu5_t(165,176,'open to the air: constant pressure',chemu5_D,11));
+
+/* warming and cooling curve */
+{const f=t=>27.7-.005*(t-60),p=plot('chemu5_cool',f,-30,260,19,29);
+ S('chemu5_cool',bg(210)+chemu5_axes(p,0,20,[0,60,120,180,240].map(v=>[v,v]),[21,23,25,27].map(v=>[v,v]))
+ +plotSeg(p,0,21,60,21,chemu5_D,2)+plotSeg(p,90,f(90),250,f(250),chemu5_B,2.5)+plotSeg(p,60,f(60),90,f(90),chemu5_B,2,'5 4')+plotSeg(p,60,21,60,f(60),chemu5_R,1.8,'4 3')
+ +[[0,21],[20,21],[40,21]].map(([t,v])=>plotDot(p,t,v,'#8fe0b0')).join('')+[90,120,180,240].map(t=>plotDot(p,t,f(t))).join('')+plotDot(p,60,27.7,'#ffc93c')
+ +chemu5_t(p.X(60)-6,p.Y(27.7)-8,'27.7',chemu5_R,13,'end')+chemu5_t(p.X(60)+6,p.Y(23.5),'mix at 60 s',chemu5_R,12,'start')+chemu5_t(p.X(40),p.Y(21)-10,'21.0',chemu5_G)+chemu5_t(p.X(180),p.Y(27.1)+20,'slow cooling',chemu5_B)
+ +chemu5_t(p.X(0)+8,20,'T (°C)',chemu5_D,11,'start')+chemu5_t(344,p.Y(20)-8,'time (s)',chemu5_D,11,'end'))}
+
+/* bomb calorimeter */
+S('chemu5_bomb',bg(210)+chemu5_r(80,34,200,160,'#dfe3ea',`rx="12" ${chemu5_bx}`)+chemu5_r(94,58,172,124,'#a9d4f5',chemu5_bx)+chemu5_r(148,84,64,86,'#9aa3b2',`rx="14" ${chemu5_bx}`)+chemu5_r(158,96,44,66,'#fff',`rx="8"`)
+ +chemu5_r(166,142,28,8,'#5b6576')+chemu5_flame(180,142,.55)+stroke('M168 96V44M192 96V44',chemu5_R,1.8)+chemu5_therm(236,20,112,.5)+chemu5_t(70,24,'ignition wires',chemu5_R,12,'start')+stroke('M140 28L166 46',chemu5_D,1)
+ +chemu5_t(354,28,'thermometer',chemu5_K,12,'end')+stroke('M290 32L244 44',chemu5_D,1)+chemu5_t(40,110,'water',chemu5_B,13)+stroke('M62 107H110',chemu5_D,1)+chemu5_t(322,134,'steel bomb',chemu5_K)+chemu5_t(322,150,'with O₂',chemu5_K)+stroke('M290 140L212 134',chemu5_D,1)+chemu5_t(180,206,'sample burns inside; volume cannot change',chemu5_D,11));
+
+/* Grouse */
+S('chemu5_grouse',bg(170,'#eaf6ff')+`<path d="M0 170L0 146L90 140L250 40L360 70L360 170Z" fill="#cfe9d9" stroke="${chemu5_K}" stroke-width="2"/>`
+ +stroke('M60 142l40 -6l-4 -14l48 -6l-6 -18l54 -8l-4 -18l40 -8l22 -24',chemu5_R,2.5,'stroke-dasharray="6 4"')+stroke('M60 136L250 34',chemu5_K,2)+chemu5_r(138,83,26,18,'#ffc93c',`rx="5" ${chemu5_bx}`)
+ +chemu5_t(100,70,'gondola',chemu5_K,13)+chemu5_t(176,148,'Grind',chemu5_R,13)+stroke('M276 46V140M268 46h16M268 140h16',chemu5_B,2)+chemu5_t(290,112,'same',chemu5_B,13,'start')+chemu5_t(290,128,'height',chemu5_B,13,'start')+chemu5_c(60,142,5,'#fff')+chemu5_c(250,40,5,'#fff')+toonAt('j','proud',14,70,.7));
+
+/* Hess ladder, linear enthalpy scale */
+{const y=H=>36+(-H)*.4;
+ S('chemu5_ladder',bg(220)+stroke(`M20 ${y(0)}H340`,chemu5_K,3)+chemu5_t(180,y(0)-8,'C + O₂   (0 kJ)')+stroke(`M190 ${y(-110.5)}H340`,chemu5_K,3)+chemu5_t(265,y(-110.5)+17,'CO + ½O₂  (−110.5)')+stroke(`M20 ${y(-393.5)}H340`,chemu5_K,3)+chemu5_t(180,y(-393.5)+18,'CO₂   (−393.5 kJ)')
+ +arrow(80,y(0)+4,80,y(-393.5)-4,chemu5_R,4)+chemu5_t(88,130,'−393.5',chemu5_R,13,'start')+arrow(270,y(0)+4,270,y(-110.5)-4,chemu5_G,4)+chemu5_t(280,62,'−110.5',chemu5_G,13,'start')+arrow(270,y(-110.5)+24,270,y(-393.5)-4,chemu5_B,4)+chemu5_t(280,152,'−283.0',chemu5_B,13,'start'))}
+
+/* formation cycle */
+S('chemu5_cycle',bg(190,'#eef7f2')+chemu5_box(12,22,126,44,'#fff',['reactants'],13)+chemu5_box(222,22,126,44,'#fff',['products'],13)+chemu5_box(100,130,160,44,'#fff6d9',['elements'],13)
+ +arrow(142,44,218,44,chemu5_R,3.5)+chemu5_t(180,34,'ΔH°',chemu5_R,14)+arrow(70,70,130,126,chemu5_B,3)+chemu5_t(92,104,'− Σ react.',chemu5_B,12,'end')+arrow(232,126,292,70,chemu5_G,3)+chemu5_t(270,104,'+ Σ prod.',chemu5_G,12,'start'));
+
+/* bond energy path, linear: 0 reactants at y 170 */
+{const y=E=>170-E*.042;
+ S('chemu5_bonds',bg(220)+stroke(`M20 ${y(0)}H130`,chemu5_K,3)+chemu5_t(75,y(0)+17,'CH₄ + 2O₂')+stroke(`M96 ${y(2648)}H264`,chemu5_K,3)+chemu5_t(180,y(2648)-8,'separate atoms')+stroke(`M232 ${y(-802)}H340`,chemu5_K,3)+chemu5_t(286,y(-802)+14,'CO₂ + 2H₂O(g)',chemu5_K,11)
+ +arrow(112,y(0)-4,112,y(2648)+4,chemu5_R,4)+chemu5_t(104,108,'break',chemu5_R,13,'end')+chemu5_t(104,124,'+2648',chemu5_R,13,'end')+arrow(248,y(2648)+4,248,y(-802)-18,chemu5_G,4)+chemu5_t(256,108,'make',chemu5_G,13,'start')+chemu5_t(256,124,'−3450',chemu5_G,13,'start')
+ +stroke(`M130 ${y(0)}H232`,'#9aa3b2',1.5,'stroke-dasharray="4 4"')+chemu5_t(180,y(0)-6,'net −802',chemu5_B,13))}
+
+/* Kirchhoff cycle */
+S('chemu5_kirch',bg(160,'#eef7f2')+chemu5_box(14,16,126,36,'#fff',['reactants, T₂'])+chemu5_box(220,16,126,36,'#fff',['products, T₂'])+chemu5_box(14,108,126,36,'#fff',['reactants, T₁'])+chemu5_box(220,108,126,36,'#fff',['products, T₁'])
+ +arrow(144,34,216,34,chemu5_R,3.5)+chemu5_t(180,24,'ΔH(T₂)',chemu5_R)+arrow(77,56,77,104,chemu5_B,3)+chemu5_t(86,84,'cool down',chemu5_B,12,'start')+arrow(144,126,216,126,chemu5_R,3.5)+chemu5_t(180,116,'ΔH(T₁)',chemu5_R)+arrow(283,104,283,56,chemu5_G,3)+chemu5_t(274,84,'warm up',chemu5_G,12,'end'));
+
+/* patio heater */
+S('chemu5_heater',bg(120,'#fff1e6')+chemu5_r(56,46,8,60,'#9aa3b2',chemu5_bx)+chemu5_r(42,90,36,26,'#d9f0ff',`rx="8" ${chemu5_bx}`)+`<path d="M24 30h72l-16 -18h-40z" fill="#9aa3b2" ${chemu5_bx}/>`+chemu5_flame(60,48,.5)
+ +chemu5_box(130,42,100,40,'#fff',['C₃H₈ + 5O₂'])+arrow(234,62,262,62,chemu5_R,3)+chemu5_box(266,42,82,40,'#fff',['CO₂, H₂O'])+chemu5_t(248,30,'heat',chemu5_R)+chemu5_t(180,108,'ΔH = ?',chemu5_R,14));
+
+/* CO2 per MJ */
+S('chemu5_co2',bg(200)+[['H₂',0,285.8,'#d9f0ff'],['CH₄',1,890.3,'#cfe9d9'],['C₃H₈',3,2219.9,'#ffe3a8'],['ethanol',2,1366.8,'#ffd36b'],['glucose',6,2802.5,'#ffb3a1']].map(([n,c,H,f],i)=>{const g=c*44.01/(H/1000),h=g*1.45,x=22+i*66;
+ return chemu5_r(x,168-h,44,h,f,chemu5_bx)+chemu5_t(x+22,161-h,g.toFixed(g?1:0),chemu5_K,12)+chemu5_t(x+22,186,n)}).join('')+stroke('M14 168H348',chemu5_K,2)+chemu5_t(14,18,'g CO₂ per MJ',chemu5_D,11,'start'));
+
+/* summary map */
+S('chemu5_map',bg(130,'#eef7f2')+chemu5_box(130,45,100,40,'#fff6d9',['ΔH'],16)+[[10,10,'calorimetry'],[250,10,'Hess’s law'],[10,86,'formation'],[250,86,'bonds']].map(([x,y,n])=>chemu5_box(x,y,100,34,'#fff',[n])).join('')
+ +arrow(112,32,130,48,chemu5_R)+arrow(248,32,230,48,chemu5_R)+arrow(112,98,130,82,chemu5_R)+arrow(248,98,230,82,chemu5_R));
+
+/* milestone path */
+S('chemu5_mile',bg(130,'#eef7f2')+stroke('M30 100C100 100 90 45 180 62S270 35 330 40',chemu5_K,3,'stroke-dasharray="7 6"')
+ +[[30,100],[92,73],[150,58],[215,58],[272,44]].map(([x,y],i)=>chemu5_c(x,y,9,'#27b3a7')+chemu5_t(x,y+24,'U'+(i+1))).join('')+chemu5_t(322,20,'Milestone 3',chemu5_K,12,'end')
+ +stroke('M330 40V12',chemu5_K,2)+`<path d="M330 12h22l-6 7 6 7h-22z" fill="${chemu5_R}"/>`+toonAt('j','cheer',296,66,.6));
+
+/* heat lab */
+{const $=i=>document.getElementById('chemu5_'+i);
+ const SALT=[['NH₄NO₃',80.05,25.7],['CaCl₂',110.98,-81.3]];
+ const salt=()=>{const [name,M,H]=SALT[+$('S').value],m=+$('m').value,w=+$('w').value,q=m/M*H,T=20-q*1000/((w+m)*4.18),col=T>20?'#ef5f6b':T<20?chemu5_B:'#9aa3b2';
+  const f=(T+10)/90,top=150-w*.45;
+  S('chemu5_sim',bg(210)+`<path d="M60 40h140l-10 140h-120z" fill="#fff" stroke="${chemu5_K}" stroke-width="2.5"/>`+chemu5_r(72,176-(w*.6),116,w*.6,T>25?'#ffd9cc':T<15?'#cfe4fb':'#e4f2fc')
+  +Array.from({length:m},(_,k)=>chemu5_r(80+(k*47)%96,166-(k%3)*8,7,7,'#fff',`stroke="${chemu5_D}"`)).join('')+chemu5_therm(260,20,170,Math.max(0,Math.min(1,f)),col)
+  +[[-10,'−10'],[20,'20'],[50,'50'],[80,'80 °C']].map(([v,l])=>chemu5_t(276,170-144*(v+10)/90+4,l,chemu5_D,11,'start')).join('')
+  +chemu5_t(130,22,`${m} g ${name} in ${w} g water`,chemu5_K,13)+chemu5_t(130,200,T>20?'warms: exothermic':T<20?'cools: endothermic':'no salt yet',col,13));
+  $('oS').textContent=`${name} (ΔH = ${H>0?'+':'−'}${Math.abs(H)} kJ/mol)`;$('om').textContent=m+' g';$('ow').textContent=w+' g';
+  $('rq').textContent=(q<0?'−':q>0?'+':'')+Math.abs(q).toFixed(2)+' kJ';$('rT').textContent=T.toFixed(1).replace('-','−')+' °C'};
+ ['S','m','w'].forEach(i=>$(i).oninput=salt);salt();
+ const F=[['H₂',2.016,285.8,0],['CH₄',16.04,890.3,1],['C₃H₈',44.09,2219.9,3],['C₂H₅OH',46.07,1366.8,2],['glucose',180.16,2802.5,6]];
+ const fuel=()=>{const [name,M,H,c]=F[+$('F').value],g=+$('G').value,q=g/M*H,co=g/M*c*44.01,kg=q/(4.18*80);
+  S('chemu5_sim2',bg(150,'#fff1e6')+chemu5_flame(58,110,.6+Math.sqrt(q/14180)*1.5)+chemu5_r(28,112,60,10,'#5b6576','rx="3"')
+  +chemu5_t(230,30,`${g} g of ${name}`,chemu5_K,14)+chemu5_t(230,58,'could bring this much water',chemu5_D)+chemu5_t(230,74,'from 20 °C to 100 °C:',chemu5_D)+chemu5_t(230,108,(kg<10?kg.toFixed(2):kg.toFixed(1))+' kg',chemu5_R,22)+chemu5_t(230,134,'(not boiled away, no losses)',chemu5_D,11));
+  $('oF').textContent=name;$('oG').textContent=g+' g';$('rh').textContent=(q<100?q.toFixed(1):Math.round(q))+' kJ';$('rc').textContent=(co<10&&co?co.toFixed(1):Math.round(co))+' g'};
+ ['F','G'].forEach(i=>$(i).oninput=fuel);fuel()}
+</script>
+</body>
+</html>

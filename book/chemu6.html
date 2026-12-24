@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Chemistry U6: Rate laws</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=STIX+Two+Text:ital,wght@0,500;1,500&family=Bangers&display=swap">
+<link rel="stylesheet" href="book.css">
+<style>
+/* this chapter only (shared look: book.css) */
+.ex h4 .m,.ex h4 .m span{color:inherit;font-weight:inherit;margin:0}
+.chemu6p{font-size:15px}
+.chemu6go{display:block;margin-top:6px;font-size:13px;font-weight:700;color:var(--teal2)}
+.tbl td,.tbl th{font-size:13px;padding-left:4px;padding-right:4px}
+.ex .sol>b:not(:first-child){color:inherit;margin-right:0}
+.cover .ep{font-size:13px}
+.mapc em{margin-left:auto;color:var(--dim);font-style:normal;white-space:nowrap}
+</style>
+</head>
+<body>
+<div id="book">
+
+<!-- 1 -->
+<section class="pg" data-t="Cover">
+ <div class="cm cover">
+  <span class="six">U6</span>
+  <span class="ep">CHEMISTRY · UNIVERSITY YEAR 1<br>GENERAL CHEMISTRY 2</span>
+  <h1>Rate laws</h1>
+  <p style="color:#1d2433;font-weight:700">How fast medicine leaves the body</p>
+  <svg class="fig" viewBox="0 0 360 180" id="chemu6_cover"></svg>
+ </div>
+ <div class="quote">You drink a coffee at 4 pm. Is the caffeine gone by bedtime? <b>Not even close.</b><small>You will find the number on page 17.</small></div>
+ <div class="cast">
+  <div><svg viewBox="0 0 80 80" data-who="j" data-mood="happy"></svg><span><b>Jun</b><br>First year. Likes coffee. Likes sleep. Has a problem.</span></div>
+  <div><svg viewBox="0 0 80 80" data-who="d" data-mood="point"></svg><span><b>Professor Delta</b><br>A cat shaped like Δ, the sign for “change”.</span></div>
+ </div>
+ <div class="mapc">
+  <div><b>?</b>Get ready<em>p. 2</em></div>
+  <div><b>01</b>Rate laws and orders<em>p. 3</em></div>
+  <div><b>02</b>Integrated rate laws<em>p. 9</em></div>
+  <div><b>03</b>Half-life<em>p. 15</em></div>
+  <div><b style="color:var(--teal)">✎</b>Together<em>p. 19</em></div>
+  <div><b style="color:var(--coral)">✦</b>Explore: doses and pipes<em>p. 20</em></div>
+  <div><b style="color:var(--blue)">⚙</b>Tech tool: rate lab<em>p. 22</em></div>
+  <div><b style="color:var(--violet)">✔</b>Review and boss battle<em>p. 23</em></div>
+  <div><b style="color:var(--violet)">⚑</b>Milestone check<em>p. 26</em></div>
+ </div>
+ <div class="hint">Swipe left or tap Next to turn the page →</div>
+</section>
+
+<!-- 2 -->
+<section class="pg" data-t="Get ready">
+ <div class="cm"><span class="nar">Warm-up</span>
+  <div class="say j" data-mood="laugh"><div>Rate? Fast or slow. Done. Next chapter.</div></div>
+  <div class="say d" data-mood="think"><div>“Fast” is not a number. Six checks first. Think, then tap.</div></div></div>
+ <div class="ready"><div class="from">Chemistry 12 · Reaction rates</div>
+  <h4>1 &nbsp;<b>[A]</b> means moles of A per litre (mol/L, written M). It falls from 0.50 M to 0.30 M in 40 s. Average rate?</h4>
+  <div class="part"><button class="reveal" data-a="#\frac{0.50 − 0.30}{40} = 0.0050# M/s.">Show answer</button></div>
+  <a class="chemu6go" href="chem1.html#p4">Rusty? Chemistry 12, chapter 1 ›</a></div>
+ <div class="ready"><div class="from">Chemistry 12 · Factors</div>
+  <h4>2 &nbsp;Name three ways to speed up a reaction.</h4>
+  <div class="part"><button class="reveal" data-a="Raise the concentration, raise the temperature, add a catalyst (also: more surface area).">Show answer</button></div>
+  <a class="chemu6go" href="chem1.html#p9">Rusty? Chemistry 12, chapter 1 ›</a></div>
+ <div class="ready"><div class="from">Chemistry 12 · Mechanisms</div>
+  <h4>3 &nbsp;A reaction happens in several steps. Which step sets the speed?</h4>
+  <div class="part"><button class="reveal" data-a="The slowest one: the rate-determining step.">Show answer</button></div>
+  <a class="chemu6go" href="chem3.html#p9">Rusty? Chemistry 12, chapter 3 ›</a></div>
+ <div class="ready"><div class="from">Calculus 12 · Integrals</div>
+  <h4>4 &nbsp;<m>∫\frac{1}{x} dx</m> for <m>x</m> above 0?</h4>
+  <div class="part"><button class="reveal" data-a="#ln x + C#.">Show answer</button></div>
+  <a class="chemu6go" href="w10.html#p7">Rusty? Maths chapter 10 ›</a></div>
+ <div class="ready"><div class="from">Calculus 12 · Power rule backwards</div>
+  <h4>5 &nbsp;<m>∫x^{−2} dx</m>?</h4>
+  <div class="part"><button class="reveal" data-a="#−\frac{1}{x} + C#. Check: the derivative of #−x^{−1}# is #x^{−2}#.">Show answer</button></div>
+  <a class="chemu6go" href="w10.html#p5">Rusty? Maths chapter 10 ›</a></div>
+ <div class="ready"><div class="from">Calculus 12 · ln</div>
+  <h4>6 &nbsp;Solve <m>e^{−0.20t} = 0.50</m>.</h4>
+  <div class="part"><button class="reveal" data-a="Take ln: #−0.20t = ln 0.50 = −0.693#, so #t = 3.47#.">Show answer</button></div>
+  <a class="chemu6go" href="w2.html#p27">Rusty? Maths chapter 2 ›</a></div>
+</section>
+
+<!-- 3 -->
+<section class="pg" data-ep="1" data-t="01 The fading drink">
+ <div class="strip"><div class="n">01</div><div><small>Episode 1 <span class="stars" data-ep="1"></span></small><h1>Rate laws and orders</h1></div></div>
+ <div class="goal"><b>Learning<br>goal</b><div>Define rate exactly, and find out how it depends on each concentration.</div></div>
+ <p class="lead">A rate law lets a chemist predict speed: how long bleach needs, how long a medicine lasts, how fast pollution clears.</p>
+ <div class="cm"><span class="nar">First-year lab: blue food dye meets bleach</span>
+  <svg class="fig" viewBox="0 0 360 160" id="chemu6_dye"></svg>
+  <div class="say j" data-mood="wow"><div>The blue is disappearing! Fast at first, then slower and slower.</div></div>
+  <div class="say d" data-mood="happy"><div>Good eyes. Less dye left means fewer hits, so a slower fade. Let us turn that into an equation.</div></div></div>
+ <div class="think"><div class="tag">Think first</div>
+  <svg class="fig" viewBox="0 0 360 130" id="chemu6_think1"></svg>
+  <div class="q"><b>1</b><div>Same bleach. Beaker B has twice as much dye per litre as A. Which loses more dye molecules in the first second? <button class="reveal" data-a="B. Twice as many dye molecules are there to be hit, so about twice as many are destroyed each second.">Answer</button></div></div>
+  <div class="q"><b>2</b><div>Can you know how much faster just from the balanced equation? <button class="reveal" data-a="No. It has to be measured. This episode shows why.">Answer</button></div></div></div>
+</section>
+
+<!-- 4 -->
+<section class="pg" data-ep="1" data-t="01 What rate means">
+ <h2 class="sec">Rate at one instant</h2>
+ <p class="chemu6p">An <b>average rate</b> covers a time interval. Shrink the interval and you get the <b>instantaneous rate</b>: the slope of the tangent, a derivative.</p>
+ <svg class="fig" viewBox="0 0 360 210" id="chemu6_tan"></svg>
+ <div class="cap">Model curve <m>[\t{A}] = 1.00 e^{−0.10t}</m>. At 10 s the tangent slopes −0.037 M/s. The average from 0 to 20 s is −0.043 M/s.</div>
+ <div class="board"><h4>Definition: reaction rate</h4>
+  <p>For <m>a\t{A} + b\t{B} → c\t{C} + d\t{D}</m>:</p>
+  <span class="m eq">rate = −\frac{1}{a} \frac{d[\t{A}]}{dt} = −\frac{1}{b} \frac{d[\t{B}]}{dt}</span>
+  <span class="m eq">= \frac{1}{c} \frac{d[\t{C}]}{dt} = \frac{1}{d} \frac{d[\t{D}]}{dt}</span>
+  <small><br>The minus sign makes rate positive for things that disappear. Units: M/s (M = mol/L).</small></div>
+ <h2 class="sec">Why divide by the coefficient?</h2>
+ <p class="chemu6p">Look at <b>2N₂O₅ → 4NO₂ + O₂</b>. When <b>O₂</b> appears at 0.0001 M/s, then <b>NO₂</b> appears four times as fast and <b>N₂O₅</b> disappears twice as fast. Dividing by 1, 4 and 2 gives one number for the whole reaction.</p>
+ <svg class="fig" viewBox="0 0 360 130" id="chemu6_ratio"></svg>
+</section>
+
+<!-- 5 -->
+<section class="pg" data-ep="1" data-t="01 The rate law">
+ <div class="board"><h4>Definition: rate law</h4>
+  <span class="m eq">rate = k [\t{A}]^m [\t{B}]^n</span>
+  <small><br><m>k</m> = <b>rate constant</b> (changes with temperature and catalyst, not with concentration). <m>m</m> = <b>order in A</b>, <m>n</m> = order in B, <m>m + n</m> = <b>overall order</b>. The orders are found by experiment.</small></div>
+ <svg class="fig" viewBox="0 0 360 220" id="chemu6_orders"></svg>
+ <div class="cap">Rate against [A]. Each line has rate = 1 at [A] = 1.</div>
+ <table class="tbl"><tr><th>order in A</th><th>double [A]</th><th>triple [A]</th></tr>
+  <tr><td>0</td><td>rate × 1</td><td>rate × 1</td></tr>
+  <tr><td>1</td><td>rate × 2</td><td>rate × 3</td></tr>
+  <tr><td>2</td><td>rate × 4</td><td>rate × 9</td></tr></table>
+ <h2 class="sec">Units of k</h2>
+ <p class="chemu6p">Rate is always M/s. So <m>k</m> must cancel the extra M’s. For overall order <m>p</m>, the units are <m>\t{M}^{1−p} \t{s}^{−1}</m>.</p>
+ <table class="tbl"><tr><th>overall order</th><td>0</td><td>1</td><td>2</td><td>3</td></tr>
+  <tr><th>units of k</th><td>M/s</td><td>s⁻¹</td><td>M⁻¹s⁻¹</td><td>M⁻²s⁻¹</td></tr></table>
+ <div class="side tip"><b>Order 0?</b><span>Yes, it happens. When every spot on a catalyst surface is already busy, adding more reactant changes nothing.</span></div>
+</section>
+
+<!-- 6 -->
+<section class="pg" data-ep="1" data-t="01 How we know">
+ <h2 class="sec">How we know: initial rates</h2>
+ <p class="chemu6p">Mix, and time only the very start, while concentrations are still what you put in. Change <b>one</b> concentration at a time. For <b>2NO + O₂ → 2NO₂</b> (made-up class data):</p>
+ <table class="tbl"><tr><th>run</th><th>[NO] (M)</th><th>[O₂] (M)</th><th>start rate (M/s)</th></tr>
+  <tr><td>1</td><td>0.010</td><td>0.010</td><td>0.0070</td></tr>
+  <tr><td>2</td><td>0.020</td><td>0.010</td><td>0.0280</td></tr>
+  <tr><td>3</td><td>0.010</td><td>0.020</td><td>0.0140</td></tr></table>
+ <svg class="fig" viewBox="0 0 360 190" id="chemu6_runs"></svg>
+ <div class="proof"><h4>Read the table</h4><ol>
+  <li>Runs 1 → 2: <b>NO</b> doubles, rate × 4 = 2². Order in <b>NO</b> is 2.</li>
+  <li>Runs 1 → 3: <b>O₂</b> doubles, rate × 2 = 2¹. Order in <b>O₂</b> is 1.</li>
+  <li>So rate = <i>k</i> [<b>NO</b>]² [<b>O₂</b>]. Run 1: <m>k = \frac{0.0070}{0.010^2 × 0.010} = 7.0 × 10^3</m> M⁻²s⁻¹.</li></ol><div class="qed">∎</div></div>
+ <div class="see"><b>Calculus</b><div class="chemu6p">Take ln of the rate law:
+  <span class="m eq"><m>ln r = ln k + m ln [\t{A}] + n ln [\t{B}]</m></span>
+  where <m>r</m> is the rate. So <m>m</m> is the slope of <m>ln r</m> against <m>ln [\t{A}]</m> with [B] fixed, a <a href="u9.html#p11">partial derivative</a>. In words: order = ln(rate factor) ÷ ln(concentration factor).</div></div>
+</section>
+
+<!-- 7 -->
+<section class="pg" data-ep="1" data-t="01 Worked examples">
+ <div class="ex"><h4><span>Example 1</span>In <b>2N₂O₅ → 4NO₂ + O₂</b>, <b>O₂</b> appears at 1.2 × 10⁻⁵ M/s. Find the reaction rate and the other two changes.</h4><div class="sol"><b>Solution</b>
+  <m>rate = \frac{1}{1} × 1.2 × 10^{−5}</m> M/s<span class="why">O₂ has coefficient 1.</span>
+  <b>N₂O₅</b> disappears at <m>2 × 1.2 × 10^{−5} = 2.4 × 10^{−5}</m> M/s<span class="why">Coefficient 2.</span>
+  <b>NO₂</b> appears at <m>4 × 1.2 × 10^{−5} = 4.8 × 10^{−5}</m> M/s<span class="why">Coefficient 4.</span>
+  <div class="ans">rate 1.2 × 10⁻⁵ M/s</div></div></div>
+ <div class="ex"><h4><span>Example 2</span>A + B → C. Find the rate law, <m>k</m>, and the rate at [A] = 0.30 M, [B] = 0.20 M. (made-up data)</h4><div class="sol"><b>Solution</b>
+  <table class="tbl"><tr><th>[A]</th><th>[B]</th><th>rate (M/s)</th></tr><tr><td>0.10</td><td>0.10</td><td>0.0020</td></tr><tr><td>0.20</td><td>0.10</td><td>0.0040</td></tr><tr><td>0.10</td><td>0.30</td><td>0.0180</td></tr></table>
+  A × 2, rate × 2, so <m>m = 1</m><span class="why">Rows 1 and 2.</span>
+  B × 3, rate × 9, so <m>n = 2</m><span class="why">Rows 1 and 3.</span>
+  <m>k = \frac{0.0020}{0.10 × 0.10^2} = 2.0</m> M⁻²s⁻¹<span class="why">Use any row.</span>
+  <m>rate = 2.0 × 0.30 × 0.20^2 = 0.024</m> M/s
+  <div class="ans"><m>rate = 2.0 [\t{A}][\t{B}]^2</m>; 0.024 M/s</div></div></div>
+ <div class="ex"><h4><span>Example 3</span>Doubling [X] multiplies the start rate by 2.83. Order in X? <em class="tr">stretch</em></h4><div class="sol"><b>Solution</b>
+  <m>2^m = 2.83</m><span class="why">Rate ratio equals concentration ratio to the power m.</span>
+  <m>m = \frac{ln 2.83}{ln 2} = 1.50</m><span class="why">Take ln of both sides.</span>
+  <div class="ans">order 1.5. Orders need not be whole numbers.</div></div></div>
+</section>
+
+<!-- 8 -->
+<section class="pg" data-ep="1" data-t="01 Practice and mistakes">
+ <div class="prob"><div class="goalmini">You can read a rate law.</div><h4>Problem set 1</h4>
+  <div class="parts">
+   <div class="part">(1) rate = <i>k</i> [<b>NO</b>]² [<b>H₂</b>]. Overall order? <button class="reveal" data-a="2 + 1 = 3.">Answer</button></div>
+   <div class="part">(2) Units of <i>k</i> for overall order 2? <button class="reveal" data-a="M⁻¹s⁻¹, because (M⁻¹s⁻¹) × M² = M/s.">Answer</button></div>
+   <div class="part">(3) <b>N₂ + 3H₂ → 2NH₃</b>: <b>NH₃</b> appears at 0.60 M/s. How fast does <b>H₂</b> disappear? <button class="reveal" data-a="Rate = 0.60 ÷ 2 = 0.30 M/s. H₂: 3 × 0.30 = 0.90 M/s.">Answer</button></div>
+   <div class="part">(4) Doubling [A] does not change the rate. Order in A? <button class="reveal" data-a="0, since #2^0 = 1#.">Answer</button></div>
+   <div class="part">(5) <m>rate = k[\t{A}]^2[\t{B}]</m>. Triple [A] and halve [B]. The rate changes by what factor? <button class="reveal" data-a="#3^2 × \frac{1}{2} = 4.5#.">Answer</button></div>
+  </div></div>
+ <div class="cm"><span class="nar">Jun's homework</span>
+  <div class="say j" data-mood="proud"><div>“<b>2N₂O₅ → 4NO₂ + O₂</b>. There is a 2 in front, so it is second order!”</div></div>
+  <div class="say d shout" data-mood="wow"><div><span class="sfx s">Nope!</span> Experiments say <b>first</b> order.</div></div>
+  <div class="say j" data-mood="facepalm"><div>The equation shows what goes in and out, not the steps in between.</div></div></div>
+ <div class="warn"><h4>Common mistake</h4>
+  <p class="no">Orders = the numbers in the balanced equation.</p>
+  <p class="yes">Orders come from experiments (only a single elementary step can be read directly).</p></div>
+ <div class="further"><div class="tag">Think further</div><p class="chemu6p"><b>2NO₂ + F₂ → 2NO₂F</b> has rate = <i>k</i> [<b>NO₂</b>][<b>F₂</b>]. How can only one <b>NO₂</b> matter?</p>
+  <div class="part"><button class="reveal" data-a="It goes in steps. Slow: NO₂ + F₂ → NO₂F + F. Fast: F + NO₂ → NO₂F. The slow step uses one NO₂ and one F₂, so they set the speed.">Show idea</button></div>
+  <a class="chemu6go" href="chem3.html#p9">Slow steps: Chemistry 12, chapter 3 ›</a></div>
+</section>
+
+<!-- 9 -->
+<section class="pg" data-ep="2" data-t="02 When will it fade?">
+ <div class="strip"><div class="n">02</div><div><small>Episode 2 <span class="stars" data-ep="2"></span></small><h1>Integrated rate laws</h1></div></div>
+ <div class="goal"><b>Learning<br>goal</b><div>Turn a rate law into a formula for the concentration at any time.</div></div>
+ <div class="cm"><span class="nar">Back in the lab: how long until the blue is faint?</span>
+  <svg class="fig" viewBox="0 0 360 150" id="chemu6_fade"></svg>
+  <div class="say j" data-mood="confused"><div>The rate law tells me the speed right now. But the speed keeps changing!</div></div>
+  <div class="say d" data-mood="happy"><div>Speed known at every moment, total change wanted. That is exactly what <a href="w10.html#p26">integrals</a> are for.</div></div></div>
+ <p class="chemu6p"><b>Pseudo-first order:</b> the lab uses a huge excess of bleach, so [bleach] hardly changes. It hides inside the constant: <m>rate = k [\t{bleach}] [\t{dye}] = k' [\t{dye}]</m>.</p>
+ <div class="think"><div class="tag">Think first</div>
+  <div class="q"><b>1</b><div>The dye loses 33% in the first 2 minutes. Will it lose 100% in 6 minutes? <button class="reveal" data-a="No. Each new 2 minutes removes 33% of what is left, not of the start. After 6 minutes about 30% remains.">Answer</button></div></div></div>
+</section>
+
+<!-- 10 -->
+<section class="pg" data-ep="2" data-t="02 Zero and first order">
+ <p class="chemu6p">For one reactant A → products, write the disappearance law <m>−\frac{d[\t{A}]}{dt} = k [\t{A}]^n</m>. (If the equation says 2A, this <m>k</m> already includes the 2.) Call the start value <m>[\t{A}]_0</m>.</p>
+ <div class="proof"><h4>Order 0</h4><ol>
+  <li><m>\frac{d[\t{A}]}{dt} = −k</m></li>
+  <li>A constant slope integrates to a line: <m>[\t{A}] = [\t{A}]_0 − k t</m> (until A runs out).</li></ol><div class="qed">∎</div></div>
+ <div class="proof"><h4>Order 1</h4><ol>
+  <li>Separate: <m>\frac{d[\t{A}]}{[\t{A}]} = −k dt</m> (<a href="w12.html#p18">separate and solve</a>)</li>
+  <li>Integrate from 0 to <m>t</m>: <m>ln [\t{A}] − ln [\t{A}]_0 = −k t</m></li>
+  <li>So <m>ln [\t{A}] = ln [\t{A}]_0 − k t</m>, or <m>[\t{A}] = [\t{A}]_0 e^{−kt}</m>.</li></ol><div class="qed">∎</div></div>
+ <div class="board"><h4>First order</h4><span class="m eq">ln \frac{[\t{A}]}{[\t{A}]_0} = −k t</span>
+  <small><br>The fraction left, <m>[\t{A}] ÷ [\t{A}]_0 = e^{−kt}</m>, does not care how much you started with.</small></div>
+ <svg class="fig" viewBox="0 0 360 158" id="chemu6_steps"></svg>
+ <div class="cap">First order: equal time steps remove equal <b>fractions</b>.</div>
+</section>
+
+<!-- 11 -->
+<section class="pg" data-ep="2" data-t="02 Second order">
+ <div class="proof"><h4>Order 2</h4><ol>
+  <li><m>\frac{d[\t{A}]}{dt} = −k [\t{A}]^2</m></li>
+  <li>Separate: <m>[\t{A}]^{−2} d[\t{A}] = −k dt</m></li>
+  <li>Integrate (<a href="w10.html#p5">power rule backwards</a>): <m>−\frac{1}{[\t{A}]} + \frac{1}{[\t{A}]_0} = −k t</m></li>
+  <li>Tidy: <m>\frac{1}{[\t{A}]} = \frac{1}{[\t{A}]_0} + k t</m>.</li></ol><div class="qed">∎</div></div>
+ <div class="board"><h4>The three integrated laws</h4>
+  <p><b>0:</b> <m>[\t{A}] = [\t{A}]_0 − k t</m></p>
+  <p style="margin-top:8px"><b>1:</b> <m>ln [\t{A}] = ln [\t{A}]_0 − k t</m></p>
+  <p style="margin-top:8px"><b>2:</b> <m>\frac{1}{[\t{A}]} = \frac{1}{[\t{A}]_0} + k t</m></p></div>
+ <p class="chemu6p">Each has the shape <m>y = b + slope × t</m>, a straight line. Only the <b>y</b> changes.</p>
+ <table class="tbl"><tr><th>order</th><th>straight plot</th><th>slope</th></tr>
+  <tr><td>0</td><td>[A] against t</td><td>−k</td></tr>
+  <tr><td>1</td><td>ln [A] against t</td><td>−k</td></tr>
+  <tr><td>2</td><td>1/[A] against t</td><td>+k</td></tr></table>
+ <div class="side tip"><b>Check</b><span>Put <m>t = 0</m> into each law. You must get <m>[\t{A}]_0</m> back.</span></div>
+ <div class="cm"><div class="say j" data-mood="wow"><div>So I can find the order by trying which graph is straight!</div></div></div>
+</section>
+
+<!-- 12 -->
+<section class="pg" data-ep="2" data-t="02 Which line is straight?">
+ <h2 class="sec">How we know: test the dye</h2>
+ <p class="chemu6p">A colour meter shows how much light the dye absorbs, and that is proportional to its concentration. (Colour means certain photons are absorbed: <a href="chemu1.html#p4">chapter U1</a>.) Made-up data in µmol/L:</p>
+ <table class="tbl"><tr><th>t (min)</th><td>0</td><td>2</td><td>4</td><td>6</td><td>8</td><td>10</td></tr>
+  <tr><th>[dye]</th><td>8.00</td><td>5.36</td><td>3.59</td><td>2.41</td><td>1.62</td><td>1.08</td></tr>
+  <tr><th>ln</th><td>2.08</td><td>1.68</td><td>1.28</td><td>0.88</td><td>0.48</td><td>0.08</td></tr>
+  <tr><th>1/[dye]</th><td>0.13</td><td>0.19</td><td>0.28</td><td>0.41</td><td>0.62</td><td>0.93</td></tr></table>
+ <svg class="fig" viewBox="0 0 360 370" id="chemu6_three"></svg>
+ <div class="cap">Only the ln plot is straight: first order in dye. Slope <m>= \frac{0.08 − 2.08}{10} = −0.20</m>, so <m>k' = 0.20</m> min⁻¹.</div>
+ <div class="side"><b>Honest note</b><span>Real data scatter a little. Chemists pick the straightest plot, using data over a long stretch of time (short stretches all look straight).</span></div>
+</section>
+
+<!-- 13 -->
+<section class="pg" data-ep="2" data-t="02 Worked examples">
+ <div class="ex"><h4><span>Example 4</span><b>N₂O₅</b> breaks down, first order, <m>k = 5.0 × 10^{−4}</m> s⁻¹ (made-up value), <m>[\t{A}]_0 = 0.100</m> M. Find [A] after 10 min, and the time to reach 0.0250 M.</h4><div class="sol"><b>Solution</b>
+  <m>t = 600</m> s, <m>k t = 0.30</m><span class="why">Match the time unit of k.</span>
+  <m>[\t{A}] = 0.100 e^{−0.30} = 0.0741</m> M
+  <m>ln \frac{0.0250}{0.100} = −k t</m><span class="why">For the time, use the ln form.</span>
+  <m>t = \frac{1.386}{5.0 × 10^{−4}} = 2.8 × 10^3</m> s
+  <div class="ans">0.0741 M; about 46 min</div></div></div>
+ <div class="ex"><h4><span>Example 5</span><b>NO₂</b> disappears, second order, <m>k = 0.54</m> M⁻¹s⁻¹ (made-up), start 0.0100 M. [A] after 200 s? Time until 20% is left?</h4><div class="sol"><b>Solution</b>
+  <m>\frac{1}{[\t{A}]} = 100 + 0.54 × 200 = 208</m><span class="why">1 ÷ 0.0100 = 100.</span>
+  <m>[\t{A}] = 4.81 × 10^{−3}</m> M<br>
+  20% of 0.0100 M is 0.0020 M: <m>\frac{1}{[\t{A}]} = 500</m>
+  <m>t = \frac{500 − 100}{0.54} = 741</m> s
+  <div class="ans">4.8 × 10⁻³ M; about 740 s</div></div></div>
+ <div class="ex"><h4><span>Example 6</span><b>NH₃</b> breaks down on hot tungsten, zero order, <m>k = 1.5 × 10^{−6}</m> M/s (made-up), start 3.0 × 10⁻³ M. [A] after 1000 s? When is it gone? <em class="on">surface</em></h4><div class="sol"><b>Solution</b>
+  <m>[\t{A}] = 3.0 × 10^{−3} − 1.5 × 10^{−6} × 1000</m><span class="why">A straight line.</span>
+  <m>[\t{A}] = 1.5 × 10^{−3}</m> M<br>
+  <m>t = \frac{3.0 × 10^{−3}}{1.5 × 10^{−6}} = 2000</m> s<span class="why">Set [A] = 0.</span>
+  <div class="ans">1.5 × 10⁻³ M; gone at 2000 s</div></div></div>
+</section>
+
+<!-- 14 -->
+<section class="pg" data-ep="2" data-t="02 Practice and mistakes">
+ <div class="prob"><div class="goalmini">You can use the integrated laws.</div><h4>Problem set 2</h4>
+  <div class="parts">
+   <div class="part">(1) First order, <m>k = 0.10</m> s⁻¹. Fraction left after 20 s? <button class="reveal" data-a="#e^{−2.0} = 0.135#.">Answer</button></div>
+   <div class="part">(2) Second order, <m>k = 0.50</m> M⁻¹s⁻¹, <m>[\t{A}]_0 = 0.20</m> M. [A] after 10 s? <button class="reveal" data-a="#\frac{1}{[\t{A}]} = 5.0 + 0.50 × 10 = 10#, so 0.10 M.">Answer</button></div>
+   <div class="part">(3) Zero order, <m>k = 0.020</m> M/s, <m>[\t{A}]_0 = 0.50</m> M. [A] after 15 s? <button class="reveal" data-a="#0.50 − 0.020 × 15 = 0.20# M.">Answer</button></div>
+   <div class="part">(4) 1/[A] against t is a straight line with slope 0.35. Order and <m>k</m>? <button class="reveal" data-a="Second order, #k = 0.35# M⁻¹s⁻¹.">Answer</button></div>
+   <div class="part">(5) First order, <m>k = 0.030</m> min⁻¹. Time to fall to 10%? <button class="reveal" data-a="#t = \frac{ln 10}{0.030} = 77# min.">Answer</button></div>
+  </div></div>
+ <div class="cm"><span class="nar">Jun's lab book</span>
+  <div class="say j" data-mood="proud"><div>“40% gone in 10 min, so 80% gone in 20 min.”</div></div>
+  <div class="say d" data-mood="point"><div>First order removes 40% of <b>what is left</b>. After 20 min: <m>0.60 × 0.60 = 0.36</m> left.</div></div>
+  <div class="say j" data-mood="think"><div>So 64% gone, not 80%.</div></div></div>
+ <div class="warn"><h4>Common mistake</h4>
+  <p class="no">Adding the same percent each time (a straight line).</p>
+  <p class="yes">First order: multiply by the same factor each time. Only zero order is a straight line in [A].</p></div>
+ <div class="further"><div class="tag">Think further</div><p class="chemu6p"><m>e^{−kt}</m> is never zero. Does a first-order reaction never finish?</p>
+  <div class="part"><button class="reveal" data-a="The formula describes huge crowds. Real molecules are countable: 0.10 mol is about #6.0 × 10^{22}#, and after roughly 76 halvings fewer than one is expected. So it does finish.">Show idea</button></div></div>
+</section>
+
+<!-- 15 -->
+<section class="pg" data-ep="3" data-t="03 The afternoon coffee">
+ <div class="strip"><div class="n">03</div><div><small>Episode 3 <span class="stars" data-ep="3"></span></small><h1>Half-life</h1></div></div>
+ <div class="goal"><b>Learning<br>goal</b><div>Find and use half-lives, and see how they reveal the order.</div></div>
+ <div class="cm"><span class="nar">A rainy Vancouver evening, 9 pm</span>
+  <svg class="fig" viewBox="0 0 360 150" id="chemu6_coffee"></svg>
+  <div class="say j" data-mood="sad"><div>I had a coffee at 4 pm and I am still wide awake.</div></div>
+  <div class="say d" data-mood="happy"><div>Your liver clears caffeine roughly by first order. Half of it takes about <b>5 hours</b>. People differ a lot, from under 2 to over 9 hours.</div></div></div>
+ <div class="think"><div class="tag">Think first</div>
+  <svg class="fig" viewBox="0 0 360 100" id="chemu6_think3"></svg>
+  <div class="q"><b>1</b><div>Your cup had 100 mg (made-up amount). How much is left at 9 pm, and at 2 am? <button class="reveal" data-a="50 mg at 9 pm, 25 mg at 2 am (using a 5 h half-life).">Answer</button></div></div></div>
+</section>
+
+<!-- 16 -->
+<section class="pg" data-ep="3" data-t="03 Three kinds of half-life">
+ <div class="board"><h4>Definition: half-life</h4>
+  <p>The <b>half-life</b> <m>t_{1/2}</m> is the time for a concentration to fall to <b>half</b> of its value at the start of that time.</p></div>
+ <h2 class="sec">Why: put [A] = [A]₀/2 into each law</h2>
+ <div class="proof"><h4>Three short derivations</h4><ol>
+  <li><b>Order 0:</b> <m>\frac{[\t{A}]_0}{2} = [\t{A}]_0 − k t</m> gives <m>t_{1/2} = \frac{[\t{A}]_0}{2k}</m>.</li>
+  <li><b>Order 1:</b> <m>ln \frac{1}{2} = −k t</m> gives <m>t_{1/2} = \frac{ln 2}{k} = \frac{0.693}{k}</m>.</li>
+  <li><b>Order 2:</b> <m>\frac{2}{[\t{A}]_0} = \frac{1}{[\t{A}]_0} + k t</m> gives <m>t_{1/2} = \frac{1}{k [\t{A}]_0}</m>.</li></ol><div class="qed">∎</div></div>
+ <svg class="fig" viewBox="0 0 360 230" id="chemu6_half"></svg>
+ <div class="cap">All start at 1.00 M with a first half-life of 10 s. Watch the <b>second</b> half-life.</div>
+ <table class="tbl"><tr><th>order</th><th>each new half-life is…</th></tr>
+  <tr><td>0</td><td>half as long</td></tr><tr><td>1</td><td>the same length</td></tr><tr><td>2</td><td>twice as long</td></tr></table>
+ <div class="see"><b>See</b><div class="chemu6p">First order, after <m>n</m> half-lives the fraction left is <m>(\frac{1}{2})^n</m>: ½, ¼, ⅛, …</div></div>
+</section>
+
+<!-- 17 -->
+<section class="pg" data-ep="3" data-t="03 Worked examples">
+ <div class="ex"><h4><span>Example 7</span>Caffeine, <m>t_{1/2} = 5.0</m> h, 100 mg at 4 pm. How much at 11 pm? When is it down to 10 mg?</h4><div class="sol"><b>Solution</b>
+  <m>k = \frac{0.693}{5.0} = 0.1386</m> h⁻¹<span class="why">From the half-life.</span>
+  <m>m = 100 e^{−0.1386 × 7} = 38</m> mg<span class="why">11 pm is 7 h later. Amounts follow the same law as concentration.</span>
+  <m>t = \frac{ln 10}{0.1386} = 16.6</m> h<span class="why">100 down to 10 is a factor of 10.</span>
+  <div class="ans">38 mg at 11 pm; 10 mg at about 8:40 am next day</div></div></div>
+ <div class="ex"><h4><span>Example 8</span>A drug is at 12 mg/L at 1 h and 3.0 mg/L at 7 h (first order, made-up). Half-life and starting level?</h4><div class="sol"><b>Solution</b>
+  12 → 6 → 3 is two half-lives in 6 h<span class="why">A factor of 4.</span>
+  <m>t_{1/2} = 3.0</m> h, <m>k = \frac{0.693}{3.0} = 0.231</m> h⁻¹
+  <m>c_0 = 12 e^{0.231 × 1} = 15.1</m> mg/L<span class="why">Go back 1 h.</span>
+  <div class="ans">3.0 h; about 15 mg/L at time 0</div></div></div>
+ <div class="ex"><h4><span>Example 9</span>Second order, <m>[\t{A}]_0 = 0.40</m> M, <m>k = 0.25</m> M⁻¹s⁻¹. First three half-lives? <em class="tr">stretch</em></h4><div class="sol"><b>Solution</b>
+  <m>t_1 = \frac{1}{0.25 × 0.40} = 10</m> s
+  <m>t_2 = \frac{1}{0.25 × 0.20} = 20</m> s<span class="why">The new start is 0.20 M.</span>
+  <m>t_3 = \frac{1}{0.25 × 0.10} = 40</m> s
+  <svg class="fig" viewBox="0 0 360 90" id="chemu6_ex9"></svg>
+  <div class="ans">10 s, 20 s, 40 s</div></div></div>
+</section>
+
+<!-- 18 -->
+<section class="pg" data-ep="3" data-t="03 Practice and mistakes">
+ <div class="prob"><div class="goalmini">You can use half-lives.</div><h4>Problem set 3</h4>
+  <div class="parts">
+   <div class="part">(1) First order, <m>k = 0.0231</m> min⁻¹. Half-life? <button class="reveal" data-a="#\frac{0.693}{0.0231} = 30.0# min.">Answer</button></div>
+   <div class="part">(2) First order. Fraction left after 5 half-lives? <button class="reveal" data-a="#(\frac{1}{2})^5 = \frac{1}{32}#, about 3%.">Answer</button></div>
+   <div class="part">(3) Successive half-lives are 8 s, 16 s, 32 s. Order? <button class="reveal" data-a="Second: each one is twice as long.">Answer</button></div>
+   <div class="part">(4) Zero order, <m>[\t{A}]_0 = 0.80</m> M, <m>k = 0.020</m> M/s. First half-life? <button class="reveal" data-a="#\frac{0.80}{2 × 0.020} = 20# s.">Answer</button></div>
+   <div class="part">(5) A drug with <m>t_{1/2} = 2.0</m> h (made-up), 400 mg taken. Left after 8.0 h? <button class="reveal" data-a="4 half-lives: #400 ÷ 16 = 25# mg.">Answer</button></div>
+  </div></div>
+ <div class="cm"><span class="nar">Jun's quiz</span>
+  <div class="say j" data-mood="proud"><div>“Two half-lives is a whole life, so it is all gone.”</div></div>
+  <div class="say d" data-mood="point"><div>Half of a half is a quarter. 25% is still there.</div></div></div>
+ <div class="warn"><h4>Common mistake</h4>
+  <p class="no">After 2 half-lives, nothing is left.</p>
+  <p class="yes">100% → 50% → 25% → 12.5% (first order).</p></div>
+ <div class="further"><div class="tag">Think further</div><p class="chemu6p">A new dose every half-life: does the body fill up for ever?</p>
+  <div class="part"><button class="reveal" data-a="No. The more there is, the more is removed each time, until removal matches the dose. The Explore page does the numbers.">Show idea</button></div></div>
+</section>
+
+<!-- 19 -->
+<section class="pg" data-t="Together">
+ <div class="together"><div class="tag">Together</div>
+  <p class="chemu6p">A 0.80 M <b>H₂O₂</b> solution breaks down with a catalyst: first order, half-life 20 min (made-up). Tap a tile, then its box.</p>
+  <svg class="fig" viewBox="0 0 360 170" id="chemu6_tog"></svg>
+  <p class="chemu6p">Step 1. <m>k = ln 2 ÷ 20 =</m> <span class="blank" data-k="0.035 min⁻¹"></span></p>
+  <p class="chemu6p">Step 2. Half-lives in 60 min: <span class="blank" data-k="3"></span></p>
+  <p class="chemu6p">Step 3. [A] after 60 min: <span class="blank" data-k="0.10 M"></span></p>
+  <p class="chemu6p">Step 4. Time to reach 0.050 M: <span class="blank" data-k="80 min"></span></p>
+  <p class="chemu6p">Step 5. Start rate <m>k[\t{A}]_0 =</m> <span class="blank" data-k="0.028 M/min"></span></p>
+  <div class="picks"><button>80 min</button><button>0.10 M</button><button>0.028 M/min</button><button>3</button><button>0.035 min⁻¹</button></div>
+  <p class="done">Done! Halve, halve, halve: 0.80 → 0.40 → 0.20 → 0.10. One more halving gives 0.050 M.</p></div>
+ <div class="cm"><div class="say j" data-mood="happy"><div>Half-lives are like a shortcut. No calculator needed.</div></div>
+  <div class="say d" data-mood="happy"><div>A shortcut for whole numbers of half-lives. For anything in between, use <m>e^{−kt}</m>.</div></div></div>
+</section>
+
+<!-- 20 -->
+<section class="pg explore" data-t="Explore: repeat doses">
+ <div class="strip"><div class="n">✦</div><div><small>Explore &amp; connect</small><h1>Why doses repeat</h1></div></div>
+ <p class="chemu6p">Take 100 mg every 5 h, with a half-life of 5 h (a made-up medicine). Just before each new dose, half of what was there has gone.</p>
+ <svg class="fig" viewBox="0 0 360 210" id="chemu6_dose"></svg>
+ <table class="tbl"><tr><th>dose number</th><td>1</td><td>2</td><td>3</td><td>4</td></tr>
+  <tr><th>just after (mg)</th><td>100</td><td>150</td><td>175</td><td>187.5</td></tr></table>
+ <p class="chemu6p">The numbers creep to a ceiling <m>S</m>, the <b>steady state</b>. There, half of <m>S</m> leaves and one dose arrives:</p>
+ <div class="board"><h4>Steady state</h4><span class="m eq">S = \frac{S}{2} + 100, \t{ so } S = 200</span>
+  <small><br>In general, <m>S = \frac{D}{1 − e^{−kτ}}</m> for dose <m>D</m> every <m>τ</m> hours.</small></div>
+ <div class="side"><b>Safety</b><span>This is only a model. Real doses come from a doctor or pharmacist and the label.</span></div>
+ <div class="further"><div class="tag">Try it</div><p class="chemu6p">Same medicine, a dose every 10 h instead. Ceiling just after a dose?</p>
+  <div class="part"><button class="reveal" data-a="10 h is two half-lives, so a quarter remains: #S = \frac{S}{4} + 100#, giving #S = 133# mg.">Show answer</button></div></div>
+</section>
+
+<!-- 21 -->
+<section class="pg explore" data-t="Explore: chlorine in pipes">
+ <div class="strip"><div class="n">✦</div><div><small>Explore &amp; connect</small><h1>Chlorine on the way to your tap</h1></div></div>
+ <p class="chemu6p">Metro Vancouver first treats its drinking water (ozone, UV light and chlorine), then adds chlorine again so a little stays in the water on its way to your tap. While water sits in pipes, that chlorine slowly gets used up. Engineers often model that loss as first order.</p>
+ <svg class="fig" viewBox="0 0 360 210" id="chemu6_pipe"></svg>
+ <div class="cap">Made-up model: start 1.5 mg/L, <m>k = 0.050</m> h⁻¹, and a made-up lowest safe level of 0.20 mg/L.</div>
+ <div class="ex"><h4><span>Try</span>How long may this water stay in the pipes?</h4><div class="sol"><b>Solution</b>
+  <m>0.20 = 1.5 e^{−0.050 t}</m><br>
+  <m>t = \frac{ln 7.5}{0.050} = 40</m> h<span class="why">1.5 ÷ 0.20 = 7.5.</span>
+  <div class="ans">about 40 hours</div></div></div>
+ <div class="side tip"><b>Warmer</b><span>A warmer summer pipe has a bigger <m>k</m>, so chlorine fades sooner. The reason is <a href="chem2.html#p9">activation energy</a>: more molecules can get over the barrier.</span></div>
+ <div class="cm"><div class="say j" data-mood="wow"><div>So one formula handles coffee, medicine and tap water.</div></div>
+  <div class="say d" data-mood="happy"><div>Same maths, different <m>k</m>. Carbon dating uses it too, with a half-life of thousands of years.</div></div></div>
+</section>
+
+<!-- 22 -->
+<section class="pg tool" data-t="Tech tool: rate lab">
+ <div class="strip"><div class="n">⚙</div><div><small>Tech tool</small><h1>The rate lab</h1></div></div>
+ <div class="cm"><svg class="fig" viewBox="0 0 360 220" id="chemu6_sim"></svg>
+  <label>Order: <span id="chemu6_on"></span><input type="range" id="chemu6_n" min="0" max="2" step="1" value="1"></label>
+  <label>Start [A]₀: <span id="chemu6_oa"></span><input type="range" id="chemu6_a" min="0.2" max="1" step="0.1" value="0.8"></label>
+  <label>Rate constant k: <span id="chemu6_ok"></span><input type="range" id="chemu6_k" min="1" max="20" step="1" value="7"></label>
+  <label>Time: <span id="chemu6_ot"></span><input type="range" id="chemu6_t" min="0" max="60" step="1" value="10"></label>
+  <label>Plot on the lower graph: <span id="chemu6_ov"></span><input type="range" id="chemu6_v" min="0" max="2" step="1" value="1"></label>
+  <svg class="fig" viewBox="0 0 360 190" id="chemu6_sim2"></svg>
+  <div class="read"><div>[A] now<b id="chemu6_rA"></b></div><div>speed −d[A]/dt<b id="chemu6_rr"></b></div><div>first half-life<b id="chemu6_rh"></b></div><div>second half-life<b id="chemu6_r2"></b></div></div></div>
+ <div class="think"><div class="tag">Try these</div>
+  <div class="q"><b>1</b><div>Order 1. Double [A]₀. What happens to the half-life? <button class="reveal" data-a="Nothing. #t_{1/2} = \frac{0.693}{k}# has no [A]₀ in it.">Answer</button></div></div>
+  <div class="q"><b>2</b><div>Order 2. Double [A]₀ from 0.4 to 0.8. Half-life? <button class="reveal" data-a="It is cut in half.">Answer</button></div></div>
+  <div class="q"><b>3</b><div>For each order, find the lower plot that is straight. <button class="reveal" data-a="Order 0: [A]. Order 1: ln [A]. Order 2: 1/[A].">Answer</button></div></div></div>
+</section>
+
+<!-- 23 -->
+<section class="pg review" data-t="Review: summary">
+ <div class="strip"><div class="n">✔</div><div><small>Chapter review</small><h1>The whole chapter</h1></div></div>
+ <div class="board"><h4>Delta’s summary</h4>
+  <p>❶ <m>rate = −\frac{1}{a} \frac{d[\t{A}]}{dt}</m></p>
+  <p style="margin-top:6px">❷ <m>rate = k [\t{A}]^m [\t{B}]^n</m>, orders from experiment</p>
+  <p style="margin-top:6px">❸ Units of <m>k</m>: <m>\t{M}^{1−p} \t{s}^{−1}</m></p>
+  <p style="margin-top:6px">❹ <m>[\t{A}] = [\t{A}]_0 e^{−kt}</m> (first order)</p>
+  <p style="margin-top:6px">❺ <m>t_{1/2} = \frac{ln 2}{k}</m> (first order only)</p></div>
+ <table class="tbl"><tr><th>order</th><th>integrated law</th><th>half-life</th></tr>
+  <tr><td>0</td><td><m>[\t{A}]_0 − k t</m></td><td><m>\frac{[\t{A}]_0}{2k}</m></td></tr>
+  <tr><td>1</td><td><m>ln [\t{A}]_0 − k t</m> <br>(this is ln [A])</td><td><m>\frac{ln 2}{k}</m></td></tr>
+  <tr><td>2</td><td><m>\frac{1}{[\t{A}]_0} + k t</m> <br>(this is 1/[A])</td><td><m>\frac{1}{k [\t{A}]_0}</m></td></tr></table>
+ <svg class="fig" viewBox="0 0 360 190" id="chemu6_flow"></svg>
+ <div class="cap">Finding the order.</div>
+</section>
+
+<!-- 24 -->
+<section class="pg review" data-t="Review: 1–7">
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>1 &nbsp;For <b>2A → B</b>, B appears at 0.030 M/s. A disappears at…</h4>
+  <div class="mc">
+   <button data-w="You halved: #0.030 ÷ 2 = 0.015#. Two A are used for one B, so A goes faster. Check: 2 mol A make 1 mol B. Rule: divide each change by its coefficient.">0.015 M/s</button>
+   <button data-w="You ignored the 2: #0.030 × 1#. Making 0.030 mol of B uses 0.060 mol of A. Rule: divide each change by its coefficient.">0.030 M/s</button>
+   <button data-r="#\frac{1}{2} × 0.060 = 0.030#, the rate of B.">0.060 M/s</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>2 &nbsp;rate = <i>k</i> [<b>A</b>][<b>B</b>]². Overall order and units of <i>k</i>?</h4>
+  <div class="part"><button class="reveal" data-a="Order 3. Units M⁻²s⁻¹, because (M⁻²s⁻¹) × M³ = M/s.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>3 &nbsp;Tripling [A] makes the rate 9 times bigger. Order in A?</h4>
+  <div class="mc">
+   <button data-w="You assumed the rate grows like [A] itself: order 1 gives only #3^1 = 3# times, not 9. Rule: rate factor = concentration factor to the power of the order.">1</button>
+   <button data-r="#3^2 = 9#.">2</button>
+   <button data-w="You read the 3 from “tripling”: order 3 gives #3^3 = 27# times. Rule: rate factor = concentration factor to the power of the order.">3</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>4 &nbsp;First order, <m>k = 0.046</m> s⁻¹. Half-life?</h4>
+  <div class="part"><button class="reveal" data-a="#\frac{0.693}{0.046} = 15# s.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>5 &nbsp;Which plot is a straight line for a first-order reaction?</h4>
+  <div class="mc">
+   <button data-w="That is zero order. For first order, [A] halves again and again: 8, 4, 2 is not a line. Rule: first order, plot ln [A].">[A] against t</button>
+   <button data-r="#ln [\t{A}] = ln [\t{A}]_0 − k t#, slope −k.">ln [A] against t</button>
+   <button data-w="That is second order. For 8, 4, 2 the values 1/8, 1/4, 1/2 are not evenly spaced. Rule: first order, plot ln [A].">1/[A] against t</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>6 &nbsp;A → P. At [A] = 0.20 M the rate is 3.0 × 10⁻³ M/s; at 0.40 M it is 1.2 × 10⁻² M/s. Order and <m>k</m>?</h4>
+  <div class="part"><button class="reveal" data-a="Doubling gives × 4, so order 2. #k = \frac{3.0 × 10^{−3}}{0.20^2} = 0.075# M⁻¹s⁻¹.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>7 &nbsp;First order: 75% has reacted after 40 min. Half-life?</h4>
+  <div class="mc">
+   <button data-r="25% left is two halvings: #40 ÷ 2 = 20# min.">20 min</button>
+   <button data-w="You used a straight line: #40 × 50 ÷ 75 = 27# min. First order halves in equal times: 100, 50, 25. Rule: count halvings.">27 min</button>
+   <button data-w="You took 40 min as one half-life. Then 50% would be left at 40 min, but only 25% is left. Check: 100 → 50 → 25 is two steps. Rule: 25% left = 2 half-lives.">40 min</button>
+  </div></div>
+</section>
+
+<!-- 25 -->
+<section class="pg review boss" data-t="Review: 8–14 boss battle">
+ <div class="strip"><div class="n">☠</div><div><small>Problems 8–14</small><h1>Boss battle!</h1></div></div>
+ <div class="hp">BOSS HP <i></i></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>8 &nbsp;Zero order. You double [A]₀. The half-life…</h4>
+  <div class="mc">
+   <button data-w="That is second order. Zero order has #t_{1/2} = \frac{[\t{A}]_0}{2k}#: with k = 1, start 2 gives 1, start 4 gives 2. Rule: more to remove at a fixed speed takes longer.">halves</button>
+   <button data-w="That is first order. Zero order removes a fixed amount per second: half of 4 takes twice as long as half of 2. Rule: t½ = [A]₀/(2k).">stays the same</button>
+   <button data-r="#t_{1/2} = \frac{[\t{A}]_0}{2k}#, proportional to [A]₀.">doubles</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>9 &nbsp;First order, <m>k = 0.0120</m> s⁻¹, <m>[\t{A}]_0 = 0.500</m> M. [A] after 100 s?</h4>
+  <div class="part"><button class="reveal" data-a="#0.500 × e^{−1.20} = 0.500 × 0.301 = 0.151# M.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>10 &nbsp;Second order. 0.50 M falls to 0.25 M in 40 s. Time from the start to 0.125 M?</h4>
+  <div class="mc">
+   <button data-w="You used equal half-lives: #40 + 40 = 80#. In second order the next half-life is twice as long (80 s). Rule: second order half-lives double.">80 s</button>
+   <button data-r="#40 + 80 = 120# s.">120 s</button>
+   <button data-w="You counted only the next half-life twice: #2 × 80 = 160#. The two are 40 s and then 80 s. Rule: add each half-life in turn.">160 s</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>11 &nbsp;Show that a second-order half-life is <m>\frac{1}{k [\t{A}]_0}</m>.</h4>
+  <div class="part"><button class="reveal" data-a="Put #[\t{A}] = \frac{[\t{A}]_0}{2}# into #\frac{1}{[\t{A}]} = \frac{1}{[\t{A}]_0} + k t#: #\frac{2}{[\t{A}]_0} − \frac{1}{[\t{A}]_0} = k t#, so #t = \frac{1}{k [\t{A}]_0}#.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>12 &nbsp;<b>2NO₂ + F₂ → 2NO₂F</b>. Step 1 (slow): <b>NO₂ + F₂ → NO₂F + F</b>. Step 2 (fast): <b>F + NO₂ → NO₂F</b>. Rate law?</h4>
+  <div class="mc">
+   <button data-w="You read the overall equation: doubling [NO₂] would give × 4, but the slow step has one NO₂, so × 2. Rule: the slow first step sets the rate law.">k [NO₂]² [F₂]</button>
+   <button data-r="The slow step uses one NO₂ and one F₂.">k [NO₂][F₂]</button>
+   <button data-w="That is step 2. It waits for F made by step 1, so doubling its speed changes nothing. Rule: the slow step sets the rate law.">k [F][NO₂]</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>13 &nbsp;[A] is 1.00 M at 0 s, 0.50 M at 10 s, 0.333 M at 20 s. Order, <m>k</m>, and [A] at 40 s?</h4>
+  <div class="part"><button class="reveal" data-a="1/[A] = 1, 2, 3: straight, so second order, #k = 0.10# M⁻¹s⁻¹. At 40 s: #\frac{1}{[\t{A}]} = 1 + 0.10 × 40 = 5#, so 0.20 M.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Boss</span>14 &nbsp;Caffeine half-life 5.0 h. Jun has 80 mg at 8 am and 80 mg at 1 pm. How much is left at 11 pm?</h4>
+  <div class="part"><button class="reveal" data-a="At 1 pm the first cup has halved to 40 mg; plus 80 gives 120 mg. 11 pm is 10 h later, 2 half-lives: #120 ÷ 4 = 30# mg.">Show solution</button></div></div>
+ <div class="cm clear"><span class="sfx">Chapter clear!</span>
+  <div class="say j" data-mood="cheer"><div>No more 4 pm coffee for me!</div></div></div>
+</section>
+
+<!-- 26 -->
+<section class="pg" data-t="Milestone check">
+ <h2 class="sec">Milestone check</h2>
+ <div class="cm"><svg class="fig" viewBox="0 0 360 130" id="chemu6_mile"></svg>
+  <div class="say d" data-mood="point"><div>Milestone 4 is general chemistry 2. One goal is to use rate laws and half-lives. Try these without looking back.</div></div></div>
+ <div class="prob"><h4>I can find a rate law.</h4>
+  <div class="part">[A] doubles and the rate doubles; [B] doubles and nothing changes. Rate law? <button class="reveal" data-a="rate = k [A] (order 1 in A, 0 in B).">Check</button></div>
+  <a class="chemu6go" href="#p6">Not yet? Page 6 ›</a></div>
+ <div class="prob"><h4>I can use an integrated law.</h4>
+  <div class="part">First order, <m>k = 0.20</m> min⁻¹, start 8.0 M. Level after 5.0 min? <button class="reveal" data-a="#8.0 e^{−1.0} = 2.9# M.">Check</button></div>
+  <a class="chemu6go" href="#p10">Not yet? Page 10 ›</a></div>
+ <div class="prob"><h4>I can use a half-life.</h4>
+  <div class="part">First order, <m>t_{1/2} = 12</m> s. Time until one eighth is left? <button class="reveal" data-a="3 half-lives: 36 s.">Check</button></div>
+  <a class="chemu6go" href="#p16">Not yet? Page 16 ›</a></div>
+ <div class="side tip"><b>Look back</b><span>Year 1 chemistry: <a href="chemu1.html">atoms</a>, <a href="chemu2.html">shapes</a>, <a href="chemu3.html">forces</a>, <a href="chemu4.html#p16">molecular speeds</a> (why heating speeds reactions), <a href="chemu5.html#p5">enthalpy</a>.</span></div>
+ <div class="cm"><div class="say j" data-mood="wow"><div>Rate laws say how fast. But will a reaction go at all?</div></div>
+  <div class="say d" data-mood="happy"><div>That is <a href="chemu7.html">thermodynamics</a>: entropy and Gibbs free energy, coming up next.</div></div></div>
+</section>
+</div>
+
+<nav id="bar"><button id="prev">‹</button><button id="cbtn">Contents</button><span id="pno"></span><button class="nx" id="next">Next ›</button></nav>
+<div id="toc"><div><h3>Contents</h3><div id="tocl"></div></div></div>
+<script src="book.js"></script>
+<script src="toon.js"></script>
+<script>
+toonFeedback.right=['j','happy'];
+const chemu6_K='#1d2433',chemu6_B='#2f7de1',chemu6_R='#d23c4a',chemu6_G='#0e7c75',chemu6_D='#5b6576';
+const chemu6_t=(x,y,t,c=chemu6_K,s=12,a='middle')=>label(x,y,t,{c,s,a});
+const chemu6_r=(x,y,w,h,f,o='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}" ${o}/>`;
+const chemu6_c=(x,y,r,f,o='')=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" stroke="${chemu6_K}" stroke-width="1.2" ${o}/>`;
+const chemu6_bx=`stroke="${chemu6_K}" stroke-width="2"`;
+/* graph frame: left margin 42, so y labels fit. Returns X, Y and the axes with ticks */
+function chemu6_g(x0,x1,y0,y1,top,bot,xs,ys,xn='',yn=''){
+ const X=x=>42+(x-x0)/(x1-x0)*300,Y=y=>bot-(y-y0)/(y1-y0)*(bot-top);
+ let s=stroke(`M42 ${bot}H346M42 ${top-8}V${bot}`,'#9aa3b2',1.2)
+  +xs.map(([v,l])=>stroke(`M${X(v)} ${bot-4}v8`,chemu6_D,1.5)+chemu6_t(X(v),bot+15,l,chemu6_D,11)).join('')
+  +ys.map(([v,l])=>stroke(`M38 ${Y(v)}h8`,chemu6_D,1.5)+chemu6_t(35,Y(v)+4,l,chemu6_D,11,'end')).join('')
+  +(xn?chemu6_t(346,bot+28,xn,chemu6_D,11,'end'):'')+(yn?chemu6_t(46,top-10,yn,chemu6_D,11,'start'):'');
+ return {X,Y,s}}
+const chemu6_path=(p,f,a,b,c,w=3,d='')=>{const pts=[];for(let i=0;i<=120;i++){const x=a+(b-a)*i/120;pts.push(p.X(x).toFixed(1)+' '+p.Y(f(x)).toFixed(1))}return stroke('M'+pts.join('L'),c,w,d?`stroke-dasharray="${d}"`:'')};
+const chemu6_n=a=>a.map(v=>[v,v]);
+/* beaker with blue liquid of given opacity; dots = dye molecules */
+function chemu6_beaker(x,y,op,dots=0){let s=chemu6_r(x,y+14,56,58,'#2f7de1',`opacity="${op}"`)+stroke(`M${x-4} ${y}l4 4v68h56V${y+4}l4 -4`,chemu6_K,2.2);
+ for(let k=0;k<dots;k++)s+=chemu6_c((x+7+42*((k*.7548777+.13)%1)).toFixed(1),(y+21+44*((k*.5698403+.37)%1)).toFixed(1),3.5,'#1f5fb8');return s}
+const chemu6_cup=(x,y)=>chemu6_r(x,y,34,32,'#fff',`rx="5" ${chemu6_bx}`)+stroke(`M${x+34} ${y+7}q14 0 10 10q-2 8-10 8`,chemu6_K,2.2)+chemu6_r(x+3,y+3,28,8,'#8a5a36')+stroke(`M${x+10} ${y-6}q-6-6 0-12M${x+22} ${y-6}q-6-6 0-12`,'#9aa3b2',2);
+
+S('chemu6_cover',chemu6_r(0,0,360,180,'#eaf6ff','rx="12"')+chemu6_beaker(18,62,.9)+chemu6_beaker(88,62,.45)+chemu6_beaker(158,62,.14)+arrow(76,102,86,102,chemu6_R,2.5)+arrow(146,102,156,102,chemu6_R,2.5)
+ +chemu6_t(116,158,'fading… but how fast?',chemu6_R,13)+chemu6_t(116,32,'TICK  TOCK',chemu6_K,15)+chemu6_cup(248,40)+toonAt('j','wow',226,104,.9)+toonAt('d','point',284,100,.9));
+
+S('chemu6_dye',bg(160,'#fff6d9')+chemu6_beaker(14,46,.9)+chemu6_beaker(82,46,.6)+chemu6_beaker(150,46,.35)+chemu6_beaker(218,46,.2)
+ +['0 min','2 min','4 min','6 min'].map((t,i)=>chemu6_t(42+68*i,138,t)).join('')+chemu6_t(146,24,'blue dye + bleach',chemu6_K,13)+toonAt('j','wow',290,66,.85));
+S('chemu6_think1',bg(130)+chemu6_beaker(70,20,.35,8)+chemu6_beaker(234,20,.65,16)+chemu6_t(98,112,'A: 8 dye dots')+chemu6_t(262,112,'B: 16 dye dots')+chemu6_t(180,62,'same bleach',chemu6_D,12));
+
+{const f=t=>Math.exp(-.1*t),g=chemu6_g(0,30,0,1.1,30,172,chemu6_n([0,10,20,30]),[[.5,'0.5'],[1,'1.0']],'t (s)','[A] (M)');
+ S('chemu6_tan',bg(210)+g.s+chemu6_path(g,f,0,30,chemu6_B)+plotSeg(g,0,1,20,f(20),chemu6_D,1.8,'5 4')+chemu6_path(g,t=>f(10)*(1-.1*(t-10)),2,18,chemu6_R,2.5)+plotDot(g,10,f(10))
+ +chemu6_t(g.X(10)-8,g.Y(f(10))+22,'tangent',chemu6_R,12,'end')+chemu6_t(g.X(12),g.Y(.66),'average (chord)',chemu6_D,12,'start'))}
+
+S('chemu6_ratio',bg(130,'#eef7f2')+[['N₂O₅ goes',2,'#ffb3a1',70],['NO₂ comes',4,'#ffd36b',180],['O₂ comes',1,'#a9ccf5',290]].map(([n,h,c,x])=>chemu6_r(x-26,94-h*17,52,h*17,c,chemu6_bx)+chemu6_t(x,112,n,chemu6_K,12)+chemu6_t(x,88-h*17,h+' × 0.0001',chemu6_K,12)).join('')+stroke('M30 94H330',chemu6_K,2)+chemu6_t(180,126,'M/s: divide by 2, 4, 1 and all give 0.0001',chemu6_D,11));
+
+{const g=chemu6_g(0,2,0,4.4,30,180,[[0,'0'],[1,'1'],[2,'2']],chemu6_n([1,2,3,4]),'[A] (M)','rate (M/s)');
+ S('chemu6_orders',bg(220)+g.s+chemu6_path(g,x=>1,0,2,chemu6_G)+chemu6_path(g,x=>x,0,2,chemu6_B)+chemu6_path(g,x=>x*x,0,2,chemu6_R)+plotDot(g,1,1,'#ffc93c')
+ +chemu6_t(g.X(.22),g.Y(1)-8,'order 0',chemu6_G,13,'start')+chemu6_t(g.X(1.72),g.Y(1.72)+20,'order 1',chemu6_B,13,'start')+chemu6_t(g.X(1.82),g.Y(3.6),'order 2',chemu6_R,13,'end'))}
+
+{const g=chemu6_g(0,4,0,32,28,154,[],[[10,'0.010'],[20,'0.020'],[30,'0.030']],'','start rate (M/s)');
+ S('chemu6_runs',bg(190)+g.s+[[1,7,'#a9ccf5','run 1'],[2,28,'#ffb3a1','run 2: 2× NO'],[3,14,'#ffd36b','run 3: 2× O₂']].map(([i,v,c,n])=>{const x=g.X(i);return chemu6_r(x-26,g.Y(v),52,154-g.Y(v),c,chemu6_bx)+chemu6_t(x,g.Y(v)-6,'× '+(v/7),chemu6_K,13)+chemu6_t(x,171,n,chemu6_K,12)}).join(''))}
+
+S('chemu6_fade',bg(150,'#fff6d9')+chemu6_beaker(30,32,.85)+arrow(94,70,148,70,chemu6_R,3)+chemu6_beaker(156,32,.1)+chemu6_t(58,128,'now')+chemu6_t(184,128,'t = ?')+chemu6_t(121,56,'wait',chemu6_R)+toonAt('j','confused',270,56,1));
+
+{const g=chemu6_g(0,4,0,110,18,122,[0,1,2,3,4].map(v=>[v,v]),[],'equal time steps','');
+ S('chemu6_steps',bg(158)+g.s+[100,67,45,30,20].map((v,i)=>chemu6_r(g.X(i)-14,g.Y(v),28,122-g.Y(v),'#a9ccf5',chemu6_bx)+chemu6_t(g.X(i)+(i?0:11),g.Y(v)-5,v+'%',chemu6_K,12)).join(''))}
+
+{const T=[0,2,4,6,8,10],A=[8,5.36,3.59,2.41,1.62,1.08];
+ let s=bg(370);
+ [['[dye] against t: a curve',A,0,9,[4,8]],['ln [dye] against t: a straight line',A.map(Math.log),0,2.3,[1,2]],['1/[dye] against t: a curve',A.map(a=>1/a),0,1,[.5,1]]].forEach(([n,v,a,b,ys],i)=>{
+  const top=28+i*118,g=chemu6_g(0,10,a,b,top,top+70,chemu6_n(T),chemu6_n(ys));
+  s+=g.s+stroke('M'+T.map((t,k)=>g.X(t)+' '+g.Y(v[k])).join('L'),i===1?chemu6_G:chemu6_B,2.5)+T.map((t,k)=>plotDot(g,t,v[k],i===1?'#8fe0b0':'#ef5f6b')).join('')+chemu6_t(200,top-12,n,chemu6_K,12)});
+ S('chemu6_three',s+chemu6_t(352,362,'t (min)',chemu6_D,11,'end'))}
+
+S('chemu6_coffee',bg(150,'#e8eefb')+Array.from({length:14},(_,k)=>stroke(`M${16+k*24} ${12+(k*37)%30}l-5 14`,'#8fb6e8',2)).join('')+chemu6_cup(50,86)+chemu6_t(70,140,'4 pm')+chemu6_c(160,70,28,'#fff')+stroke('M160 70V48M160 70H145',chemu6_K,3)+chemu6_t(160,120,'9 pm',chemu6_K,13)+arrow(100,100,128,88,chemu6_D,2.5)+toonAt('j','sad',254,56,1.1));
+S('chemu6_think3',bg(100,'#eef7f2')+stroke('M40 56H320',chemu6_K,2.5)+[['4 pm','100 mg',40],['9 pm','? mg',180],['2 am','? mg',320]].map(([t,m,x])=>chemu6_c(x,56,8,'#ffc93c')+chemu6_t(x,34,t,chemu6_K,13)+chemu6_t(x,84,m,chemu6_R,13)).join('')+chemu6_t(110,50,'5 h',chemu6_D)+chemu6_t(250,50,'5 h',chemu6_D));
+
+/* three orders, same start 1 M and same first half-life 10 s */
+{const g=chemu6_g(0,40,0,1.05,26,190,chemu6_n([0,10,20,30,40]),[[.25,'0.25'],[.5,'0.5'],[1,'1.0']],'t (s)','[A] (M)');
+ const f0=t=>Math.max(0,1-.05*t),f1=t=>Math.pow(.5,t/10),f2=t=>1/(1+.1*t);
+ S('chemu6_half',bg(230)+g.s+plotSeg(g,0,.5,40,.5,'#cfd6e2',1.5,'4 4')+plotSeg(g,0,.25,40,.25,'#cfd6e2',1.5,'4 4')+chemu6_path(g,f0,0,20,chemu6_G)+chemu6_path(g,f1,0,40,chemu6_B)+chemu6_path(g,f2,0,40,chemu6_R)
+ +plotDot(g,10,.5,'#ffc93c')+plotDot(g,15,.25,'#8fe0b0')+plotDot(g,20,.25,'#a9ccf5')+plotDot(g,30,.25,'#ffb3a1')
+ +chemu6_t(g.X(21),g.Y(.06),'order 0',chemu6_G,12,'start')+chemu6_t(g.X(39),g.Y(.11),'order 1',chemu6_B,12,'end')+chemu6_t(g.X(39),g.Y(.29),'order 2',chemu6_R,12,'end')
+ +chemu6_t(g.X(11),g.Y(.56),'10 s',chemu6_K,12,'start')+chemu6_t(346,28,'¼ reached at 15, 20, 30 s',chemu6_D,11,'end'))}
+
+{const X=t=>30+t*4.2;S('chemu6_ex9',bg(90)+stroke(`M${X(0)} 44H${X(70)}`,chemu6_K,2.5)+[[0,'0.40'],[10,'0.20'],[30,'0.10'],[70,'0.05']].map(([t,a])=>chemu6_c(X(t),44,6,'#ffc93c')+chemu6_t(X(t),68,a+(t===70?' M':''),chemu6_K,11)+chemu6_t(X(t),84,t+' s',chemu6_D,11)).join('')+[[5,'10 s'],[20,'20 s'],[50,'40 s']].map(([t,l])=>chemu6_t(X(t),28,l,chemu6_R,12)).join(''))}
+
+{const g=chemu6_g(0,80,0,.9,26,136,chemu6_n([0,20,40,60,80]),[[.4,'0.4'],[.8,'0.8']],'t (min)','[H₂O₂] (M)');
+ S('chemu6_tog',bg(170)+g.s+chemu6_path(g,t=>.8*Math.pow(.5,t/20),0,80,chemu6_B)+[[0,.8],[20,.4],[40,.2]].map(([t,a])=>plotDot(g,t,a)+chemu6_t(g.X(t)+8,g.Y(a)-6,a.toFixed(2),chemu6_K,12,'start')).join('')+[60,80].map(t=>plotDot(g,t,.8*Math.pow(.5,t/20),'#fff')+chemu6_t(g.X(t),g.Y(.8*Math.pow(.5,t/20))-10,'?',chemu6_R,14)).join(''))}
+
+/* repeated doses, half-life 5 h */
+{const g=chemu6_g(0,25,0,220,26,172,chemu6_n([0,5,10,15,20,25]),chemu6_n([50,100,150,200]),'t (h)','in body (mg)');let s=bg(210)+g.s+plotSeg(g,0,200,25,200,chemu6_R,1.8,'5 4'),a=0;
+ for(let i=0;i<5;i++){const before=a;a+=100;s+=plotSeg(g,i*5,before,i*5,a,chemu6_B,2.5)+chemu6_path(g,t=>a*Math.pow(.5,(t-i*5)/5),i*5,i*5+5,chemu6_B)+plotDot(g,i*5,a,'#ffc93c');a/=2}
+ S('chemu6_dose',s+chemu6_t(g.X(24.5),g.Y(200)-6,'ceiling 200 mg',chemu6_R,12,'end'))}
+
+{const f=t=>1.5*Math.exp(-.05*t),g=chemu6_g(0,60,0,1.7,28,172,chemu6_n([0,20,40,60]),[[.5,'0.5'],[1,'1.0'],[1.5,'1.5']],'hours in pipe','chlorine (mg/L)');
+ const t=Math.log(7.5)/.05;
+ S('chemu6_pipe',bg(210)+g.s+plotSeg(g,0,.2,60,.2,chemu6_R,1.8,'5 4')+chemu6_path(g,f,0,60,chemu6_B)+plotSeg(g,t,0,t,.2,chemu6_G,2,'4 3')+plotDot(g,t,.2,'#8fe0b0')+chemu6_t(g.X(t),g.Y(.2)-12,'about 40 h',chemu6_G,12)+chemu6_t(g.X(2),g.Y(.2)-7,'0.20 limit',chemu6_R,12,'start'))}
+
+/* how to find the order */
+{const box=(x,y,w,t,f='#fff')=>chemu6_r(x,y,w,32,f,`rx="9" ${chemu6_bx}`)+chemu6_t(x+w/2,y+21,t,chemu6_K,12);
+ S('chemu6_flow',bg(190,'#eef7f2')+box(90,8,180,'What data do you have?','#fff6d9')+arrow(130,40,92,66,chemu6_R)+arrow(230,40,268,66,chemu6_R)
+ +box(10,68,164,'start rates, many runs')+box(186,68,164,'[A] at many times')+arrow(92,100,92,122,chemu6_R)+arrow(268,100,268,122,chemu6_R)
+ +box(10,124,164,'compare rate factors')+box(186,124,164,'find the straight plot')+chemu6_t(180,178,'then work out k, with units',chemu6_D,12))}
+
+S('chemu6_mile',bg(130,'#eef7f2')+stroke('M30 100C100 100 90 45 180 62S270 35 330 40',chemu6_K,3,'stroke-dasharray="7 6"')
+ +chemu6_c(30,100,9,'#27b3a7')+chemu6_c(180,62,9,'#ffc93c')+chemu6_c(330,40,9,'#fff')+chemu6_t(48,121,'Milestone 3')+chemu6_t(180,90,'U6: rate laws')+chemu6_t(350,68,'Milestone 4',chemu6_K,12,'end')
+ +stroke('M330 40V12',chemu6_K,2)+`<path d="M330 12h22l-6 7 6 7h-22z" fill="${chemu6_R}"/>`+toonAt('j','happy',172,0,.55));
+
+/* rate lab: order n, start a, constant k, time t */
+{const $=i=>document.getElementById('chemu6_'+i),BASE=[.002,.01,.02],UNIT=['M/s','s⁻¹','M⁻¹s⁻¹'],NAME=['[A]','ln [A]','1/[A]'];
+ const fmt3=v=>v===0?'0':v>=100?String(Math.round(v)):v.toPrecision(3);
+ const draw=()=>{const n=+$('n').value,a=+$('a').value,k=+((+$('k').value)*BASE[n]).toFixed(3),t=+$('t').value,v=+$('v').value;
+  const A=x=>n===0?Math.max(0,a-k*x):n===1?a*Math.exp(-k*x):a/(1+a*k*x);
+  const h=n===0?a/(2*k):n===1?Math.LN2/k:1/(k*a),h2=n===0?h/2:n===1?h:2*h,At=A(t),rate=At<=1e-9?0:k*Math.pow(At,n);
+  const g=chemu6_g(0,60,0,1.05,26,184,chemu6_n([0,20,40,60]),[[.5,'0.5'],[1,'1.0']],'t (s)','[A] (M)');
+  S('chemu6_sim',bg(220)+g.s+chemu6_path(g,A,0,60,chemu6_B)+(h<=60?plotSeg(g,h,0,h,a/2,chemu6_G,2,'4 3')+plotSeg(g,0,a/2,h,a/2,chemu6_G,2,'4 3')+chemu6_t(g.X(h)+4,g.Y(0)-6,'t½',chemu6_G,12,'start'):chemu6_t(200,60,'first half-life is after 60 s',chemu6_G,12))+plotDot(g,t,At)
+   +chemu6_t(346,20,`order ${n}, k = ${k} ${UNIT[n]}`,chemu6_K,12,'end'));
+  const F=x=>v===0?A(x):v===1?Math.log(A(x)):1/A(x);
+  /* lower graph: show points only while enough A is left to take ln or 1/[A] */
+  const pts=[];for(let x=0;x<=60;x+=1){if(A(x)>=.05*a)pts.push([x,F(x)])}
+  const ys=pts.map(q=>q[1]);let lo=Math.min(...ys),hi=Math.max(...ys);if(v===0){lo=0;hi=1}if(hi-lo<.5){hi=lo+.5}
+  const g2=chemu6_g(0,60,lo,hi,28,154,chemu6_n([0,20,40,60]),[[lo,lo.toFixed(1)],[(lo+hi)/2,((lo+hi)/2).toFixed(1)],[hi,hi.toFixed(1)]],'t (s)',NAME[v]+' against t');
+  S('chemu6_sim2',bg(190)+g2.s+stroke('M'+pts.map(([x,y])=>g2.X(x).toFixed(1)+' '+g2.Y(y).toFixed(1)).join('L'),v===n?chemu6_G:chemu6_R,3)
+   +chemu6_t(346,18,v===n?'straight line!':'curved',v===n?chemu6_G:chemu6_R,13,'end'));
+  $('on').textContent=n;$('oa').textContent=a.toFixed(1)+' M';$('ok').textContent=k+' '+UNIT[n];$('ot').textContent=t+' s';$('ov').textContent=NAME[v];
+  $('rA').textContent=(At>0&&At<.01?At.toPrecision(2):At.toFixed(3))+' M';$('rr').textContent=fmt3(+rate.toPrecision(3))+' M/s';$('rh').textContent=fmt3(h)+' s';$('r2').textContent=fmt3(h2)+' s'};
+ ['n','a','k','t','v'].forEach(i=>$(i).oninput=draw);draw()}
+</script>
+</body>
+</html>
