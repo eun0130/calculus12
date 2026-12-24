@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Chemistry U12: Functional group reactions</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=STIX+Two+Text:ital,wght@0,500;1,500&family=Bangers&display=swap">
+<link rel="stylesheet" href="book.css">
+<style>
+/* this chapter only (shared look: book.css) */
+.parts .part>span{flex:1 1 100%}
+.chemu12go{display:block;margin-top:6px;font-size:13px;font-weight:700;color:var(--teal2)}
+.chemu12p{font-size:15px}
+.cover .ep{font-size:13px}
+.cover h1{font-size:34px;margin-top:6px}
+.cover .six{font-size:56px;top:34px}
+.mapc em{margin-left:auto;color:var(--dim);font-style:normal;white-space:nowrap}
+.board p{margin-top:6px}
+.tbl td,.tbl th{font-size:13px}
+</style>
+</head>
+<body>
+<div id="book">
+
+<!-- 1 -->
+<section class="pg" data-t="Cover">
+ <div class="cm cover">
+  <span class="six">U12</span>
+  <span class="ep">CHEMISTRY · UNIVERSITY YEAR 2</span>
+  <h1>Functional group<br>reactions</h1>
+  <p style="color:#1d2433;font-weight:700">Making medicines step by step</p>
+  <svg class="fig" viewBox="0 0 360 180" id="chemu12_cover"></svg>
+ </div>
+ <div class="quote">Willow bark was chewed for pain long ago. The tablet in your cupboard, <b>aspirin</b>, is that idea improved by <b>one well-chosen reaction</b>.<small>You will run it on page 16.</small></div>
+ <div class="cast">
+  <div><svg viewBox="0 0 80 80" data-who="j" data-mood="happy"></svg><span><b>Jun</b><br>Second year. Adds reagents first, reads labels later.</span></div>
+  <div><svg viewBox="0 0 80 80" data-who="d" data-mood="point"></svg><span><b>Professor Delta</b><br>A cat shaped like Δ, the sign for “change”.</span></div>
+ </div>
+ <div class="mapc">
+  <div><b>?</b>Get ready<em>p. 2</em></div>
+  <div><b>01</b>Alkenes<em>p. 3</em></div>
+  <div><b>02</b>Alcohols<em>p. 8</em></div>
+  <div><b>03</b>Carbonyls<em>p. 13</em></div>
+  <div><b style="color:var(--teal)">✎</b>Together<em>p. 18</em></div>
+  <div><b style="color:var(--coral)">✦</b>Explore: from willow to tablet<em>p. 20</em></div>
+  <div><b style="color:var(--blue)">⚙</b>Tech tool: the reaction bench<em>p. 21</em></div>
+  <div><b style="color:var(--violet)">✔</b>Review and boss battle<em>p. 22</em></div>
+  <div><b style="color:var(--violet)">⚑</b>Milestone check<em>p. 25</em></div>
+ </div>
+ <div class="hint">Swipe left or tap Next to turn the page →</div>
+</section>
+
+<!-- 2 -->
+<section class="pg" data-t="Get ready">
+ <div class="cm"><span class="nar">Warm-up</span>
+  <div class="say j" data-mood="proud"><div>Reactions are just swapping letters around, right?</div></div>
+  <div class="say d" data-mood="think"><div>Electrons move; the letters follow. Six checks first.</div></div></div>
+ <div class="ready"><div class="from">Chemistry U10 · Line structures</div>
+  <h4>1 &nbsp;In a line drawing, how many H sit on an end carbon?</h4>
+  <div class="part"><button class="reveal" data-a="3, because carbon makes 4 bonds.">Show answer</button></div>
+  <a class="chemu12go" href="chemu10.html#p3">Rusty? Chemistry U10 ›</a></div>
+ <div class="ready"><div class="from">Chemistry U10 · Curved arrows</div>
+  <h4>2 &nbsp;What does a curved arrow move, and where does it start?</h4>
+  <div class="part"><button class="reveal" data-a="A pair of electrons. It starts at a lone pair or a bond.">Show answer</button></div>
+  <a class="chemu12go" href="chemu10.html#p5">Rusty? Chemistry U10 ›</a></div>
+ <div class="ready"><div class="from">Chemistry U11 · Two players</div>
+  <h4>3 &nbsp;Which gives an electron pair: the nucleophile or the electrophile?</h4>
+  <div class="part"><button class="reveal" data-a="The <b>nucleophile</b> gives the pair. The <b>electrophile</b> accepts it.">Show answer</button></div>
+  <a class="chemu12go" href="chemu11.html#p4">Rusty? Chemistry U11 ›</a></div>
+ <div class="ready"><div class="from">Chemistry U11 · SN1 and SN2</div>
+  <h4>4 &nbsp;Which one flips the shape at carbon in a single step?</h4>
+  <div class="part"><button class="reveal" data-a="<b>SN2</b>: the nucleophile arrives from the side opposite the leaving group (inversion). SN1 goes through a flat carbocation.">Show answer</button></div>
+  <a class="chemu12go" href="chemu11.html#p9">Rusty? Chemistry U11 ›</a></div>
+ <div class="ready"><div class="from">Chemistry F8 · Organic basics</div>
+  <h4>5 &nbsp;Which group is in an alcohol? In a carboxylic acid?</h4>
+  <div class="part"><button class="reveal" data-a="Alcohol: <b>–OH</b>. Carboxylic acid: <b>–COOH</b>.">Show answer</button></div>
+  <a class="chemu12go" href="chemf8.html#p10">Rusty? Chemistry F8 ›</a></div>
+ <div class="ready"><div class="from">Chemistry U10 · π bonds</div>
+  <h4>6 &nbsp;Which bond of a C=C breaks more easily?</h4>
+  <div class="part"><button class="reveal" data-a="The <b>π</b> bond. Its electrons sit above and below, weaker and easy to reach.">Show answer</button></div>
+  <a class="chemu12go" href="chemu10.html#p10">Rusty? Chemistry U10 ›</a></div>
+</section>
+
+<!-- 3 -->
+<section class="pg" data-ep="1" data-t="01 The ripening room">
+ <div class="strip"><div class="n">01</div><div><small>Episode 1 <span class="stars" data-ep="1"></span></small><h1>Alkenes</h1></div></div>
+ <div class="goal"><b>Learning<br>goal</b><div>Predict what adds across a C=C, where each piece lands, and from which side.</div></div>
+ <div class="cm"><span class="nar">A fruit warehouse near Vancouver</span>
+  <svg class="fig" viewBox="0 0 360 140" id="chemu12_banana"></svg>
+  <div class="say j" data-mood="wow"><div>Green bananas in, yellow bananas out. The secret is a gas with <b>two carbons</b>?</div></div>
+  <div class="say d" data-mood="happy"><div><b>Ethene</b>, <b>CH₂=CH₂</b>. Plants use it as a ripening signal. Chemists use its double bond to build almost anything.</div></div></div>
+ <div class="think"><div class="tag">Think first</div>
+  <svg class="fig" viewBox="0 0 360 120" id="chemu12_pi"></svg>
+  <div class="q"><b>1</b><div>The π electrons stick out above and below. What kind of particle will they attract? <button class="reveal" data-a="An electron-poor one (an electrophile), such as H⁺ or a δ+ atom.">Answer</button></div></div>
+  <div class="q"><b>2</b><div>So is the alkene a nucleophile or an electrophile? <button class="reveal" data-a="A nucleophile: it gives its π pair.">Answer</button></div></div></div>
+ <div class="board"><h4>Electrophilic addition</h4>
+  <p>The C=C π pair attacks an electrophile. The π bond is lost, and <b>two new single bonds</b> form, one on each carbon.</p>
+  <p><b>C=C + X–Y → X–C–C–Y</b></p></div>
+</section>
+
+<!-- 4 -->
+<section class="pg" data-ep="1" data-t="01 The mechanism of HBr">
+ <h2 class="sec">Propene meets HBr</h2>
+ <svg class="fig" viewBox="0 0 360 290" id="chemu12_hbr"></svg>
+ <div class="cap">Two steps. Step 1 is slow. Red arrows move electron pairs.</div>
+ <p class="chemu12p">The H could have gone to either carbon. It goes to the end carbon, because that leaves the <b>better carbocation</b>.</p>
+ <svg class="fig" viewBox="0 0 360 120" id="chemu12_cat"></svg>
+ <div class="board"><h4>Markovnikov’s rule</h4>
+  <p>In adding H–X to an alkene, <b>H goes to the carbon that already has more H</b>.</p>
+  <p>Why: the other carbon becomes the more substituted carbocation, which is more stable.</p></div>
+ <svg class="fig" viewBox="0 0 360 190" id="chemu12_energy"></svg>
+ <div class="cap">Energy sketch (shape only). The secondary cation’s hill is lower, so that path is faster.</div>
+ <div class="side tip"><b>Why stable?</b><span>Alkyl groups next to C⁺ push electron density toward it and share the charge. More groups, more sharing.</span></div>
+</section>
+
+<!-- 5 -->
+<section class="pg" data-ep="1" data-t="01 Four more additions">
+ <h2 class="sec">Same idea, different partners</h2>
+ <table class="tbl"><tr><th>reagent</th><th>adds</th><th>where</th><th>side</th></tr>
+  <tr><td><b>H₂</b>, Pd or Ni</td><td>H, H</td><td>both C</td><td>same (syn)</td></tr>
+  <tr><td><b>Br₂</b></td><td>Br, Br</td><td>both C</td><td>opposite (anti)</td></tr>
+  <tr><td><b>H₂O</b>, H₂SO₄</td><td>H, OH</td><td>OH on the more substituted C</td><td>mixed</td></tr>
+  <tr><td>1) <b>BH₃</b> 2) <b>H₂O₂</b>, NaOH</td><td>H, OH</td><td>OH on the <b>less</b> substituted C</td><td>same (syn)</td></tr></table>
+ <svg class="fig" viewBox="0 0 360 150" id="chemu12_syn"></svg>
+ <div class="cap">H₂ on a metal surface: both H arrive from the same face. Product: cis-1,2-dimethylcyclohexane.</div>
+ <svg class="fig" viewBox="0 0 360 150" id="chemu12_anti"></svg>
+ <div class="cap">Br₂ adds anti: cyclohexene gives trans-1,2-dibromocyclohexane (both mirror images).</div>
+ <svg class="fig" viewBox="0 0 360 150" id="chemu12_two"></svg>
+ <div class="cap">Two roads from propene: pick the reagent, pick the alcohol.</div>
+ <div class="side tip"><b>Watch</b><span>With acid and water a carbocation forms, so a group can sometimes shift to make a better cation. Hydroboration has no free cation.</span></div>
+</section>
+
+<!-- 6 -->
+<section class="pg" data-ep="1" data-t="01 How we know, and examples">
+ <h2 class="sec">How we know it is stepwise</h2>
+ <svg class="fig" viewBox="0 0 360 260" id="chemu12_brom"></svg>
+ <div class="cap">A three-ring “bromonium” ion blocks one face, so Br⁻ must attack from the other.</div>
+ <p class="chemu12p"><b>Evidence:</b> run ethene and Br₂ in salt water and some product carries <b>Cl</b>. Chloride alone does not react with ethene, so a positive intermediate must exist first.</p>
+ <div class="ex"><h4><span>Example 1</span>Major product of 2-methylbut-2-ene + HBr?<em class="on">on-ramp</em></h4><div class="sol"><b>Solution</b>
+  <svg class="fig" viewBox="0 0 360 90" id="chemu12_ex1"></svg>
+  the C=C carbons have 0 H and 1 H<span class="why">H goes to the carbon with 1 H.</span>
+  the cation is on the carbon with two methyls<span class="why">It is tertiary, the most stable choice.</span>
+  <div class="ans">2-bromo-2-methylbutane</div></div></div>
+ <div class="ex"><h4><span>Example 2</span>Make butan-1-ol from but-1-ene.</h4><div class="sol"><b>Solution</b>
+  OH is wanted on the end carbon<span class="why">That is the less substituted carbon.</span>
+  acid and water would give butan-2-ol<span class="why">Markovnikov puts OH on carbon 2.</span>
+  <div class="ans">1) BH₃ 2) H₂O₂, NaOH</div></div></div>
+</section>
+
+<!-- 7 -->
+<section class="pg" data-ep="1" data-t="01 Practice and mistakes">
+ <div class="ex"><h4><span>Example 3</span>A margarine factory hydrogenates an oil with 3 C=C per molecule. Moles of H₂ for 0.50 mol of oil?</h4><div class="sol"><b>Solution</b>
+  <m>0.50 × 3 = 1.5</m> mol<span class="why">Each C=C takes one H₂. (Numbers made up.)</span>
+  <div class="ans">1.5 mol H₂</div></div></div>
+ <div class="prob"><div class="goalmini">You can add across a C=C.</div><h4>Problem set 1</h4>
+  <div class="parts">
+   <div class="part">(1) But-2-ene + H₂ (Pd)? <button class="reveal" data-a="Butane, <b>C₄H₁₀</b>.">Answer</button></div>
+   <div class="part">(2) Propene + Br₂? <button class="reveal" data-a="1,2-dibromopropane.">Answer</button></div>
+   <div class="part">(3) Propene + H₂O, H₂SO₄? <button class="reveal" data-a="Propan-2-ol (OH on the middle carbon).">Answer</button></div>
+   <div class="part">(4) A test for C=C: what happens to orange bromine water? <button class="reveal" data-a="The orange colour disappears as Br₂ adds.">Answer</button></div>
+   <div class="part">(5) 1-methylcyclohexene + HCl? <button class="reveal" data-a="1-chloro-1-methylcyclohexane: Cl on the tertiary carbon.">Answer</button></div>
+  </div></div>
+ <div class="cm"><span class="nar">Jun’s flask</span>
+  <svg class="fig" viewBox="0 0 360 110" id="chemu12_wrong1"></svg>
+  <div class="say j" data-mood="proud"><div>Propene and HBr: Br on the end. Ends are friendly.</div></div>
+  <div class="say d shout" data-mood="wow"><div><span class="sfx s">Primary!</span> That path goes through the unhappy primary cation.</div></div>
+  <div class="say j" data-mood="facepalm"><div>H takes the end. Br takes the middle.</div></div></div>
+ <div class="warn"><h4>Common mistake</h4>
+  <p class="no">Placing Br before asking which carbocation forms.</p>
+  <p class="yes">Add H⁺ first, choose the most stable cation, then add Br⁻.</p></div>
+ <div class="further"><div class="tag">Think further</div><p class="chemu12p">Thousands of ethene molecules can add to each other. What do you get?</p>
+  <div class="part"><button class="reveal" data-a="Polyethylene, (–CH₂–CH₂–)ₙ: each π bond becomes new σ bonds to neighbours. It is the plastic of many bags and bottles.">Show answer</button></div></div>
+</section>
+
+<!-- 8 -->
+<section class="pg" data-ep="2" data-t="02 One small OH">
+ <div class="strip"><div class="n">02</div><div><small>Episode 2 <span class="stars" data-ep="2"></span></small><h1>Alcohols</h1></div></div>
+ <div class="goal"><b>Learning<br>goal</b><div>Class an alcohol, oxidise it, replace its OH, and remove water from it.</div></div>
+ <div class="cm"><span class="nar">On the ferry to Victoria</span>
+  <svg class="fig" viewBox="0 0 360 150" id="chemu12_ferry"></svg>
+  <div class="say j" data-mood="confused"><div>Hand sanitizer is an alcohol. So is the stuff in grapes after fermentation. Same?</div></div>
+  <div class="say d" data-mood="point"><div>Family members. What an alcohol can do depends on its <b>neighbours</b>: how many carbons touch the OH carbon.</div></div></div>
+ <div class="board"><h4>Classes of alcohol</h4>
+  <p>Look at the carbon holding OH. It touches <b>1</b> other C: <b>primary (1°)</b>. <b>2</b>: <b>secondary (2°)</b>. <b>3</b>: <b>tertiary (3°)</b>.</p></div>
+ <svg class="fig" viewBox="0 0 360 140" id="chemu12_class"></svg>
+ <div class="think"><div class="tag">Think first</div>
+  <div class="q"><b>1</b><div>How many H are on the OH carbon of a 3° alcohol? <button class="reveal" data-a="None. It has 3 C and 1 O: all 4 bonds used.">Answer</button></div></div></div>
+</section>
+
+<!-- 9 -->
+<section class="pg" data-ep="2" data-t="02 Oxidation">
+ <h2 class="sec">Oxidising: lose two H</h2>
+ <p class="chemu12p">In organic chemistry, <b>oxidation</b> often means a carbon gains bonds to O or loses bonds to H.</p>
+ <svg class="fig" viewBox="0 0 360 250" id="chemu12_ox"></svg>
+ <div class="board"><h4>Which oxidant</h4>
+  <p><b>PCC</b> (a mild Cr reagent, no water): 1° → <b>aldehyde</b>, 2° → <b>ketone</b>.</p>
+  <p><b>Na₂Cr₂O₇, H₂SO₄, water</b>: 1° → <b>carboxylic acid</b>, 2° → <b>ketone</b>.</p>
+  <p>3°: <b>no reaction</b> (no H on the carbon).</p></div>
+ <h2 class="sec">Why a C–H is needed</h2>
+ <svg class="fig" viewBox="0 0 360 180" id="chemu12_cr"></svg>
+ <div class="cap">The alcohol’s O joins Cr. Then water removes the carbon’s H, and the C=O forms.</div>
+ <div class="side tip"><b>How we know</b><span>Boil off the aldehyde as it forms (propanal boils at 49 °C, propan-1-ol at 97 °C) and you can trap it before it goes further.</span></div>
+</section>
+
+<!-- 10 -->
+<section class="pg" data-ep="2" data-t="02 Replacing OH, losing water">
+ <h2 class="sec">OH⁻ is a poor leaving group</h2>
+ <p class="chemu12p">A leaving group must be happy alone. HO⁻ is a strong base, so it is not. Two tricks fix this.</p>
+ <div class="board"><h4>Make OH leave</h4>
+  <p>1. <b>Protonate it</b>: –OH₂⁺ leaves as water (HBr, H₂SO₄).</p>
+  <p>2. <b>Turn it into something better</b>: a tosylate (TsCl), or use SOCl₂ (gives R–Cl) or PBr₃ (gives R–Br).</p></div>
+ <h2 class="sec">A 3° alcohol with HBr (SN1)</h2>
+ <svg class="fig" viewBox="0 0 360 300" id="chemu12_sn1"></svg>
+ <h2 class="sec">A 2° tosylate with cyanide (SN2)</h2>
+ <svg class="fig" viewBox="0 0 360 160" id="chemu12_sn2"></svg>
+ <div class="cap">Making the tosylate keeps the C–O bond, so the shape stays. The SN2 step flips it.</div>
+ <h2 class="sec">Dehydration: take out water</h2>
+ <p class="chemu12p">Hot concentrated <b>H₂SO₄</b> protonates OH, water leaves, and a neighbour H⁺ is lost (E1 for 2° and 3°). Usually the <b>more substituted alkene</b> wins (Zaitsev): butan-2-ol gives mostly but-2-ene, not but-1-ene.</p>
+</section>
+
+<!-- 11 -->
+<section class="pg" data-ep="2" data-t="02 Worked examples">
+ <div class="ex"><h4><span>Example 4</span>Propan-2-ol + Na₂Cr₂O₇, H₂SO₄?<em class="on">on-ramp</em></h4><div class="sol"><b>Solution</b>
+  <svg class="fig" viewBox="0 0 360 100" id="chemu12_ex4"></svg>
+  2° alcohol: 1 H on the OH carbon<span class="why">Lose that H and the O–H: C=O.</span>
+  <div class="ans">propanone (acetone)</div></div></div>
+ <div class="ex"><h4><span>Example 5</span>Which gives butanal from butan-1-ol, and why not the other?</h4><div class="sol"><b>Solution</b>
+  PCC, dry<span class="why">No water, so the aldehyde cannot be oxidised further.</span>
+  dichromate in water<span class="why">The aldehyde picks up water, which gives a new C–H to remove: butanoic acid.</span>
+  <div class="ans">PCC</div></div></div>
+ <div class="ex"><h4><span>Example 6</span>Balance the old breath-test reaction: ethanol + dichromate → ethanoic acid + Cr³⁺.</h4><div class="sol"><b>Solution</b>
+  <p class="chemu12p"><b>3 CH₃CH₂OH + 2 Cr₂O₇²⁻ + 16 H⁺ → 3 CH₃COOH + 4 Cr³⁺ + 11 H₂O</b></p>
+  C: 6 = 6, O: 17 = 17, H: 34 = 34<span class="why">Charge: −4 + 16 = +12 on the left, 4 × (+3) = +12 on the right.</span>
+  <svg class="fig" viewBox="0 0 360 100" id="chemu12_tube"></svg>
+  <div class="ans">orange turns green</div></div></div>
+</section>
+
+<!-- 12 -->
+<section class="pg" data-ep="2" data-t="02 Practice and mistakes">
+ <div class="prob"><div class="goalmini">You can change alcohols.</div><h4>Problem set 2</h4>
+  <div class="parts">
+   <div class="part">(1) Class of 2-methylbutan-2-ol? <button class="reveal" data-a="Tertiary: the OH carbon touches 3 carbons.">Answer</button></div>
+   <div class="part">(2) Butan-2-ol + PCC? <button class="reveal" data-a="Butan-2-one.">Answer</button></div>
+   <div class="part">(3) Ethanol + SOCl₂? <button class="reveal" data-a="Chloroethane, with SO₂ and HCl gases.">Answer</button></div>
+   <div class="part">(4) Cyclohexanol, hot H₂SO₄? <button class="reveal" data-a="Cyclohexene and water.">Answer</button></div>
+   <div class="part">(5) Why does ethanol (78 °C) boil far above propane (−42 °C)? <button class="reveal" data-a="Ethanol molecules hydrogen bond through OH.">Answer</button></div>
+  </div></div>
+ <div class="cm"><span class="nar">Jun waits for green</span>
+  <svg class="fig" viewBox="0 0 360 110" id="chemu12_wrong2"></svg>
+  <div class="say j" data-mood="sad"><div>I added dichromate to 2-methylpropan-2-ol. Still orange after an hour.</div></div>
+  <div class="say d" data-mood="laugh"><div>No H on that carbon. There is nothing to take.</div></div></div>
+ <div class="warn"><h4>Common mistake</h4>
+  <p class="no">Every alcohol can be oxidised to a C=O.</p>
+  <p class="yes">The OH carbon needs at least one H. 3° alcohols stay.</p></div>
+ <div class="further"><div class="tag">Think further</div><p class="chemu12p">Wine left open turns into vinegar. Which functional group change is that?</p>
+  <div class="part"><button class="reveal" data-a="Ethanol (1° alcohol) → ethanoic acid. Bacteria do it with oxygen from the air.">Show answer</button></div></div>
+</section>
+
+<!-- 13 -->
+<section class="pg" data-ep="3" data-t="03 The C=O group">
+ <div class="strip"><div class="n">03</div><div><small>Episode 3 <span class="stars" data-ep="3"></span></small><h1>Carbonyls</h1></div></div>
+ <div class="goal"><b>Learning<br>goal</b><div>Predict how C=O compounds react: addition for aldehydes and ketones, swapping for acid derivatives.</div></div>
+ <div class="cm"><span class="nar">A bakery on a cold morning</span>
+  <svg class="fig" viewBox="0 0 360 140" id="chemu12_bakery"></svg>
+  <div class="say j" data-mood="happy"><div>Cinnamon and vanilla: both smell great. Both have a C=O?</div></div>
+  <div class="say d" data-mood="happy"><div>Both are aldehydes. The C=O is the busiest group in organic chemistry.</div></div></div>
+ <svg class="fig" viewBox="0 0 360 150" id="chemu12_polar"></svg>
+ <div class="cap">O pulls the shared electrons. Carbon is δ+, so nucleophiles aim at carbon.</div>
+ <div class="think"><div class="tag">Think first</div>
+  <div class="q"><b>1</b><div>A nucleophile attacks a C=O. Which atom does it hit? <button class="reveal" data-a="The carbon (δ+). The π electrons move to O.">Answer</button></div></div></div>
+ <div class="board"><h4>The family</h4>
+  <p><b>Aldehyde</b> R–CHO · <b>ketone</b> R–CO–R′</p>
+  <p><b>Carboxylic acid</b> R–COOH · <b>ester</b> R–COOR′ · <b>amide</b> R–CONH₂ · <b>acyl chloride</b> R–COCl</p></div>
+</section>
+
+<!-- 14 -->
+<section class="pg" data-ep="3" data-t="03 Adding H and C">
+ <h2 class="sec">Hydride adds: reduction</h2>
+ <p class="chemu12p"><b>NaBH₄</b> supplies <b>H⁻</b> (hydride): an H with an extra pair. Then water or alcohol gives the O a proton.</p>
+ <svg class="fig" viewBox="0 0 360 260" id="chemu12_nabh4"></svg>
+ <div class="board"><h4>Reducing agents</h4>
+  <p><b>NaBH₄</b>: aldehyde → 1° alcohol, ketone → 2° alcohol. Leaves esters and acids alone.</p>
+  <p><b>LiAlH₄</b>, then water: stronger. Also esters and acids → 1° alcohol. Reacts violently with water, so water comes only afterwards.</p></div>
+ <h2 class="sec">Carbon adds: Grignard reagents</h2>
+ <p class="chemu12p"><b>R–MgBr</b> (made from R–Br and Mg in dry ether) behaves like <b>R⁻</b>. It builds a <b>new C–C bond</b>: the key step to bigger molecules.</p>
+ <svg class="fig" viewBox="0 0 360 150" id="chemu12_grig"></svg>
+ <table class="tbl"><tr><th>Grignard adds to</th><th>you get</th></tr><tr><td>methanal HCHO</td><td>1° alcohol</td></tr><tr><td>other aldehyde</td><td>2° alcohol</td></tr><tr><td>ketone</td><td>3° alcohol</td></tr></table>
+</section>
+
+<!-- 15 -->
+<section class="pg" data-ep="3" data-t="03 Aldehyde or ketone">
+ <h2 class="sec">Why aldehydes are quicker</h2>
+ <p class="chemu12p">An aldehyde has one carbon group and one tiny H. A ketone has two carbon groups: more crowding, and more electron push toward the δ+ carbon. Both slow the attack.</p>
+ <svg class="fig" viewBox="0 0 360 160" id="chemu12_tollens"></svg>
+ <div class="cap">Tollens test: an aldehyde is oxidised and Ag⁺ becomes a silver mirror. Most ketones give nothing.</div>
+ <h2 class="sec">Adding an alcohol: rings</h2>
+ <p class="chemu12p">An alcohol can add to an aldehyde, giving a <b>hemiacetal</b> (one OH and one OR on the same carbon). When both are in one chain, a ring forms.</p>
+ <svg class="fig" viewBox="0 0 360 150" id="chemu12_hemi"></svg>
+ <div class="cap">5-Hydroxypentanal closes into a six-membered ring. Glucose in your blood does the same.</div>
+ <div class="side tip"><b>Acetal</b><span>With a second alcohol and acid, the OH is swapped for OR: an <b>acetal</b>. Removing water drives it forward.</span></div>
+</section>
+
+<!-- 16 -->
+<section class="pg" data-ep="3" data-t="03 Acids, esters, amides">
+ <h2 class="sec">Swap instead of add</h2>
+ <p class="chemu12p">Acid derivatives hold a group that can <b>leave</b> (Cl, OCOR, OR, NH₂). The nucleophile adds, then the C=O comes back and pushes the old group out.</p>
+ <svg class="fig" viewBox="0 0 360 260" id="chemu12_acyl"></svg>
+ <div class="board"><h4>Nucleophilic acyl substitution</h4>
+  <p>Addition, then elimination. An aldehyde cannot do the second half: H⁻ and R⁻ are terrible leaving groups.</p></div>
+ <svg class="fig" viewBox="0 0 360 100" id="chemu12_ladder"></svg>
+ <p class="chemu12p"><b>Fischer ester</b>: acid + alcohol ⇌ ester + water, with H⁺. It stops at equilibrium, so use extra alcohol or remove water.</p>
+ <h2 class="sec">Aspirin</h2>
+ <svg class="fig" viewBox="0 0 360 190" id="chemu12_asp"></svg>
+ <div class="cap">Salicylic acid + ethanoic anhydride → aspirin + ethanoic acid. The ring’s OH becomes an ester.</div>
+</section>
+
+<!-- 17 -->
+<section class="pg" data-ep="3" data-t="03 Plan a synthesis">
+ <h2 class="sec">Work backwards</h2>
+ <p class="chemu12p">Look at the <b>target</b>. Ask: what one step could make it? Then ask again about that starting material, until you reach something you have.</p>
+ <svg class="fig" viewBox="0 0 360 310" id="chemu12_map"></svg>
+ <div class="cap">The roads in this chapter. Arrows are one step each.</div>
+ <div class="side tip"><b>Yields</b><span>Each step loses some product. Overall yield = the step yields multiplied, so short routes win.</span></div>
+ <div class="cm"><span class="nar">Pharmacy lab</span>
+  <div class="say j" data-mood="think"><div>Target: butan-2-one. I have but-1-ene.</div></div>
+  <div class="say d" data-mood="point"><div>Backwards: a ketone comes from a 2° alcohol. A 2° alcohol comes from the alkene by acid and water. Now go forwards.</div></div></div>
+</section>
+
+<!-- 18 -->
+<section class="pg" data-ep="3" data-t="03 Examples and Together">
+ <div class="ex"><h4><span>Example 7</span>Pentan-2-one + NaBH₄?<em class="on">on-ramp</em></h4><div class="sol"><b>Solution</b>
+  ketone: H⁻ adds to C, then H⁺ to O<span class="why">C=O becomes CH–OH.</span>
+  <div class="ans">pentan-2-ol</div></div></div>
+ <div class="ex"><h4><span>Example 8</span>Make 2-methylpropan-2-ol using a Grignard reagent.</h4><div class="sol"><b>Solution</b>
+  a 3° alcohol comes from a ketone<span class="why">Cut one methyl from the target: CH₃ + propanone.</span>
+  CH₃MgBr in dry ether, then dilute acid<div class="ans">CH₃MgBr + propanone</div></div></div>
+ <div class="ex"><h4><span>Example 9</span>0.100 mol of ethanoic acid gives 0.067 mol of ethyl ethanoate (made-up run). Yield?</h4><div class="sol"><b>Solution</b>
+  <m>\frac{0.067}{0.100} × 100 = 67</m>%<span class="why">One acid gives one ester, so 0.100 mol is the most possible.</span>
+  <div class="ans">67%</div></div></div>
+ <div class="together"><div class="tag">Together</div>
+  <p>Make <b>butanoic acid</b> from <b>but-1-ene</b>. Tap a tile, then a box.</p>
+  <svg class="fig" viewBox="0 0 360 90" id="chemu12_tog"></svg>
+  <p><b>1</b> Step 1 reagent: <span class="blank" data-k="BH₃ then H₂O₂"></span></p>
+  <p><b>2</b> Product A: <span class="blank" data-k="butan-1-ol"></span></p>
+  <p><b>3</b> Step 2 reagent: <span class="blank" data-k="Na₂Cr₂O₇, H⁺"></span></p>
+  <p><b>4</b> Its colour change: <span class="blank" data-k="orange to green"></span></p>
+  <div class="picks"><button>PCC</button><button>butan-2-ol</button><button>Na₂Cr₂O₇, H⁺</button><button>butan-1-ol</button><button>orange to green</button><button>BH₃ then H₂O₂</button><button>H₂O, H⁺</button></div>
+  <p class="done">Solved: two steps, and the OH landed on the end carbon.</p></div>
+</section>
+
+<!-- 19 -->
+<section class="pg" data-ep="3" data-t="03 Practice and mistakes">
+ <div class="prob"><div class="goalmini">You can handle C=O.</div><h4>Problem set 3</h4>
+  <div class="parts">
+   <div class="part">(1) Propanal + NaBH₄? <button class="reveal" data-a="Propan-1-ol.">Answer</button></div>
+   <div class="part">(2) Which reacts faster with a nucleophile: ethanal or propanone? <button class="reveal" data-a="Ethanal: less crowded, less electron push.">Answer</button></div>
+   <div class="part">(3) Ethanoic acid + methanol, H⁺? <button class="reveal" data-a="Methyl ethanoate, CH₃COOCH₃, and water.">Answer</button></div>
+   <div class="part">(4) CH₃MgBr + methanal, then acid? <button class="reveal" data-a="Ethanol, a 1° alcohol.">Answer</button></div>
+   <div class="part">(5) Why is an amide slower to react than an ester? <button class="reveal" data-a="The N lone pair feeds electrons into the C=O strongly, and NH₂⁻ is a very poor leaving group.">Answer</button></div>
+  </div></div>
+ <div class="cm"><span class="nar">Jun’s Grignard</span>
+  <svg class="fig" viewBox="0 0 360 110" id="chemu12_wrong3"></svg>
+  <div class="say j" data-mood="happy"><div>I rinsed the flask with water first, so it was clean.</div></div>
+  <div class="say d shout" data-mood="wow"><div><span class="sfx s">Fizz!</span> Water gives R⁻ a proton. You made R–H.</div></div>
+  <div class="say j" data-mood="facepalm"><div>Dry glass. Dry ether. Acid only at the end.</div></div></div>
+ <div class="warn"><h4>Common mistake</h4>
+  <p class="no">Using a Grignard in water, or on a molecule with an OH.</p>
+  <p class="yes">Keep everything dry; protect or avoid O–H and N–H.</p></div>
+ <div class="further"><div class="tag">Think further</div><p class="chemu12p">A molecule has both a ketone and an ester. You want to reduce only the ketone. Which reagent?</p>
+  <div class="part"><button class="reveal" data-a="NaBH₄: it reduces the ketone and leaves the ester. LiAlH₄ would reduce both.">Show answer</button></div></div>
+</section>
+
+<!-- 20 -->
+<section class="pg explore" data-t="Explore: from willow to tablet">
+ <div class="strip"><div class="n">✦</div><div><small>Explore &amp; connect</small><h1>From willow to tablet</h1></div></div>
+ <div class="cm"><span class="nar">A stream bank in BC</span>
+  <svg class="fig" viewBox="0 0 360 150" id="chemu12_willow"></svg>
+  <p class="chemu12p">Willows line many BC streams. Many peoples, including First Peoples of North America, have used willow bark for aches and fevers. The bark holds <b>salicin</b>, which the body turns into <b>salicylic acid</b>. It eases pain but is harsh on the mouth and stomach.</p>
+  <p class="chemu12p">In 1897, at the Bayer company in Germany, Felix Hoffmann made a pure <b>acetyl ester</b> of it: aspirin. His colleague Arthur Eichengrün later said he directed the work, and historians still debate the credit.</p></div>
+ <div class="ex"><h4><span>Lab</span>2.00 g salicylic acid gave 2.09 g aspirin (made-up result). Percent yield?</h4><div class="sol"><b>Solution</b>
+  <m>\frac{2.00}{138.12} = 0.01448</m> mol<span class="why">Molar mass of C₇H₆O₃ = 138.12 g/mol.</span>
+  <m>0.01448 × 180.16 = 2.61</m> g possible<span class="why">C₉H₈O₄ = 180.16 g/mol, one aspirin per acid.</span>
+  <m>\frac{2.09}{2.61} × 100 = 80</m>%<div class="ans">80%</div></div></div>
+ <div class="cm"><span class="nar">How the tablet works</span>
+  <p class="chemu12p">In your body, aspirin hands its <b>acetyl group</b> (CH₃CO–) to an OH on an enzyme that makes pain signals (cyclooxygenase). That is an acyl substitution, the reaction on page 16.</p></div>
+ <div class="further"><div class="tag">Try it</div><p class="chemu12p">Old aspirin smells of vinegar. Why?</p>
+  <div class="part"><button class="reveal" data-a="Water from the air slowly splits the ester (hydrolysis), giving salicylic acid and ethanoic acid.">Show idea</button></div></div>
+</section>
+
+<!-- 21 -->
+<section class="pg tool" data-t="Tech tool: the reaction bench">
+ <div class="strip"><div class="n">⚙</div><div><small>Tech tool</small><h1>The reaction bench</h1></div></div>
+ <div class="cm"><svg class="fig" viewBox="0 0 360 200" id="chemu12_bench"></svg>
+  <label>Start: <span id="chemu12_os"></span><input type="range" id="chemu12_s" min="0" max="5" step="1" value="0"></label>
+  <label>Reagent: <span id="chemu12_or"></span><input type="range" id="chemu12_r" min="0" max="4" step="1" value="0"></label>
+  <div class="read"><div>product<b id="chemu12_pn" style="font-size:14px"></b></div><div>why<b id="chemu12_pw" style="font-size:13px;font-family:Inter,sans-serif;font-weight:600"></b></div></div></div>
+ <div class="cm"><svg class="fig" viewBox="0 0 360 180" id="chemu12_yield"></svg>
+  <label>Number of steps: <span id="chemu12_on"></span><input type="range" id="chemu12_n" min="1" max="8" step="1" value="3"></label>
+  <label>Yield of each step: <span id="chemu12_oy"></span><input type="range" id="chemu12_y" min="50" max="99" step="1" value="80"></label>
+  <div class="read"><div>overall yield<b id="chemu12_ov"></b></div><div>starting with 100 mol, you keep<b id="chemu12_kp"></b></div></div></div>
+ <div class="think"><div class="tag">Try these</div>
+  <div class="q"><b>1</b><div>Which start reacts with NaBH₄? <button class="reveal" data-a="Only the aldehyde and the ketone (propanal, propanone).">Answer</button></div></div>
+  <div class="q"><b>2</b><div>Find a 2-step route from propene to propanone. <button class="reveal" data-a="Add water with acid (not a bench reagent) to get propan-2-ol. Then set start propan-2-ol, reagent PCC: propanone.">Answer</button></div></div>
+  <div class="q"><b>3</b><div>Which is better: 3 steps at 80% or 5 steps at 90%? <button class="reveal" data-a="5 steps at 90%: 59% against 51%.">Answer</button></div></div></div>
+</section>
+
+<!-- 22 -->
+<section class="pg review" data-t="Review: summary">
+ <div class="strip"><div class="n">✔</div><div><small>Chapter review</small><h1>The whole chapter</h1></div></div>
+ <div class="board"><h4>Alkenes: add</h4>
+  <p><b>HX, H₂O/H⁺</b>: Markovnikov. <b>BH₃ then H₂O₂</b>: OH on the less substituted C, syn.</p>
+  <p><b>H₂</b>: syn. <b>Br₂</b>: anti.</p></div>
+ <div class="sum"><h4>Alcohols</h4><p class="chemu12p"><span class="hl">PCC</span>: 1° → aldehyde, 2° → ketone. <span class="hl">Na₂Cr₂O₇/H⁺</span>: 1° → acid. <span class="hl">3°: no oxidation</span>. Make OH leave: H⁺, TsCl, SOCl₂, PBr₃. Hot H₂SO₄: alkene.</p></div>
+ <div class="sum"><h4>Aldehydes and ketones: add</h4><p class="chemu12p">NaBH₄ → alcohol. RMgBr → new C–C. Alcohol → hemiacetal. Aldehydes are quicker and give Tollens’ silver.</p></div>
+ <div class="sum"><h4>Acid derivatives: swap</h4><p class="chemu12p">Add, then eliminate. <span class="hl">Acyl chloride > anhydride > ester ≈ acid > amide</span>.</p></div>
+ <svg class="fig" viewBox="0 0 360 100" id="chemu12_sum"></svg>
+</section>
+
+<!-- 23 -->
+<section class="pg review" data-t="Review: 1–7">
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>1 &nbsp;Major product of 2-methylpropene + HBr?</h4>
+  <div class="mc">
+   <button data-w="This puts Br on the CH₂ end, through a 1° cation: 1 alkyl group on C⁺ against 3 for the 3° cation. Rule: form the most substituted carbocation.">1-bromo-2-methylpropane</button>
+   <button data-r="H goes to the CH₂ (2 H), giving the 3° cation, then Br⁻ joins.">2-bromo-2-methylpropane</button>
+   <button data-w="That is 2 Br added, as with Br₂. HBr gives 1 Br and 1 H: C₄H₉Br, not C₄H₈Br₂. Rule: HBr adds H and Br.">1,2-dibromo-2-methylpropane</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>2 &nbsp;Cyclohexene + Br₂: give the product and say why it has that shape.</h4>
+  <div class="part"><button class="reveal" data-a="trans-1,2-dibromocyclohexane: a bromonium ion covers one face, so Br⁻ attacks from the other (anti).">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>3 &nbsp;Butan-2-ol is…</h4>
+  <div class="mc">
+   <button data-w="1° would mean the OH carbon touches 1 C. Carbon 2 touches C1 and C3: that is 2. Rule: count carbons on the OH carbon.">primary</button>
+   <button data-r="The OH carbon touches 2 carbons.">secondary</button>
+   <button data-w="3° needs 3 carbons on the OH carbon; here there are 2 and 1 H. Rule: count carbons on the OH carbon.">tertiary</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>4 &nbsp;Butan-1-ol + PCC gives…</h4>
+  <div class="mc">
+   <button data-r="PCC is dry and mild: it stops at butanal, C₄H₈O.">butanal</button>
+   <button data-w="That is C₄H₈O₂, 1 O more than butanal; it needs water and a strong oxidant. Rule: PCC stops at the aldehyde.">butanoic acid</button>
+   <button data-w="Butan-2-one needs OH on carbon 2; here it is on carbon 1, so the C=O forms on carbon 1. Rule: oxidation happens at the OH carbon.">butan-2-one</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>5 &nbsp;Butan-1-ol + Na₂Cr₂O₇, H₂SO₄, water, heat: product and colour?</h4>
+  <div class="part"><button class="reveal" data-a="Butanoic acid. Orange Cr₂O₇²⁻ turns to green Cr³⁺.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>6 &nbsp;Pentan-3-one + NaBH₄ (then water) gives…</h4>
+  <div class="mc">
+   <button data-w="Pentan-1-ol moves the OH to carbon 1; reduction stays on carbon 3. Rule: the OH appears where the C=O was.">pentan-1-ol</button>
+   <button data-r="H⁻ adds to carbon 3, H⁺ to O: C₅H₁₂O.">pentan-3-ol</button>
+   <button data-w="Pentane, C₅H₁₂, has no O: 1 O atom was lost. NaBH₄ adds 2 H and keeps O. Rule: NaBH₄ gives alcohols.">pentane</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>7 &nbsp;0.100 mol of an acid gave 0.062 mol of its ester (made-up). Percent yield?</h4>
+  <div class="part"><button class="reveal" data-a="#\frac{0.062}{0.100} × 100 = 62#%.">Show solution</button></div></div>
+</section>
+
+<!-- 24 -->
+<section class="pg review boss" data-t="Review: 8–14 boss battle">
+ <div class="strip"><div class="n">☠</div><div><small>Problems 8–14</small><h1>Boss battle!</h1></div></div>
+ <div class="hp">BOSS HP <i></i></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>8 &nbsp;Which gives a silver mirror with Tollens’ reagent?</h4>
+  <div class="mc">
+   <button data-r="It is an aldehyde; Ag⁺ is reduced to Ag.">butanal</button>
+   <button data-w="Butan-2-one is a ketone: 0 H on the C=O carbon, so it is not easily oxidised. Rule: aldehydes give the mirror.">butan-2-one</button>
+   <button data-w="Butan-2-ol has no C=O: Tollens finds 0 aldehyde groups. Rule: aldehydes give the mirror.">butan-2-ol</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>9 &nbsp;CH₃MgBr + propanal, then dilute acid. Product?</h4>
+  <div class="part"><button class="reveal" data-a="CH₃ adds to C1 of propanal: <b>butan-2-ol</b> (1 + 3 = 4 carbons).">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>10 &nbsp;(S)-butan-2-ol is turned into its tosylate. What happens to the shape at carbon 2?</h4>
+  <div class="mc">
+   <button data-w="Inversion happens when the C–O bond breaks. Here TsCl breaks the O–H bond: 0 bonds to C change. Rule: no bond to the centre broken, no change.">it inverts</button>
+   <button data-r="Only the O–H bond changes, so the arrangement is kept.">it stays the same</button>
+   <button data-w="A racemate needs a flat cation: none forms in this step, so there is 100% of one shape, not 50:50. Rule: no bond to C broken, shape kept.">it becomes a 50:50 mix</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>11 &nbsp;A drug route has 3 steps, each 80%. Overall yield?</h4>
+  <div class="part"><button class="reveal" data-a="#0.80^3 = 0.512#, about 51%.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>12 &nbsp;Which reacts fastest with water?</h4>
+  <div class="mc">
+   <button data-w="Amides are the slowest of the 4: N feeds electrons to the C=O. Rule: acyl chloride > anhydride > ester > amide.">an amide</button>
+   <button data-w="Esters sit 3rd of 4; water needs heat and acid to split them. Rule: acyl chloride > anhydride > ester > amide.">an ester</button>
+   <button data-r="Cl⁻ leaves easily and Cl pulls electrons from C.">an acyl chloride</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>13 &nbsp;Plan butan-2-one from but-1-ene.</h4>
+  <div class="part"><button class="reveal" data-a="1) H₂O, H₂SO₄ → butan-2-ol (Markovnikov). 2) PCC or Na₂Cr₂O₇/H⁺ → butan-2-one.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>14 &nbsp;Ethanoic acid + ethanol ⇌ ester + water. Give two ways to get more ester.</h4>
+  <div class="part"><button class="reveal" data-a="Use extra ethanol, or remove water (or distil off the ester). Le Châtelier pushes the equilibrium right.">Show solution</button></div></div>
+ <div class="cm clear"><span class="sfx">BOOM!</span>
+  <p><b>Chapter clear!</b> You have run alkenes, alcohols and carbonyls. Stars: <span class="startotal">0</span></p></div>
+</section>
+
+<!-- 25 -->
+<section class="pg" data-t="Milestone check">
+ <h2 class="sec">Milestone check</h2>
+ <div class="cm"><svg class="fig" viewBox="0 0 360 136" id="chemu12_mile"></svg>
+  <div class="say d" data-mood="point"><div>Milestone 5, “plan a short synthesis” and “draw mechanisms”. No peeking.</div></div></div>
+ <div class="prob"><h4>I can draw an addition mechanism.</h4>
+  <div class="part">In step 1 of propene + HBr, where does the first arrow start and end? <button class="reveal" data-a="It starts at the C=C π bond and ends at H.">Check</button></div>
+  <a class="chemu12go" href="#p4">Not yet? Page 4 ›</a></div>
+ <div class="prob"><h4>I can predict alcohol reactions.</h4>
+  <div class="part">2-methylpropan-2-ol + acidic dichromate? <button class="reveal" data-a="No oxidation (3°).">Check</button></div>
+  <a class="chemu12go" href="#p9">Not yet? Page 9 ›</a></div>
+ <div class="prob"><h4>I can tell addition from swapping.</h4>
+  <div class="part">Which adds only, without losing a group: ketone or ester? <button class="reveal" data-a="The ketone. The ester swaps its OR′ group.">Check</button></div>
+  <a class="chemu12go" href="#p16">Not yet? Page 16 ›</a></div>
+ <div class="prob"><h4>I can plan two steps.</h4>
+  <div class="part">Propene to propanone? <button class="reveal" data-a="H₂O/H⁺ to propan-2-ol, then an oxidant.">Check</button></div>
+  <a class="chemu12go" href="#p17">Not yet? Page 17 ›</a></div>
+ <div class="cm"><div class="say j" data-mood="wow"><div>I made a product. How do I <b>know</b> it is what I think?</div></div>
+  <div class="say d" data-mood="happy"><div>Spectroscopy: light and magnets that read a molecule. That is the next story.</div></div></div>
+ <p id="chemu12_nav"><a class="chemu12go" href="#p1">Back to the cover ›</a><a class="chemu12go" href="chemu11.html">Back: Chemistry U11, Reaction mechanisms ›</a><a class="chemu12go" href="chemu10.html">Back: Chemistry U10, Structure and isomers ›</a><a class="chemu12go" href="chemf8.html">Look back: Chemistry F8, Organic basics ›</a><a class="chemu12go" href="../science/index.html#chem">Chemistry chapter list ›</a></p>
+</section>
+</div>
+
+<nav id="bar"><button id="prev">‹</button><button id="cbtn">Contents</button><span id="pno"></span><button class="nx" id="next">Next ›</button></nav>
+<div id="toc"><div><h3>Contents</h3><div id="tocl"></div></div></div>
+<script src="book.js"></script>
+<script src="toon.js"></script>
+<script>
+toonFeedback.right=['j','happy'];
+const chemu12_K='#1d2433',chemu12_R='#d23c4a',chemu12_B='#2f7de1',chemu12_T='#0e7c75',chemu12_D='#5b6576';
+const chemu12_t=(x,y,t,c=chemu12_K,s=12,a='middle')=>label(x,y,t,{c,a,s});
+const chemu12_r=(x,y,w,h,f,o='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}" ${o}/>`;
+const chemu12_b=(x,y,w,h,f)=>chemu12_r(x,y,w,h,f,`rx="8" stroke="${chemu12_K}" stroke-width="2"`);
+const chemu12_bg=(h,c='#f4f6f9')=>chemu12_r(0,0,360,h,c,'rx="10"');
+const chemu12_c=(x,y,r,f)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" stroke="${chemu12_K}" stroke-width="1.6"/>`;
+const chemu12_n=v=>v.toFixed(1);
+/* bond: order 1-3; 'w' wedge (wide at atom 2), 'd' dashed wedge; inn = ring centre for an inner second line */
+function chemu12_bond(x1,y1,x2,y2,o=1,st='',inn){
+ const L=Math.hypot(x2-x1,y2-y1),ux=(x2-x1)/L,uy=(y2-y1)/L,nx=-uy,ny=ux,
+  ln=(a,b,c,d)=>stroke(`M${chemu12_n(a)} ${chemu12_n(b)}L${chemu12_n(c)} ${chemu12_n(d)}`,chemu12_K,2.2);
+ if(st==='w')return `<path d="M${x1} ${y1}L${chemu12_n(x2+nx*5)} ${chemu12_n(y2+ny*5)}L${chemu12_n(x2-nx*5)} ${chemu12_n(y2-ny*5)}Z" fill="${chemu12_K}"/>`;
+ if(st==='d')return [1,2,3,4,5,6].map(i=>{const f=i/6,h=.8+4.6*f,x=x1+ux*L*f,y=y1+uy*L*f;return ln(x+nx*h,y+ny*h,x-nx*h,y-ny*h)}).join('');
+ if(o===2&&inn){const s=Math.sign((inn[0]-x1)*nx+(inn[1]-y1)*ny)*5.5;return ln(x1,y1,x2,y2)+ln(x1+nx*s+ux*L*.14,y1+ny*s+uy*L*.14,x2+nx*s-ux*L*.14,y2+ny*s-uy*L*.14)}
+ return (o===1?[0]:o===2?[-2.8,2.8]:[-4.5,0,4.5]).map(k=>ln(x1+nx*k,y1+ny*k,x2+nx*k,y2+ny*k)).join('')}
+/* atoms [x,y,label,colour] ('' = hidden carbon); bonds [i,j,order,style,ringCentre].
+   Labels in END are written so their last letter sits on the atom; other long labels start on it. */
+const chemu12_END=['HO','H₃C','NC','(CH₃)₃C','BrMg','H₃CO','HOOC','H₂C','H₃B'];
+function chemu12_mol(a,b){
+ let s='';
+ b.forEach(([i,j,o=1,st='',inn])=>{const A=a[i],B=a[j],L=Math.hypot(B[0]-A[0],B[1]-A[1]),ux=(B[0]-A[0])/L,uy=(B[1]-A[1])/L,p=A[2]?10:0,q=B[2]?10:0;
+  s+=chemu12_bond(A[0]+ux*p,A[1]+uy*p,B[0]-ux*q,B[1]-uy*q,o,st,inn)});
+ a.forEach(([x,y,t,c])=>{if(!t)return;const col=c||(/^(O|HO)/.test(t)?chemu12_R:/Br|Cl/.test(t)?chemu12_T:chemu12_K);
+  const end=chemu12_END.includes(t),start=!end&&t.length>1&&!['Br','Cl','Cr','Mg'].includes(t);
+  s+=chemu12_t(end?x+6:start?x-6:x,y+5,t,col,14,end?'end':start?'start':'middle')});
+ return s}
+const chemu12_zz=(n,x,y,dx=26,dy=15)=>Array.from({length:n},(_,i)=>[x+i*dx,y-(i%2?dy:0),'']);
+const chemu12_chain=n=>Array.from({length:n-1},(_,i)=>[i,i+1]);
+/* two lone-pair dots at angle d (0 = right, 90 = up) */
+const chemu12_lp=(x,y,d,r=13)=>{const a=d*Math.PI/180,cx=x+r*Math.cos(a),cy=y-r*Math.sin(a),px=Math.sin(a)*3.4,py=Math.cos(a)*3.4;
+ return [1,-1].map(k=>`<circle cx="${chemu12_n(cx+px*k)}" cy="${chemu12_n(cy+py*k)}" r="2.1" fill="${chemu12_K}"/>`).join('')};
+/* curly arrow: from an electron pair (x1,y1) through control (cx,cy) to (x2,y2) */
+const chemu12_curl=(x1,y1,cx,cy,x2,y2)=>{const a=Math.atan2(y2-cy,x2-cx),p=d=>`${chemu12_n(x2-8*Math.cos(a+d))} ${chemu12_n(y2-8*Math.sin(a+d))}`;
+ return stroke(`M${x1} ${y1}Q${cx} ${cy} ${x2} ${y2}M${p(.5)}L${x2} ${y2}L${p(-.5)}`,chemu12_R,2.2)};
+/* six-membered ring: corner i, 0 = top, clockwise */
+const chemu12_hex=(cx,cy,r=26)=>Array.from({length:6},(_,i)=>{const a=(90-60*i)*Math.PI/180;return [cx+r*Math.cos(a),cy-r*Math.sin(a),'']});
+const chemu12_ringb=(cx,cy,dbl=[],off=0)=>[0,1,2,3,4,5].map(i=>[off+i,off+(i+1)%6,dbl.includes(i)?2:1,'',[cx,cy]]);
+const chemu12_arrowT=(x1,y,x2,a,b='')=>arrow(x1,y,x2,y,chemu12_K,2)+chemu12_t((x1+x2)/2,y-6,a,chemu12_D,11)+(b?chemu12_t((x1+x2)/2,y+15,b,chemu12_D,11):'');
+
+/* 1 cover */
+S('chemu12_cover',`${chemu12_bg(180,'#eaf6ff')}${[['ethene',8,98],['ethanol',136,82],['acid',260,82]].map(([n,x,w])=>chemu12_b(x,22,w,62,'#fff')+chemu12_t(x+w/2,78,n,chemu12_D,11)).join('')}
+ ${chemu12_mol([[38,50,'H₂C'],[76,50,'CH₂']],[[0,1,2]])}${chemu12_mol([[146,58,''],[170,42,''],[194,58,'OH']],[[0,1],[1,2]])}${chemu12_mol([[280,62,''],[302,48,''],[302,28,'O'],[322,62,'OH']],[[0,1],[1,2,2],[1,3]])}
+ ${arrow(110,52,132,52)}${arrow(222,52,256,52)}${chemu12_t(180,108,'one reaction at a time',chemu12_T,14)}${toonAt('j','wow',20,108,.85)}${toonAt('d','point',272,108,.85)}`);
+
+/* 3 bananas */
+{const ban=(x,c)=>`<path d="M${x} 66q14 36 44 26q-20 26-40 2q-10-12-4-28z" fill="${c}" stroke="${chemu12_K}" stroke-width="2"/>`;
+ S('chemu12_banana',`${chemu12_bg(140,'#fff6d9')}${chemu12_r(10,112,340,8,'#b98a5a')}${ban(26,'#7fbf4d')}${ban(78,'#7fbf4d')}${ban(228,'#ffd93c')}${ban(286,'#ffd93c')}${arrow(148,84,212,84)}${chemu12_t(180,74,'ethene gas',chemu12_T,13)}${chemu12_mol([[158,36,'H₂C'],[200,36,'CH₂']],[[0,1,2]])}${chemu12_t(75,134,'picked green',chemu12_D,11)}${chemu12_t(286,134,'ripe',chemu12_D,11)}`)}
+S('chemu12_pi',`${chemu12_bg(120,'#fff')}<ellipse cx="180" cy="36" rx="62" ry="16" fill="#bfe0ff" opacity=".8"/><ellipse cx="180" cy="84" rx="62" ry="16" fill="#bfe0ff" opacity=".8"/>${chemu12_mol([[150,60,'C'],[210,60,'C'],[112,34,'H'],[112,86,'H'],[248,34,'H'],[248,86,'H']],[[0,1,2],[0,2],[0,3],[1,4],[1,5]])}${chemu12_t(308,40,'π electrons',chemu12_B,12)}${chemu12_t(308,94,'(both lobes)',chemu12_D,11)}${chemu12_t(52,64,'ethene',chemu12_D,12)}`);
+
+/* 4 HBr: step 1 and step 2 */
+S('chemu12_hbr',`${chemu12_bg(290)}${chemu12_t(12,20,'Step 1 (slow)',chemu12_T,12,'start')}
+ ${chemu12_mol([[44,94,'H₃C'],[84,70,''],[124,94,''],[192,70,'H'],[240,70,'Br']],[[0,1],[1,2,2],[3,4]])}
+ ${chemu12_lp(240,70,0,16)}${chemu12_lp(240,70,90,15)}${chemu12_lp(240,70,270,15)}
+ ${chemu12_curl(105,80,140,28,188,60)}${chemu12_curl(216,68,222,36,238,54)}
+ ${chemu12_t(44,122,'propene',chemu12_D,11)}
+ ${arrow(180,100,180,142)}
+ ${chemu12_t(12,158,'Step 2 (fast)',chemu12_T,12,'start')}
+ ${chemu12_mol([[44,214,'H₃C'],[84,190,''],[124,214,'CH₃']],[[0,1],[1,2]])}${chemu12_t(84,176,'+',chemu12_R,18)}
+ ${chemu12_mol([[200,190,'Br']],[])}${chemu12_lp(200,190,180,15)}${chemu12_lp(200,190,0,16)}${chemu12_lp(200,190,90,15)}${chemu12_lp(200,190,270,15)}${chemu12_t(220,178,'−',chemu12_R,18)}
+ ${chemu12_curl(182,188,140,150,94,184)}
+ ${arrow(228,200,252,200)}
+ ${chemu12_mol([[280,230,'H₃C'],[306,206,''],[332,230,'CH₃'],[306,172,'Br']],[[0,1],[1,2],[1,3]])}
+ ${chemu12_t(90,246,'2° carbocation',chemu12_D,11)}${chemu12_t(304,262,'2-bromopropane',chemu12_D,11)}${chemu12_t(180,280,'H went to the end carbon (CH₂)',chemu12_K,12)}`);
+
+/* 4 cation stability */
+{const one=(x,n,name,ex)=>chemu12_b(x,8,108,84,'#fff')+chemu12_t(x+54,32,ex,chemu12_K,13)+chemu12_t(x+54,58,name,chemu12_T,13)+chemu12_t(x+54,76,n+' C on the C⁺',chemu12_D,11);
+ S('chemu12_cat',`${chemu12_bg(120)}${one(8,1,'primary','CH₃CH₂⁺')}${one(126,2,'secondary','(CH₃)₂CH⁺')}${one(244,3,'tertiary','(CH₃)₃C⁺')}${arrow(40,108,320,108,chemu12_T)}${chemu12_t(180,104,'more stable',chemu12_T,11)}`)}
+
+/* 4 energy */
+S('chemu12_energy',`${chemu12_bg(190,'#fff')}${arrow(30,170,30,12)}${arrow(30,170,348,170)}${chemu12_t(20,20,'E',chemu12_D,12)}${chemu12_t(310,185,'progress',chemu12_D,11)}
+ ${stroke('M40 110C70 110 80 24 108 24S150 76 176 76S212 58 232 58S274 150 338 150',chemu12_R,2.6,'stroke-dasharray="6 4"')}
+ ${stroke('M40 110C70 110 80 52 108 52S150 100 176 100S212 82 232 82S274 150 338 150',chemu12_B,3)}
+ ${chemu12_t(155,32,'via 1° cation',chemu12_R,11,'start')}${chemu12_t(176,118,'via 2° cation',chemu12_B,11)}${chemu12_t(62,126,'start',chemu12_D,11)}${chemu12_t(318,162,'product',chemu12_D,11)}`);
+
+/* 5 syn and anti */
+{const ringa=(cx,cy)=>chemu12_hex(cx,cy,28);
+ const h=ringa(70,75);
+ S('chemu12_syn',`${chemu12_bg(150,'#fff')}${chemu12_mol([...h,[h[1][0]+26,h[1][1]-14,'CH₃'],[h[2][0]+26,h[2][1]+14,'CH₃']],[...chemu12_ringb(70,75,[1]),[1,6],[2,7]])}
+ ${chemu12_arrowT(144,75,212,'H₂, Pd')}
+ ${(()=>{const p=ringa(262,75);return chemu12_mol([...p,[p[1][0]+28,p[1][1]-16,'CH₃'],[p[2][0]+28,p[2][1]+16,'CH₃']],[...chemu12_ringb(262,75),[1,6,1,'w'],[2,7,1,'w']])})()}
+ ${chemu12_t(70,138,'1,2-dimethylcyclohexene',chemu12_D,11)}${chemu12_t(280,138,'cis (both wedges)',chemu12_T,11)}`);
+ const a=ringa(70,75),p=ringa(262,75);
+ S('chemu12_anti',`${chemu12_bg(150,'#fff')}${chemu12_mol(a,chemu12_ringb(70,75,[1]))}${chemu12_arrowT(122,75,200,'Br₂')}
+ ${chemu12_mol([...p,[p[1][0]+28,p[1][1]-16,'Br'],[p[2][0]+28,p[2][1]+16,'Br']],[...chemu12_ringb(262,75),[1,6,1,'w'],[2,7,1,'d']])}
+ ${chemu12_t(70,138,'cyclohexene',chemu12_D,11)}${chemu12_t(272,138,'trans (wedge + dash)',chemu12_T,11)}`)}
+S('chemu12_two',`${chemu12_bg(150)}${chemu12_mol([[20,90,''],[46,74,''],[72,90,'']],[[0,1],[1,2,2]])}${chemu12_t(46,118,'propene',chemu12_D,11)}
+ ${arrow(100,70,168,38)}${chemu12_t(112,36,'H₂O, H⁺',chemu12_T,11)}${arrow(100,94,168,122)}${chemu12_t(108,136,'1) BH₃ 2) H₂O₂',chemu12_T,11)}
+ ${chemu12_mol([[190,52,''],[216,36,''],[242,52,''],[216,8,'OH']],[[0,1],[1,2],[1,3]])}${chemu12_t(308,36,'propan-2-ol',chemu12_K,12)}
+ ${chemu12_mol([[190,126,''],[216,110,''],[242,126,''],[268,110,'OH']],[[0,1],[1,2],[2,3]])}${chemu12_t(316,134,'propan-1-ol',chemu12_K,12)}`);
+
+/* 6 bromonium: formation, then anti attack */
+S('chemu12_brom',`${chemu12_bg(260)}
+ ${chemu12_mol([[62,46,'H₂C'],[62,100,'H₂C'],[132,73,'Br'],[178,73,'Br']],[[0,1,2],[2,3]])}
+ ${chemu12_lp(132,73,90,15)}
+ ${chemu12_curl(68,73,92,88,122,76)}${chemu12_curl(130,56,104,20,72,40)}${chemu12_curl(155,71,162,40,176,58)}
+ ${arrow(210,73,240,73)}
+ ${chemu12_mol([[264,46,'H₂C'],[264,100,'H₂C'],[312,73,'Br']],[[0,1],[0,2],[1,2]])}${chemu12_t(330,62,'+',chemu12_R,18)}${chemu12_t(214,114,'+ Br⁻',chemu12_T,13)}
+ ${stroke('M12 134H348','#cfd6e2',1.5)}
+ ${chemu12_mol([[110,170,'H₂C'],[110,224,'H₂C'],[158,197,'Br'],[36,224,'Br']],[[0,1],[0,2],[1,2]])}${chemu12_t(174,184,'+',chemu12_R,18)}
+ ${chemu12_lp(36,224,0,16)}${chemu12_lp(36,224,90,15)}${chemu12_t(20,212,'−',chemu12_R,18)}
+ ${chemu12_curl(54,224,80,256,108,236)}${chemu12_curl(134,213,160,232,162,208)}
+ ${arrow(196,197,228,197)}
+ ${chemu12_mol([[270,197,'H₂C'],[308,197,'CH₂'],[252,162,'Br'],[326,232,'Br']],[[0,1],[0,2,1,'w'],[1,3,1,'d']])}
+ ${chemu12_t(288,252,'anti addition',chemu12_T,12)}${chemu12_t(104,252,'Br⁻ from the far side',chemu12_D,11)}`);
+
+S('chemu12_ex1',`${chemu12_bg(90,'#fff')}${chemu12_mol([[20,46,''],[48,30,''],[76,46,''],[104,30,''],[48,4+4,'']],[[0,1],[1,2,2],[2,3],[1,4]])}${chemu12_arrowT(132,40,190,'HBr')}${chemu12_mol([[214,56,''],[242,40,''],[270,56,''],[298,40,''],[228,16,''],[266,14,'Br']],[[0,1],[1,2],[2,3],[1,4],[1,5]])}${chemu12_t(62,80,'2-methylbut-2-ene',chemu12_D,11)}`);
+
+S('chemu12_wrong1',`${chemu12_bg(110,'#fff')}${toonAt('j','proud',8,18,1)}${chemu12_mol([[120,66,''],[150,46,''],[180,66,''],[210,46,'Br']],[[0,1],[1,2],[2,3]])}${chemu12_t(290,44,'1-bromopropane',chemu12_R,12)}${chemu12_t(290,66,'minor, not major ✗',chemu12_R,12)}`);
+
+/* 8 ferry */
+S('chemu12_ferry',`${chemu12_bg(150,'#d9eefc')}${chemu12_r(0,104,360,46,'#4a90c8')}<path d="M40 104h190l-20 26H60z" fill="#fff" stroke="${chemu12_K}" stroke-width="2"/>${chemu12_b(70,72,130,32,'#fff')}${[82,112,142,172].map(x=>chemu12_r(x,80,18,14,'#bfe0ff',`stroke="${chemu12_K}"`)).join('')}${chemu12_r(150,50,22,22,chemu12_R,`stroke="${chemu12_K}"`)}${chemu12_b(268,48,42,74,'#e3f6f4')}${chemu12_r(280,34,18,14,chemu12_D)}${chemu12_t(289,78,'70%',chemu12_K,11)}${chemu12_t(289,94,'alcohol',chemu12_K,9)}${chemu12_t(136,144,'BC ferry',chemu12_K,12)}`);
+
+/* 8 classes */
+{const g=(x,t,n,at,bs)=>chemu12_mol(at.map(([a,b,l])=>[x+a,b,l||'']),bs)+chemu12_t(x+30,112,t,chemu12_T,12)+chemu12_t(x+30,128,n,chemu12_D,10);
+ S('chemu12_class',`${chemu12_bg(140)}${g(20,'1°: propan-1-ol','1 C neighbour',[[8,70],[32,52],[56,70],[80,52,'OH']],[[0,1],[1,2],[2,3]])}${g(150,'2°: propan-2-ol','2 C neighbours',[[0,74],[30,56],[60,74],[30,26,'OH']],[[0,1],[1,2],[1,3]])}${g(262,'3° alcohol','3 C neighbours',[[0,78],[30,58],[60,78],[30,28],[62,34,'OH']],[[0,1],[1,2],[1,3],[1,4]])}`)}
+
+/* 9 oxidation flow */
+{const box=(x,y,w,a,b,f)=>chemu12_b(x,y,w,44,f)+chemu12_t(x+w/2,y+19,a,chemu12_K,13)+chemu12_t(x+w/2,y+35,b,chemu12_D,11);
+ S('chemu12_ox',`${chemu12_bg(250)}${box(6,14,104,'1° alcohol','RCH₂OH','#fff')}${box(130,14,100,'aldehyde','RCHO','#fff6d9')}${box(250,14,104,'acid','RCOOH','#fdecee')}
+ ${chemu12_arrowT(110,36,130,'')}${chemu12_arrowT(230,36,250,'')}${chemu12_t(120,76,'PCC stops here',chemu12_T,11,'start')}${stroke('M180 58V68','#0e7c75',2)}
+ ${arrow(58,58,58,92,chemu12_R)}${stroke('M58 92H302',chemu12_R,2.2)}${arrow(302,92,302,60,chemu12_R)}${chemu12_t(180,108,'Na₂Cr₂O₇, H⁺, water: all the way',chemu12_R,12)}
+ ${box(6,128,104,'2° alcohol','R₂CHOH','#fff')}${box(130,128,100,'ketone','R₂C=O','#e3f6f4')}${chemu12_arrowT(110,150,130,'')}${chemu12_t(240,154,'PCC or dichromate',chemu12_D,11,'start')}
+ ${box(6,192,104,'3° alcohol','R₃COH','#fff')}${chemu12_t(140,219,'no reaction ✗',chemu12_R,14,'start')}`)}
+
+/* 9 chromate ester elimination */
+S('chemu12_cr',`${chemu12_bg(180,'#fff')}${chemu12_mol([[118,80,'C'],[74,54,'R'],[74,106,'R'],[118,134,'H'],[166,64,'O'],[222,64,'Cr'],[222,22,'O'],[222,108,'O'],[280,64,'OH']],[[0,1],[0,2],[0,3],[0,4],[4,5],[5,6,2],[5,7,2],[5,8]])}
+ ${chemu12_mol([[40,142,'H₂O']],[])}${chemu12_lp(52,142,20,18)}
+ ${chemu12_curl(71,132,88,118,110,132)}${chemu12_curl(120,108,152,100,143,76)}${chemu12_curl(194,63,200,36,216,55)}
+ ${chemu12_t(292,126,'gives R₂C=O',chemu12_T,12)}${chemu12_t(292,144,'+ a Cr(IV) acid',chemu12_D,11)}${chemu12_t(180,171,'a chromate ester (from R₂CHOH)',chemu12_D,11)}`);
+
+/* 10 SN1 */
+S('chemu12_sn1',`${chemu12_bg(300)}
+ ${chemu12_mol([[76,50,'(CH₃)₃C'],[122,50,'O'],[150,74,'H'],[216,50,'H'],[264,50,'Br']],[[0,1],[1,2],[3,4]])}
+ ${chemu12_lp(122,50,90,14)}${chemu12_lp(122,50,235,14)}${chemu12_curl(128,36,170,6,212,38)}${chemu12_curl(240,48,246,18,262,36)}
+ ${chemu12_t(12,20,'1',chemu12_T,14,'start')}${arrow(180,80,180,108)}
+ ${chemu12_t(12,130,'2',chemu12_T,14,'start')}
+ ${chemu12_mol([[76,140,'(CH₃)₃C'],[140,140,'OH₂']],[[0,1]])}${chemu12_t(146,122,'+',chemu12_R,17)}${chemu12_curl(108,137,122,108,140,128)}
+ ${chemu12_arrowT(180,140,240,'water leaves')}${chemu12_t(290,145,'+ H₂O',chemu12_D,13)}${arrow(180,166,180,194)}
+ ${chemu12_t(12,218,'3',chemu12_T,14,'start')}
+ ${chemu12_mol([[76,232,'(CH₃)₃C']],[])}${chemu12_t(92,220,'+',chemu12_R,17)}${chemu12_mol([[150,232,'Br']],[])}${chemu12_lp(150,232,180,15)}${chemu12_lp(150,232,90,15)}${chemu12_t(170,220,'−',chemu12_R,18)}
+ ${chemu12_curl(133,234,112,262,88,240)}${chemu12_arrowT(192,232,232,'')}${chemu12_mol([[286,232,'(CH₃)₃C'],[326,232,'Br']],[[0,1]])}
+ ${chemu12_t(180,286,'3° cation, so SN1: 2-bromo-2-methylpropane',chemu12_K,11)}`);
+
+/* 10 SN2 with inversion */
+{const st=(x,y,w,d)=>chemu12_mol([[x,y,''],[x-4,y-40,'CH₃'],[x-40,y+16,''],[x+44,y-8,w],[x+34,y+32,d],[x-62,y-2,'']],[[0,1],[0,2],[2,5],[0,3,1,'w'],[0,4,1,'d']]);
+ S('chemu12_sn2',`${chemu12_bg(160,'#fff')}${st(70,80,'OTs','H')}${chemu12_arrowT(132,80,212,'NaCN','SN2')}${st(280,80,'H','CN')}${chemu12_t(70,146,'tosylate (shape kept)',chemu12_D,11)}${chemu12_t(280,146,'CN in, shape inverted',chemu12_T,11)}`)}
+
+S('chemu12_ex4',`${chemu12_bg(100,'#fff')}${chemu12_mol([[40,72,''],[70,54,''],[100,72,''],[70,20,'OH']],[[0,1],[1,2],[1,3]])}${chemu12_arrowT(130,54,226,'Na₂Cr₂O₇','H₂SO₄')}${chemu12_mol([[256,72,''],[286,54,''],[316,72,''],[286,20,'O']],[[0,1],[1,2],[1,3,2]])}`);
+{const tube=(x,c,t)=>`<path d="M${x} 10v58a18 18 0 0 0 36 0V10" fill="#fff" stroke="${chemu12_K}" stroke-width="2"/><path d="M${x+2} 40v28a16 16 0 0 0 32 0V40z" fill="${c}"/>`+chemu12_t(x+18,97,t,chemu12_D,11);
+ S('chemu12_tube',`${chemu12_bg(100,'#fff')}${tube(78,'#ef8a2b','Cr₂O₇²⁻')}${chemu12_arrowT(140,50,220,'ethanol')}${tube(246,'#4a9d62','Cr³⁺')}`)}
+S('chemu12_wrong2',`${chemu12_bg(110,'#fff')}${chemu12_mol([[140,76,''],[170,56,''],[200,76,''],[170,24,''],[206,34,'OH']],[[0,1],[1,2],[1,3],[1,4]])}<path d="M270 20v54a16 16 0 0 0 32 0V20" fill="#ef8a2b" stroke="${chemu12_K}" stroke-width="2"/>${toonAt('j','sad',20,18,1)}${chemu12_t(286,108,'still orange',chemu12_R,11)}`);
+
+/* 13 bakery */
+S('chemu12_bakery',`${chemu12_bg(140,'#fff6d9')}${chemu12_r(10,108,340,10,'#b98a5a')}${[40,92,144].map(x=>`<ellipse cx="${x}" cy="94" rx="24" ry="15" fill="#c98a4b" stroke="${chemu12_K}" stroke-width="2"/><path d="M${x-12} 92q8-10 14 0t12-2" fill="none" stroke="#7a4a22" stroke-width="3"/>`).join('')}
+ ${[70,122].map(x=>stroke(`M${x} 70q-8-10 0-20t0-20`,'#b0b8c8',2)).join('')}${chemu12_b(196,20,152,82,'#fff')}${(()=>{const h=chemu12_hex(232,58,18);return chemu12_mol([...h,[264,59,''],[284,47,''],[306,59,''],[328,47,'O']],[...chemu12_ringb(232,58,[0,2,4]),[1,6],[6,7,2],[7,8],[8,9,2]])})()}
+ ${chemu12_mol([],[])}${chemu12_t(272,96,'cinnamaldehyde',chemu12_D,10)}${chemu12_t(92,134,'cinnamon buns',chemu12_K,12)}`);
+
+S('chemu12_polar',`${chemu12_bg(150,'#fff')}${chemu12_mol([[150,88,'C'],[150,32,'O'],[108,114,'R'],[192,114,'R']],[[0,1,2],[0,2],[0,3]])}${chemu12_t(174,36,'δ−',chemu12_R,14)}${chemu12_t(128,86,'δ+',chemu12_B,14)}${chemu12_mol([[262,88,'Nu']],[])}${chemu12_lp(260,88,180,14)}${chemu12_t(279,77,'−',chemu12_R,16)}${chemu12_curl(243,87,210,62,162,84)}${chemu12_curl(146,60,118,48,139,36)}${chemu12_t(150,140,'attack at C, π pair moves to O',chemu12_D,11)}`);
+
+/* 14 NaBH4 */
+S('chemu12_nabh4',`${chemu12_bg(260)}
+ ${chemu12_mol([[40,84,'H₃B'],[92,84,'H'],[178,84,'C'],[178,34,'O'],[148,116,'R'],[212,116,'R′']],[[0,1],[2,3,2],[2,4],[2,5]])}${chemu12_t(44,66,'−',chemu12_R,18)}
+ ${chemu12_curl(66,82,112,40,170,76)}${chemu12_curl(181,60,210,54,190,40)}
+ ${chemu12_t(12,20,'1',chemu12_T,14,'start')}${chemu12_t(288,70,'H⁻ to C,',chemu12_D,12)}${chemu12_t(288,88,'π pair to O',chemu12_D,12)}
+ ${arrow(180,128,180,150)}${chemu12_t(12,166,'2',chemu12_T,14,'start')}
+ ${chemu12_mol([[80,200,'C'],[80,156+8,'O'],[48,228,'R'],[114,228,'R′'],[42,184,'H'],[160,164,'H'],[198,164,'OH']],[[0,1],[0,2],[0,3],[0,4],[5,6]])}
+ ${chemu12_lp(80,164,0,14)}${chemu12_t(96,152,'−',chemu12_R,18)}${chemu12_curl(98,162,126,142,154,156)}${chemu12_curl(178,162,186,136,200,152)}
+ ${arrow(222,200,252,200)}
+ ${chemu12_mol([[296,200,'C'],[296,164,'OH'],[266,228,'R'],[328,228,'R′'],[332,188,'H']],[[0,1],[0,2],[0,3],[0,4]])}
+ ${chemu12_t(178,196,'water gives H⁺',chemu12_D,11)}${chemu12_t(296,252,'alcohol',chemu12_T,12)}`);
+
+/* 14 Grignard */
+S('chemu12_grig',`${chemu12_bg(150,'#fff')}${chemu12_mol([[50,80,'BrMg'],[92,80,'CH₃'],[176,80,'C'],[176,32,'O'],[152,112,'H'],[208,112,'CH₃']],[[0,1],[2,3,2],[2,4],[2,5]])}
+ ${chemu12_curl(72,78,118,34,168,70)}${chemu12_curl(180,56,206,52,188,38)}
+ ${chemu12_arrowT(226,80,262,'H⁺')}${chemu12_mol([[288,80,''],[314,62,''],[340,80,''],[314,28,'OH']],[[0,1],[1,2],[1,3]])}
+ ${chemu12_t(176,142,'CH₃MgBr + ethanal gives propan-2-ol',chemu12_D,11)}`);
+
+/* 15 Tollens */
+{const tube=(x,f,m)=>`<path d="M${x} 20v90a24 24 0 0 0 48 0V20" fill="#fff" stroke="${chemu12_K}" stroke-width="2"/><path d="M${x+2} 60v50a22 22 0 0 0 44 0V60z" fill="${f}" ${m?`stroke="#6d7483" stroke-width="5"`:''}/>`;
+ S('chemu12_tollens',`${chemu12_bg(160)}${tube(70,'#c9ced8',true)}<path d="M80 70v40" stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none"/>${tube(240,'#e8f6ff')}${chemu12_t(94,154,'aldehyde: mirror',chemu12_K,12)}${chemu12_t(264,154,'ketone: clear',chemu12_K,12)}`)}
+
+/* 15 hemiacetal ring: chain HO-C5..C1=O, then ring with O and OH on C1 */
+{const c=[[52,96,''],[76,110,''],[100,96,''],[100,66,''],[76,52,''],[52,66,'']];
+ const p=chemu12_hex(264,76,30);p[2][2]='O';
+ S('chemu12_hemi',`${chemu12_bg(150,'#fff')}${chemu12_mol([[30,110,'HO'],[58,96,''],[58,66,''],[84,50,''],[110,66,''],[110,96,''],[136,112,'O']],[[0,1],[1,2],[2,3],[3,4],[4,5],[5,6,2]])}
+ ${arrow(158,76,196,76)}${arrow(196,84,158,84)}
+ ${chemu12_mol([...p,[p[1][0]+28,p[1][1]-16,'OH']],[...chemu12_ringb(264,76),[1,6]])}
+ ${chemu12_t(74,140,'5-hydroxypentanal',chemu12_D,11)}${chemu12_t(268,140,'cyclic hemiacetal',chemu12_T,11)}`)}
+
+/* 16 acyl substitution */
+S('chemu12_acyl',`${chemu12_bg(260)}${chemu12_t(12,20,'Addition',chemu12_T,12,'start')}
+ ${chemu12_mol([[88,80,'C'],[88,30,'O'],[50,104,'R'],[132,104,'Cl']],[[0,1,2],[0,2],[0,3]])}${chemu12_mol([[194,80,'Nu']],[])}${chemu12_lp(192,80,180,14)}${chemu12_t(211,69,'−',chemu12_R,16)}
+ ${chemu12_curl(175,79,140,52,99,75)}${chemu12_curl(84,55,56,42,77,32)}
+ ${arrow(228,80,258,80)}
+ ${chemu12_mol([[302,80,'C'],[302,34,'O'],[272,110,'R'],[336,108,'Cl'],[344,68,'Nu']],[[0,1],[0,2],[0,3],[0,4]])}${chemu12_t(320,30,'−',chemu12_R,18)}
+ ${stroke('M12 128H348','#cfd6e2',1.5)}${chemu12_t(12,148,'Elimination',chemu12_T,12,'start')}
+ ${chemu12_mol([[88,206,'C'],[88,156+8,'O'],[50,230,'R'],[132,230,'Cl'],[140,190,'Nu']],[[0,1],[0,2],[0,3],[0,4]])}
+ ${chemu12_lp(88,164,180,14)}${chemu12_t(104,154,'−',chemu12_R,18)}
+ ${chemu12_curl(70,164,52,188,83,186)}${chemu12_curl(112,220,108,244,130,242)}
+ ${arrow(176,206,208,206)}
+ ${chemu12_mol([[252,206,'C'],[252,164,'O'],[220,230,'R'],[290,230,'Nu']],[[0,1,2],[0,2],[0,3]])}${chemu12_t(328,212,'+ Cl⁻',chemu12_T,14)}`);
+{const names=['acyl chloride','anhydride','ester ≈ acid','amide'],c=['#fdecee','#fff6d9','#e8f1fd','#e3f6f4'];
+ S('chemu12_ladder',`${chemu12_bg(100,'#fff')}${names.map((n,i)=>chemu12_b(6+i*89,12,82,42,c[i])+chemu12_t(47+i*89,38,n,chemu12_K,11)).join('')}${arrow(330,74,30,74,chemu12_R)}${chemu12_t(180,92,'reacts faster toward the left',chemu12_R,12)}`)}
+
+/* 16 aspirin */
+{const ring=(cx,ester)=>{const h=chemu12_hex(cx,88,24);const at=[...h,[h[1][0]+14,h[1][1]-24,''],[h[1][0]+14,h[1][1]-50,'O'],[h[1][0]+38,h[1][1]-10,'OH']];
+  const b=[...chemu12_ringb(cx,88,[0,2,4]),[1,6],[6,7,2],[6,8]];
+  if(ester){at.push([h[2][0]+22,h[2][1]+12,'O'],[h[2][0]+22,h[2][1]+40,''],[h[2][0]+46,h[2][1]+54,''],[h[2][0]-2,h[2][1]+54,'O']);b.push([2,9],[9,10],[10,11],[10,12,2])}
+  else{at.push([h[2][0]+24,h[2][1]+14,'OH']);b.push([2,9])}
+  return chemu12_mol(at,b)};
+ S('chemu12_asp',`${chemu12_bg(190,'#fff')}${ring(46,false)}${chemu12_arrowT(132,88,220,'(CH₃CO)₂O','H⁺ cat.')}${ring(256,true)}${chemu12_t(48,182,'salicylic acid',chemu12_D,11)}${chemu12_t(270,182,'aspirin',chemu12_T,12)}`)}
+
+/* 17 map */
+{const box=(x,y,w,a,f='#fff')=>chemu12_b(x,y,w,32,f)+chemu12_t(x+w/2,y+21,a,chemu12_K,12);
+ const tag=(x,y,t,a='middle')=>chemu12_t(x,y,t,chemu12_T,10,a);
+ S('chemu12_map',`${chemu12_bg(310)}${box(128,8,104,'alkene','#fff6d9')}${box(8,84,104,'halide')}${box(128,84,104,'alcohol','#e3f6f4')}
+ ${box(116,162,124,'aldehyde / ketone','#e8f1fd')}${box(248,162,104,'acid','#fdecee')}${box(248,244,104,'ester')}
+ ${arrow(128,30,66,82)}${tag(62,50,'HX')}${arrow(180,40,180,82)}${tag(186,56,'H₂O/H⁺','start')}${tag(186,70,'or BH₃','start')}
+ ${arrow(160,84,160,42)}${tag(154,66,'H₂SO₄, heat','end')}
+ ${arrow(128,100,114,100)}${tag(62,132,'HBr, SOCl₂, PBr₃')}
+ ${arrow(166,116,166,160)}${tag(160,142,'oxidise','end')}${arrow(196,162,196,118)}${tag(202,142,'NaBH₄, RMgBr','start')}
+ ${arrow(240,178,248,178)}${tag(240,207,'Na₂Cr₂O₇')}${arrow(300,194,300,242)}${tag(294,222,'ROH, H⁺','end')}
+ ${chemu12_t(62,278,'work backwards',chemu12_R,13)}${arrow(200,274,124,274,chemu12_R)}`)}
+
+S('chemu12_tog',`${chemu12_bg(90,'#fff')}${chemu12_mol(chemu12_zz(4,14,56),[[0,1,2],[1,2],[2,3]])}${chemu12_arrowT(104,46,134,'1')}${chemu12_t(160,52,'A',chemu12_T,18)}${chemu12_arrowT(186,46,224,'2')}${chemu12_mol([...chemu12_zz(4,232,62),[310,14,'O'],[336,62,'OH']],[[0,1],[1,2],[2,3],[3,4,2],[3,5]])}`);
+S('chemu12_wrong3',`${chemu12_bg(110,'#fff')}${toonAt('j','happy',8,18,1)}<path d="M150 20v20l-28 48q-4 12 8 12h72q12 0 8-12l-28-48V20z" fill="#e8f6ff" stroke="${chemu12_K}" stroke-width="2"/>${[140,160,182].map((x,i)=>chemu12_c(x,84-i*7,5,'#fff')).join('')}${chemu12_t(280,56,'R–MgBr + H₂O',chemu12_K,13)}${chemu12_t(280,78,'gives R–H ✗',chemu12_R,13)}`);
+
+S('chemu12_willow',`${chemu12_bg(150,'#d9eefc')}${chemu12_r(0,118,360,32,'#4a90c8')}${chemu12_r(0,108,130,14,'#6aa84f')}<path d="M70 110V50" stroke="#7a4a22" stroke-width="12"/><circle cx="70" cy="46" r="30" fill="#8cc765" stroke="${chemu12_K}" stroke-width="2"/>${[46,58,70,82,94].map(x=>stroke(`M${x} 58q-6 24 2 46`,'#5d9b3f',2.5)).join('')}
+ ${chemu12_b(188,22,152,76,'#fff')}${chemu12_t(264,46,'willow bark',chemu12_K,12)}${chemu12_t(264,66,'salicin →',chemu12_T,12)}${chemu12_t(264,86,'salicylic acid',chemu12_R,12)}${arrow(112,56,184,56)}`);
+
+/* 21 reaction bench */
+{const L=(at,b)=>({at,b});
+ const mols={
+  p1:L([[0,0],[26,-16],[52,0],[78,-16,'OH']],[[0,1],[1,2],[2,3]]),
+  p2:L([[0,0],[28,-16],[56,0],[28,-46,'OH']],[[0,1],[1,2],[1,3]]),
+  tb:L([[0,0],[28,-16],[56,0],[28,-46],[56,-34,'OH']],[[0,1],[1,2],[1,3],[1,4]]),
+  ene:L([[0,0],[28,-16],[56,0]],[[0,1],[1,2,2]]),
+  ald:L([[0,0],[26,-16],[52,0],[78,-16,'O']],[[0,1],[1,2],[2,3,2]]),
+  ket:L([[0,0],[28,-16],[56,0],[28,-46,'O']],[[0,1],[1,2],[1,3,2]]),
+  acid:L([[0,0],[26,-16],[52,0],[52,-32,'O'],[78,-16,'OH']],[[0,1],[1,2],[2,3,2],[2,4]]),
+  br1:L([[0,0],[26,-16],[52,0],[78,-16,'Br']],[[0,1],[1,2],[2,3]]),
+  br2:L([[0,0],[28,-16],[56,0],[28,-46,'Br']],[[0,1],[1,2],[1,3]]),
+  tbr:L([[0,0],[28,-16],[56,0],[28,-46],[56,-34,'Br']],[[0,1],[1,2],[1,3],[1,4]]),
+  ibu:L([[0,0],[28,-16],[56,0],[28,-46]],[[0,1],[1,2,2],[1,3]])};
+ const starts=[['propan-1-ol','p1'],['propan-2-ol','p2'],['2-methylpropan-2-ol','tb'],['propene','ene'],['propanal','ald'],['propanone','ket']];
+ const reag=['PCC','Na₂Cr₂O₇, H⁺','NaBH₄','HBr','hot H₂SO₄'];
+ const no=why=>['no reaction','',why];
+ const T=[
+  [['propanal','ald','1° stops at aldehyde'],['propanoic acid','acid','1° goes to acid'],no('no C=O to reduce'),['1-bromopropane','br1','SN2 on 1°'],['propene','ene','water removed']],
+  [['propanone','ket','2° gives ketone'],['propanone','ket','2° gives ketone'],no('no C=O to reduce'),['2-bromopropane','br2','OH replaced by Br'],['propene','ene','water removed']],
+  [no('3°: no H on C'),no('3°: no H on C'),no('no C=O to reduce'),['2-bromo-2-methylpropane','tbr','SN1 on 3°'],['2-methylpropene','ibu','water removed']],
+  [no('PCC acts on alcohols'),no('no OH to oxidise'),no('C=C ignores H⁻'),['2-bromopropane','br2','Markovnikov'],['no alcohol','','acid adds H–OSO₃H; OH needs water']],
+  [no('PCC stops at aldehyde'),['propanoic acid','acid','aldehyde oxidised'],['propan-1-ol','p1','reduction'],no('no leaving group'),no('nothing to remove')],
+  [no('ketones resist'),no('ketones resist'),['propan-2-ol','p2','reduction'],no('no leaving group'),no('nothing to remove')]];
+ const draw=(k,cx)=>{const m=mols[k],xs=m.at.map(a=>a[0]),mid=(Math.min(...xs)+Math.max(...xs))/2;return chemu12_mol(m.at.map(([x,y,t])=>[cx+x-mid,120+y,t||'']),m.b)};
+ const sa=document.getElementById('chemu12_s'),rb=document.getElementById('chemu12_r');
+ const up=()=>{const s=+sa.value,r=+rb.value,[sn,sk]=starts[s],[pn,pk,why]=T[s][r];
+  document.getElementById('chemu12_os').textContent=sn;document.getElementById('chemu12_or').textContent=reag[r];
+  S('chemu12_bench',`${chemu12_bg(200,'#fff')}${draw(sk,66)}${chemu12_arrowT(130,100,222,reag[r])}${pk?draw(pk,290):chemu12_t(290,106,'✗',chemu12_R,40)}${chemu12_t(66,172,sn,chemu12_D,11)}${chemu12_t(290,172,pn,pk?chemu12_T:chemu12_R,12)}`);
+  document.getElementById('chemu12_pn').textContent=pn;document.getElementById('chemu12_pw').textContent=why};
+ sa.oninput=rb.oninput=up;up()}
+
+/* 21 yield */
+{const n=document.getElementById('chemu12_n'),y=document.getElementById('chemu12_y');
+ const up=()=>{const k=+n.value,p=+y.value/100,o=Math.pow(p,k);
+  let s=chemu12_bg(180,'#fff')+stroke('M30 150H348',chemu12_D,1.5)+[0,50,100].map(v=>chemu12_t(22,154-v*1.2,v,chemu12_D,10,'end')+stroke(`M30 ${150-v*1.2}H348`,'#e3e8f0',1)).join('');
+  for(let i=0;i<=k;i++){const v=Math.pow(p,i)*100,x=42+i*34;s+=chemu12_r(x,150-v*1.2,24,v*1.2,i===k?chemu12_T:'#9fc4f0',`stroke="${chemu12_K}"`)+chemu12_t(x+12,144-v*1.2,Math.round(v),chemu12_K,10)+chemu12_t(x+12,164,i,chemu12_D,10)}
+  S('chemu12_yield',s+chemu12_t(190,178,'% of product left after each step',chemu12_D,11));
+  document.getElementById('chemu12_on').textContent=k;document.getElementById('chemu12_oy').textContent=y.value+'%';
+  document.getElementById('chemu12_ov').textContent=(o*100).toFixed(1)+'%';
+  document.getElementById('chemu12_kp').textContent=(o*100).toFixed(1)+' mol'};
+ n.oninput=y.oninput=up;up()}
+
+S('chemu12_sum',`${chemu12_bg(100)}${[['alkene','add'],['alcohol','oxidise, swap, lose'],['C=O','add or swap']].map(([a,b],i)=>chemu12_b(8+i*118,20,108,60,['#fff6d9','#e3f6f4','#e8f1fd'][i])+chemu12_t(62+i*118,46,a,chemu12_K,14)+chemu12_t(62+i*118,66,b,chemu12_D,10)).join('')}`);
+S('chemu12_mile',`${chemu12_bg(136,'#fff6d9')}${stroke('M70 100L130 76L190 58L250 34',chemu12_T,3)}${[[70,100,'alkene'],[130,76,'alcohol'],[190,58,'ketone'],[250,34,'plan']].map(([x,y,t])=>chemu12_c(x,y,9,'#fff')+chemu12_t(x,y+24,t,chemu12_D,11)).join('')}<path d="M262 34V8l30 9-30 9" fill="${chemu12_R}" stroke="${chemu12_K}" stroke-width="2"/>${toonAt('j','cheer',288,44,.85)}`);
+</script>
+</body>
+</html>

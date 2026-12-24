@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Chemistry U11: Reaction mechanisms</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=STIX+Two+Text:ital,wght@0,500;1,500&family=Bangers&display=swap">
+<link rel="stylesheet" href="book.css">
+<style>
+/* this chapter only (shared look: book.css) */
+.parts .part>span{flex:1 1 100%}
+.chemu11go{display:block;margin-top:6px;font-size:13px;font-weight:700;color:var(--teal2)}
+.chemu11p{font-size:15px}
+.cover .ep{font-size:13px}
+.cover h1{font-size:36px;margin-top:6px}
+.cover .six{font-size:56px;top:34px}
+.mapc em{margin-left:auto;color:var(--dim);font-style:normal;white-space:nowrap}
+.board p{margin-top:6px}
+.tbl td,.tbl th{font-size:13px}
+</style>
+</head>
+<body>
+<div id="book">
+
+<!-- 1 -->
+<section class="pg" data-t="Cover">
+ <div class="cm cover">
+  <span class="six">U11</span>
+  <span class="ep">CHEMISTRY · UNIVERSITY YEAR 2</span>
+  <h1>Reaction<br>mechanisms</h1>
+  <p style="color:#1d2433;font-weight:700">Following the arrows</p>
+  <svg class="fig" viewBox="0 0 360 180" id="chemu11_cover"></svg>
+ </div>
+ <div class="quote">Squeeze lemon on salmon and the fishy smell fades. <b>Two electrons</b> moved.<small>This chapter shows where electrons go, step by step.</small></div>
+ <div class="cast">
+  <div><svg viewBox="0 0 80 80" data-who="j" data-mood="happy"></svg><span><b>Jun</b><br>Second year. Draws arrows very fast. Sometimes backwards.</span></div>
+  <div><svg viewBox="0 0 80 80" data-who="d" data-mood="point"></svg><span><b>Professor Delta</b><br>A cat shaped like Δ, the sign for “change”.</span></div>
+ </div>
+ <div class="mapc">
+  <div><b>?</b>Get ready<em>p. 2</em></div>
+  <div><b>01</b>Nucleophiles and electrophiles<em>p. 3</em></div>
+  <div><b>02</b>SN1 and SN2<em>p. 8</em></div>
+  <div><b>03</b>E1 and E2<em>p. 15</em></div>
+  <div><b style="color:var(--teal)">✎</b>Together<em>p. 19</em></div>
+  <div><b style="color:var(--coral)">✦</b>Explore: arrows inside you<em>p. 21</em></div>
+  <div><b style="color:var(--blue)">⚙</b>Tech tool: flip and rate<em>p. 22</em></div>
+  <div><b style="color:var(--violet)">✔</b>Review and boss battle<em>p. 23</em></div>
+  <div><b style="color:var(--violet)">⚑</b>Milestone check<em>p. 26</em></div>
+ </div>
+ <div class="hint">Swipe left or tap Next to turn the page →</div>
+</section>
+
+<!-- 2 -->
+<section class="pg" data-t="Get ready">
+ <div class="cm"><span class="nar">Warm-up</span>
+  <div class="say j" data-mood="proud"><div>Mechanisms are just arrows. I am great at arrows.</div></div>
+  <div class="say d" data-mood="think"><div>Every arrow means two electrons. Six quick checks first.</div></div></div>
+ <div class="ready"><div class="from">Chemistry U10 · Curved arrows</div>
+  <h4>1 &nbsp;Where does a curved arrow start?</h4>
+  <div class="part"><button class="reveal" data-a="At electrons: a lone pair or a bond.">Show answer</button></div>
+  <a class="chemu11go" href="chemu10.html#p5">Rusty? Chemistry U10 ›</a></div>
+ <div class="ready"><div class="from">Chemistry U10 · Formal charge</div>
+  <h4>2 &nbsp;How many lone pairs sit on O in <b>HO⁻</b>?</h4>
+  <div class="part"><button class="reveal" data-a="3 lone pairs and 1 bond. Charge: 6 − 6 − 1 = −1.">Show answer</button></div>
+  <a class="chemu11go" href="chemu10.html#p5">Rusty? Chemistry U10 ›</a></div>
+ <div class="ready"><div class="from">Chemistry U2 · Polarity</div>
+  <h4>3 &nbsp;In a C–Br bond, which atom is slightly positive?</h4>
+  <div class="part"><button class="reveal" data-a="Carbon (δ+). Br pulls the shared electrons more.">Show answer</button></div>
+  <a class="chemu11go" href="chemu2.html#p10">Rusty? Chemistry U2 ›</a></div>
+ <div class="ready"><div class="from">Chemistry U6 · Rate laws</div>
+  <h4>4 &nbsp;Rate = k[A]. You double [A]. What happens to the rate?</h4>
+  <div class="part"><button class="reveal" data-a="It doubles (first order in A).">Show answer</button></div>
+  <a class="chemu11go" href="chemu6.html#p5">Rusty? Chemistry U6 ›</a></div>
+ <div class="ready"><div class="from">Chemistry 12 · The slow step</div>
+  <h4>5 &nbsp;A reaction has two steps. Which one sets the speed?</h4>
+  <div class="part"><button class="reveal" data-a="The slow one, the rate-determining step.">Show answer</button></div>
+  <a class="chemu11go" href="chem3.html#p9">Rusty? Chemistry 12, chapter 3 ›</a></div>
+ <div class="ready"><div class="from">Chemistry U10 · R and S</div>
+  <h4>6 &nbsp;What is the mirror image of an (R) molecule with one stereocentre?</h4>
+  <div class="part"><button class="reveal" data-a="The (S) molecule, its enantiomer.">Show answer</button></div>
+  <a class="chemu11go" href="chemu10.html#p16">Rusty? Chemistry U10 ›</a></div>
+</section>
+
+<!-- 3 -->
+<section class="pg" data-ep="1" data-t="01 Fish and lemon">
+ <div class="strip"><div class="n">01</div><div><small>Episode 1 <span class="stars" data-ep="1"></span></small><h1>Nucleophiles and electrophiles</h1></div></div>
+ <div class="goal"><b>Learning<br>goal</b><div>Find the electron-rich and electron-poor spots in molecules, and join them with curved arrows.</div></div>
+ <div class="cm"><span class="nar">Lunch on the ferry to Victoria</span>
+  <svg class="fig" viewBox="0 0 360 140" id="chemu11_ferry"></svg>
+  <div class="say j" data-mood="confused"><div>Lemon on my salmon and the fishy smell goes. Magic?</div></div>
+  <div class="say d" data-mood="happy"><div>The smell is mostly an amine. Its N has a spare electron pair. The lemon's acid has an H it can take.</div></div></div>
+ <div class="think"><div class="tag">Think first</div>
+  <div class="q"><b>1</b><div>Trimethylamine is <b>(CH₃)₃N</b>. How many lone pairs on N? <button class="reveal" data-a="One. N has 5 outer electrons: 3 in bonds, 2 as a lone pair.">Answer</button></div></div>
+  <div class="q"><b>2</b><div>A charged salt or a small neutral molecule: which escapes into the air to your nose? <button class="reveal" data-a="The neutral molecule. Ions are held in the liquid, so the salt does not evaporate.">Answer</button></div></div></div>
+ <svg class="fig" viewBox="0 0 360 170" id="chemu11_lemon"></svg>
+ <div class="cap">Arrow 1: the N lone pair forms a new N–H bond. Arrow 2: the O–H pair stays on O. <b>A</b> = the rest of the acid.</div>
+</section>
+
+<!-- 4 -->
+<section class="pg" data-ep="1" data-t="01 Rich and poor">
+ <div class="board"><h4>Two characters</h4>
+  <p><b>Nucleophile</b> (Nu): a particle that <b>gives a pair</b> of electrons to form a new bond. It has a lone pair or a π bond.</p>
+  <p><b>Electrophile</b> (E): a particle that <b>accepts a pair</b> of electrons. It has a + charge, a δ+ atom, or room for more electrons.</p></div>
+ <svg class="fig" viewBox="0 0 360 150" id="chemu11_dipole"></svg>
+ <div class="cap">Bromomethane. Br pulls the pair, so C is δ+: an electrophile. HO⁻ is the nucleophile.</div>
+ <h2 class="sec">Why opposites meet</h2>
+ <p class="chemu11p">A region full of electrons is pulled toward a region short of electrons. The full outer orbital of the nucleophile overlaps an empty orbital on the electrophile. A new bond forms.</p>
+ <p class="chemu11p">Carbon can hold only 8 electrons. If a pair comes in to a full carbon, another pair must <b>leave</b>. The group that takes it is the <b>leaving group</b>.</p>
+ <div class="board"><h4>Three moves you will see again and again</h4>
+  <p>1. <b>Attack</b>: lone pair → atom (new bond).</p>
+  <p>2. <b>Leave</b>: bond → atom (the bond breaks).</p>
+  <p>3. <b>Proton transfer</b>: attack on H, and the old H bond leaves.</p></div>
+ <div class="side tip"><b>Words</b><span>A <b>base</b> gives a pair to an H. A <b>nucleophile</b> gives a pair to another atom, here carbon. One particle can do both.</span></div>
+</section>
+
+<!-- 5 -->
+<section class="pg" data-ep="1" data-t="01 Good leavers">
+ <h2 class="sec">What makes a good leaving group?</h2>
+ <p class="chemu11p">The leaving group walks off <b>with the pair</b>. It leaves easily if it is happy to hold it, which means it is a <b>weak base</b>. The acid made by adding H⁺ to it is then strong (low pKa).</p>
+ <svg class="fig" viewBox="0 0 360 220" id="chemu11_pka"></svg>
+ <div class="cap">pKa of the acid HX (typical textbook values). Further left = better leaving group X⁻.</div>
+ <table class="tbl"><tr><th>leaving group</th><td><b>I⁻</b></td><td><b>Br⁻</b></td><td><b>Cl⁻</b></td><td><b>H₂O</b></td><td><b>F⁻</b></td><td><b>HO⁻</b></td></tr>
+  <tr><th>quality</th><td>great</td><td>very good</td><td>good</td><td>good</td><td>poor</td><td>very poor</td></tr></table>
+ <div class="see"><b>See</b><div class="chemu11p">An alcohol, <b>R–OH</b>, will not let HO⁻ go. Add acid: it becomes <b>R–OH₂⁺</b>, and now neutral water can leave.</div></div>
+ <div class="side tip"><b>How we know</b><span>React <b>R–I</b>, <b>R–Br</b>, <b>R–Cl</b> and <b>R–F</b> with the same nucleophile and time them. The iodide is fastest and the fluoride barely moves, matching the order above.</span></div>
+</section>
+
+<!-- 6 -->
+<section class="pg" data-ep="1" data-t="01 Worked examples">
+ <div class="ex"><h4><span>Example 1</span>Which is the nucleophile in <b>CH₃S⁻ + CH₃I</b>?<em class="on">on-ramp</em></h4><div class="sol"><b>Solution</b>
+  <svg class="fig" viewBox="0 0 360 120" id="chemu11_ex1"></svg>
+  <b>CH₃S⁻</b> gives the pair<span class="why">S has 3 lone pairs and a − charge.</span>
+  the C of <b>CH₃I</b> takes it<span class="why">C is δ+, and I⁻ is a great leaving group.</span>
+  <div class="ans">CH₃S⁻ is Nu, CH₃I is E. Product CH₃SCH₃ + I⁻</div></div></div>
+ <div class="ex"><h4><span>Example 2</span>Draw the arrows for <b>NH₃ + H–Cl</b>.</h4><div class="sol"><b>Solution</b>
+  <svg class="fig" viewBox="0 0 360 130" id="chemu11_ex2"></svg>
+  arrow 1: N lone pair → H<span class="why">A new N–H bond.</span>
+  arrow 2: H–Cl bond → Cl<span class="why">H may hold only 2 electrons, so its old pair must go.</span>
+  <div class="ans">NH₄⁺ and Cl⁻</div></div></div>
+ <div class="ex"><h4><span>Example 3</span>Rank as leaving groups: <b>F⁻, I⁻, HO⁻, Cl⁻</b>.</h4><div class="sol"><b>Solution</b>
+  pKa of the acid: HI −10, HCl −7, HF 3.2, H₂O 15.7<span class="why">Lower pKa = stronger acid = weaker base left behind.</span>
+  <div class="ans">I⁻ &gt; Cl⁻ &gt; F⁻ &gt; HO⁻</div></div></div>
+</section>
+
+<!-- 7 -->
+<section class="pg" data-ep="1" data-t="01 Practice and mistakes">
+ <div class="prob"><div class="goalmini">You can read who gives and who takes.</div><h4>Problem set 1</h4>
+  <div class="parts">
+   <div class="part">(1) Is <b>CN⁻</b> a nucleophile or an electrophile? <button class="reveal" data-a="Nucleophile: it has a lone pair on C and a − charge.">Answer</button></div>
+   <div class="part">(2) Which atom of <b>(CH₃)₃C⁺</b> takes a pair? <button class="reveal" data-a="The central C. It has only 6 electrons and a + charge.">Answer</button></div>
+   <div class="part">(3) In <b>CH₃CH₂Cl</b>, which carbon is the electrophile? <button class="reveal" data-a="The one bonded to Cl (δ+).">Answer</button></div>
+   <div class="part">(4) Better leaving group: <b>Br⁻</b> or <b>HO⁻</b>? <button class="reveal" data-a="Br⁻. It is a far weaker base (HBr pKa about −9, water 15.7).">Answer</button></div>
+   <div class="part">(5) Water attacks <b>(CH₃)₃C⁺</b>. What charge does the new molecule have? <button class="reveal" data-a="+1, on O: it now has 3 bonds and 1 lone pair.">Answer</button></div>
+  </div></div>
+ <div class="cm"><span class="nar">Jun's notebook</span>
+  <svg class="fig" viewBox="0 0 360 110" id="chemu11_wrong1"></svg>
+  <div class="say j" data-mood="proud"><div>The H⁺ goes over to the nitrogen, so I drew the arrow from H⁺ to N.</div></div>
+  <div class="say d shout" data-mood="wow"><div><span class="sfx s">Empty!</span> H⁺ has no electrons to send. Arrows follow electrons, not atoms.</div></div>
+  <div class="say j" data-mood="facepalm"><div>Start at the pair. Point at the taker.</div></div></div>
+ <div class="warn"><h4>Common mistake</h4>
+  <p class="no">An arrow that starts at H⁺ or at a + charge.</p>
+  <p class="yes">An arrow starts at a lone pair or a bond.</p></div>
+ <div class="further"><div class="tag">Think further</div><p class="chemu11p"><b>NH₃</b> has a lone pair but <b>NH₄⁺</b> does not. Can NH₄⁺ be a nucleophile?</p>
+  <div class="part"><button class="reveal" data-a="No. All its outer electrons are in N–H bonds held tightly by a + charge. It can act as an acid instead.">Show answer</button></div></div>
+</section>
+
+<!-- 8 -->
+<section class="pg" data-ep="2" data-t="02 Two clocks">
+ <div class="strip"><div class="n">02</div><div><small>Episode 2 <span class="stars" data-ep="2"></span></small><h1>SN1 and SN2</h1></div></div>
+ <div class="goal"><b>Learning<br>goal</b><div>Tell the two substitution mechanisms apart by rate law, shape of the carbon, solvent and stereochemistry.</div></div>
+ <div class="cm"><span class="nar">A second-year lab at UBC</span>
+  <svg class="fig" viewBox="0 0 360 150" id="chemu11_lab"></svg>
+  <div class="say j" data-mood="wow"><div>Both flasks have a bromide and NaOH. I doubled the NaOH. One got faster, one did not care!</div></div>
+  <div class="say d" data-mood="point"><div>A rate law is a footprint of the mechanism. Read both.</div></div></div>
+ <table class="tbl"><tr><th>run (made-up data)</th><th>[RBr]</th><th>[HO⁻]</th><th>bromoethane rate</th><th>tert-butyl bromide rate</th></tr>
+  <tr><th>1</th><td>0.10</td><td>0.10</td><td>2.0</td><td>3.0</td></tr>
+  <tr><th>2</th><td>0.20</td><td>0.10</td><td>4.0</td><td>6.0</td></tr>
+  <tr><th>3</th><td>0.10</td><td>0.20</td><td>4.0</td><td>3.0</td></tr></table>
+ <div class="cap">Concentrations in mol/L. Rates in 10⁻⁴ mol/(L·s).</div>
+ <div class="think"><div class="tag">Think first</div>
+  <div class="q"><b>1</b><div>Rate law for bromoethane? <button class="reveal" data-a="rate = k[RBr][HO⁻]: each doubling doubles the rate.">Answer</button></div></div>
+  <div class="q"><b>2</b><div>Rate law for tert-butyl bromide? <button class="reveal" data-a="rate = k[RBr]: HO⁻ makes no difference.">Answer</button></div></div></div>
+</section>
+
+<!-- 9 -->
+<section class="pg" data-ep="2" data-t="02 SN2: one step">
+ <h2 class="sec">SN2: all at once</h2>
+ <p class="chemu11p"><b>S</b> = substitution, <b>N</b> = nucleophilic, <b>2</b> = two particles in the slow step. The nucleophile attacks from the side <b>opposite</b> the leaving group, while that group leaves.</p>
+ <svg class="fig" viewBox="0 0 360 340" id="chemu11_sn2"></svg>
+ <div class="cap">Top: the two arrows. Middle: the transition state (‡), with half-made and half-broken bonds. Bottom: the three H have flipped over, like an umbrella in wind.</div>
+ <div class="box"><h4>SN2</h4><div>One step. <b>rate = k[RX][Nu]</b>. Back-side attack. The carbon is <b>inverted</b> (Walden inversion).</div></div>
+ <svg class="fig" viewBox="0 0 360 160" id="chemu11_e2hill"></svg>
+ <div class="cap">Energy sketch: one hill, no intermediate.</div>
+ <p class="chemu11p"><b>Why the back side?</b> The front is blocked by the leaving group and its electrons. From behind, the nucleophile's pair can overlap the empty orbital of the C–Br bond that lies there.</p>
+</section>
+
+<!-- 10 -->
+<section class="pg" data-ep="2" data-t="02 SN1: two steps">
+ <h2 class="sec">SN1: leave first, attack later</h2>
+ <p class="chemu11p">The C–Br bond breaks on its own. This slow step leaves a <b>carbocation</b>: a flat carbon with 6 electrons and an empty p orbital. Then water attacks.</p>
+ <svg class="fig" viewBox="0 0 360 420" id="chemu11_sn1"></svg>
+ <div class="cap">tert-Butyl bromide in water gives 2-methylpropan-2-ol. A second water takes the extra H.</div>
+ <div class="box"><h4>SN1</h4><div>Steps with a carbocation. <b>rate = k[RX]</b>. The nucleophile joins <b>after</b> the slow step, so its concentration does not matter.</div></div>
+ <svg class="fig" viewBox="0 0 360 170" id="chemu11_e1hill"></svg>
+ <div class="cap">Energy sketch: the first hill is the tall one. The dip is the carbocation.</div>
+</section>
+
+<!-- 11 -->
+<section class="pg" data-ep="2" data-t="02 How we know">
+ <h2 class="sec">How we know: the handedness</h2>
+ <p class="chemu11p">A rate law counts particles. Stereochemistry shows <b>which side</b> the nucleophile came from.</p>
+ <svg class="fig" viewBox="0 0 360 200" id="chemu11_stereo"></svg>
+ <div class="cap">SN2 gives one mirror form. SN1 goes through a flat cation that can be hit from either face.</div>
+ <div class="board"><h4>What the flask shows</h4>
+  <p><b>SN2</b>: one stereocentre in, the <b>inverted</b> one out.</p>
+  <p><b>SN1</b>: nearly a <b>racemate</b> (50 : 50). Often a little more inversion, because the leaving group still shades one face.</p></div>
+ <h2 class="sec">Why the carbon type matters</h2>
+ <p class="chemu11p">Alkyl groups do two things. They <b>crowd</b> the back side (bad for SN2). They also <b>push electron density</b> toward a + carbon and spread the charge (good for SN1).</p>
+ <svg class="fig" viewBox="0 0 360 180" id="chemu11_types"></svg>
+ <div class="cap">Carbon type: count the carbons joined to the carbon that holds Br.</div>
+</section>
+
+<!-- 12 -->
+<section class="pg" data-ep="2" data-t="02 Choosing">
+ <h2 class="sec">Which path?</h2>
+ <table class="tbl"><tr><th></th><th>SN2</th><th>SN1</th></tr>
+  <tr><th>best carbon</th><td>methyl &gt; 1° &gt; 2°</td><td>3° &gt; 2°</td></tr>
+  <tr><th>nucleophile</th><td>strong (often −)</td><td>weak is fine (water, alcohol)</td></tr>
+  <tr><th>solvent</th><td>polar aprotic</td><td>polar protic</td></tr>
+  <tr><th>stereo</th><td>inversion</td><td>about racemic</td></tr></table>
+ <div class="board"><h4>Solvent words</h4>
+  <p><b>Polar protic</b>: has O–H or N–H (water, ethanol). It surrounds and steadies both ions, and holds the nucleophile back with hydrogen bonds.</p>
+  <p><b>Polar aprotic</b>: polar but no O–H or N–H (propanone, DMSO). The nucleophile stays “naked” and fast.</p></div>
+ <svg class="fig" viewBox="0 0 360 190" id="chemu11_rel"></svg>
+ <div class="cap">Rough SN2 rates compared with bromoethane (typical textbook values; sources differ a little).</div>
+ <div class="side"><b>Note</b><span>Primary halides almost never go SN1: a 1° carbocation is too unstable.</span></div>
+</section>
+
+<!-- 13 -->
+<section class="pg" data-ep="2" data-t="02 Worked examples">
+ <div class="ex"><h4><span>Example 4</span>(S)-2-bromobutane + <b>NaCN</b> in DMSO. Product?</h4><div class="sol"><b>Solution</b>
+  <svg class="fig" viewBox="0 0 360 130" id="chemu11_ex4"></svg>
+  2° carbon, strong nucleophile, aprotic solvent: SN2<span class="why">CN⁻ is a good nucleophile and a weak base.</span>
+  the centre inverts<span class="why">CN takes rank 1, just where Br was, so the letter flips.</span>
+  <div class="ans">(R)-2-methylbutanenitrile</div></div></div>
+ <div class="ex"><h4><span>Example 5</span>For an SN2 reaction, rate = 2.0 × 10⁻⁴ mol/(L·s) at [RBr] = [Nu] = 0.10 mol/L. Find k, then the rate at [RBr] = 0.30, [Nu] = 0.20 (made-up data).</h4><div class="sol"><b>Solution</b>
+  k = 2.0 × 10⁻⁴ ÷ (0.10 × 0.10) = 0.020 L/(mol·s)<span class="why">rate = k[RBr][Nu].</span>
+  rate = 0.020 × 0.30 × 0.20 = 1.2 × 10⁻³<span class="why">3 times the RBr and 2 times the Nu: 6 times faster.</span>
+  <div class="ans">1.2 × 10⁻³ mol/(L·s)</div></div></div>
+ <div class="ex"><h4><span>Example 6</span>(R)-3-bromo-3-methylhexane is warmed in water. What comes out?</h4><div class="sol"><b>Solution</b>
+  3° carbon, weak nucleophile, protic solvent: SN1<span class="why">The 3° cation is steady enough to form.</span>
+  water hits either flat face<span class="why">The stereocentre's memory is lost in the flat cation.</span>
+  <div class="ans">about racemic 3-methylhexan-3-ol</div></div></div>
+</section>
+
+<!-- 14 -->
+<section class="pg" data-ep="2" data-t="02 Practice and mistakes">
+ <div class="prob"><div class="goalmini">You can pick SN1 or SN2.</div><h4>Problem set 2</h4>
+  <div class="parts">
+   <div class="part">(1) Bromomethane + HO⁻. Which mechanism? <button class="reveal" data-a="SN2: a methyl carbon is wide open, and its cation is very unstable.">Answer</button></div>
+   <div class="part">(2) Rate law of an SN1 reaction? <button class="reveal" data-a="rate = k[RX].">Answer</button></div>
+   <div class="part">(3) SN2: you halve [Nu]. Rate? <button class="reveal" data-a="It halves.">Answer</button></div>
+   <div class="part">(4) Faster SN1: 2-bromo-2-methylpropane or 1-bromobutane? <button class="reveal" data-a="2-bromo-2-methylpropane, which gives a 3° cation.">Answer</button></div>
+   <div class="part">(5) Which solvent helps SN2 more: ethanol or propanone? <button class="reveal" data-a="Propanone (aprotic): it does not hydrogen bond to the nucleophile.">Answer</button></div>
+  </div></div>
+ <div class="cm"><span class="nar">Jun's shortcut</span>
+  <div class="say j" data-mood="proud"><div>SN2 means two steps, SN1 means one step. Easy.</div></div>
+  <div class="say d shout" data-mood="laugh"><div><span class="sfx s">Swap!</span> The number counts particles in the slow step, not the steps.</div></div>
+  <div class="say j" data-mood="facepalm"><div>So SN2 is one step with two partners.</div></div></div>
+ <div class="warn"><h4>Common mistake</h4>
+  <p class="no">SN1 = one step, SN2 = two steps.</p>
+  <p class="yes">SN1: one particle in the slow step (two or three steps). SN2: two particles (one step).</p></div>
+ <div class="further"><div class="tag">Think further</div><p class="chemu11p">2-bromo-3-methylbutane in water gives mostly 2-methylbutan-2-ol: the OH is not where the Br was. Why?</p>
+  <div class="part"><button class="reveal" data-a="The 2° cation forms, then an H (with its pair) slides over from carbon 3. That makes a steadier 3° cation, and water attacks there. This is a hydride shift.">Show answer</button></div></div>
+</section>
+
+<!-- 15 -->
+<section class="pg" data-ep="3" data-t="03 Making a double bond">
+ <div class="strip"><div class="n">03</div><div><small>Episode 3 <span class="stars" data-ep="3"></span></small><h1>E1 and E2</h1></div></div>
+ <div class="goal"><b>Learning<br>goal</b><div>Draw both elimination mechanisms, predict the main alkene, and judge elimination against substitution.</div></div>
+ <div class="cm"><span class="nar">Same bottle, new recipe</span>
+  <svg class="fig" viewBox="0 0 360 140" id="chemu11_two"></svg>
+  <div class="say j" data-mood="confused"><div>I wanted an alcohol. I got a gas that turns bromine water colourless!</div></div>
+  <div class="say d" data-mood="happy"><div>Your base took an H instead of attacking C. That is <b>elimination</b>: it makes C=C.</div></div></div>
+ <div class="think"><div class="tag">Think first</div>
+  <div class="q"><b>1</b><div>To make C=C from <b>CH₃CH₂Br</b>, which two things must leave? <button class="reveal" data-a="Br from one carbon and an H from the carbon next door (the β carbon).">Answer</button></div></div>
+  <div class="q"><b>2</b><div>Can <b>CH₃Br</b> do this? <button class="reveal" data-a="No. There is no neighbouring carbon.">Answer</button></div></div></div>
+</section>
+
+<!-- 16 -->
+<section class="pg" data-ep="3" data-t="03 E2: one step">
+ <h2 class="sec">E2: three arrows at once</h2>
+ <p class="chemu11p">A strong base pulls a β H, the C–H pair becomes the π bond, and the leaving group goes. All in one step: <b>rate = k[RX][base]</b>.</p>
+ <svg class="fig" viewBox="0 0 360 200" id="chemu11_e2"></svg>
+ <div class="cap">Ethoxide on bromoethane. The H and the Br point in opposite directions. (With this 1° bromide, SN2 usually wins; a bulky base gives mostly ethene.)</div>
+ <h2 class="sec">Why the H must be “anti”</h2>
+ <p class="chemu11p">The new π bond is made from two orbitals that must lie side by side. That works best when H and Br are <b>180° apart</b> (anti-periplanar).</p>
+ <svg class="fig" viewBox="0 0 360 190" id="chemu11_newman"></svg>
+ <div class="cap">2-bromobutane seen down C2–C3, with a C3 H anti to Br. Left: the CH₃ groups are far apart, giving <i>trans</i>-but-2-ene. Right: they are close, giving <i>cis</i>. The left shape is lower in energy, so trans is the major one.</div>
+</section>
+
+<!-- 17 -->
+<section class="pg" data-ep="3" data-t="03 E1 and Zaitsev">
+ <h2 class="sec">E1: leave first, then lose H</h2>
+ <p class="chemu11p">The slow step is the same as in SN1: a carbocation forms. Then a weak base takes an H from a <b>neighbouring</b> carbon. <b>rate = k[RX]</b>.</p>
+ <svg class="fig" viewBox="0 0 360 310" id="chemu11_e1"></svg>
+ <div class="cap">From the tert-butyl cation: water takes a β H, and the C–H pair makes C=C (2-methylpropene).</div>
+ <div class="board"><h4>Zaitsev's rule</h4>
+  <p>The main alkene is usually the one with <b>more carbon groups</b> on the C=C, because it is the more stable one.</p></div>
+ <svg class="fig" viewBox="0 0 360 170" id="chemu11_zait"></svg>
+ <div class="cap">2-bromobutane + ethoxide in ethanol, heated (typical textbook values).</div>
+ <div class="side tip"><b>Exception</b><span>A <b>bulky</b> base such as tert-butoxide, <b>(CH₃)₃CO⁻</b>, grabs the easiest H on the outside. It gives more of the less crowded alkene (the <b>Hofmann</b> product).</span></div>
+</section>
+
+<!-- 18 -->
+<section class="pg" data-ep="3" data-t="03 Who wins?">
+ <h2 class="sec">Substitution or elimination?</h2>
+ <p class="chemu11p">The same pieces can do four things. Ask in this order:</p>
+ <svg class="fig" viewBox="0 0 360 430" id="chemu11_flow"></svg>
+ <div class="cap">A first guide, not a law. Real flasks often give mixtures.</div>
+ <div class="box"><h4>Heat favours elimination</h4><div>Elimination turns two particles into three, so entropy rises. In ΔG = ΔH − TΔS, a higher T makes that count for more (<a href="chemu7.html#p11">Chemistry U7</a>).</div></div>
+ <div class="side"><b>Recall</b><span>Strong bases: HO⁻, CH₃CH₂O⁻, (CH₃)₃CO⁻. Good nucleophiles that are weak bases: I⁻, CN⁻, CH₃S⁻.</span></div>
+</section>
+
+<!-- 19 -->
+<section class="pg" data-ep="3" data-t="03 Examples and Together">
+ <div class="ex"><h4><span>Example 7</span>2-bromo-2-methylbutane + ethoxide, heated. Major alkene?</h4><div class="sol"><b>Solution</b>
+  3° halide + strong base: E2<span class="why">SN2 is blocked at a 3° carbon.</span>
+  two kinds of β H give 2-methylbut-2-ene or 2-methylbut-1-ene<span class="why">The first has 3 carbon groups on C=C, the second 2.</span>
+  <div class="ans">mostly 2-methylbut-2-ene (about 70%)</div></div></div>
+ <div class="ex"><h4><span>Example 8</span>Same bromide with tert-butoxide?</h4><div class="sol"><b>Solution</b>
+  the base is bulky<span class="why">An H on an outer CH₃ is far easier to reach.</span>
+  <div class="ans">mostly 2-methylbut-1-ene (about 70%, Hofmann)</div></div></div>
+ <div class="ex"><h4><span>Example 9</span>1-bromobutane with <b>(a)</b> NaI in propanone, <b>(b)</b> KOC(CH₃)₃, heated.</h4><div class="sol"><b>Solution</b>
+  (a) SN2 gives 1-iodobutane<span class="why">I⁻ is a great nucleophile and a very weak base.</span>
+  (b) E2 gives but-1-ene<span class="why">A bulky base cannot get to the carbon, but it can reach an H.</span>
+  <div class="ans">one bromide, two products: the partner decides</div></div></div>
+ <div class="together"><div class="tag">Together</div>
+  <p>Warm <b>(CH₃)₃CBr</b> in water. Fill in the story: tap a tile, then a box.</p>
+  <svg class="fig" viewBox="0 0 360 100" id="chemu11_tog"></svg>
+  <p style="margin-top:8px"><b>1</b> Slow step: the bond that breaks is <span class="blank" data-k="C–Br"></span></p>
+  <p><b>2</b> That leaves a <span class="blank" data-k="carbocation"></span></p>
+  <p><b>3</b> Water attacking C gives the <span class="blank" data-k="SN1"></span> product</p>
+  <p><b>4</b> Water taking a β H gives the <span class="blank" data-k="E1"></span> product</p>
+  <p><b>5</b> Both have rate = k times <span class="blank" data-k="[RBr]"></span></p>
+  <div class="picks"><button>SN1</button><button>C–C</button><button>[RBr]</button><button>carbocation</button><button>E1</button><button>[H₂O]</button><button>C–Br</button><button>carbanion</button></div>
+  <p class="done">Both roads share the slow step: 2-methylpropan-2-ol (mostly) and some 2-methylpropene.</p></div>
+</section>
+
+<!-- 20 -->
+<section class="pg" data-ep="3" data-t="03 Practice and mistakes">
+ <div class="prob"><div class="goalmini">You can handle eliminations.</div><h4>Problem set 3</h4>
+  <div class="parts">
+   <div class="part">(1) Rate law of E2? <button class="reveal" data-a="rate = k[RX][base].">Answer</button></div>
+   <div class="part">(2) Which angle between H and leaving group is best for E2? <button class="reveal" data-a="180° (anti-periplanar).">Answer</button></div>
+   <div class="part">(3) Name the β carbons of 2-bromopropane. <button class="reveal" data-a="Carbons 1 and 3. Both give the same alkene, propene.">Answer</button></div>
+   <div class="part">(4) Zaitsev product from 2-bromo-3-methylbutane? <button class="reveal" data-a="2-methylbut-2-ene (3 carbon groups on C=C).">Answer</button></div>
+   <div class="part">(5) E1 or E2: you double the base and the rate does not change. <button class="reveal" data-a="E1: the base is not in the slow step.">Answer</button></div>
+  </div></div>
+ <div class="cm"><span class="nar">Jun pulls an H</span>
+  <svg class="fig" viewBox="0 0 360 120" id="chemu11_wrong3"></svg>
+  <div class="say j" data-mood="cheer"><div>I took an H from the same carbon as the Br. Instant double bond!</div></div>
+  <div class="say d shout" data-mood="wow"><div><span class="sfx s">Nope!</span> A double bond needs <b>two</b> carbons. Take the H from the neighbour.</div></div></div>
+ <div class="warn"><h4>Common mistake</h4>
+  <p class="no">H and Br leave from the same carbon.</p>
+  <p class="yes">Br leaves from the α carbon, H from a β carbon next to it.</p></div>
+ <div class="further"><div class="tag">Think further</div><p class="chemu11p">In cyclohexane rings, E2 happens only when the H and the leaving group are both <b>axial</b> (one up, one down). Why?</p>
+  <div class="part"><button class="reveal" data-a="On neighbouring ring carbons, only the axial-up and axial-down pair are 180° apart. That is the anti-periplanar shape E2 needs.">Show answer</button></div></div>
+</section>
+
+<!-- 21 -->
+<section class="pg explore" data-t="Explore: arrows inside you">
+ <div class="strip"><div class="n">✦</div><div><small>Explore &amp; connect</small><h1>Arrows inside you</h1></div></div>
+ <div class="cm"><span class="nar">On the Whistler gondola, heart racing</span>
+  <svg class="fig" viewBox="0 0 360 200" id="chemu11_sam"></svg>
+  <p class="chemu11p">Your body makes <b>adrenaline</b> by adding a CH₃ to <b>noradrenaline</b>. The CH₃ comes from <b>SAM</b> (S-adenosylmethionine).</p>
+  <p class="chemu11p">It is an <b>SN2</b>: the N lone pair attacks the CH₃, and the sulfur leaves with its old pair. Sulfur was positive, so it is a fine leaving group. An enzyme holds the two in line for back-side attack.</p></div>
+ <div class="cm"><span class="nar">The same idea, the harmful side</span>
+  <p class="chemu11p">Some chemicals are strong electrophiles that hand carbon groups to the N atoms of DNA. This can cause mutations, so chemists treat many alkyl halides with gloves and a fume hood. A few cancer medicines use the same reaction on purpose against fast-dividing cells.</p></div>
+ <div class="further"><div class="tag">Try it</div><p class="chemu11p">Why is a CH₃ the easiest carbon group to hand over by SN2?</p>
+  <div class="part"><button class="reveal" data-a="A methyl carbon has only small H atoms around it, so the back side is wide open.">Show idea</button></div></div>
+</section>
+
+<!-- 22 -->
+<section class="pg tool" data-t="Tech tool: flip and rate">
+ <div class="strip"><div class="n">⚙</div><div><small>Tech tool</small><h1>Flip and rate</h1></div></div>
+ <div class="cm"><svg class="fig" viewBox="0 0 360 300" id="chemu11_sim"></svg>
+  <label>Reaction progress: <span id="chemu11_op"></span><input type="range" id="chemu11_p" min="0" max="100" step="5" value="0"></label>
+  <div class="read"><div>stage<b id="chemu11_st"></b></div><div>stereocentre<b id="chemu11_rs"></b></div></div></div>
+ <div class="cm"><svg class="fig" viewBox="0 0 360 120" id="chemu11_sim2"></svg>
+  <label>[RBr]: <span id="chemu11_oa"></span><input type="range" id="chemu11_a" min="0.1" max="0.5" step="0.1" value="0.1"></label>
+  <label>[Nu]: <span id="chemu11_ob"></span><input type="range" id="chemu11_b" min="0.1" max="0.5" step="0.1" value="0.1"></label>
+  <label>Mechanism (left SN2, right SN1): <span id="chemu11_om"></span><input type="range" id="chemu11_m" min="0" max="1" step="1" value="0"></label>
+  <div class="read"><div>times the starting rate<b id="chemu11_rr"></b></div></div></div>
+ <div class="think"><div class="tag">Try these</div>
+  <div class="q"><b>1</b><div>At what progress are the three groups flat? <button class="reveal" data-a="50%: the transition state, at the top of the hill.">Answer</button></div></div>
+  <div class="q"><b>2</b><div>SN2: set both sliders to 0.3. Rate factor? <button class="reveal" data-a="3 × 3 = 9 times.">Answer</button></div></div>
+  <div class="q"><b>3</b><div>Switch to SN1 and keep them at 0.3. Now? <button class="reveal" data-a="3 times: only [RBr] counts.">Answer</button></div></div></div>
+ <div class="side"><b>Model</b><span>The hill and the shapes are a sketch. It shows (S)-2-bromobutane + HO⁻ going by SN2.</span></div>
+</section>
+
+<!-- 23 -->
+<section class="pg review" data-t="Review: summary">
+ <div class="strip"><div class="n">✔</div><div><small>Chapter review</small><h1>The whole chapter</h1></div></div>
+ <div class="board"><h4>Arrows</h4>
+  <p>An arrow moves a <b>pair</b>: from a lone pair or bond, to the taker.</p>
+  <p><b>Nucleophile</b> gives, <b>electrophile</b> takes.</p>
+  <p>Good leaving group = weak base.</p></div>
+ <table class="tbl"><tr><th></th><th>SN2</th><th>SN1</th><th>E2</th><th>E1</th></tr>
+  <tr><th>steps</th><td>1</td><td>2+</td><td>1</td><td>2</td></tr>
+  <tr><th>rate</th><td>k[RX][Nu]</td><td>k[RX]</td><td>k[RX][B]</td><td>k[RX]</td></tr>
+  <tr><th>likes</th><td>methyl, 1°</td><td>3°, weak Nu</td><td>strong base, heat</td><td>3°, weak base, heat</td></tr></table>
+ <div class="sum"><h4>Shape</h4><p class="chemu11p"><span class="hl">SN2 inverts</span>. <span class="hl">SN1 gives about a racemate</span>. <span class="hl">E2 wants H anti to X</span>. <span class="hl">Zaitsev</span>: the more substituted alkene, unless the base is bulky.</p></div>
+ <svg class="fig" viewBox="0 0 360 140" id="chemu11_map"></svg>
+</section>
+
+<!-- 24 -->
+<section class="pg review" data-t="Review: 1–7">
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>1 &nbsp;A nucleophile…</h4>
+  <div class="mc">
+   <button data-w="That is an electrophile. In HO⁻ + CH₃Br the C takes the pair and HO⁻ brings 2 electrons. Rule: nucleophiles give pairs.">accepts an electron pair</button>
+   <button data-r="It brings a pair to form a new bond.">donates an electron pair</button>
+   <button data-w="An arrow moves 2 electrons, not protons: in NH₃ + H⁺ the N gives 2 electrons and H⁺ gives 0. Rule: nucleophiles give pairs.">donates an H⁺</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>2 &nbsp;Which is the best leaving group?</h4>
+  <div class="mc">
+   <button data-w="HF has pKa 3.2, far above HI at −10, so F⁻ is a much stronger base. Rule: weak bases leave best.">F⁻</button>
+   <button data-w="Water has pKa 15.7, so HO⁻ is a strong base and clings on. Rule: weak bases leave best.">HO⁻</button>
+   <button data-r="HI has pKa about −10, so I⁻ is a very weak base.">I⁻</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>3 &nbsp;In <b>CN⁻ + CH₃CH₂Br</b>, describe the two curved arrows.</h4>
+  <div class="part"><button class="reveal" data-a="One from the C lone pair of CN⁻ to the CH₂ carbon; one from the C–Br bond to Br.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>4 &nbsp;In an SN2, [RX] is doubled and [Nu] is tripled. The rate is…</h4>
+  <div class="mc">
+   <button data-w="2 + 3 = 5 adds the factors. With rate = k(2)(3) you get 6. Rule: multiply the factors in a rate law.">5 times</button>
+   <button data-r="2 × 3 = 6.">6 times</button>
+   <button data-w="2 times is the SN1 answer, where [Nu] is missing: 2 × 1 = 2. Rule: SN2 rate depends on both.">2 times</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>5 &nbsp;(R)-2-bromooctane + HO⁻ reacts by SN2. Give the product.</h4>
+  <div class="part"><button class="reveal" data-a="(S)-octan-2-ol. Back-side attack inverts the centre, and OH takes rank 1 where Br was.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>6 &nbsp;Which reacts fastest by SN1?</h4>
+  <div class="mc">
+   <button data-w="1-bromobutane would give a 1° cation: only 1 carbon group to help, against 3. Rule: SN1 speed follows cation stability.">1-bromobutane</button>
+   <button data-w="2-bromobutane gives a 2° cation, with 2 carbon groups; a 3° one has 3. Rule: SN1 speed follows cation stability.">2-bromobutane</button>
+   <button data-r="It gives a 3° cation.">2-bromo-2-methylpropane</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>7 &nbsp;Why can an alcohol react with HBr but hardly with NaBr?</h4>
+  <div class="part"><button class="reveal" data-a="Acid protonates the OH, so the leaving group is neutral water instead of HO⁻. NaBr supplies no H⁺.">Show solution</button></div></div>
+</section>
+
+<!-- 25 -->
+<section class="pg review boss" data-t="Review: 8–15 boss battle">
+ <div class="strip"><div class="n">☠</div><div><small>Problems 8–15</small><h1>Boss battle!</h1></div></div>
+ <div class="hp">BOSS HP <i></i></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>8 &nbsp;Main product: 2-bromobutane + ethoxide, heated?</h4>
+  <div class="mc">
+   <button data-w="But-1-ene has 1 carbon group on C=C; but-2-ene has 2, and is about 80% of the mix. Rule: Zaitsev favours more carbon groups.">but-1-ene</button>
+   <button data-r="E2 with a small base follows Zaitsev; trans is the major one.">but-2-ene</button>
+   <button data-w="Butane would need H added, not removed: C₄H₉Br loses HBr to give C₄H₈, not C₄H₁₀. Rule: elimination makes a π bond.">butane</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>9 &nbsp;Draw in words the E2 arrows for ethoxide + 2-bromopropane.</h4>
+  <div class="part"><button class="reveal" data-a="(1) O lone pair to a β H. (2) That C–H bond to the space between the two carbons. (3) C–Br bond to Br. Product: propene, ethanol, Br⁻.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>10 &nbsp;(S)-3-bromo-3-methylhexane warmed in methanol gives…</h4>
+  <div class="mc">
+   <button data-w="Pure inversion would need back-side SN2, blocked by 3 carbon groups. The flat cation gives about 50 : 50. Rule: SN1 loses the handedness.">only the inverted ether</button>
+   <button data-r="A flat cation is attacked from both faces.">about racemic ether</button>
+   <button data-w="Keeping 100% would mean methanol always used the face Br left from, but it can use either of 2 faces. Rule: SN1 loses the handedness.">only the retained ether</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>11 &nbsp;Rate = 4.5 × 10⁻⁵ mol/(L·s) with [RBr] = 0.15 mol/L, for an SN1. Find k, and the rate at 0.40 mol/L (made-up data).</h4>
+  <div class="part"><button class="reveal" data-a="k = 4.5 × 10⁻⁵ ÷ 0.15 = 3.0 × 10⁻⁴ s⁻¹. Rate = 3.0 × 10⁻⁴ × 0.40 = 1.2 × 10⁻⁴ mol/(L·s).">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>12 &nbsp;Best way to make 1-cyanopropane, <b>CH₃CH₂CH₂CN</b>?</h4>
+  <div class="mc">
+   <button data-r="1° carbon, strong nucleophile, aprotic solvent: clean SN2.">1-bromopropane + NaCN in DMSO</button>
+   <button data-w="Propan-1-ol has HO⁻ as its leaving group (water pKa 15.7), far worse than Br⁻ (HBr −9). Rule: use a good leaving group.">propan-1-ol + NaCN</button>
+   <button data-w="2-bromopropane puts CN on carbon 2, giving a branched chain, not CN on carbon 1. Rule: substitution puts Nu where X was.">2-bromopropane + NaCN</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>13 &nbsp;Make 2-methylpropene from 2-bromo-2-methylpropane. Which conditions, and why not water?</h4>
+  <div class="part"><button class="reveal" data-a="A strong base such as ethoxide or tert-butoxide, heated (E2). Water is a weak base: it would give mostly the SN1 alcohol.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>14 &nbsp;Make pentanenitrile, <b>CH₃(CH₂)₃CN</b>, from 1-bromobutane. Give the reagent, the mechanism and the carbons added.</h4>
+  <div class="part"><button class="reveal" data-a="NaCN in DMSO, SN2. The CN group adds 1 carbon (4 → 5).">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>15 &nbsp;Neopentyl bromide, <b>(CH₃)₃CCH₂Br</b>, is 1° yet very slow in SN2. Why?</h4>
+  <div class="mc">
+   <button data-w="Count the carbons on the CH₂Br carbon: only 1, so it is 1°, not 3°. Rule: classify the carbon holding Br.">it is really 3°</button>
+   <button data-r="The bulky group on the next carbon blocks the back side.">the back side is crowded</button>
+   <button data-w="Br⁻ is still a very good leaving group (HBr pKa about −9), the same as in bromoethane. Rule: compare what is different.">Br⁻ is a bad leaving group</button>
+  </div></div>
+ <div class="cm clear"><span class="sfx">Chapter clear!</span>
+  <div class="say j" data-mood="cheer"><div>I can follow the electrons!</div></div></div>
+</section>
+
+<!-- 26 -->
+<section class="pg" data-t="Milestone check">
+ <h2 class="sec">Milestone check</h2>
+ <div class="cm"><svg class="fig" viewBox="0 0 360 120" id="chemu11_mile"></svg>
+  <div class="say d" data-mood="point"><div>Milestone 5 asks you to draw mechanisms with curved arrows. Try these without looking back.</div></div></div>
+ <div class="prob"><h4>I can draw an SN2.</h4>
+  <div class="part">How many arrows for HO⁻ + CH₃Br? <button class="reveal" data-a="Two: O lone pair to C, and C–Br bond to Br.">Check</button></div>
+  <a class="chemu11go" href="#p9">Not yet? Page 9 ›</a></div>
+ <div class="prob"><h4>I can draw an SN1.</h4>
+  <div class="part">What is the first arrow for tert-butyl bromide? <button class="reveal" data-a="C–Br bond to Br, giving the cation.">Check</button></div>
+  <a class="chemu11go" href="#p10">Not yet? Page 10 ›</a></div>
+ <div class="prob"><h4>I can draw an E2.</h4>
+  <div class="part">How many arrows, and in how many steps? <button class="reveal" data-a="Three arrows, one step.">Check</button></div>
+  <a class="chemu11go" href="#p16">Not yet? Page 16 ›</a></div>
+ <div class="prob"><h4>I can predict the winner.</h4>
+  <div class="part">3° bromide + strong base + heat? <button class="reveal" data-a="E2.">Check</button></div>
+  <a class="chemu11go" href="#p18">Not yet? Page 18 ›</a></div>
+ <div class="cm"><div class="say j" data-mood="wow"><div>Alkenes, alcohols, carbonyls: do they use arrows too?</div></div>
+  <div class="say d" data-mood="happy"><div>The same three moves. You will use them to make medicines, step by step.</div></div></div>
+ <p><a class="chemu11go" href="chemu12.html">Next: Chemistry U12, Functional group reactions ›</a><a class="chemu11go" href="#p1">Back to the cover ›</a><a class="chemu11go" href="chemu10.html">Back: Chemistry U10, Structure and isomers ›</a><a class="chemu11go" href="chemf8.html">Look back: Chemistry F8, Organic basics ›</a><a class="chemu11go" href="../science/index.html#chem">Chemistry chapter list ›</a></p>
+</section>
+</div>
+
+<nav id="bar"><button id="prev">‹</button><button id="cbtn">Contents</button><span id="pno"></span><button class="nx" id="next">Next ›</button></nav>
+<div id="toc"><div><h3>Contents</h3><div id="tocl"></div></div></div>
+<script src="book.js"></script>
+<script src="toon.js"></script>
+<script>
+toonFeedback.right=['j','happy'];
+const chemu11_K='#1d2433',chemu11_R='#d23c4a',chemu11_B='#2f7de1',chemu11_T='#0e7c75',chemu11_D='#5b6576';
+const chemu11_t=(x,y,t,c=chemu11_K,s=12,a='middle')=>label(x,y,t,{c,a,s});
+const chemu11_r=(x,y,w,h,f,o='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}" ${o}/>`;
+const chemu11_b=(x,y,w,h,f)=>chemu11_r(x,y,w,h,f,`rx="8" stroke="${chemu11_K}" stroke-width="2"`);
+const chemu11_bg=(h,c='#f4f6f9')=>chemu11_r(0,0,360,h,c,'rx="10"');
+const chemu11_c=(x,y,r,f)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" stroke="${chemu11_K}" stroke-width="1.6"/>`;
+const chemu11_n=v=>v.toFixed(1);
+/* bond: style '' plain, 'w' wedge, 'd' dashed wedge, 'p' partial (dotted); order 1-2 */
+function chemu11_bond(x1,y1,x2,y2,st='',o=1){
+ const L=Math.hypot(x2-x1,y2-y1),ux=(x2-x1)/L,uy=(y2-y1)/L,nx=-uy,ny=ux,
+  ln=(a,b,c,d,x='')=>stroke(`M${chemu11_n(a)} ${chemu11_n(b)}L${chemu11_n(c)} ${chemu11_n(d)}`,chemu11_K,2.2,x);
+ if(st==='w')return `<path d="M${x1} ${y1}L${chemu11_n(x2+nx*5)} ${chemu11_n(y2+ny*5)}L${chemu11_n(x2-nx*5)} ${chemu11_n(y2-ny*5)}Z" fill="${chemu11_K}"/>`;
+ if(st==='d')return [1,2,3,4,5,6].map(i=>{const f=i/6,h=.8+4.4*f,x=x1+ux*L*f,y=y1+uy*L*f;return ln(x+nx*h,y+ny*h,x-nx*h,y-ny*h)}).join('');
+ if(st==='p')return ln(x1,y1,x2,y2,'stroke-dasharray="3 6"');
+ return (o===2?[-2.8,2.8]:[0]).map(k=>ln(x1+nx*k,y1+ny*k,x2+nx*k,y2+ny*k)).join('')}
+/* molecule: atoms [x,y,label,colour?]; bonds [i,j,style,order]. Text is centred on the atom point */
+function chemu11_mol(a,b=[]){
+ const gap=(t,ux,uy)=>!t?0:Math.min(t.length*4.6+4,(t.length*4.6+4)/Math.max(Math.abs(ux),.01),11/Math.max(Math.abs(uy),.01));
+ let s='';
+ b.forEach(([i,j,st='',o=1])=>{const A=a[i],B=a[j],L=Math.hypot(B[0]-A[0],B[1]-A[1]),ux=(B[0]-A[0])/L,uy=(B[1]-A[1])/L,p=gap(A[2],ux,uy),q=gap(B[2],ux,uy);
+  s+=chemu11_bond(A[0]+ux*p,A[1]+uy*p,B[0]-ux*q,B[1]-uy*q,st,o)});
+ a.forEach(([x,y,t,c])=>{if(t)s+=chemu11_t(x,y+5,t,c||(/^(HO|O|H₂O|OH)/.test(t)?chemu11_R:/^Br/.test(t)?'#9a4a12':chemu11_K),14)});
+ return s}
+/* lone pair at angle d (0 = right, 90 = up), distance r from (x,y) */
+const chemu11_lp=(x,y,d,r=14)=>{const a=d*Math.PI/180,cx=x+r*Math.cos(a),cy=y-r*Math.sin(a),px=Math.sin(a)*3.4,py=Math.cos(a)*3.4;
+ return [1,-1].map(k=>`<circle cx="${chemu11_n(cx+px*k)}" cy="${chemu11_n(cy+py*k)}" r="2.1" fill="${chemu11_K}"/>`).join('')};
+/* curly arrow from (x1,y1) to (x2,y2), control (cx,cy), numbered label optional */
+const chemu11_curl=(x1,y1,cx,cy,x2,y2,n,lx,ly)=>{const a=Math.atan2(y2-cy,x2-cx),p=d=>`${chemu11_n(x2-8*Math.cos(a+d))} ${chemu11_n(y2-8*Math.sin(a+d))}`;
+ return stroke(`M${x1} ${y1}Q${cx} ${cy} ${x2} ${y2}M${p(.5)}L${x2} ${y2}L${p(-.5)}`,chemu11_R,2.2)+(n?chemu11_t(lx,ly,n,chemu11_R,13):'')};
+/* smooth hill curve through points (flat at each point) */
+const chemu11_hill=p=>stroke(p.slice(1).reduce((d,[x,y],i)=>{const [a,b]=p[i],m=(a+x)/2;return d+`C${m} ${b} ${m} ${y} ${x} ${y}`},`M${p[0]}`),chemu11_B,3);
+
+S('chemu11_cover',`${chemu11_bg(180,'#eaf6ff')}${chemu11_mol([[84,80,'HO'],[190,80,'C'],[262,80,'Br'],[178,42,'H'],[172,114,'H'],[204,118,'H']],[[1,2],[1,3],[1,4,'w'],[1,5,'d']])}${chemu11_lp(84,80,0,15)}${chemu11_lp(84,80,90)}${chemu11_lp(84,80,270)}${chemu11_t(98,66,'−',chemu11_R,17)}${chemu11_curl(103,76,140,44,184,70)}${chemu11_curl(228,76,240,44,260,64)}${chemu11_t(186,152,'follow the pair',chemu11_T,13)}${toonAt('j','wow',2,112,.75)}${toonAt('d','point',298,112,.75)}`);
+
+S('chemu11_ferry',`${chemu11_bg(140,'#dff1ff')}${chemu11_r(0,104,360,36,'#7fc3e8')}${stroke('M0 112q15 -6 30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0','#fff',2)}<path d="M20 78h160l-18 30H40z" fill="#fff" stroke="${chemu11_K}" stroke-width="2"/>${chemu11_b(46,52,104,26,'#fff')}${[56,80,104,128].map(x=>chemu11_r(x,58,14,12,'#bfe0ff')).join('')}${chemu11_r(96,36,16,16,chemu11_B)}${chemu11_t(100,96,'BC ferry',chemu11_D,11)}<path d="M214 66q30-26 70 0q-40 26-70 0zl-16-14v28z" fill="#f79a7a" stroke="${chemu11_K}" stroke-width="2"/>${chemu11_c(268,62,3,'#fff')}<ellipse cx="318" cy="50" rx="20" ry="14" fill="#ffd93c" stroke="${chemu11_K}" stroke-width="2"/>${stroke('M312 68l-4 8M322 68l0 10M330 64l4 8','#d9a400',2)}${chemu11_t(252,96,'salmon lunch',chemu11_K,11)}`);
+
+/* (CH3)3N: + H–A */
+S('chemu11_lemon',`${chemu11_bg(170)}${chemu11_mol([[84,66,'N'],[40,66,'H₃C'],[76,28,'CH₃'],[76,104,'CH₃'],[168,66,'H'],[222,66,'O'],[262,66,'A']],[[0,1],[0,2],[0,3],[4,5],[5,6]])}${chemu11_lp(84,66,0,15)}${chemu11_curl(102,62,130,30,164,56,'1',132,36)}${chemu11_curl(195,62,200,34,216,52,'2',200,36)}${chemu11_t(62,132,'fishy amine',chemu11_D,11)}${chemu11_t(214,132,'citric acid (as H–O–A)',chemu11_D,11)}${chemu11_t(180,156,'→ (CH₃)₃NH⁺ + ⁻O–A: a salt, no smell',chemu11_T,13)}`);
+
+S('chemu11_dipole',`${chemu11_bg(150)}${chemu11_mol([[60,70,'HO'],[186,70,'C'],[250,70,'Br'],[186,32,'H'],[170,108,'H'],[202,108,'H']],[[1,2],[1,3],[1,4,'w'],[1,5,'d']])}${chemu11_lp(60,70,0,15)}${chemu11_lp(60,70,90)}${chemu11_lp(60,70,270)}${chemu11_t(76,56,'−',chemu11_R,17)}${chemu11_t(204,58,'δ+',chemu11_R,14)}${chemu11_t(272,52,'δ−',chemu11_B,14)}${chemu11_curl(80,66,130,36,178,62)}${chemu11_t(60,136,'nucleophile',chemu11_T,12)}${chemu11_t(230,136,'electrophile at C',chemu11_R,12)}`);
+
+{const X=v=>40+(v+12)*9.6,rows=[['HI',-10],['HBr',-9],['HCl',-7],['H₃O⁺',-1.7],['HF',3.2],['H₂O',15.7]];
+ S('chemu11_pka',`${chemu11_bg(220)}${stroke('M36 186H348',chemu11_K,2)}${[-10,-5,0,5,10,15].map(v=>stroke(`M${X(v)} 182v8`,chemu11_K,1.5)+chemu11_t(X(v),202,String(v).replace('-','−'),chemu11_K,11)).join('')}${rows.map(([n,v],i)=>{const y=22+i*27;return stroke(`M${X(0)} ${y}H${X(v)}`,v<0?chemu11_T:chemu11_R,9)+chemu11_t(v<0?X(0)+8:X(0)-8,y+4,n+'  '+String(v).replace('-','−'),chemu11_K,11,v<0?'start':'end')}).join('')}${stroke(`M${X(0)} 10V186`,'#9aa3b2',1)}${chemu11_t(190,216,'pKa of the acid',chemu11_D,11)}`)}
+
+S('chemu11_ex1',`${chemu11_bg(120,'#fff')}${chemu11_mol([[50,66,'H₃C'],[100,66,'S'],[200,66,'C'],[258,66,'I'],[200,28,'H'],[184,102,'H'],[216,102,'H']],[[0,1],[2,3],[2,4],[2,5,'w'],[2,6,'d']])}${chemu11_lp(100,66,0)}${chemu11_lp(100,66,90)}${chemu11_lp(100,66,270)}${chemu11_t(114,52,'−',chemu11_R,17)}${chemu11_curl(119,62,154,34,192,58)}${chemu11_curl(230,62,238,36,254,52)}`);
+
+S('chemu11_ex2',`${chemu11_bg(130,'#fff')}${chemu11_mol([[92,70,'N'],[54,70,'H'],[86,34,'H'],[86,106,'H'],[190,70,'H'],[248,70,'Cl',chemu11_T]],[[0,1],[0,2],[0,3],[4,5]])}${chemu11_lp(92,70,0,15)}${chemu11_curl(110,66,146,34,184,60,'1',146,40)}${chemu11_curl(218,66,224,38,244,54,'2',224,40)}`);
+
+S('chemu11_wrong1',`${chemu11_bg(110,'#fff')}${chemu11_mol([[150,60,'H⁺',chemu11_R],[246,60,'N']],[])}${chemu11_lp(246,60,180,15)}${chemu11_curl(160,48,200,14,240,46)}${chemu11_t(300,66,'✗',chemu11_R,30)}${toonAt('j','proud',10,12,.9)}`);
+
+{const flask=(x,c)=>`<path d="M${x-10} 34h20v30l28 50q3 10-8 10h-60q-11 0-8-10l28-50z" fill="#fff" stroke="${chemu11_K}" stroke-width="2"/><path d="M${x-25} 94h50l11 20q3 10-8 10h-56q-11 0-8-10z" fill="${c}"/>`;
+ S('chemu11_lab',`${chemu11_bg(150,'#eaf6ff')}${flask(80,'#bfe0ff')}${flask(214,'#ffe3a8')}${chemu11_t(80,137,'bromoethane',chemu11_K,11)}${chemu11_t(80,149,'+ NaOH',chemu11_K,11)}${chemu11_t(214,137,'tert-butyl bromide',chemu11_K,11)}${chemu11_t(214,149,'+ NaOH',chemu11_K,11)}${chemu11_t(80,24,'faster!',chemu11_T,13)}${chemu11_t(214,24,'same speed?',chemu11_R,13)}${toonAt('j','wow',290,62,.85)}`)}
+
+/* SN2 in three frames */
+{const f=(y,dx,h)=>chemu11_mol([[180,y,'C'],...h.map(([a,b])=>[180+a,y+b,'H'])],h.map((q,i)=>[0,i+1,['','w','d'][i]]));
+ S('chemu11_sn2',`${chemu11_bg(340)}
+ ${chemu11_mol([[60,62,'HO'],[180,62,'C'],[250,62,'Br']],[[1,2]])}${f(62,0,[[-12,-38],[-20,34],[8,38]])}${chemu11_lp(60,62,0,15)}${chemu11_lp(60,62,90)}${chemu11_lp(60,62,270)}${chemu11_t(76,48,'−',chemu11_R,17)}${chemu11_curl(80,58,122,30,170,54,'1',122,34)}${chemu11_curl(215,58,232,30,248,48,'2',222,32)}
+ ${chemu11_mol([[96,170,'HO'],[180,170,'C'],[264,170,'Br'],[180,130,'H'],[164,206,'H'],[196,206,'H']],[[0,1,'p'],[1,2,'p'],[1,3],[1,4,'w'],[1,5,'d']])}${stroke('M74 118h-10v100h10M286 118h10v100h-10',chemu11_K,2)}${chemu11_t(310,126,'‡ −',chemu11_K,15)}${chemu11_t(36,174,'half-way',chemu11_D,11)}
+ ${chemu11_mol([[110,285,'HO'],[180,285,'C'],[304,285,'Br⁻']],[[0,1]])}${f(285,0,[[12,-38],[20,34],[-8,38]])}${chemu11_t(248,290,'+',chemu11_K,16)}
+ ${arrow(30,86,30,126,chemu11_T,3)}${arrow(30,214,30,260,chemu11_T,3)}`)}
+
+S('chemu11_e2hill',`${chemu11_bg(160)}${stroke('M40 14V132H346',chemu11_K,2)}${chemu11_hill([[52,88],[190,34],[330,112]])}${chemu11_t(190,24,'‡ transition state',chemu11_R,11)}${chemu11_t(80,106,'start',chemu11_D,11)}${chemu11_t(304,126,'products',chemu11_D,11)}${chemu11_t(14,74,'energy',chemu11_K,11,'middle').replace('<text','<text transform="rotate(-90 14 74)"')}${chemu11_t(192,150,'reaction progress',chemu11_D,11)}`);
+
+/* SN1: ionise, attack, deprotonate */
+S('chemu11_sn1',`${chemu11_bg(420)}
+ ${chemu11_t(12,20,'Step 1 (slow)',chemu11_T,13,'start')}
+ ${chemu11_mol([[72,82,'C'],[140,82,'Br'],[72,44,'CH₃'],[28,104,'H₃C'],[84,120,'CH₃']],[[0,1],[0,2],[0,3,'w'],[0,4,'d']])}${chemu11_curl(106,78,120,44,138,68)}${arrow(170,82,200,82)}
+ ${chemu11_mol([[262,82,'C'],[262,42,'CH₃'],[226,106,'H₃C'],[298,106,'CH₃'],[326,56,'Br⁻']],[[0,1],[0,2],[0,3]])}${chemu11_t(276,76,'+',chemu11_R,17)}
+ ${stroke('M16 140H344','#cfd6e2',1.5)}${chemu11_t(12,160,'Step 2 (fast): water attacks',chemu11_T,13,'start')}
+ ${chemu11_mol([[62,226,'O'],[28,210,'H'],[28,244,'H'],[150,226,'C'],[150,186,'CH₃'],[182,206,'CH₃'],[182,250,'CH₃']],[[0,1],[0,2],[3,4],[3,5],[3,6]])}${chemu11_lp(62,226,0)}${chemu11_lp(62,226,270)}${chemu11_t(136,246,'+',chemu11_R,17)}${chemu11_curl(81,222,110,196,142,220)}${arrow(214,226,238,226)}
+ ${chemu11_mol([[296,226,'C'],[296,188,'CH₃'],[330,208,'CH₃'],[330,246,'CH₃'],[260,240,'O'],[234,256,'H'],[268,270,'H']],[[0,1],[0,2],[0,3],[0,4],[4,5],[4,6]])}${chemu11_t(248,234,'+',chemu11_R,16)}
+ ${stroke('M16 290H344','#cfd6e2',1.5)}${chemu11_t(12,310,'Step 3 (fast): lose H⁺',chemu11_T,13,'start')}
+ ${chemu11_mol([[40,374,'O'],[18,348,'H'],[18,398,'H'],[104,374,'H'],[152,374,'O'],[152,408,'H'],[206,374,'C(CH₃)₃']],[[0,1],[0,2],[3,4],[4,5],[4,6]])}${chemu11_lp(40,374,0,15)}${chemu11_lp(40,374,265,15)}${chemu11_t(166,360,'+',chemu11_R,16)}${chemu11_curl(58,370,76,340,100,364,'1',76,342)}${chemu11_curl(128,370,132,344,148,360,'2',132,344)}${arrow(246,374,266,374)}${chemu11_t(313,372,'(CH₃)₃COH',chemu11_K,13)}${chemu11_t(313,392,'+ H₃O⁺',chemu11_T,13)}`);
+
+S('chemu11_e1hill',`${chemu11_bg(170)}${stroke('M40 14V142H346',chemu11_K,2)}${chemu11_hill([[52,112],[122,30],[186,76],[234,58],[332,128]])}${chemu11_t(122,22,'‡1 (slow)',chemu11_R,11)}${chemu11_t(186,94,'carbocation',chemu11_K,11)}${chemu11_t(246,48,'‡2',chemu11_R,11)}${chemu11_t(80,126,'start',chemu11_D,11)}${chemu11_t(296,136,'products',chemu11_D,11)}${chemu11_t(14,80,'energy',chemu11_K,11).replace('<text','<text transform="rotate(-90 14 80)"')}${chemu11_t(192,160,'reaction progress',chemu11_D,11)}`);
+
+{const box=(x,y,w,a,b,f)=>chemu11_b(x,y,w,40,f)+chemu11_t(x+w/2,y+17,a,chemu11_K,12)+chemu11_t(x+w/2,y+32,b,chemu11_D,10.5);
+ S('chemu11_stereo',`${chemu11_bg(200)}${box(120,8,120,'(S) bromide','one stereocentre','#fff6d9')}${arrow(140,50,92,76)}${arrow(220,50,268,76)}${chemu11_t(72,62,'SN2',chemu11_T,14)}${chemu11_t(290,62,'SN1',chemu11_R,14)}${box(30,78,124,'back side only','one result','#e3f6f4')}${box(206,78,124,'flat cation','two open faces','#fdecee')}${arrow(92,120,92,146)}${arrow(248,120,224,146)}${arrow(288,120,312,146)}${box(30,148,124,'inverted','100% one mirror form','#fff')}${box(186,148,76,'(R)','about half','#fff')}${box(274,148,76,'(S)','about half','#fff')}`)}
+
+{const at=(x,n,name)=>{const c=[x,62],pos=[[x,24],[x-30,84],[x+30,84]];
+  return chemu11_mol([[x,62,'C'],...pos.map(([a,b],i)=>[a,b,i<n?'CH₃':'H']),[x+36,48,'Br']],[[0,1],[0,2],[0,3],[0,4]])+chemu11_t(x,120,name,chemu11_K,12)};
+ S('chemu11_types',`${chemu11_bg(180)}${at(42,0,'methyl')}${at(132,1,'1°')}${at(222,2,'2°')}${at(312,3,'3°')}${arrow(330,142,30,142,chemu11_T,3)}${chemu11_t(180,137,'SN2 faster (less crowded)',chemu11_T,11)}${arrow(30,160,330,160,chemu11_R,3)}${chemu11_t(180,175,'SN1 faster (steadier cation)',chemu11_R,11)}`)}
+
+{const Y=v=>150-v*4;
+ S('chemu11_rel',`${chemu11_bg(190)}${stroke('M46 22V150H346',chemu11_K,2)}${[0,10,20,30].map(v=>stroke(`M42 ${Y(v)}h4`,chemu11_K,1.5)+chemu11_t(38,Y(v)+4,v,chemu11_K,10,'end')).join('')}${[[88,30,'×30','CH₃Br'],[162,1,'×1','CH₃CH₂Br'],[236,.02,'×0.02','(CH₃)₂CHBr'],[308,0,'≈ 0','(CH₃)₃CBr']].map(([x,v,l,n])=>chemu11_r(x-22,Y(v),44,150-Y(v),chemu11_B)+chemu11_t(x,Y(v)-6,l,chemu11_K,12)+chemu11_t(x,167,n,chemu11_K,10.5)).join('')}${chemu11_t(352,40,'relative SN2 rate',chemu11_K,11,'end')}`)}
+
+S('chemu11_ex4',`${chemu11_bg(130,'#fff')}${chemu11_mol([[96,72,'C'],[96,32,'Br'],[50,72,'C₂H₅'],[108,108,'CH₃'],[136,80,'H']],[[0,1],[0,2],[0,3,'w'],[0,4,'d']])}${arrow(168,70,206,70)}${chemu11_t(187,60,'NaCN',chemu11_K,11)}${chemu11_mol([[280,62,'C'],[280,102,'CN',chemu11_T],[234,62,'C₂H₅'],[292,26,'CH₃'],[320,54,'H']],[[0,1],[0,2],[0,3,'w'],[0,4,'d']])}${chemu11_t(60,124,'(S)',chemu11_D,13)}${chemu11_t(322,124,'(R)',chemu11_D,13)}`);
+
+S('chemu11_two',`${chemu11_bg(140,'#eaf6ff')}${chemu11_b(118,10,124,32,'#fff6d9')}${chemu11_t(180,31,'R–Br + base',chemu11_K,13)}${arrow(140,44,84,76,chemu11_T,3)}${arrow(220,44,276,76,chemu11_R,3)}${chemu11_t(62,62,'attack C',chemu11_T,12)}${chemu11_t(296,62,'take an H',chemu11_R,12)}${chemu11_b(20,80,128,46,'#fff')}${chemu11_t(84,100,'alcohol',chemu11_K,13)}${chemu11_t(84,116,'substitution',chemu11_D,11)}${chemu11_b(212,80,128,46,'#fff')}${chemu11_t(276,100,'alkene',chemu11_K,13)}${chemu11_t(276,116,'elimination',chemu11_D,11)}${toonAt('j','confused',150,80,.65)}`);
+
+/* E2: ethoxide + bromoethane, H (down-left) anti to Br (up-right) */
+S('chemu11_e2',`${chemu11_bg(200)}${chemu11_mol([[60,170,'O'],[28,170,''],[122,142,'H'],[158,106,'C'],[222,106,'C'],[256,56,'Br'],[134,68,'H'],[184,70,'H'],[198,142,'H'],[252,138,'H']],[[2,3],[3,4],[4,5],[3,6],[3,7],[4,8,'w'],[4,9,'d']])}${chemu11_t(31,175,'CH₃CH₂',chemu11_K,13)}${chemu11_lp(60,170,40,15)}${chemu11_lp(60,170,270)}${chemu11_t(74,186,'−',chemu11_R,17)}
+ ${chemu11_curl(74,156,86,128,114,138,'1',84,134)}${chemu11_curl(142,126,178,142,190,110,'2',172,142)}${chemu11_curl(242,78,286,88,268,60,'3',290,86)}${chemu11_t(186,194,'β carbon ← · → α carbon',chemu11_D,11)}`);
+
+{const nm=(x,bk)=>{const y=82,r=24,P=(a,d)=>[x+d*Math.cos(a*Math.PI/180),y-d*Math.sin(a*Math.PI/180)];let s='';
+  bk.forEach(([a,t])=>{const p=P(a,r),q=P(a,r+22),u=P(a,r+36);s+=stroke(`M${p.map(chemu11_n)}L${q.map(chemu11_n)}`,chemu11_B,2.5)+chemu11_t(chemu11_n(u[0]),chemu11_n(u[1]+4),t,chemu11_B,12)});
+  s+=`<circle cx="${x}" cy="${y}" r="${r}" fill="#fff" fill-opacity=".6" stroke="${chemu11_K}" stroke-width="2"/>`;
+  [[90,'Br'],[210,'CH₃'],[330,'H']].forEach(([a,t])=>{const q=P(a,r+20),u=P(a,r+33);s+=stroke(`M${x} ${y}L${q.map(chemu11_n)}`,chemu11_K,2.5)+chemu11_t(chemu11_n(u[0]),chemu11_n(u[1]+4),t,chemu11_K,12)});
+  return s+chemu11_c(x,y,3.5,chemu11_K)};
+ S('chemu11_newman',`${chemu11_bg(190)}${nm(90,[[270,'H'],[30,'CH₃'],[150,'H']])}${nm(272,[[270,'H'],[150,'CH₃'],[30,'H']])}${chemu11_t(90,177,'→ trans (major)',chemu11_T,12)}${chemu11_t(272,177,'→ cis (minor)',chemu11_R,12)}${chemu11_t(180,18,'front C black, back C blue',chemu11_D,11)}`)}
+
+/* E1 step 2: water takes a beta H from the tert-butyl cation */
+S('chemu11_e1',`${chemu11_bg(310)}
+ ${chemu11_mol([[52,128,'O'],[18,110,'H'],[18,148,'H'],[126,96,'H'],[168,74,'C'],[248,74,'C'],[146,40,'H'],[190,40,'H'],[286,48,'CH₃'],[286,104,'CH₃']],[[0,1],[0,2],[3,4],[4,5],[4,6],[4,7],[5,8],[5,9]])}${chemu11_lp(52,128,30,15)}${chemu11_lp(52,128,280)}${chemu11_t(248,54,'+',chemu11_R,18)}
+ ${chemu11_curl(67,118,86,86,118,94,'1',82,84)}${chemu11_curl(148,88,186,128,208,80,'2',190,128)}
+ ${arrow(180,144,180,184,chemu11_T,3)}
+ ${chemu11_mol([[140,238,'C'],[212,238,'C'],[108,210,'H'],[108,266,'H'],[250,212,'CH₃'],[250,264,'CH₃']],[[0,1,'',2],[0,2],[0,3],[1,4],[1,5]])}${chemu11_t(44,242,'+ H₃O⁺',chemu11_T,13)}${chemu11_t(178,296,'2-methylpropene',chemu11_D,12)}`);
+
+{const Y=v=>126-v;
+ S('chemu11_zait',`${chemu11_bg(170)}${stroke('M46 16V126H346',chemu11_K,2)}${[0,50,100].map(v=>stroke(`M42 ${Y(v)}h4`,chemu11_K,1.5)+chemu11_t(38,Y(v)+4,v,chemu11_K,10,'end')).join('')}${[[130,80,'but-2-ene','2 carbon groups',chemu11_T],[258,20,'but-1-ene','1 carbon group','#9aa3b2']].map(([x,v,n,g,c])=>chemu11_r(x-30,Y(v),60,v,c)+chemu11_t(x,Y(v)-6,'about '+v+'%',chemu11_K,12)+chemu11_t(x,143,n,chemu11_K,12)+chemu11_t(x,160,g,chemu11_D,10.5)).join('')}${chemu11_t(8,12,'% of alkene',chemu11_K,11,'start')}`)}
+
+{const q=(y,t)=>chemu11_b(20,y,220,42,'#fff6d9')+chemu11_t(130,y+26,t,chemu11_K,12),a=(y,t,u)=>chemu11_b(266,y,86,42,'#e3f6f4')+chemu11_t(309,y+18,t,chemu11_T,13)+chemu11_t(309,y+33,u,chemu11_D,10),
+  yes=y=>arrow(240,y+21,264,y+21)+chemu11_t(252,y+14,'yes',chemu11_T,10),no=y=>arrow(130,y+42,130,y+66)+chemu11_t(146,y+58,'no',chemu11_R,10);
+ const rows=[['Methyl carbon?','SN2','only choice'],['Bulky strong base?','E2','Hofmann-like'],['3° + strong base?','E2','SN2 blocked'],['3° (no strong base)?','SN1 + E1','heat: more E1'],['2° + strong base?','E2','mostly'],['Good Nu, weak base?','SN2','1° or 2°']];
+ S('chemu11_flow',`${chemu11_bg(430)}${rows.map(([t,m,u],i)=>{const y=10+i*66;return q(y,t)+a(y,m,u)+yes(y)+(i<5?no(y):'')}).join('')}${arrow(130,382,130,398)}${chemu11_t(146,394,'no',chemu11_R,10)}${chemu11_t(180,416,'1° + HO⁻ or ethoxide: SN2. Weak Nu on 2°: slow, mixed.',chemu11_K,11)}`)}
+
+S('chemu11_tog',`${chemu11_bg(100,'#fff')}${chemu11_mol([[96,52,'C'],[158,52,'Br'],[96,16,'CH₃'],[52,74,'H₃C'],[112,86,'CH₃']],[[0,1],[0,2],[0,3],[0,4]])}${arrow(196,52,240,52)}${chemu11_t(218,42,'H₂O, warm',chemu11_K,11)}${chemu11_t(300,58,'?',chemu11_R,30)}`);
+
+S('chemu11_wrong3',`${chemu11_bg(120,'#fff')}${chemu11_mol([[150,62,'C'],[214,62,'C'],[150,22,'Br'],[150,102,'H'],[112,62,'H'],[252,62,'H'],[214,22,'H'],[214,102,'H']],[[0,1],[0,2],[0,3],[0,4],[1,5],[1,6],[1,7]])}<circle cx="150" cy="102" r="13" fill="none" stroke="${chemu11_R}" stroke-width="2.5"/><circle cx="214" cy="102" r="13" fill="none" stroke="${chemu11_T}" stroke-width="2.5"/>${chemu11_t(104,108,'Jun ✗',chemu11_R,12)}${chemu11_t(258,108,'β H ✓',chemu11_T,12)}${toonAt('j','cheer',288,20,.8)}`);
+
+/* SAM methyl transfer: amine N attacks CH3, S leaves */
+S('chemu11_sam',`${chemu11_bg(200)}${chemu11_mol([[82,80,'N'],[40,80,'R'],[78,46,'H'],[78,116,'H'],[166,80,'CH₃'],[234,80,'S'],[282,52,'R′'],[282,108,'R″']],[[0,1],[0,2],[0,3],[4,5],[5,6],[5,7]])}${chemu11_lp(82,80,0,15)}${chemu11_t(248,70,'+',chemu11_R,17)}${chemu11_curl(100,76,124,44,156,68,'1',126,52)}${chemu11_curl(204,76,212,46,232,66,'2',212,48)}${chemu11_t(60,142,'noradrenaline (R–NH₂)',chemu11_D,11)}${chemu11_t(262,142,'SAM',chemu11_D,11)}${chemu11_t(180,168,'→ R–NH₂⁺–CH₃ + R′–S–R″',chemu11_T,13)}${chemu11_t(180,188,'then H⁺ is lost: adrenaline',chemu11_T,13)}`);
+
+S('chemu11_map',`${chemu11_bg(140,'#eef7f2')}${chemu11_t(180,18,'ask: which carbon? which partner?',chemu11_D,11)}${[['SN2',14,30,'inversion'],['SN1',190,30,'cation'],['E2',14,86,'anti H'],['E1',190,86,'cation']].map(([n,x,y,d])=>chemu11_b(x,y,156,44,n[0]==='S'?'#fff':'#fff6d9')+chemu11_t(x+40,y+28,n,chemu11_T,16)+chemu11_t(x+106,y+27,d,chemu11_K,12)).join('')}`);
+
+S('chemu11_mile',`${chemu11_bg(120,'#eef7f2')}${stroke('M30 90C100 90 90 40 180 55S270 30 326 34',chemu11_K,3,'stroke-dasharray="7 6"')}${chemu11_c(30,90,9,'#ffc93c')}${chemu11_c(180,55,9,'#ffc93c')}${chemu11_c(326,34,9,'#fff')}${chemu11_t(44,112,'structure ✓')}${chemu11_t(180,82,'mechanisms ✓')}${chemu11_t(352,60,'Milestone 5',chemu11_K,12,'end')}${stroke('M326 34V8',chemu11_K,2)}<path d="M326 8h22l-6 7 6 7h-22z" fill="${chemu11_R}"/>${toonAt('j','happy',96,20,.6)}`);
+
+/* tool 1: SN2 progress for (S)-2-bromobutane + HO-; side view, groups flip through a plane */
+{const $=i=>document.getElementById('chemu11_'+i);
+ const flip=()=>{const p=+$('p').value,f=p/100,cx=180,cy=100;
+  const ox=40+f*70,bx=250+f*70,a=(f-.5)*2/3,rad=Math.sqrt(1-a*a);
+  const G=[['H',1,0,''],['C₂H₅',-.5,.866,'w'],['CH₃',-.5,-.866,'d']];
+  let h=chemu11_bg(300);
+  G.forEach(([n,y,z,st])=>{const x=cx+a*70+z*26,Y=y>0?cy-rad*54:cy+rad*46+(z<0?-4:2);h+=chemu11_mol([[cx,cy,'C'],[chemu11_n(x)*1,chemu11_n(Y)*1,n]],[[0,1,st]])});
+  if(p>0)h+=chemu11_mol([[ox,cy,''],[cx,cy,'C']],[[0,1,p>=80?'':'p']]);
+  if(p<100)h+=chemu11_mol([[cx,cy,'C'],[bx,cy,'']],[[0,1,p<=20?'':'p']]);
+  h+=chemu11_t(ox-12,cy+5,'HO'+(p<50?'⁻':''),chemu11_R,14)+chemu11_t(bx+12,cy+5,'Br'+(p>50?'⁻':''),'#9a4a12',14);
+  const X=v=>50+v*2.8,E=v=>270-(v<=50?20+60*(1-Math.cos(Math.PI*v/50))/2:10+70*(1+Math.cos(Math.PI*(v-50)/50))/2);
+  h+=stroke('M40 184V280H346',chemu11_K,1.8)+stroke('M'+Array.from({length:51},(_,i)=>`${chemu11_n(X(i*2))} ${chemu11_n(E(i*2))}`).join('L'),chemu11_B,2.5)+chemu11_c(X(p),E(p),6,chemu11_R)+chemu11_t(12,178,'energy',chemu11_D,11,'start')+chemu11_t(190,295,'reaction progress',chemu11_D,11);
+  S('chemu11_sim',h);$('op').textContent=p+'%';
+  $('st').textContent=p===0?'start':p===50?'transition state':p===100?'product':p<50?'bond forming':'bond breaking';
+  $('rs').textContent=p<50?'(S) bromide':p>50?'(R) alcohol':'planar groups'};
+ $('p').oninput=flip;flip();
+ const rate=()=>{const a=+$('a').value,b=+$('b').value,m=+$('m').value,f=m?a/.1:(a/.1)*(b/.1),r=Math.round(f);
+  S('chemu11_sim2',chemu11_bg(120)+chemu11_t(12,24,(m?'SN1: rate = k[RBr]':'SN2: rate = k[RBr][Nu]'),chemu11_T,13,'start')+chemu11_r(12,40,12.4*1,22,'#9aa3b2')+chemu11_t(34,56,'start (×1)',chemu11_D,11,'start')+chemu11_r(12,76,chemu11_n(12.4*r)*1,22,m?chemu11_R:chemu11_B)+chemu11_t(12,114,'now: ×'+r,chemu11_K,12,'start'));
+  $('oa').textContent=a.toFixed(1)+' mol/L';$('ob').textContent=b.toFixed(1)+' mol/L';$('om').textContent=m?'SN1':'SN2';$('rr').textContent='×'+r};
+ $('a').oninput=$('b').oninput=$('m').oninput=rate;rate()}
+</script>
+</body>
+</html>
