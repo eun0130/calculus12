@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Physics F8: Electric circuits</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=STIX+Two+Text:ital,wght@0,500;1,500&family=Bangers&display=swap">
+<link rel="stylesheet" href="book.css">
+<style>
+/* this chapter only (shared look: book.css) */
+.ex h4 .m,.ex h4 .m span{color:inherit;font-weight:inherit;margin:0}
+.parts .part>span{flex:1 1 100%}
+.physf8go{display:block;margin-top:6px;font-size:13px;font-weight:700;color:var(--teal2)}
+.physf8mode{display:flex;gap:8px;margin:6px 0}
+.physf8mode button{flex:1;border:2px solid #1d2433;border-radius:10px;background:#fff;color:#1d2433;font-weight:800;padding:6px;font-size:14px}
+.physf8mode button[aria-pressed="true"]{background:#ffc93c}
+</style>
+</head>
+<body>
+<div id="book">
+
+<!-- 1 -->
+<section class="pg" data-t="Cover">
+ <div class="cm cover">
+  <span class="six">F8</span>
+  <span class="ep">PHYSICS · FOUNDATIONS F8</span>
+  <h1>Electric<br>circuits</h1>
+  <p style="color:#1d2433;font-weight:700">Every gadget you own</p>
+  <svg class="fig" viewBox="0 0 360 190" id="cover"></svg>
+ </div>
+ <div class="quote">You flip on the kettle, then the toaster. Click! Half the kitchen goes dark. Who turned it off?<small>You will answer this on page 18.</small></div>
+ <div class="cast">
+  <div><svg viewBox="0 0 80 80" data-who="j" data-mood="happy"></svg><span><b>Jun</b><br>Charges a phone every night. Has no idea what goes into it.</span></div>
+  <div><svg viewBox="0 0 80 80" data-who="d" data-mood="point"></svg><span><b>Professor Delta</b><br>A cat shaped like Δ. A voltage is a difference, ΔV.</span></div>
+ </div>
+ <div class="mapc">
+  <div><b>?</b>Do you remember?<em style="margin-left:auto;color:var(--dim);font-style:normal">p. 2</em></div>
+  <div><b>01</b>Charge and current<em style="margin-left:auto;color:var(--dim);font-style:normal">p. 4</em></div>
+  <div><b>02</b>Voltage and resistance<em style="margin-left:auto;color:var(--dim);font-style:normal">p. 8</em></div>
+  <div><b>03</b>Ohm's law<em style="margin-left:auto;color:var(--dim);font-style:normal">p. 12</em></div>
+  <div><b>04</b>Series and parallel<em style="margin-left:auto;color:var(--dim);font-style:normal">p. 16</em></div>
+  <div><b style="color:var(--coral)">✦</b>Explore: power in BC<em style="margin-left:auto;color:var(--dim);font-style:normal">p. 21</em></div>
+  <div><b style="color:var(--blue)">⚙</b>Tech tool: circuit lab<em style="margin-left:auto;color:var(--dim);font-style:normal">p. 22</em></div>
+  <div><b style="color:var(--violet)">✔</b>Review and boss battle<em style="margin-left:auto;color:var(--dim);font-style:normal">p. 23</em></div>
+ </div>
+ <div class="hint">Swipe left or tap Next to turn the page →</div>
+</section>
+
+<!-- 2 -->
+<section class="pg" data-t="Do you remember?">
+ <div class="cm">
+  <span class="nar">Before we start</span>
+  <div class="say d" data-mood="happy"><div>Five quick ones from Grade 9. Brand new to you? Guess. A miss shows you where to read.</div></div>
+ </div>
+ <div class="prob"><h4>1 &nbsp;Electric current is…</h4>
+  <div class="mc">
+   <button data-r="Current is charge passing a point each second: #I = \frac{Q}{t}#.">charge flowing past each second</button>
+   <button data-w="That mixes up current and energy. A lamp with 0.5 A has 0.5 C going past each second, not 0.5 J. Rule: current counts charge per second.">energy stored in a wire</button>
+   <button data-w="A push per charge is voltage, in volts. A 9 V battery on an open circuit pushes, yet 0 C flows, so 0 A. Rule: voltage pushes, current flows.">the push of a battery</button>
+  </div>
+  <a class="physf8go" href="#p5">Missed it? Read 01, page 5 ›</a>
+ </div>
+ <div class="prob"><h4>2 &nbsp;“A 9 V battery” means…</h4>
+  <div class="mc">
+   <button data-w="That would be current, in amperes. A 9 V battery can give 0.01 A or 0.1 A, depending on the circuit. Rule: volts are joules per coulomb.">it always gives 9 A</button>
+   <button data-r="Each coulomb that goes through gets 9 J of energy: 1 V = 1 J/C.">each coulomb gets 9 J</button>
+   <button data-w="It is not a store of 9 C. In 1 minute at 0.1 A, 6 C pass, and each still gets 9 J. Rule: voltage is energy per charge, not an amount of charge.">it holds 9 C of charge</button>
+  </div>
+  <a class="physf8go" href="#p9">Missed it? Read 02, page 9 ›</a>
+ </div>
+ <div class="prob"><h4>3 &nbsp;6.0 V is across a 3.0 Ω resistor. The current is…</h4>
+  <div class="mc">
+   <button data-w="You multiplied: #6.0 × 3.0 = 18#. Then more resistance would give more current, which is backwards. Rule: #I = \frac{V}{R}#.">18 A</button>
+   <button data-w="Upside down: #3.0 ÷ 6.0 = 0.50#. Check: #V = IR = 0.50 × 3.0 = 1.5# V, not 6.0 V. Rule: voltage on top, resistance underneath.">0.50 A</button>
+   <button data-r="#I = \frac{V}{R} = \frac{6.0}{3.0} = 2.0# A.">2.0 A</button>
+  </div>
+  <a class="physf8go" href="#p13">Missed it? Read 03, page 13 ›</a>
+ </div>
+ <div class="prob"><h4>4 &nbsp;Two bulbs are in series (one loop). The current in the second bulb, compared with the first, is…</h4>
+  <div class="mc">
+   <button data-w="You imagined the first bulb eating current. Meters show 0.20 A before and 0.20 A after. Bulbs take energy, not charge. Rule: one loop, one current.">smaller</button>
+   <button data-r="There is one path, so every coulomb goes through both: same current.">the same</button>
+   <button data-w="Charge cannot be created: if 0.20 A goes into the first, 0.20 A comes out and enters the second. Rule: series means same current.">bigger</button>
+  </div>
+  <a class="physf8go" href="#p16">Missed it? Read 04, page 16 ›</a>
+ </div>
+ <div class="prob"><h4>5 &nbsp;Two 10 Ω resistors are side by side (parallel). Together they act like…</h4>
+  <div class="mc">
+   <button data-w="You added: #10 + 10 = 20# Ω. That is series. A second path lets more charge through, so resistance drops. Rule: parallel is less than the smallest.">20 Ω</button>
+   <button data-w="10 Ω would mean the second path changes nothing. At 10 V each path carries 1 A, 2 A in total: #10 ÷ 2 = 5# Ω. Rule: extra paths lower resistance.">10 Ω</button>
+   <button data-r="Two equal paths carry twice the current, so the resistance is half: 5.0 Ω.">5.0 Ω</button>
+  </div>
+  <a class="physf8go" href="#p17">Missed it? Read 04, page 17 ›</a>
+ </div>
+</section>
+
+<!-- 3 -->
+<section class="pg" data-t="Get ready">
+ <div class="cm"><span class="nar">Warm-up</span>
+  <div class="say j" data-mood="think"><div>Is there maths I need first?</div></div>
+  <div class="say d" data-mood="happy"><div>Units, time, fractions and energy. Six checks.</div></div></div>
+ <div class="ready"><div class="from">Chapter F1 · Measurement</div>
+  <h4>1 &nbsp;Write 250 mA in amperes.</h4>
+  <div class="part"><button class="reveal" data-a="milli means #\frac{1}{1000}#, so #250 ÷ 1000 = 0.250# A.">Show answer</button></div></div>
+ <div class="ready"><div class="from">Chapter F1 · Measurement</div>
+  <h4>2 &nbsp;How many seconds in 3.0 minutes?</h4>
+  <div class="part"><button class="reveal" data-a="#3.0 × 60 = 180# s.">Show answer</button></div></div>
+ <div class="ready"><div class="from">Chapter F1 · Scientific notation</div>
+  <h4>3 &nbsp;Work out <m>5.0 ÷ (1.6 × 10^{−19})</m>.</h4>
+  <div class="part"><button class="reveal" data-a="#5.0 ÷ 1.6 = 3.1# and #\frac{1}{10^{−19}} = 10^{19}#. Answer: #3.1 × 10^{19}#.">Show answer</button></div></div>
+ <div class="ready"><div class="from">Chapter F6 · Work, energy and power</div>
+  <h4>4 &nbsp;A motor uses 600 J in 10 s. What is its power?</h4>
+  <div class="part"><button class="reveal" data-a="Power is energy per second: #P = \frac{600}{10} = 60# W (watts).">Show answer</button></div></div>
+ <div class="ready"><div class="from">Fractions</div>
+  <h4>5 &nbsp;Add <m>\frac{1}{4} + \frac{1}{12}</m>.</h4>
+  <div class="part"><button class="reveal" data-a="#\frac{3}{12} + \frac{1}{12} = \frac{4}{12} = \frac{1}{3}#.">Show answer</button></div></div>
+ <div class="ready"><div class="from">Rearranging</div>
+  <h4>6 &nbsp;Solve <m>c = \frac{a}{b}</m> for <m>a</m>, then for <m>b</m>.</h4>
+  <div class="part"><button class="reveal" data-a="#a = cb# and #b = \frac{a}{c}#. You will do this many times with #I = \frac{V}{R}#.">Show answer</button></div></div>
+</section>
+
+<!-- 4 -->
+<section class="pg" data-t="01 The doorknob zap" data-ep="1">
+ <div class="strip"><div class="n">01</div><div><small>Episode 1 <span class="stars" data-ep="1"></span></small><h1>Charge and current</h1></div></div>
+ <div class="goal"><b>Learning<br>goal</b><div>Say what charge is, and calculate current from charge and time.</div></div>
+ <p class="lead">Phones, kettles and SkyTrain motors all run on moving <b>charge</b>. So first: what is it?</p>
+ <div class="cm">
+  <span class="nar">A dry January day in Prince George</span>
+  <svg class="fig" viewBox="0 0 360 170" id="zap"></svg>
+  <div class="say j" data-mood="wow"><div><span class="sfx">ZAP!</span> The doorknob bit me!</div></div>
+  <div class="say d" data-mood="happy"><div>You dragged your socks on the carpet and collected extra <b>electrons</b>. They jumped to the metal all at once.</div></div>
+  <div class="say j" data-mood="confused"><div>So electricity was hiding in my socks?</div></div>
+  <div class="say d" data-mood="point"><div>Charge is in everything. Rubbing only <b>moves</b> some of it from one thing to another.</div></div>
+ </div>
+ <div class="think"><div class="tag">Think first</div>
+  <div class="q"><b>1</b><div>Two balloons are both rubbed on your hair. Do they pull or push each other? <button class="reveal" data-a="They push apart: both gained electrons, and like charges repel.">Answer</button></div></div>
+  <div class="q"><b>2</b><div>The rubbed balloon and your hair? <button class="reveal" data-a="They attract: the balloon gained what your hair lost, so their charges are opposite.">Answer</button></div></div>
+ </div>
+ <div class="side"><b>Key idea</b><span>Two kinds of charge, positive and negative. Like charges repel. Opposite charges attract.</span></div>
+</section>
+
+<!-- 5 -->
+<section class="pg" data-t="01 Charge and current: the rules" data-ep="1">
+ <p style="font-size:15px">Atoms have positive <b>protons</b> in the centre and negative <b>electrons</b> around it. In a metal, some electrons are free to wander from atom to atom. <b>Charge</b> <m>Q</m> is measured in <b>coulombs</b> (C).</p>
+ <div class="board"><h4>Charge of one electron</h4>
+  <span class="m eq">e = 1.60 × 10^{−19} \t{ C}</span>
+  <small>1 C is about <m>6.25 × 10^{18}</m> electrons. Electrons are negative, protons positive, same size.</small></div>
+ <div class="board"><h4>Current</h4>
+  <span class="m eq">I = \frac{Q}{t}</span>
+  <b>Current</b> <m>I</m> is the charge passing a point each second. Unit: <b>ampere</b> (A). 1 A = 1 C/s.</div>
+ <svg class="fig" viewBox="0 0 360 165" id="wire"></svg>
+ <div class="side tip"><b>Direction</b><span><b>Conventional current</b> points from + to −, the way positive charge would go. In a metal wire the electrons really drift from − to +. All our rules use conventional current.</span></div>
+ <h2 class="sec">How we know it is not used up</h2>
+ <p style="font-size:15px">Put one <b>ammeter</b> (a current meter) before a bulb and one after it. Sample readings (model data): both show 0.30 A. Charge is <b>conserved</b>: it is never made or destroyed, and it does not pile up in a wire. The bulb takes <b>energy</b>, not charge.</p>
+ <svg class="fig" viewBox="0 0 360 190" id="twoA"></svg>
+ <div class="side"><b>Loop</b><span>Current flows only in a <b>closed circuit</b>, a complete loop. Open the switch and it stops everywhere.</span></div>
+</section>
+
+<!-- 6 -->
+<section class="pg" data-t="01 Examples" data-ep="1">
+ <div class="ex"><h4><span>Example 1</span>A charger sends 2.0 A for 30 s. How much charge? <em class="on">on-ramp</em></h4><div class="sol">
+  <m>Q = It</m><span class="why">Rearrange I = Q ÷ t.</span>
+  <m>Q = 2.0 × 30 = 60</m> C<span class="why">2.0 C every second, for 30 seconds.</span>
+  <div class="ans">60 C</div></div></div>
+ <div class="ex"><h4><span>Example 2</span>90 C passes through a lamp in 3.0 minutes. Current?</h4><div class="sol">
+  <m>t = 3.0 × 60 = 180</m> s<span class="why">Seconds first: an ampere is C per second.</span>
+  <m>I = \frac{90}{180} = 0.50</m> A<span class="why">Charge over time.</span>
+  <div class="ans">0.50 A</div></div></div>
+ <div class="ex"><h4><span>Example 3</span>How many electrons pass in 10 s at 0.50 A?</h4><div class="sol">
+  <m>Q = 0.50 × 10 = 5.0</m> C<span class="why">Charge first.</span>
+  <m>N = \frac{5.0}{1.60 × 10^{−19}} = 3.1 × 10^{19}</m><span class="why">Total charge over charge per electron.</span>
+  <div class="ans">3.1 × 10¹⁹ electrons</div></div></div>
+ <div class="cm"><span class="nar">Typical sizes</span>
+  <svg class="fig" viewBox="0 0 360 170" id="sizes"></svg></div>
+ <div class="warn"><h4>Safety</h4><p style="font-size:15px">Even 0.1 A through your chest can kill. Never open mains devices or experiment with wall sockets. Use cells and batteries.</p></div>
+</section>
+
+<!-- 7 -->
+<section class="pg" data-t="01 Practice" data-ep="1">
+ <div class="prob"><div class="goalmini">You can use I = Q ÷ t.</div><h4>Problem set 1</h4>
+  <div class="parts">
+   <div class="part">(1) 12 C passes in 4.0 s. Current? <button class="reveal" data-a="#I = \frac{12}{4.0} = 3.0# A.">Answer</button></div>
+   <div class="part">(2) 0.25 A flows for 2.0 min. Charge? <button class="reveal" data-a="#Q = 0.25 × 120 = 30# C.">Answer</button></div>
+   <div class="part">(3) How long for 18 C at 1.5 A? <button class="reveal" data-a="#t = \frac{Q}{I} = \frac{18}{1.5} = 12# s.">Answer</button></div>
+   <div class="part">(4) An ammeter reads 0.40 A before a motor. What does it read after the motor? <button class="reveal" data-a="0.40 A. Charge is conserved.">Answer</button></div>
+   <div class="part">(5) A lightning stroke moves 15 C in 0.0010 s. Current? <button class="reveal" data-a="#I = \frac{15}{0.0010} = 1.5 × 10^4# A (15 000 A).">Answer</button></div>
+   <div class="part">(6) A battery is marked 3000 mAh (3.0 A for 1 hour). Charge in coulombs? <button class="reveal" data-a="#Q = 3.0 × 3600 = 1.08 × 10^4#, about #1.1 × 10^4# C.">Answer</button></div>
+  </div></div>
+ <div class="cm"><span class="nar">Jun's homework</span>
+  <div class="say j" data-mood="happy"><div>“The first bulb uses 0.10 A, so only 0.20 A is left for the second.”</div></div>
+  <div class="say d" data-mood="facepalm"><div>Count the coulombs going in and coming out. Where would they go?</div></div></div>
+ <div class="warn"><h4>Common mistake: current gets used up</h4>
+  <p class="no">0.30 A in, bulb uses some, 0.20 A out.</p>
+  <p class="yes">0.30 A in, 0.30 A out. Each coulomb leaves with less <b>energy</b>.</p></div>
+ <div class="further"><div class="tag">Think further</div>
+  <p>Electrons drift slower than a snail. Why does a light come on at once?</p>
+  <div class="part"><button class="reveal" data-a="The wire is already full of free electrons. The push travels through the circuit very fast, so they all start moving almost together, like a full bicycle chain.">Show idea</button></div></div>
+</section>
+
+<!-- 8 -->
+<section class="pg" data-t="02 The waterpark idea" data-ep="2">
+ <div class="strip"><div class="n">02</div><div><small>Episode 2 <span class="stars" data-ep="2"></span></small><h1>Voltage and resistance</h1></div></div>
+ <div class="goal"><b>Learning<br>goal</b><div>Explain voltage as energy per charge, and say what makes resistance big or small.</div></div>
+ <div class="cm"><span class="nar">A waterslide park (an analogy)</span>
+  <svg class="fig" viewBox="0 0 360 200" id="slide"></svg>
+  <div class="say j" data-mood="happy"><div>The pump lifts water up, it slides down, round and round.</div></div>
+  <div class="say d" data-mood="point"><div>A battery is the pump. It <b>lifts charge in energy</b>. The narrow twisty part is a resistor, where that energy is spent.</div></div>
+  <div class="say j" data-mood="think"><div>And the water itself is not used up!</div></div></div>
+ <table class="tbl"><tr><th>water park</th><th>circuit</th></tr>
+  <tr><td>water flow (litres/s)</td><td>current (A)</td></tr>
+  <tr><td>height the pump lifts</td><td>voltage (V)</td></tr>
+  <tr><td>narrow rough section</td><td>resistance (Ω)</td></tr></table>
+ <div class="think"><div class="tag">Think first</div>
+  <div class="q"><b>1</b><div>Raise the slide higher. What happens to the flow? <button class="reveal" data-a="It goes faster. In a circuit, more voltage drives more current.">Answer</button></div></div>
+  <div class="q"><b>2</b><div>Where does the analogy break? <button class="reveal" data-a="Water can spill out of a pipe; charge does not leak out of a cut wire. The current just stops. An analogy is a helper, not a proof.">Answer</button></div></div></div>
+</section>
+
+<!-- 9 -->
+<section class="pg" data-t="02 Definitions" data-ep="2">
+ <div class="board"><h4>Voltage (potential difference)</h4>
+  <span class="m eq">V = \frac{ΔE}{Q}</span>
+  The energy each coulomb gains or gives up between two points. 1 volt = 1 J/C.
+  <small><br>Voltage is always <b>between two points</b>. A <b>voltmeter</b> goes across the part.</small></div>
+ <svg class="fig" viewBox="0 0 360 200" id="meters"></svg>
+ <div class="cap">Ammeter in the path (series). Voltmeter across the bulb (parallel).</div>
+ <div class="board"><h4>Resistance</h4>
+  <span class="m eq">R = \frac{V}{I}</span>
+  How hard a part makes it for current to flow. Unit: <b>ohm</b> (Ω). 1 Ω = 1 V/A.</div>
+ <p style="font-size:15px"><b>Why a resistor resists:</b> drifting electrons keep bumping into the shaking atoms of the metal. Each bump hands over energy, which warms the wire.</p>
+ <h2 class="sec">What changes a wire's resistance</h2>
+ <svg class="fig" viewBox="0 0 360 180" id="wires"></svg>
+ <table class="tbl"><tr><th>change</th><th>resistance</th><th>why</th></tr>
+  <tr><td>twice as long</td><td>× 2</td><td>twice the bumps</td></tr>
+  <tr><td>twice the cross-section</td><td>÷ 2</td><td>two paths side by side</td></tr>
+  <tr><td>copper → nichrome</td><td>much bigger</td><td>material matters</td></tr>
+  <tr><td>hotter metal</td><td>bigger</td><td>atoms shake more</td></tr></table>
+</section>
+
+<!-- 10 -->
+<section class="pg" data-t="02 Examples" data-ep="2">
+ <div class="ex"><h4><span>Example 1</span>A 9.0 V battery moves 5.0 C. How much energy does it give? <em class="on">on-ramp</em></h4><div class="sol">
+  <m>ΔE = QV</m><span class="why">Rearrange V = ΔE ÷ Q.</span>
+  <m>ΔE = 5.0 × 9.0 = 45</m> J<span class="why">9.0 J for each of 5.0 coulombs.</span>
+  <div class="ans">45 J</div></div></div>
+ <div class="ex"><h4><span>Example 2</span>240 J is released as 20 C goes through a car lamp. Voltage across it?</h4><div class="sol">
+  <m>V = \frac{ΔE}{Q} = \frac{240}{20} = 12</m> V<span class="why">Energy per coulomb.</span>
+  <div class="ans">12 V (a car battery)</div></div></div>
+ <div class="ex"><h4><span>Example 3</span>A wire has <m>R = 2.0</m> Ω. A second wire of the same metal is 3 times as long with 2 times the cross-section. Its resistance?</h4><div class="sol">
+  <m>2.0 × 3 = 6.0</m> Ω<span class="why">Longer: multiply.</span>
+  <m>6.0 ÷ 2 = 3.0</m> Ω<span class="why">Thicker: divide.</span>
+  <div class="ans">3.0 Ω</div></div></div>
+ <div class="cm"><span class="nar">Energy around one loop</span>
+  <svg class="fig" viewBox="0 0 360 180" id="energy"></svg>
+  <div class="say j" data-mood="wow"><div>Up 6 J in the battery, down 6 J in the bulb. It balances!</div></div>
+  <div class="say d" data-mood="happy"><div>Energy is conserved. Remember that. It gives us the series rule later.</div></div></div>
+</section>
+
+<!-- 11 -->
+<section class="pg" data-t="02 Practice" data-ep="2">
+ <div class="prob"><h4>Problem set 2</h4>
+  <div class="parts">
+   <div class="part">(1) A 1.5 V cell moves 4.0 C. Energy given? <button class="reveal" data-a="#4.0 × 1.5 = 6.0# J.">Answer</button></div>
+   <div class="part">(2) 36 J is used as 3.0 C passes a heater. Voltage? <button class="reveal" data-a="#V = \frac{36}{3.0} = 12# V.">Answer</button></div>
+   <div class="part">(3) A 9.0 V battery has given 18 J. How much charge went through? <button class="reveal" data-a="#Q = \frac{18}{9.0} = 2.0# C.">Answer</button></div>
+   <div class="part">(4) A 6.0 Ω wire is cut into two equal halves. Each half? <button class="reveal" data-a="Half as long, so 3.0 Ω.">Answer</button></div>
+   <div class="part">(5) Why are stove and kettle cords thick? <button class="reveal" data-a="Thick wire has low resistance, so the large current heats the cord less.">Answer</button></div>
+  </div></div>
+ <div class="cm"><span class="nar">Jun again</span>
+  <div class="say j" data-mood="happy"><div>“A voltage of 12 V flows through the wire.”</div></div>
+  <div class="say d" data-mood="sad"><div>Voltage does not flow. <b>Current</b> flows <b>through</b>. Voltage is measured <b>across</b>.</div></div></div>
+ <div class="warn"><h4>Common mistake: voltage flows</h4>
+  <p class="no">“12 V goes through the lamp.”</p>
+  <p class="yes">“There is 12 V across the lamp, and 2 A goes through it.”</p></div>
+ <div class="further"><div class="tag">Think further</div>
+  <p>A bird sits on one power line. Why no shock?</p>
+  <div class="part"><button class="reveal" data-a="Its two feet are on the same wire, almost the same potential. Almost no voltage across the bird, so almost no current. Touching a second wire or the ground would be deadly.">Show idea</button></div></div>
+</section>
+
+<!-- 12 -->
+<section class="pg" data-t="03 The lab" data-ep="3">
+ <div class="strip"><div class="n">03</div><div><small>Episode 3 <span class="stars" data-ep="3"></span></small><h1>Ohm's law</h1></div></div>
+ <div class="goal"><b>Learning<br>goal</b><div>Use V = IR, know when it works, and find electric power.</div></div>
+ <div class="cm"><span class="nar">Science room, Burnaby</span>
+  <div class="say j" data-mood="think"><div>If I double the voltage, does the current double too?</div></div>
+  <div class="say d" data-mood="point"><div>Don't ask me. Ask the resistor. Change <m>V</m>, read <m>I</m>.</div></div></div>
+ <div class="think"><div class="tag">Think first</div>
+  <div class="q"><b>1</b><div>Guess: from 2 V to 6 V, what happens to the current? <button class="reveal" data-a="For this resistor it becomes 3 times as big. See the table below.">Answer</button></div></div></div>
+ <div class="cap">How we know: sample results (model data for learning).</div>
+ <table class="tbl"><tr><th>V (V)</th><th>resistor I (A)</th><th>V ÷ I (Ω)</th><th>lamp I (A)</th><th>V ÷ I (Ω)</th></tr>
+  <tr><td>2.0</td><td>0.20</td><td>10</td><td>0.30</td><td>6.7</td></tr>
+  <tr><td>4.0</td><td>0.40</td><td>10</td><td>0.45</td><td>8.9</td></tr>
+  <tr><td>6.0</td><td>0.60</td><td>10</td><td>0.55</td><td>11</td></tr></table>
+ <svg class="fig" viewBox="0 0 360 230" id="graphVI"></svg>
+ <p style="font-size:15px">Resistor: a straight line through zero, so <m>V ÷ I</m> stays 10 Ω. Lamp: the line bends. Its filament gets hot, and hot metal resists more.</p>
+</section>
+
+<!-- 13 -->
+<section class="pg" data-t="03 The law and power" data-ep="3">
+ <div class="board"><h4>Ohm's law</h4>
+  <span class="m eq">V = IR</span><span class="m eq">I = \frac{V}{R}</span>
+  For many conductors at a steady temperature, current is proportional to voltage: <m>R</m> stays constant.
+  <small><br>Such a part is <b>ohmic</b>. A filament lamp is not.</small></div>
+ <svg class="fig" viewBox="0 0 360 140" id="tri"></svg>
+ <h2 class="sec">Electric power</h2>
+ <p style="font-size:15px"><b>Power</b> is energy per second, in watts (W). <b>Why <m>P = VI</m>:</b> each coulomb gives up <m>V</m> joules, and <m>I</m> coulombs go by every second.</p>
+ <div class="board"><h4>Power</h4>
+  <span class="m eq">P = VI</span>
+  <small>(J/C) × (C/s) = J/s = W. With <m>V = IR</m> you also get <m>P = I^2 R</m>.</small></div>
+ <p style="font-size:15px">Check with numbers: 6.0 V and 0.60 A gives 3.6 W, so 3.6 J of heat every second. Also <m>0.60^2 × 10 = 3.6</m> W.</p>
+ <div class="side tip"><b>Bills</b><span>Power companies count energy in <b>kilowatt-hours</b>: 1 kW running for 1 h. 1 kWh = 3.6 million J.</span></div>
+</section>
+
+<!-- 14 -->
+<section class="pg" data-t="03 Examples" data-ep="3">
+ <div class="ex"><h4><span>Example 1</span>12 V across a 48 Ω resistor. Current? <em class="on">on-ramp</em></h4><div class="sol">
+  <m>I = \frac{V}{R} = \frac{12}{48} = 0.25</m> A<span class="why">Ohm's law.</span>
+  <div class="ans">0.25 A</div></div></div>
+ <div class="ex"><h4><span>Example 2</span>A toaster on 120 V draws 7.5 A. Its resistance and power?</h4><div class="sol">
+  <svg class="fig" viewBox="0 0 360 150" id="toaster"></svg>
+  <m>R = \frac{120}{7.5} = 16</m> Ω<span class="why">Voltage over current.</span>
+  <m>P = 120 × 7.5 = 900</m> W<span class="why">Energy each second.</span>
+  <div class="ans">16 Ω, 900 W</div></div></div>
+ <div class="ex"><h4><span>Example 3</span>A 1500 W kettle runs on 120 V for 6.0 min. Current, resistance, energy in kWh?</h4><div class="sol">
+  <m>I = \frac{P}{V} = \frac{1500}{120} = 12.5</m> A<span class="why">From P = VI.</span>
+  <m>R = \frac{120}{12.5} = 9.6</m> Ω<span class="why">Ohm's law, with the element hot.</span>
+  <m>6.0 \t{ min} = 0.10</m> h<span class="why">Hours for kilowatt-hours.</span>
+  <m>E = 1.5 × 0.10 = 0.15</m> kWh<span class="why">Kilowatts times hours.</span>
+  <div class="ans">12.5 A, 9.6 Ω, 0.15 kWh</div></div></div>
+</section>
+
+<!-- 15 -->
+<section class="pg" data-t="03 Practice" data-ep="3">
+ <div class="prob"><h4>Problem set 3</h4>
+  <div class="parts">
+   <div class="part">(1) 6.0 V across 30 Ω. Current? <button class="reveal" data-a="#\frac{6.0}{30} = 0.20# A.">Answer</button></div>
+   <div class="part">(2) 0.50 A through 22 Ω. Voltage? <button class="reveal" data-a="#V = IR = 0.50 × 22 = 11# V.">Answer</button></div>
+   <div class="part">(3) An LED circuit: 9.0 V, 30 mA. Total resistance? <button class="reveal" data-a="30 mA = 0.030 A. #R = \frac{9.0}{0.030} = 300# Ω.">Answer</button></div>
+   <div class="part">(4) A 60 W bulb on 120 V. Current? <button class="reveal" data-a="#I = \frac{60}{120} = 0.50# A.">Answer</button></div>
+   <div class="part">(5) The voltage on a 10 Ω resistor doubles from 5 V to 10 V. New current and power? <button class="reveal" data-a="Current: 0.50 A becomes 1.0 A. Power: 2.5 W becomes 10 W, four times.">Answer</button></div>
+  </div></div>
+ <div class="cm"><span class="nar">Jun's homework</span>
+  <div class="say j" data-mood="proud"><div>“<m>R = \frac{V}{I}</m>, so more voltage means more resistance.”</div></div>
+  <div class="say d" data-mood="point"><div>Look at your table: from 2 V to 6 V, the resistor stayed at 10 Ω. The current grew too.</div></div></div>
+ <div class="warn"><h4>Common mistake: voltage changes R</h4>
+  <p class="no">Double <m>V</m>, so double <m>R</m>.</p>
+  <p class="yes">For an ohmic part, double <m>V</m> gives double <m>I</m>. <m>R</m> depends on the material and shape (and temperature).</p></div>
+ <div class="further"><div class="tag">Think further</div>
+  <p>Why do filament bulbs usually burn out just as you switch them on?</p>
+  <div class="part"><button class="reveal" data-a="A cold filament has low resistance, so for a moment the current is much larger than normal. That surge can break a thin spot.">Show idea</button></div></div>
+</section>
+
+<!-- 16 -->
+<section class="pg" data-t="04 Series" data-ep="4">
+ <div class="strip"><div class="n">04</div><div><small>Episode 4 <span class="stars" data-ep="4"></span></small><h1>Series and parallel</h1></div></div>
+ <div class="goal"><b>Learning<br>goal</b><div>Find the total resistance, current and voltages in series and parallel circuits.</div></div>
+ <div class="cm"><span class="nar">Old holiday lights</span>
+  <div class="say j" data-mood="sad"><div>One bulb died and the whole string went dark!</div></div>
+  <div class="say d" data-mood="think"><div>That string is in <b>series</b>: one single path. Break it anywhere and no current flows.</div></div></div>
+ <svg class="fig" viewBox="0 0 360 180" id="series"></svg>
+ <div class="board"><h4>Series rules</h4>
+  <span class="m eq">I \t{ is the same everywhere}</span>
+  <span class="m eq">V = V_1 + V_2</span>
+  <span class="m eq">R_{\t{total}} = R_1 + R_2 + \t{…}</span></div>
+ <div class="proof"><h4>Why the resistances add</h4><ol>
+  <li>Charge is conserved: the same <m>I</m> goes through both.</li>
+  <li>Energy is conserved: what a coulomb gains in the battery it spends on the way: <m>V = V_1 + V_2</m>.</li>
+  <li>Ohm's law: <m>IR_{\t{total}} = IR_1 + IR_2</m>.</li>
+  <li>Divide by <m>I</m>: <m>R_{\t{total}} = R_1 + R_2</m>.</li></ol><div class="qed">∎</div></div>
+</section>
+
+<!-- 17 -->
+<section class="pg" data-t="04 Parallel" data-ep="4">
+ <h2 class="sec">Parallel: more than one path</h2>
+ <svg class="fig" viewBox="0 0 360 200" id="parallel"></svg>
+ <div class="cm"><div class="say j" data-mood="wow"><div>Unplug one and the others stay on!</div></div>
+  <div class="say d" data-mood="happy"><div>Each has its own loop to the source. Your house is wired this way.</div></div></div>
+ <div class="board"><h4>Parallel rules</h4>
+  <span class="m eq">V \t{ is the same on every branch}</span>
+  <span class="m eq">I = I_1 + I_2</span>
+  <span class="m eq">\frac{1}{R_{\t{total}}} = \frac{1}{R_1} + \frac{1}{R_2} + \t{…}</span></div>
+ <div class="proof"><h4>Why the “one over” rule</h4><ol>
+  <li>Both branches join the same two points, so both have voltage <m>V</m>.</li>
+  <li>Charge is conserved at the junction: <m>I = I_1 + I_2</m>.</li>
+  <li>Ohm's law: <m>\frac{V}{R_{\t{total}}} = \frac{V}{R_1} + \frac{V}{R_2}</m>.</li>
+  <li>Divide by <m>V</m>. Done.</li></ol><div class="qed">∎</div></div>
+ <div class="side tip"><b>Check</b><span>A parallel total is always <b>smaller than the smallest</b> branch. A new path makes flow easier.</span></div>
+</section>
+
+<!-- 18 -->
+<section class="pg" data-t="04 Examples" data-ep="4">
+ <div class="ex"><h4><span>Example 1</span>12 V battery, 4.0 Ω and 8.0 Ω in series. Current and each voltage?</h4><div class="sol">
+  <m>R = 4.0 + 8.0 = 12</m> Ω<span class="why">Series: add.</span>
+  <m>I = \frac{12}{12} = 1.0</m> A<span class="why">Battery voltage over total resistance.</span>
+  <m>V_1 = 1.0 × 4.0 = 4.0</m> V, <m>V_2 = 1.0 × 8.0 = 8.0</m> V<span class="why">4.0 + 8.0 = 12. It checks.</span></div></div>
+ <div class="ex"><h4><span>Example 2</span>Same battery, 4.0 Ω and 12 Ω in parallel. Currents and total resistance?</h4><div class="sol">
+  <m>I_1 = \frac{12}{4.0} = 3.0</m> A, <m>I_2 = \frac{12}{12} = 1.0</m> A<span class="why">Each branch has the full 12 V.</span>
+  <m>I = 3.0 + 1.0 = 4.0</m> A<span class="why">Branches add.</span>
+  <m>R = \frac{12}{4.0} = 3.0</m> Ω<span class="why">Same as 1/4 + 1/12 = 1/3, flipped.</span></div></div>
+ <div class="ex"><h4><span>Example 3</span>12 V, 2.0 Ω in series with a pair: 6.0 Ω and 3.0 Ω in parallel. Find everything.</h4><div class="sol">
+  <svg class="fig" viewBox="0 0 360 200" id="mixed"></svg>
+  <m>\frac{1}{R_p} = \frac{1}{6} + \frac{1}{3} = \frac{1}{2}</m>, so <m>R_p = 2.0</m> Ω<span class="why">Shrink the parallel pair first.</span>
+  <m>R = 2.0 + 2.0 = 4.0</m> Ω, <m>I = \frac{12}{4.0} = 3.0</m> A<span class="why">Now it is a series circuit.</span>
+  <m>V_1 = 3.0 × 2.0 = 6.0</m> V, pair: <m>12 − 6.0 = 6.0</m> V<br>
+  <m>\frac{6.0}{6.0} = 1.0</m> A and <m>\frac{6.0}{3.0} = 2.0</m> A<span class="why">1.0 + 2.0 = 3.0. It checks.</span></div></div>
+ <div class="cm"><span class="nar">The kitchen mystery</span>
+  <svg class="fig" viewBox="0 0 360 170" id="breaker"></svg>
+  <div class="say d" data-mood="point"><div>Kettle 12.5 A plus toaster 7.5 A is 20 A on one circuit. The <b>breaker</b> allows 15 A, so it switches off before the wall wires overheat.</div></div></div>
+</section>
+
+<!-- 19 -->
+<section class="pg" data-t="04 Practice" data-ep="4">
+ <div class="prob"><h4>Problem set 4</h4>
+  <div class="parts">
+   <div class="part">(1) Three 10 Ω resistors in series. Total? <button class="reveal" data-a="30 Ω.">Answer</button></div>
+   <div class="part">(2) Two 10 Ω resistors in parallel. Total? <button class="reveal" data-a="#\frac{1}{10} + \frac{1}{10} = \frac{1}{5}#, so 5.0 Ω.">Answer</button></div>
+   <div class="part">(3) 6.0 V, 1.0 Ω and 2.0 Ω in series. Current, and voltage on the 2.0 Ω? <button class="reveal" data-a="#I = \frac{6.0}{3.0} = 2.0# A. #V = 2.0 × 2.0 = 4.0# V.">Answer</button></div>
+   <div class="part">(4) Two 240 Ω lamps in parallel on 120 V. Total current? <button class="reveal" data-a="Each #\frac{120}{240} = 0.50# A, so 1.0 A.">Answer</button></div>
+   <div class="part">(5) One of two parallel bulbs burns out. What happens to the other? <button class="reveal" data-a="It stays the same: it still has the full voltage. The battery now gives less current.">Answer</button></div>
+  </div></div>
+ <div class="cm"><span class="nar">Jun's homework</span>
+  <div class="say j" data-mood="happy"><div>“4 Ω and 12 Ω in parallel: 16 Ω.”</div></div>
+  <div class="say d shout" data-mood="wow"><div><span class="sfx s">Trap!</span> Two doors let people out <b>faster</b> than one.</div></div></div>
+ <div class="warn"><h4>Common mistake: adding parallel resistors</h4>
+  <p class="no"><m>R = 4.0 + 12 = 16</m> Ω</p>
+  <p class="yes"><m>\frac{1}{R} = \frac{1}{4} + \frac{1}{12} = \frac{1}{3}</m>, then flip: <m>R = 3.0</m> Ω.</p></div>
+ <div class="further"><div class="tag">Think further</div>
+  <p>You add more and more resistors in parallel. What happens to the battery's current?</p>
+  <div class="part"><button class="reveal" data-a="It keeps growing, because each branch adds its own current. A real battery or wall circuit has a limit: it sags, overheats or trips.">Show idea</button></div></div>
+</section>
+
+<!-- 20 -->
+<section class="pg" data-t="Together: solve a circuit">
+ <div class="cm"><span class="nar">Team work</span>
+  <svg class="fig" viewBox="0 0 360 180" id="tog"></svg>
+  <div class="say d" data-mood="happy"><div>Total first, then current, then the pieces. Your turn.</div></div></div>
+ <div class="together"><div class="tag">Together</div>
+  <p>9.0 V battery, 10 Ω and 20 Ω in series. Tap a tile, then a box.</p>
+  <p style="margin-top:8px"><b>1</b> Total resistance: <span class="blank" data-k="30 Ω"></span></p>
+  <p><b>2</b> Current: <span class="blank" data-k="0.30 A"></span></p>
+  <p><b>3</b> Voltage on 10 Ω: <span class="blank" data-k="3.0 V"></span></p>
+  <p><b>4</b> Voltage on 20 Ω: <span class="blank" data-k="6.0 V"></span></p>
+  <p><b>5</b> Battery power: <span class="blank" data-k="2.7 W"></span></p>
+  <div class="picks"><button>0.30 A</button><button>6.0 V</button><button>30 Ω</button><button>6.7 Ω</button><button>2.7 W</button><button>3.0 V</button><button>270 W</button></div>
+  <p class="done">3.0 + 6.0 = 9.0 V. The bigger resistor takes the bigger share.</p></div>
+</section>
+
+<!-- 21 -->
+<section class="pg explore" data-t="Explore: power in BC">
+ <div class="strip"><div class="n">✦</div><div><small>Explore &amp; connect</small><h1>Power in BC</h1></div></div>
+ <div class="cm"><span class="nar">From a river to your socket</span>
+  <svg class="fig" viewBox="0 0 360 170" id="hydro"></svg>
+  <p style="font-size:14.5px">Most of BC's electricity is <b>hydroelectric</b>: falling water turns turbines and generators, for example at large dams on the Peace and Columbia rivers. It is sent at very high voltage, because a smaller current wastes less energy in the lines, then stepped down for your home.</p></div>
+ <div class="cm"><span class="nar">Why high voltage? Same 100 kW, a 2.0 Ω line</span>
+  <table class="tbl"><tr><th>sent at</th><th>I = P ÷ V</th><th>lost = I²R</th></tr>
+   <tr><td>1000 V</td><td>100 A</td><td>20 000 W</td></tr>
+   <tr><td>10 000 V</td><td>10 A</td><td>200 W</td></tr></table>
+  <p style="font-size:14.5px">Ten times less current, one hundred times less waste. (Sample values.)</p></div>
+ <div class="cm"><span class="nar">First Nations power</span>
+  <p style="font-size:14.5px">Some First Nations in BC own or co-own clean energy projects. Near Port Alberni, the Hupacasath First Nation is the majority owner (through Upnit Power) of a run-of-river plant on China Creek, about 6.5 MW, running since the mid-2000s and selling power to BC Hydro. Run-of-river means part of the creek's flow is piped down to a turbine, with no large reservoir behind a big dam.</p></div>
+ <div class="further"><div class="tag">Try it</div><p>A 1.0 kW heater runs 5.0 h. At a sample price of 12 cents per kWh (BC home rates are roughly this size), what does it cost?</p>
+  <div class="part"><button class="reveal" data-a="#1.0 × 5.0 = 5.0# kWh, and #5.0 × 12 = 60# cents.">Show answer</button></div></div>
+</section>
+
+<!-- 22 -->
+<section class="pg tool" data-t="Tech tool: circuit lab">
+ <div class="strip"><div class="n">⚙</div><div><small>Tech tool</small><h1>Circuit lab</h1></div></div>
+ <div class="cm"><svg class="fig" viewBox="0 0 360 220" id="sim"></svg>
+  <div class="physf8mode"><button id="physf8ms" aria-pressed="true">Series</button><button id="physf8mp" aria-pressed="false">Parallel</button></div>
+  <label>Battery voltage: <b id="physf8vv"></b><input type="range" id="physf8v" min="1" max="24" value="12"></label>
+  <label>Resistor R₁: <b id="physf8v1"></b><input type="range" id="physf8r1" min="1" max="30" value="4"></label>
+  <label>Resistor R₂: <b id="physf8v2"></b><input type="range" id="physf8r2" min="1" max="30" value="12"></label>
+  <div class="read"><div>Total R<b id="physf8rr"></b></div><div>Battery current<b id="physf8ri"></b></div><div>R₁<b id="physf8a"></b></div><div>R₂<b id="physf8b"></b></div></div>
+  <p style="font-size:14px;font-weight:700" id="physf8msg"></p></div>
+ <div class="think"><div class="tag">Try these</div>
+  <div class="q"><b>1</b><div>12 V, 4 Ω and 12 Ω. Which wiring draws more current? <button class="reveal" data-a="Parallel: 4.0 A, against 0.75 A in series with these values.">Answer</button></div></div>
+  <div class="q"><b>2</b><div>In series, which resistor gets more power? In parallel? <button class="reveal" data-a="Series (same current): the bigger one. Parallel (same voltage): the smaller one.">Answer</button></div></div></div>
+ <div class="side"><b>Model</b><span>Ideal battery and wires. Resistances stay constant. Glow shows power.</span></div>
+</section>
+
+<!-- 23 -->
+<section class="pg review" data-t="Review: summary">
+ <div class="strip"><div class="n">✔</div><div><small>Chapter review</small><h1>The whole chapter</h1></div></div>
+ <div class="board"><h4>Five tools</h4>
+  <span class="m eq">I = \frac{Q}{t}</span><span class="m eq">V = \frac{ΔE}{Q}</span><span class="m eq">V = IR</span><span class="m eq">P = VI</span>
+  <span class="m eq">E = Pt</span></div>
+ <div class="sum"><h4>Series and parallel</h4><table class="tbl"><tr><th></th><th>series</th><th>parallel</th></tr>
+  <tr><td>same for all</td><td>current</td><td>voltage</td></tr>
+  <tr><td>adds up</td><td>voltage</td><td>current</td></tr>
+  <tr><td>total R</td><td><m>R_1 + R_2</m></td><td><m>\frac{1}{R} = \frac{1}{R_1} + \frac{1}{R_2}</m></td></tr></table></div>
+ <div class="sum"><h4>Routine</h4><p style="font-size:15px"><span class="hl">Shrink to one resistance → battery current → go back out, piece by piece.</span></p></div>
+ <svg class="fig" viewBox="0 0 360 110" id="flow"></svg>
+</section>
+
+<!-- 24 -->
+<section class="pg review" data-t="Review: 1–6">
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>1 &nbsp;30 C passes a point in 10 s. The current is…</h4>
+  <div class="mc">
+   <button data-w="You multiplied: #30 × 10 = 300#. Amperes are coulombs per second, so divide: #30 ÷ 10 = 3#. Rule: #I = \frac{Q}{t}#.">300 A</button>
+   <button data-r="#I = \frac{30}{10} = 3.0# A.">3.0 A</button>
+   <button data-w="Upside down: #10 ÷ 30 = 0.33# is seconds per coulomb. At 0.33 A only 3.3 C would pass in 10 s. Rule: charge on top, time underneath.">0.33 A</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>2 &nbsp;A 12 V battery moves 2.0 C. How much energy does it give?</h4>
+  <div class="part"><button class="reveal" data-a="#ΔE = QV = 2.0 × 12 = 24# J.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>3 &nbsp;9.0 V is across 18 Ω. The current is…</h4>
+  <div class="mc">
+   <button data-w="You multiplied: #9.0 × 18 = 162#. Then #V = IR# would give 2916 V, not 9.0 V. Rule: #I = \frac{V}{R}#.">162 A</button>
+   <button data-w="Upside down: #18 ÷ 9.0 = 2.0#. Check: #2.0 × 18 = 36# V, not 9.0 V. Rule: voltage on top.">2.0 A</button>
+   <button data-r="#I = \frac{9.0}{18} = 0.50# A.">0.50 A</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>4 &nbsp;A heater on 120 V draws 10 A. Find its resistance and power.</h4>
+  <div class="part"><button class="reveal" data-a="#R = \frac{120}{10} = 12# Ω. #P = VI = 120 × 10 = 1200# W.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>5 &nbsp;6.0 Ω and 3.0 Ω in parallel act like…</h4>
+  <div class="mc">
+   <button data-w="Added, as for series: #6.0 + 3.0 = 9.0#. A second path makes flow easier, so the total is below 3.0 Ω. Rule: in parallel add #\frac{1}{R}#, then flip.">9.0 Ω</button>
+   <button data-w="You forgot to flip: #\frac{1}{6} + \frac{1}{3} = 0.50#, and that is #\frac{1}{R}#. So #R = 1 ÷ 0.50 = 2.0# Ω. Rule: flip at the end.">0.50 Ω</button>
+   <button data-r="#\frac{1}{R} = \frac{1}{6} + \frac{1}{3} = \frac{1}{2}#, so #R = 2.0# Ω.">2.0 Ω</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>6 &nbsp;30 Ω and 70 Ω are in series on 20 V. Find the current and both voltages.</h4>
+  <div class="part"><button class="reveal" data-a="#I = \frac{20}{100} = 0.20# A. #V_1 = 0.20 × 30 = 6.0# V, #V_2 = 0.20 × 70 = 14# V. They add to 20 V.">Show solution</button></div></div>
+</section>
+
+<!-- 25 -->
+<section class="pg review boss" data-t="Review: 7–12 boss battle">
+ <div class="strip"><div class="n">☠</div><div><small>Problems 7–12</small><h1>Boss battle!</h1></div></div>
+ <div class="hp">BOSS HP <i></i></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>7 &nbsp;One bulb is on an ideal battery. You add an identical bulb in parallel. The battery current…</h4>
+  <div class="mc">
+   <button data-r="Each bulb still has the full voltage and draws the same as before, so the total doubles.">doubles</button>
+   <button data-w="You thought the battery gives a fixed current. A battery holds its voltage fixed. Each branch draws 0.5 A, say, so 1.0 A in total. Rule: branch currents add.">stays the same</button>
+   <button data-w="That is what series does: #R# doubles, so #I# halves. In parallel #R# halves: from 12 Ω to 6 Ω, at 6 V that is 0.5 A to 1.0 A. Rule: more paths, more current.">halves</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>8 &nbsp;A 65 W laptop charger runs for 2.0 h. Energy in kWh?</h4>
+  <div class="part"><button class="reveal" data-a="#65# W #= 0.065# kW. #E = 0.065 × 2.0 = 0.13# kWh.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>9 &nbsp;One bulb on a battery uses 4.0 W. Two such bulbs in series on the same battery: each uses… (constant <m>R</m>)</h4>
+  <div class="mc">
+   <button data-w="You assumed each still gets full voltage. They share it: each has half. Current also halves, so #P = VI# is #\frac{1}{2} × \frac{1}{2}# of 4.0 W. Rule: series shares the voltage.">4.0 W</button>
+   <button data-w="You halved once: #4.0 ÷ 2 = 2.0#. Both #V# and #I# are halved, so #4.0 × 0.5 × 0.5 = 1.0# W. Rule: power is #V# times #I#, halve both.">2.0 W</button>
+   <button data-r="Half the voltage and half the current: #4.0 ÷ 4 = 1.0# W.">1.0 W</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>10 &nbsp;18 V: a 5.0 Ω resistor in series with a parallel pair of 20 Ω and 5.0 Ω. Current in the 20 Ω?</h4>
+  <div class="part"><button class="reveal" data-a="Pair: #\frac{1}{20} + \frac{1}{5} = \frac{1}{4}#, so 4.0 Ω. Total 9.0 Ω, #I = 2.0# A. Pair voltage #2.0 × 4.0 = 8.0# V. #I_{20} = \frac{8.0}{20} = 0.40# A.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>11 &nbsp;With three 12 Ω resistors, which gives 18 Ω?</h4>
+  <div class="mc">
+   <button data-w="All in series gives #12 + 12 + 12 = 36# Ω, twice the target. Rule: use parallel to make part of it smaller.">all three in series</button>
+   <button data-r="The parallel pair is 6 Ω. Add the third: #12 + 6 = 18# Ω.">two in parallel, then one in series</button>
+   <button data-w="All in parallel gives #12 ÷ 3 = 4# Ω, below every one of them. 18 Ω is above 12, so something must be in series. Rule: parallel only lowers.">all three in parallel</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>12 &nbsp;A 120 V kitchen circuit has a 15 A breaker. Most power it can supply? Can a 1500 W kettle and a 900 W toaster both run?</h4>
+  <div class="part"><button class="reveal" data-a="#P = 120 × 15 = 1800# W. Together #1500 + 900 = 2400# W, or #20# A: too much, so the breaker trips.">Show solution</button></div></div>
+ <div class="cm clear"><span class="sfx">Chapter clear!</span>
+  <div class="say j" data-mood="cheer"><div>Charge goes round, energy gets spent. Circuits make sense!</div></div></div>
+</section>
+
+<!-- 26 -->
+<section class="pg" data-t="Where you will use this">
+ <h2 class="sec">Where you will use this</h2>
+ <div class="cm"><svg class="fig" viewBox="0 0 360 150" id="next4"></svg></div>
+ <div class="sum"><h4>Grade 12: Electric force and field</h4><p style="font-size:15px">Charge and coulombs return, with Coulomb's law: how hard charges push and pull.</p></div>
+ <div class="sum"><h4>Grade 12: Electric potential</h4><p style="font-size:15px">Voltage as joules per coulomb, now for single particles.</p></div>
+ <div class="sum"><h4>Grade 12: Magnetism</h4><p style="font-size:15px">A current makes a magnetic field, and a field pushes on a current. That is a motor.</p></div>
+ <div class="sum"><h4>Grade 12: Electromagnetic induction</h4><p style="font-size:15px">Generators and transformers: where the voltage in your wall comes from.</p></div>
+ <div class="cm"><div class="say d" data-mood="happy"><div>Current through, voltage across. Keep those two words straight and the rest follows.</div></div>
+  <div class="say j" data-mood="proud"><div>And I know why the kitchen went dark.</div></div></div>
+</section>
+</div>
+
+<nav id="bar"><button id="prev">‹</button><button id="cbtn">Contents</button><span id="pno"></span><button class="nx" id="next">Next ›</button></nav>
+<div id="toc"><div><h3>Contents</h3><div id="tocl"></div></div></div>
+<script src="book.js"></script>
+<script src="toon.js"></script>
+<script>
+/* choice feedback: Jun happy when right */
+toonFeedback.right=['j','happy'];
+/* keep a question's words and maths in one line of text */
+document.querySelectorAll('.parts .part').forEach(p=>{const b=p.querySelector('.reveal'),t=document.createElement('span');while(p.firstChild!==b)t.append(p.firstChild);p.prepend(t)});
+
+/* picture helpers */
+const physf8_K='#1d2433',physf8_R='#d23c4a',physf8_B='#2f7de1',physf8_G='#0e7c75',physf8_V='#6a4bc4',physf8_O='#a85f00',physf8_D='#5b6576';
+const physf8_t=(x,y,t,c,a,s)=>label(x,y,t,{c,a,s});
+const physf8_r=(x,y,w,h,f,o='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}" ${o}/>`;
+const physf8_box=(x,y,w,h,f)=>physf8_r(x,y,w,h,f,`rx="6" stroke="${physf8_K}" stroke-width="2"`);
+const physf8_c=(x,y,r,f)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" stroke="${physf8_K}" stroke-width="2"/>`;
+const physf8_w=(d,c=physf8_K,w=2.5,x='')=>stroke(d,c,w,x);
+/* resistor zigzag centred at (x,y); v = vertical */
+const physf8_res=(x,y,v)=>`<g transform="translate(${x} ${y})${v?' rotate(90)':''}">${physf8_r(-27,-6,54,12,'#fff')}${physf8_w('M-28 0h4l4-9 8 18 8-18 8 18 8-18 8 18 4-9h4')}</g>`;
+/* battery on a vertical wire, + (long plate) on top */
+const physf8_bat=(x,y)=>`${physf8_r(x-6,y-8,12,16,'#fff')}${physf8_w(`M${x-17} ${y-8}h34`,physf8_R,3.5)}${physf8_w(`M${x-9} ${y+8}h18`,physf8_K,6)}${physf8_t(x-24,y-6,'+',physf8_R,'middle',15)}${physf8_t(x-24,y+17,'−',physf8_K,'middle',15)}`;
+/* bulb with glow 0..1 */
+const physf8_bulb=(x,y,g=.7)=>`<circle cx="${x}" cy="${y}" r="${15+14*g}" fill="#ffc93c" opacity="${(.15+.35*g).toFixed(2)}"/>${physf8_c(x,y,14,'#fff6d9')}${physf8_w(`M${x-9} ${y-9}l18 18M${x+9} ${y-9}l-18 18`,physf8_K,2)}`;
+const physf8_m=(x,y,t)=>physf8_c(x,y,15,'#fff')+physf8_t(x,y+6,t,physf8_V,'middle',17);
+const physf8_bg=(h,c='#f4f6f9')=>physf8_r(0,0,360,h,c,'rx="10"');
+
+/* cover */
+S('cover',`${physf8_r(0,0,360,190,'#eaf6ff','rx="12"')}${physf8_w('M120 95H250V165H120Z')}${physf8_bat(120,130)}${physf8_bulb(250,130,1)}
+${toonAt('j','wow',8,70,1.2)}${toonAt('d','point',268,66,1.2)}<text x="180" y="50" text-anchor="middle" font-family="Bangers,Impact,sans-serif" font-size="29" fill="${physf8_K}">CLOSE THE LOOP!</text>${physf8_t(185,184,'no loop, no current',physf8_D)}`);
+
+/* doorknob zap */
+S('zap',`${physf8_bg(170,'#e8f1fd')}${physf8_r(250,8,100,150,'#c99a5b','stroke="#1d2433" stroke-width="2"')}${physf8_c(262,88,11,'#ffc93c')}${physf8_r(0,142,250,28,'#ef9aa0')}
+${toonAt('j','wow',120,62,1.05)}<path d="M205 108l20-14-6 14 22-12-10 16 18-4" fill="none" stroke="#f5a000" stroke-width="4" stroke-linejoin="round"/>
+${[[132,58],[150,46],[172,42],[194,52],[118,100],[140,132]].map(([x,y])=>physf8_c(x,y,7,'#7cc4ff')+physf8_t(x,y+4,'−',physf8_K,'middle',13)).join('')}${physf8_t(78,28,'extra electrons')}${physf8_t(125,160,'wool socks on carpet')}`);
+
+/* a slice of wire */
+S('wire',`${physf8_bg(165)}${physf8_r(20,45,320,52,'#f3c9a0','rx="26" stroke="#1d2433" stroke-width="2"')}${physf8_w('M180 30V112',physf8_R,2.5,'stroke-dasharray="6 4"')}
+${[48,94,140,218,264,310].map((x,i)=>physf8_c(x,i%2?83:60,8,'#7cc4ff')+physf8_t(x,(i%2?83:60)+4,'−',physf8_K,'middle',13)).join('')}
+${arrow(70,26,130,26,physf8_R,3)}${physf8_t(100,16,'current I',physf8_R)}${arrow(290,115,230,115,physf8_B,3)}${physf8_t(260,134,'electrons drift',physf8_B)}${physf8_t(180,156,'count the charge crossing this line',physf8_D,'middle',11)}`);
+
+/* two ammeters */
+S('twoA',`${physf8_bg(190)}${physf8_w('M60 50H300V150H60Z')}${physf8_bat(60,100)}${physf8_bulb(180,50)}${physf8_m(108,50,'A')}${physf8_m(252,50,'A')}
+${physf8_t(108,24,'0.30 A',physf8_V)}${physf8_t(252,24,'0.30 A',physf8_V)}${arrow(210,150,150,150,'#9aa3b2',2.5)}${physf8_t(180,176,'one loop: same current everywhere',physf8_G)}`);
+
+/* typical currents (not to scale) */
+S('sizes',`${physf8_bg(170)}${[['small LED','0.02 A'],['phone charging','about 2 A'],['kettle','about 12 A'],['lightning','over 10 000 A']].map(([a,b],i)=>physf8_box(20,12+i*39,320,32,['#fff6d9','#e8f1fd','#ffe6e8','#f0ebff'][i])+physf8_t(36,33+i*39,a,physf8_K,'start',14)+physf8_t(324,33+i*39,b,physf8_V,'end',14)).join('')}`);
+
+/* water park analogy */
+S('slide',`${physf8_bg(200,'#eaf6ff')}${physf8_r(0,170,360,30,'#8cc4ea')}
+${physf8_w('M60 170V45H130',physf8_B,14)}${physf8_w('M130 45C190 45 150 100 205 100C260 100 200 140 270 150L310 170',physf8_B,9)}${physf8_w('M310 170H60',physf8_B,9)}
+${physf8_box(38,110,44,40,'#ffc93c')}${physf8_t(60,135,'pump')}${arrow(94,150,94,68,physf8_R,3)}${physf8_t(101,115,'lift (volts)',physf8_R,'start')}
+${physf8_t(128,24,'water at the top',physf8_K)}${physf8_t(248,80,'twisty part',physf8_O)}${physf8_t(248,96,'(resistor)',physf8_O)}${arrow(210,188,130,188,physf8_K,2.5)}${physf8_t(275,192,'flow (amps)')}`);
+
+/* ammeter and voltmeter */
+S('meters',`${physf8_bg(200)}${physf8_w('M60 70H300V150H60Z')}${physf8_w('M180 70V30M260 70V30M180 30H260')}${physf8_bat(60,110)}${physf8_bulb(220,70)}${physf8_m(120,70,'A')}${physf8_m(220,28,'V')}
+${physf8_t(120,104,'in the path',physf8_V)}${physf8_t(280,24,'across',physf8_V,'start')}${physf8_t(180,180,'two meters, two ways to connect',physf8_D)}`);
+
+/* wire shapes */
+S('wires',`${physf8_bg(180)}${[['R',20,120,14,'#e8a15c'],['2R',78,240,14,'#e8a15c'],['R/2',136,120,28,'#e8a15c']].map(([r,y,w,h,f])=>physf8_r(60,y,w,h,f,'rx="7" stroke="#1d2433" stroke-width="2"')+physf8_t(34,y+h/2+5,r,physf8_V,'middle',15)).join('')}
+${physf8_t(190,32,'length L, cross-section A',physf8_K,'start')}${physf8_t(180,68,'twice the length',physf8_D)}${physf8_t(190,155,'twice the cross-section',physf8_K,'start')}`);
+
+/* energy of one coulomb round a loop */
+{const Y=e=>140-e*17;S('energy',`${physf8_bg(180)}${physf8_w('M48 20V140H340')}${[0,2,4,6].map(e=>physf8_w(`M44 ${Y(e)}h8`)+physf8_t(38,Y(e)+4,e,physf8_K,'end')).join('')}
+${physf8_w(`M55 ${Y(0)}H100V${Y(6)}H210L260 ${Y(0)}H330`,physf8_B,3.5)}${physf8_t(108,92,'battery: +6 J',physf8_R,'start')}${physf8_t(250,70,'bulb: −6 J',physf8_O,'start')}
+${physf8_t(56,14,'energy of 1 C (J)',physf8_K,'start')}${physf8_t(195,165,'once round the loop →')}`)}
+
+/* I against V */
+{const X=v=>50+v*45,Y=i=>190-i*240;S('graphVI',`${physf8_bg(230)}${physf8_w('M50 20V190H345')}
+${[2,4,6].map(v=>physf8_w(`M${X(v)} 186v8`)+physf8_t(X(v),207,v)).join('')}${[[.2,'0.20'],[.4,'0.40'],[.6,'0.60']].map(([i,l])=>physf8_w(`M46 ${Y(i)}h8`)+physf8_t(42,Y(i)+4,l,physf8_K,'end')).join('')}
+${physf8_w(`M${X(0)} ${Y(0)}L${X(6)} ${Y(.6)}`,physf8_B,3)}${physf8_w(`M${X(0)} ${Y(0)}Q${X(.9)} ${Y(.24)} ${X(2)} ${Y(.3)}Q${X(3)} ${Y(.39)} ${X(4)} ${Y(.45)}Q${X(5)} ${Y(.515)} ${X(6)} ${Y(.55)}`,physf8_R,3)}
+${[2,4,6].map((v,k)=>physf8_c(X(v),Y(v/10),5,physf8_B)+physf8_c(X(v),Y([.3,.45,.55][k]),5,physf8_R)).join('')}
+${physf8_t(X(2)-6,Y(.3)-12,'lamp',physf8_R)}${physf8_t(X(4.4),Y(.34),'resistor',physf8_B,'start')}${physf8_t(58,18,'I (A)',physf8_K,'start')}${physf8_t(197,224,'V (volts)')}`)}
+
+/* formula triangle */
+S('tri',`${physf8_bg(140)}<path d="M100 12L170 128H30Z" fill="#fff6d9" stroke="#1d2433" stroke-width="2.5" stroke-linejoin="round"/>${physf8_w('M62 75H138M100 75V128')}${physf8_t(100,62,'V',physf8_V,'middle',24)}${physf8_t(77,112,'I',physf8_V,'middle',24)}${physf8_t(123,112,'R',physf8_V,'middle',24)}
+${physf8_t(195,45,'cover V:  V = I × R',physf8_K,'start',13)}${physf8_t(195,80,'cover I:  I = V ÷ R',physf8_K,'start',13)}${physf8_t(195,115,'cover R:  R = V ÷ I',physf8_K,'start',13)}`);
+
+/* toaster */
+S('toaster',`${physf8_bg(150)}${physf8_w('M70 40H250V120H70Z')}${physf8_c(70,80,19,'#fff')}${physf8_t(70,86,'~','#d23c4a','middle',24)}${physf8_t(16,62,'120 V',physf8_R,'start')}
+${physf8_box(215,52,70,56,'#cfd6e2')}${physf8_w('M229 52v-8h16v8M255 52v-8h16v8')}${physf8_t(250,85,'16 Ω')}${arrow(120,40,170,40,physf8_V,3)}${physf8_t(145,28,'7.5 A',physf8_V)}${physf8_t(250,140,'toaster: 900 W')}`);
+
+/* series circuit */
+S('series',`${physf8_bg(180)}${physf8_w('M60 45H300V140H60Z')}${physf8_bat(60,92)}${physf8_res(140,45)}${physf8_res(240,45)}
+${physf8_t(140,27,'R₁')}${physf8_t(240,27,'R₂')}${physf8_t(140,70,'V₁',physf8_V)}${physf8_t(240,70,'V₂',physf8_V)}${arrow(210,140,150,140,physf8_R,3)}${physf8_t(180,128,'I',physf8_R)}${physf8_t(90,97,'V',physf8_V,'start')}${physf8_t(180,170,'one path',physf8_G)}`);
+
+/* parallel circuit */
+S('parallel',`${physf8_bg(200)}${physf8_w('M60 40H280V160H60ZM180 40V160')}${physf8_bat(60,100)}${physf8_res(180,100,1)}${physf8_res(280,100,1)}
+${physf8_t(197,104,'R₁',physf8_K,'start')}${physf8_t(297,104,'R₂',physf8_K,'start')}${arrow(100,40,140,40,physf8_R,3)}${physf8_t(120,28,'I',physf8_R)}${arrow(180,48,180,68,physf8_R,3)}${physf8_t(188,62,'I₁',physf8_R,'start')}${arrow(280,48,280,68,physf8_R,3)}${physf8_t(288,62,'I₂',physf8_R,'start')}
+${physf8_c(180,40,5,physf8_K)}${physf8_c(180,160,5,physf8_K)}${physf8_t(180,27,'junction')}${physf8_t(180,188,'two paths, same voltage V',physf8_G)}`);
+
+/* mixed circuit */
+S('mixed',`${physf8_bg(200)}${physf8_w('M50 40H290V160H50ZM200 40V160')}${physf8_bat(50,100)}${physf8_res(125,40)}${physf8_res(200,100,1)}${physf8_res(290,100,1)}
+${physf8_t(125,22,'2.0 Ω')}${physf8_t(125,64,'6.0 V, 3.0 A',physf8_V,'middle',11)}${physf8_t(187,104,'6.0 Ω',physf8_K,'end')}${physf8_t(277,104,'3.0 Ω',physf8_K,'end')}
+${physf8_t(208,140,'1.0 A',physf8_V,'start')}${physf8_t(298,140,'2.0 A',physf8_V,'start')}${physf8_t(72,105,'12 V',physf8_R,'start')}${physf8_c(200,40,4,physf8_K)}${physf8_c(200,160,4,physf8_K)}${physf8_t(180,188,'2.0 Ω + (6.0 Ω beside 3.0 Ω)',physf8_D)}`);
+
+/* breaker */
+S('breaker',`${physf8_bg(170)}${physf8_w('M50 35H300M50 140H300M190 35V140M300 35V140')}${physf8_w('M50 35V140')}${physf8_box(32,65,36,45,'#ffc93c')}${physf8_t(50,93,'120 V',physf8_K,'middle',11)}
+${physf8_box(85,20,60,30,'#ef9aa0')}${physf8_t(115,40,'15 A',physf8_K)}${physf8_box(160,62,60,48,'#cfd6e2')}${physf8_t(190,83,'kettle',physf8_K,'middle',11)}${physf8_t(190,99,'12.5 A',physf8_V)}${physf8_box(270,62,60,48,'#cfd6e2')}${physf8_t(300,83,'toaster',physf8_K,'middle',11)}${physf8_t(300,99,'7.5 A',physf8_V)}
+${physf8_t(115,70,'breaker',physf8_R)}${physf8_t(115,163,'total 20 A: too much!',physf8_R,'middle',14)}`);
+
+/* together */
+S('tog',`${physf8_bg(180)}${physf8_w('M60 45H300V140H60Z')}${physf8_bat(60,92)}${physf8_res(140,45)}${physf8_res(240,45)}${physf8_t(140,27,'10 Ω')}${physf8_t(240,27,'20 Ω')}${physf8_t(92,97,'9.0 V',physf8_R,'start')}${physf8_t(180,168,'find every number',physf8_D)}`);
+
+/* BC hydro */
+S('hydro',`${physf8_bg(170,'#eaf6ff')}<path d="M0 45H62L92 140H0Z" fill="#8cc4ea"/><path d="M62 35h16l36 105H92Z" fill="#cfd6e2" stroke="#1d2433" stroke-width="2"/>${physf8_r(0,140,360,30,'#8fbf7f')}
+${physf8_c(128,128,14,'#ffc93c')}${physf8_w('M128 116v24M116 128h24')}${arrow(72,62,112,118,physf8_B,3)}
+${[190,260].map(x=>physf8_w(`M${x-14} 140L${x} 55L${x+14} 140M${x-12} 70h24`)).join('')}${physf8_w('M140 122Q165 72 190 70Q225 95 260 70Q290 95 318 108',physf8_K,1.5)}
+<path d="M306 140v-32l22-18 22 18v32z" fill="#ef9aa0" stroke="#1d2433" stroke-width="2"/>${physf8_t(52,30,'reservoir')}${physf8_t(130,160,'turbine')}${physf8_t(225,38,'high-voltage lines')}${physf8_t(328,160,'120 V')}`);
+
+/* routine */
+S('flow',`${[['shrink R',6,'#fff6d9'],['find I',96,'#e8f1fd'],['split V, I',186,'#f0ebff'],['check',276,'#e3f6f4']].map(([t,x,f],i)=>physf8_box(x,28,78,46,f)+physf8_t(x+39,56,t,physf8_K,'middle',12.5)+(i<3?arrow(x+79,51,x+89,51,physf8_K,2):'')).join('')}${physf8_t(180,98,'the same steps every time',physf8_G)}`);
+
+/* Grade 12 preview */
+S('next4',`${physf8_bg(150)}${physf8_c(40,65,14,'#ef9aa0')}${physf8_t(40,71,'+',physf8_K,'middle',18)}${physf8_c(96,65,14,'#7cc4ff')}${physf8_t(96,71,'−',physf8_K,'middle',18)}${arrow(56,65,64,65)}${arrow(80,65,72,65)}${physf8_t(68,130,'charges')}
+${physf8_c(180,65,7,'#e8a15c')}${[20,34].map(r=>`<circle cx="180" cy="65" r="${r}" fill="none" stroke="#2f7de1" stroke-width="2"/>`).join('')}${physf8_t(180,130,'magnetism')}
+${physf8_r(262,40,26,50,'#ef5f6b','stroke="#1d2433" stroke-width="2"')}${physf8_r(288,40,26,50,'#2f7de1','stroke="#1d2433" stroke-width="2"')}${[30,50,70].map(y=>physf8_w(`M330 ${y+10}a7 12 0 0 1 0 20`,physf8_O,3)).join('')}${physf8_t(302,130,'induction')}`);
+
+/* circuit lab */
+let physf8_par=false;
+function physf8_sim(){const V=+physf8v.value,a=+physf8r1.value,b=+physf8r2.value,R=physf8_par?a*b/(a+b):a+b,I=V/R,
+ v1=physf8_par?V:I*a,v2=physf8_par?V:I*b,i1=physf8_par?V/a:I,i2=physf8_par?V/b:I,p1=v1*i1,p2=v2*i2,g=p=>Math.min(1,Math.sqrt(p/60)),f=x=>x.toFixed(x<.1?3:x<10?2:x<100?1:0);
+ const glow=(x,y,p)=>`<circle cx="${x}" cy="${y}" r="${(14+24*g(p)).toFixed(1)}" fill="#ffc93c" opacity="${(.15+.6*g(p)).toFixed(2)}"/>`;
+ const c=physf8_par
+  ?`${glow(180,110,p1)}${glow(280,110,p2)}${physf8_w('M60 45H280V175H60ZM180 45V175')}${physf8_res(180,110,1)}${physf8_res(280,110,1)}${physf8_c(180,45,4,physf8_K)}${physf8_c(180,175,4,physf8_K)}
+    ${physf8_t(166,114,a+' Ω',physf8_K,'end')}${physf8_t(266,114,b+' Ω',physf8_K,'end')}${physf8_t(188,158,f(i1)+' A',physf8_V,'start')}${physf8_t(288,158,f(i2)+' A',physf8_V,'start')}`
+  :`${glow(140,45,p1)}${glow(250,45,p2)}${physf8_w('M60 45H320V175H60Z')}${physf8_res(140,45)}${physf8_res(250,45)}${physf8_t(140,24,a+' Ω')}${physf8_t(250,24,b+' Ω')}${physf8_t(140,74,f(v1)+' V',physf8_V)}${physf8_t(250,74,f(v2)+' V',physf8_V)}`;
+ S('sim',`${physf8_bg(220)}${c}${physf8_bat(60,110)}${physf8_t(82,115,V+' V',physf8_R,'start')}${arrow(150,175,100,175,physf8_R,3)}${physf8_t(125,198,'I = '+f(I)+' A',physf8_R)}`);
+ physf8vv.textContent=V+' V';physf8v1.textContent=a+' Ω';physf8v2.textContent=b+' Ω';
+ physf8rr.textContent=f(R)+' Ω';physf8ri.textContent=f(I)+' A';
+ const line=(v,i,p)=>`<span style="display:block">${f(v)} V</span><span style="display:block">${f(i)} A</span><span style="display:block">${f(p)} W</span>`;
+ document.getElementById('physf8a').innerHTML=line(v1,i1,p1);document.getElementById('physf8b').innerHTML=line(v2,i2,p2);
+ physf8msg.textContent=physf8_par?'Parallel: same voltage on both, currents add.':'Series: same current in both, voltages add.'}
+[physf8v,physf8r1,physf8r2].forEach(e=>e.oninput=physf8_sim);
+[[physf8ms,false],[physf8mp,true]].forEach(([btn,p])=>btn.onclick=()=>{physf8_par=p;physf8ms.setAttribute('aria-pressed',!p);physf8mp.setAttribute('aria-pressed',p);physf8_sim()});
+physf8_sim();
+</script>
+</body>
+</html>
