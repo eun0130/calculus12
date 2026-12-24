@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Physics F6: Work, energy and power</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=STIX+Two+Text:ital,wght@0,500;1,500&family=Bangers&display=swap">
+<link rel="stylesheet" href="book.css">
+<style>
+/* this chapter only (shared look: book.css) */
+.ex h4 .m,.ex h4 .m span{color:inherit;font-weight:inherit;margin:0}
+.parts .part>span{flex:1 1 100%}
+.physf6go{display:block;margin-top:6px;font-size:13px;font-weight:700;color:var(--teal2)}
+</style>
+</head>
+<body>
+<div id="book">
+
+<!-- 1 -->
+<section class="pg" data-t="Cover">
+ <div class="cm cover">
+  <span class="six">F6</span>
+  <span class="ep">PHYSICS · FOUNDATIONS F6</span>
+  <h1>Work, energy<br>and power</h1>
+  <p style="color:#1d2433;font-weight:700">The one idea that solves most problems</p>
+  <svg class="fig" viewBox="0 0 360 190" id="cover"></svg>
+ </div>
+ <div class="quote">You hold a heavy box perfectly still for ten minutes. Your arms burn. A physicist says you did zero work. Who is right?<small>You will answer this on page 4.</small></div>
+ <div class="cast">
+  <div><svg viewBox="0 0 80 80" data-who="j" data-mood="happy"></svg><span><b>Jun</b><br>Says “I have no energy” every Monday. Now has to calculate it.</span></div>
+  <div><svg viewBox="0 0 80 80" data-who="d" data-mood="point"></svg><span><b>Professor Delta</b><br>A cat shaped like Δ, the sign for “change”.</span></div>
+ </div>
+ <div class="mapc">
+  <div><b>?</b>Do you remember?<em style="margin-left:auto;color:var(--dim);font-style:normal">p. 2</em></div>
+  <div><b>01</b>Work<em style="margin-left:auto;color:var(--dim);font-style:normal">p. 4</em></div>
+  <div><b>02</b>Kinetic and potential energy<em style="margin-left:auto;color:var(--dim);font-style:normal">p. 8</em></div>
+  <div><b>03</b>Conservation of energy<em style="margin-left:auto;color:var(--dim);font-style:normal">p. 13</em></div>
+  <div><b>04</b>Power and efficiency<em style="margin-left:auto;color:var(--dim);font-style:normal">p. 17</em></div>
+  <div><b style="color:var(--coral)">✦</b>Explore: dams and deadfalls<em style="margin-left:auto;color:var(--dim);font-style:normal">p. 21</em></div>
+  <div><b style="color:var(--blue)">⚙</b>Tech tool: the coaster<em style="margin-left:auto;color:var(--dim);font-style:normal">p. 22</em></div>
+  <div><b style="color:var(--violet)">✔</b>Review and boss battle<em style="margin-left:auto;color:var(--dim);font-style:normal">p. 23</em></div>
+ </div>
+ <div class="hint">Swipe left or tap Next to turn the page →</div>
+</section>
+
+<!-- 2 -->
+<section class="pg" data-t="Do you remember?">
+ <div class="cm">
+  <span class="nar">Before we start</span>
+  <div class="say d" data-mood="happy"><div>Five quick ones from Science 10 and Physics 11. A wrong answer shows you exactly where to read.</div></div>
+ </div>
+ <div class="prob"><h4>1 &nbsp;You push a box with 20 N and it moves 3.0 m the same way. The work you do is…</h4>
+  <div class="mc">
+   <button data-w="You added: #20 + 3 = 23#. But newtons and metres cannot be added. Check: 0 m of motion must give 0 J, not 20. Rule: #W = Fd#.">23 J</button>
+   <button data-r="#W = Fd = 20 × 3.0 = 60# J.">60 J</button>
+   <button data-w="You divided: #20 ÷ 3.0 = 6.7#. Then moving farther would mean less work, which is backwards. Rule: work is force times distance.">6.7 J</button>
+  </div>
+  <a class="physf6go" href="#p4">Missed it? Read 01, page 4 ›</a>
+ </div>
+ <div class="prob"><h4>2 &nbsp;A car doubles its speed. Its kinetic energy becomes…</h4>
+  <div class="mc">
+   <button data-w="You treated energy as proportional to speed. For 1 kg: 1 m/s gives 0.5 J, 2 m/s gives 2.0 J, not 1.0 J. Rule: #E_k = \frac{1}{2}mv^2#, so speed is squared.">2 times bigger</button>
+   <button data-w="Speed changed, so energy must change. For 1 kg, 1 m/s gives 0.5 J but 2 m/s gives 2.0 J. Rule: kinetic energy depends on #v^2#.">the same</button>
+   <button data-r="Speed is squared: #2^2 = 4# times.">4 times bigger</button>
+  </div>
+  <a class="physf6go" href="#p9">Missed it? Read 02, page 9 ›</a>
+ </div>
+ <div class="prob"><h4>3 &nbsp;A 2.0 kg bag sits 3.0 m above the floor. Its gravitational energy (from the floor) is about…</h4>
+  <div class="mc">
+   <button data-w="You left out g: #2.0 × 3.0 = 6.0#. The bag weighs 19.6 N, so lifting it 3.0 m takes much more. Rule: #E_p = mgh#.">6.0 J</button>
+   <button data-r="#E_p = mgh = 2.0 × 9.8 × 3.0 = 58.8 ≈ 59# J.">59 J</button>
+   <button data-w="You found only the weight, #2.0 × 9.8 = 19.6#. That is a force in N. Times height: #19.6 × 3.0 = 58.8# J. Rule: energy is force times distance.">20 J</button>
+  </div>
+  <a class="physf6go" href="#p10">Missed it? Read 02, page 10 ›</a>
+ </div>
+ <div class="prob"><h4>4 &nbsp;A ball falls with no air resistance. As it falls, its total mechanical energy…</h4>
+  <div class="mc">
+   <button data-w="You watched only the speed grow. But height shrinks too: a 1 kg ball falling 1 m gains 9.8 J of motion energy and loses 9.8 J of height energy. Rule: add both.">increases</button>
+   <button data-r="Height energy turns into motion energy. The sum stays the same.">stays the same</button>
+   <button data-w="You watched only the height. For every 9.8 J of height energy lost, a 1 kg ball gains 9.8 J of kinetic energy. Rule: the sum is constant without friction.">decreases</button>
+  </div>
+  <a class="physf6go" href="#p13">Missed it? Read 03, page 13 ›</a>
+ </div>
+ <div class="prob"><h4>5 &nbsp;Power tells you…</h4>
+  <div class="mc">
+   <button data-w="That is energy, in joules. Two people can both use 600 J, one in 2 s and one in 60 s. Power differs: 300 W and 10 W. Rule: #P = \frac{W}{t}#.">how much energy there is</button>
+   <button data-r="Power is energy used each second: #P = \frac{W}{t}#, in watts.">how fast energy is used</button>
+   <button data-w="Force is measured in newtons, power in watts. A table pushing up with 100 N moves no energy: 0 W. Rule: power is energy per second.">how big the force is</button>
+  </div>
+  <a class="physf6go" href="#p17">Missed it? Read 04, page 17 ›</a>
+ </div>
+</section>
+
+<!-- 3 -->
+<section class="pg" data-t="Get ready">
+ <div class="cm"><span class="nar">Warm-up</span>
+  <div class="say j" data-mood="think"><div>Energy is new-ish. What do I need from before?</div></div>
+  <div class="say d" data-mood="happy"><div>Forces, motion and a little trigonometry. Think, then tap.</div></div></div>
+ <div class="ready"><div class="from">Chapter F5 · Forces</div>
+  <h4>1 &nbsp;Weight of a 5.0 kg bag?</h4>
+  <div class="part"><button class="reveal" data-a="#F_g = mg = 5.0 × 9.8 = 49# N.">Show answer</button></div></div>
+ <div class="ready"><div class="from">Chapter F5 · Forces</div>
+  <h4>2 &nbsp;A crate slides at steady speed. You push 60 N. How big is friction?</h4>
+  <div class="part"><button class="reveal" data-a="Steady speed means net force zero: friction is 60 N, backward.">Show answer</button></div></div>
+ <div class="ready"><div class="from">Chapter F4 · Equations of motion</div>
+  <h4>3 &nbsp;Which equation links <m>v</m>, <m>v_0</m>, <m>a</m> and distance <m>d</m>?</h4>
+  <div class="part"><button class="reveal" data-a="#v_f^2 = v_i^2 + 2ad# (constant acceleration). In this chapter we write it #v^2 = v_0^2 + 2ad#: #v_0# start, #v# end.">Show answer</button></div></div>
+ <div class="ready"><div class="from">Chapter F3 · Motion in a line</div>
+  <h4>4 &nbsp;What is the area of a rectangle 4.0 wide and 50 tall?</h4>
+  <div class="part"><button class="reveal" data-a="200. On a graph, the units of the area are the two axis units multiplied.">Show answer</button></div></div>
+ <div class="ready"><div class="from">Chapter F2 · Vectors</div>
+  <h4>5 &nbsp;cos 0°, cos 60°, cos 90°?</h4>
+  <div class="part"><button class="reveal" data-a="1, 0.50 and 0. Set your calculator to degrees.">Show answer</button></div></div>
+ <div class="ready"><div class="from">Maths · Percent</div>
+  <h4>6 &nbsp;30 out of 50 is what percent?</h4>
+  <div class="part"><button class="reveal" data-a="#\frac{30}{50} × 100 = 60#%.">Show answer</button></div></div>
+</section>
+
+<!-- 4 -->
+<section class="pg" data-t="01 Work: what counts" data-ep="1">
+ <div class="strip"><div class="n">01</div><div><small>Episode 1 <span class="stars" data-ep="1"></span></small><h1>Work</h1></div></div>
+ <div class="goal"><b>Learning<br>goal</b><div>Know when a force does work, and calculate it, including at an angle.</div></div>
+ <p class="lead"><b>Energy</b> is the ability to make changes: to move, lift or heat things. <b>Work</b> is how a force puts energy into an object, or takes it out. Both are measured in <b>joules</b> (J).</p>
+ <div class="cm">
+  <span class="nar">Moving day, a basement suite in Burnaby</span>
+  <svg class="fig" viewBox="0 0 360 180" id="hold"></svg>
+  <div class="say j" data-mood="sad"><div>I've held this box for ten minutes. That is SO much work.</div></div>
+  <div class="say d shout" data-mood="wow"><div><span class="sfx">Zero!</span> The box did not move. You gave it no energy.</div></div>
+  <div class="say j" data-mood="confused"><div>Then why am I tired?</div></div>
+  <div class="say d" data-mood="point"><div>Your muscle fibres keep twitching inside, using food energy and making heat. None of it goes into the box. A shelf could hold it forever, for free.</div></div>
+ </div>
+ <div class="think"><div class="tag">Think first</div>
+  <div class="q"><b>1</b><div>You slide the box 2 m across the floor. Is that work? <button class="reveal" data-a="Yes. You push, and the box moves in the direction of your push.">Answer</button></div></div>
+  <div class="q"><b>2</b><div>You carry it level along a hall. Does your <b>upward</b> force do work on it? <button class="reveal" data-a="No. The force points up, the motion is sideways. Only the part of a force along the motion does work.">Answer</button></div></div>
+ </div>
+ <div class="board"><h4>Work done by a constant force</h4>
+  <span class="m eq">W = F d cos θ</span>
+  <m>F</m> = size of the force (N), <m>d</m> = distance moved (m), <m>θ</m> = angle between the force and the motion.
+  <small><br>1 J = 1 N·m: a 1 N force moving something 1 m along its direction.</small></div>
+</section>
+
+<!-- 5 -->
+<section class="pg" data-t="01 Angles, signs, graphs" data-ep="1">
+ <h2 class="sec">Only the part along the motion counts</h2>
+ <svg class="fig" viewBox="0 0 360 170" id="angle"></svg>
+ <p style="font-size:15px">A pull at an angle splits into two parts. <m>F cos θ</m> points along the motion and does work. <m>F sin θ</m> points across it and does none.</p>
+ <table class="tbl"><tr><th>angle θ</th><th>cos θ</th><th>work</th><th>example</th></tr>
+  <tr><td>0°</td><td>1</td><td>positive</td><td>pushing a cart</td></tr>
+  <tr><td>90°</td><td>0</td><td>zero</td><td>carrying level</td></tr>
+  <tr><td>180°</td><td>−1</td><td>negative</td><td>friction, brakes</td></tr></table>
+ <p style="font-size:15px"><b>Negative work</b> takes energy out of the object.</p>
+ <h2 class="sec">How we know it is F times d: the ramp test</h2>
+ <p style="font-size:15px">Raise a 10 kg box by 1.0 m, at steady speed, on smooth ramps of different lengths.</p>
+ <svg class="fig" viewBox="0 0 360 150" id="ramps"></svg>
+ <table class="tbl"><tr><th>path length (m)</th><th>force (N)</th><th>force × length (J)</th></tr>
+  <tr><td>1.0 (straight up)</td><td>98</td><td>98</td></tr><tr><td>2.0</td><td>49</td><td>98</td></tr><tr><td>4.0</td><td>24.5</td><td>98</td></tr></table>
+ <p style="font-size:15px">A longer ramp needs less force but more distance. The product stays the same. That product is the quantity worth naming: <b>work</b>. The box ends in the same place, so it got the same energy.</p>
+ <h2 class="sec">When the force changes: use the area</h2>
+ <svg class="fig" viewBox="0 0 360 200" id="graphW"></svg>
+ <p style="font-size:15px">Work is the <b>area under a force–distance graph</b>. Here: rectangle <m>50 × 4.0 = 200</m> J, plus triangle <m>\frac{1}{2} × 2.0 × 50 = 50</m> J. Total 250 J.</p>
+</section>
+
+<!-- 6 -->
+<section class="pg" data-t="01 Worked examples" data-ep="1">
+ <div class="ex"><h4><span>Example 1</span>You push a trunk with 80 N for 5.0 m along a level floor. Work done by you?</h4><div class="sol">
+  <m>θ = 0°</m>, so <m>cos θ = 1</m><span class="why">The push and the motion point the same way.</span>
+  <m>W = 80 × 5.0 × 1 = 400</m> J
+  <div class="ans">400 J</div></div></div>
+ <div class="ex"><h4><span>Example 2</span>At Grouse Mountain you pull a sled 20 m with a 60 N rope, 35° above level. Work done by the rope?</h4><div class="sol">
+  <svg class="fig" viewBox="0 0 360 140" id="sled"></svg>
+  <m>W = F d cos θ = 60 × 20 × cos 35°</m><span class="why">θ is between the rope and the motion.</span>
+  <m>W = 1200 × 0.819 = 983</m> J<span class="why">Only 49 N of the 60 N pulls forward.</span>
+  <div class="ans">about 980 J</div></div></div>
+ <div class="ex"><h4><span>Example 3</span>You push a 20 kg box 4.0 m with 90 N. Friction is 50 N. Find the work of every force and the net work.</h4><div class="sol">
+  Push: <m>90 × 4.0 = +360</m> J<span class="why">Same direction as the motion.</span>
+  Friction: <m>50 × 4.0 × cos 180° = −200</m> J<span class="why">Opposite direction.</span>
+  Gravity and floor: 0 J<span class="why">Both are at 90° to the motion.</span>
+  Net: <m>360 − 200 = 160</m> J<span class="why">Check: net force 40 N × 4.0 m = 160 J.</span>
+  <div class="ans">net work 160 J</div></div></div>
+ <div class="side tip"><b>Key idea</b><span>Always say <b>which force</b> does the work, and <b>on what</b>. Net work is the sum of all of them.</span></div>
+</section>
+
+<!-- 7 -->
+<section class="pg" data-t="01 Together and practice" data-ep="1">
+ <div class="together"><div class="tag">Together</div>
+  <p>A crate is pushed 3.0 m with 70 N. Friction is 40 N. Tap a tile, then a box.</p>
+  <p style="margin-top:8px"><b>1</b> Work by your push: <span class="blank" data-k="210 J"></span></p>
+  <p><b>2</b> Work by friction: <span class="blank" data-k="−120 J"></span></p>
+  <p><b>3</b> Work by gravity: <span class="blank" data-k="0 J"></span></p>
+  <p><b>4</b> Net work: <span class="blank" data-k="90 J"></span></p>
+  <div class="picks"><button>90 J</button><button>330 J</button><button>−120 J</button><button>0 J</button><button>210 J</button><button>120 J</button></div>
+  <p class="done">Each force gets its own work, with a sign. Then add.</p></div>
+ <div class="prob"><h4>Problem set 1</h4>
+  <div class="parts">
+   <div class="part">(1) A 25 N push moves a chair 4.0 m the same way. Work? <button class="reveal" data-a="#W = 25 × 4.0 = 100# J.">Answer</button></div>
+   <div class="part">(2) You hold an 8.0 kg bag still for 60 s. Work on the bag? <button class="reveal" data-a="0 J: #d = 0#. Time does not appear in the work formula.">Answer</button></div>
+   <div class="part">(3) You lift a 5.0 kg bag 1.2 m at steady speed. Work by you? <button class="reveal" data-a="#F = mg = 49# N. #W = 49 × 1.2 = 58.8 ≈ 59# J.">Answer</button></div>
+   <div class="part">(4) A wagon handle is pulled with 40 N at 60° to level, for 10 m. Work? <button class="reveal" data-a="#W = 40 × 10 × cos 60° = 200# J.">Answer</button></div>
+   <div class="part">(5) Friction of 15 N acts while a puck slides 6.0 m. Work by friction? <button class="reveal" data-a="#W = −15 × 6.0 = −90# J. It takes energy out of the puck.">Answer</button></div>
+   <div class="part">(6) You swing a ball in a level circle on a string. Work done by the string? <button class="reveal" data-a="Zero. The pull points to the centre, always at 90° to the motion.">Answer</button></div>
+  </div></div>
+ <div class="cm"><span class="nar">Jun's homework</span>
+  <div class="say j" data-mood="happy"><div>I carry a 50 N bag 10 m along the hall: <m>W = 50 × 10 = 500</m> J.</div></div>
+  <div class="say d" data-mood="sad"><div>Which way is your force? Up. Which way is the motion? Level.</div></div></div>
+ <div class="warn"><h4>Common mistake: any force × any distance</h4>
+  <p class="no">Upward 50 N × 10 m sideways = 500 J.</p>
+  <p class="yes"><m>W = 50 × 10 × cos 90° = 0</m> J. Force and distance must be along the same line.</p></div>
+ <div class="further"><div class="tag">Think further</div><p>Can friction ever do <b>positive</b> work?</p>
+  <div class="part"><button class="reveal" data-a="Yes. A box rides on an accelerating truck bed without slipping. Friction on the box points forward, the box moves forward, so friction gives it energy.">Show idea</button></div></div>
+</section>
+
+<!-- 8 -->
+<section class="pg" data-t="02 Energy of motion" data-ep="2">
+ <div class="strip"><div class="n">02</div><div><small>Episode 2 <span class="stars" data-ep="2"></span></small><h1>Kinetic and potential energy</h1></div></div>
+ <div class="goal"><b>Learning<br>goal</b><div>Calculate energy of motion and energy of height, and link them to work.</div></div>
+ <div class="cm"><span class="nar">Sea-to-Sky Highway, a deer warning sign</span>
+  <svg class="fig" viewBox="0 0 360 170" id="brake"></svg>
+  <div class="say j" data-mood="happy"><div>Twice as fast, so twice the distance to stop. Easy.</div></div>
+  <div class="say d shout" data-mood="wow"><div><span class="sfx">Four times!</span> Same car, same brakes. Twice the speed needs four times the distance.</div></div>
+  <div class="say j" data-mood="confused"><div>Why four?</div></div></div>
+ <div class="think"><div class="tag">Think first</div>
+  <div class="q"><b>1</b><div>Which is harder to stop: a bike or a bus, both at 5 m/s? <button class="reveal" data-a="The bus. More mass means more energy of motion.">Answer</button></div></div>
+  <div class="q"><b>2</b><div>A moving car has something the brakes must remove. What removes it? <button class="reveal" data-a="Negative work by friction. It takes the car's energy of motion out.">Answer</button></div></div>
+ </div>
+ <p class="lead"><b>Kinetic energy</b> <m>E_k</m> is the energy something has because it is moving.</p>
+ <div class="board"><h4>Kinetic energy</h4><span class="m eq">E_k = \frac{1}{2}mv^2</span><m>m</m> in kg, <m>v</m> in m/s, <m>E_k</m> in J.<small><br>It is never negative, and has no direction.</small></div>
+</section>
+
+<!-- 9 -->
+<section class="pg" data-t="02 Why one half m v squared" data-ep="2">
+ <h2 class="sec">Why it is true</h2>
+ <p style="font-size:15px">Push a mass <m>m</m> with a constant net force <m>F</m> over a distance <m>d</m>, speeding it up from <m>v_0</m> to <m>v</m>. Put two old laws together:</p>
+ <div class="box"><h4>Derivation</h4><div style="font-size:15px">
+  <div class="q"><b>1</b><div>Net work: <m>W = Fd = ma d</m></div></div>
+  <div class="q"><b>2</b><div>Motion: <m>v^2 = v_0^2 + 2ad</m>, so <m>ad = \frac{v^2 − v_0^2}{2}</m></div></div>
+  <div class="q"><b>3</b><div>Substitute: <m>W = \frac{1}{2}mv^2 − \frac{1}{2}mv_0^2</m></div></div></div></div>
+ <div class="board"><h4>Work–energy theorem</h4><span class="m eq">W_{\t{net}} = ΔE_k</span>The net work on an object equals the change in its kinetic energy. (<m>Δ</m> means “change in”: after minus before.)</div>
+ <div class="see"><b>Check</b><div style="font-size:14.5px">2.0 kg, 6.0 N, 4.0 m, from rest. Work: 24 J. Also <m>a = 3.0</m> m/s², <m>v^2 = 2 × 3.0 × 4.0 = 24</m>, so <m>E_k = \frac{1}{2} × 2.0 × 24 = 24</m> J. They match.</div></div>
+ <h2 class="sec">Speed is squared</h2>
+ <p style="font-size:15px">A 1200 kg car. Brakes give a constant 6000 N backward.</p>
+ <table class="tbl"><tr><th>speed (m/s)</th><th><m>E_k</m> (J)</th><th>stopping distance (m)</th></tr>
+  <tr><td>7.0</td><td>29 400</td><td>4.9</td></tr><tr><td>14</td><td>117 600</td><td>19.6</td></tr><tr><td>28</td><td>470 400</td><td>78.4</td></tr></table>
+ <svg class="fig" viewBox="0 0 360 200" id="graphK"></svg>
+ <div class="cap">Kinetic energy of the 1200 kg car. The curve bends upward.</div>
+ <p style="font-size:15px">Braking: <m>6000 × d = E_k</m>. Distance grows like <m>v^2</m>. (This leaves out the driver's reaction time.)</p>
+</section>
+
+<!-- 10 -->
+<section class="pg" data-t="02 Energy of height" data-ep="2">
+ <h2 class="sec">Gravitational potential energy</h2>
+ <p style="font-size:15px"><b>Potential energy</b> is stored energy. Lift something, and the work you did is stored in its <b>height</b>. Let it go, and you get it back as motion.</p>
+ <div class="cm"><span class="nar">A shelf, a table, a floor</span>
+  <svg class="fig" viewBox="0 0 360 200" id="shelf"></svg></div>
+ <div class="box"><h4>Why it is mgh</h4><div style="font-size:15px">To lift at steady speed you push up with <m>mg</m>. Over a height <m>h</m> your work is <m>W = mg × h</m>. That energy is now stored.</div></div>
+ <div class="board"><h4>Gravitational potential energy</h4><span class="m eq">E_p = mgh</span><m>h</m> = height above a <b>reference level</b> that you choose.<small><br>Valid near Earth's surface, where <m>g</m> stays 9.8 m/s².</small></div>
+ <p style="font-size:15px">Only the <b>change</b> in <m>E_p</m> matters, so choose the easiest zero (often the lowest point). The same 1.0 kg book:</p>
+ <table class="tbl"><tr><th>zero level</th><th>h (m)</th><th><m>E_p</m> (J)</th></tr>
+  <tr><td>floor</td><td>2.0</td><td>19.6</td></tr><tr><td>table (0.80 m)</td><td>1.2</td><td>11.8</td></tr></table>
+ <div class="side tip"><b>Note</b><span>The path does not matter, only the height change. Stairs, ramp or elevator store the same <m>mgh</m>.</span></div>
+</section>
+
+<!-- 11 -->
+<section class="pg" data-t="02 Worked examples" data-ep="2">
+ <div class="ex"><h4><span>Example 1</span>A 0.145 kg baseball flies at 40 m/s. Kinetic energy?</h4><div class="sol">
+  <m>E_k = \frac{1}{2} × 0.145 × 40^2</m><span class="why">Square the speed first.</span>
+  <m>E_k = 0.5 × 0.145 × 1600 = 116</m> J
+  <div class="ans">about 120 J</div></div></div>
+ <div class="ex"><h4><span>Example 2</span>A 70 kg hiker climbs about 600 m from the parking lot to a summit of the Stawamus Chief. Gain in potential energy?</h4><div class="sol">
+  <svg class="fig" viewBox="0 0 360 160" id="chief"></svg>
+  <m>ΔE_p = mgh = 70 × 9.8 × 600</m><span class="why">Zero level: the parking lot. The twisty trail length does not matter.</span>
+  <m>ΔE_p = 411 600</m> J
+  <div class="ans"><span>about 4.1 × 10<sup>5</sup> J</span></div></div></div>
+ <div class="ex"><h4><span>Example 3</span>A 60 kg skier speeds up from 4.0 to 10 m/s. Net work done on her?</h4><div class="sol">
+  <m>W_{\t{net}} = \frac{1}{2}m(v^2 − v_0^2)</m><span class="why">Work–energy theorem.</span>
+  <m>W_{\t{net}} = 30 × (100 − 16) = 2520</m> J<span class="why">Square each speed, then subtract.</span>
+  <div class="ans"><span>about 2.5 × 10<sup>3</sup> J</span></div></div></div>
+</section>
+
+<!-- 12 -->
+<section class="pg" data-t="02 Practice" data-ep="2">
+ <div class="prob"><h4>Problem set 2</h4>
+  <div class="parts">
+   <div class="part">(1) <m>E_k</m> of a 0.17 kg puck at 30 m/s? <button class="reveal" data-a="#\frac{1}{2} × 0.17 × 900 = 76.5 ≈ 77# J.">Answer</button></div>
+   <div class="part">(2) <m>E_p</m> of a 2.0 kg plant pot 3.0 m above the deck? <button class="reveal" data-a="#2.0 × 9.8 × 3.0 = 58.8 ≈ 59# J.">Answer</button></div>
+   <div class="part">(3) A 4.0 kg object has 50 J of kinetic energy. Speed? <button class="reveal" data-a="#v^2 = \frac{2E_k}{m} = \frac{100}{4.0} = 25#, so #v = 5.0# m/s.">Answer</button></div>
+   <div class="part">(4) A runner triples her speed. <m>E_k</m> changes by what factor? <button class="reveal" data-a="#3^2 = 9# times.">Answer</button></div>
+   <div class="part">(5) Net work to stop a 1000 kg car from 20 m/s? <button class="reveal" data-a="#0 − \frac{1}{2} × 1000 × 400 = −2.0 × 10^5# J.">Answer</button></div>
+   <div class="part">(6) A crane lifts a 500 kg beam 12 m. <m>ΔE_p</m>? <button class="reveal" data-a="#500 × 9.8 × 12 = 58 800 ≈ 5.9 × 10^4# J.">Answer</button></div>
+  </div></div>
+ <div class="cm"><span class="nar">Jun's homework</span>
+  <div class="say j" data-mood="happy"><div>2 kg at 6 m/s: <m>E_k = \frac{1}{2} × 2 × 6 = 6</m> J.</div></div>
+  <div class="say d" data-mood="point"><div>You forgot to square. It is <m>6^2 = 36</m>.</div></div></div>
+ <div class="warn"><h4>Common mistake: the missing square</h4>
+  <p class="no"><m>E_k = \frac{1}{2}mv = 6</m> J</p>
+  <p class="yes"><m>E_k = \frac{1}{2} × 2 × 6^2 = 36</m> J. Square only the speed, not the mass or the <m>\frac{1}{2}</m>.</p></div>
+ <div class="further"><div class="tag">Think further</div><p>Can potential energy be negative?</p>
+  <div class="part"><button class="reveal" data-a="Yes. If the zero level is the table, a book on the floor 0.80 m below has #h = −0.80# m, so #E_p# is negative. Changes in energy still come out right.">Show idea</button></div></div>
+</section>
+
+<!-- 13 -->
+<section class="pg" data-t="03 The great swap" data-ep="3">
+ <div class="strip"><div class="n">03</div><div><small>Episode 3 <span class="stars" data-ep="3"></span></small><h1>Conservation of energy</h1></div></div>
+ <div class="goal"><b>Learning<br>goal</b><div>Follow energy as it changes form, and use it to find speeds and heights.</div></div>
+ <div class="cm"><span class="nar">Whistler, top of a run</span>
+  <svg class="fig" viewBox="0 0 360 200" id="ski"></svg>
+  <div class="say j" data-mood="wow"><div>The slope is all bumps and curves. I can't use the motion equations!</div></div>
+  <div class="say d" data-mood="happy"><div>You don't need them. Count the energy at the top and at the bottom. The shape in between does not matter.</div></div></div>
+ <div class="think"><div class="tag">Think first</div>
+  <div class="q"><b>1</b><div>Where is the skier's potential energy biggest? <button class="reveal" data-a="At the top, where the height is biggest.">Answer</button></div></div>
+  <div class="q"><b>2</b><div>Where is she fastest, with no friction? <button class="reveal" data-a="At the lowest point, where the most height energy has turned into motion energy.">Answer</button></div></div>
+ </div>
+ <div class="board"><h4>Law of conservation of energy</h4>Energy is never created or destroyed. It only changes form or moves from one object to another.
+  <span class="m eq">E_{k1} + E_{p1} = E_{k2} + E_{p2}</span>
+  <small>This short form works when only gravity does work (no friction, no air drag, no motor). <m>E_k + E_p</m> is the <b>mechanical energy</b>.</small></div>
+</section>
+
+<!-- 14 -->
+<section class="pg" data-t="03 Why it is true" data-ep="3">
+ <h2 class="sec">Why it is true: a falling ball</h2>
+ <p style="font-size:15px">Drop from height <m>H</m>. At height <m>h</m> it has fallen <m>H − h</m>, so <m>v^2 = 2g(H − h)</m>. Multiply by <m>\frac{1}{2}m</m>:</p>
+ <span class="m eq">\frac{1}{2}mv^2 + mgh = mgH</span>
+ <p style="font-size:15px">The left side is the total at height <m>h</m>. The right side is the total at the start. A 1.0 kg ball, <m>H = 20</m> m:</p>
+ <table class="tbl"><tr><th>h (m)</th><th><m>E_p</m> (J)</th><th><m>E_k</m> (J)</th><th>total (J)</th><th>v (m/s)</th></tr>
+  <tr><td>20</td><td>196</td><td>0</td><td>196</td><td>0</td></tr><tr><td>15</td><td>147</td><td>49</td><td>196</td><td>9.9</td></tr>
+  <tr><td>10</td><td>98</td><td>98</td><td>196</td><td>14</td></tr><tr><td>5</td><td>49</td><td>147</td><td>196</td><td>17</td></tr><tr><td>0</td><td>0</td><td>196</td><td>196</td><td>20</td></tr></table>
+ <svg class="fig" viewBox="0 0 360 200" id="bars"></svg>
+ <h2 class="sec">What about friction?</h2>
+ <p style="font-size:15px">A real sled stops in the snow. Energy did not vanish: friction turned it into <b>thermal energy</b>, warming the snow and the sled a little. Rub your hands to feel it.</p>
+ <div class="board"><h4>With friction</h4><span class="m eq">E_{k1} + E_{p1} = E_{k2} + E_{p2} + E_{\t{th}}</span><small><m>E_{\t{th}} = F_f d</m>: friction force times the distance slid.</small></div>
+ <p style="font-size:15px"><b>How we know:</b> in the 1840s James Joule let falling weights turn paddles in water. The water warmed slightly, and the same loss of potential energy always gave the same warming. So work and heat are two forms of one thing: energy. The unit of energy is named for him.</p>
+</section>
+
+<!-- 15 -->
+<section class="pg" data-t="03 Worked examples" data-ep="3">
+ <div class="ex"><h4><span>Example 1</span>A skier starts from rest and drops 20 m. No friction. Speed at the bottom?</h4><div class="sol">
+  <m>mgh = \frac{1}{2}mv^2</m><span class="why">All height energy becomes motion energy.</span>
+  <m>v = \sqrt{2gh} = \sqrt{2 × 9.8 × 20}</m><span class="why">The mass cancels.</span>
+  <m>v = \sqrt{392} = 19.8</m> m/s
+  <div class="ans">about 20 m/s</div></div></div>
+ <div class="ex"><h4><span>Example 2</span>A swing rises 0.80 m above its lowest point. Speed at the bottom?</h4><div class="sol">
+  <svg class="fig" viewBox="0 0 360 170" id="swing"></svg>
+  <m>v = \sqrt{2 × 9.8 × 0.80} = \sqrt{15.68}</m><span class="why">The ropes pull at 90° to the motion, so they do no work.</span>
+  <div class="ans">4.0 m/s</div></div></div>
+ <div class="ex"><h4><span>Example 3</span>A 50 kg rider slides from rest down an 8.0 m high hill and reaches 10 m/s. How much thermal energy was made?</h4><div class="sol">
+  Start: <m>E_p = 50 × 9.8 × 8.0 = 3920</m> J<br>
+  End: <m>E_k = \frac{1}{2} × 50 × 10^2 = 2500</m> J
+  <m>E_{\t{th}} = 3920 − 2500 = 1420</m> J<span class="why">The missing mechanical energy went into heat.</span>
+  <div class="ans"><span>about 1.4 × 10<sup>3</sup> J</span></div></div></div>
+</section>
+
+<!-- 16 -->
+<section class="pg" data-t="03 Practice" data-ep="3">
+ <div class="prob"><h4>Problem set 3</h4>
+  <div class="parts">
+   <div class="part">(1) A ball is thrown straight up at 14 m/s. Maximum height (no air)? <button class="reveal" data-a="#h = \frac{v^2}{2g} = \frac{196}{19.6} = 10# m.">Answer</button></div>
+   <div class="part">(2) A rock drops 5.0 m into a lake. Speed at the water? <button class="reveal" data-a="#v = \sqrt{2 × 9.8 × 5.0} = 9.9# m/s.">Answer</button></div>
+   <div class="part">(3) A coaster starts at rest 30 m high. Speed where the track is 18 m high (no friction)? <button class="reveal" data-a="It has dropped 12 m: #v = \sqrt{2 × 9.8 × 12} = 15# m/s.">Answer</button></div>
+   <div class="part">(4) A ball has 40 J of mechanical energy, 15 J of it potential. <m>E_k</m>? <button class="reveal" data-a="#40 − 15 = 25# J.">Answer</button></div>
+   <div class="part">(5) A 40 kg child goes down a 3.0 m high slide and arrives at 4.0 m/s. Thermal energy? <button class="reveal" data-a="Start #40 × 9.8 × 3.0 = 1176# J. End #\frac{1}{2} × 40 × 16 = 320# J. Thermal #1176 − 320 = 856# J, about 860 J.">Answer</button></div>
+   <div class="part">(6) From what height must you drop to reach 10 m/s? <button class="reveal" data-a="#h = \frac{10^2}{2 × 9.8} = 5.1# m.">Answer</button></div>
+  </div></div>
+ <div class="cm"><div class="say j" data-mood="happy"><div>I'm heavier than Maya, so I'll be faster at the bottom of the smooth slide.</div></div>
+  <div class="say d" data-mood="point"><div>You have more energy, and also more mass to move. <m>mgh = \frac{1}{2}mv^2</m>: the <m>m</m> cancels.</div></div></div>
+ <div class="warn"><h4>Common mistake: adding speeds instead of energies</h4>
+  <p class="no">Start at 6 m/s, drop 5 m (which alone gives 9.9 m/s), so end at 15.9 m/s.</p>
+  <p class="yes">Add energies: <m>v^2 = 6^2 + 2 × 9.8 × 5 = 134</m>, so <m>v = 11.6</m> m/s.</p></div>
+ <div class="further"><div class="tag">Think further</div><p>Why can a coaster's later hills never be higher than the first one (with no motor)?</p>
+  <div class="part"><button class="reveal" data-a="At the first top it has all its energy as height energy. A higher hill would need more #mgh# than it has, and friction only takes some away.">Show idea</button></div></div>
+</section>
+
+<!-- 17 -->
+<section class="pg" data-t="04 Power" data-ep="4">
+ <div class="strip"><div class="n">04</div><div><small>Episode 4 <span class="stars" data-ep="4"></span></small><h1>Power and efficiency</h1></div></div>
+ <div class="goal"><b>Learning<br>goal</b><div>Find how fast energy is used, and what fraction of it does the useful job.</div></div>
+ <div class="cm"><span class="nar">Granville Station stairs</span>
+  <svg class="fig" viewBox="0 0 360 180" id="stairs"></svg>
+  <div class="say j" data-mood="cheer"><div>I ran up! Way more work than Maya, who walked.</div></div>
+  <div class="say d" data-mood="point"><div>Same mass, same height, same work: <m>60 × 9.8 × 3.0 = 1764</m> J. You did it <b>faster</b>. That is more <b>power</b>.</div></div></div>
+ <div class="board"><h4>Power</h4><span class="m eq">P = \frac{W}{t}</span>Work done (or energy changed) each second.<small><br>1 watt (W) = 1 J/s. 1 kW = 1000 W. An old unit, 1 horsepower, is about 746 W.</small></div>
+ <p style="font-size:15px">For a force pushing something along at steady speed <m>v</m>: <m>P = \frac{Fd}{t} = Fv</m>.</p>
+ <div class="box"><h4>The kilowatt-hour</h4><div style="font-size:15px">A power bill counts <b>energy</b> in kWh: 1 kW running for 1 h.<br><m>1000 × 3600 = 3.6 × 10^6</m> J.</div></div>
+ <div class="side tip"><b>Try it</b><span>Time yourself up a staircase (safely). Then <m>P = \frac{mgh}{t}</m>, with <m>h</m> the height you rose. This is how we measure human power.</span></div>
+</section>
+
+<!-- 18 -->
+<section class="pg" data-t="04 Efficiency" data-ep="4">
+ <h2 class="sec">Efficiency: what you get for what you pay</h2>
+ <p style="font-size:15px">A motor takes in electrical energy. Part does the job (<b>useful</b> output). The rest becomes heat and sound. Nothing disappears, but not all of it helps.</p>
+ <svg class="fig" viewBox="0 0 360 190" id="flow"></svg>
+ <div class="board"><h4>Efficiency</h4><span class="m eq">\t{efficiency} = \frac{\t{useful energy out}}{\t{total energy in}} × 100%</span>You may use power out over power in instead.</div>
+ <p style="font-size:15px"><b>Why it is never over 100%:</b> energy cannot be created. The useful part is a piece of what went in, so it cannot be bigger than the whole.</p>
+ <table class="tbl"><tr><th>device (typical values)</th><th>useful</th><th>efficiency</th></tr>
+  <tr><td>electric motor</td><td>motion</td><td>85–95%</td></tr>
+  <tr><td>gasoline engine</td><td>motion</td><td>20–30%</td></tr>
+  <tr><td>LED bulb</td><td>light</td><td>20–40%</td></tr>
+  <tr><td>old filament bulb</td><td>light</td><td>5–10%</td></tr></table>
+ <div class="cm"><div class="say j" data-mood="think"><div>So a filament bulb is really a tiny heater that glows.</div></div>
+  <div class="say d" data-mood="happy"><div>Exactly. Touch one… no, don't.</div></div></div>
+</section>
+
+<!-- 19 -->
+<section class="pg" data-t="04 Worked examples" data-ep="4">
+ <div class="ex"><h4><span>Example 1</span>A crane lifts 500 kg by 12 m in 30 s at steady speed. Useful power?</h4><div class="sol">
+  <m>W = mgh = 500 × 9.8 × 12 = 58 800</m> J
+  <m>P = \frac{58 800}{30} = 1960</m> W<span class="why">Energy per second.</span>
+  <div class="ans">about 2.0 kW</div></div></div>
+ <div class="ex"><h4><span>Example 2</span>A car holds 25 m/s against 400 N of drag and friction. Power delivered to the wheels?</h4><div class="sol">
+  <m>P = Fv = 400 × 25</m><span class="why">Steady speed: the driving force equals 400 N.</span>
+  <div class="ans">10 000 W = 10 kW</div></div></div>
+ <div class="ex"><h4><span>Example 3</span>A motor draws 500 W and lifts a 50 kg load 6.0 m in 10 s. Efficiency?</h4><div class="sol">
+  <svg class="fig" viewBox="0 0 360 180" id="motor"></svg>
+  In: <m>500 × 10 = 5000</m> J<span class="why">Energy = power × time.</span>
+  Useful: <m>50 × 9.8 × 6.0 = 2940</m> J
+  <m>\frac{2940}{5000} × 100 = 58.8</m>%
+  <div class="ans">about 59%</div></div></div>
+</section>
+
+<!-- 20 -->
+<section class="pg" data-t="04 Practice" data-ep="4">
+ <div class="prob"><h4>Problem set 4</h4>
+  <div class="parts">
+   <div class="part">(1) 600 J of work in 5.0 s. Power? <button class="reveal" data-a="#\frac{600}{5.0} = 120# W.">Answer</button></div>
+   <div class="part">(2) Energy used by a 60 W lamp in 2.0 min? <button class="reveal" data-a="#60 × 120 = 7200# J. Change minutes to seconds first.">Answer</button></div>
+   <div class="part">(3) 200 J goes in, 30 J comes out as light. Efficiency? <button class="reveal" data-a="#\frac{30}{200} × 100 = 15#%.">Answer</button></div>
+   <div class="part">(4) You push a cart with 300 N at 2.0 m/s. Power? <button class="reveal" data-a="#P = Fv = 300 × 2.0 = 600# W.">Answer</button></div>
+   <div class="part">(5) A 2.0 kW heater runs 3.0 h. Energy in kWh, and cost at $0.12 per kWh (sample price)? <button class="reveal" data-a="#2.0 × 3.0 = 6.0# kWh, costing #6.0 × 0.12 = 0.72# dollars.">Answer</button></div>
+   <div class="part">(6) A 75% efficient motor takes 800 W. Useful power? <button class="reveal" data-a="#0.75 × 800 = 600# W.">Answer</button></div>
+  </div></div>
+ <div class="cm"><div class="say j" data-mood="happy"><div>1764 J in 2 minutes: <m>P = \frac{1764}{2} = 882</m> W. I'm an athlete!</div></div>
+  <div class="say d" data-mood="laugh"><div>A watt is a joule per <b>second</b>. Two minutes is 120 s.</div></div></div>
+ <div class="warn"><h4>Common mistake: minutes in the watt formula</h4>
+  <p class="no"><m>P = 1764 ÷ 2 = 882</m> W</p>
+  <p class="yes"><m>P = 1764 ÷ 120 = 14.7</m> W</p></div>
+ <div class="further"><div class="tag">Think further</div><p>Is an electric heater in a cold room close to 100% efficient?</p>
+  <div class="part"><button class="reveal" data-a="Yes. Here the wanted output is heat, so the usual “waste” is the product. Useful depends on the job.">Show idea</button></div></div>
+</section>
+
+<!-- 21 -->
+<section class="pg explore" data-t="Explore: dams and deadfalls">
+ <div class="strip"><div class="n">✦</div><div><small>Explore &amp; connect</small><h1>Dams and deadfalls</h1></div></div>
+ <div class="cm"><span class="nar">BC's electricity</span>
+  <svg class="fig" viewBox="0 0 360 200" id="dam"></svg>
+  <p style="font-size:14.5px">Close to 90% of BC's electricity comes from falling water, for example at the W.A.C. Bennett Dam on the Peace River, which is about 183 m tall. Take a sample drop of 150 m. Each 1000 kg of water gives up <m>mgh = 1000 × 9.8 × 150 = 1.47 × 10^6</m> J. With 90% efficiency, about <m>1.3 × 10^6</m> J becomes electricity. Dams also flood land and affect salmon and communities, including First Nations; the energy sum does not show that cost.</p></div>
+ <div class="cm"><span class="nar">A First Peoples technology</span>
+  <svg class="fig" viewBox="0 0 360 180" id="trap"></svg>
+  <p style="font-size:14.5px">Many Indigenous peoples of North America, including in BC, have used <b>deadfall traps</b>: a heavy log or rock is propped up on a trigger made of sticks. Lifting it stores gravitational energy, which waits until the trigger moves. Building one well takes real knowledge of weight, height and balance.</p>
+  <p style="font-size:14.5px">Sample numbers: a 30 kg log raised 0.50 m stores <m>30 × 9.8 × 0.50 = 147</m> J, and lands at <m>\sqrt{2 × 9.8 × 0.50} = 3.1</m> m/s.</p></div>
+ <div class="further"><div class="tag">Try it</div><p>Would a log twice as heavy, at the same height, land faster?</p>
+  <div class="part"><button class="reveal" data-a="No, the same 3.1 m/s, because mass cancels. But it carries twice the energy, about 290 J.">Show idea</button></div></div>
+</section>
+
+<!-- 22 -->
+<section class="pg tool" data-t="Tech tool: the coaster">
+ <div class="strip"><div class="n">⚙</div><div><small>Tech tool</small><h1>Energy coaster</h1></div></div>
+ <div class="cm"><svg class="fig" viewBox="0 0 360 290" id="sim"></svg>
+  <label>Start height: <b id="physf6vH"></b><input type="range" id="physf6H" min="10" max="30" value="20"></label>
+  <label>Second hill height: <b id="physf6vB"></b><input type="range" id="physf6B" min="0" max="30" value="12"></label>
+  <label>Energy lost to friction over the whole track: <b id="physf6vL"></b><input type="range" id="physf6L" min="0" max="50" value="0"></label>
+  <label>Move the cart along the track: <b id="physf6vS"></b><input type="range" id="physf6S" min="0" max="100" value="50"></label>
+  <div class="read"><div>Height<b id="physf6rh"></b></div><div>Speed<b id="physf6rv"></b></div><div>Potential energy<b id="physf6rp"></b></div><div>Kinetic energy<b id="physf6rk"></b></div><div>Thermal energy<b id="physf6rt"></b></div><div>Total<b id="physf6rE"></b></div></div>
+  <p style="font-size:14px;font-weight:700" id="physf6msg"></p></div>
+ <div class="think"><div class="tag">Try these</div>
+  <div class="q"><b>1</b><div>Start 20 m, no friction, cart at 50%. Speed? <button class="reveal" data-a="#v = \sqrt{2 × 9.8 × 20} = 19.8# m/s.">Answer</button></div></div>
+  <div class="q"><b>2</b><div>Start 20 m, second hill 25 m. Does it get over? <button class="reveal" data-a="No. It can only climb back to 20 m, then it rolls back.">Answer</button></div></div></div>
+ <div class="side"><b>Model</b><span>50 kg cart starting from rest. Friction loss is spread evenly along the track.</span></div>
+</section>
+
+<!-- 23 -->
+<section class="pg review" data-t="Review: summary">
+ <div class="strip"><div class="n">✔</div><div><small>Chapter review</small><h1>The whole chapter</h1></div></div>
+ <div class="board"><h4>Five formulas</h4>
+  <span class="m eq">W = F d cos θ</span><span class="m eq">E_k = \frac{1}{2}mv^2</span><span class="m eq">E_p = mgh</span><span class="m eq">W_{\t{net}} = ΔE_k</span><span class="m eq">P = \frac{W}{t} = Fv</span></div>
+ <div class="sum"><h4>Conservation</h4><p style="font-size:15px"><span class="hl">Energy before = energy after, counting heat.</span><br><m>E_{k1} + E_{p1} = E_{k2} + E_{p2} + E_{\t{th}}</m></p></div>
+ <div class="sum"><h4>Units</h4><table class="tbl"><tr><th>quantity</th><th>unit</th></tr><tr><td>work, energy</td><td>J = N·m</td></tr><tr><td>power</td><td>W = J/s</td></tr><tr><td>efficiency</td><td>% (no unit)</td></tr></table></div>
+ <h2 class="sec">Routine for energy problems</h2>
+ <svg class="fig" viewBox="0 0 360 120" id="route"></svg>
+</section>
+
+<!-- 24 -->
+<section class="pg review" data-t="Review: 1–7">
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>1 &nbsp;You carry a 5.0 kg bag 10 m along a level floor at steady speed. Work by your upward force?</h4>
+  <div class="mc">
+   <button data-w="You used #49 × 10 = 490#. That force points up and the motion is level: #490 × cos 90° = 0#. Rule: only the force part along the motion does work.">490 J</button>
+   <button data-r="Force and motion are at 90°: #cos 90° = 0#, so #W = 0#.">0 J</button>
+   <button data-w="You multiplied mass by distance, #5.0 × 10 = 50#. Mass is not a force, and the force is at 90° anyway: #49 × 10 × 0 = 0#. Rule: #W = Fd cos θ#.">50 J</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>2 &nbsp;A 120 N push moves a crate 3.5 m the same way. Work?</h4>
+  <div class="part"><button class="reveal" data-a="#W = Fd = 120 × 3.5 = 420# J.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>3 &nbsp;Kinetic energy of 2.0 kg moving at 5.0 m/s?</h4>
+  <div class="mc">
+   <button data-w="You forgot the square: #\frac{1}{2} × 2.0 × 5.0 = 5.0#. With the square: #\frac{1}{2} × 2.0 × 25 = 25#. Rule: square the speed.">5.0 J</button>
+   <button data-w="You forgot the half: #2.0 × 25 = 50#. Half of 50 is 25. Rule: #E_k = \frac{1}{2}mv^2#.">50 J</button>
+   <button data-r="#\frac{1}{2} × 2.0 × 5.0^2 = 25# J.">25 J</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>4 &nbsp;Potential energy of 3.0 kg lifted 4.0 m?</h4>
+  <div class="part"><button class="reveal" data-a="#E_p = mgh = 3.0 × 9.8 × 4.0 = 117.6 ≈ 120# J.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>5 &nbsp;A rope pulls with 100 N at 60° above level for 8.0 m. Work?</h4>
+  <div class="mc">
+   <button data-w="You ignored the angle: #100 × 8.0 = 800#. Only #100 cos 60° = 50# N points forward, and #50 × 8.0 = 400#. Rule: multiply by cos θ.">800 J</button>
+   <button data-r="#W = 100 × 8.0 × cos 60° = 400# J.">400 J</button>
+   <button data-w="You used sin: #800 × sin 60° = 693#. Test a level rope, 0°: sin gives 0 work, which is wrong. Rule: the along-motion part uses cos θ.">690 J</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>6 &nbsp;A ball is dropped from 12 m. Speed when it is 4.0 m above the ground (no air)?</h4>
+  <div class="part"><button class="reveal" data-a="It has fallen 8.0 m: #v = \sqrt{2 × 9.8 × 8.0} = \sqrt{156.8} = 12.5# m/s.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>7 &nbsp;Net work to speed a 1000 kg car from 10 to 20 m/s?</h4>
+  <div class="mc">
+   <button data-w="You squared the change: #\frac{1}{2} × 1000 × 10^2 = 5.0 × 10^4#. Square each speed first: #500 × (400 − 100)#. Rule: #ΔE_k = \frac{1}{2}m(v^2 − v_0^2)#.">5.0 × 10<sup>4</sup> J</button>
+   <button data-w="That is the final energy only, #500 × 400 = 2.0 × 10^5#. The car already had #500 × 100 = 5.0 × 10^4# J. Rule: change is after minus before.">2.0 × 10<sup>5</sup> J</button>
+   <button data-r="#500 × (400 − 100) = 1.5 × 10^5# J.">1.5 × 10<sup>5</sup> J</button>
+  </div></div>
+</section>
+
+<!-- 25 -->
+<section class="pg review boss" data-t="Review: 8–14 boss battle">
+ <div class="strip"><div class="n">☠</div><div><small>Problems 8–14</small><h1>Boss battle!</h1></div></div>
+ <div class="hp">BOSS HP <i></i></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>8 &nbsp;A 70 kg person climbs stairs 10 m high in 20 s. Useful power?</h4>
+  <div class="mc">
+   <button data-w="You left out g: #70 × 10 ÷ 20 = 35#. The person weighs 686 N, not 70 N: #686 × 10 ÷ 20 = 343#. Rule: #P = \frac{mgh}{t}#.">35 W</button>
+   <button data-r="#\frac{70 × 9.8 × 10}{20} = 343 ≈ 340# W.">about 340 W</button>
+   <button data-w="That is the work, #70 × 9.8 × 10 = 6860# J, not power. Spread over 20 s: #6860 ÷ 20 = 343# W. Rule: divide work by time.">6860 W</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>9 &nbsp;A hoist takes in 2000 J and lifts 30 kg by 5.0 m. Efficiency?</h4>
+  <div class="part"><button class="reveal" data-a="Useful #30 × 9.8 × 5.0 = 1470# J. #\frac{1470}{2000} × 100 = 73.5 ≈ 74#%.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>10 &nbsp;Same car, same brake force, twice the speed. The braking distance is…</h4>
+  <div class="mc">
+   <button data-w="Energy is not proportional to speed. For the 1200 kg car, 14 m/s needs 19.6 m but 28 m/s needs 78.4 m. Rule: braking distance goes as #v^2#.">2 times longer</button>
+   <button data-r="#Fd = \frac{1}{2}mv^2#, so #d# goes as #v^2#: #2^2 = 4#.">4 times longer</button>
+   <button data-w="Same force, but more energy to remove: at double speed #E_k# is 4 times bigger, so #d = E_k ÷ F# is 4 times longer. Rule: more energy needs more distance.">the same</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>11 &nbsp;A 65 kg skier drops 25 m along a 120 m run, from rest to 18 m/s. Thermal energy, and average friction force?</h4>
+  <div class="part"><button class="reveal" data-a="#E_p = 65 × 9.8 × 25 = 15 925# J. #E_k = \frac{1}{2} × 65 × 324 = 10 530# J. #E_{th} = 5395 ≈ 5.4 × 10^3# J. #F_f = \frac{5395}{120} = 45# N.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>12 &nbsp;A coaster starts at rest 35 m high. Speed at the top of a loop 20 m high (no friction)?</h4>
+  <div class="mc">
+   <button data-w="You used the whole 35 m: #\sqrt{2 × 9.8 × 35} = 26#. That is the speed at ground level. At 20 m it has dropped only 15 m. Rule: use the change in height.">26 m/s</button>
+   <button data-w="You used the loop height: #\sqrt{2 × 9.8 × 20} = 20#. The drop is #35 − 20 = 15# m. Rule: speed comes from how far you fell, not how high you are.">20 m/s</button>
+   <button data-r="Drop #35 − 20 = 15# m: #v = \sqrt{2 × 9.8 × 15} = 17# m/s.">17 m/s</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>13 &nbsp;A 2.0 kg block slides at 6.0 m/s onto a level rough floor, <m>μ_k = 0.30</m>. Use energy to find how far it goes.</h4>
+  <div class="part"><button class="reveal" data-a="#\frac{1}{2}mv^2 = μ_k mg d#, so #d = \frac{v^2}{2μ_k g} = \frac{36}{5.88} = 6.1# m.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>14 &nbsp;A pump raises 300 kg of water by 12 m each minute. It is 60% efficient. Input power?</h4>
+  <div class="part"><button class="reveal" data-a="Useful: #\frac{300 × 9.8 × 12}{60} = 588# W. Input: #\frac{588}{0.60} = 980# W.">Show solution</button></div></div>
+ <div class="cm clear"><span class="sfx">Chapter clear!</span>
+  <div class="say j" data-mood="cheer"><div>Count the energy before, count it after. I actually have energy now!</div></div></div>
+</section>
+
+<!-- 26 -->
+<section class="pg" data-t="Where you will use this">
+ <h2 class="sec">Where you will use this</h2>
+ <div class="cm"><svg class="fig" viewBox="0 0 360 150" id="next3"></svg></div>
+ <div class="sum"><h4>Grade 12: Collisions</h4><p style="font-size:15px">Is <m>E_k</m> kept in a crash? That decides elastic or inelastic. The ballistic pendulum uses <m>\frac{1}{2}mv^2 = mgh</m>.</p></div>
+ <div class="sum"><h4>Grade 12: Circular motion</h4><p style="font-size:15px">Speed at the top of a loop comes straight from energy. Read <a href="phys7.html">Circular motion</a>.</p></div>
+ <div class="sum"><h4>Grade 12: Gravitation and orbits</h4><p style="font-size:15px"><m>mgh</m> grows into a formula that works far from Earth, and gives escape speed.</p></div>
+ <div class="sum"><h4>Grade 12: Electric potential</h4><p style="font-size:15px">Charges have potential energy too. A volt is one joule per coulomb of charge.</p></div>
+ <div class="cm"><div class="say d" data-mood="happy"><div>Forces tell you what happens now. Energy lets you jump from start to finish.</div></div>
+  <div class="say j" data-mood="wow"><div>So it's a shortcut. My favourite kind of physics.</div></div></div>
+</section>
+</div>
+
+<nav id="bar"><button id="prev">‹</button><button id="cbtn">Contents</button><span id="pno"></span><button class="nx" id="next">Next ›</button></nav>
+<div id="toc"><div><h3>Contents</h3><div id="tocl"></div></div></div>
+<script src="book.js"></script>
+<script src="toon.js"></script>
+<script>
+/* choice feedback: Jun happy when right */
+toonFeedback.right=['j','happy'];
+
+/* picture helpers */
+const physf6_K='#1d2433',physf6_G='#7a5cd6',physf6_N='#0e7c75',physf6_F='#d23c4a',physf6_P='#2f7de1',physf6_T='#c77700';
+const physf6_t=(x,y,t,c=physf6_K,a='middle',z=12)=>label(x,y,t,{c,a,s:z});
+const physf6_r=(x,y,w,h,f,o='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}" ${o}/>`;
+const physf6_box=(x,y,w,h,f='#ffc93c')=>physf6_r(x,y,w,h,f,`rx="4" stroke="${physf6_K}" stroke-width="2"`);
+const physf6_c=(x,y,r,f)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" stroke="${physf6_K}" stroke-width="2"/>`;
+const physf6_bg=(h,f='#f4f6f9')=>physf6_r(0,0,360,h,f,'rx="10"');
+const physf6_car=(x,y,f='#ef5f6b')=>`<g transform="translate(${x} ${y})"><path d="M0 0v-14h12l8-12h24l10 12h14v14z" fill="${f}" stroke="${physf6_K}" stroke-width="2" stroke-linejoin="round"/>${physf6_c(15,1,7,'#5b6576')}${physf6_c(53,1,7,'#5b6576')}</g>`;
+const physf6_person=(x,y,f)=>physf6_c(x,y-38,8,'#ffd9b8')+stroke(`M${x} ${y-30}V${y-14}L${x-8} ${y}M${x} ${y-14}L${x+9} ${y}M${x} ${y-26}L${x+11} ${y-20}`,f,4);
+
+S('cover',`${physf6_bg(190,'#eaf6ff')}<path d="M0 62L70 62Q120 70 150 130T230 160Q280 160 360 112V190H0Z" fill="#fff" stroke="${physf6_K}" stroke-width="2.5"/>
+${toonAt('j','cheer',14,6,.95)}${toonAt('d','point',284,66,.9)}${physf6_c(152,122,7,'#ef5f6b')}${arrow(160,127,190,152,physf6_F,4)}
+<text x="226" y="42" text-anchor="middle" font-family="Bangers,Impact,sans-serif" font-size="27" fill="${physf6_K}">WHERE DOES IT GO?</text>${physf6_t(112,66,'high: stored energy',physf6_G,'start')}${physf6_t(214,182,'low: fast',physf6_F)}`);
+
+S('hold',`${physf6_bg(180)}${stroke('M10 160H350',physf6_K,3)}${toonAt('j','sad',60,72,1.1)}${physf6_box(70,36,66,44,'#d9a35c')}${physf6_t(103,63,'box')}
+${arrow(160,58,160,20,physf6_N,4)}${physf6_t(170,30,'push up',physf6_N,'start')}${physf6_t(270,80,'moves 0 m',physf6_F,'middle',16)}${physf6_t(270,104,'W = 0 J',physf6_F,'middle',20)}`);
+
+S('angle',`${physf6_bg(170)}${stroke('M10 130H350',physf6_K,3)}${physf6_box(40,94,56,36)}${arrow(96,110,198.8,38,physf6_P,4)}${arrow(96,110,198.8,110,physf6_N,4)}${stroke('M198.8 110V40',physf6_T,2,'stroke-dasharray="5 5"')}
+${stroke('M130 110A34 34 0 0 0 123.9 90.5',physf6_K,1.5)}${physf6_t(139,103,'θ')}${physf6_t(178,34,'F',physf6_P)}${physf6_t(150,124,'F cos θ',physf6_N)}${physf6_t(208,76,'F sin θ: no work',physf6_T,'start')}${arrow(110,152,250,152,physf6_K,2.5)}${physf6_t(268,156,'motion',physf6_K,'start')}`);
+
+/* ramps to scale: height 1.0 m = 50 px, so 2.0 m = 100 px and 4.0 m = 200 px of slope */
+S('ramps',`${physf6_bg(150)}${stroke('M10 115H352',physf6_K,3)}${stroke('M26 115V65',physf6_P,4)}${stroke('M55 115L141.6 65V115',physf6_N,3.5)}${stroke('M154 115L347.6 65V115',physf6_T,3.5)}
+${physf6_box(18,47,16,16)}${physf6_box(130,49,16,16)}${physf6_box(336,47,16,16)}${physf6_t(26,134,'1.0 m')}${physf6_t(100,134,'2.0 m ramp')}${physf6_t(252,134,'4.0 m ramp')}${physf6_t(26,30,'98 N',physf6_P)}${physf6_t(100,30,'49 N',physf6_N)}${physf6_t(270,30,'24.5 N',physf6_T)}`);
+
+{const X=d=>50+d*46,Y=f=>165-f*2;S('graphW',`${physf6_bg(200)}<path d="M${X(0)} ${Y(0)}V${Y(50)}H${X(4)}V${Y(0)}Z" fill="#cfe3fb"/><path d="M${X(4)} ${Y(0)}V${Y(50)}L${X(6)} ${Y(0)}Z" fill="#ffe3a8"/>
+${stroke(`M50 20V165H344`)}${[2,4,6].map(d=>stroke(`M${X(d)} 161v8`)+physf6_t(X(d),181,d)).join('')}${[25,50].map(f=>stroke(`M46 ${Y(f)}h8`)+physf6_t(40,Y(f)+4,f,physf6_K,'end')).join('')}
+${stroke(`M${X(0)} ${Y(50)}H${X(4)}L${X(6)} ${Y(0)}`,physf6_P,3.5)}${physf6_t(X(2),120,'200 J')}${physf6_t(X(4.65),148,'50 J')}${physf6_t(190,196,'distance (m)')}${physf6_t(58,24,'force (N)',physf6_K,'start')}`)}
+
+S('sled',`${physf6_bg(140,'#eaf6ff')}${stroke('M10 112H350','#9cc7e8',4)}${physf6_box(60,88,70,18,'#ef5f6b')}${stroke('M55 110H138')}${toonAt('j','happy',228,36,.95)}
+${arrow(130,94,228.3,25.2,physf6_P,4)}${stroke('M130 94H226',physf6_K,1.5,'stroke-dasharray="5 5"')}${stroke('M168 94A38 38 0 0 0 161 72',physf6_K,1.5)}${physf6_t(185,86,'35°')}${physf6_t(182,42,'60 N',physf6_P,'end')}${arrow(60,128,200,128,physf6_K,2.5)}${physf6_t(214,132,'20 m',physf6_K,'start')}`);
+
+S('brake',`${physf6_bg(170)}${[58,138].map(y=>stroke(`M10 ${y}H350`,'#9aa3b2',3)).join('')}${physf6_car(14,50,'#2f7de1')}${physf6_car(14,130)}
+${stroke('M82 62H137',physf6_P,6)}${stroke('M82 142H302',physf6_F,6)}${physf6_t(150,80,'19.6 m at 14 m/s',physf6_P,'start')}${physf6_t(192,164,'78.4 m at 28 m/s',physf6_F)}
+<text x="328" y="130" font-size="30" text-anchor="middle">🦌</text>${physf6_t(180,18,'brakes: 6000 N on a 1200 kg car')}`);
+
+{const X=v=>60+v*9,Y=e=>165-e*.3;let d='';for(let v=0;v<=28.01;v+=.5)d+=(v?'L':'M')+X(v).toFixed(1)+' '+Y(.6*v*v).toFixed(1);
+ S('graphK',`${physf6_bg(200)}${stroke('M60 15V165H340')}${[7,14,21,28].map(v=>stroke(`M${X(v)} 161v8`)+physf6_t(X(v),181,v)).join('')}${[100,200,300,400].map(e=>stroke(`M56 ${Y(e)}h8`)+physf6_t(50,Y(e)+4,e,physf6_K,'end')).join('')}
+ ${stroke(d,physf6_P,3)}${[[7,29.4],[14,117.6],[28,470.4]].map(([v,e])=>physf6_c(X(v),Y(e),4.5,'#ef5f6b')).join('')}${physf6_t(X(14)-8,Y(117.6)-8,'117.6',physf6_F,'end')}${physf6_t(X(28)-10,Y(470.4)+6,'470.4',physf6_F,'end')}
+ ${physf6_t(190,196,'speed (m/s)')}${physf6_t(68,20,'kinetic energy (kJ)',physf6_K,'start')}`)}
+
+/* heights to scale: 1 m = 70 px */
+S('shelf',`${physf6_bg(200)}${stroke('M10 180H350',physf6_K,3)}${stroke('M70 40H190','#a8743f',7)}${physf6_box(110,16,40,20,'#ef5f6b')}${physf6_r(220,124,110,7,'#a8743f')}${stroke('M230 131V180M320 131V180','#a8743f',5)}
+${arrow(40,180,40,40,physf6_N,3)}${physf6_t(46,110,'2.0 m',physf6_N,'start')}${arrow(200,124,200,40,physf6_T,3)}${physf6_t(208,86,'1.2 m',physf6_T,'start')}${arrow(346,180,346,126,physf6_G,3)}${physf6_t(276,160,'0.80 m →',physf6_G)}
+${stroke('M40 40H70M160 40H204',physf6_K,1,'stroke-dasharray="3 3"')}${physf6_t(130,58,'1.0 kg book')}${physf6_t(130,196,'floor')}${physf6_t(275,116,'table')}`);
+
+S('chief',`${physf6_bg(160,'#eaf6ff')}<path d="M20 140L150 140Q170 30 230 24Q300 20 340 140Z" fill="#b9c0cc" stroke="${physf6_K}" stroke-width="2"/>${stroke('M10 140H350',physf6_N,4)}${stroke('M110 140L175 120L155 100L205 82L180 62L225 30',physf6_T,3,'stroke-dasharray="6 4"')}
+${arrow(80,140,80,26,physf6_F,3)}${stroke('M80 26H225',physf6_K,1,'stroke-dasharray="3 3"')}${physf6_t(72,84,'600 m',physf6_F,'end')}${physf6_person(130,139,physf6_P)}${physf6_t(180,156,'zero level: the parking lot')}`);
+
+S('ski',`${physf6_bg(200,'#eaf6ff')}<path d="M10 40H50Q80 45 100 100T160 110Q190 105 215 140T300 172H350V190H10Z" fill="#fff" stroke="${physf6_K}" stroke-width="2.5"/>
+${physf6_person(34,39,physf6_F)}${arrow(330,172,330,42,physf6_G,2.5)}${stroke('M52 40H340',physf6_G,1,'stroke-dasharray="4 4"')}${physf6_t(322,108,'20 m',physf6_G,'end')}
+${physf6_t(62,28,'top: all stored',physf6_G,'start')}${arrow(290,163,320,165,physf6_F,3)}${physf6_t(286,150,'bottom: all motion',physf6_F)}`);
+
+/* energy bars for the 1.0 kg ball, 1 J = 0.6 px */
+S('bars',`${physf6_bg(200)}${stroke('M20 160H340')}${[[20,196,0],[15,147,49],[10,98,98],[5,49,147],[0,0,196]].map(([h,p,k],i)=>{const x=40+i*62;return physf6_r(x,160-p*.6,32,p*.6,physf6_G)+physf6_r(x,160-(p+k)*.6,32,k*.6,'#ef5f6b')+physf6_t(x+16,36,'196 J')+physf6_t(x+16,176,h+' m')}).join('')}
+${physf6_r(70,184,12,12,physf6_G)}${physf6_t(88,194,'potential',physf6_K,'start')}${physf6_r(200,184,12,12,'#ef5f6b')}${physf6_t(218,194,'kinetic',physf6_K,'start')}${physf6_t(180,18,'the total never changes')}`);
+
+S('swing',`${physf6_bg(170)}${stroke('M120 20H240',physf6_K,5)}${stroke('M180 20L180 140',physf6_K,2)}${stroke('M180 20L95.7 108',physf6_K,2,'stroke-dasharray="5 4"')}${physf6_c(180,140,11,'#2f7de1')}${physf6_c(95.7,108,11,'#c9d3e2')}
+${stroke('M95.7 108Q125 140 180 140','#9aa3b2',2,'stroke-dasharray="3 4"')}${stroke('M40 140H165M40 108H84',physf6_K,1,'stroke-dasharray="3 3"')}${arrow(56,140,56,110,physf6_G,3)}${physf6_t(50,129,'0.80 m',physf6_G,'end')}${arrow(196,140,256,140,physf6_F,3.5)}${physf6_t(262,144,'4.0 m/s',physf6_F,'start')}${physf6_t(95,90,'at rest')}`);
+
+S('stairs',`${physf6_bg(180)}<path d="M40 160H90V140H130V120H170V100H210V80H296V160Z" fill="#dfe4ec" stroke="${physf6_K}" stroke-width="2"/>${stroke('M10 160H40',physf6_K,2)}
+${physf6_person(150,120,physf6_F)}${physf6_person(250,80,physf6_P)}${arrow(338,160,338,82,physf6_G,3)}${physf6_t(332,125,'3.0 m',physf6_G,'end')}${physf6_t(20,24,'Jun 60 kg: 4.0 s → 440 W',physf6_F,'start')}${physf6_t(20,44,'Maya 60 kg: 12 s → 150 W',physf6_P,'start')}`);
+
+S('flow',`${physf6_bg(190)}<path d="M20 50H170C220 50 230 30 290 30V18L340 50L290 82V70C240 70 230 90 180 90H20Z" fill="#9fd9d4" stroke="${physf6_K}" stroke-width="2"/>
+<path d="M20 90H180C225 90 235 110 235 140H215L252 175L290 140H270C270 100 250 80 210 75L180 70" fill="#ffd27a" stroke="${physf6_K}" stroke-width="2"/>
+${physf6_t(90,74,'energy in: 100 J',physf6_K,'middle',13)}${physf6_t(320,108,'useful: 60 J',physf6_N)}${physf6_t(110,140,'wasted: 40 J',physf6_T)}${physf6_t(110,157,'(heat, sound)',physf6_T)}`);
+
+S('motor',`${physf6_bg(180)}${stroke('M60 24H260M250 24V170',physf6_K,5)}${physf6_c(150,36,12,'#c9d3e2')}${stroke('M150 48V96M150 36H62V128',physf6_K,2)}${physf6_box(128,96,44,32,'#ef5f6b')}${physf6_t(150,116,'50 kg')}${physf6_box(36,128,54,34,'#2f7de1')}${physf6_t(63,178,'motor 500 W')}
+${arrow(200,150,200,40,physf6_G,3)}${physf6_t(208,98,'6.0 m',physf6_G,'start')}${physf6_t(312,98,'in 10 s')}${stroke('M20 168H340',physf6_K,2)}`);
+
+S('dam',`${physf6_bg(200,'#eaf6ff')}<path d="M10 40H120V170H10Z" fill="#8cc4ea"/><path d="M120 30H150L200 170H120Z" fill="#b9c0cc" stroke="${physf6_K}" stroke-width="2"/>${stroke('M112 70L215 158','#2f7de1',9)}${physf6_c(232,158,18,'#ffc93c')}${physf6_t(232,162,'⚡')}
+${physf6_r(170,174,180,16,'#8cc4ea')}${arrow(322,44,322,170,physf6_G,3)}${stroke('M14 40H340',physf6_G,1,'stroke-dasharray="4 4"')}${physf6_t(314,104,'150 m',physf6_G,'end')}${physf6_t(62,30,'lake')}${physf6_t(232,130,'turbine')}${physf6_t(86,192,'height energy → electricity')}`);
+
+S('trap',`${physf6_bg(180)}${stroke('M10 140H350',physf6_N,4)}<path d="M60 138L255 66l8 22L68 150z" fill="#a8743f" stroke="${physf6_K}" stroke-width="2" stroke-linejoin="round"/>${stroke('M244 140L250 116L240 104L246 90','#5b3a1d',5)}${stroke('M250 116H190','#5b3a1d',3)}
+${arrow(292,140,292,80,physf6_G,3)}${physf6_t(300,114,'0.50 m',physf6_G,'start')}${physf6_t(130,62,'30 kg log: 147 J stored')}${physf6_t(186,166,'trigger sticks hold it up')}`);
+
+S('route',`${[['pick two',6,'moments'],['choose',96,'zero level'],['list',186,'energies'],['before =',276,'after']].map(([a,x,b],i)=>physf6_box(x,30,78,56,['#fff6d9','#e8f1fd','#f0ebff','#e3f6f4'][i])+physf6_t(x+39,54,a)+physf6_t(x+39,72,b)+(i<3?arrow(x+79,58,x+90,58,physf6_K,2):'')).join('')}${physf6_t(180,110,'add heat on the “after” side if there is friction',physf6_N)}`);
+
+S('next3',`${physf6_bg(150)}${physf6_car(8,82,'#2f7de1')}${physf6_car(70,82)}${physf6_t(68,130,'crashes')}<circle cx="196" cy="62" r="34" fill="none" stroke="#9aa3b2" stroke-width="3"/>${physf6_c(196,28,8,'#ef5f6b')}${physf6_t(196,130,'loops')}
+<ellipse cx="300" cy="62" rx="46" ry="32" fill="none" stroke="#9aa3b2" stroke-width="2" stroke-dasharray="5 5"/>${physf6_c(300,62,16,'#2f7de1')}${physf6_c(346,62,7,'#ffc93c')}${physf6_t(300,130,'orbits')}`);
+
+/* energy coaster: 50 kg cart; track goes down from H to 0, then up to the second hill B */
+function physf6_sim(){const H=+physf6H.value,B=+physf6B.value,L=physf6L.value/100,want=physf6S.value/100,E0=50*9.8*H;
+ const hf=s=>s<=.5?H*(1-2*s)*(1-2*s):B*(1-Math.cos(2*Math.PI*(s-.5)))/2;
+ const left=s=>E0*(1-L*s)-50*9.8*hf(s);
+ let s=0;for(let k=1;k<=Math.round(want*5000);k++){const u=k/5000;if(left(u)<-1e-6)break;s=u}
+ const stuck=s<want-.004,h=hf(s),Ep=50*9.8*h,Et=E0*L*s,Ek=Math.max(0,E0-Ep-Et),v=Math.sqrt(2*Ek/50);
+ const X=u=>24+u*312,Y=m=>150-m*4;let d='';for(let k=0;k<=100;k++)d+=(k?'L':'M')+X(k/100).toFixed(1)+' '+Y(hf(k/100)).toFixed(1);
+ const bar=(i,val,c,n)=>physf6_r(70,176+i*27,val/(50*9.8*30)*220,18,c)+physf6_t(64,190+i*27,n,physf6_K,'end')+physf6_t(76+val/(50*9.8*30)*220,190+i*27,(val/1000).toFixed(1),physf6_K,'start');
+ S('sim',`${physf6_bg(290,'#eaf6ff')}${stroke('M24 150H336','#9aa3b2',1.5)}${stroke(`M24 ${Y(H)}H336`,physf6_G,1.5,'stroke-dasharray="5 5"')}${physf6_t(180,Y(H)-6,'start '+H+' m',physf6_G)}${stroke(d,physf6_K,3.5)}
+ ${physf6_c(X(s),Y(h)-8,8,'#ef5f6b')}${bar(0,Ep,physf6_G,'Ep')}${bar(1,Ek,'#ef5f6b','Ek')}${bar(2,Et,physf6_T,'heat')}${bar(3,E0,physf6_N,'total')}${physf6_t(350,276,'kJ','#5b6576','end')}`);
+ const J=x=>(Math.round(x/100)/10).toFixed(1)+' kJ';
+ physf6vH.textContent=H+' m';physf6vB.textContent=B+' m';physf6vL.textContent=physf6L.value+'%';physf6vS.textContent=physf6S.value+'%';
+ physf6rh.textContent=h.toFixed(1)+' m';physf6rv.textContent=v.toFixed(1)+' m/s';physf6rp.textContent=J(Ep);physf6rk.textContent=J(Ek);physf6rt.textContent=J(Et);physf6rE.textContent=J(E0);
+ physf6msg.textContent=stuck?'Not enough energy to go farther. The cart turns back here.':s>.999?'It made it to the top of the second hill!':'Height energy and motion energy swap as it rolls.'}
+[physf6H,physf6B,physf6L,physf6S].forEach(e=>e.oninput=physf6_sim);physf6_sim();
+</script>
+</body>
+</html>
