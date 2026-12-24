@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Chemistry U3: Forces between molecules</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=STIX+Two+Text:ital,wght@0,500;1,500&family=Bangers&display=swap">
+<link rel="stylesheet" href="book.css">
+<style>
+/* this chapter only (shared look: book.css) */
+.ex h4 .m,.ex h4 .m span{color:inherit;font-weight:inherit;margin:0}
+.chemu3p{font-size:15px}
+.chemu3go{display:block;margin-top:6px;font-size:13px;font-weight:700;color:var(--teal2)}
+.tbl td,.tbl th{font-size:13px;padding-left:4px;padding-right:4px}
+.ex .sol>b:not(:first-child){color:inherit;margin-right:0}
+.cover .ep{font-size:13px}
+.mapc em{margin-left:auto;color:var(--dim);font-style:normal;white-space:nowrap}
+</style>
+</head>
+<body>
+<div id="book">
+
+<!-- 1 -->
+<section class="pg" data-t="Cover">
+ <div class="cm cover">
+  <span class="six">U3</span>
+  <span class="ep">CHEMISTRY · UNIVERSITY YEAR 1</span>
+  <h1>Forces<br>between<br>molecules</h1>
+  <p style="color:#1d2433;font-weight:700">Why ice floats</p>
+  <svg class="fig" viewBox="0 0 360 180" id="chemu3_cover"></svg>
+ </div>
+ <div class="quote">Most solids <b>sink</b> in their own liquid. Ice does not. If it did, lakes would freeze from the bottom up.<small>You will answer this on page 7.</small></div>
+ <div class="cast">
+  <div><svg viewBox="0 0 80 80" data-who="j" data-mood="happy"></svg><span><b>Jun</b><br>First year. Thinks boiling breaks molecules.</span></div>
+  <div><svg viewBox="0 0 80 80" data-who="d" data-mood="point"></svg><span><b>Professor Delta</b><br>A cat shaped like Δ, the sign for “change”.</span></div>
+ </div>
+ <div class="mapc">
+  <div><b>?</b>Get ready<em>p. 2</em></div>
+  <div><b>01</b>Intermolecular forces<em>p. 3</em></div>
+  <div><b>02</b>Boiling points and solubility<em>p. 10</em></div>
+  <div><b style="color:var(--teal)">✎</b>Together<em>p. 18</em></div>
+  <div><b style="color:var(--coral)">✦</b>Explore: salmon and oxygen<em>p. 19</em></div>
+  <div><b style="color:var(--blue)">⚙</b>Tech tool: force lab<em>p. 20</em></div>
+  <div><b style="color:var(--violet)">✔</b>Review and boss battle<em>p. 21</em></div>
+  <div><b style="color:var(--violet)">⚑</b>Milestone check<em>p. 24</em></div>
+ </div>
+ <div class="hint">Swipe left or tap Next to turn the page →</div>
+</section>
+
+<!-- 2 -->
+<section class="pg" data-t="Get ready">
+ <div class="cm"><span class="nar">Warm-up</span>
+  <div class="say j" data-mood="happy"><div>Last chapter I learned shapes. Now molecules meet each other?</div></div>
+  <div class="say d" data-mood="think"><div>Yes. Six checks first. Think, then tap.</div></div></div>
+ <div class="ready"><div class="from">Chemistry U2 · Shape</div>
+  <h4>1 &nbsp;What is the shape of <b>H₂O</b>?</h4>
+  <div class="part"><button class="reveal" data-a="Bent, with an angle of 104.5°. O has 2 bonds and 2 lone pairs.">Show answer</button></div>
+  <a class="chemu3go" href="chemu2.html#p4">Rusty? Chemistry U2 ›</a></div>
+ <div class="ready"><div class="from">Chemistry U2 · Polarity</div>
+  <h4>2 &nbsp;Is <b>CO₂</b> a polar molecule?</h4>
+  <div class="part"><button class="reveal" data-a="No. Its two bond dipoles are equal and opposite, so they cancel.">Show answer</button></div>
+  <a class="chemu3go" href="chemu2.html#p10">Rusty? Chemistry U2 ›</a></div>
+ <div class="ready"><div class="from">Chemistry U1 · Orbitals</div>
+  <h4>3 &nbsp;Is an electron in an atom sitting still at one point?</h4>
+  <div class="part"><button class="reveal" data-a="No. We only know how likely it is to be in each place: an orbital, often drawn as a cloud.">Show answer</button></div>
+  <a class="chemu3go" href="chemu1.html#p10">Rusty? Chemistry U1 ›</a></div>
+ <div class="ready"><div class="from">Chemistry F1 · Changes of state</div>
+  <h4>4 &nbsp;When water boils, what is in the bubbles?</h4>
+  <div class="part"><button class="reveal" data-a="Water vapour: whole H₂O molecules, not hydrogen and oxygen gas.">Show answer</button></div>
+  <a class="chemu3go" href="chemf1.html#p6">Rusty? Chemistry F1 ›</a></div>
+ <div class="ready"><div class="from">Chemistry 12 · Enthalpy</div>
+  <h4>5 &nbsp;A process takes in heat. What is the sign of <m>ΔH</m>?</h4>
+  <div class="part"><button class="reveal" data-a="Positive: endothermic.">Show answer</button></div>
+  <a class="chemu3go" href="chem2.html#p16">Rusty? Chemistry 12, chapter 2 ›</a></div>
+ <div class="ready"><div class="from">Chemistry 12 · Solubility</div>
+  <h4>6 &nbsp;What is a saturated solution?</h4>
+  <div class="part"><button class="reveal" data-a="One that holds as much solute as it can at that temperature, with dissolving and crystallizing in balance.">Show answer</button></div>
+  <a class="chemu3go" href="chem6.html#p3">Rusty? Chemistry 12, chapter 6 ›</a></div>
+</section>
+
+<!-- 3 -->
+<section class="pg" data-ep="1" data-t="01 The floating cube">
+ <div class="strip"><div class="n">01</div><div><small>Episode 1 <span class="stars" data-ep="1"></span></small><h1>Intermolecular forces</h1></div></div>
+ <div class="goal"><b>Learning<br>goal</b><div>Name the forces that hold molecules to each other, and pick the strongest one for a given substance.</div></div>
+ <p class="lead">These weak pulls decide whether something is a gas, a liquid or a solid, how a gecko sticks, and how your DNA holds its two strands.</p>
+ <div class="cm"><span class="nar">A café near the Waterfront station</span>
+  <svg class="fig" viewBox="0 0 360 160" id="chemu3_glass"></svg>
+  <div class="say j" data-mood="confused"><div>My ice floats. A solid candle piece sinks in melted wax. Why is water the odd one?</div></div>
+  <div class="say d" data-mood="happy"><div>The answer is not inside a molecule. It is in how molecules hold <b>each other</b>.</div></div></div>
+ <div class="think"><div class="tag">Think first</div>
+  <div class="q"><b>1</b><div>Argon atoms make no bonds. Can argon still become a liquid? <button class="reveal" data-a="Yes, at 87 K (−186 °C). So even argon atoms attract each other, weakly.">Answer</button></div></div>
+  <div class="q"><b>2</b><div>Which is harder: pulling two water molecules apart, or pulling an H off one of them? <button class="reveal" data-a="Pulling off the H, by far. That is a covalent bond, about twenty times stronger.">Answer</button></div></div></div>
+</section>
+
+<!-- 4 -->
+<section class="pg" data-ep="1" data-t="01 Three kinds of pull">
+ <div class="board"><h4>Inside and between</h4>
+  <p><b>Intramolecular</b> forces are the bonds <b>inside</b> a molecule.</p>
+  <p style="margin-top:8px"><b>Intermolecular</b> forces are attractions <b>between</b> separate molecules (or atoms). Melting and boiling work against these.</p></div>
+ <svg class="fig" viewBox="0 0 360 300" id="chemu3_three"></svg>
+ <table class="tbl"><tr><th>force</th><th>who has it</th><th>typical energy (kJ/mol)</th></tr>
+  <tr><td><b>London dispersion</b></td><td>everything</td><td>0.1 to tens (grows with size)</td></tr>
+  <tr><td><b>dipole–dipole</b></td><td>polar molecules</td><td>about 1 to 20</td></tr>
+  <tr><td><b>hydrogen bond</b></td><td>H on N, O or F</td><td>about 10 to 40</td></tr>
+  <tr><td>covalent bond</td><td>inside molecules</td><td>about 150 to 1000</td></tr></table>
+ <div class="box"><h4>Hydrogen bond</h4><div>The attraction between an <b>H</b> that is bonded to <b>N</b>, <b>O</b> or <b>F</b> and a <b>lone pair</b> on another <b>N</b>, <b>O</b> or <b>F</b>. It is written with dots: <b style="white-space:nowrap">O–H···O</b>.</div></div>
+ <div class="side tip"><b>Words</b><span><b>Van der Waals forces</b> is the family name often used for dipole and dispersion attractions.</span></div>
+</section>
+
+<!-- 5 -->
+<section class="pg" data-ep="1" data-t="01 London forces">
+ <h2 class="sec">How we know 1: even noble gases stick</h2>
+ <p class="chemu3p">An electron cloud is never perfectly even at every instant. For a moment one side holds more charge: a tiny dipole. It pushes and pulls the neighbour's cloud into a matching dipole, and the two attract. The ease of distorting a cloud is its <b>polarizability</b>, <m>α</m>.</p>
+ <svg class="fig" viewBox="0 0 360 150" id="chemu3_london"></svg>
+ <p class="chemu3p">Test: more electrons, farther from the nucleus, means a softer cloud. Boiling should get harder. It does.</p>
+ <svg class="fig" viewBox="0 0 360 230" id="chemu3_noble"></svg>
+ <div class="cap">Boiling points at 1 atm against number of electrons.</div>
+ <table class="tbl"><tr><th></th><th>He</th><th>Ne</th><th>Ar</th><th>Kr</th><th>Xe</th></tr>
+  <tr><td>electrons</td><td>2</td><td>10</td><td>18</td><td>36</td><td>54</td></tr>
+  <tr><td>boils (K)</td><td>4.2</td><td>27</td><td>87</td><td>120</td><td>165</td></tr></table>
+ <div class="see"><b>See</b><div class="chemu3p">The halogens follow too: <b>F₂</b> and <b>Cl₂</b> are gases, <b>Br₂</b> is a liquid, <b>I₂</b> is a solid at room temperature.</div></div>
+</section>
+
+<!-- 6 -->
+<section class="pg" data-ep="1" data-t="01 Distance and calculus">
+ <h2 class="sec">How we know 2: the sixth power</h2>
+ <div class="proof"><h4>Why 1/r⁶ (a model)</h4><ol>
+  <li>A dipole <m>μ</m> makes an electric field that fades as <m>E ∝ μ/r^3</m>.</li>
+  <li>The field stretches the neighbour: induced dipole <m>αE'</m> while the field grows from 0 to <m>E</m>.</li>
+  <li>Energy: <m>U = −∫_0^E αE' dE' = −\frac{1}{2}αE^2</m> (<a href="w10.html#p5">power rule backwards</a>)</li>
+  <li>So <m>U ∝ −\frac{αμ^2}{r^6}</m>. Double the distance and the pull energy drops to 1/64.</li></ol><div class="qed">∎</div></div>
+ <p class="chemu3p">Up close, the clouds overlap and push back hard. A handy model for both, the <b>Lennard-Jones potential</b>:</p>
+ <span class="m eq">U(r) = 4ε[(\frac{σ}{r})^{12} − (\frac{σ}{r})^6]</span>
+ <p class="chemu3p">The −6 part is the London pull. The 12 is a convenient choice for the push. <m>σ</m> is the distance where <m>U = 0</m>, and <m>ε</m> is the depth of the dip.</p>
+ <svg class="fig" viewBox="0 0 360 220" id="chemu3_lj"></svg>
+ <div class="proof"><h4>Where is the bottom?</h4><ol>
+  <li><m>\frac{dU}{dr} = 4ε[−\frac{12σ^{12}}{r^{13}} + \frac{6σ^6}{r^7}]</m> (<a href="w5.html#p12">negative powers</a>)</li>
+  <li>Set it to zero (<a href="w8.html#p6">critical point</a>): <m>r^6 = 2σ^6</m></li>
+  <li><m>r_0 = 2^{1/6}σ = 1.122σ</m>, and there <m>U = 4ε(\frac{1}{4} − \frac{1}{2}) = −ε</m></li></ol><div class="qed">∎</div></div>
+ <p class="chemu3p">The force is <m>F = −\frac{dU}{dr}</m>: push when <m>r < r_0</m>, pull when <m>r > r_0</m>.</p>
+</section>
+
+<!-- 7 -->
+<section class="pg" data-ep="1" data-t="01 Why ice floats">
+ <h2 class="sec">Hydrogen bonds build ice</h2>
+ <p class="chemu3p">Each <b>H₂O</b> has 2 H atoms to give and 2 lone pairs to receive. In ice every molecule makes <b>4</b> hydrogen bonds, pointing to the corners of a tetrahedron (<a href="chemu2.html#p4">shapes</a>). The result is an open, six-ringed frame with a lot of empty space.</p>
+ <svg class="fig" viewBox="0 0 360 200" id="chemu3_ice"></svg>
+ <div class="cap">Flat sketch: the real frame is three-dimensional. Dashed lines are hydrogen bonds.</div>
+ <p class="chemu3p">On melting, part of the frame breaks and molecules slip into the gaps. The same mass takes <b>less</b> room.</p>
+ <table class="tbl"><tr><th>at 1 atm</th><th>density (g/cm³)</th></tr>
+  <tr><td>ice, 0 °C</td><td>0.917</td></tr><tr><td>water, 0 °C</td><td>0.9998</td></tr><tr><td>water, 4 °C</td><td>1.0000</td></tr></table>
+ <div class="board"><h4>Why ice floats</h4><p>Hydrogen bonds hold ice in an open frame, so ice is <b>less dense</b> than liquid water.</p></div>
+ <div class="see"><b>See</b><div class="chemu3p">Water is densest near 4 °C. A lake cools until the whole depth reaches that, then the colder water stays on top and freezes there. Fish keep living underneath.</div></div>
+</section>
+
+<!-- 8 -->
+<section class="pg" data-ep="1" data-t="01 Examples 1–3">
+ <div class="ex"><h4><span>Example 1</span>Strongest force between molecules of <b>CH₄</b>, <b>HCl</b> and <b>NH₃</b>?</h4><div class="sol"><b>Solution</b>
+  <b>CH₄</b>: nonpolar → London only<span class="why">Four C–H dipoles cancel.</span>
+  <b>HCl</b>: polar, no H on N, O, F → dipole–dipole<span class="why">Cl is not in the N, O, F list. London forces act too.</span>
+  <b>NH₃</b>: H on N, lone pair on N → hydrogen bonds<span class="why">Both halves of the bond are present.</span>
+  <div class="ans">London; dipole–dipole; hydrogen bond</div></div></div>
+ <div class="ex"><h4><span>Example 2</span>Argon: <m>σ = 0.340</m> nm and <m>ε/k = 120</m> K (<m>k = 1.381×10^{−23}</m> J/K). Find <m>r_0</m> and the well depth per mole.</h4><div class="sol"><b>Solution</b>
+  <m>r_0 = 1.122 × 0.340 = 0.382</m> nm<span class="why">The minimum from page 6.</span>
+  <m>ε = 120 × 1.381×10^{−23} = 1.66×10^{−21}</m> J<span class="why">Multiply ε/k by k.</span>
+  per mole: <m>1.66×10^{−21} × 6.022×10^{23} = 998</m> J/mol
+  <div class="ans">r₀ = 0.382 nm, depth about 1.0 kJ/mol</div></div></div>
+ <div class="ex"><h4><span>Example 3</span>What fraction of an iceberg is above sea water? Ice 917 kg/m³, sea water 1025 kg/m³.</h4><div class="sol"><b>Solution</b>
+  <svg class="fig" viewBox="0 0 360 140" id="chemu3_berg"></svg>
+  floating: weight of ice = weight of water pushed aside<span class="why">Archimedes.</span>
+  fraction under <m>= \frac{917}{1025} = 0.895</m>
+  <div class="ans">about 0.105, so roughly 11% shows</div></div></div>
+</section>
+
+<!-- 9 -->
+<section class="pg" data-ep="1" data-t="01 Practice and mistakes">
+ <div class="prob"><div class="goalmini">You can name the forces.</div><h4>Problem set 1</h4>
+  <div class="parts">
+   <div class="part">(1) Strongest force between <b>CO₂</b> molecules? <button class="reveal" data-a="CO₂ is nonpolar: London dispersion only.">Answer</button></div>
+   <div class="part">(2) Methanol, <b>CH₃OH</b>: strongest force? <button class="reveal" data-a="It has H on O and lone pairs on O: hydrogen bonds.">Answer</button></div>
+   <div class="part">(3) Can <b>CH₃F</b> molecules hydrogen bond to each other? <button class="reveal" data-a="No. All its H atoms are on C, not on F. It has dipole–dipole and London forces.">Answer</button></div>
+   <div class="part">(4) Why is <b>I₂</b> a solid but <b>Cl₂</b> a gas at room temperature? <button class="reveal" data-a="I₂ has many more electrons in a bigger, softer cloud, so its London forces are much stronger.">Answer</button></div>
+   <div class="part">(5) A London attraction is 1.0 kJ/mol at distance <m>r</m> (made-up). At <m>2r</m>? <button class="reveal" data-a="#\frac{1.0}{2^6} = \frac{1.0}{64} = 0.016# kJ/mol.">Answer</button></div>
+  </div></div>
+ <div class="cm"><span class="nar">Jun's notebook</span>
+  <div class="say j" data-mood="proud"><div>“Boiling water breaks <b>H₂O</b> into hydrogen and oxygen.”</div></div>
+  <div class="say d shout" data-mood="wow"><div><span class="sfx s">Careful!</span> Your kettle would be a bomb factory.</div></div>
+  <div class="say j" data-mood="facepalm"><div>So only the pulls <b>between</b> molecules let go.</div></div></div>
+ <div class="warn"><h4>Common mistake</h4>
+  <p class="no">Boiling breaks covalent O–H bonds (463 kJ/mol).</p>
+  <p class="yes">Boiling overcomes intermolecular forces. The molecules leave whole.</p></div>
+ <div class="further"><div class="tag">Think further</div><p class="chemu3p">A gecko hangs from smooth glass with no glue. Its toes split into huge numbers of very fine hairs. Why would splitting help?</p>
+  <div class="part"><button class="reveal" data-a="London forces act only at very short range. Fine tips get truly close to the glass over a very large total area, so many tiny pulls add up.">Show idea</button></div></div>
+</section>
+
+<!-- 10 -->
+<section class="pg" data-ep="2" data-t="02 The camp stove puzzle">
+ <div class="strip"><div class="n">02</div><div><small>Episode 2 <span class="stars" data-ep="2"></span></small><h1>Boiling points and solubility</h1></div></div>
+ <div class="goal"><b>Learning<br>goal</b><div>Use intermolecular forces to rank boiling points, calculate vapour pressure changes and predict what dissolves in what.</div></div>
+ <div class="cm"><span class="nar">High on a Whistler trail, lunch time</span>
+  <svg class="fig" viewBox="0 0 360 160" id="chemu3_camp"></svg>
+  <div class="say j" data-mood="confused"><div>The water is boiling, but my pasta is still crunchy!</div></div>
+  <div class="say d" data-mood="happy"><div>Up here it boils below 100 °C. The boiling point depends on the air pressing down.</div></div></div>
+ <div class="think"><div class="tag">Think first</div>
+  <div class="q"><b>1</b><div><b>H₂S</b> is heavier than <b>H₂O</b>. Which boils higher? <button class="reveal" data-a="Water, by far: 100 °C against −60 °C. Water forms hydrogen bonds.">Answer</button></div></div>
+  <div class="q"><b>2</b><div>Does salad oil mix with water? <button class="reveal" data-a="No. You will see why on page 13.">Answer</button></div></div></div>
+</section>
+
+<!-- 11 -->
+<section class="pg" data-ep="2" data-t="02 Ranking boiling points">
+ <p class="chemu3p"><b>Boiling point trends</b> of the simple hydrogen compounds of groups 14 to 17:</p>
+ <svg class="fig" viewBox="0 0 360 270" id="chemu3_hyd"></svg>
+ <div class="cap">Down a group the cloud grows, so boiling points rise. <b>H₂O</b>, <b>HF</b> and <b>NH₃</b> jump far above the trend.</div>
+ <div class="board"><h4>How to rank</h4>
+  <p>❶ Stronger intermolecular forces → higher boiling point.</p>
+  <p>❷ Hydrogen bonding usually wins among small molecules.</p>
+  <p>❸ Similar size: the polar one boils higher.</p>
+  <p>❹ Very different size: London forces can win.</p>
+  <p>❺ Same formula: long chains touch more than compact balls.</p></div>
+ <div class="see"><b>See</b><div class="chemu3p"><b>HI</b> (−35 °C) boils above <b>HCl</b> (−85 °C) although <b>HCl</b> is more polar. The bigger cloud of I wins.</div></div>
+ <div class="side tip"><b>Why NH₃ jumps less</b><span><b>NH₃</b> has only one lone pair to receive 3 H atoms, so it cannot make as complete a network as water.</span></div>
+</section>
+
+<!-- 12 -->
+<section class="pg" data-ep="2" data-t="02 Vapour pressure">
+ <p class="chemu3p">Above a liquid, the escaped molecules push with a <b>vapour pressure</b> <m>P</m>. The liquid <b>boils</b> when <m>P</m> equals the outside pressure.</p>
+ <div class="proof"><h4>Why it climbs so fast (a model)</h4><ol>
+  <li>Only molecules with enough energy escape (<a href="chem2.html#p9">the energy crowd</a>).</li>
+  <li>That share grows like <m>e^{−ΔH/RT}</m>, so <m>P = A e^{−ΔH/RT}</m> with <m>ΔH</m> the heat of vaporization.</li>
+  <li><m>ln P = ln A − \frac{ΔH}{RT}</m>, so <m>\frac{d ln P}{dT} = \frac{ΔH}{RT^2}</m> (<a href="w7.html#p11">slope of ln</a>)</li>
+  <li>Integrate from <m>T_1</m> to <m>T_2</m>, with <m>ΔH</m> constant:</li></ol><div class="qed">∎</div></div>
+ <div class="board"><h4>Clausius–Clapeyron equation</h4>
+  <span class="m eq">ln\frac{P_2}{P_1} = −\frac{ΔH}{R}(\frac{1}{T_2} − \frac{1}{T_1})</span>
+  <small><br><m>T</m> in kelvin, <m>R = 8.314</m> J/(mol·K). Assumes an ideal vapour and constant <m>ΔH</m>.</small></div>
+ <svg class="fig" viewBox="0 0 360 230" id="chemu3_vp"></svg>
+ <div class="cap">Model curves. Water: <m>ΔH = 40.7</m> kJ/mol. Ethanol: 38.6 kJ/mol. Stronger forces push a curve to the right.</div>
+ <div class="side tip"><b>Check</b><span>Data: a straight line appears if you plot <m>ln P</m> against <m>1/T</m>. Its slope is <m>−ΔH/R</m>.</span></div>
+</section>
+
+<!-- 13 -->
+<section class="pg" data-ep="2" data-t="02 Like dissolves like">
+ <h2 class="sec">What dissolves?</h2>
+ <p class="chemu3p">Dissolving trades neighbours. Pull the solute apart, make holes in the solvent, then let them meet.</p>
+ <svg class="fig" viewBox="0 0 360 170" id="chemu3_steps"></svg>
+ <div class="board"><h4>Like dissolves like</h4>
+  <p>Substances with <b>similar</b> intermolecular forces tend to mix. Polar and ionic solutes go in polar solvents; nonpolar solutes in nonpolar solvents.</p></div>
+ <p class="chemu3p"><b>Oil and water:</b> water molecules would have to give up hydrogen bonds and get little back. They also become more ordered around oil, which lowers entropy. So water stays with water.</p>
+ <p class="chemu3p"><b>Salt:</b> breaking the crystal costs 787 kJ/mol; water around the ions gives back 783 kJ/mol. Net <m>ΔH = +4</m> kJ/mol. It dissolves anyway because the <a href="chem4.html#p13">entropy</a> gain is bigger.</p>
+ <table class="tbl"><tr><th>alcohol</th><th>in water at 25 °C (g per 100 g, about)</th></tr>
+  <tr><td>methanol, ethanol, propan-1-ol</td><td>mix in any amount</td></tr>
+  <tr><td>butan-1-ol</td><td>7</td></tr><tr><td>pentan-1-ol</td><td>2</td></tr><tr><td>hexan-1-ol</td><td>0.6</td></tr></table>
+ <div class="see"><b>See</b><div class="chemu3p">The <b>–OH</b> end likes water. The longer the carbon tail, the more the molecule behaves like oil.</div></div>
+</section>
+
+<!-- 14 -->
+<section class="pg" data-ep="2" data-t="02 Soap and gases">
+ <h2 class="sec">Soap: two ends, two tastes</h2>
+ <p class="chemu3p">A soap ion has a long nonpolar tail and a charged head. In water the tails hide together around grease: a <b>micelle</b>.</p>
+ <svg class="fig" viewBox="0 0 360 180" id="chemu3_soap"></svg>
+ <div class="board"><h4>Henry's law</h4>
+  <span class="m eq">C = k_H P</span>
+  <small><br>At a fixed temperature, the concentration <m>C</m> of a dissolved gas is proportional to that gas's own pressure <m>P</m> above the liquid. It holds for dilute solutions.</small></div>
+ <div class="ex"><h4><span>Example 4</span>A pop bottle holds <b>CO₂</b> at 4.0 atm (made-up). <m>k_H = 0.034</m> mol/(L·atm). Compare before and after it goes flat in air (<b>CO₂</b> about 0.0004 atm).</h4><div class="sol"><b>Solution</b>
+  sealed: <m>C = 0.034 × 4.0 = 0.14</m> mol/L<span class="why">Henry's law.</span>
+  in air: <m>C = 0.034 × 0.0004 = 1.4×10^{−5}</m> mol/L<span class="why">Equilibrium with air, after a long time.</span>
+  <div class="ans">ten thousand times less: the fizz leaves</div></div></div>
+ <div class="side tip"><b>Heat</b><span>Gases usually dissolve <b>less</b> in warm water. Warm pop goes flat faster.</span></div>
+</section>
+
+<!-- 15 -->
+<section class="pg" data-ep="2" data-t="02 Examples 5–7">
+ <div class="ex"><h4><span>Example 5</span>Rank by boiling point: propane <b>CH₃CH₂CH₃</b>, dimethyl ether <b>CH₃OCH₃</b>, ethanol <b>CH₃CH₂OH</b>.</h4><div class="sol"><b>Solution</b>
+  molar masses 44, 46, 46 g/mol<span class="why">Similar size, so London forces are similar.</span>
+  propane: London only<br>ether: adds dipole–dipole<br>ethanol: adds hydrogen bonds<span class="why">It has an O–H.</span>
+  <div class="ans">propane (−42 °C) &lt; ether (−25 °C) &lt; ethanol (78 °C)</div></div></div>
+ <div class="ex"><h4><span>Example 6</span>Air pressure near the top of Whistler Mountain is about 78 kPa. When does water boil there?</h4><div class="sol"><b>Solution</b>
+  known: <m>P_1 = 101.3</m> kPa at <m>T_1 = 373.15</m> K<span class="why">The normal boiling point.</span>
+  <m>\frac{1}{T_2} = \frac{1}{T_1} − \frac{R}{ΔH}ln\frac{P_2}{P_1}</m><span class="why">Solve page 12's equation for T₂.</span>
+  <m>= 0.002680 − \frac{8.314}{40700} × ln\frac{78}{101.3} = 0.002733</m>
+  <m>T_2 = 366</m> K
+  <div class="ans">about 93 °C, so pasta cooks more slowly</div></div></div>
+ <div class="ex"><h4><span>Example 7</span>A made-up liquid has <m>P = 20.0</m> kPa at 300 K and 40.0 kPa at 320 K. Find <m>ΔH</m> of vaporization.</h4><div class="sol"><b>Solution</b>
+  <m>ln 2 = \frac{ΔH}{8.314}(\frac{1}{300} − \frac{1}{320})</m><span class="why">Flip the order to drop the minus sign.</span>
+  <m>0.693 = ΔH × \frac{2.083×10^{−4}}{8.314}</m>
+  <div class="ans">ΔH = 2.77×10⁴ J/mol = 27.7 kJ/mol</div></div></div>
+</section>
+
+<!-- 16 -->
+<section class="pg" data-ep="2" data-t="02 Practice">
+ <div class="prob"><div class="goalmini">You can rank, calculate and predict.</div><h4>Problem set 2</h4>
+  <div class="parts">
+   <div class="part">(1) Which boils higher, <b>HF</b> or <b>HCl</b>? <button class="reveal" data-a="HF (20 °C against −85 °C): it forms hydrogen bonds.">Answer</button></div>
+   <div class="part">(2) Pentane and neopentane are both <b>C₅H₁₂</b>. Which boils higher? <button class="reveal" data-a="Pentane, the straight chain (36 °C against 9.5 °C). It has more contact area for London forces.">Answer</button></div>
+   <div class="part">(3) Which dissolves best in hexane: <b>NaCl</b>, <b>I₂</b> or ethylene glycol <b>HOCH₂CH₂OH</b>? <button class="reveal" data-a="I₂. It is nonpolar like hexane. NaCl is ionic and the glycol is held by hydrogen bonds.">Answer</button></div>
+   <div class="part">(4) <b>O₂</b>: <m>k_H = 1.3×10^{−3}</m> mol/(L·atm), pressure in air 0.21 atm. Concentration in mg/L? <button class="reveal" data-a="#1.3×10^{−3} × 0.21 = 2.7×10^{−4}# mol/L. Times 32.0 g/mol: about 8.7 mg/L.">Answer</button></div>
+   <div class="part">(5) A pressure cooker holds 200 kPa. Water's boiling point inside? <button class="reveal" data-a="#\frac{1}{T} = 0.002680 − \frac{8.314}{40700}ln\frac{200}{101.3} = 0.002541#, so #T = 394# K, about 120 °C.">Answer</button></div>
+  </div></div>
+</section>
+
+<!-- 17 -->
+<section class="pg" data-ep="2" data-t="02 Mistakes and further">
+ <div class="cm"><span class="nar">Jun's quiz</span>
+  <div class="say j" data-mood="proud"><div>“<b>H₂S</b> has more mass than <b>H₂O</b>, so it must boil higher.”</div></div>
+  <div class="say d" data-mood="point"><div>One is a gas that smells of rotten eggs. The other is in your cup.</div></div>
+  <div class="say j" data-mood="think"><div>Forces first, mass second.</div></div></div>
+ <div class="warn"><h4>Common mistake</h4>
+  <p class="no">Heavier molecules always boil higher.</p>
+  <p class="yes">Compare the <b>forces</b>. Size matters through London forces; a hydrogen bond network can beat it.</p></div>
+ <div class="cm"><div class="say j" data-mood="proud"><div>“Water repels oil. It pushes oil away.”</div></div>
+  <div class="say d" data-mood="point"><div>Water and oil still attract a little. Water just attracts <b>water</b> much more.</div></div></div>
+ <div class="warn"><h4>Common mistake</h4>
+  <p class="no">There is a repelling force between water and oil.</p>
+  <p class="yes">They separate because mixing would cost water its hydrogen bonds and order it around the oil.</p></div>
+ <div class="further"><div class="tag">Think further</div><p class="chemu3p">Ethylene glycol in a car radiator lets the coolant boil above 100 °C and freeze below 0 °C. Why would dissolved molecules lower water's vapour pressure?</p>
+  <div class="part"><button class="reveal" data-a="Fewer of the molecules at the surface are water, so fewer water molecules escape. The mixture must be hotter before its vapour pressure reaches the outside pressure.">Show idea</button></div></div>
+</section>
+
+<!-- 18 -->
+<section class="pg" data-t="Together">
+ <div class="together"><div class="tag">Together</div>
+  <p class="chemu3p">Ethanol and dimethyl ether are both <b>C₂H₆O</b>. Tap a tile, then its box.</p>
+  <svg class="fig" viewBox="0 0 360 150" id="chemu3_isomers"></svg>
+  <p class="chemu3p">Step 1. Molar mass of each, in g/mol: <span class="blank" data-k="46"></span></p>
+  <p class="chemu3p">Step 2. The one with H bonded to O: <span class="blank" data-k="ethanol"></span></p>
+  <p class="chemu3p">Step 3. Its strongest force: <span class="blank" data-k="hydrogen bond"></span></p>
+  <p class="chemu3p">Step 4. Strongest force in the ether: <span class="blank" data-k="dipole–dipole"></span></p>
+  <p class="chemu3p">Step 5. The one that is a gas at 20 °C: <span class="blank" data-k="ether"></span></p>
+  <div class="picks"><button>ether</button><button>hydrogen bond</button><button>46</button><button>dipole–dipole</button><button>ethanol</button></div>
+  <p class="done">Done! Same atoms, different wiring, different forces.</p></div>
+ <div class="cm"><div class="say j" data-mood="wow"><div>A 103-degree difference from moving one O!</div></div>
+  <div class="say d" data-mood="happy"><div>78 minus −25. Yes. And the ether still dissolves a little in water: its O can <b>receive</b> hydrogen bonds.</div></div></div>
+</section>
+
+<!-- 19 -->
+<section class="pg explore" data-t="Explore: salmon and oxygen">
+ <div class="strip"><div class="n">✦</div><div><small>Explore &amp; connect</small><h1>Warm rivers, tired salmon</h1></div></div>
+ <p class="chemu3p"><b>O₂</b> is nonpolar, so only a little dissolves in water. Water holds it with weak forces, and warming lets more of it escape.</p>
+ <svg class="fig" viewBox="0 0 360 120" id="chemu3_river"></svg>
+ <svg class="fig" viewBox="0 0 360 210" id="chemu3_o2"></svg>
+ <div class="cap">Fresh water in balance with air at 1 atm.</div>
+ <p class="chemu3p">From 10 °C to 20 °C the oxygen falls from 11.3 to 9.1 mg/L, about 19% less. At the same time a salmon's body runs faster in warm water and <b>needs more</b> oxygen. Hot BC summers can make upriver migration hard.</p>
+ <div class="side tip"><b>Shade</b><span>Trees along a stream block sunlight and help keep the water cool.</span></div>
+ <div class="further"><div class="tag">Try it</div><p class="chemu3p">A river holds 8.0 mg/L where saturation is 10.0 mg/L (made-up). What percent saturation is that?</p>
+  <div class="part"><button class="reveal" data-a="#\frac{8.0}{10.0} × 100 = 80#%.">Show answer</button></div></div>
+</section>
+
+<!-- 20 -->
+<section class="pg tool" data-t="Tech tool: force lab">
+ <div class="strip"><div class="n">⚙</div><div><small>Tech tool</small><h1>The force lab</h1></div></div>
+ <div class="cm"><svg class="fig" viewBox="0 0 360 250" id="chemu3_sim"></svg>
+  <label>Gas: <span id="chemu3_og"></span><input type="range" id="chemu3_g" min="0" max="3" value="1"></label>
+  <label>Distance between atoms: <span id="chemu3_or"></span><input type="range" id="chemu3_r" min="0.3" max="0.8" step="0.002" value="0.5"></label>
+  <div class="read"><div>energy U<b id="chemu3_ru"></b></div><div>bottom r₀<b id="chemu3_r0"></b></div><div>force<b id="chemu3_rf"></b></div></div></div>
+ <div class="cm"><svg class="fig" viewBox="0 0 360 170" id="chemu3_sim2"></svg>
+  <label>Outside pressure: <span id="chemu3_op"></span><input type="range" id="chemu3_pr" min="40" max="200" value="101"></label>
+  <div class="read"><div>water boils at<b id="chemu3_rt"></b></div></div></div>
+ <div class="think"><div class="tag">Try these</div>
+  <div class="q"><b>1</b><div>Which gas has the deepest dip? What does that mean for its boiling point? <button class="reveal" data-a="Xenon. A deeper dip means more energy to pull atoms apart, so a higher boiling point.">Answer</button></div></div>
+  <div class="q"><b>2</b><div>Set the pressure to 78 kPa. Compare with Example 6. <button class="reveal" data-a="About 93 °C, the same.">Answer</button></div></div></div>
+ <div class="side"><b>Model</b><span>Lennard-Jones values are typical textbook ones and differ a little between books. The boiling slider uses a constant <m>ΔH = 40.7</m> kJ/mol.</span></div>
+</section>
+
+<!-- 21 -->
+<section class="pg review" data-t="Review: summary">
+ <div class="strip"><div class="n">✔</div><div><small>Chapter review</small><h1>The whole chapter</h1></div></div>
+ <div class="board"><h4>Delta's summary</h4>
+  <p>❶ London forces act between all molecules; bigger clouds, stronger pull.</p>
+  <p>❷ Polar molecules add dipole–dipole forces.</p>
+  <p>❸ Hydrogen bond: H on N, O, F to a lone pair on N, O, F.</p>
+  <p>❹ <m>U = 4ε[(σ/r)^{12} − (σ/r)^6]</m>, bottom at <m>r_0 = 2^{1/6}σ</m>.</p>
+  <p>❺ <m>ln\frac{P_2}{P_1} = −\frac{ΔH}{R}(\frac{1}{T_2} − \frac{1}{T_1})</m></p>
+  <p>❻ Like dissolves like. Gases: <m>C = k_H P</m>.</p>
+  <p>❼ Ice floats: its hydrogen-bonded frame is open.</p></div>
+ <svg class="fig" viewBox="0 0 360 120" id="chemu3_flow"></svg>
+ <table class="tbl"><tr><th>substance</th><th>strongest force</th><th>boils (°C)</th></tr>
+  <tr><td><b>CH₄</b></td><td>London</td><td>−162</td></tr>
+  <tr><td><b>HCl</b></td><td>dipole–dipole</td><td>−85</td></tr>
+  <tr><td><b>NH₃</b></td><td>hydrogen bond</td><td>−33</td></tr>
+  <tr><td><b>H₂O</b></td><td>hydrogen bond</td><td>100</td></tr>
+  <tr><td><b>I₂</b></td><td>London</td><td>184</td></tr></table>
+</section>
+
+<!-- 22 -->
+<section class="pg review" data-t="Review: 1–7">
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>1 &nbsp;Which force acts between <b>all</b> molecules?</h4>
+  <div class="mc">
+   <button data-w="Dipole–dipole needs a permanent dipole. Argon has 0 D, yet it boils at 87 K, so something else holds it. Rule: nonpolar particles have no dipole–dipole force.">dipole–dipole</button>
+   <button data-r="Every electron cloud can form momentary dipoles.">London dispersion</button>
+   <button data-w="It needs H on N, O or F. CH₄ has 4 H, all on C: 0 hydrogen bonds. Rule: check which atom holds the H.">hydrogen bond</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>2 &nbsp;Name the strongest intermolecular force in <b>N₂</b>, <b>SO₂</b> and <b>HF</b>.</h4>
+  <div class="part"><button class="reveal" data-a="N₂: London (nonpolar). SO₂: dipole–dipole (bent, polar). HF: hydrogen bonds (H on F).">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>3 &nbsp;Which has the highest boiling point?</h4>
+  <div class="mc">
+   <button data-w="F₂ has only 18 electrons, fewer than Cl₂ (34) or Br₂ (70), so its cloud is stiffest: it boils at −188 °C. Rule: more electrons, stronger London forces.">F₂</button>
+   <button data-w="Cl₂ has 34 electrons and boils at −34 °C. Br₂ has 70 and boils at 59 °C. Rule: compare the size of the clouds.">Cl₂</button>
+   <button data-r="Br₂ has the most electrons (70): 59 °C.">Br₂</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>4 &nbsp;Why is ice less dense than water?</h4>
+  <div class="mc">
+   <button data-w="The molecules do not swell: each stays H₂O, molar mass 18 g/mol, in both states. Only the spacing changes. Rule: density depends on packing.">molecules expand when frozen</button>
+   <button data-r="Four hydrogen bonds per molecule hold an open frame.">its hydrogen-bonded frame has gaps</button>
+   <button data-w="Trapped air can cloud an ice cube, but clear ice is still 0.917 g/cm³ against 1.00. Rule: pure ice floats because of its structure.">ice always traps air</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>5 &nbsp;Would <b>NH₃</b> or <b>CH₄</b> dissolve better in water? Explain.</h4>
+  <div class="part"><button class="reveal" data-a="NH₃. It can both give and receive hydrogen bonds with water. CH₄ is nonpolar.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>6 &nbsp;A liquid boils at 101.3 kPa. You lower the pressure. Its boiling point…</h4>
+  <div class="mc">
+   <button data-w="Boiling needs vapour pressure = outside pressure. At 78 kPa water reaches that at 93 °C, not above 100 °C. Rule: lower pressure, lower boiling point.">rises</button>
+   <button data-w="100 °C holds only at 101.3 kPa. At 200 kPa water boils near 120 °C. Rule: quote a boiling point with its pressure.">stays the same</button>
+   <button data-r="A smaller vapour pressure is enough, reached at a lower temperature.">falls</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>7 &nbsp;A Lennard-Jones pair has <m>σ = 0.300</m> nm (made-up). Where is the energy lowest?</h4>
+  <div class="part"><button class="reveal" data-a="#r_0 = 2^{1/6} × 0.300 = 1.122 × 0.300 = 0.337# nm.">Show solution</button></div></div>
+</section>
+
+<!-- 23 -->
+<section class="pg review boss" data-t="Review: 8–14 boss battle">
+ <div class="strip"><div class="n">☠</div><div><small>Problems 8–14</small><h1>Boss battle!</h1></div></div>
+ <div class="hp">BOSS HP <i></i></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>8 &nbsp;At <m>r = σ</m>, the Lennard-Jones energy is…</h4>
+  <div class="mc">
+   <button data-w="−ε is the bottom of the dip, at r = 1.122σ. At r = σ: #4ε(1 − 1) = 0#. Rule: put the number into U before reading it.">−ε</button>
+   <button data-r="#4ε(1^{12} − 1^6) = 0#.">zero</button>
+   <button data-w="4ε is one term only: #4ε × 1#. The pull term −4ε × 1 must be added, giving 0. Rule: keep both terms.">4ε</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>9 &nbsp;A gas has <m>k_H = 0.0020</m> mol/(L·atm) (made-up) and pressure 3.0 atm. Dissolved concentration?</h4>
+  <div class="part"><button class="reveal" data-a="#C = 0.0020 × 3.0 = 0.0060# mol/L.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>10 &nbsp;A plot of <m>ln P</m> against <m>1/T</m> has slope <m>−4900</m> K. <m>ΔH</m> of vaporization is…</h4>
+  <div class="mc">
+   <button data-w="You divided by R: #4900/8.314 = 589#, about 0.59 kJ/mol. The slope is −ΔH/R, so multiply. Check: #40700/8.314 = 4900#. Rule: ΔH = −slope × R.">0.59 kJ/mol</button>
+   <button data-r="#ΔH = 4900 × 8.314 = 4.07×10^4# J/mol.">40.7 kJ/mol</button>
+   <button data-w="You read the slope as ΔH itself in J/mol: 4.9 kJ/mol. It still needs R: #4900 × 8.314 = 40700# J/mol. Rule: check the units, K × J/(mol·K).">4.9 kJ/mol</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>11 &nbsp;A liquid with <m>ΔH = 30.0</m> kJ/mol boils at 350 K at 101.3 kPa (made-up). Vapour pressure at 300 K?</h4>
+  <div class="part"><button class="reveal" data-a="#ln\frac{P}{101.3} = −\frac{30000}{8.314}(\frac{1}{300} − \frac{1}{350}) = −1.718#, so #P = 101.3 × 0.179 = 18.2# kPa.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>12 &nbsp;The London attraction <m>U = −C/r^6</m>. Its force <m>F = −dU/dr</m> is…</h4>
+  <div class="mc">
+   <button data-w="The sign flipped. #dU/dr = +6C/r^7#, so F = −6C/r⁷: negative, a pull. With C = 1, r = 1: F = −6. Rule: F = −dU/dr.">+6C/r⁷</button>
+   <button data-r="#F = −\frac{d}{dr}(−C r^{−6}) = −6C r^{−7}#: toward the other atom.">−6C/r⁷</button>
+   <button data-w="You lowered the power instead of adding one below: at r = 2 the slope of −1/r⁶ is 6/128, not 6/32. Rule: d(r⁻⁶)/dr = −6r⁻⁷.">−6C/r⁵</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>13 &nbsp;Show that the Lennard-Jones force is zero at <m>r = 2^{1/6}σ</m>.</h4>
+  <div class="part"><button class="reveal" data-a="#dU/dr = \frac{24ε}{r}[(σ/r)^6 − 2(σ/r)^{12}]#. At #r^6 = 2σ^6#, #(σ/r)^6 = 1/2#, so the bracket is #\frac{1}{2} − 2 × \frac{1}{4} = 0#.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Boss</span>14 &nbsp;<b>HOCH₂CH₂OH</b> boils at 197 °C, butane (58 g/mol) near 0 °C. The diol is 62 g/mol. Explain, and say which mixes with water.</h4>
+  <div class="part"><button class="reveal" data-a="Similar size, so similar London forces. The diol has two O–H groups and makes a strong hydrogen bond network; butane is nonpolar. The diol mixes with water, butane barely does.">Show solution</button></div></div>
+ <div class="cm clear"><span class="sfx">Chapter clear!</span>
+  <div class="say j" data-mood="cheer"><div>I will never “boil apart” a molecule again!</div></div></div>
+</section>
+
+<!-- 24 -->
+<section class="pg" data-t="Milestone check">
+ <h2 class="sec">Milestone check</h2>
+ <div class="cm"><svg class="fig" viewBox="0 0 360 130" id="chemu3_mile"></svg>
+  <div class="say d" data-mood="point"><div>Milestone 3 is general chemistry 1. This chapter builds on its “polarity” goal and leads to “gases”. Try these without looking back.</div></div></div>
+ <div class="prob"><h4>I can name the forces.</h4>
+  <div class="part">Strongest force in <b>H₂O₂</b>? <button class="reveal" data-a="Hydrogen bonds: H is bonded to O.">Check</button></div>
+  <a class="chemu3go" href="#p4">Not yet? Page 4 ›</a></div>
+ <div class="prob"><h4>I can rank boiling points.</h4>
+  <div class="part">Higher: <b>Ar</b> or <b>Xe</b>? <button class="reveal" data-a="Xe: more electrons, stronger London forces (165 K against 87 K).">Check</button></div>
+  <a class="chemu3go" href="#p11">Not yet? Page 11 ›</a></div>
+ <div class="prob"><h4>I can predict solubility.</h4>
+  <div class="part">Does grease dissolve better in water or hexane? <button class="reveal" data-a="Hexane: both are nonpolar.">Check</button></div>
+  <a class="chemu3go" href="#p13">Not yet? Page 13 ›</a></div>
+ <div class="cm"><div class="say j" data-mood="wow"><div>And the gas above my pop: how does it push?</div></div>
+  <div class="say d" data-mood="happy"><div>That is the next chapter: gases.</div></div></div>
+ <a class="chemu3go" href="chemu4.html">Next: Chemistry U4, Gases ›</a>
+ <a class="chemu3go" href="chemu2.html">Back: Chemistry U2, Bonding and shape ›</a>
+</section>
+</div>
+
+<nav id="bar"><button id="prev">‹</button><button id="cbtn">Contents</button><span id="pno"></span><button class="nx" id="next">Next ›</button></nav>
+<div id="toc"><div><h3>Contents</h3><div id="tocl"></div></div></div>
+<script src="book.js"></script>
+<script src="toon.js"></script>
+<script>
+toonFeedback.right=['j','happy'];
+const chemu3_K='#1d2433',chemu3_B='#2f7de1',chemu3_R='#d23c4a',chemu3_G='#0e7c75',chemu3_V='#7a5cd6',chemu3_D='#5b6576';
+const chemu3_t=(x,y,t,c=chemu3_K,s=12,a='middle',halo=false)=>label(x,y,t,{c,s,a,halo});
+const chemu3_r=(x,y,w,h,f,o='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}" ${o}/>`;
+const chemu3_c=(x,y,r,f,o='')=>`<circle cx="${(+x).toFixed(1)}" cy="${(+y).toFixed(1)}" r="${r}" fill="${f}" stroke="${chemu3_K}" stroke-width="1.5" ${o}/>`;
+const chemu3_box=`stroke="${chemu3_K}" stroke-width="2"`;
+const chemu3_dash=(d,c=chemu3_V,w=2.2)=>stroke(d,c,w,'stroke-dasharray="3 4"');
+/* point at angle deg (screen: 0 right, 90 down), distance d */
+const chemu3_pt=(x,y,deg,d)=>[x+d*Math.cos(deg*Math.PI/180),y+d*Math.sin(deg*Math.PI/180)];
+/* a water molecule: O at (x,y), the two H at angles h1,h2 */
+const chemu3_w=(x,y,h1,h2,k=1)=>[h1,h2].map(a=>{const [hx,hy]=chemu3_pt(x,y,a,14*k);return chemu3_c(hx,hy,6*k,'#fff')}).join('')+chemu3_c(x,y,10*k,'#ef5f6b');
+const chemu3_wa=(x,y,m,k=1)=>chemu3_w(x,y,m-52,m+52,k);
+/* axes with room for labels */
+function chemu3_ax(h,x0,x1,y0,y1,xs,ys,xl,yl){const X=x=>44+(x-x0)/(x1-x0)*300,Y=y=>h-34-(y-y0)/(y1-y0)*(h-56);
+ const s=bg(h)+stroke(`M44 14V${h-34}H348`,'#9aa3b2',1.5)+xs.map(v=>stroke(`M${X(v)} ${h-38}v8`,chemu3_D,1.5)+chemu3_t(X(v),h-19,(''+v).replace('-','−'),chemu3_D,11)).join('')
+  +ys.map(v=>stroke(`M40 ${Y(v)}h8`,chemu3_D,1.5)+chemu3_t(37,Y(v)+4,(''+v).replace('-','−'),chemu3_D,11,'end')).join('')
+  +chemu3_t(196,h-5,xl,chemu3_D,11)+chemu3_t(50,13,yl,chemu3_D,11,'start');
+ return {X,Y,s,path:(f,a,b,c,w=3)=>{let d='';for(let i=0;i<=200;i++){const x=a+(b-a)*i/200;d+=(i?'L':'M')+X(x).toFixed(1)+' '+Y(f(x)).toFixed(1)}return stroke(d,c,w)}}}
+
+/* cover: ice cube floating */
+{const water=(y)=>`<path d="M0 ${y}q22-8 45 0t45 0t45 0t45 0t45 0t45 0t45 0t45 0V180H0z" fill="#8fc7ee"/>`;
+ S('chemu3_cover',chemu3_r(0,0,360,180,'#eaf6ff','rx="12"')+water(82)
+ +`<path d="M128 82l66-8 16 56-62 14z" fill="#e8fbff" stroke="${chemu3_K}" stroke-width="2.5" stroke-linejoin="round"/>`+stroke('M146 92l14 30M172 86l12 34','#8fc7ee',2)
+ +chemu3_t(180,168,'ice 0.917 · water 1.000 g/cm³',chemu3_K,13)
+ +chemu3_wa(56,130,90)+chemu3_wa(86,146,-30)+chemu3_wa(272,140,200)+chemu3_wa(312,120,70)+toonAt('j','wow',18,14,.85)+toonAt('d','point',262,16,.85))}
+
+/* glass and wax */
+S('chemu3_glass',bg(160,'#fff6d9')+`<path d="M30 30h90l-10 112H40z" fill="#cdeafc" ${chemu3_box}/>`+chemu3_r(58,28,30,26,'#fff',`${chemu3_box} rx="4"`)+chemu3_t(75,156,'ice floats')
+ +`<path d="M150 30h90l-10 112h-70z" fill="#ffe2a8" ${chemu3_box}/>`+chemu3_r(178,114,30,26,'#fff3d0',`${chemu3_box} rx="4"`)+chemu3_t(195,156,'solid wax sinks')+toonAt('j','confused',260,50,1.1));
+
+/* three forces */
+{const cloud=(x,y,a,b)=>`<ellipse cx="${x}" cy="${y}" rx="34" ry="24" fill="#cbbcf5" ${chemu3_box}/>`+chemu3_t(x-18,y+5,a,chemu3_B,13)+chemu3_t(x+18,y+5,b,chemu3_R,13);
+ const hcl=(x,y)=>stroke(`M${x} ${y}h30`,chemu3_K,4)+chemu3_c(x,y,9,'#fff')+chemu3_t(x,y+4,'H','#1d2433',10)+chemu3_c(x+34,y,15,'#8fe0b0')+chemu3_t(x+34,y+4,'Cl','#1d2433',11);
+ S('chemu3_three',bg(300)+chemu3_t(14,22,'London dispersion: momentary dipoles',chemu3_V,13,'start')+cloud(110,60,'δ−','δ+')+cloud(236,60,'δ−','δ+')+chemu3_dash('M146 60H200')
+ +chemu3_t(14,116,'Dipole–dipole: permanent dipoles',chemu3_G,13,'start')+hcl(80,146)+hcl(204,146)+chemu3_dash('M132 146H193',chemu3_G)+chemu3_t(80,174,'δ+',chemu3_R)+chemu3_t(114,176,'δ−',chemu3_B)+chemu3_t(204,174,'δ+',chemu3_R)+chemu3_t(238,176,'δ−',chemu3_B)
+ +chemu3_t(14,214,'Hydrogen bond: O–H···O',chemu3_R,13,'start')+chemu3_w(100,252,0,105,1.3)+chemu3_w(184,252,-52,52,1.3)+chemu3_dash('M126 252H169',chemu3_R,3)+chemu3_t(236,246,'lone pair of O',chemu3_D,11,'start')+chemu3_t(236,262,'pulls the H',chemu3_D,11,'start'))}
+
+/* momentary dipole */
+{const atom=(x,shift,a,b)=>chemu3_c(x,62,34,'#e8e2fb')+[-18,-6,8,18,2,-12].map((dx,i)=>chemu3_c(x+dx*.8+shift,62+[-10,12,-18,8,20,-2][i],3,chemu3_V)).join('')+chemu3_c(x,62,6,'#ef5f6b')+(a?chemu3_t(x-48,66,a,chemu3_B,14)+chemu3_t(x+48,66,b,chemu3_R,14):'');
+ S('chemu3_london',bg(150)+atom(62,-9,'','')+chemu3_t(22,32,'δ−',chemu3_B,14)+chemu3_t(104,32,'δ+',chemu3_R,14)+atom(246,-9,'','')+chemu3_t(206,32,'δ−',chemu3_B,14)+chemu3_t(288,32,'δ+',chemu3_R,14)+arrow(116,62,188,62,chemu3_G,3)+chemu3_t(152,52,'induces',chemu3_G)
+ +chemu3_t(62,118,'uneven by chance')+chemu3_t(246,118,'follows its neighbour')+chemu3_t(180,140,'purple: electrons · red: nucleus',chemu3_D,11))}
+
+/* noble gases */
+{const a=chemu3_ax(230,0,60,0,180,[0,10,20,30,40,50,60],[0,50,100,150],'number of electrons','boiling point (K)');
+ const P=[['He',2,4.2],['Ne',10,27.1],['Ar',18,87.3],['Kr',36,119.9],['Xe',54,165]];
+ S('chemu3_noble',a.s+stroke('M'+P.map(p=>a.X(p[1])+' '+a.Y(p[2])).join('L'),chemu3_B,2.5)+P.map(([n,x,y])=>chemu3_c(a.X(x),a.Y(y),5,'#ef5f6b')+chemu3_t(a.X(x)-4,a.Y(y)-10,n,chemu3_K,12)).join(''))}
+
+/* Lennard-Jones */
+{const f=x=>4*(x**-12-x**-6),a=chemu3_ax(220,.9,2.5,-1.3,2,[1,1.5,2,2.5],[-1,0,1,2],'r / σ','U / ε'),x0=2**(1/6),lo=.958;
+ S('chemu3_lj',a.s+stroke(`M44 ${a.Y(0)}H348`,'#9aa3b2',1,'stroke-dasharray="4 4"')+a.path(f,lo,2.5,chemu3_B)+chemu3_dash(`M${a.X(x0)} ${a.Y(-1)}V${a.Y(0)}`,chemu3_R,1.5)
+ +chemu3_c(a.X(x0),a.Y(-1),5,'#ef5f6b')+chemu3_t(a.X(x0)+10,a.Y(-1)+4,'bottom: r/σ = 1.12, U = −ε',chemu3_R,11.5,'start')+chemu3_t(a.X(1.06),a.Y(1.4),'push',chemu3_R,12,'start')+chemu3_t(a.X(1.75),a.Y(-.5),'pull',chemu3_G,12,'start'))}
+
+/* ice ring and liquid */
+{let s=bg(200)+chemu3_t(92,18,'ice: open ring')+chemu3_t(272,18,'liquid: crowded');
+ const c=[92,108],V=[0,1,2,3,4,5].map(i=>chemu3_pt(c[0],c[1],90+60*i,52));
+ V.forEach((v,i)=>{const n=V[(i+1)%6],ang=Math.atan2(n[1]-v[1],n[0]-v[0])*180/Math.PI,p=chemu3_pt(v[0],v[1],ang,20),q=chemu3_pt(v[0],v[1],ang,41);s+=chemu3_dash(`M${p[0]} ${p[1]}L${q[0]} ${q[1]}`)});
+ V.forEach((v,i)=>{const n=V[(i+1)%6],ang=Math.atan2(n[1]-v[1],n[0]-v[0])*180/Math.PI;s+=chemu3_w(v[0],v[1],ang,90+60*i)});
+ s+=chemu3_t(92,112,'empty',chemu3_D,11)+stroke('M180 30V180','#9aa3b2',1.5);
+ [[215,48,40],[250,62,160],[290,46,100],[326,68,230],[218,88,300],[262,96,20],[304,100,190],[334,122,80],[214,130,120],[248,140,260],[288,140,340],[228,170,10],[270,172,210],[318,164,140]].forEach(([x,y,m])=>s+=chemu3_wa(x,y,m,.9));
+ S('chemu3_ice',s)}
+
+/* iceberg */
+S('chemu3_berg',bg(140,'#eaf6ff')+chemu3_r(0,44,360,96,'#8fc7ee')+`<path d="M150 44l14-12 14 4 12-8 16 16 26 40-18 36-48 10-36-26-6-40z" fill="#eefbff" ${chemu3_box} stroke-linejoin="round"/>`+stroke('M0 44H360',chemu3_B,2)
+ +chemu3_t(248,30,'about 11% above',chemu3_K,12,'start')+chemu3_t(262,90,'about 89%',chemu3_K,12,'start')+chemu3_t(262,106,'under water',chemu3_K,12,'start')+chemu3_t(14,90,'sea water',chemu3_K,12,'start')+chemu3_t(14,106,'1025 kg/m³',chemu3_K,12,'start')+chemu3_t(178,86,'ice 917'));
+
+/* camp stove */
+S('chemu3_camp',bg(160,'#dff0ff')+`<path d="M0 130L70 40l40 50 55-72 75 112z" fill="#aebbd0"/><path d="M150 38l15-20 20 30-12-6-9 8z" fill="#fff"/>`+chemu3_r(0,126,360,34,'#9dc58a')
+ +chemu3_r(100,120,60,12,'#5b6576',`${chemu3_box} rx="3"`)+`<path d="M112 120q4-12 9 0q4-14 9 0q4-12 9 0q4-10 9 0" fill="#ffb066"/>`+chemu3_r(102,82,56,34,'#cfd6e2',`${chemu3_box} rx="4"`)+stroke('M114 74q-7-9 0-18M130 74q-7-9 0-18M146 74q-7-9 0-18','#fff',3)
+ +chemu3_t(130,151,'boiling below 100 °C',chemu3_R)+toonAt('j','confused',196,62,1.05)+toonAt('d','happy',282,62,1));
+
+/* hydrides */
+{const a=chemu3_ax(270,1.8,5.6,-180,120,[2,3,4,5],[-150,-100,-50,0,50,100],'period of the central atom','boiling point (°C)');
+ const G=[['group 16',[100,-60,-41,-2],chemu3_R],['group 17',[20,-85,-67,-35],chemu3_G],['group 15',[-33,-88,-62,-17],chemu3_B],['group 14',[-162,-112,-88,-52],chemu3_V]];
+ let s=a.s;G.forEach(([n,v,c],i)=>{s+=stroke('M'+v.map((y,j)=>a.X(j+2)+' '+a.Y(y)).join('L'),c,2.5)+v.map((y,j)=>chemu3_c(a.X(j+2),a.Y(y),3.5,c)).join('')+stroke(`M262 ${18+i*15}h18`,c,4)+chemu3_t(286,22+i*15,n,c,11,'start')});
+ [['H₂O 100',100,-4],['HF 20',20,4],['NH₃ −33',-33,4],['CH₄ −162',-162,4]].forEach(([n,y,d])=>s+=chemu3_t(a.X(2)+8,a.Y(y)+d,n,chemu3_K,11.5,'start',true));
+ S('chemu3_hyd',s)}
+
+/* vapour pressure (Clausius-Clapeyron from the normal boiling point) */
+const chemu3_vpf=(dh,tb)=>c=>101.3*Math.exp(-dh/8.314*(1/(c+273.15)-1/tb));
+{const a=chemu3_ax(230,20,110,0,160,[20,40,60,80,100],[0,50,100,150],'temperature (°C)','vapour pressure (kPa)');
+ const w=chemu3_vpf(40700,373.15),e=chemu3_vpf(38600,351.45);
+ S('chemu3_vp',a.s+chemu3_dash(`M44 ${a.Y(101.3)}H348`,chemu3_K,1.5)+chemu3_t(50,a.Y(101.3)-5,'101.3 kPa',chemu3_K,11,'start')+a.path(e,20,91,chemu3_V)+a.path(w,20,110,chemu3_B)
+ +chemu3_c(a.X(78.3),a.Y(101.3),4.5,chemu3_V)+chemu3_c(a.X(100),a.Y(101.3),4.5,chemu3_B)+chemu3_t(a.X(72),a.Y(122),'ethanol',chemu3_V,12,'end')+chemu3_t(a.X(103),a.Y(82),'water',chemu3_B,12,'start')+chemu3_t(a.X(78.3)-2,a.Y(101.3)+16,'78',chemu3_V,11,'start')+chemu3_t(a.X(100)-6,a.Y(101.3)-8,'100',chemu3_B,11,'end'))}
+
+/* three steps of dissolving */
+{const card=(x,a,b,c,f)=>chemu3_r(x,28,100,92,'#fff',`${chemu3_box} rx="10"`)+chemu3_t(x+50,48,a)+chemu3_t(x+50,90,b,c,18)+chemu3_t(x+50,110,f,chemu3_D,11);
+ S('chemu3_steps',bg(170,'#eef7f2')+card(8,'1. solute apart','costs',chemu3_R,'energy in')+card(130,'2. solvent holes','costs',chemu3_R,'energy in')+card(252,'3. they meet','pays',chemu3_G,'energy out')+chemu3_t(119,78,'+',chemu3_K,20)+chemu3_t(241,78,'+',chemu3_K,20)
+ +chemu3_t(180,142,'ΔH(solution) = step 1 + step 2 + step 3',chemu3_K,13)+chemu3_t(180,160,'mixing also raises disorder (entropy)',chemu3_D,11))}
+
+/* micelle */
+{let s=bg(180,'#eaf6ff')+chemu3_c(180,90,24,'#ffc93c')+chemu3_t(180,94,'grease',chemu3_K,11);
+ for(let i=0;i<14;i++){const a=i*360/14,p=chemu3_pt(180,90,a,18),q=chemu3_pt(180,90,a,58);s+=stroke(`M${p[0].toFixed(1)} ${p[1].toFixed(1)}L${q[0].toFixed(1)} ${q[1].toFixed(1)}`,chemu3_K,3)+chemu3_c(q[0],q[1],9,'#7a5cd6')+chemu3_t(q[0].toFixed(1),(q[1]+4).toFixed(1),'−','#fff',13)}
+ s+=chemu3_wa(40,42,20,.9)+chemu3_wa(72,128,-40,.9)+chemu3_wa(302,48,150,.9)+chemu3_wa(330,126,230,.9)+chemu3_t(14,172,'charged heads face water',chemu3_V,11,'start')+chemu3_t(346,172,'tails hide inside',chemu3_K,11,'end')+chemu3_t(346,24,'water',chemu3_B,12,'end');
+ S('chemu3_soap',s)}
+
+/* ethanol and dimethyl ether */
+{const at=(x,y,e)=>chemu3_c(x,y,11,e==='O'?'#ef5f6b':e==='C'?'#5b6576':'#fff')+chemu3_t(x,y+4,e,e==='H'?chemu3_K:'#fff',11);
+ const mol=(main,bonds)=>bonds.map(([i,j])=>stroke(`M${main[i][0]} ${main[i][1]}L${main[j][0]} ${main[j][1]}`,chemu3_K,2.5)).join('')+main.map(a=>at(...a)).join('');
+ S('chemu3_isomers',bg(150)
+ +mol([[52,70,'C'],[88,70,'C'],[124,70,'O'],[154,70,'H'],[20,70,'H'],[52,38,'H'],[52,102,'H'],[88,38,'H'],[88,102,'H']],[[0,1],[1,2],[2,3],[0,4],[0,5],[0,6],[1,7],[1,8]])
+ +mol([[232,70,'C'],[268,70,'O'],[304,70,'C'],[200,70,'H'],[232,38,'H'],[232,102,'H'],[336,70,'H'],[304,38,'H'],[304,102,'H']],[[0,1],[1,2],[0,3],[0,4],[0,5],[2,6],[2,7],[2,8]])
+ +chemu3_t(88,134,'ethanol, 78 °C',chemu3_R,13)+chemu3_t(268,134,'dimethyl ether, −25 °C',chemu3_B,13))}
+
+/* river */
+{const fish=(x,y,k)=>`<g transform="translate(${x} ${y}) scale(${k})"><path d="M0 0q28-20 56 0q-28 20-56 0M56 0l18-12v24z" fill="#ef8d7a" ${chemu3_box}/>${chemu3_c(13,-3,2.5,chemu3_K)}</g>`;
+ S('chemu3_river',bg(120,'#dff0ff')+chemu3_c(320,26,15,'#ffc93c')+`<path d="M0 52q30-8 60 0t60 0t60 0t60 0t60 0t60 0V120H0z" fill="#8fc7ee"/>`+stroke('M24 52V26M40 52V30','#7a5636',4)+`<path d="M24 6l14 26H10zM40 12l13 24H27z" fill="#3f8f5f"/>`+fish(70,86,1)+fish(186,96,.8)
+ +[[150,76],[168,68],[262,82],[288,72]].map(([x,y])=>chemu3_c(x,y,6,'#fff')).join('')+chemu3_t(225,70,'O₂',chemu3_K,12))}
+
+/* dissolved oxygen */
+{const a=chemu3_ax(210,0,25,0,16,[0,5,10,15,20,25],[0,4,8,12,16],'water temperature (°C)','dissolved O₂ (mg/L)');
+ const P=[[0,14.6],[5,12.8],[10,11.3],[15,10.1],[20,9.1],[25,8.3]];
+ S('chemu3_o2',a.s+stroke('M'+P.map(p=>a.X(p[0])+' '+a.Y(p[1])).join('L'),chemu3_B,3)+P.map(([x,y])=>chemu3_c(a.X(x),a.Y(y),4.5,'#ef5f6b')+chemu3_t(a.X(x)+(x?0:18),a.Y(y)-10,y,chemu3_K,11)).join(''))}
+
+/* summary flow */
+S('chemu3_flow',bg(120,'#eef7f2')+[['London',8],['+ dipole',126],['+ H bond',244]].map(([n,x])=>chemu3_r(x,30,108,38,'#fff',`rx="10" ${chemu3_box}`)+chemu3_t(x+54,54,n,chemu3_K,13)).join('')+chemu3_t(62,20,'everyone',chemu3_D,11)+chemu3_t(180,20,'if polar',chemu3_D,11)+chemu3_t(298,20,'if N, O, F–H',chemu3_D,11)
+ +arrow(20,92,340,92,chemu3_R,3)+chemu3_t(180,112,'similar size: boiling point usually rises →',chemu3_R,12));
+
+/* milestone path */
+S('chemu3_mile',bg(130,'#eef7f2')+stroke('M30 100C100 100 90 45 180 62S270 35 330 40',chemu3_K,3,'stroke-dasharray="7 6"')
+ +chemu3_c(30,100,9,'#27b3a7')+chemu3_c(180,62,9,'#ffc93c')+chemu3_c(330,40,9,'#fff')+chemu3_t(42,121,'U2: shape')+chemu3_t(180,90,'U3: forces')+chemu3_t(350,68,'Milestone 3',chemu3_K,12,'end')
+ +stroke('M330 40V12',chemu3_K,2)+`<path d="M330 12h22l-6 7 6 7h-22z" fill="${chemu3_R}"/>`+toonAt('j','happy',172,0,.55));
+
+/* force lab */
+{const $=i=>document.getElementById('chemu3_'+i);
+ /* [name, sigma nm, epsilon/k K] */
+ const G=[['neon',.275,35.6],['argon',.34,120],['krypton',.36,171],['xenon',.41,221]];
+ const draw=()=>{const [name,sg,ek]=G[+$('g').value],r=+$('r').value,eps=ek*8.314/1000,f=x=>4*eps*((sg/x)**12-(sg/x)**6),U=f(r),r0=2**(1/6)*sg;
+  const a=chemu3_ax(250,.3,.8,-2.2,3,[.3,.4,.5,.6,.7,.8],[-2,-1,0,1,2,3],'distance r (nm)','U (kJ/mol)');
+  /* start the curve where it enters the top of the graph */
+  let lo=.3;while(f(lo)>3)lo+=.001;
+  const force=r<r0-.004?'push apart':r>r0+.004?'pull together':'balanced';
+  let s=a.s+stroke(`M44 ${a.Y(0)}H348`,'#9aa3b2',1,'stroke-dasharray="4 4"')+a.path(f,Math.max(lo,.3),.8,chemu3_B);
+  if(U<=3)s+=chemu3_c(a.X(r),a.Y(U),6,'#ef5f6b');else s+=arrow(a.X(r),60,a.X(r),22,chemu3_R,3);
+  /* two atoms: size and spacing on one common scale */
+  const cx=210,d=r*180,R=sg*90;
+  s+=chemu3_c(cx-d/2+40,52,R.toFixed(1),'#cbbcf5','fill-opacity=".8"')+chemu3_c(cx+d/2+40,52,R.toFixed(1),'#cbbcf5','fill-opacity=".8"')+chemu3_t(cx+40,14,name,chemu3_K,13);
+  if(force!=='balanced'){const k=force==='push apart'?1:-1;[-1,1].forEach(q=>{const bx=cx+40+q*d/2;s+=arrow(bx,52,bx+q*k*24,52,k>0?chemu3_R:chemu3_G,3.5)})}
+  S('chemu3_sim',s);
+  $('og').textContent=name;$('or').textContent=r.toFixed(3)+' nm';$('ru').textContent=(Math.abs(U)<.005?'0.00':U.toFixed(2).replace('-','−'))+' kJ/mol';$('r0').textContent=r0.toFixed(3)+' nm';$('rf').textContent=force};
+ ['g','r'].forEach(i=>$(i).oninput=draw);draw();
+ const boil=()=>{const P=+$('pr').value,pr=P===101?101.3:P,T=1/(1/373.15-8.314/40700*Math.log(pr/101.3))-273.15,h=c=>10+(130-c)*1.45;
+  S('chemu3_sim2',bg(170)+chemu3_r(60,h(130),16,h(40)-h(130),'#fff',`${chemu3_box} rx="8"`)+chemu3_r(63,h(T),10,h(40)-h(T),'#ef5f6b')+chemu3_c(68,h(40)+6,13,'#ef5f6b')
+  +[60,80,100,120].map(v=>stroke(`M76 ${h(v)}h8`,chemu3_D,1.5)+chemu3_t(90,h(v)+4,v+' °C',chemu3_D,11,'start')).join('')
+  +chemu3_t(250,50,P+' kPa',chemu3_K,18)+chemu3_t(250,80,'boils at '+T.toFixed(1)+' °C',chemu3_R,16)+chemu3_t(250,108,P<70?'very high mountain':P<95?'up in the mountains':P<110?'about sea level':'pressure cooker range',chemu3_D,12));
+  $('op').textContent=P+' kPa';$('rt').textContent=T.toFixed(1)+' °C'};
+ $('pr').oninput=boil;boil()}
+</script>
+</body>
+</html>

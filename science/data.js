@@ -4,7 +4,7 @@
    Each chapter: [title, why it matters, [episodes]]. Each stage ends in a milestone: [name, [what you can do]].
    Chapter file: ../book/<subject id><prefix><n>.html, prefix '' for Grade 12, 'f' for Foundations, 'u' for university
    (numbered on across the three university stages): phys7.html, physf3.html, physu12.html. */
-const STAGE={f:'Foundations',g:'Grade 12',u1:'University 1',u2:'University 2',u3:'University 3'};
+const STAGE={f:'Foundations',g:'Grade 12',u1:'Uni part 1',u2:'Uni part 2',u3:'Uni part 3'};
 const SUBJ=[
 {id:'phys',n:'Physics 12',c:'#2f7de1',hook:'Why does a roller coaster pin you to your seat? How does a phone charge with no plug?',st:[
  {k:'f',sub:'Physics 11 and earlier: start here if physics feels new',ch:[
@@ -205,6 +205,6 @@ const SUBJ=[
   ms:['Milestone 3: your Grade 12 science chosen',['Know what each subject leads to','Start its Foundations stage']]}]}
 ];
 /* chapter files that exist: ../book/<id>.html */
-const OPEN=['physf5','phys7','chem4','anat7','geol9','sci8','physf1','physf7','physf2','physf3','physf4','physf6','physf8','phys1','phys2','phys3','phys5','phys6','phys8','phys9','phys10','phys11','phys12','phys4','phys13','physu1','physu2','physu3','physu4','physu5','physu6','physu7','physu8','physu9','physu10','physu11','physu12','physu13','physu16','physu17','chemf1','chemf2','chemf3','chemf4','chemf5','chemf6','physu14','physu15','chemf7','chemf8','chem3','chem5','chem6','chem7','chem8','chem9','chem10','chem11','chem12','chem1','chem2','chemu1','chemu2'];
+const OPEN=['physf5','phys7','chem4','anat7','geol9','sci8','physf1','physf7','physf2','physf3','physf4','physf6','physf8','phys1','phys2','phys3','phys5','phys6','phys8','phys9','phys10','phys11','phys12','phys4','phys13','physu1','physu2','physu3','physu4','physu5','physu6','physu7','physu8','physu9','physu10','physu11','physu12','physu13','physu16','physu17','chemf1','chemf2','chemf3','chemf4','chemf5','chemf6','physu14','physu15','chemf7','chemf8','chem3','chem5','chem6','chem7','chem8','chem9','chem10','chem11','chem12','chem1','chem2','chemu1','chemu2','chemu3','chemu4'];
 /* a subject's stages with each chapter's file id and label (the id rule above) */
 const chapters=s=>{let u=0;return s.st.map(t=>({...t,list:t.ch.map((c,i)=>{const p=t.k==='g'?'':t.k[0],n=p==='u'?++u:i+1;return {c,id:s.id+p+n,label:p.toUpperCase()+n}})}))};
