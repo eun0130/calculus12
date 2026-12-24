@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Physics U7: Oscillations</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=STIX+Two+Text:ital,wght@0,500;1,500&family=Bangers&display=swap">
+<link rel="stylesheet" href="book.css">
+<style>
+/* this chapter only (shared look: book.css) */
+.ex h4 .m,.ex h4 .m span{color:inherit;font-weight:inherit;margin:0}
+.parts .part>span{flex:1 1 100%}
+.physu7p{font-size:15px}
+.physu7go{display:block;margin-top:6px;font-size:13px;font-weight:700;color:var(--teal2)}
+.mapc em{margin-left:auto;color:var(--dim);font-style:normal}
+</style>
+</head>
+<body>
+<div id="book">
+
+<!-- 1 -->
+<section class="pg" data-t="Cover">
+ <div class="cm cover">
+  <span class="six">U7</span>
+  <span class="ep">PHYSICS · UNIVERSITY YEAR 1</span>
+  <h1>Oscillations</h1>
+  <p style="color:#1d2433;font-weight:700">Springs, pendulums and bridges that sway</p>
+  <svg class="fig" viewBox="0 0 360 190" id="cover"></svg>
+ </div>
+ <div class="quote">Push a swing at the wrong rhythm and almost nothing happens. Push gently at the right rhythm and it flies. How does the swing “know”?<small>You will answer this on page 18.</small></div>
+ <div class="cast">
+  <div><svg viewBox="0 0 80 80" data-who="j" data-mood="happy"></svg><span><b>Jun</b><br>First-year student. Likes to bounce things.</span></div>
+  <div><svg viewBox="0 0 80 80" data-who="d" data-mood="point"></svg><span><b>Professor Delta</b><br>A cat shaped like Δ, the sign for “change”.</span></div>
+ </div>
+ <div class="mapc">
+  <div><b>?</b>Get ready<em>p. 2</em></div>
+  <div><b>01</b>Simple harmonic motion<em>p. 3</em></div>
+  <div><b>02</b>Pendulums<em>p. 9</em></div>
+  <div><b>03</b>Damping and resonance<em>p. 15</em></div>
+  <div><b style="color:var(--teal)">✎</b>Together<em>p. 21</em></div>
+  <div><b style="color:var(--coral)">✦</b>Explore: buildings that sway<em>p. 22</em></div>
+  <div><b style="color:var(--blue)">⚙</b>Tech tool: the resonance lab<em>p. 23</em></div>
+  <div><b style="color:var(--violet)">✔</b>Review and boss battle<em>p. 24</em></div>
+  <div><b style="color:var(--violet)">⚑</b>Milestone check<em>p. 26</em></div>
+ </div>
+ <div class="hint">Swipe left or tap Next to turn the page →</div>
+</section>
+
+<!-- 2 -->
+<section class="pg" data-t="Get ready">
+ <div class="cm"><span class="nar">Warm-up</span>
+  <div class="say j" data-mood="think"><div>Oscillations. Is that just “things going back and forth”?</div></div>
+  <div class="say d" data-mood="happy"><div>Yes, and with calculus one short equation runs them all. Six checks first. Angles are in <b>radians</b> all chapter.</div></div></div>
+ <div class="ready"><div class="from">Maths Chapter 7 · Trig derivatives</div>
+  <h4>1 &nbsp;Differentiate <m>sin t</m>, then differentiate again.</h4>
+  <div class="part"><button class="reveal" data-a="#cos t#, then #−sin t#. You get the function back with a minus sign.">Show answer</button></div>
+  <a class="physu7go" href="w7.html#p18">Rusty? Maths chapter 7 ›</a></div>
+ <div class="ready"><div class="from">Maths Chapter 6 · The chain rule</div>
+  <h4>2 &nbsp;Differentiate <m>cos 3t</m>.</h4>
+  <div class="part"><button class="reveal" data-a="#−3 sin 3t#. The inside, 3t, hands out a factor 3.">Show answer</button></div>
+  <a class="physu7go" href="w6.html">Rusty? Maths chapter 6 ›</a></div>
+ <div class="ready"><div class="from">Physics U2 · Newton's laws</div>
+  <h4>3 &nbsp;A net force of −10 N acts on 2.0 kg. Acceleration?</h4>
+  <div class="part"><button class="reveal" data-a="#a = \frac{F}{m} = \frac{−10}{2.0} = −5.0# m/s².">Show answer</button></div>
+  <a class="physu7go" href="physu2.html">Rusty? Physics U2 ›</a></div>
+ <div class="ready"><div class="from">Physics U3 · Spring energy</div>
+  <h4>4 &nbsp;Energy in a spring with <m>k = 200</m> N/m stretched 0.10 m?</h4>
+  <div class="part"><button class="reveal" data-a="#\frac{1}{2}kx^2 = 100 × 0.010 = 1.0# J.">Show answer</button></div>
+  <a class="physu7go" href="physu3.html#p9">Rusty? Physics U3 ›</a></div>
+ <div class="ready"><div class="from">Physics U5 · Rotation</div>
+  <h4>5 &nbsp;Newton's second law for turning is…</h4>
+  <div class="part"><button class="reveal" data-a="#τ = Iα#: torque equals moment of inertia times angular acceleration.">Show answer</button></div>
+  <a class="physu7go" href="physu5.html#p14">Rusty? Physics U5 ›</a></div>
+ <div class="ready"><div class="from">Physics F7 · Waves</div>
+  <h4>6 &nbsp;Something repeats every 0.25 s. Its frequency?</h4>
+  <div class="part"><button class="reveal" data-a="#f = \frac{1}{T} = 4.0# Hz: four times each second.">Show answer</button></div>
+  <a class="physu7go" href="physf7.html">Rusty? Physics F7 ›</a></div>
+</section>
+
+<!-- 3 -->
+<section class="pg" data-ep="1" data-t="01 The bouncing salmon">
+ <div class="strip"><div class="n">01</div><div><small>Episode 1 <span class="stars" data-ep="1"></span></small><h1>Simple harmonic motion</h1></div></div>
+ <div class="goal"><b>Learning<br>goal</b><div>Turn “the force pulls back” into a formula for position at any time.</div></div>
+ <p class="lead">Guitar strings, car springs, atoms in a solid, the quartz crystal in a watch: push them a little from rest and they swing back and forth.</p>
+ <div class="cm"><span class="nar">Steveston dock (made-up story)</span>
+  <svg class="fig" viewBox="0 0 360 180" id="scale"></svg>
+  <div class="say j" data-mood="wow"><div>I dropped the salmon in the hanging scale and the needle will not stop bouncing!</div></div>
+  <div class="say d" data-mood="point"><div>The spring always pulls the pan back toward its resting place. Too low: pull up. Too high: push down.</div></div>
+  <div class="say j" data-mood="confused"><div>Then why does it not just stop at the middle?</div></div></div>
+ <div class="think"><div class="tag">Think first</div>
+  <div class="q"><b>1</b><div>At the resting place the net force is zero. Is the speed zero there? <button class="reveal" data-a="No. It arrives there at its fastest. With no force it simply keeps going, and overshoots.">Answer</button></div></div>
+  <div class="q"><b>2</b><div>You pull it twice as far before letting go. Does one bounce take twice as long? <button class="reveal" data-a="No! Twice the distance, but twice the force too. The time is the same. See page 6.">Answer</button></div></div></div>
+</section>
+
+<!-- 4 -->
+<section class="pg" data-ep="1" data-t="01 The equation">
+ <p class="physu7p">Let <m>x</m> be the distance from the resting place (<b>equilibrium</b>). Hooke's law: <m>F = −kx</m>. The minus sign means “back toward zero”. Newton says <m>F = ma</m>, and <m>a</m> is the second derivative, written <m>x''</m>.</p>
+ <svg class="fig" viewBox="0 0 360 190" id="fbd"></svg>
+ <div class="cap">Force arrows: always pointing back to <m>x = 0</m>.</div>
+ <div class="board"><h4>Simple harmonic motion (SHM)</h4>
+  <span class="m eq">m x'' = −kx</span>
+  <span class="m eq">x'' = −ω^2 x, ω = \sqrt{\frac{k}{m}}</span>
+  <span class="m eq">x(t) = A cos(ωt + φ)</span>
+  <span class="m eq">T = \frac{2π}{ω}, f = \frac{1}{T}</span></div>
+ <div class="tbl-wrap"><table class="tbl"><tr><th>letter</th><th>name</th><th>meaning</th></tr>
+  <tr><td><m>A</m></td><td>amplitude (m)</td><td>farthest distance from rest</td></tr>
+  <tr><td><m>ω</m></td><td>angular frequency (rad/s)</td><td>radians of the cycle per second</td></tr>
+  <tr><td><m>T</m></td><td>period (s)</td><td>time for one full cycle</td></tr>
+  <tr><td><m>f</m></td><td>frequency (Hz)</td><td>cycles per second</td></tr>
+  <tr><td><m>φ</m></td><td>phase (rad)</td><td>where in the cycle it starts</td></tr></table></div>
+ <div class="side tip"><b>Test</b><span>SHM means: acceleration is <b>proportional</b> to the distance from rest and points <b>back</b>. No proportion, no SHM.</span></div>
+</section>
+
+<!-- 5 -->
+<section class="pg" data-ep="1" data-t="01 Why it is a cosine">
+ <h2 class="sec">How we know: just differentiate</h2>
+ <p class="physu7p">The equation asks for a function whose second derivative is minus itself, times a number. Try the cosine (<a href="w7.html#p18">maths chapter 7</a>):</p>
+ <div class="proof"><h4>Check the solution</h4><ol>
+  <li><m>x = A cos(ωt + φ)</m></li>
+  <li><m>x' = −Aω sin(ωt + φ)</m></li>
+  <li><m>x'' = −Aω^2 cos(ωt + φ) = −ω^2 x</m></li></ol><div class="qed">∎</div></div>
+ <p class="physu7p">It works for <b>any</b> <m>A</m> and <m>φ</m>. Those two are fixed by how you start: <m>x(0)</m> and <m>x'(0)</m>. A second-order equation needs two starting facts (<a href="u12.html#u58">university maths, chapter 12</a>).</p>
+ <svg class="fig" viewBox="0 0 360 180" id="circle"></svg>
+ <div class="cap">A picture of <m>ω</m>: a dot goes round a circle at <m>ω</m> rad/s. Its shadow on the line is SHM.</div>
+ <div class="see"><b>See</b><div class="physu7p">One full turn is <m>2π</m> radians, so one period is <m>T = 2π ÷ ω</m>.</div></div>
+ <div class="side"><b>Up and down</b><span>Hang the spring. Gravity only moves the resting place down by <m>\frac{mg}{k}</m>. Measured from there, the net force is still <m>−kx</m>, so <m>ω</m> is unchanged.</span></div>
+</section>
+
+<!-- 6 -->
+<section class="pg" data-ep="1" data-t="01 Speed, acceleration, energy">
+ <h2 class="sec">Three graphs, one clock</h2>
+ <svg class="fig" viewBox="0 0 360 330" id="xva"></svg>
+ <div class="cap">The salmon scale: <m>k = 200</m> N/m, <m>m = 2.0</m> kg, <m>A = 0.050</m> m (made-up numbers).</div>
+ <div class="board"><h4>The biggest values</h4>
+  <span class="m eq">v_{max} = ωA \t{  at the middle}</span>
+  <span class="m eq">a_{max} = ω^2 A \t{  at the ends}</span>
+  <span class="m eq">E = \frac{1}{2}mv^2 + \frac{1}{2}kx^2 = \frac{1}{2}kA^2</span></div>
+ <p class="physu7p">Why <m>E</m> stays fixed: <m>\frac{dE}{dt} = mvx'' + kxv = v(mx'' + kx) = 0</m>. Energy just swaps between motion and spring (<a href="physu3.html#p9">spring energy, U3</a>).</p>
+ <svg class="fig" viewBox="0 0 360 170" id="bars"></svg>
+ <div class="side tip"><b>Amplitude</b><span><m>T = 2π \sqrt{\frac{m}{k}}</m> has no <m>A</m> in it. A bigger swing goes farther but also faster.</span></div>
+</section>
+
+<!-- 7 -->
+<section class="pg" data-ep="1" data-t="01 Examples 1–3">
+ <div class="ex"><h4><span>Example 1</span>The scale: <m>k = 200</m> N/m, <m>m = 2.0</m> kg (salmon and pan). Find <m>ω</m>, <m>T</m>, <m>f</m>.</h4><div class="sol"><b>Solution</b>
+  <m>ω = \sqrt{\frac{200}{2.0}} = 10</m> rad/s<span class="why">Stiffness over mass.</span>
+  <m>T = \frac{2π}{10} = 0.63</m> s<span class="why">One turn of the circle.</span>
+  <m>f = \frac{1}{T} = 1.6</m> Hz<span class="why">Cycles per second.</span>
+  <div class="ans">10 rad/s, 0.63 s, 1.6 Hz</div></div></div>
+ <div class="ex"><h4><span>Example 2</span>It is pulled 0.050 m from rest and let go. Where is it, and how fast, after 0.10 s?</h4><div class="sol"><b>Solution</b>
+  <m>x = 0.050 cos 10t</m><span class="why">Starts at the far end with no speed, so φ = 0.</span>
+  <m>x(0.10) = 0.050 cos 1.0 = 0.027</m> m<span class="why">Calculator in radians.</span>
+  <m>v = −0.50 sin 10t</m>, so <m>v(0.10) = −0.42</m> m/s<span class="why">Differentiate. Minus: moving back.</span>
+  <m>a = −ω^2 x = −100 × 0.027 = −2.7</m> m/s²
+  <div class="ans">0.027 m, −0.42 m/s</div></div></div>
+ <div class="ex"><h4><span>Example 3</span>Same motion. Find the total energy, and the speed when <m>x = 0.030</m> m.</h4><div class="sol"><b>Solution</b>
+  <m>E = \frac{1}{2}(200)(0.050)^2 = 0.25</m> J<span class="why">At the end, all of it is spring energy.</span>
+  <m>0.25 = \frac{1}{2}(2.0)v^2 + \frac{1}{2}(200)(0.030)^2</m><span class="why">Same total everywhere.</span>
+  <m>v^2 = 0.25 − 0.09 = 0.16</m>, speed <m>= 0.40</m> m/s
+  <div class="ans">0.25 J, 0.40 m/s</div></div></div>
+</section>
+
+<!-- 8 -->
+<section class="pg" data-ep="1" data-t="01 Practice and mistakes">
+ <div class="prob"><div class="goalmini">You can read an SHM formula.</div><h4>Problem set 1</h4>
+  <div class="parts">
+   <div class="part">(1) <m>k = 80</m> N/m, <m>m = 0.20</m> kg. Find <m>ω</m> and <m>T</m>. <button class="reveal" data-a="#ω = \sqrt{400} = 20# rad/s, #T = \frac{2π}{20} = 0.31# s.">Answer</button></div>
+   <div class="part">(2) <m>x = 0.10 cos 4t</m> (m). Largest speed and acceleration? <button class="reveal" data-a="#v_{max} = 4 × 0.10 = 0.40# m/s, #a_{max} = 16 × 0.10 = 1.6# m/s².">Answer</button></div>
+   <div class="part">(3) <m>x = A cos ωt</m>. Where is it at <m>t = \frac{T}{4}</m>, and which way is it moving? <button class="reveal" data-a="#ωt = \frac{π}{2}#, so #x = 0#. #v = −ωA#: through the middle, toward the negative side, at top speed.">Answer</button></div>
+   <div class="part">(4) The scale (<m>ω = 10</m>) is at rest. A tap gives it 0.80 m/s. Amplitude? <button class="reveal" data-a="It starts at the middle, so this is top speed: #A = \frac{v_{max}}{ω} = 0.080# m.">Answer</button></div>
+   <div class="part">(5) You double <m>A</m>. What happens to <m>T</m> and to <m>E</m>? <button class="reveal" data-a="#T# stays the same. #E = \frac{1}{2}kA^2# becomes 4 times bigger.">Answer</button></div>
+  </div></div>
+ <div class="cm"><span class="nar">Jun's notebook</span>
+  <div class="say j" data-mood="proud"><div>“Pull it twice as far, the trip is twice as long, so <m>T</m> doubles.”</div></div>
+  <div class="say d" data-mood="point"><div>Twice as far, yes. But the force, and so the speed, also doubles. Twice the road at twice the speed takes…</div></div>
+  <div class="say j" data-mood="facepalm"><div>…the same time.</div></div></div>
+ <div class="warn"><h4>Common mistake</h4>
+  <p class="no">Bigger amplitude means longer period.</p>
+  <p class="yes">In SHM, <m>T</m> depends only on <m>m</m> and <m>k</m>.</p></div>
+ <div class="further"><div class="tag">Think further</div><p class="physu7p">Real springs stop obeying Hooke's law if you stretch them hard. Then the motion still repeats, but is it SHM?</p>
+  <div class="part"><button class="reveal" data-a="No. The force is no longer proportional to x, so the period starts to depend on the amplitude.">Show idea</button></div></div>
+</section>
+
+<!-- 9 -->
+<section class="pg" data-ep="2" data-t="02 The playground swing">
+ <div class="strip"><div class="n">02</div><div><small>Episode 2 <span class="stars" data-ep="2"></span></small><h1>Pendulums</h1></div></div>
+ <div class="goal"><b>Learning<br>goal</b><div>Show that a small swing is SHM, and find its period.</div></div>
+ <p class="lead">A <b>simple pendulum</b> is a small heavy bob on a light string. Swings, wrecking balls and old clocks are close to this.</p>
+ <div class="cm"><span class="nar">A park near Stanley Park (made-up story)</span>
+  <svg class="fig" viewBox="0 0 360 190" id="swing"></svg>
+  <div class="say j" data-mood="happy"><div>My little cousin and I are on twin swings. I am heavier, so I must swing slower.</div></div>
+  <div class="say d" data-mood="think"><div>Count before you decide. Start together and watch.</div></div></div>
+ <div class="think"><div class="tag">Think first</div>
+  <div class="q"><b>1</b><div>Same chain length, different masses, small swings. Who finishes first? <button class="reveal" data-a="Neither: they keep step. A heavier rider feels more gravity but is also harder to move. The mass cancels.">Answer</button></div></div>
+  <div class="q"><b>2</b><div>What could change the time of one swing? <button class="reveal" data-a="The length of the chain (and g). Standing up raises your centre of mass, which shortens the pendulum a little.">Answer</button></div></div></div>
+</section>
+
+<!-- 10 -->
+<section class="pg" data-ep="2" data-t="02 The derivation">
+ <h2 class="sec">Why it is true: torque</h2>
+ <svg class="fig" viewBox="0 0 360 230" id="pfbd"></svg>
+ <div class="cap">Only gravity turns the bob about the pivot. The tension points straight at the pivot, so its torque is zero.</div>
+ <div class="proof"><h4>From τ = Iα (<a href="physu5.html#p14">U5</a>)</h4><ol>
+  <li>Torque of gravity: <m>τ = −mgL sin θ</m> (minus: it pulls back)</li>
+  <li>Point mass: <m>I = mL^2</m>, and <m>α = θ''</m></li>
+  <li><m>mL^2 θ'' = −mgL sin θ</m></li>
+  <li><m>θ'' = −\frac{g}{L} sin θ</m></li></ol><div class="qed">∎</div></div>
+ <p class="physu7p">The mass is gone. But <m>sin θ</m> is not <m>θ</m>, so this is not quite SHM. For <b>small</b> angles in radians, <m>sin θ ≈ θ</m> (the tangent line of sine at 0):</p>
+ <div class="board"><h4>Small-angle pendulum</h4>
+  <span class="m eq">θ'' = −\frac{g}{L} θ</span>
+  <span class="m eq">ω = \sqrt{\frac{g}{L}}, T = 2π \sqrt{\frac{L}{g}}</span>
+  <span class="m eq">θ = θ_0 cos ωt</span></div>
+ <div class="side"><b>Careful</b><span>Here <m>ω</m> is the angular <b>frequency</b> of the cycle, a constant. It is not the turning speed <m>θ'</m> of the string.</span></div>
+</section>
+
+<!-- 11 -->
+<section class="pg" data-ep="2" data-t="02 How good is it?">
+ <h2 class="sec">How small is small?</h2>
+ <div class="tbl-wrap"><table class="tbl"><tr><th>swing θ<sub>0</sub></th><th>θ (rad)</th><th>sin θ</th><th>true T ÷ formula T</th></tr>
+  <tr><td>5°</td><td>0.0873</td><td>0.0872</td><td>1.000</td></tr>
+  <tr><td>10°</td><td>0.1745</td><td>0.1736</td><td>1.002</td></tr>
+  <tr><td>20°</td><td>0.3491</td><td>0.3420</td><td>1.008</td></tr>
+  <tr><td>45°</td><td>0.7854</td><td>0.7071</td><td>1.040</td></tr>
+  <tr><td>90°</td><td>1.5708</td><td>1.0000</td><td>1.180</td></tr></table></div>
+ <p class="physu7p">Up to about 20° the formula is within 1%. At 90° the real swing takes 18% longer.</p>
+ <h2 class="sec">How we know: time it</h2>
+ <p class="physu7p">Square the formula: <m>T^2 = \frac{4π^2}{g} L</m>. So a graph of <m>T^2</m> against <m>L</m> should be a straight line through zero with slope <m>\frac{4π^2}{g} = 4.03</m> s²/m. You can test this with a key on a string and a phone timer.</p>
+ <svg class="fig" viewBox="0 0 360 200" id="tsq"></svg>
+ <div class="cap">Points calculated from the model, not measured.</div>
+ <h2 class="sec">A real body: the physical pendulum</h2>
+ <p class="physu7p">For any rigid shape on a pivot, with <a href="physu4.html#p4">centre of mass</a> a distance <m>d</m> below it, the same steps give <m>Iθ'' = −mgd sin θ</m>:</p>
+ <div class="board"><h4>Physical pendulum (small swings)</h4><span class="m eq">T = 2π \sqrt{\frac{I}{mgd}}</span></div>
+</section>
+
+<!-- 12 -->
+<section class="pg" data-ep="2" data-t="02 Examples 4–6">
+ <div class="ex"><h4><span>Example 4</span>A swing with 2.5 m chains. Time for one full swing, and from one side to the other?</h4><div class="sol"><b>Solution</b>
+  <m>T = 2π \sqrt{\frac{2.5}{9.8}} = 3.2</m> s<span class="why">Over and back.</span>
+  One side to the other is <m>\frac{T}{2} = 1.6</m> s<span class="why">Half a cycle.</span>
+  <div class="ans">3.2 s and 1.6 s</div></div></div>
+ <div class="ex"><h4><span>Example 5</span>Jun hangs a nut on a 1.000 m string. 20 small swings take 40.1 s (made-up data). Find <m>g</m>.</h4><div class="sol"><b>Solution</b>
+  <m>T = \frac{40.1}{20} = 2.005</m> s<span class="why">Timing 20 swings shrinks the stopwatch error.</span>
+  <m>g = \frac{4π^2 L}{T^2}</m><span class="why">Solve the period formula for g.</span>
+  <m>g = \frac{39.48 × 1.000}{4.020} = 9.82</m> m/s²
+  <div class="ans">9.82 m/s²</div></div></div>
+ <div class="ex"><h4><span>Example 6</span>A 1.0 m rod swings from one end. Find <m>T</m>.</h4><div class="sol"><b>Solution</b>
+  <svg class="fig" viewBox="0 0 360 170" id="rod"></svg>
+  <m>I = \frac{1}{3}mL^2</m>, <m>d = \frac{L}{2}</m><span class="why">Rod about its end (<a href="physu5.html#p9">U5 table</a>); centre of mass in the middle.</span>
+  <m>\frac{I}{mgd} = \frac{2L}{3g}</m><span class="why">The mass cancels again.</span>
+  <m>T = 2π \sqrt{\frac{2 × 1.0}{3 × 9.8}} = 1.6</m> s
+  <div class="ans">1.6 s, like a simple pendulum of length 0.67 m</div></div></div>
+</section>
+
+<!-- 13 -->
+<section class="pg" data-ep="2" data-t="02 Practice">
+ <div class="prob"><div class="goalmini">You can time a pendulum.</div><h4>Problem set 2</h4>
+  <div class="parts">
+   <div class="part">(1) <m>L = 1.00</m> m. Period? <button class="reveal" data-a="#T = 2π \sqrt{\frac{1.00}{9.8}} = 2.01# s.">Answer</button></div>
+   <div class="part">(2) A clock needs <m>T = 2.00</m> s. What length? <button class="reveal" data-a="#L = \frac{gT^2}{4π^2} = \frac{9.8 × 4.00}{39.48} = 0.993# m.">Answer</button></div>
+   <div class="part">(3) The string is made 4 times longer. New period? <button class="reveal" data-a="Twice as long: #T# grows like #\sqrt{L}#.">Answer</button></div>
+   <div class="part">(4) The 1.00 m pendulum on the Moon (<m>g = 1.62</m> m/s²)? <button class="reveal" data-a="#T = 2π \sqrt{\frac{1.00}{1.62}} = 4.94# s. Weak gravity, slow swing.">Answer</button></div>
+   <div class="part">(5) Swing of Example 4 with <m>θ_0 = 0.20</m> rad. Top speed? <button class="reveal" data-a="Path length #s = Lθ#, so amplitude #2.5 × 0.20 = 0.50# m. #v_{max} = ω × 0.50 = 1.98 × 0.50 = 0.99# m/s.">Answer</button></div>
+  </div></div>
+ <div class="further"><div class="tag">Think further</div><p class="physu7p">Energy gives the top speed for <b>any</b> angle: <m>v = \sqrt{2gL(1 − cos θ_0)}</m>. Check problem 5 with it.</p>
+  <div class="part"><button class="reveal" data-a="#1 − cos 0.20 = 0.0199#, so #v = \sqrt{2 × 9.8 × 2.5 × 0.0199} = 0.99# m/s. Same answer: the swing is small.">Show check</button></div></div>
+</section>
+
+<!-- 14 -->
+<section class="pg" data-ep="2" data-t="02 The mistake">
+ <div class="cm"><span class="nar">Jun's lab report</span>
+  <div class="say j" data-mood="proud"><div>“A pendulum is like the spring, so <m>T = 2π \sqrt{\frac{m}{k}}</m>. I used a 0.50 kg bob, and for <m>k</m> I used <m>g</m>.”</div></div>
+  <div class="say d shout" data-mood="wow"><div><span class="sfx s">Units!</span> <m>g</m> is not a stiffness in N/m.</div></div>
+  <div class="say j" data-mood="confused"><div>But the spring formula was so nice…</div></div>
+  <div class="say d" data-mood="point"><div>Keep the <b>idea</b>, not the letters. Find the pull-back force: <m>mgθ = \frac{mg}{L} s</m>. So the “<m>k</m>” here is <m>\frac{mg}{L}</m>.</div></div>
+  <div class="say j" data-mood="wow"><div>Then <m>\frac{m}{k} = \frac{L}{g}</m>. The mass cancels!</div></div></div>
+ <div class="warn"><h4>Common mistake</h4>
+  <p class="no">Putting the bob's mass into the pendulum period.</p>
+  <p class="yes">Write <m>x'' = −(\t{number}) x</m> first. Then <m>ω^2</m> is that number.</p></div>
+ <div class="box"><h4>The SHM recipe</h4><div>1. Move the system a little from rest.<br>2. Find the pull-back force or torque.<br>3. Write it as <m>x'' = −ω^2 x</m>.<br>4. Then <m>T = 2π ÷ ω</m>.</div></div>
+ <div class="further"><div class="tag">Try the recipe</div><p class="physu7p">A floating log of mass <m>m</m> and flat area <m>S</m> is pushed down a little. Extra lift is <m>ρgSx</m> (water density <m>ρ</m>). Period?</p>
+  <div class="part"><button class="reveal" data-a="#mx'' = −ρgSx#, so #ω^2 = \frac{ρgS}{m}# and #T = 2π \sqrt{\frac{m}{ρgS}}#. (This ignores the water that moves with the log.)">Show idea</button></div></div>
+</section>
+
+<!-- 15 -->
+<section class="pg" data-ep="3" data-t="03 The swaying bridge">
+ <div class="strip"><div class="n">03</div><div><small>Episode 3 <span class="stars" data-ep="3"></span></small><h1>Damping and resonance</h1></div></div>
+ <div class="goal"><b>Learning<br>goal</b><div>See how friction shrinks a swing, and how a rhythmic push can grow one.</div></div>
+ <p class="lead">Real swings die out: that is <b>damping</b>. A push that repeats can feed them back: that is <b>driving</b>. A very large response near the natural rhythm is <b>resonance</b>.</p>
+ <div class="cm"><span class="nar">A suspension footbridge, North Shore (made-up story)</span>
+  <svg class="fig" viewBox="0 0 360 170" id="bridge"></svg>
+  <div class="say j" data-mood="wow"><div>When people walk in step, the bridge starts to sway!</div></div>
+  <div class="say d" data-mood="point"><div>Each step is a small push. London's Millennium Bridge swayed sideways under crowds when it opened in 2000. The sway made people fall into step, which pushed it more. It closed for almost two years to add <b>dampers</b>.</div></div></div>
+ <div class="think"><div class="tag">Think first</div>
+  <div class="q"><b>1</b><div>Which way does a drag force point? <button class="reveal" data-a="Against the velocity. So it always takes energy out.">Answer</button></div></div>
+  <div class="q"><b>2</b><div>To build up a swing, when should you push? <button class="reveal" data-a="Once every cycle, in the direction it is already moving. Then every push adds energy.">Answer</button></div></div></div>
+</section>
+
+<!-- 16 -->
+<section class="pg" data-ep="3" data-t="03 Damping">
+ <p class="physu7p">Add a drag force proportional to speed, <m>−bv</m>. (<m>b</m> is the damping constant, in kg/s.)</p>
+ <div class="board"><h4>Damped oscillator</h4>
+  <span class="m eq">m x'' + b x' + kx = 0</span>
+  <span class="m eq">γ = \frac{b}{2m}, ω_0 = \sqrt{\frac{k}{m}}</span>
+  <small>Light damping (<m>γ &lt; ω_0</m>):</small>
+  <span class="m eq">x = C e^{−γt} cos(ω_1 t + φ)</span>
+  <span class="m eq">ω_1 = \sqrt{ω_0^2 − γ^2}</span></div>
+ <svg class="fig" viewBox="0 0 360 210" id="damp"></svg>
+ <div class="cap">The scale (<m>m = 2.0</m> kg, <m>k = 200</m> N/m) let go from 5.0 cm with three values of <m>b</m> in kg/s.</div>
+ <div class="tbl-wrap"><table class="tbl"><tr><th>case</th><th>when</th><th>what you see</th></tr>
+  <tr><td>underdamped</td><td><m>b^2 &lt; 4mk</m></td><td>swings, shrinking</td></tr>
+  <tr><td>critically damped</td><td><m>b^2 = 4mk</m></td><td>fastest return without crossing (from rest)</td></tr>
+  <tr><td>overdamped</td><td><m>b^2 > 4mk</m></td><td>slow creep back</td></tr></table></div>
+</section>
+
+<!-- 17 -->
+<section class="pg" data-ep="3" data-t="03 Why it decays">
+ <h2 class="sec">Why it is true</h2>
+ <p class="physu7p">Try <m>x = e^{rt}</m> (<a href="u12.html#u58">maths chapter 12</a>). Every derivative gives a factor <m>r</m>:</p>
+ <div class="proof"><h4>Solve for r</h4><ol>
+  <li><m>(mr^2 + br + k)e^{rt} = 0</m></li>
+  <li><m>e^{rt}</m> is never zero, so <m>mr^2 + br + k = 0</m></li>
+  <li><m>r = −γ ± \sqrt{γ^2 − ω_0^2}</m></li>
+  <li>If <m>γ &lt; ω_0</m> the root is imaginary: <m>r = −γ ± iω_1</m>. The real part gives the shrinking <m>e^{−γt}</m>, the imaginary part gives the cosine.</li></ol><div class="qed">∎</div></div>
+ <h2 class="sec">Where the energy goes</h2>
+ <p class="physu7p">Differentiate <m>E = \frac{1}{2}mv^2 + \frac{1}{2}kx^2</m>:</p>
+ <div class="al"><span><m>\frac{dE}{dt}</m></span><span>= <m>v(mx'' + kx)</m></span><span></span><span>= <m>v(−bv) = −bv^2</m></span></div>
+ <p class="physu7p">Never positive: drag only removes energy (it becomes heat). With light damping the amplitude falls like <m>e^{−γt}</m> and the energy, which goes as amplitude², like <m>e^{−2γt}</m>.</p>
+ <div class="cm"><div class="say j" data-mood="happy"><div>So a car's shock absorber is there to eat energy.</div></div>
+  <div class="say d" data-mood="happy"><div>Yes. Engineers tune it so a bump dies out after about one bounce: firm enough to stop wobbling, soft enough to be comfortable.</div></div></div>
+</section>
+
+<!-- 18 -->
+<section class="pg" data-ep="3" data-t="03 Resonance">
+ <p class="physu7p">Now push with a force <m>F_0 cos ω_d t</m>, where <m>ω_d</m> is <b>your</b> rhythm. After the start-up wobble dies out, the system moves at <m>ω_d</m> with a steady amplitude <m>A</m>.</p>
+ <div class="board"><h4>Driven oscillator</h4>
+  <span class="m eq">m x'' + b x' + kx = F_0 cos ω_d t</span>
+  <span class="m eq">A = \frac{F_0}{\sqrt{(k − mω_d^2)^2 + (bω_d)^2}}</span></div>
+ <h2 class="sec">Why: three arrows</h2>
+ <p class="physu7p">Put <m>x = A cos(ω_d t − δ)</m> in. Spring and mass give <m>(k − mω_d^2)A cos(…)</m>. Drag gives <m>−bω_d A sin(…)</m>, a quarter cycle ahead. A quarter cycle apart means “at right angles”, so their sizes add by Pythagoras to give <m>F_0</m>.</p>
+ <svg class="fig" viewBox="0 0 360 160" id="phasor"></svg>
+ <svg class="fig" viewBox="0 0 360 220" id="res"></svg>
+ <div class="cap">Scale with <m>F_0 = 2.0</m> N. Peak near <m>ω_0 = 10</m> rad/s. Less damping: taller, sharper.</div>
+ <div class="cm"><div class="say j" data-mood="wow"><div>The swing does not “know”. Pushes at its own rhythm arrive with the motion every time, so they stack up!</div></div></div>
+</section>
+
+<!-- 19 -->
+<section class="pg" data-ep="3" data-t="03 Examples 7–9">
+ <div class="ex"><h4><span>Example 7</span>Scale: <m>m = 2.0</m> kg, <m>k = 200</m> N/m, <m>b = 4.0</m> kg/s. When is the swing half as big?</h4><div class="sol"><b>Solution</b>
+  <m>γ = \frac{4.0}{4.0} = 1.0</m> s⁻¹<span class="why">b over 2m.</span>
+  <m>b^2 = 16 &lt; 4mk = 1600</m><span class="why">Underdamped, so it swings.</span>
+  <m>e^{−1.0 t} = 0.50</m>, so <m>t = ln 2 = 0.69</m> s<span class="why">Take ln of both sides.</span>
+  <div class="ans">after about 0.69 s</div></div></div>
+ <div class="ex"><h4><span>Example 8</span>Same scale, pushed with <m>F_0 = 2.0</m> N. Find <m>A</m> at <m>ω_d = 5</m>, 10 and 20 rad/s.</h4><div class="sol"><b>Solution</b>
+  5: <m>\sqrt{150^2 + 20^2} = 151</m>, <m>A = 0.013</m> m<span class="why">Slow push: mostly the spring resists.</span>
+  10: <m>\sqrt{0^2 + 40^2} = 40</m>, <m>A = 0.050</m> m<span class="why">Spring and mass cancel. Only drag resists.</span>
+  20: <m>\sqrt{600^2 + 80^2} = 605</m>, <m>A = 0.0033</m> m<span class="why">Fast push: inertia resists.</span>
+  <div class="ans">1.3 cm, 5.0 cm, 0.33 cm</div></div></div>
+ <div class="ex"><h4><span>Example 9</span>One car wheel carries <m>m = 300</m> kg on a spring <m>k = 3.0 × 10^4</m> N/m. Road bumps are 4.0 m apart (made-up). Which speed shakes it most?</h4><div class="sol"><b>Solution</b>
+  <m>ω_0 = \sqrt{\frac{30000}{300}} = 10</m> rad/s, <m>f_0 = \frac{10}{2π} = 1.59</m> Hz<span class="why">Natural rhythm.</span>
+  Bumps per second <m>= \frac{v}{4.0}</m><span class="why">Driving frequency.</span>
+  <m>v = 1.59 × 4.0 = 6.4</m> m/s<span class="why">Match the two.</span>
+  <div class="ans">about 6.4 m/s (23 km/h), if damping is light</div></div></div>
+</section>
+
+<!-- 20 -->
+<section class="pg" data-ep="3" data-t="03 Practice and mistakes">
+ <div class="prob"><div class="goalmini">You can handle damping and driving.</div><h4>Problem set 3</h4>
+  <div class="parts">
+   <div class="part">(1) <m>m = 0.50</m> kg, <m>k = 50</m> N/m, <m>b = 1.0</m> kg/s. Find <m>γ</m> and <m>ω_1</m>. <button class="reveal" data-a="#γ = 1.0# s⁻¹, #ω_0 = 10#, #ω_1 = \sqrt{100 − 1} = 9.95# rad/s. Damping barely changes the rhythm.">Answer</button></div>
+   <div class="part">(2) With <m>γ = 1.0</m> s⁻¹, what fraction of the amplitude is left after 3.0 s? <button class="reveal" data-a="#e^{−3.0} = 0.050#, about 5%.">Answer</button></div>
+   <div class="part">(3) <m>m = 1.0</m> kg, <m>k = 100</m> N/m. Critical <m>b</m>? <button class="reveal" data-a="#b = 2 \sqrt{mk} = 2 × 10 = 20# kg/s.">Answer</button></div>
+   <div class="part">(4) <m>m = 2.0</m>, <m>k = 200</m>, <m>b = 8.0</m>, <m>F_0 = 4.0</m> N, <m>ω_d = 10</m>. Amplitude? <button class="reveal" data-a="#k − mω_d^2 = 0#, so #A = \frac{F_0}{bω_d} = \frac{4.0}{80} = 0.050# m.">Answer</button></div>
+   <div class="part">(5) Why do soldiers “break step” on a light bridge? <button class="reveal" data-a="So their steps do not push all together at one frequency that could match the bridge's own.">Answer</button></div>
+  </div></div>
+ <div class="cm"><span class="nar">Jun at the swing again</span>
+  <div class="say j" data-mood="proud"><div>“Push faster, get a bigger swing. Faster is more energy.”</div></div>
+  <div class="say d" data-mood="point"><div>Example 8: pushing at 20 instead of 10 made the motion 15 times <b>smaller</b>.</div></div>
+  <div class="say j" data-mood="think"><div>Timing matters, not hurry.</div></div></div>
+ <div class="warn"><h4>Common mistake</h4>
+  <p class="no">The amplitude grows with the driving frequency.</p>
+  <p class="yes">It peaks near <m>ω_0</m> and falls off on both sides. With some damping it never becomes infinite.</p></div>
+ <div class="further"><div class="tag">Think further</div><p class="physu7p">With <b>no</b> damping and <m>ω_d = ω_0</m>, what does the formula say, and what really happens?</p>
+  <div class="part"><button class="reveal" data-a="The formula divides by zero: there is no steady amplitude. The swing grows like #t sin ω_0 t# until something breaks or Hooke's law stops holding.">Show idea</button></div></div>
+</section>
+
+<!-- 21 -->
+<section class="pg" data-t="Together">
+ <div class="together"><div class="tag">Together</div>
+  <p class="physu7p">A 0.50 kg cart on a spring with <m>k = 8.0</m> N/m is pulled 0.30 m and let go (no friction). Tap a tile, then its box.</p>
+  <p class="physu7p">Step 1. <m>ω = \sqrt{k ÷ m} =</m> <span class="blank" data-k="4.0 rad/s"></span></p>
+  <p class="physu7p">Step 2. Position: <m>x =</m> <span class="blank" data-k="0.30 cos 4t"></span></p>
+  <p class="physu7p">Step 3. Velocity: <m>v =</m> <span class="blank" data-k="−1.2 sin 4t"></span></p>
+  <p class="physu7p">Step 4. Largest acceleration <m>=</m> <span class="blank" data-k="4.8 m/s²"></span></p>
+  <p class="physu7p">Step 5. Energy <m>= \frac{1}{2}kA^2 =</m> <span class="blank" data-k="0.36 J"></span></p>
+  <div class="picks"><button>0.36 J</button><button>−1.2 sin 4t</button><button>4.0 rad/s</button><button>4.8 m/s²</button><button>0.30 cos 4t</button></div>
+  <p class="done">Done! Check: <m>\frac{1}{2}(0.50)(1.2)^2 = 0.36</m> J at the middle too.</p></div>
+ <svg class="fig" viewBox="0 0 360 180" id="cart"></svg>
+ <div class="cap">The cart's position for two periods, <m>T = 1.57</m> s each.</div>
+ <div class="cm"><div class="say j" data-mood="happy"><div>Two facts at the start, and I know the whole future of the cart.</div></div></div>
+</section>
+
+<!-- 22 -->
+<section class="pg explore" data-t="Explore: buildings that sway">
+ <div class="strip"><div class="n">✦</div><div><small>Explore &amp; connect · BC</small><h1>Buildings that sway</h1></div></div>
+ <div class="cm"><span class="nar">The Big One</span>
+  <p class="physu7p">Coastal BC sits by the Cascadia subduction zone, which can make very large earthquakes. The ground shakes back and forth: a <b>driving force</b>. Each building has its own natural period. A rough rule of thumb is about 0.1 s per storey.</p>
+  <svg class="fig" viewBox="0 0 360 240" id="quake"></svg>
+  <div class="cap">Rule-of-thumb periods, not measurements.</div>
+  <div class="say j" data-mood="think"><div>So the same quake can shake one building hard and its neighbour less.</div></div></div>
+ <p class="physu7p">Engineers add dampers, or set a building on soft pads (<b>base isolation</b>) so its period becomes much longer than the fastest shaking. In Taipei 101, a steel ball of about 660 tonnes hangs as a pendulum near the top and moves against the sway.</p>
+ <div class="further"><div class="tag">Try it</div><p class="physu7p">A 20-storey tower, by the rule of thumb. What length of simple pendulum has the same period?</p>
+  <div class="part"><button class="reveal" data-a="#T ≈ 2.0# s. #L = \frac{gT^2}{4π^2} ≈ 1.0# m. A real tower damper is tuned by its length, mass and extra damping.">Show idea</button></div></div>
+</section>
+
+<!-- 23 -->
+<section class="pg tool" data-t="Tech tool: the resonance lab">
+ <div class="strip"><div class="n">⚙</div><div><small>Tech tool</small><h1>The resonance lab</h1></div></div>
+ <div class="cm">
+  <label>mass m: <b id="physu7om"></b><input type="range" id="physu7m" min="0.5" max="8" step="0.5" value="2"></label>
+  <label>spring k: <b id="physu7ok"></b><input type="range" id="physu7k" min="50" max="400" step="10" value="200"></label>
+  <label>damping b: <b id="physu7ob"></b><input type="range" id="physu7b" min="1" max="100" step="1" value="4"></label>
+  <label>push rhythm ω<sub>d</sub>: <b id="physu7ow"></b><input type="range" id="physu7w" min="0" max="30" step="0.5" value="5"></label>
+  <div class="cap">Let go from 5.0 cm, no pushing</div>
+  <svg class="fig" viewBox="0 0 360 170" id="sim1"></svg>
+  <div class="cap">Steady amplitude when pushed with 2.0 N</div>
+  <svg class="fig" viewBox="0 0 360 200" id="sim2"></svg>
+  <div class="read"><div>natural ω<sub>0</sub><b id="physu7r0"></b></div><div>period 2π/ω<sub>0</sub><b id="physu7rT"></b></div><div>γ = b/2m<b id="physu7rg"></b></div><div>type<b id="physu7rk"></b></div><div>A at your ω<sub>d</sub><b id="physu7rA"></b></div><div>peak of the curve at<b id="physu7rp"></b></div></div></div>
+ <div class="think"><div class="tag">Try these</div>
+  <div class="q"><b>1</b><div>Start values. Slide <m>ω_d</m> to the peak. How big is <m>A</m> at 10 rad/s? <button class="reveal" data-a="5.0 cm, five times the 1.0 cm of a very slow push.">Answer</button></div></div>
+  <div class="q"><b>2</b><div>Raise <m>b</m> to 40. What changes? <button class="reveal" data-a="Critically damped: the top graph no longer crosses zero, and the peak below disappears.">Answer</button></div></div>
+  <div class="q"><b>3</b><div>Make the mass 8 kg (<m>b = 4</m>). Where is the peak now? <button class="reveal" data-a="#ω_0 = \sqrt{200 ÷ 8} = 5# rad/s. Heavier means a slower rhythm.">Answer</button></div></div></div>
+</section>
+
+<!-- 24 -->
+<section class="pg review" data-t="Review: summary and Basic 1–5">
+ <div class="strip"><div class="n">✔</div><div><small>Chapter review</small><h1>The whole chapter</h1></div></div>
+ <div class="board"><h4>One equation</h4>
+  <span class="m eq">x'' = −ω^2 x</span>
+  <span class="m eq">x = A cos(ωt + φ), T = \frac{2π}{ω}</span></div>
+ <div class="sum"><h4>Where ω comes from</h4><table class="tbl"><tr><th>system</th><th>ω</th></tr>
+  <tr><td>spring and mass</td><td><m>\sqrt{\frac{k}{m}}</m></td></tr>
+  <tr><td>simple pendulum (small)</td><td><m>\sqrt{\frac{g}{L}}</m></td></tr>
+  <tr><td>physical pendulum (small)</td><td><m>\sqrt{\frac{mgd}{I}}</m></td></tr></table></div>
+ <div class="sum"><h4>Sizes and energy</h4><p class="physu7p"><span class="hl"><m>v_{max} = ωA</m>, &nbsp;<m>a_{max} = ω^2 A</m>, &nbsp;<m>E = \frac{1}{2}kA^2</m></span></p></div>
+ <div class="sum"><h4>Damping and driving</h4><p class="physu7p"><span class="hl">amplitude <m>∝ e^{−γt}</m>, <m>γ = \frac{b}{2m}</m>; critical <m>b = 2 \sqrt{mk}</m></span><br>Driven: biggest response near <m>ω_0</m> when damping is light.</p></div>
+ <svg class="fig" viewBox="0 0 360 120" id="flow"></svg>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>1 &nbsp;<m>m = 1.0</m> kg on <m>k = 100</m> N/m. Period?</h4>
+  <div class="mc">
+   <button data-w="10 is #ω = \sqrt{100}#, in rad/s, not a time. The period is #2π ÷ 10 = 0.63# s. Rule: T = 2π/ω.">10 s</button>
+   <button data-r="#ω = 10#, #T = \frac{2π}{10} = 0.63# s.">0.63 s</button>
+   <button data-w="You used #2π ÷ 100 = 0.063# and skipped the square root. Here #ω = \sqrt{100} = 10#. Rule: ω = √(k/m).">0.063 s</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>2 &nbsp;<m>x = 0.20 cos 5t</m> (m). Give <m>A</m>, <m>T</m>, <m>v_{max}</m>, <m>a_{max}</m>.</h4>
+  <div class="part"><button class="reveal" data-a="#A = 0.20# m, #T = \frac{2π}{5} = 1.26# s, #v_{max} = 1.0# m/s, #a_{max} = 25 × 0.20 = 5.0# m/s².">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>3 &nbsp;In SHM, where is the speed largest?</h4>
+  <div class="mc">
+   <button data-w="At the ends it stops to turn: speed 0. With #x = cos t#, at #t = 0#, #v = −sin 0 = 0#. Rule: ends have most force, no speed.">at the two ends</button>
+   <button data-r="All the energy is motion energy at #x = 0#.">at the middle</button>
+   <button data-w="At #x = A ÷ 2# the speed is #\sqrt{3} ÷ 2 = 87%# of the top value, not 100%. Rule: top speed is at x = 0.">half way out</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>4 &nbsp;A simple pendulum is 0.50 m long. Period?</h4>
+  <div class="part"><button class="reveal" data-a="#T = 2π \sqrt{\frac{0.50}{9.8}} = 1.42# s.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>5 &nbsp;A spring's amplitude is doubled. Its period…</h4>
+  <div class="mc">
+   <button data-w="Twice the distance, but top speed #ωA# is also twice. #2 ÷ 2 = 1#. Rule: SHM period does not depend on amplitude.">doubles</button>
+   <button data-w="#\sqrt{2}# appears when the mass or length doubles, not the amplitude. #T = 2π \sqrt{m ÷ k}# has no A. Rule: check which letters are in T.">grows by √2</button>
+   <button data-r="#T = 2π \sqrt{m ÷ k}# has no #A#.">stays the same</button>
+  </div></div>
+</section>
+
+<!-- 25 -->
+<section class="pg review boss" data-t="Review: 6–14 boss battle">
+ <div class="strip"><div class="n">☠</div><div><small>Problems 6–14</small><h1>Boss battle!</h1></div></div>
+ <div class="hp">BOSS HP <i></i></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>6 &nbsp;A 0.40 kg mass bobs with <m>T = 0.80</m> s. Find <m>k</m>.</h4>
+  <div class="part"><button class="reveal" data-a="#k = \frac{4π^2 m}{T^2} = \frac{39.48 × 0.40}{0.64} = 25# N/m.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>7 &nbsp;To double a pendulum's period you…</h4>
+  <div class="mc">
+   <button data-w="Twice the length gives #\sqrt{2} = 1.41# times the period: 1 m gives 2.0 s, 2 m gives 2.8 s. Rule: T grows like √L.">double the length</button>
+   <button data-r="#\sqrt{4} = 2#.">make it 4 times longer</button>
+   <button data-w="Mass cancels: a 1 kg and a 0.25 kg bob on 1 m both take 2.0 s. Rule: pendulum period has no mass in it.">use a bob ¼ as heavy</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>8 &nbsp;<m>ω = 10</m> rad/s, <m>A = 0.060</m> m. Speed at <m>x = \frac{A}{2}</m>?</h4>
+  <div class="part"><button class="reveal" data-a="#v = ω \sqrt{A^2 − x^2} = 10 × \sqrt{0.0036 − 0.0009} = 0.52# m/s.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>9 &nbsp;A damped swing falls from 8.0 cm to 4.0 cm in 5.0 s. After 15 s in all it is…</h4>
+  <div class="mc">
+   <button data-w="You subtracted 4 cm each 5 s: #8 − 12 = −4#. An amplitude cannot be negative. Exponential decay multiplies: 8, 4, 2, 1. Rule: equal times, equal factors.">0 cm</button>
+   <button data-r="Three halvings: 8 → 4 → 2 → 1 cm.">1.0 cm</button>
+   <button data-w="2.0 cm is after two halvings, at 10 s. 15 s holds three: #8 × (\frac{1}{2})^3 = 1#. Rule: count the half-times.">2.0 cm</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>10 &nbsp;Find <m>γ</m> for the swing in problem 9.</h4>
+  <div class="part"><button class="reveal" data-a="#e^{−5.0γ} = 0.50#, so #γ = \frac{ln 2}{5.0} = 0.14# s⁻¹.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>11 &nbsp;<m>m = 0.50</m> kg, <m>k = 72</m> N/m, light damping. Which <m>ω_d</m> gives about the biggest swing?</h4>
+  <div class="mc">
+   <button data-w="144 is #k ÷ m#, which is #ω_0^2#. Take the root: #ω_0 = 12#. Rule: resonance is near √(k/m).">144 rad/s</button>
+   <button data-w="1.9 is #f_0 = 12 ÷ 2π#, in Hz. The question asks for rad/s: 12. Rule: ω = 2πf.">1.9 rad/s</button>
+   <button data-r="#ω_0 = \sqrt{144} = 12# rad/s.">12 rad/s</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>12 &nbsp;<m>x = A cos 10t</m>. When does it first reach <m>x = \frac{A}{2}</m>?</h4>
+  <div class="part"><button class="reveal" data-a="#cos 10t = 0.5#, so #10t = \frac{π}{3}# and #t = 0.105# s. That is #T ÷ 6#, not #T ÷ 8#: it starts slowly.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>13 &nbsp;<m>γ = 1.0</m> s⁻¹. About how much <b>energy</b> is left after 1.0 s?</h4>
+  <div class="mc">
+   <button data-w="#e^{−1} = 0.37# is the amplitude fraction. Energy goes as amplitude squared: #0.37^2 = 0.14#. Rule: energy decays like e^(−2γt).">37%</button>
+   <button data-r="#e^{−2.0} = 0.135#.">14%</button>
+   <button data-w="Decay is not “all gone in one γ time”: #e^{−2} = 0.135#, still some left. Rule: an exponential never reaches zero.">0%</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Boss</span>14 &nbsp;A 2.0 kg block on a level frictionless spring (<m>k = 200</m> N/m, <m>A = 0.060</m> m) passes the middle. Then 1.0 kg of clay drops straight onto it and sticks. New amplitude and period?</h4>
+  <div class="part"><button class="reveal" data-a="Before: #v = 10 × 0.060 = 0.60# m/s. Momentum (level): #v = \frac{2.0 × 0.60}{3.0} = 0.40#. New #ω = \sqrt{200 ÷ 3.0} = 8.16#. #A = 0.40 ÷ 8.16 = 0.049# m, #T = 0.77# s.">Show solution</button></div></div>
+ <div class="cm clear"><span class="sfx">Chapter clear!</span>
+  <div class="say j" data-mood="proud"><div>Spring, swing, bridge: all <m>x'' = −ω^2 x</m> wearing different costumes.</div></div></div>
+</section>
+
+<!-- 26 -->
+<section class="pg" data-t="Milestone check">
+ <h2 class="sec">Milestone check</h2>
+ <div class="cm"><svg class="fig" viewBox="0 0 360 130" id="mile"></svg>
+  <div class="say d" data-mood="point"><div>Milestone 3 is first-year mechanics. One of its goals is: <b>model oscillations</b>. Can you do these without looking back?</div></div></div>
+ <div class="prob"><h4>I can write x(t) from the start values.</h4>
+  <div class="part"><m>ω = 5.0</m>, <m>x(0) = 0</m>, <m>v(0) = 2.0</m> m/s. <button class="reveal" data-a="#x = 0.40 sin 5t# (m), since #A ω = 2.0#.">Check</button></div>
+  <a class="physu7go" href="#p5">Not yet? Page 5 ›</a></div>
+ <div class="prob"><h4>I can model a new system.</h4>
+  <div class="part">A system obeys <m>5θ'' = −45θ</m>. Period? <button class="reveal" data-a="#θ'' = −9θ#, #ω = 3#, #T = \frac{2π}{3} = 2.1# s.">Check</button></div>
+  <a class="physu7go" href="#p14">Not yet? Page 14 ›</a></div>
+ <div class="prob"><h4>I can classify damping.</h4>
+  <div class="part"><m>m = 1.0</m> kg, <m>k = 25</m> N/m, <m>b = 12</m> kg/s. Which case? <button class="reveal" data-a="#b^2 = 144 > 4mk = 100#: overdamped.">Check</button></div>
+  <a class="physu7go" href="#p16">Not yet? Page 16 ›</a></div>
+ <div class="cm"><div class="say j" data-mood="wow"><div>Next: gravitation. Planets go round and round. Is that an oscillation too?</div></div>
+  <div class="say d" data-mood="happy"><div>Look at the shadow of a circle again. Page 5 is a good warm-up.</div></div></div>
+</section>
+</div>
+
+<nav id="bar"><button id="prev">‹</button><button id="cbtn">Contents</button><span id="pno"></span><button class="nx" id="next">Next ›</button></nav>
+<div id="toc"><div><h3>Contents</h3><div id="tocl"></div></div></div>
+<script src="book.js"></script>
+<script src="toon.js"></script>
+<script>
+toonFeedback.right=['j','happy'];
+const physu7_K='#1d2433',physu7_B='#2f7de1',physu7_R='#d23c4a',physu7_G='#0e7c75',physu7_V='#7a5cd6',physu7_D='#5b6576';
+const physu7_r=(x,y,w,h,f,o=`stroke="${physu7_K}" stroke-width="2"`)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}" ${o}/>`;
+const physu7_t=(x,y,t,c=physu7_K,a='middle',s=12)=>label(x,y,t,{c,a,s});
+const physu7_c=(x,y,r,f,o=`stroke="${physu7_K}" stroke-width="2"`)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" ${o}/>`;
+const physu7_sfx=(x,y,t,s=24,c=physu7_K)=>`<text x="${x}" y="${y}" text-anchor="middle" font-family="Bangers,Impact,sans-serif" font-size="${s}" fill="${c}">${t}</text>`;
+/* a zig-zag spring from (x1,y) to (x2,y) */
+const physu7_coil=(x1,y,x2,n=9)=>{const w=(x2-x1-16)/n;let d=`M${x1} ${y}h8`;for(let i=0;i<n;i++)d+=`L${x1+8+w*(i+.25)} ${y-10}L${x1+8+w*(i+.75)} ${y+10}`;return stroke(d+`L${x2-8} ${y}H${x2}`,physu7_D,2.5)};
+/* a graph box: returns svg of frame and ticks plus mapping; box = [left, top, width, height] */
+function physu7_axes([l,top,w,h],[x0,x1,y0,y1],xs,ys,xl,yl){
+ const X=x=>l+(x-x0)/(x1-x0)*w,Y=y=>top+h-(y-y0)/(y1-y0)*h;
+ let s=stroke(`M${l} ${top}V${top+h}M${l} ${Y(Math.max(0,y0))}H${l+w}`,'#9aa3b2',1.5);
+ xs.forEach(v=>s+=stroke(`M${X(v)} ${Y(Math.max(0,y0))-4}v8`,physu7_D,1.5)+(v===0&&y0<0?'':label(X(v),top+h+14,v,{c:physu7_D,s:11,halo:true})));
+ ys.forEach(v=>s+=stroke(`M${l-4} ${Y(v)}h8`,physu7_D,1.5)+physu7_t(l-7,Y(v)+4,String(v).replace('-','−'),physu7_D,'end',11));
+ s+=physu7_t(8,top-7,yl,physu7_B,'start',11)+physu7_t(l+w,top+h+28,xl,physu7_D,'end',11);
+ const path=(fn,c=physu7_B,wd=3,o='')=>{let d='';for(let i=0;i<=240;i++){const x=x0+(x1-x0)*i/240;d+=(i?'L':'M')+X(x).toFixed(1)+' '+Y(fn(x)).toFixed(1)}return stroke(d,c,wd,o)};
+ return {X,Y,s,path};
+}
+
+/* cover */
+S('cover',physu7_r(0,0,360,190,'#eaf6ff','rx="12"')+stroke('M60 40H160',physu7_K,5)+stroke('M110 40L66 130',physu7_D,2.5)+physu7_c(66,136,16,physu7_B)
+ +stroke('M110 40L154 130',physu7_D,1.5,'stroke-dasharray="4 4"')+physu7_c(154,136,16,'none',`stroke="${physu7_D}" stroke-width="1.5" stroke-dasharray="4 4"`)
+ +toonAt('j','wow',190,88,1.15)+toonAt('d','point',270,90,1.05)+physu7_sfx(266,46,'BOING! SWING!',27,physu7_R)+stroke('M70 170q15-10 30 0t30 0t30 0',physu7_B,2.5));
+
+/* salmon on a hanging scale */
+S('scale',bg(180,'#eaf6ff')+physu7_r(0,150,360,30,'#cfa676','')+stroke('M20 16H200M28 16V150',physu7_K,6)
+ +stroke('M120 18V30l-10 6l20 9l-20 9l20 9l-20 9l10 6v8',physu7_D,2.5)+physu7_r(84,86,72,8,'#c8d2e0')+stroke('M90 90L120 108L150 90',physu7_D,1.5)
+ +`<path d="M80 122q32-26 70 0q-38 24-70 0zM146 122l22-14v28z" fill="#ff9d86" stroke="${physu7_K}" stroke-width="2"/>`+physu7_c(94,118,2.5,physu7_K,'')
+ +arrow(184,100,184,62,physu7_R,3)+arrow(184,108,184,146,physu7_R,3)+physu7_sfx(225,108,'BOING!',26,physu7_R)+toonAt('j','wow',266,76,1.1));
+
+/* spring force in three places */
+{let s=bg(190);[[30,120,'stretched or squashed?',0]];
+ const row=(y,bx,tag,dir)=>{s+=stroke(`M30 ${y-22}V${y+18}`,physu7_K,5)+physu7_coil(32,y,bx)+physu7_r(bx,y-16,36,32,'#ffd5cc')+physu7_t(bx+18,y+4,'m')+physu7_t(352,y+4,tag,physu7_D,'end',11);
+  if(dir)s+=arrow(bx+18,y-23,bx+18+dir*46,y-23,physu7_R,3)};
+ s+=stroke('M168 14V176',physu7_G,1.5,'stroke-dasharray="5 4"')+physu7_t(168,186,'x = 0',physu7_G);
+ row(42,86,'x &lt; 0: push →',1);row(98,150,'x = 0: F = 0',0);row(154,214,'x > 0: pull ←',-1);S('fbd',s)}
+
+/* circle and its shadow */
+{const cx=90,cy=80,r=58,a=Math.PI/3,px=cx+r*Math.cos(a),py=cy-r*Math.sin(a);
+ S('circle',bg(180)+physu7_c(cx,cy,r,'none',`stroke="${physu7_D}" stroke-width="2"`)+stroke(`M${cx} ${cy}L${px} ${py}`,physu7_K,2.5)+stroke(`M${cx} ${cy}H${cx+r}`,physu7_D,1,'stroke-dasharray="3 3"')
+ +physu7_c(px,py,7,physu7_B)+stroke(`M${px} ${py+8}V158`,physu7_B,1.5,'stroke-dasharray="4 4"')+stroke(`M${cx-r-10} 158H${cx+r+10}`,physu7_K,2)+physu7_c(px,158,7,physu7_R)
+ +physu7_t(cx-r,175,'−A')+physu7_t(cx,175,'0')+physu7_t(cx+r,175,'A')+physu7_t(cx+27,cy-6,'ωt',physu7_B)+physu7_t(cx+4,cy-30,'A')
+ +physu7_t(260,60,'blue dot: circle, ω rad/s',physu7_B)+physu7_t(260,100,'red shadow:',physu7_R)+physu7_t(260,118,'x = A cos ωt',physu7_R,'middle',14))}
+
+/* x, v, a of the scale */
+{let s=bg(330);const row=(top,fn,m,c,yl)=>{const g=physu7_axes([52,top,288,62],[0,1.2566,-m,m],[],[-m,0,m],'',yl);s+=g.s+g.path(fn,c)+[0.314,0.628,0.942].map(v=>stroke(`M${g.X(v)} ${top}v62`,'#c3cad6',1,'stroke-dasharray="3 3"')).join('');return g};
+ row(26,t=>5*Math.cos(10*t),5,physu7_B,'x (cm)');row(122,t=>-.5*Math.sin(10*t),.5,physu7_G,'v (m/s)');const g=row(218,t=>-5*Math.cos(10*t),5,physu7_R,'a (m/s²)');
+ [0,.314,.628,.942,1.257].forEach((v,i)=>s+=physu7_t(g.X(v),298,['0','0.31','0.63','0.94','1.26'][i],physu7_D,i===4?'end':'middle',11));
+ S('xva',s+physu7_t(196,320,'t (s)',physu7_D))}
+
+/* energy bars */
+{let s=bg(170);[['x = 0',0,.25],['x = 3 cm',.09,.16],['x = 5 cm',.25,0]].forEach(([n,u,k],i)=>{const x=50+i*105,h=v=>v*340;
+  s+=physu7_r(x,130-h(u),30,h(u),physu7_B,'')+physu7_r(x+34,130-h(k),30,h(k),physu7_G,'')+stroke(`M${x-6} 130h76`,physu7_K,2)+physu7_t(x+32,148,n)
+  +physu7_t(x+15,124-h(u),u.toFixed(2),physu7_B,'middle',11)+physu7_t(x+49,124-h(k),k.toFixed(2),physu7_G,'middle',11)});
+ S('bars',s+physu7_t(10,16,'Energy (J), total 0.25',physu7_K,'start',11)+physu7_t(350,16,'blue: spring · green: motion',physu7_D,'end',11)+physu7_t(180,165,'distance from rest',physu7_D,'middle',11))}
+
+/* twin swings */
+{const sw=(x,len,who)=>stroke(`M${x} 22l-34 ${len}M${x} 22l-6 ${len}`,physu7_D,2)+physu7_r(x-44,22+len,44,8,'#ffc93c')+who;
+ S('swing',bg(190,'#eaf6ff')+physu7_r(0,172,360,18,'#cfe3b0','')+stroke('M40 172L66 22H300L326 172',physu7_K,6)
+ +sw(150,100,toonAt('j','happy',92,62,.95))+sw(262,100,toonAt('d','think',210,66,.9))+physu7_sfx(184,62,'CREAK…',20,physu7_D))}
+
+/* pendulum forces */
+{const px=150,py=24,L=150,q=.5,bx=px+L*Math.sin(q),by=py+L*Math.cos(q),W=56,tx=Math.cos(q),ty=-Math.sin(q);
+ S('pfbd',bg(230)+stroke(`M${px-40} ${py}H${px+40}`,physu7_K,5)+stroke(`M${px} ${py}V${py+L+16}`,physu7_D,1.5,'stroke-dasharray="5 4"')+stroke(`M${px} ${py}L${bx} ${by}`,physu7_K,2)
+ +physu7_c(bx,by,12,physu7_B)+arrow(bx,by,bx,by+W,physu7_R,3)+arrow(bx,by,bx-48*Math.sin(q),by-48*Math.cos(q),physu7_G,3)
+ +arrow(bx,by,bx-W*Math.sin(q)*tx,by-W*Math.sin(q)*ty,physu7_V,3)
+ +stroke(`M${px} ${py+44}A44 44 0 0 0 ${px+44*Math.sin(q)} ${py+44*Math.cos(q)}`,physu7_B,2)+physu7_t(px+14,py+62,'θ',physu7_B,'middle',15)
+ +physu7_t(bx+16,by+W,'mg',physu7_R,'start')+physu7_t(bx-14,by-46,'tension',physu7_G,'start')+physu7_t(bx-52,by+40,'mg sin θ',physu7_V,'end')+physu7_t((px+bx)/2+12,(py+by)/2-4,'L','#1d2433','start',14)
+ +physu7_t(300,60,'pivot at top',physu7_D))}
+
+/* T squared against L */
+{const g=physu7_axes([48,26,290,136],[0,1.6,0,7],[0,.5,1,1.5],[2,4,6],'L (m)','T² (s²)');
+ S('tsq',bg(200)+g.s+g.path(L=>4.028*L)+[.25,.5,1,1.5].map(L=>physu7_c(g.X(L),g.Y(4.028*L),5,physu7_R)).join('')+physu7_t(g.X(.62),g.Y(5.2),'slope 4.03 s²/m',physu7_B))}
+
+/* rod pendulum */
+S('rod',bg(170)+stroke('M90 20H150',physu7_K,5)+stroke('M120 22L162 145',physu7_D,12)+physu7_c(120,22,5,physu7_K,'')+stroke('M120 22V160',physu7_D,1.5,'stroke-dasharray="4 4"')+physu7_c(141,83.5,6,physu7_R)
+ +physu7_t(154,82,'centre of mass',physu7_R,'start')+physu7_t(116,58,'d = 0.50 m',physu7_K,'end')+physu7_t(176,142,'rod, L = 1.0 m',physu7_K,'start'));
+
+/* swaying footbridge */
+{let s=bg(170,'#eaf6ff')+`<path d="M0 90H30V170H0zM330 90H360V170H330z" fill="#8fa37a"/>`+stroke('M30 40V112M330 40V112',physu7_K,6)+stroke('M30 44Q180 150 330 44',physu7_D,2)+stroke('M30 112Q180 136 330 112',physu7_K,6)+stroke('M30 96Q180 114 330 96',physu7_D,1.5,'stroke-dasharray="6 5"');
+ s+=toonAt('j','wow',122,62,.75)+toonAt('d','wow',192,68,.7)+arrow(150,146,104,146,physu7_R,3)+arrow(210,146,256,146,physu7_R,3)+physu7_sfx(180,30,'SWAY… SWAY…',22,physu7_R)+stroke('M40 162q20-8 40 0t40 0t40 0t40 0t40 0t40 0t40 0',physu7_B,2);
+ S('bridge',s)}
+
+/* free motion x(t) in cm from 5 cm, at rest */
+function physu7_free(m,k,b){const g=b/(2*m),d=k/m-g*g;
+ if(d>1e-9){const w=Math.sqrt(d);return t=>5*Math.exp(-g*t)*(Math.cos(w*t)+g/w*Math.sin(w*t))}
+ if(d>-1e-9)return t=>5*(1+g*t)*Math.exp(-g*t);
+ const s=Math.sqrt(-d),r1=-g+s,r2=-g-s;return t=>5*(r2*Math.exp(r1*t)-r1*Math.exp(r2*t))/(r2-r1)}
+{const g=physu7_axes([44,24,300,150],[0,3,-5,5],[1,2,3],[-5,0,5],'t (s)','x (cm)');
+ S('damp',bg(210)+g.s+[[4,physu7_B],[40,physu7_G],[120,physu7_R]].map(([b,c])=>g.path(physu7_free(2,200,b),c,2.5)).join('')
+ +physu7_t(100,16,'b = 4',physu7_B)+physu7_t(180,16,'b = 40 (critical)',physu7_G)+physu7_t(290,16,'b = 120',physu7_R))}
+
+/* three arrows */
+S('phasor',bg(160)+arrow(60,124,240,124,physu7_B,3)+arrow(240,124,240,30,physu7_R,3)+arrow(60,124,238,31,physu7_K,3)
+ +physu7_t(150,144,'(k − mω²)A',physu7_B)+physu7_t(248,82,'bωA',physu7_R,'start')+physu7_t(130,66,'push F₀',physu7_K,'end',14)+stroke('M228 124v-12h12',physu7_D,1.5)+physu7_t(96,118,'δ',physu7_D,'middle',14));
+
+/* resonance curves, amplitude in cm for F0 = 2 N */
+const physu7_amp=(m,k,b,w)=>200/Math.hypot(k-m*w*w,b*w);
+{const g=physu7_axes([44,24,300,160],[0,25,0,5.5],[0,5,10,15,20,25],[1,3,5],'ω_d (rad/s)'.replace('_d','<tspan dy="3" font-size="9">d</tspan><tspan dy="-3">&#8203;</tspan>'),'A (cm)');
+ S('res',bg(220)+g.s+g.path(w=>physu7_amp(2,200,4,w))+g.path(w=>physu7_amp(2,200,12,w),physu7_R,2.5)+stroke(`M${g.X(10)} 30V184`,'#9aa3b2',1,'stroke-dasharray="4 4"')
+ +physu7_t(g.X(11),38,'b = 4',physu7_B,'start')+physu7_t(g.X(12.5),g.Y(1.7),'b = 12',physu7_R,'start')+[5,10,20].map(w=>physu7_c(g.X(w),g.Y(physu7_amp(2,200,4,w)),4,physu7_B)).join(''))}
+
+/* together cart */
+{const g=physu7_axes([46,26,296,120],[0,3.1416,-.3,.3],[],[-.3,0,.3],'t (s)','x (m)');
+ S('cart',bg(180)+g.s+g.path(t=>.3*Math.cos(4*t))+[[1.5708,'1.57'],[3.1416,'3.14']].map(([v,l])=>stroke(`M${g.X(v)} ${g.Y(0)-4}v8`,physu7_D,1.5)+physu7_t(g.X(v)-3,g.Y(0)+18,l,physu7_D,'middle',11)+physu7_c(g.X(v),g.Y(.3),4,physu7_R)).join(''))}
+
+/* buildings */
+{let s=bg(240,'#eaf6ff')+physu7_r(0,170,360,70,'#cfa676','');[[34,30,2,'2 storeys','T ≈ 0.2 s'],[140,66,10,'10 storeys','T ≈ 1 s'],[252,132,20,'20 storeys','T ≈ 2 s']].forEach(([x,h,n,a,b])=>{s+=physu7_r(x,170-h,64,h,'#c8d2e0');for(let i=1;i<Math.min(n,12);i++)s+=stroke(`M${x+8} ${170-h*i/Math.min(n,12)}h48`,physu7_D,1);s+=physu7_t(x+32,190,a)+physu7_t(x+32,206,b,physu7_B)});
+ S('quake',s+arrow(112,228,70,228,physu7_R,3)+arrow(248,228,290,228,physu7_R,3)+physu7_t(180,232,'ground shakes',physu7_R,'middle',11))}
+
+/* review flow and milestone */
+{const box=(x,y,w,t,f)=>physu7_r(x,y,w,30,f,`stroke="${physu7_K}" stroke-width="2" rx="8"`)+physu7_t(x+w/2,y+20,t);
+ S('flow',bg(120)+box(8,45,96,'pull back','#ffd5cc')+arrow(106,60,128,60)+box(130,45,100,'x″ = −ω²x','#fff3c4')+arrow(232,60,254,60)+box(256,45,96,'cos wave','#cfe3fb')
+ +physu7_t(180,24,'add drag: it shrinks',physu7_R)+physu7_t(180,104,'add a rhythmic push: resonance',physu7_G))}
+S('mile',bg(130,'#fff7e8')+stroke('M24 104C110 40 200 130 330 44',physu7_D,4,'stroke-dasharray="8 7"')+[[24,104],[100,78],[180,85],[255,82]].map(([x,y],i)=>physu7_c(x,y,13,i===2?'#ffc93c':'#fff')+physu7_t(x,y+4,i+1)).join('')
+ +stroke('M330 44V14',physu7_K,3)+`<path d="M330 14l-28 8 28 9z" fill="${physu7_R}"/>`+physu7_t(180,116,'milestone 3 of 5')+physu7_t(120,26,'first-year mechanics'));
+
+/* the resonance lab */
+{const $=id=>document.getElementById('physu7'+id);
+ const draw=()=>{const m=+$('m').value,k=+$('k').value,b=+$('b').value,w=+$('w').value,w0=Math.sqrt(k/m),g=b/(2*m),disc=b*b-4*m*k,
+   p2=w0*w0-2*g*g,wp=p2>0?Math.sqrt(p2):0,A=physu7_amp(m,k,b,w),Ap=physu7_amp(m,k,b,wp),static_=200/k;
+  $('om').textContent=m.toFixed(1)+' kg';$('ok').textContent=k+' N/m';$('ob').textContent=b+' kg/s';$('ow').textContent=w.toFixed(1)+' rad/s';
+  $('r0').textContent=w0.toFixed(1)+' rad/s';$('rT').textContent=(2*Math.PI/w0).toFixed(2)+' s';$('rg').textContent=g.toFixed(2)+' s⁻¹';
+  $('rk').textContent=Math.abs(disc)<1e-9?'critical':disc<0?'underdamped':'overdamped';
+  $('rA').textContent=A.toFixed(2)+' cm';$('rp').textContent=wp?wp.toFixed(1)+' rad/s':'no peak';
+  const a=physu7_axes([44,20,300,120],[0,3,-5,5],[1,2,3],[-5,0,5],'t (s)','x (cm)');S('sim1',bg(170)+a.s+a.path(physu7_free(m,k,b)));
+  /* the height follows the tallest point so every curve fits */
+  const top=Math.max(Ap,static_)*1.15,step=[.1,.2,.5,1,2,5,10,20].find(v=>top/v<=4)||50,ys=[];for(let v=step;v<=top;v+=step)ys.push(+v.toFixed(1));
+  const c=physu7_axes([44,20,300,148],[0,30,0,top],[0,10,20,30],ys,'push rhythm (rad/s)','A (cm)');
+  S('sim2',bg(200)+c.s+c.path(x=>physu7_amp(m,k,b,x))+stroke(`M${c.X(w0)} 20V168`,'#9aa3b2',1,'stroke-dasharray="4 4"')+physu7_t(c.X(w0)+3,30,'ω₀',physu7_D,'start')+physu7_c(c.X(w),c.Y(A),6,physu7_R))};
+ ['m','k','b','w'].forEach(i=>$(i).oninput=draw);draw()}
+</script>
+</body>
+</html>

@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Physics U6: Angular momentum</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=STIX+Two+Text:ital,wght@0,500;1,500&family=Bangers&display=swap">
+<link rel="stylesheet" href="book.css">
+<style>
+/* this chapter only (shared look: book.css) */
+.ex h4 .m,.ex h4 .m span{color:inherit;font-weight:inherit;margin:0}
+.parts .part>span{flex:1 1 100%}
+.physu6p{font-size:15px}
+.physu6go{display:block;margin-top:6px;font-size:13px;font-weight:700;color:var(--teal2)}
+</style>
+</head>
+<body>
+<div id="book">
+
+<!-- 1 -->
+<section class="pg" data-t="Cover">
+ <div class="cm cover">
+  <span class="six">U6</span>
+  <span class="ep">PHYSICS · UNIVERSITY YEAR 1</span>
+  <h1>Angular momentum</h1>
+  <p style="color:#1d2433;font-weight:700">Why a spinning top stays up</p>
+  <svg class="fig" viewBox="0 0 360 190" id="cover"></svg>
+ </div>
+ <div class="quote">A top that is not spinning falls over at once. Spin it, and it stands there, slowly circling. Gravity pulls just as hard. So why does it not fall?<small>You will answer this on page 7.</small></div>
+ <div class="cast">
+  <div><svg viewBox="0 0 80 80" data-who="j" data-mood="happy"></svg><span><b>Jun</b><br>First-year student. Just survived rotation. Still a bit dizzy.</span></div>
+  <div><svg viewBox="0 0 80 80" data-who="d" data-mood="point"></svg><span><b>Professor Delta</b><br>A cat shaped like Δ, the sign for “change”.</span></div>
+ </div>
+ <div class="mapc">
+  <div><b>?</b>Get ready<em style="margin-left:auto;color:var(--dim);font-style:normal">p. 2</em></div>
+  <div><b>01</b>L = Iω<em style="margin-left:auto;color:var(--dim);font-style:normal">p. 3</em></div>
+  <div><b>02</b>Conservation<em style="margin-left:auto;color:var(--dim);font-style:normal">p. 10</em></div>
+  <div><b style="color:var(--teal)">✎</b>Together<em style="margin-left:auto;color:var(--dim);font-style:normal">p. 16</em></div>
+  <div><b style="color:var(--coral)">✦</b>Explore: orbits and tides<em style="margin-left:auto;color:var(--dim);font-style:normal">p. 17</em></div>
+  <div><b style="color:var(--blue)">⚙</b>Tech tool: spinning chair<em style="margin-left:auto;color:var(--dim);font-style:normal">p. 18</em></div>
+  <div><b style="color:var(--violet)">✔</b>Review and boss battle<em style="margin-left:auto;color:var(--dim);font-style:normal">p. 19</em></div>
+  <div><b style="color:var(--violet)">⚑</b>Milestone check<em style="margin-left:auto;color:var(--dim);font-style:normal">p. 22</em></div>
+ </div>
+ <div class="hint">Swipe left or tap Next to turn the page →</div>
+</section>
+
+<!-- 2 -->
+<section class="pg" data-t="Get ready">
+ <div class="cm"><span class="nar">Warm-up</span>
+  <div class="say j" data-mood="think"><div>Momentum, but for spinning?</div></div>
+  <div class="say d" data-mood="happy"><div>Exactly. Six old facts first.</div></div></div>
+ <div class="ready"><div class="from">Physics 4 · Momentum</div>
+  <h4>1 &nbsp;Momentum of 2.0 kg moving at 3.0 m/s?</h4>
+  <div class="part"><button class="reveal" data-a="#p = mv = 2.0 × 3.0 = 6.0# kg·m/s, in the direction of motion.">Show answer</button></div>
+  <a class="physu6go" href="phys4.html">Rusty? Physics chapter 4 ›</a></div>
+ <div class="ready"><div class="from">Physics 4 · Impulse</div>
+  <h4>2 &nbsp;A 10 N force acts for 0.50 s. Change in momentum?</h4>
+  <div class="part"><button class="reveal" data-a="#Δp = FΔt = 10 × 0.50 = 5.0# kg·m/s.">Show answer</button></div></div>
+ <div class="ready"><div class="from">Physics U5 · Torque</div>
+  <h4>3 &nbsp;20 N pushes at right angles, 0.30 m from a hinge. Torque?</h4>
+  <div class="part"><button class="reveal" data-a="#τ = rF = 0.30 × 20 = 6.0# N·m.">Show answer</button></div>
+  <a class="physu6go" href="physu5.html">Rusty? Physics U5 ›</a></div>
+ <div class="ready"><div class="from">Physics U5 · Moment of inertia</div>
+  <h4>4 &nbsp;Solid disk, 2.0 kg, radius 0.30 m. <m>I</m> about its centre?</h4>
+  <div class="part"><button class="reveal" data-a="#I = \frac{1}{2}MR^2 = \frac{1}{2}(2.0)(0.090) = 0.090# kg·m².">Show answer</button></div></div>
+ <div class="ready"><div class="from">Maths 5 · Product rule</div>
+  <h4>5 &nbsp;Differentiate <m>f(t)g(t)</m>.</h4>
+  <div class="part"><button class="reveal" data-a="#f′g + fg′#. Each factor takes its turn to change.">Show answer</button></div>
+  <a class="physu6go" href="w5.html#p26">Rusty? Maths chapter 5 ›</a></div>
+ <div class="ready"><div class="from">Maths 10 · Integrals</div>
+  <h4>6 &nbsp;Find <m>∫_0^2 6t dt</m>.</h4>
+  <div class="part"><button class="reveal" data-a="#3t^2# from 0 to 2: 12.">Show answer</button></div>
+  <a class="physu6go" href="w10.html">Rusty? Maths chapter 10 ›</a></div>
+</section>
+
+<!-- 3 -->
+<section class="pg" data-ep="1" data-t="01 The wheel and the chair">
+ <div class="strip"><div class="n">01</div><div><small>Episode 1 <span class="stars" data-ep="1"></span></small><h1>L = Iω</h1></div></div>
+ <div class="goal"><b>Learning<br>goal</b><div>Measure “amount of spin”, give it a direction, and see what changes it.</div></div>
+ <p class="lead">Momentum says how hard it is to stop something moving. Spinning things need their own version. It runs from bike wheels to planets.</p>
+ <div class="cm">
+  <span class="nar">A science club in Vancouver (story, made-up numbers)</span>
+  <svg class="fig" viewBox="0 0 360 190" id="hold"></svg>
+  <div class="say j" data-mood="wow"><div>I hold a spinning bike wheel by its axle and try to tilt it. It twists sideways in my hands!</div></div>
+  <div class="say d" data-mood="happy"><div>Your wheel has a lot of <b>angular momentum</b>, and it has a direction. Changing the direction takes a torque.</div></div>
+ </div>
+ <div class="think"><div class="tag">Think first</div>
+  <div class="q"><b>1</b><div>Which is harder to stop: a fast wheel or a slow one? <button class="reveal" data-a="The fast one. Same wheel, more ω, more spin to remove.">Answer</button></div></div>
+  <div class="q"><b>2</b><div>Same speed of spin: a heavy rim or a light rim? <button class="reveal" data-a="The heavy rim. It has a bigger I. So the amount of spin should use both I and ω.">Answer</button></div></div>
+ </div>
+</section>
+
+<!-- 4 -->
+<section class="pg" data-ep="1" data-t="01 The definition">
+ <div class="cm"><div class="say d" data-mood="point"><div>Start with one small particle. Take its momentum <m>p = mv</m> and see how it goes <b>around</b> a chosen point O.</div></div></div>
+ <svg class="fig" viewBox="0 0 360 190" id="cross"></svg>
+ <div class="cap">Only the part of p across the line from O counts.</div>
+ <div class="board"><h4>Angular momentum</h4>
+  <span class="m eq">L = r × p</span>
+  <span class="m eq">\t{size: } L = rp sin φ = mvd</span>
+  <span class="m eq">\t{rigid body: } L = Iω</span>
+  <small><br><m>r</m>: arrow from O to the particle. <m>φ</m>: angle between <m>r</m> and <m>p</m>. <m>d = r sin φ</m>: shortest distance from O to the line of motion. Units: kg·m²/s. <m>L = Iω</m> is for a rigid body turning about a fixed axis of symmetry.</small></div>
+ <p class="physu6p"><b>Cross product</b> <m>r × p</m>: a new arrow of size <m>rp sin φ</m>, at right angles to both. <b>Right-hand rule</b>: curl your fingers the way it goes round; your thumb points along <m>L</m>. Counter-clockwise on this page means out of the page, ⊙. (Arrows and the dot product: <a href="u7.html#p4">Maths U7</a>. The cross product is new here.)</p>
+ <div class="side tip"><b>Note</b><span><m>L</m> depends on the point you choose. Always say “about which point or axis”.</span></div>
+</section>
+
+<!-- 5 -->
+<section class="pg" data-ep="1" data-t="01 How we know">
+ <h2 class="sec">Why it is true</h2>
+ <div class="proof"><h4>Torque changes L</h4><ol>
+  <li>Differentiate <m>L = r × p</m> with the product rule (<a href="w5.html#p26">Maths chapter 5</a>). The order stays.</li>
+  <li><m>\frac{dL}{dt} = \frac{dr}{dt} × p + r × \frac{dp}{dt}</m></li>
+  <li>First term: <m>v × mv = 0</m>, since parallel arrows have <m>sin φ = 0</m></li>
+  <li>Second: <m>\frac{dp}{dt} = F</m>, so <m>\frac{dL}{dt} = r × F = τ</m></li></ol><div class="qed">∎</div></div>
+ <div class="proof"><h4>Where Iω comes from</h4>
+  <svg class="fig" viewBox="0 0 360 140" id="bits"></svg><ol>
+  <li>A bit <m>m_{i}</m> at distance <m>r_{i}</m> from the axis moves at <m>v_{i} = r_{i}ω</m>, at right angles to <m>r_{i}</m></li>
+  <li>Its share along the axis: <m>m_{i}r_{i}v_{i} = m_{i}r_{i}^2ω</m></li>
+  <li>Add: <m>L = (Σm_{i}r_{i}^2)ω = Iω</m></li></ol><div class="qed">∎</div></div>
+ <p class="physu6p">For a lopsided body, <m>Iω</m> gives only the part of <m>L</m> along the axis.</p>
+ <div class="tbl-wrap"><table class="tbl"><tr><th>straight line</th><th>turning</th></tr>
+  <tr><td><m>p = mv</m></td><td><m>L = Iω</m></td></tr>
+  <tr><td><m>F = \frac{dp}{dt}</m></td><td><m>τ = \frac{dL}{dt}</m></td></tr>
+  <tr><td><m>Δp = ∫F dt</m></td><td><m>ΔL = ∫τ dt</m></td></tr></table></div>
+</section>
+
+<!-- 6 -->
+<section class="pg" data-ep="1" data-t="01 Examples 1–3">
+ <div class="ex"><h4><span>Example 1</span>A bike wheel: treat it as a hoop, 2.0 kg, radius 0.32 m, turning at 25 rad/s. Find <m>L</m>.</h4><div class="sol"><b>Solution</b>
+  <m>I = MR^2 = 2.0 × 0.32^2 = 0.205</m> kg·m²<span class="why">Hoop from the <a href="physu5.html#p9">U5 table</a>.</span>
+  <m>L = Iω = 0.205 × 25 = 5.1</m> kg·m²/s<span class="why">Direction: along the axle, right-hand rule.</span>
+  <div class="ans">5.1 kg·m²/s along the axle</div></div></div>
+ <div class="ex"><h4><span>Example 2</span>A 1.2 kg gull glides at 9.0 m/s in a straight line that passes 4.0 m from a dock post. <m>L</m> about the post?</h4><div class="sol"><b>Solution</b>
+  <svg class="fig" viewBox="0 0 360 150" id="gull"></svg>
+  <m>L = mvd = 1.2 × 9.0 × 4.0 = 43</m> kg·m²/s<span class="why">d is the shortest distance to the line.</span>
+  <span class="why">r and φ keep changing, but r sin φ stays 4.0 m. No torque, so L is constant, even with nothing going round!</span>
+  <div class="ans">43 kg·m²/s, constant</div></div></div>
+ <div class="ex"><h4><span>Example 3</span>A grinding wheel (<m>I = 0.40</m> kg·m²) spins at 50 rad/s. A brake torque of 2.5 N·m acts. Time to stop?</h4><div class="sol"><b>Solution</b>
+  <m>L = 0.40 × 50 = 20</m> kg·m²/s<span class="why">Spin to remove.</span>
+  <m>Δt = \frac{ΔL}{τ} = \frac{20}{2.5} = 8.0</m> s<span class="why">Constant torque: ΔL = τΔt.</span>
+  <div class="ans">8.0 s</div></div></div>
+</section>
+
+<!-- 7 -->
+<section class="pg" data-ep="1" data-t="01 Why the top stays up">
+ <div class="cm"><span class="nar">The big question</span>
+  <svg class="fig" viewBox="0 0 360 200" id="top"></svg>
+  <div class="say j" data-mood="confused"><div>Gravity pulls the top down. So it should fall down!</div></div>
+  <div class="say d" data-mood="point"><div>Gravity gives a <b>torque</b>, and the torque is <b>sideways</b>. So <m>L</m> moves sideways.</div></div></div>
+ <p class="physu6p">The weight <m>Mg</m> acts at distance <m>d</m> from the tip. Its torque <m>τ = r × F</m> is horizontal and at right angles to <m>L</m>. In a short time <m>dt</m>, <m>L</m> gains <m>dL = τ dt</m>. A change at right angles turns an arrow without changing its length.</p>
+ <svg class="fig" viewBox="0 0 360 190" id="pre"></svg>
+ <div class="cap">Seen from above: each small dL = τ dt swings L round a circle.</div>
+ <div class="board"><h4>Precession of a fast top</h4>
+  <span class="m eq">Ω = \frac{τ}{L_{\t{flat}}} = \frac{Mgd}{Iω}</span>
+  <small><br><b>Precession</b>: the axis slowly circles the vertical at rate <m>Ω</m>. With tilt <m>β</m> from vertical, <m>τ = Mgd sin β</m> and <m>L_{\t{flat}} = L sin β</m>, so the tilt cancels. Needs <m>ω</m> much bigger than <m>Ω</m>.</small></div>
+ <div class="see"><b>See</b><div class="physu6p">No spin means no <m>L</m> to turn. The torque builds <m>L</m> about a sideways axis: the top simply falls. As friction slows a top, <m>Ω</m> grows, it wobbles, and down it goes.</div></div>
+</section>
+
+<!-- 8 -->
+<section class="pg" data-ep="1" data-t="01 Examples 4–5">
+ <div class="ex"><h4><span>Example 4</span>Toy top (made-up): 0.10 kg, <m>I = 5.0 × 10^{−5}</m> kg·m², <m>d = 0.040</m> m, <m>ω = 200</m> rad/s. Find <m>Ω</m> and the time for one circle.</h4><div class="sol"><b>Solution</b>
+  <m>L = Iω = 0.010</m> kg·m²/s
+  <m>τ = Mgd = 0.10 × 9.8 × 0.040 = 0.039</m> N·m<span class="why">For an axis lying flat. The tilt cancels anyway.</span>
+  <m>Ω = \frac{0.0392}{0.010} = 3.9</m> rad/s<span class="why">Much less than 200, so the model is fine.</span>
+  <m>T = \frac{2π}{Ω} = 1.6</m> s
+  <div class="ans">3.9 rad/s, one circle in 1.6 s</div></div></div>
+ <div class="ex"><h4><span>Example 5</span>The bike wheel of Example 1 hangs by one end of its axle, 0.10 m from the wheel. The axle stays level. What does it do?</h4><div class="sol"><b>Solution</b>
+  <svg class="fig" viewBox="0 0 360 150" id="rope"></svg>
+  <m>τ = Mgd = 2.0 × 9.8 × 0.10 = 1.96</m> N·m
+  <m>Ω = \frac{τ}{L} = \frac{1.96}{5.12} = 0.38</m> rad/s<span class="why">It swings round the rope instead of dropping.</span>
+  <m>\frac{2π}{0.383} = 16</m> s<span class="why">One slow lap.</span>
+  <div class="ans">level wheel circles once in about 16 s</div></div></div>
+</section>
+
+<!-- 9 -->
+<section class="pg" data-ep="1" data-t="01 Practice and mistakes">
+ <div class="prob"><div class="goalmini">You can find L.</div><h4>Problem set 1</h4>
+  <div class="parts">
+   <div class="part">(1) Disk, 3.0 kg, radius 0.20 m, at 10 rad/s. <m>L</m>? <button class="reveal" data-a="#I = \frac{1}{2}(3.0)(0.040) = 0.060#; #L = 0.60# kg·m²/s.">Answer</button></div>
+   <div class="part">(2) A 0.50 kg ball circles at radius 0.80 m, speed 3.0 m/s. <m>L</m> about the centre? <button class="reveal" data-a="#L = mvr = 0.50 × 3.0 × 0.80 = 1.2# kg·m²/s.">Answer</button></div>
+   <div class="part">(3) A 0.17 kg puck slides at 30 m/s on a line passing 2.0 m from a goalpost. <m>L</m> about the post? <button class="reveal" data-a="#mvd = 0.17 × 30 × 2.0 = 10# kg·m²/s.">Answer</button></div>
+   <div class="part">(4) Torque 4.0 N·m for 3.0 s. Change in <m>L</m>? <button class="reveal" data-a="#ΔL = τΔt = 12# kg·m²/s.">Answer</button></div>
+   <div class="part">(5) A top is spun twice as fast. What happens to <m>Ω</m>? <button class="reveal" data-a="It halves: #Ω = \frac{Mgd}{Iω}#.">Answer</button></div>
+  </div></div>
+ <div class="cm"><span class="nar">Jun's homework: the gull is now 5.0 m from the post</span>
+  <div class="say j" data-mood="proud"><div>“<m>L = mvr = 1.2 × 9.0 × 5.0 = 54</m>.”</div></div>
+  <div class="say d shout" data-mood="wow"><div><span class="sfx s">SQUAWK!</span> The same gull, with no force, changed its <m>L</m>?</div></div></div>
+ <div class="warn"><h4>Common mistake</h4>
+  <p class="no"><m>L = mvr</m> for any <m>r</m>.</p>
+  <p class="yes"><m>L = mvr sin φ</m>. Here <m>sin φ = \frac{4.0}{5.0}</m>, so <m>L = 54 × 0.80 = 43</m>.</p></div>
+ <div class="further"><div class="tag">Think further</div>
+  <div class="part"><button class="reveal" data-a="Zero. The line passes through the post, so #d = 0#. Moving fast is not enough: it must pass to one side.">The gull flies straight at the post. L about the post?</button></div></div>
+</section>
+
+<!-- 10 -->
+<section class="pg" data-ep="2" data-t="02 The skater">
+ <div class="strip"><div class="n">02</div><div><small>Episode 2 <span class="stars" data-ep="2"></span></small><h1>Conservation</h1></div></div>
+ <div class="goal"><b>Learning<br>goal</b><div>Know when <m>L</m> stays the same, and use that to predict new spin rates.</div></div>
+ <div class="cm"><span class="nar">A winter evening at the Robson Square rink (story)</span>
+  <svg class="fig" viewBox="0 0 360 190" id="skate"></svg>
+  <div class="say j" data-mood="wow"><div>She pulled her arms in and suddenly spins three times faster. Nobody pushed her!</div></div>
+  <div class="say d" data-mood="happy"><div>Nobody gave her a torque. So one number cannot change.</div></div></div>
+ <p class="physu6p">Made-up model: arms out <m>I = 3.6</m> kg·m² at 5.0 rad/s. Arms in <m>I = 1.2</m> kg·m².</p>
+ <div class="think"><div class="tag">Think first</div>
+  <div class="q"><b>1</b><div>What is <m>L</m> before? <button class="reveal" data-a="#L = Iω = 3.6 × 5.0 = 18# kg·m²/s.">Answer</button></div></div>
+  <div class="q"><b>2</b><div>If <m>L</m> stays 18, what is <m>ω</m> with arms in? <button class="reveal" data-a="#\frac{18}{1.2} = 15# rad/s: I is one third, so ω is three times.">Answer</button></div></div>
+ </div>
+</section>
+
+<!-- 11 -->
+<section class="pg" data-ep="2" data-t="02 The law">
+ <div class="board"><h4>Conservation of angular momentum</h4>
+  <span class="m eq">\t{If } Στ_{ext} = 0, \t{ then } L \t{ is constant}</span>
+  <span class="m eq">I_1ω_1 = I_2ω_2</span>
+  <small><br><m>Στ_{ext}</m>: net torque from <b>outside</b> the system. It works axis by axis: no outside torque about one axis keeps <m>L</m> about that axis, even if forces act.</small></div>
+ <h2 class="sec">Why it is true</h2>
+ <svg class="fig" viewBox="0 0 360 150" id="pair"></svg>
+ <div class="proof"><h4>Inside forces cancel</h4><ol>
+  <li>For the whole system, <m>\frac{dL}{dt} = Σ r_{i} × F_{i}</m></li>
+  <li>Inside forces come in pairs, <m>F</m> and <m>−F</m> (Newton's third law)</li>
+  <li>The pair gives <m>(r_1 − r_2) × F</m>. If <m>F</m> acts along the line joining them, this is zero</li>
+  <li>Only outside torques are left: <m>\frac{dL}{dt} = Στ_{ext}</m></li></ol><div class="qed">∎</div></div>
+ <p class="physu6p">The skater's muscles are inside forces. The ice gives almost no torque about her axis. This is a separate law from <m>p</m> and energy conservation.</p>
+</section>
+
+<!-- 12 -->
+<section class="pg" data-ep="2" data-t="02 How we know">
+ <h2 class="sec">The spinning-chair test</h2>
+ <svg class="fig" viewBox="0 0 360 170" id="chair"></svg>
+ <p class="physu6p">Made-up model: Jun plus chair <m>I = 1.2</m> kg·m², and two 3.0 kg dumbbells at distance <m>r</m>: <m>I = 1.2 + 2(3.0)r^2</m>. Start at <m>r = 0.80</m> m and 2.0 rad/s.</p>
+ <table class="tbl"><tr><th><m>r</m> (m)</th><th>0.80</th><th>0.50</th><th>0.20</th></tr>
+  <tr><td><m>I</m> (kg·m²)</td><td>5.04</td><td>2.70</td><td>1.44</td></tr>
+  <tr><td><m>ω</m> (rad/s)</td><td>2.0</td><td>3.7</td><td>7.0</td></tr>
+  <tr><td><m>L = Iω</m></td><td>10.1</td><td>10.1</td><td>10.1</td></tr></table>
+ <svg class="fig" viewBox="0 0 360 180" id="wi"></svg>
+ <div class="cap">Model curve ω = 10.08 / I. In a real lab, friction in the bearing slowly lowers L.</div>
+ <div class="side tip"><b>Try it</b><span>With an adult, on a sturdy swivel chair, spin gently. Arms in, faster. Arms out, slower.</span></div>
+</section>
+
+<!-- 13 -->
+<section class="pg" data-ep="2" data-t="02 Examples 6–8">
+ <div class="ex"><h4><span>Example 6</span>A diver leaves the board with <m>I = 14</m> kg·m² at 1.8 rad/s, then tucks to 3.5 kg·m². Turns made in 1.2 s of tuck?</h4><div class="sol"><b>Solution</b>
+  <m>ω_2 = \frac{14 × 1.8}{3.5} = 7.2</m> rad/s<span class="why">Gravity acts at the <a href="physu4.html#p4">centre of mass</a>: no torque about it.</span>
+  <m>\frac{7.2 × 1.2}{2π} = 1.4</m> turns<span class="why">Stretched out it would be only 0.34.</span>
+  <div class="ans">7.2 rad/s, 1.4 turns</div></div></div>
+ <div class="ex"><h4><span>Example 7</span>A resting merry-go-round (solid disk, 120 kg, radius 2.0 m). A 30 kg child runs at 3.0 m/s along the rim direction and jumps on. New <m>ω</m>?</h4><div class="sol"><b>Solution</b>
+  <svg class="fig" viewBox="0 0 360 170" id="merry"></svg>
+  before: <m>L = mvR = 30 × 3.0 × 2.0 = 180</m><span class="why">A straight-line runner has L about the axle. The axle force has no torque there.</span>
+  <m>I = \frac{1}{2}(120)(4.0) + 30(4.0) = 360</m> kg·m²
+  <m>ω = \frac{180}{360} = 0.50</m> rad/s
+  <span class="why">Energy drops from 135 J to 45 J: a sticking collision.</span>
+  <div class="ans">0.50 rad/s</div></div></div>
+ <div class="ex"><h4><span>Example 8</span>A disk (<m>I = 0.020</m>) turns at 6.0 rad/s. A still ring (<m>I = 0.010</m>) is dropped on it, centred. Final <m>ω</m> and energy lost?</h4><div class="sol"><b>Solution</b>
+  <m>ω = \frac{0.020 × 6.0}{0.030} = 4.0</m> rad/s<span class="why">Friction between them is an inside torque.</span>
+  <m>K</m>: 0.36 J before, 0.24 J after<span class="why">Rubbing turns 0.12 J into heat.</span>
+  <div class="ans">4.0 rad/s, 0.12 J lost</div></div></div>
+</section>
+
+<!-- 14 -->
+<section class="pg" data-ep="2" data-t="02 Where the energy comes from">
+ <div class="cm"><div class="say j" data-mood="confused"><div>The skater had 45 J, and after, 135 J. Free energy?</div></div>
+  <div class="say d" data-mood="point"><div>Her arms did work pulling inward. Watch it with a puck on a string.</div></div></div>
+ <svg class="fig" viewBox="0 0 360 170" id="puck"></svg>
+ <p class="physu6p">A frictionless table, a string through a hole. The string pulls straight toward the hole, so its torque there is zero.</p>
+ <div class="ex"><h4><span>Example 9</span>A 0.20 kg puck circles at 0.60 m, 1.5 m/s. Pull the string until the radius is 0.20 m.</h4><div class="sol"><b>Solution</b>
+  <m>L = 0.20 × 1.5 × 0.60 = 0.18</m><span class="why">Stays fixed.</span>
+  <m>v_2 = \frac{0.18}{0.20 × 0.20} = 4.5</m> m/s
+  <m>ΔK = \frac{1}{2}(0.20)(4.5^2 − 1.5^2) = 1.8</m> J<br>
+  Check by integrating the tension (<a href="physu3.html#p3">work as an integral, U3</a>) <m>F = \frac{mv^2}{r} = \frac{L^2}{mr^3}</m>:
+  <m>W = ∫_{0.20}^{0.60} \frac{L^2}{mr^3} dr = \frac{L^2}{2m}(\frac{1}{0.04} − \frac{1}{0.36})</m>
+  <m>W = 0.081 × 22.2 = 1.8</m> J<span class="why">The same. Work by the hand became kinetic energy.</span>
+  <div class="ans">4.5 m/s, 1.8 J of work</div></div></div>
+ <svg class="fig" viewBox="0 0 360 190" id="force"></svg>
+ <div class="cap">Tension against radius: 0.75 N at 0.60 m, 20 N at 0.20 m. The shaded area is the work.</div>
+</section>
+
+<!-- 15 -->
+<section class="pg" data-ep="2" data-t="02 Practice and mistakes">
+ <div class="prob"><div class="goalmini">You can use conservation.</div><h4>Problem set 2</h4>
+  <div class="parts">
+   <div class="part">(1) No outside torque, <m>I</m> halves. What happens to <m>ω</m> and <m>K</m>? <button class="reveal" data-a="ω doubles. #K = \frac{L^2}{2I}# doubles too.">Answer</button></div>
+   <div class="part">(2) <m>I = 4.0</m> at 3.0 rad/s changes to <m>I = 1.5</m>. New <m>ω</m>? <button class="reveal" data-a="#ω = \frac{4.0 × 3.0}{1.5} = 8.0# rad/s.">Answer</button></div>
+   <div class="part">(3) Disk (<m>I = 0.50</m>) at 8.0 rad/s; an identical still disk drops on. <button class="reveal" data-a="#ω = \frac{0.50 × 8.0}{1.0} = 4.0# rad/s.">Answer</button></div>
+   <div class="part">(4) Disks on one axle: <m>I = 0.30</m> at +10 rad/s and <m>I = 0.20</m> at −5.0 rad/s couple. <button class="reveal" data-a="#L = 3.0 − 1.0 = 2.0#; #ω = \frac{2.0}{0.50} = 4.0# rad/s, the first disk's way. Signs matter.">Answer</button></div>
+   <div class="part">(5) You walk from the rim to the centre of a turning merry-go-round. <button class="reveal" data-a="It speeds up: your mr² part shrinks, so I drops.">Answer</button></div>
+  </div></div>
+ <div class="cm"><span class="nar">Jun's homework: the skater</span>
+  <div class="say j" data-mood="proud"><div>“Energy is conserved: <m>\frac{1}{2}(3.6)(25) = \frac{1}{2}(1.2)ω^2</m>, so <m>ω = 8.7</m>.”</div></div>
+  <div class="say d" data-mood="point"><div>Her muscles add energy. <m>L</m> is what stays.</div></div></div>
+ <div class="warn"><h4>Common mistake</h4>
+  <p class="no">Keep <m>\frac{1}{2}Iω^2</m> constant.</p>
+  <p class="yes">Keep <m>Iω</m> constant: <m>ω = 15</m> rad/s.</p></div>
+ <div class="further"><div class="tag">Think further</div><p class="physu6p">Jun sits still on the chair (total <m>I = 3.0</m>) holding the Example 1 wheel, axle vertical, <m>L = +5.1</m>. He flips it over.</p>
+  <div class="part"><button class="reveal" data-a="Wheel is now −5.1, so chair and Jun need +10.2 to keep the total +5.1. #ω = \frac{10.2}{3.0} = 3.4# rad/s, the way the wheel first turned.">What happens to Jun?</button></div></div>
+</section>
+
+<!-- 16 -->
+<section class="pg" data-ep="2" data-t="Together">
+ <div class="strip"><div class="n">✎</div><div><small>Together</small><h1>Walk to the middle</h1></div></div>
+ <svg class="fig" viewBox="0 0 360 170" id="walk"></svg>
+ <div class="together"><div class="tag">Together</div>
+  <p class="physu6p">Made-up: merry-go-round disk 100 kg, radius 1.6 m. Jun, 50 kg, stands on the rim. Both turn at 1.0 rad/s. He walks to the centre.</p>
+  <p class="physu6p">Disk: <m>I = \frac{1}{2}MR^2 =</m> <span class="blank" data-k="128"></span></p>
+  <p class="physu6p">At the start, with Jun: <m>I_1 = 128 + 50(1.6)^2 =</m> <span class="blank" data-k="256"></span></p>
+  <p class="physu6p">The quantity that stays the same is <span class="blank" data-k="Iω"></span></p>
+  <p class="physu6p">At the centre: <m>ω_2 =</m> <span class="blank" data-k="2.0"></span> rad/s</p>
+  <div class="picks"><button>2.0</button><button>256</button><button>½Iω²</button><button>128</button><button>Iω</button><button>1.4</button></div>
+  <p class="done">Kinetic energy goes from 128 J to 256 J. Jun's legs did 128 J of work to walk inward.</p></div>
+ <div class="cm"><div class="say j" data-mood="laugh"><div>Walking to the middle felt like climbing a hill!</div></div>
+  <div class="say d" data-mood="happy"><div>Because you had to pull yourself inward. That is work.</div></div></div>
+</section>
+
+<!-- 17 -->
+<section class="pg explore" data-t="Explore: orbits and tides">
+ <div class="strip"><div class="n">✦</div><div><small>Explore &amp; connect</small><h1>Orbits, tides and tail rotors</h1></div></div>
+ <svg class="fig" viewBox="0 0 360 180" id="orbit"></svg>
+ <div class="cap">Not to scale. Gravity points at the Sun, so it has no torque about the Sun.</div>
+ <div class="ex"><h4><span>Worked</span>Earth is 1.47×10¹¹ m from the Sun at its closest, moving at 30.3 km/s. At its farthest, 1.52×10¹¹ m, how fast?</h4><div class="sol"><b>Solution</b>
+  <m>mr_1v_1 = mr_2v_2</m><span class="why">At these two points v is at right angles to r.</span>
+  <m>v_2 = 30.3 × \frac{1.47}{1.52} = 29.3</m> km/s
+  <div class="ans">29.3 km/s: slower when farther</div></div></div>
+ <div class="q"><b>1</b><div>Tides on the BC coast, and everywhere else, rub against the turning Earth. Earth's spin slows. Where does its <m>L</m> go? <button class="reveal" data-a="Mostly to the Moon, which slowly moves away: about 3.8 cm each year, measured with lasers. The day grows by roughly 2 thousandths of a second per century (tides alone about 2.3 ms; measured total about 1.8 ms).">Answer</button></div></div>
+ <div class="q"><b>2</b><div>Why does a helicopter, like those used for mountain rescue, have a tail rotor? <button class="reveal" data-a="The engine spins the main rotor one way, so the body tries to spin the other way. The tail rotor pushes sideways and gives an outside torque that stops it.">Answer</button></div></div>
+</section>
+
+<!-- 18 -->
+<section class="pg tool" data-t="Tech tool: spinning chair">
+ <div class="strip"><div class="n">⚙</div><div><small>Tech tool</small><h1>The spinning chair</h1></div></div>
+ <p class="physu6p">Start with arms out at 0.80 m. Then drag the arms in and watch.</p>
+ <svg class="fig" viewBox="0 0 360 220" id="sim"></svg>
+ <label>Arm distance r <span id="physu6or"></span></label><input type="range" id="physu6r" min="0.2" max="0.8" step="0.05" value="0.8">
+ <label>Each dumbbell <span id="physu6om"></span></label><input type="range" id="physu6m" min="1" max="5" step="0.5" value="3">
+ <label>Starting spin (arms out) <span id="physu6ow"></span></label><input type="range" id="physu6w" min="0.5" max="3" step="0.5" value="2">
+ <div class="read">
+  <div>moment of inertia<b id="physu6I"></b></div><div>spin rate ω<b id="physu6W"></b></div>
+  <div>angular momentum L<b id="physu6L"></b></div><div>kinetic energy<b id="physu6K"></b></div>
+  <div>work since arms out<b id="physu6J"></b></div><div>turns per minute<b id="physu6N"></b></div>
+ </div>
+ <p class="physu6p">Model: <m>I = 1.2 + 2mr^2</m>, no friction. The picture turns at the true rate.</p>
+ <div class="q"><b>?</b><div>Which number never moves when you slide <m>r</m>? <button class="reveal" data-a="L. You can change it only with the mass or starting-spin sliders, which set up a new experiment.">Answer</button></div></div>
+</section>
+
+<!-- 19 -->
+<section class="pg review" data-t="Review: summary and Basic">
+ <div class="strip"><div class="n">✔</div><div><small>Chapter review</small><h1>Everything on one board</h1></div></div>
+ <div class="board"><h4>Angular momentum</h4>
+  <span class="m eq">L = r × p, L = mvr sin φ</span>
+  <span class="m eq">L = Iω</span>
+  <span class="m eq">Στ = \frac{dL}{dt}, ΔL = ∫τ dt</span>
+  <span class="m eq">Στ_{ext} = 0: I_1ω_1 = I_2ω_2</span>
+  <span class="m eq">Ω = \frac{Mgd}{Iω}, K = \frac{L^2}{2I}</span></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>1 &nbsp;The unit of angular momentum is…</h4>
+  <div class="mc">
+   <button data-w="That is plain momentum, mv. L also has a distance: 2 kg, 3 m/s, 4 m gives #2 × 3 × 4 = 24# kg·m²/s. Rule: L = mvd.">kg·m/s</button>
+   <button data-r="Mass × speed × distance.">kg·m²/s</button>
+   <button data-w="That is N·m, the unit of torque. L is torque times time: 2 N·m for 3 s gives #2 × 3 = 6# kg·m²/s. Rule: ΔL = τΔt.">kg·m²/s²</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>2 &nbsp;Solid disk, 4.0 kg, radius 0.50 m, at 6.0 rad/s. Find <m>L</m>.</h4>
+  <div class="part"><button class="reveal" data-a="#I = \frac{1}{2}(4.0)(0.25) = 0.50# kg·m²; #L = 0.50 × 6.0 = 3.0# kg·m²/s.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>3 &nbsp;A skater pulls her arms in (no friction). What stays the same?</h4>
+  <div class="mc">
+   <button data-w="ω changes. With #L = 18#: #I = 3.6# gives 5 rad/s, #I = 1.2# gives 15 rad/s. Rule: ω = L ÷ I.">ω</button>
+   <button data-w="Her arms do work: #K# goes from 45 J to 135 J. Rule: inside forces can change energy.">K</button>
+   <button data-r="No outside torque about her axis.">L</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>4 &nbsp;Torque 5.0 N·m acts for 4.0 s on a resting wheel, <m>I = 2.5</m> kg·m². Final <m>ω</m>?</h4>
+  <div class="part"><button class="reveal" data-a="#ΔL = 5.0 × 4.0 = 20#; #ω = \frac{20}{2.5} = 8.0# rad/s.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>5 &nbsp;A 2.0 kg particle moves at 3.0 m/s on a line 0.50 m from O. <m>L</m> about O?</h4>
+  <div class="mc">
+   <button data-r="#mvd = 2.0 × 3.0 × 0.50 = 3.0#.">3.0</button>
+   <button data-w="That is mv: #2.0 × 3.0 = 6.0#, with no distance. #6.0 × 0.50 = 3.0#. Rule: L = mvd.">6.0</button>
+   <button data-w="You divided by d: #6.0 ÷ 0.50 = 12#. A line through O (d = 0) must give 0. Rule: L = mvd.">12</button>
+  </div></div>
+</section>
+
+<!-- 20 -->
+<section class="pg review" data-t="Review: Standard 06–10">
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>6 &nbsp;With no outside torque, <m>I</m> drops to one third. <m>K</m> becomes…</h4>
+  <div class="mc">
+   <button data-w="K is not conserved here. With #L = 6#: #I = 3# gives #K = 6#, #I = 1# gives 18. Rule: K = L² ÷ 2I.">the same</button>
+   <button data-w="You squared ω (9 times) and forgot I is a third: #9 ÷ 3 = 3#. Rule: K = ½Iω².">9 times</button>
+   <button data-r="#K = \frac{L^2}{2I}#, L fixed.">3 times</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>7 &nbsp;<m>L(t) = 4.0t^2</m> (SI units). Torque at 1.5 s?</h4>
+  <div class="part"><button class="reveal" data-a="#τ = \frac{dL}{dt} = 8.0t = 12# N·m.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>8 &nbsp;A top's spin rate doubles. Its precession rate…</h4>
+  <div class="mc">
+   <button data-w="More spin means more L, harder to turn. With #τ = 1#: #L = 1# gives #Ω = 1#, #L = 2# gives 0.5. Rule: Ω = τ ÷ L.">doubles</button>
+   <button data-r="#Ω = \frac{Mgd}{Iω}#.">halves</button>
+   <button data-w="The torque is unchanged but L is not: #1 ÷ 2 = 0.5#, not 1. Rule: Ω = τ ÷ L.">stays the same</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>9 &nbsp;A 25 kg child running at 2.0 m/s jumps tangentially on the rim of a resting merry-go-round (<m>I = 100</m> kg·m², <m>R = 2.0</m> m). Find <m>ω</m>.</h4>
+  <div class="part"><button class="reveal" data-a="#L = 25 × 2.0 × 2.0 = 100#; #I = 100 + 25(4.0) = 200#; #ω = 0.50# rad/s.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>10 &nbsp;A particle moves in a straight line at constant velocity past O, not through it. Its <m>L</m> about O…</h4>
+  <div class="mc">
+   <button data-w="r grows, but sin φ shrinks to match. With #d = 4#: #r = 5# gives #5 × 0.8 = 4#, #r = 8# gives #8 × 0.5 = 4#. Rule: r sin φ = d.">grows with time</button>
+   <button data-w="Going round is not needed. With #m = 1#, #v = 9#, #d = 4#, L is 36, not 0. Rule: L = mvd.">is zero</button>
+   <button data-r="No force, no torque; mvd is fixed.">is constant, not zero</button>
+  </div></div>
+</section>
+
+<!-- 21 -->
+<section class="pg review boss" data-t="Review: boss battle">
+ <div class="strip"><div class="n">⚔</div><div><small>Challenge</small><h1>Boss battle</h1></div></div>
+ <div class="hp">BOSS HP <i></i></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>11 &nbsp;A 0.50 kg lump of clay at 18 m/s hits a resting door at right angles, 0.90 m from the hinge, and sticks. Door <m>I = 8.1</m> kg·m². <m>ω</m> (rad/s)?</h4>
+  <div class="mc">
+   <button data-w="You left out the clay's own #mr^2 = 0.405#: #8.1 ÷ 8.1 = 1.0#. Use #8.1 ÷ 8.505 = 0.95#. Rule: add every part to I.">1.0</button>
+   <button data-r="#\frac{0.50 × 18 × 0.90}{8.1 + 0.405} = 0.95#. The hinge force has no torque about the hinge.">0.95</button>
+   <button data-w="That is v ÷ r: #18 ÷ 0.90 = 20#, as if the door were not there. Check: #8.5 × 20 = 170#, not 8.1. Rule: L before = L after.">20</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>12 &nbsp;A 0.10 kg puck circles at 0.50 m, 2.0 m/s. The string is pulled to 0.25 m. Find the new speed, the work done and the final tension.</h4>
+  <div class="part"><button class="reveal" data-a="#v = 2.0 × \frac{0.50}{0.25} = 4.0# m/s; #W = 0.80 − 0.20 = 0.60# J; #F = \frac{0.10 × 16}{0.25} = 6.4# N.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>13 &nbsp;A disk (<m>I = 0.60</m>) at 10 rad/s couples to a still disk (<m>I = 0.40</m>). What fraction of <m>K</m> is lost?</h4>
+  <div class="mc">
+   <button data-w="Rubbing makes heat. #ω = 6.0 ÷ 1.0 = 6#: K goes from 30 J to 18 J. Rule: L is kept, K need not be.">0%</button>
+   <button data-w="60% is what remains: #18 ÷ 30 = 0.60#. Lost: #12 ÷ 30 = 0.40#. Rule: lost = before − after.">60%</button>
+   <button data-r="30 J to 18 J: 12 J of 30 J.">40%</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Boss</span>14 &nbsp;Made-up: a star, a uniform ball turning once in 30 days, shrinks to 1/100 of its radius and keeps its mass. New period? How does <m>K</m> change?</h4>
+  <div class="part"><button class="reveal" data-a="#I = \frac{2}{5}MR^2# falls by #10^4#, so ω rises #10^4# times. Period #\frac{30 × 86400}{10^4} = 259# s, about 4.3 minutes. #K = \frac{L^2}{2I}# rises #10^4# times: gravity did the work.">Show solution</button></div></div>
+ <div class="cm clear"><span class="sfx">Chapter clear!</span>
+  <div class="say j" data-mood="proud"><div>No outside torque, no change in L. The top falls sideways, forever turning.</div></div></div>
+</section>
+
+<!-- 22 -->
+<section class="pg" data-t="Milestone check">
+ <h2 class="sec">Milestone check</h2>
+ <div class="cm"><svg class="fig" viewBox="0 0 360 130" id="mile"></svg>
+  <div class="say d" data-mood="point"><div>Milestone 3 asks you to solve rotation and angular momentum problems. Try these without looking back.</div></div></div>
+ <div class="prob"><h4>I can use torque as dL/dt.</h4>
+  <div class="part"><m>τ = 3.0t^2</m> on a resting wheel, <m>I = 2.0</m>. <m>ω</m> at 2.0 s? <button class="reveal" data-a="#L = ∫_0^2 3.0t^2 dt = 8.0#; #ω = 4.0# rad/s.">Check</button></div>
+  <a class="physu6go" href="#p5">Not yet? Page 5 ›</a></div>
+ <div class="prob"><h4>I can say why L is conserved.</h4>
+  <div class="part">Explain it in two lines. <button class="reveal" data-a="#\frac{dL}{dt} = Στ#. Inside torques cancel in pairs, so with no outside torque the derivative is zero and L is constant.">Check</button></div>
+  <a class="physu6go" href="#p11">Not yet? Page 11 ›</a></div>
+ <div class="prob"><h4>I can solve a changing-I problem.</h4>
+  <div class="part">Disk <m>I = 200</m> with a 50 kg person at 2.0 m, turning at 1.5 rad/s. They walk to the centre. <m>ω</m>? <button class="reveal" data-a="#I_1 = 200 + 50(4.0) = 400#, #I_2 = 200#; #ω = \frac{400 × 1.5}{200} = 3.0# rad/s.">Check</button></div>
+  <a class="physu6go" href="#p16">Not yet? Page 16 ›</a></div>
+ <div class="cm"><div class="say j" data-mood="wow"><div>What if something goes back and forth instead of round and round?</div></div>
+  <div class="say d" data-mood="happy"><div>Then you get springs and pendulums. Next chapter: oscillations.</div></div></div>
+</section>
+</div>
+
+<nav id="bar"><button id="prev">‹</button><button id="cbtn">Contents</button><span id="pno"></span><button class="nx" id="next">Next ›</button></nav>
+<div id="toc"><div><h3>Contents</h3><div id="tocl"></div></div></div>
+<script src="book.js"></script>
+<script src="toon.js"></script>
+<script>
+toonFeedback.right=['j','happy'];
+/* keep a question's words and maths in one line of text */
+document.querySelectorAll('.parts .part').forEach(p=>{const b=p.querySelector('.reveal'),t=document.createElement('span');while(p.firstChild!==b)t.append(p.firstChild);p.prepend(t)});
+
+const physu6_K='#1d2433',physu6_B='#2f7de1',physu6_R='#d23c4a',physu6_G='#0e7c75',physu6_V='#7a5cd6',physu6_Y='#ffc93c',physu6_D='#5b6576';
+const physu6_r=(x,y,w,h,f,o='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}" ${o}/>`;
+const physu6_t=(x,y,t,c=physu6_K,a='middle',s=12)=>label(x,y,t,{c,a,s});
+const physu6_c=(x,y,r,f,o=`stroke="${physu6_K}" stroke-width="2"`)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" ${o}/>`;
+const physu6_e=(x,y,rx,ry,f,o=`stroke="${physu6_K}" stroke-width="2"`)=>`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${f}" ${o}/>`;
+/* curved arrow on an ellipse (screen angles in degrees, a0 -> a1) */
+const physu6_arc=(x,y,rx,ry,a0,a1,c=physu6_R,w=3)=>{const P=a=>[x+rx*Math.cos(a*Math.PI/180),y+ry*Math.sin(a*Math.PI/180)];let d='';for(let i=0;i<=30;i++){const[p,q]=P(a0+(a1-a0)*i/30);d+=(i?'L':'M')+p.toFixed(1)+' '+q.toFixed(1)}
+ const[ex,ey]=P(a1),[bx,by]=P(a1-(a1>a0?6:-6)),dir=Math.atan2(ey-by,ex-bx),h=b=>`${(ex-9*Math.cos(dir+b)).toFixed(1)} ${(ey-9*Math.sin(dir+b)).toFixed(1)}`;return stroke(d+`M${h(.5)}L${ex.toFixed(1)} ${ey.toFixed(1)}L${h(-.5)}`,c,w)};
+/* graph with labelled ticks */
+function physu6_graph(id,fn,t0,t1,x1,y1,xs,ys,xl,yl,extra=()=>''){
+ const H=+document.getElementById(id).viewBox.baseVal.height,X=x=>44+x/x1*296,Y=y=>H-32-y/y1*(H-60);
+ let s=bg(H)+stroke(`M44 20V${H-32}H346`,'#9aa3b2',1.5);
+ xs.forEach(v=>s+=stroke(`M${X(v)} ${H-36}v8`,physu6_D,1.5)+physu6_t(X(v),H-17,v,physu6_D,'middle',11));
+ ys.forEach(v=>s+=stroke(`M40 ${Y(v)}h8`,physu6_D,1.5)+physu6_t(36,Y(v)+4,v,physu6_D,'end',11));
+ let d='';for(let i=0;i<=80;i++){const t=t0+(t1-t0)*i/80;d+=(i?'L':'M')+X(t).toFixed(1)+' '+Y(fn(t)).toFixed(1)}
+ S(id,s+extra(X,Y,d)+stroke(d,physu6_B,3)+physu6_t(12,14,yl,physu6_B,'start',11)+physu6_t(350,H-4,xl,physu6_D,'end',11))}
+/* a top: tip at (x,y), leaning q radians from vertical */
+const physu6_top=(x,y,q,k=1)=>`<g transform="translate(${x} ${y}) rotate(${q*180/Math.PI}) scale(${k})"><path d="M0 0L-42 -48Q0 -72 42 -48Z" fill="#ffd5cc" stroke="${physu6_K}" stroke-width="2.5" stroke-linejoin="round"/>${physu6_e(0,-51,42,9,physu6_Y)}${stroke('M0 -51V-82',physu6_K,6)}</g>`;
+
+S('cover',physu6_r(0,0,360,190,'#eaf6ff','rx="12"')+physu6_r(20,166,320,10,'#c9a26b')+physu6_top(180,166,.26,1.15)+physu6_arc(202,73,44,13,200,500)
+ +toonAt('j','wow',266,84,1.05)+toonAt('d','point',16,86,1)+`<text x="180" y="30" text-anchor="middle" font-family="Bangers,Impact,sans-serif" font-size="24" fill="${physu6_K}">WHY DOESN'T IT FALL?</text>`);
+
+/* holding a spinning wheel */
+S('hold',physu6_r(0,0,360,190,'#fff7e8','rx="10"')+stroke('M60 100H300',physu6_K,6)+physu6_e(180,100,26,74,'none',`stroke="${physu6_K}" stroke-width="8"`)+physu6_e(180,100,26,74,'none','stroke="#9aa3b2" stroke-width="2"')
+ +stroke('M180 26V174M157 66L203 134M203 66L157 134','#9aa3b2',1.5)+physu6_arc(180,100,42,86,-55,55)+arrow(215,100,300,100,physu6_B,4)+physu6_t(282,88,'L',physu6_B,'middle',16)
+ +physu6_c(62,100,11,'#ffd9b8')+physu6_c(298,100,11,'#ffd9b8')+toonAt('j','wow',20,110,.95)+toonAt('d','happy',272,114,.85)+physu6_t(236,30,'spin',physu6_R,'start'));
+
+/* r, p, d */
+S('cross',bg(190)+stroke('M40 50H340',physu6_D,1.5,'stroke-dasharray="5 4"')+stroke('M70 150L220 50',physu6_B,3)+arrow(208,58,220,50,physu6_B,3)+physu6_t(140,118,'r',physu6_B,'start',15)
+ +physu6_c(70,150,6,physu6_K,'')+physu6_t(58,168,'O')+physu6_c(220,50,9,physu6_V)+arrow(230,50,310,50,physu6_R,4)+physu6_t(312,70,'p = mv',physu6_R)
+ +stroke('M70 150V50',physu6_G,3)+stroke('M70 62h12v-12',physu6_G,1.5)+physu6_t(62,106,'d',physu6_G,'end',15)+stroke('M220 50L262 22',physu6_B,1.5,'stroke-dasharray="4 3"')+physu6_arc(220,50,30,30,-34,0,physu6_K,1.5)+physu6_t(264,44,'φ')
+ +physu6_t(200,150,'line of motion is dashed',physu6_D,'start',11)+physu6_t(200,168,'d = r sin φ',physu6_G,'start'));
+
+/* one bit of a turning disk */
+S('bits',physu6_e(150,72,110,44,'#eaf6ff')+stroke('M150 10V130',physu6_K,2,'stroke-dasharray="4 3"')+stroke('M150 72H230',physu6_G,2.5)+physu6_t(192,66,physu6_sub('r','i'),physu6_G)+physu6_c(230,72,8,physu6_V)+arrow(230,72,204,42,physu6_R,3.5)+physu6_t(196,40,physu6_sub('v','i'),physu6_R,'end')+physu6_t(264,70,physu6_sub('m','i'),physu6_V,'start')+arrow(150,40,150,8,physu6_B,4)+physu6_t(162,16,'L',physu6_B,'start',14)+physu6_t(300,128,'axis dashed',physu6_D,'middle',11));
+function physu6_sub(a,b){return `${a}<tspan dy="3" font-size="9">${b}</tspan><tspan dy="-3">&#8203;</tspan>`}
+
+/* gull past a post */
+S('gull',bg(150,'#eaf6ff')+stroke('M10 40H350',physu6_D,1.5,'stroke-dasharray="5 4"')+stroke('M60 128V40',physu6_G,3)+physu6_r(52,122,16,22,'#a9744a',`stroke="${physu6_K}" stroke-width="2"`)+physu6_t(52,88,'4.0 m',physu6_G,'end')
+ +stroke('M60 128L160 40M60 128L260 40',physu6_B,1.5)+[60,160,260].map(x=>stroke(`M${x-14} 34q7 -10 14 4q7 -14 14 -4`,physu6_K,3)).join('')+arrow(278,40,336,40,physu6_R,3.5)+physu6_t(310,60,'9.0 m/s',physu6_R)+physu6_t(78,142,'post',physu6_K,'start')+physu6_t(236,112,'r changes, d does not',physu6_B));
+
+/* top with torque */
+S('top',physu6_r(0,0,360,200,'#fff7e8','rx="10"')+physu6_r(40,176,280,8,'#c9a26b')+stroke('M150 176V20',physu6_D,1.5,'stroke-dasharray="4 3"')+physu6_top(150,176,.45,1.25)
+ +arrow(150,176,232,6+0,physu6_B,4)+physu6_t(240,18,'L (along the axis)',physu6_B,'start')+arrow(179,116,179,172,physu6_R,4)+physu6_t(188,166,'Mg',physu6_R,'start')+physu6_c(150,176,4,physu6_K,'')+physu6_t(128,194,'tip',physu6_K)
+ +physu6_c(294,104,11,'#fff',`stroke="${physu6_V}" stroke-width="2.5"`)+stroke('M287 97l14 14M301 97l-14 14',physu6_V,2.5)+physu6_t(294,134,'τ into page',physu6_V)+toonAt('j','confused',10,104,.85));
+
+/* precession seen from above */
+{const x=170,y=98,r=78,a=-20*Math.PI/180,px=x+r*Math.cos(a),py=y+r*Math.sin(a),tx=px+52*Math.sin(a),ty=py-52*Math.cos(a);
+S('pre',bg(190)+physu6_c(x,y,r,'none',`stroke="${physu6_D}" stroke-width="1.5" stroke-dasharray="5 4"`)+arrow(x,y,px,py,physu6_B,4)+arrow(px,py,tx,ty,physu6_V,4)+physu6_t(x+14,y+32,'L (flat part)',physu6_B)+physu6_t(px+4,py-36,'dL = τ dt',physu6_V,'start')
+ +physu6_arc(x,y,r,r,60,10,physu6_G,3)+physu6_t(px-6,y+66,'Ω',physu6_G,'start',16)+physu6_c(x,y,5,physu6_K,'')+physu6_t(x-8,y+4,'vertical axis',physu6_K,'end',11))}
+
+/* wheel on a rope */
+S('rope',bg(150,'#eef7f2')+stroke('M90 0V78',physu6_K,3)+stroke('M90 78H210',physu6_K,6)+physu6_e(200,78,18,56,'#ffffffaa',`stroke="${physu6_K}" stroke-width="6"`)+arrow(218,78,292,78,physu6_B,4)+physu6_t(284,66,'L',physu6_B,'middle',15)
+ +arrow(200,78,200,142,physu6_R,4)+physu6_t(208,144,'Mg',physu6_R,'start')+stroke('M90 96H200',physu6_G,1.5)+stroke('M90 90v12M200 90v12',physu6_G,1.5)+physu6_t(145,112,'0.10 m',physu6_G)+physu6_arc(90,34,40,12,-20,250,physu6_G,2.5)+physu6_t(46,62,'Ω',physu6_G,'middle',15)+physu6_t(100,14,'rope',physu6_D,'start'));
+
+/* skater: arms out and in */
+{const sk=(x,arm,name,I,w,c)=>{let s=physu6_e(x,158,62,10,'#d7ecfb','stroke="none"')+stroke(`M${x} 80V128M${x} 128L${x-10} 158M${x} 128L${x+10} 150`,physu6_K,5);
+ s+=stroke(arm?`M${x-46} 88L${x} 94L${x+46} 88`:`M${x} 92L${x-13} 108L${x} 112L${x+13} 108L${x} 92`,c,6)+physu6_c(x,66,14,'#ffd9b8')+physu6_arc(x,132,arm?30:24,8,200,500,c,2.5);
+ return s+physu6_t(x,22,name)+physu6_t(x,40,'I = '+I,physu6_D)+physu6_t(x,182,'ω = '+w,c)};
+S('skate',physu6_r(0,0,360,190,'#eef4ff','rx="10"')+sk(90,true,'arms out','3.6 kg·m²','5 rad/s',physu6_B)+sk(270,false,'arms in','1.2 kg·m²','15 rad/s',physu6_R)+arrow(160,100,200,100,physu6_K,3))}
+
+/* internal pair */
+S('pair',bg(150)+physu6_c(60,120,6,physu6_K,'')+physu6_t(46,136,'O')+arrow(60,120,130,52,physu6_D,2)+arrow(60,120,270,52,physu6_D,2)+physu6_t(84,78,physu6_sub('r','1'),physu6_D)+physu6_t(200,100,physu6_sub('r','2'),physu6_D)
+ +stroke('M130 52H270',physu6_D,1.5,'stroke-dasharray="4 3"')+physu6_c(130,52,11,'#ffd5cc')+physu6_c(270,52,11,'#cfe3fb')+arrow(143,52,183,52,physu6_R,4)+arrow(257,52,217,52,physu6_R,4)+physu6_t(166,36,'F',physu6_R,'middle',14)+physu6_t(234,36,'−F',physu6_R,'middle',14)+physu6_t(330,136,'same line',physu6_D,'end'));
+
+/* chair, top view */
+{const one=(x,r,name,w)=>stroke(`M${x-r} 80H${x+r}`,'#ffd9b8',9)+[-1,1].map(k=>physu6_c(x+k*r,80,12,physu6_V)).join('')+physu6_c(x,80,22,'#2f7de1')+physu6_c(x,80,11,'#2b2b38')+physu6_arc(x,80,38,38,230,310)+physu6_t(x,145,name)+physu6_t(x,162,w,physu6_R);
+S('chair',bg(170,'#fff7e8')+one(105,80,'r = 0.80 m','2.0 rad/s')+one(275,20,'r = 0.20 m','7.0 rad/s')+physu6_t(180,20,'seen from above',physu6_D))}
+
+physu6_graph('wi',I=>10.08/I,1.3,5.4,6,8,[1,2,3,4,5,6],[2,4,6,8],'I (kg·m²)','ω (rad/s)',(X,Y)=>[[5.04,2],[2.7,3.73],[1.44,7]].map(([a,b])=>physu6_c(X(a),Y(b),7,physu6_Y)).join(''));
+
+/* merry-go-round */
+S('merry',bg(170,'#eef7f2')+physu6_c(160,85,70,'#ffe9a8')+physu6_c(160,85,5,physu6_K,'')+stroke('M160 85V155',physu6_G,2,'stroke-dasharray="4 3"')+physu6_t(152,118,'2.0 m',physu6_G,'end')
+ +stroke('M20 155H150',physu6_D,1.5,'stroke-dasharray="5 4"')+physu6_c(48,155,10,physu6_R)+arrow(62,155,122,155,physu6_R,3.5)+physu6_t(62,140,'30 kg, 3.0 m/s',physu6_R)+physu6_arc(160,85,52,52,100,-20,physu6_B,3)+physu6_t(294,64,'disk 120 kg',physu6_K)+physu6_t(294,84,'turns after',physu6_B)+physu6_t(294,100,'the jump',physu6_B));
+
+/* puck on a string */
+S('puck',bg(170,'#eaf6ff')+physu6_e(165,70,120,48,'none',`stroke="${physu6_B}" stroke-width="2" stroke-dasharray="5 4"`)+physu6_e(165,70,40,16,'none',`stroke="${physu6_R}" stroke-width="2"`)+physu6_e(165,70,6,3,physu6_K,'')
+ +stroke('M165 70H285',physu6_K,2)+physu6_c(285,70,9,physu6_V)+arrow(285,60,285,20,physu6_B,3.5)+physu6_t(296,30,'1.5 m/s',physu6_B,'start')+stroke('M165 70V140',physu6_K,2,'stroke-dasharray="4 3"')+arrow(165,120,165,162,physu6_R,4)+physu6_t(176,156,'pull',physu6_R,'start')+physu6_t(222,60,'0.60 m')+physu6_t(84,158,'small circle 0.20 m',physu6_R));
+
+physu6_graph('force',r=>.162/(r*r*r)*1,.2,.6,.7,22,[.2,.4,.6],[5,10,15,20],'r (m)','tension (N)',(X,Y,d)=>`<path d="${d}L${X(.6)} ${Y(0)}H${X(.2)}Z" fill="#cfe3fb"/>`+physu6_t(X(.44),Y(6),'area = 1.8 J'));
+
+/* walk to the middle */
+{const m=(x,px,name,w)=>physu6_c(x,82,60,'#ffe9a8')+physu6_c(x,82,4,physu6_K,'')+physu6_c(x+px,82,12,physu6_B)+physu6_arc(x,82,70,70,225,315)+physu6_t(x,160,name+': '+w);
+S('walk',bg(170,'#fff7e8')+m(90,46,'rim','1.0 rad/s')+m(270,0,'centre','ω = ?')+arrow(158,82,202,82,physu6_K,3))}
+
+/* orbit */
+S('orbit',physu6_r(0,0,360,180,'#eef0fb','rx="10"')+physu6_e(180,90,140,66,'none',`stroke="${physu6_D}" stroke-width="1.5" stroke-dasharray="5 4"`)+physu6_c(135,90,20,physu6_Y)+physu6_t(135,128,'Sun')
+ +physu6_c(40,90,9,physu6_B)+arrow(40,80,40,22,physu6_R,3.5)+physu6_t(50,22,'30.3 km/s',physu6_R,'start')+physu6_c(320,90,9,physu6_B)+arrow(320,100,320,140,physu6_R,3.5)+physu6_t(312,158,'29.3 km/s',physu6_R,'end')+stroke('M49 90H115M155 90H311',physu6_G,1.5)+physu6_t(84,84,'closest',physu6_G)+physu6_t(236,84,'farthest',physu6_G));
+
+/* milestone path */
+S('mile',bg(130,'#eef7f2')+stroke('M30 100C100 100 90 45 180 62S270 35 330 40',physu6_K,3,'stroke-dasharray="7 6"')
+ +[[30,100,'U5: rotation','start',18],[180,62,'U6: momentum','middle',180],[330,40,'Milestone 3','end',350]].map(([x,y,n,a,tx],i)=>physu6_c(x,y,9,['#27b3a7',physu6_Y,'#fff'][i])+physu6_t(tx,y+26,n,physu6_K,a)).join('')
+ +stroke('M330 40V12',physu6_K,2)+`<path d="M330 12h22l-6 7 6 7h-22z" fill="${physu6_R}"/>`+toonAt('j','happy',172,0,.55));
+
+/* spinning chair tool: seen from above, turning at the true rate */
+{const $=i=>document.getElementById('physu6'+i);let w=2,r=.8,ang=0,last=null;
+S('sim',bg(220,'#fff7e8')+'<g id="physu6spin"></g>'+physu6_t(12,18,'seen from above',physu6_D,'start',11));
+const spin=document.getElementById('physu6spin'),turn=()=>spin.setAttribute('transform',`rotate(${(ang*180/Math.PI).toFixed(1)} 180 110)`);
+const draw=()=>{r=+$('r').value;const m=+$('m').value,w0=+$('w').value,I0=1.2+2*m*.64,I=1.2+2*m*r*r,L=I0*w0;w=L/I;
+ const K=L*L/(2*I),x=r*120;
+ spin.innerHTML=physu6_c(180,110,96,'none','stroke="#d8c9a6" stroke-width="1.5" stroke-dasharray="4 5"')+stroke(`M${180-x} 110H${180+x}`,'#e8b996',10)+physu6_e(180,110,30,22,'#2f7de1')+physu6_c(180,110,14,'#2b2b38')+`<path d="M174 97h12l-6 -13z" fill="#ffd9b8" stroke="${physu6_K}"/>`+[-1,1].map(k=>physu6_c(180+k*x,110,6+m*2,physu6_V)).join('');
+ $('or').textContent=r.toFixed(2)+' m';$('om').textContent=m.toFixed(1)+' kg';$('ow').textContent=w0.toFixed(1)+' rad/s';
+ $('I').textContent=I.toFixed(2)+' kg·m²';$('W').textContent=w.toFixed(2)+' rad/s';$('L').textContent=L.toFixed(2)+' kg·m²/s';$('K').textContent=K.toFixed(1)+' J';
+ $('J').textContent=Math.max(0,K-L*L/(2*I0)).toFixed(1)+' J';$('N').textContent=(w*60/(2*Math.PI)).toFixed(0)};
+['r','m','w'].forEach(i=>$(i).oninput=draw);draw();turn();
+const step=t=>{if(last!==null){ang=(ang+w*Math.min(.1,(t-last)/1000))%(2*Math.PI);turn()}last=t;requestAnimationFrame(step)};
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches)requestAnimationFrame(step)}
+</script>
+</body>
+</html>
