@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Chemistry U7: Thermodynamics</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=STIX+Two+Text:ital,wght@0,500;1,500&family=Bangers&display=swap">
+<link rel="stylesheet" href="book.css">
+<style>
+/* this chapter only (shared look: book.css) */
+.ex h4 .m,.ex h4 .m span{color:inherit;font-weight:inherit;margin:0}
+.chemu7p{font-size:15px}
+.chemu7go{display:block;margin-top:6px;font-size:13px;font-weight:700;color:var(--teal2)}
+.tbl td,.tbl th{font-size:13px;padding-left:4px;padding-right:4px}
+.ex .sol>b:not(:first-child){color:inherit;margin-right:0}
+.cover .ep{font-size:13px}
+.cover h1{font-size:34px;margin-top:22px}
+.board a{color:#ffe08a}
+.mapc em{margin-left:auto;color:var(--dim);font-style:normal;white-space:nowrap}
+</style>
+</head>
+<body>
+<div id="book">
+
+<!-- 1 -->
+<section class="pg" data-t="Cover">
+ <div class="cm cover">
+  <span class="six">U7</span>
+  <span class="ep">CHEMISTRY · UNIVERSITY YEAR 1<br>GENERAL CHEMISTRY 2</span>
+  <h1>Thermodynamics</h1>
+  <p style="color:#1d2433;font-weight:700">Why some reactions happen by themselves</p>
+  <svg class="fig" viewBox="0 0 360 180" id="chemu7_cover"></svg>
+ </div>
+ <div class="quote">A cold pack turns icy <b>all by itself</b>. It pulls heat <b>in</b>. So why does it happen at all?<small>You will work it out on page 10.</small></div>
+ <div class="cast">
+  <div><svg viewBox="0 0 80 80" data-who="j" data-mood="happy"></svg><span><b>Jun</b><br>First year. Thinks everything rolls downhill in energy.</span></div>
+  <div><svg viewBox="0 0 80 80" data-who="d" data-mood="point"></svg><span><b>Professor Delta</b><br>A cat shaped like Δ. Today: Δ S and Δ G.</span></div>
+ </div>
+ <div class="mapc">
+  <div><b>?</b>Get ready<em>p. 2</em></div>
+  <div><b>01</b>Entropy<em>p. 3</em></div>
+  <div><b>02</b>Gibbs free energy<em>p. 9</em></div>
+  <div><b>03</b>ΔG and K<em>p. 14</em></div>
+  <div><b style="color:var(--teal)">✎</b>Together<em>p. 20</em></div>
+  <div><b style="color:var(--coral)">✦</b>Explore: coupling<em>p. 21</em></div>
+  <div><b style="color:var(--blue)">⚙</b>Tech tool: ΔG lab<em>p. 22</em></div>
+  <div><b style="color:var(--violet)">✔</b>Review and boss battle<em>p. 23</em></div>
+  <div><b style="color:var(--violet)">⚑</b>Milestone check<em>p. 26</em></div>
+ </div>
+ <div class="hint">Swipe left or tap Next to turn the page →</div>
+</section>
+
+<!-- 2 -->
+<section class="pg" data-t="Get ready">
+ <div class="cm"><span class="nar">Warm-up</span>
+  <div class="say j" data-mood="proud"><div>Easy. A reaction goes if it gives off heat. Downhill, like a ball.</div></div>
+  <div class="say d" data-mood="think"><div>Half right. Six checks first. Think, then tap.</div></div></div>
+ <div class="ready"><div class="from">Chemistry U5 · Enthalpy</div>
+  <h4>1 &nbsp;What does a negative <m>ΔH</m> mean?</h4>
+  <div class="part"><button class="reveal" data-a="Exothermic: heat leaves the reacting chemicals and goes into the surroundings.">Show answer</button></div>
+  <a class="chemu7go" href="chemu5.html#p5">Rusty? Chemistry U5 ›</a></div>
+ <div class="ready"><div class="from">Chemistry U5 · Hess’s law</div>
+  <h4>2 &nbsp;How do you get <m>ΔH°</m> from formation values?</h4>
+  <div class="part"><button class="reveal" data-a="Add the values for the products, subtract the values for the reactants, each times its number in the equation.">Show answer</button></div>
+  <a class="chemu7go" href="chemu5.html#p16">Rusty? Chemistry U5 ›</a></div>
+ <div class="ready"><div class="from">Chemistry U4 · Gases</div>
+  <h4>3 &nbsp;What is <m>R</m>, and what unit must <m>T</m> have?</h4>
+  <div class="part"><button class="reveal" data-a="#R = 8.314# J/(mol·K). T in kelvin: #T = t + 273.15#.">Show answer</button></div>
+  <a class="chemu7go" href="chemu4.html#p9">Rusty? Chemistry U4 ›</a></div>
+ <div class="ready"><div class="from">Chemistry 12 · Equilibrium constant</div>
+  <h4>4 &nbsp;For <b>N₂O₄</b> ⇌ 2 <b>NO₂</b>, write K.</h4>
+  <div class="part"><button class="reveal" data-a="#K = \frac{[\t{NO₂}]^2}{[\t{N₂O₄}]}#: products on top, numbers become powers.">Show answer</button></div>
+  <a class="chemu7go" href="chem5.html#p5">Rusty? Chemistry 12, chapter 5 ›</a></div>
+ <div class="ready"><div class="from">Calculus 12 · Integrals</div>
+  <h4>5 &nbsp;What is <m>∫_{a}^{b} \frac{1}{x} dx</m> (positive <m>a</m>, <m>b</m>)?</h4>
+  <div class="part"><button class="reveal" data-a="#ln b − ln a = ln \frac{b}{a}#.">Show answer</button></div>
+  <a class="chemu7go" href="w10.html#p7">Rusty? Maths chapter 10 ›</a></div>
+ <div class="ready"><div class="from">Calculus 12 · Logarithms</div>
+  <h4>6 &nbsp;If <m>ln K = 2</m>, what is <m>K</m>?</h4>
+  <div class="part"><button class="reveal" data-a="#K = e^2 = 7.39#.">Show answer</button></div></div>
+</section>
+
+<!-- 3 -->
+<section class="pg" data-ep="1" data-t="01 The cold pack">
+ <div class="strip"><div class="n">01</div><div><small>Episode 1 <span class="stars" data-ep="1"></span></small><h1>Entropy</h1></div></div>
+ <div class="goal"><b>Learning<br>goal</b><div>Count what entropy is, calculate its change, and use it to say which way things go.</div></div>
+ <p class="lead">Drinks cool, ice melts, smells spread. None of them ever runs backwards on its own. Entropy tells us why.</p>
+ <div class="cm"><span class="nar">A rolled ankle on the Grouse Grind</span>
+  <svg class="fig" viewBox="0 0 360 150" id="chemu7_pack"></svg>
+  <div class="say j" data-mood="wow"><div>I squeeze the pack and it goes icy. It is <b>taking</b> heat. That is uphill!</div></div>
+  <div class="say d" data-mood="happy"><div>Inside, <b>ammonium nitrate</b> dissolves in water. <m>ΔH</m> is positive, and it still happens. Energy is not the whole story.</div></div></div>
+ <div class="board"><h4>Spontaneous</h4>
+  <p>A change is <b>spontaneous</b> if it can happen on its own, with no one pushing it. It says nothing about <b>speed</b>.</p></div>
+ <div class="think"><div class="tag">Think first</div>
+  <div class="q"><b>1</b><div>A drop of dye in still water: what happens after a day? <button class="reveal" data-a="It spreads through the whole glass. It never gathers back into a drop.">Answer</button></div></div>
+  <div class="q"><b>2</b><div>Does any energy rule forbid the dye gathering again? <button class="reveal" data-a="No. Energy would be the same either way. Something else picks the direction.">Answer</button></div></div></div>
+</section>
+
+<!-- 4 -->
+<section class="pg" data-ep="1" data-t="01 Counting ways">
+ <h2 class="sec">How we know: count the arrangements</h2>
+ <p class="chemu7p">Four gas molecules in a box. Each is in the left half or the right half. That gives 2⁴ = 16 equally likely arrangements. Count how many have 0, 1, 2, 3 or 4 on the left.</p>
+ <svg class="fig" viewBox="0 0 360 200" id="chemu7_ways"></svg>
+ <div class="cap">An even split can happen in 6 ways. “All on the left” happens in only 1.</div>
+ <p class="chemu7p">With 100 molecules the chance of all on the left is <m>\frac{1}{2^{100}}</m>, about <m>8×10^{−31}</m>. With <m>10^{23}</m> it never happens. The gas spreads because spread-out states have <b>far more ways</b>.</p>
+ <div class="board"><h4>Entropy, by counting</h4>
+  <span class="m eq">S = k ln W</span>
+  <small><br><m>W</m> = number of arrangements (of positions and energies) that look the same from outside. <m>k = 1.381×10^{−23}</m> J/K. Unit of <m>S</m>: J/K.</small></div>
+ <div class="side tip"><b>Why ln</b><span>Two boxes together have <m>W_1 × W_2</m> ways. The logarithm turns that into <m>S_1 + S_2</m>, so entropy adds like mass does.</span></div>
+ <div class="see"><b>See</b><div class="chemu7p">Give a gas twice the room. Each molecule has twice the places, so <m>W</m> grows by <m>2^N</m>. Then <m>ΔS = k ln 2^N = Nk ln 2 = nR ln 2</m>: 5.76 J/K per mole.</div></div>
+ <div class="cm"><div class="say j" data-mood="think"><div>Energy levels come in steps too. So energy can be shared in countable ways?</div></div>
+  <div class="say d" data-mood="happy"><div>Yes, thanks to <a href="chemu1.html#p5">quantum levels</a>. Hotter things have many more ways to share energy.</div></div></div>
+</section>
+
+<!-- 5 -->
+<section class="pg" data-ep="1" data-t="01 The second law">
+ <h2 class="sec">Entropy from heat</h2>
+ <p class="chemu7p">Counting <m>10^{23}</m> molecules is hopeless. In the lab we use heat instead.</p>
+ <div class="board"><h4>Definition</h4>
+  <span class="m eq">dS = \frac{δq_{\t{rev}}}{T}</span>
+  <small><br><m>δq_{\t{rev}}</m> = a tiny bit of heat taken in <b>reversibly</b>: so gently that a tiny change could turn it back. <m>T</m> in kelvin. (It agrees with <m>k ln W</m>; statistical physics proves this.)</small></div>
+ <p class="chemu7p">The same heat matters more to a cold object. A whisper in a quiet library is noticed; at a hockey game it is not.</p>
+ <div class="board"><h4>Second law</h4>
+  <p>In every spontaneous change, the entropy of the <b>universe</b> goes up:</p>
+  <span class="m eq">ΔS_{\t{univ}} = ΔS_{\t{sys}} + ΔS_{\t{surr}} &gt; 0</span>
+  <small><br>At equilibrium <m>ΔS_{\t{univ}} = 0</m>. Below zero: it happens only the other way round. Heat engines and this law: <a href="physu16.html#p17">Physics U16</a>.</small></div>
+ <svg class="fig" viewBox="0 0 360 160" id="chemu7_surr"></svg>
+ <div class="cap">The <b>system</b> is what you study. The <b>surroundings</b> are everything else.</div>
+ <div class="proof"><h4>The surroundings’ share</h4><ol>
+  <li>At constant pressure the heat into the system is <m>ΔH</m> (<a href="chemu5.html#p5">U5</a>).</li>
+  <li>So the surroundings take in <m>−ΔH</m>.</li>
+  <li>The surroundings are so big that their <m>T</m> stays put: <m>ΔS_{\t{surr}} = −\frac{ΔH}{T}</m>.</li></ol><div class="qed">∎</div></div>
+</section>
+
+<!-- 6 -->
+<section class="pg" data-ep="1" data-t="01 Heating, expanding, tables">
+ <h2 class="sec">Add up the small pieces</h2>
+ <div class="proof"><h4>Heating (constant pressure)</h4><ol>
+  <li><m>δq = n C_p dT</m>, with <m>C_p</m> the molar heat capacity.</li>
+  <li><m>ΔS = ∫_{T_1}^{T_2} \frac{n C_p}{T} dT = n C_p ln \frac{T_2}{T_1}</m> (constant <m>C_p</m>).</li></ol><div class="qed">∎</div></div>
+ <div class="proof"><h4>Expanding an ideal gas (constant T)</h4><ol>
+  <li>Its energy depends only on <m>T</m>, so heat in = work out: <m>δq = P dV</m>.</li>
+  <li><m>P = \frac{nRT}{V}</m>, so <m>\frac{δq}{T} = nR \frac{dV}{V}</m>.</li>
+  <li><m>ΔS = nR ln \frac{V_2}{V_1}</m>. The same as counting on page 4.</li></ol><div class="qed">∎</div></div>
+ <p class="chemu7p">At 0 K a perfect crystal has one arrangement: <m>W = 1</m>, so <m>S = 0</m> (the <b>third law</b>). Adding up <m>\frac{δq}{T}</m> from 0 K gives a real value for every substance.</p>
+ <svg class="fig" viewBox="0 0 360 230" id="chemu7_ST"></svg>
+ <div class="cap">Water, rough sketch. Jumps at melting and boiling: <m>ΔS = \frac{ΔH}{T}</m>.</div>
+ <table class="tbl"><tr><th>S° (J/(mol·K)), 25 °C</th><th></th></tr>
+  <tr><td><b>H₂O</b>(l) · <b>H₂O</b>(g)</td><td>69.9 · 188.8</td></tr>
+  <tr><td><b>N₂</b>(g) · <b>H₂</b>(g) · <b>NH₃</b>(g)</td><td>191.6 · 130.7 · 192.8</td></tr>
+  <tr><td><b>O₂</b>(g) · <b>CO₂</b>(g) · <b>CH₄</b>(g)</td><td>205.2 · 213.8 · 186.3</td></tr>
+  <tr><td><b>CaCO₃</b>(s) · <b>CaO</b>(s)</td><td>92.9 · 39.8</td></tr></table>
+ <div class="board"><h4>Reaction entropy</h4><p><m>ΔS° = ∑n S°(\t{products})</m><br>&nbsp;&nbsp;&nbsp;&nbsp;<m>− ∑n S°(\t{reactants})</m></p></div>
+ <div class="side tip"><b>Signs</b><span>Usually <m>S</m>: gas far above liquid, liquid above solid. More gas molecules means <m>ΔS &gt; 0</m>.</span></div>
+</section>
+
+<!-- 7 -->
+<section class="pg" data-ep="1" data-t="01 Worked examples">
+ <div class="ex"><h4><span>Example 1</span>2.00 mol of ideal gas goes from 10.0 L to 30.0 L at constant temperature. ΔS?</h4><div class="sol"><b>Solution</b>
+  <m>ΔS = nR ln \frac{V_2}{V_1} = 2.00 × 8.314 × ln 3</m><span class="why">Constant T: use the volume ratio.</span>
+  <div class="ans">+18.3 J/K</div></div></div>
+ <div class="ex"><h4><span>Example 2</span>100 g of water warms from 20 °C to 80 °C. ΔS? <m>C_p = 75.3</m> J/(mol·K).</h4><div class="sol"><b>Solution</b>
+  <m>n = \frac{100}{18.02} = 5.55</m> mol<span class="why">Molar heat capacity needs moles.</span>
+  <m>ΔS = 5.55 × 75.3 × ln \frac{353.15}{293.15} = 77.8</m><span class="why">Kelvin inside the ln.</span>
+  <div class="ans">+77.8 J/K</div></div></div>
+ <div class="ex"><h4><span>Example 3</span>ΔS° for <b>N₂</b>(g) + 3 <b>H₂</b>(g) → 2 <b>NH₃</b>(g). <em class="on">table</em></h4><div class="sol"><b>Solution</b>
+  <m>ΔS° = 2(192.8) − [191.6 + 3(130.7)]</m><span class="why">Products minus reactants.</span>
+  <m>= 385.6 − 583.7 = −198.1</m>
+  <div class="ans">−198.1 J/(mol·K): four gas molecules become two</div></div></div>
+ <div class="cm"><div class="say j" data-mood="confused"><div>Negative! Then ammonia can never form?</div></div>
+  <div class="say d" data-mood="point"><div>Not yet. That is only the system. Forming ammonia also warms the surroundings.</div></div></div>
+</section>
+
+<!-- 8 -->
+<section class="pg" data-ep="1" data-t="01 Practice and mistakes">
+ <div class="prob"><div class="goalmini">You can work with entropy.</div><h4>Problem set 1</h4>
+  <div class="parts">
+   <div class="part">(1) Sign of <m>ΔS</m> for 2 <b>H₂</b>(g) + <b>O₂</b>(g) → 2 <b>H₂O</b>(l)? <button class="reveal" data-a="Negative: three moles of gas become a liquid.">Answer</button></div>
+   <div class="part">(2) Ice melts at 273.15 K with <m>ΔH = 6.01</m> kJ/mol. <m>ΔS</m>? <button class="reveal" data-a="#\frac{6010}{273.15} = 22.0# J/(mol·K).">Answer</button></div>
+   <div class="part">(3) Water boils at 373.15 K with <m>ΔH = 40.7</m> kJ/mol. <m>ΔS</m>? <button class="reveal" data-a="#\frac{40 700}{373.15} = 109# J/(mol·K), five times the melting jump.">Answer</button></div>
+   <div class="part">(4) 6 molecules, 3 in each half: <m>W = 20</m>. <m>S = k ln W</m>? <button class="reveal" data-a="#1.381×10^{−23} × ln 20 = 4.14×10^{−23}# J/K.">Answer</button></div>
+   <div class="part">(5) 1.00 mol of gas is squeezed to half its volume at constant <m>T</m>. <m>ΔS</m>? <button class="reveal" data-a="#8.314 × ln \frac{1}{2} = −5.76# J/K.">Answer</button></div>
+   <div class="part">(6) Burning methane gives <m>ΔH = −890</m> kJ at 298 K. <m>ΔS_{\t{surr}}</m>? <button class="reveal" data-a="#−\frac{−890 000}{298} = +2.99×10^3# J/K.">Answer</button></div>
+  </div></div>
+ <div class="cm"><span class="nar">Jun's notebook</span>
+  <div class="say j" data-mood="proud"><div>“Freezing lowers entropy. The second law says entropy must rise. So lakes cannot freeze.”</div></div>
+  <div class="say d shout" data-mood="wow"><div><span class="sfx s">Brrr!</span> Tell that to Lost Lake in January.</div></div></div>
+ <div class="warn"><h4>Common mistake</h4>
+  <p class="no">A change needs ΔS of the system to be positive.</p>
+  <p class="yes">It needs ΔS of the universe to be positive: system plus surroundings.</p></div>
+ <div class="further"><div class="tag">Think further</div><p class="chemu7p">A salmon egg grows into an ordered fish. Does life break the second law?</p>
+  <div class="part"><button class="reveal" data-a="No. The fish is not the whole universe. It gives heat and small molecules to the water, and their entropy rises by more than the fish’s falls.">Show answer</button></div></div>
+</section>
+
+<!-- 9 -->
+<section class="pg" data-ep="2" data-t="02 Freeze or melt?">
+ <div class="strip"><div class="n">02</div><div><small>Episode 2 <span class="stars" data-ep="2"></span></small><h1>Gibbs free energy</h1></div></div>
+ <div class="goal"><b>Learning<br>goal</b><div>Use <m>ΔG = ΔH − TΔS</m> to decide if a change goes by itself, and at which temperatures.</div></div>
+ <div class="cm"><span class="nar">Whistler, the night the lake froze</span>
+  <svg class="fig" viewBox="0 0 360 210" id="chemu7_freeze"></svg>
+  <div class="say j" data-mood="confused"><div>Water freezes at −10 °C but not at +10 °C. Same water, same ice!</div></div>
+  <div class="say d" data-mood="happy"><div>The system loses 22.0 J/K either way. The surroundings gain <m>\frac{6010}{T}</m>. Cold surroundings gain more.</div></div></div>
+ <table class="tbl"><tr><th>freezing 1 mol</th><th>−10 °C</th><th>+10 °C</th></tr>
+  <tr><td><m>ΔS_{\t{sys}}</m> (J/K)</td><td>−22.0</td><td>−22.0</td></tr>
+  <tr><td><m>ΔS_{\t{surr}}</m> (J/K)</td><td>+22.8</td><td>+21.2</td></tr>
+  <tr><td><m>ΔS_{\t{univ}}</m> (J/K)</td><td>+0.8</td><td>−0.8</td></tr>
+  <tr><td>freezes?</td><td>yes</td><td>no</td></tr></table>
+ <p class="chemu7p">(Simple model: <m>ΔH</m> and <m>ΔS</m> of freezing kept at their 0 °C values.)</p>
+ <div class="think"><div class="tag">Think first</div>
+  <div class="q"><b>1</b><div>At which temperature is <m>ΔS_{\t{univ}} = 0</m>? <button class="reveal" data-a="#\frac{6010}{T} = 22.0#, so T = 273 K, the freezing point.">Answer</button></div></div></div>
+</section>
+
+<!-- 10 -->
+<section class="pg" data-ep="2" data-t="02 Gibbs free energy">
+ <p class="chemu7p">Tracking the surroundings is a nuisance. Josiah Willard Gibbs found a way to use only the system.</p>
+ <div class="board"><h4>Gibbs free energy</h4>
+  <span class="m eq">G = H − TS</span>
+  <p>At constant <m>T</m> and <m>P</m>:</p>
+  <span class="m eq">ΔG = ΔH − TΔS</span>
+  <small><br><m>ΔG &lt; 0</m>: spontaneous. <m>ΔG = 0</m>: equilibrium. <m>ΔG &gt; 0</m>: not spontaneous (the reverse is). All values are for the system.</small></div>
+ <div class="proof"><h4>Why it works</h4><ol>
+  <li><m>ΔS_{\t{univ}} = ΔS + ΔS_{\t{surr}} = ΔS − \frac{ΔH}{T}</m></li>
+  <li>Multiply by <m>−T</m>: <m>−TΔS_{\t{univ}} = ΔH − TΔS = ΔG</m></li>
+  <li><m>T</m> is positive, so <m>ΔS_{\t{univ}} &gt; 0</m> is the same as <m>ΔG &lt; 0</m>.</li></ol><div class="qed">∎</div></div>
+ <div class="ex"><h4><span>Cold pack</span>Dissolving <b>NH₄NO₃</b>: <m>ΔH° = +25.7</m> kJ, <m>ΔS° = +108.7</m> J/(mol·K). ΔG° at 25 °C?</h4><div class="sol"><b>Solution</b>
+  <m>TΔS = 298.15 × 0.1087 = 32.4</m> kJ<span class="why">Change J to kJ first.</span>
+  <m>ΔG = 25.7 − 32.4 = −6.7</m>
+  <div class="ans">−6.7 kJ/mol: spontaneous. The entropy gain beats the heat cost.</div></div></div>
+ <div class="side"><b>“Free”</b><span><m>−ΔG</m> is the most useful work (not counting pushing back the air) you could ever get from the change. Batteries use this.</span></div>
+</section>
+
+<!-- 11 -->
+<section class="pg" data-ep="2" data-t="02 Temperature decides">
+ <h2 class="sec">Four sign cases</h2>
+ <p class="chemu7p">If <m>ΔH</m> and <m>ΔS</m> stay about the same, <m>ΔG = ΔH − TΔS</m> is a <b>straight line</b> in <m>T</m>: intercept <m>ΔH</m>, slope <m>−ΔS</m>.</p>
+ <svg class="fig" viewBox="0 0 360 230" id="chemu7_cases"></svg>
+ <div class="cap">Made-up values <m>ΔH = ±60</m> kJ and <m>ΔS = ±150</m> J/K. Below the zero line: spontaneous.</div>
+ <table class="tbl"><tr><th>ΔH</th><th>ΔS</th><th>spontaneous when</th></tr>
+  <tr><td>−</td><td>+</td><td>always</td></tr>
+  <tr><td>+</td><td>−</td><td>never</td></tr>
+  <tr><td>−</td><td>−</td><td>low T only</td></tr>
+  <tr><td>+</td><td>+</td><td>high T only</td></tr></table>
+ <div class="board"><h4>Crossover temperature</h4>
+  <p><m>ΔG = 0</m> gives <m>T = \frac{ΔH}{ΔS}</m> (when both have the same sign).</p></div>
+ <div class="side tip"><b>Slope</b><span>For one substance, <m>\frac{∂G}{∂T} = −S</m> at fixed pressure (a <a href="u9.html#p11">partial derivative</a>). Gas has the biggest <m>S</m>, so its <m>G</m> falls fastest: heat favours gas.</span></div>
+ <svg class="fig" viewBox="0 0 360 190" id="chemu7_phase"></svg>
+ <div class="cap">Sketch: the lowest line wins. Ice below 0 °C, water above. Why ice floats: <a href="chemu3.html#p7">U3</a>.</div>
+</section>
+
+<!-- 12 -->
+<section class="pg" data-ep="2" data-t="02 Worked examples">
+ <div class="board"><h4>Standard formation free energy</h4>
+  <p><m>ΔG° = ∑n ΔG_f°(\t{products})</m><br>&nbsp;&nbsp;&nbsp;&nbsp;<m>− ∑n ΔG_f°(\t{reactants})</m></p>
+  <small><br>Elements in their usual form have <m>ΔG_f° = 0</m>. Pressure 1 bar (100 kPa), here 25 °C.</small></div>
+ <table class="tbl"><tr><th>ΔGf° (kJ/mol)</th><th></th></tr>
+  <tr><td><b>H₂O</b>(l) · <b>H₂O</b>(g)</td><td>−237.13 · −228.57</td></tr>
+  <tr><td><b>CO₂</b>(g) · <b>CH₄</b>(g)</td><td>−394.4 · −50.7</td></tr>
+  <tr><td><b>CaCO₃</b>(s) · <b>CaO</b>(s)</td><td>−1128.8 · −604.0</td></tr></table>
+ <div class="ex"><h4><span>Example 4</span>ΔG° for <b>CH₄</b> + 2 <b>O₂</b> → <b>CO₂</b> + 2 <b>H₂O</b>(l).</h4><div class="sol"><b>Solution</b>
+  <m>ΔG° = [−394.4 + 2(−237.13)] − [−50.7 + 0]</m><span class="why">Products minus reactants.</span>
+  <div class="ans">−818.0 kJ: very spontaneous (yet a match is needed to start it)</div></div></div>
+ <div class="ex"><h4><span>Example 5</span><b>CaCO₃</b> → <b>CaO</b> + <b>CO₂</b>: <m>ΔH° = 178.3</m> kJ, <m>ΔS° = 160.7</m> J/K. Does limestone break down at 25 °C? Above what T? <em class="on">kiln</em></h4><div class="sol"><b>Solution</b>
+  <m>ΔG = 178.3 − 298.15 × 0.1607 = 130.4</m> kJ<span class="why">Positive: cliffs stay cliffs.</span>
+  <m>T = \frac{178.3}{0.1607} = 1110</m> K<span class="why">Set ΔG = 0.</span>
+  <div class="ans"><span>above about 1110 K (840 °C), with <b>CO₂</b> at 1 bar</span></div></div></div>
+ <div class="ex"><h4><span>Example 6</span><m>ΔG</m> for freezing 1 mol of water at −10 °C.</h4><div class="sol"><b>Solution</b>
+  <m>ΔG = −6010 − 263.15 × (−22.0) = −221</m> J<span class="why">Freezing: ΔH and ΔS are both negative.</span>
+  <div class="ans"><span>−221 J, matching <m>−TΔS_{\t{univ}}</m> on page 9</span></div></div></div>
+</section>
+
+<!-- 13 -->
+<section class="pg" data-ep="2" data-t="02 Practice and mistakes">
+ <div class="prob"><div class="goalmini">You can use ΔG.</div><h4>Problem set 2</h4>
+  <div class="parts">
+   <div class="part">(1) <m>ΔH = −40</m> kJ, <m>ΔS = +50</m> J/K. At which temperatures spontaneous? <button class="reveal" data-a="All: both terms make ΔG negative.">Answer</button></div>
+   <div class="part">(2) <m>ΔH = −100</m> kJ, <m>ΔS = −200</m> J/K. <m>ΔG</m> at 298 K? <button class="reveal" data-a="#−100 − 298 × (−0.200) = −40.4# kJ.">Answer</button></div>
+   <div class="part">(3) <b>Br₂</b>(l) → <b>Br₂</b>(g): <m>ΔH = 30.9</m> kJ, <m>ΔS = 93.3</m> J/K. Boiling point? <button class="reveal" data-a="#\frac{30 900}{93.3} = 331# K (58 °C).">Answer</button></div>
+   <div class="part">(4) Ammonia: <m>ΔH = −91.8</m> kJ, <m>ΔS = −198.1</m> J/K. Above what <m>T</m> is <m>ΔG° &gt; 0</m>? <button class="reveal" data-a="#\frac{91 800}{198.1} = 463# K (rough: ΔH and ΔS drift with T).">Answer</button></div>
+   <div class="part">(5) <b>CaCO₃</b> → <b>CaO</b> + <b>CO₂</b> from the <m>ΔG_f°</m> table? <button class="reveal" data-a="#−604.0 − 394.4 + 1128.8 = 130.4# kJ.">Answer</button></div>
+  </div></div>
+ <div class="cm"><span class="nar">Jun's homework</span>
+  <div class="say j" data-mood="proud"><div>“ΔG = 178.3 − 298 × 160.7 = −47 700. Limestone explodes!”</div></div>
+  <div class="say d" data-mood="point"><div>Look at your units. One number was in kJ, the other in J.</div></div>
+  <div class="say j" data-mood="facepalm"><div>298 × 0.1607. Sorry, limestone. You are safe.</div></div></div>
+ <div class="warn"><h4>Common mistake</h4>
+  <p class="no">ΔH (kJ) − T × ΔS (J/K).</p>
+  <p class="yes">Turn ΔS into kJ/K (divide by 1000) before subtracting.</p></div>
+ <div class="further"><div class="tag">Think further</div><p class="chemu7p">Diamond → graphite has <m>ΔG° = −2.9</m> kJ/mol. Why do diamond rings survive?</p>
+  <div class="part"><button class="reveal" data-a="ΔG gives the direction, not the speed. The activation energy is huge, so at room temperature the rate is practically zero.">Show answer</button></div>
+  <a class="chemu7go" href="chemu6.html#p4">How fast: chapter U6 ›</a></div>
+</section>
+
+<!-- 14 -->
+<section class="pg" data-ep="3" data-t="03 The brown flask">
+ <div class="strip"><div class="n">03</div><div><small>Episode 3 <span class="stars" data-ep="3"></span></small><h1>ΔG and K</h1></div></div>
+ <div class="goal"><b>Learning<br>goal</b><div>Link <m>ΔG°</m>, the mixture you have now (<m>Q</m>) and the equilibrium constant <m>K</m>.</div></div>
+ <div class="cm"><span class="nar">A sealed flask in the teaching lab</span>
+  <svg class="fig" viewBox="0 0 360 160" id="chemu7_flask"></svg>
+  <div class="say j" data-mood="confused"><div>Colourless <b>N₂O₄</b> → brown <b>NO₂</b> has <m>ΔG° = +4.8</m> kJ. Positive means no. So why is it brown?</div></div>
+  <div class="say d" data-mood="happy"><div>Look at the little circle: <m>ΔG°</m>. It is the value for one special mixture only.</div></div></div>
+ <div class="board"><h4>Two different things</h4>
+  <p><m>ΔG°</m>: every gas at 1 bar, every solute at 1 M. One fixed number at each <m>T</m>.</p>
+  <p style="margin-top:8px"><m>ΔG</m>: for the mixture you really have. It changes as the reaction runs.</p></div>
+ <div class="board"><h4>The link</h4>
+  <span class="m eq">ΔG = ΔG° + RT ln Q</span>
+  <small><br><m>Q</m> looks like <m>K</m> but uses the amounts <b>right now</b> (pressures in bar, or concentrations in M). Pure solids and liquids are left out (<a href="chem5.html#p9">why</a>).</small></div>
+ <div class="think"><div class="tag">Think first</div>
+  <div class="q"><b>1</b><div>Pure <b>N₂O₄</b>, no <b>NO₂</b> at all: <m>Q = 0</m>. What is <m>ln Q</m> heading to? <button class="reveal" data-a="Very negative without limit, so ΔG is strongly negative: some NO₂ must form.">Answer</button></div></div></div>
+</section>
+
+<!-- 15 -->
+<section class="pg" data-ep="3" data-t="03 Why RT ln Q">
+ <h2 class="sec">Why it is true</h2>
+ <div class="proof"><h4>Squeeze one gas</h4><ol>
+  <li><m>G = U + PV − TS</m>. For a small change at constant <m>T</m>, using <m>dU = T dS − P dV</m> (reversible): <m>dG = V dP</m>.</li>
+  <li>Ideal gas: <m>V = \frac{nRT}{P}</m>, so <m>dG = nRT \frac{dP}{P}</m>.</li>
+  <li>Integrate from 1 bar to <m>p</m> (<a href="w10.html#p7">ln rule</a>): <m>G = G° + nRT ln p</m>.</li></ol><div class="qed">∎</div></div>
+ <svg class="fig" viewBox="0 0 360 190" id="chemu7_Gp"></svg>
+ <div class="cap">1 mol of ideal gas at 298 K: <m>G − G° = RT ln p</m>. A squeezed gas has higher <m>G</m>: it “wants out”.</div>
+ <div class="proof"><h4>Now the reaction a A → b B</h4><ol>
+  <li><m>ΔG = b(G°_B + RT ln p_B)</m><br><m>− a(G°_A + RT ln p_A)</m></li>
+  <li><m>= ΔG° + RT ln \frac{p_B^b}{p_A^a}</m></li>
+  <li>The fraction is <m>Q</m>.</li></ol><div class="qed">∎</div></div>
+ <div class="side tip"><b>ln p</b><span><m>p</m> here means pressure divided by 1 bar, a pure number. You can only take <m>ln</m> of a pure number.</span></div>
+</section>
+
+<!-- 16 -->
+<section class="pg" data-ep="3" data-t="03 The bottom of the valley">
+ <p class="chemu7p">Plot the total <m>G</m> of the flask as 1 mol of <b>N₂O₄</b> turns into <b>NO₂</b> (25 °C, total 1 bar). The slope of this curve is <m>ΔG</m>.</p>
+ <svg class="fig" viewBox="0 0 360 230" id="chemu7_valley"></svg>
+ <div class="cap">The system slides to the lowest point: about 19% has split. There the slope is zero (<a href="w9.html#p19">why slope 0</a>).</div>
+ <div class="board"><h4>At equilibrium</h4>
+  <p><m>ΔG = 0</m> and <m>Q = K</m>. So <m>0 = ΔG° + RT ln K</m>:</p>
+  <span class="m eq">ΔG° = −RT ln K</span>
+  <span class="m eq">K = e^{−ΔG°/RT}</span></div>
+ <div class="see"><b>See</b><div class="chemu7p">Then <m>ΔG = RT ln \frac{Q}{K}</m>. If <m>Q &lt; K</m>, <m>ΔG</m> is negative and the reaction runs forward, just as in <a href="chem5.html#p5">Chemistry 12</a>.</div></div>
+ <table class="tbl"><tr><th>ΔG° at 298 K (kJ)</th><td>−20</td><td>−10</td><td>0</td><td>+10</td><td>+20</td></tr>
+  <tr><th>K</th><td>3200</td><td>57</td><td>1</td><td>0.018</td><td>0.00031</td></tr></table>
+ <div class="side tip"><b>Handy</b><span>At 298 K each 5.7 kJ changes <m>K</m> by a factor of 10.</span></div>
+ <div class="cm"><div class="say j" data-mood="wow"><div>So ΔG° does not say yes or no. It says <b>where the bottom of the valley is</b>.</div></div></div>
+</section>
+
+<!-- 17 -->
+<section class="pg" data-ep="3" data-t="03 Temperature and K">
+ <h2 class="sec">Why heat changes K</h2>
+ <p class="chemu7p">Put <m>ΔG° = ΔH° − TΔS°</m> into <m>ln K = −\frac{ΔG°}{RT}</m>:</p>
+ <div class="board"><h4>van ’t Hoff</h4>
+  <span class="m eq">ln K = −\frac{ΔH°}{R} \frac{1}{T} + \frac{ΔS°}{R}</span>
+  <small><br>Treat <m>ΔH°</m> and <m>ΔS°</m> as constant. Then <m>ln K</m> against <m>\frac{1}{T}</m> is a straight line with slope <m>−\frac{ΔH°}{R}</m>.</small></div>
+ <span class="m eq">\frac{d(ln K)}{dT} = \frac{ΔH°}{RT^2}</span>
+ <p class="chemu7p">So heating raises <m>K</m> when <m>ΔH° &gt; 0</m> and lowers it when <m>ΔH° &lt; 0</m>. That is the <a href="chem5.html#p19">temperature rule</a> and <a href="chem4.html#p13">Le Châtelier</a>, now proved.</p>
+ <svg class="fig" viewBox="0 0 360 220" id="chemu7_vant"></svg>
+ <div class="cap"><b>N₂O₄</b> ⇌ 2 <b>NO₂</b> with <m>ΔH° = 57.2</m> kJ, <m>ΔS° = 175.8</m> J/K (model line).</div>
+ <div class="board"><h4>Two temperatures</h4>
+  <span class="m eq">ln \frac{K_2}{K_1} = −\frac{ΔH°}{R} (\frac{1}{T_2} − \frac{1}{T_1})</span>
+  <small><br>Subtract the two lines: <m>ΔS°</m> cancels.</small></div>
+ <div class="side tip"><b>How we know</b><span>Measure <m>K</m> at several temperatures, plot <m>ln K</m> against <m>\frac{1}{T}</m>, and read <m>ΔH°</m> from the slope. No calorimeter needed.</span></div>
+</section>
+
+<!-- 18 -->
+<section class="pg" data-ep="3" data-t="03 Worked examples">
+ <div class="ex"><h4><span>Example 7</span>Vapour pressure of water at 25 °C: <b>H₂O</b>(l) ⇌ <b>H₂O</b>(g).</h4><div class="sol"><b>Solution</b>
+  <m>ΔG° = −228.57 − (−237.13) = 8.56</m> kJ<span class="why">From the table on page 12.</span>
+  <m>K = p_{\t{H₂O}} = e^{−8560/(8.314 × 298.15)} = 0.0317</m><span class="why">The liquid is left out. J, not kJ.</span>
+  <div class="ans"><span>0.032 bar = 3.2 kPa, the value used in <a href="chemu4.html#p25">U4</a></span></div></div></div>
+ <div class="ex"><h4><span>Example 8</span>Acetic acid has <m>K_a = 1.8×10^{−5}</m> at 25 °C. ΔG° of ionization?</h4><div class="sol"><b>Solution</b>
+  <m>ΔG° = −RT ln K_a</m><br><m>= −8.314 × 298.15 × ln(1.8×10^{−5})</m><br><m>= 27 100</m> J<span class="why">Ka is just a K (<a href="chem8.html#p4">chapter 8</a>).</span>
+  <div class="ans">+27.1 kJ: that is why it is a weak acid</div></div></div>
+ <div class="ex"><h4><span>Example 9</span>Ammonia at 298 K with <b>N₂</b> 10 bar, <b>H₂</b> 30 bar, <b>NH₃</b> 1.0 bar. <m>ΔG° = −32.7</m> kJ. ΔG? <em class="on">Q</em></h4><div class="sol"><b>Solution</b>
+  <m>Q = \frac{1.0^2}{10 × 30^3} = 3.7×10^{−6}</m><span class="why">Numbers in the equation become powers.</span>
+  <m>RT ln Q = 2.479 × (−12.51) = −31.0</m> kJ<span class="why">RT = 2.479 kJ/mol at 298 K.</span>
+  <m>ΔG = −32.7 − 31.0 = −63.7</m>
+  <div class="ans">−63.7 kJ: strongly forward</div></div></div>
+ <div class="ex"><h4><span>Example 10</span><m>K</m> for <b>N₂O₄</b> ⇌ 2 <b>NO₂</b> at 350 K. <em class="tr">stretch</em></h4><div class="sol"><b>Solution</b>
+  <m>ln K = \frac{175.8}{8.314} − \frac{57 200}{8.314 × 350} = 1.49</m><span class="why">The van ’t Hoff line.</span>
+  <div class="ans"><m>K = e^{1.49} = 4.4</m> (it was 0.14 at 298 K)</div></div></div>
+</section>
+
+<!-- 19 -->
+<section class="pg" data-ep="3" data-t="03 Practice and mistakes">
+ <div class="prob"><div class="goalmini">You can move between ΔG and K.</div><h4>Problem set 3 (298 K unless said)</h4>
+  <div class="parts">
+   <div class="part">(1) <m>ΔG° = 0</m>. What is <m>K</m>? <button class="reveal" data-a="#e^0 = 1#.">Answer</button></div>
+   <div class="part">(2) <m>K = 1.0×10^5</m>. <m>ΔG°</m>? <button class="reveal" data-a="#−2.479 × ln(1.0×10^5) = −28.5# kJ.">Answer</button></div>
+   <div class="part">(3) <b>AgCl</b> has <m>K_{sp} = 1.8×10^{−10}</m>. <m>ΔG°</m> of dissolving? <button class="reveal" data-a="#−2.479 × ln(1.8×10^{−10}) = +55.6# kJ: barely dissolves.">Answer</button></div>
+   <div class="part">(4) <b>N₂O₄</b> at 1.0 bar, <b>NO₂</b> at 0.10 bar. <m>ΔG</m>? Which way? <button class="reveal" data-a="#Q = \frac{0.10^2}{1.0} = 0.010#. #ΔG = 4.8 + 2.479 × ln 0.010 = −6.6# kJ: forward.">Answer</button></div>
+   <div class="part">(5) <b>H⁺</b> + <b>OH⁻</b> → <b>H₂O</b> has <m>K = 1.0×10^{14}</m>. <m>ΔG°</m>? <button class="reveal" data-a="#−2.479 × ln(1.0×10^{14}) = −79.9# kJ. This is why a titration reaction goes to completion.">Answer</button></div>
+  </div>
+  <a class="chemu7go" href="chem6.html#p10">Ksp ›</a><a class="chemu7go" href="chem7.html#p14">Kw ›</a><a class="chemu7go" href="chem9.html#p3">Titration ›</a></div>
+ <div class="cm"><span class="nar">Jun's exam practice</span>
+  <div class="say j" data-mood="proud"><div>“The system is at equilibrium, so ΔG° = 0, so K = 1. Always!”</div></div>
+  <div class="say d" data-mood="point"><div>At equilibrium <m>ΔG</m> is zero. <m>ΔG°</m> is a different thing, and usually not zero.</div></div></div>
+ <div class="warn"><h4>Common mistake</h4>
+  <p class="no">At equilibrium, ΔG° = 0.</p>
+  <p class="yes">At equilibrium, ΔG = 0 and ΔG° = −RT ln K.</p></div>
+ <div class="further"><div class="tag">Think further</div><p class="chemu7p">Why is the bottom of the valley <b>lower</b> than both pure <b>N₂O₄</b> and pure <b>NO₂</b>?</p>
+  <div class="part"><button class="reveal" data-a="Mixing two gases gives extra arrangements, so extra entropy. That lowers G for any mixture, so a little of both always beats a pure gas.">Show answer</button></div></div>
+</section>
+
+<!-- 20 -->
+<section class="pg" data-t="Together">
+ <div class="together"><div class="tag">Together</div>
+  <p class="chemu7p">2 <b>SO₂</b>(g) + <b>O₂</b>(g) ⇌ 2 <b>SO₃</b>(g) is the key step in making sulfuric acid. <m>ΔH° = −197.8</m> kJ, <m>ΔS° = −188.0</m> J/K. Tap a tile, then its box.</p>
+  <svg class="fig" viewBox="0 0 360 120" id="chemu7_so3"></svg>
+  <div class="cap">The <b>SO₃</b> molecule is flat: see <a href="chemu2.html#p4">VSEPR in U2</a>.</div>
+  <p class="chemu7p">Step 1. <m>TΔS°</m> at 298 K: <span class="blank" data-k="−56.1 kJ"></span></p>
+  <p class="chemu7p">Step 2. <m>ΔG° = ΔH° − TΔS°</m> at 298 K: <span class="blank" data-k="−141.7 kJ"></span></p>
+  <p class="chemu7p">Step 3. So <m>K</m> at 298 K is <span class="blank" data-k="huge"></span></p>
+  <p class="chemu7p">Step 4. <m>ΔG° = 0</m> when <m>T</m> = <span class="blank" data-k="1052 K"></span></p>
+  <p class="chemu7p">Step 5. Above that temperature <m>K</m> is <span class="blank" data-k="below 1"></span></p>
+  <div class="picks"><button>1052 K</button><button>below 1</button><button>−141.7 kJ</button><button>huge</button><button>−56.1 kJ</button></div>
+  <p class="done">Done! Cold gives a big <m>K</m> but a slow reaction. Factories use a catalyst at about 700 K.</p></div>
+ <div class="cm"><div class="say j" data-mood="happy"><div>Same trade-off as the Haber process!</div></div>
+  <div class="say d" data-mood="happy"><div>Exactly: <a href="chem4.html#p18">the great compromise</a>. A <a href="chem4.html#p14">catalyst</a> changes speed, never <m>ΔG</m>.</div></div></div>
+</section>
+
+<!-- 21 -->
+<section class="pg explore" data-t="Explore: coupling">
+ <div class="strip"><div class="n">✦</div><div><small>Explore &amp; connect</small><h1>Pushing uphill</h1></div></div>
+ <p class="chemu7p">Your cells must run some reactions with positive <m>ΔG</m>. The trick: <b>couple</b> them to a reaction with a more negative one. Because <m>G</m> depends only on start and end, the values add, just like <a href="chemu5.html#p15">Hess’s law</a>.</p>
+ <svg class="fig" viewBox="0 0 360 190" id="chemu7_atp"></svg>
+ <div class="cap">Textbook biochemistry values (25 °C, pH 7, written ΔG°′).</div>
+ <table class="tbl"><tr><th>reaction</th><th>ΔG°′ (kJ)</th></tr>
+  <tr><td>glucose + phosphate → glucose 6-phosphate + water</td><td>+13.8</td></tr>
+  <tr><td><b>ATP</b> + water → <b>ADP</b> + phosphate</td><td>−30.5</td></tr>
+  <tr><td><b>total:</b> glucose + ATP → glucose 6-phosphate + ADP</td><td>−16.7</td></tr></table>
+ <p class="chemu7p">This is the first step your muscles use to burn sugar on a hike.</p>
+ <h2 class="sec">A BC kiln</h2>
+ <p class="chemu7p">Cement plants in Richmond and Delta heat limestone in kilns. The first step makes lime (<b>CaO</b>). One tonne of pure <b>CaCO₃</b> is 9990 mol. It needs <m>9990 × 178.3</m> kJ ≈ <b>1.8 GJ</b> and releases <b>440 kg</b> of <b>CO₂</b>, before counting any fuel.</p>
+ <div class="further"><div class="tag">Think about it</div><p class="chemu7p">Could a kiln pump away the <b>CO₂</b> to work at a lower temperature?</p>
+  <div class="part"><button class="reveal" data-a="In principle yes. #ΔG = ΔG° + RT ln p_{\t{CO₂}}#: low CO₂ pressure makes ln p negative, so ΔG reaches zero at a lower T. Pumping costs energy too.">Show idea</button></div></div>
+</section>
+
+<!-- 22 -->
+<section class="pg tool" data-t="Tech tool: ΔG lab">
+ <div class="strip"><div class="n">⚙</div><div><small>Tech tool</small><h1>The ΔG lab</h1></div></div>
+ <div class="cm"><svg class="fig" viewBox="0 0 360 220" id="chemu7_sim"></svg>
+  <label>ΔH (kJ): <span id="chemu7_oH"></span><input type="range" id="chemu7_H" min="-200" max="200" step="10" value="60"></label>
+  <label>ΔS (J/K): <span id="chemu7_oS"></span><input type="range" id="chemu7_S" min="-300" max="300" step="10" value="150"></label>
+  <label>Temperature: <span id="chemu7_oT"></span><input type="range" id="chemu7_T" min="100" max="1200" step="50" value="300"></label>
+  <div class="read"><div>ΔG<b id="chemu7_rG"></b></div><div>verdict<b id="chemu7_rV"></b></div></div></div>
+ <div class="cm"><svg class="fig" viewBox="0 0 360 210" id="chemu7_sim2"></svg>
+  <label>ΔG° for A ⇌ 2B (kJ): <span id="chemu7_oD"></span><input type="range" id="chemu7_D" min="-10" max="15" step="1" value="5"></label>
+  <div class="read"><div>K at 298 K<b id="chemu7_rK"></b></div><div>A that splits<b id="chemu7_rx"></b></div></div></div>
+ <div class="think"><div class="tag">Try these</div>
+  <div class="q"><b>1</b><div>With <m>ΔH = 60</m>, <m>ΔS = 150</m>, where does the sign flip? <button class="reveal" data-a="At 400 K: #\frac{60 000}{150} = 400#.">Answer</button></div></div>
+  <div class="q"><b>2</b><div>Make <m>ΔG°</m> very positive. Does the valley’s bottom ever sit exactly at pure A? <button class="reveal" data-a="No. It gets close, but some B always forms.">Answer</button></div></div></div>
+ <div class="side"><b>Model</b><span>Ideal gases, total pressure 1 bar, ΔH and ΔS constant.</span></div>
+</section>
+
+<!-- 23 -->
+<section class="pg review" data-t="Review: summary">
+ <div class="strip"><div class="n">✔</div><div><small>Chapter review</small><h1>The whole chapter</h1></div></div>
+ <div class="board"><h4>Delta’s summary</h4>
+  <p>❶ <m>S = k ln W</m>; <m>dS = \frac{δq_{\t{rev}}}{T}</m></p>
+  <p>❷ <m>nC_p ln \frac{T_2}{T_1}</m> (heating), <m>nR ln \frac{V_2}{V_1}</m> (gas)</p>
+  <p>❸ Spontaneous: <m>ΔS_{\t{univ}} &gt; 0</m></p>
+  <p>❹ <m>ΔG = ΔH − TΔS</m>; negative goes</p>
+  <p>❺ Crossover <m>T = \frac{ΔH}{ΔS}</m></p>
+  <p>❻ <m>ΔG = ΔG° + RT ln Q</m></p>
+  <p>❼ <m>ΔG° = −RT ln K</m></p>
+  <p>❽ <m>ln K = −\frac{ΔH°}{RT} + \frac{ΔS°}{R}</m></p></div>
+ <svg class="fig" viewBox="0 0 360 100" id="chemu7_flow"></svg>
+ <div class="side tip"><b>Units</b><span>T in kelvin. Match J and kJ. ΔG says which way, never how fast.</span></div>
+</section>
+
+<!-- 24 -->
+<section class="pg review" data-t="Review: 1–7">
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>1 &nbsp;Which change has <m>ΔS &gt; 0</m>?</h4>
+  <div class="mc">
+   <button data-r="Solid to gas: far more arrangements.">dry ice turns to gas</button>
+   <button data-w="Gas to liquid loses arrangements: for 1 mol of water at 100 °C, ΔS = −109 J/K. Rule: gas has much more entropy than liquid.">steam condenses</button>
+   <button data-w="2 gas molecules become 1: ΔS° = 304.4 − 2(240.1) = −175.8 J/K. Rule: fewer gas moles usually means lower S.">2 NO₂ → N₂O₄</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>2 &nbsp;36.0 g of ice melts at 0 °C. <m>ΔS</m>? (22.0 J/(mol·K))</h4>
+  <div class="part"><button class="reveal" data-a="#\frac{36.0}{18.02} = 2.00# mol. #2.00 × 22.0 = 44.0# J/K.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>3 &nbsp;A change is spontaneous exactly when…</h4>
+  <div class="mc">
+   <button data-w="Exothermic is not needed: the cold pack has ΔH = +25.7 kJ but ΔG = −6.7 kJ. Rule: judge by the universe’s entropy (or ΔG).">it gives off heat</button>
+   <button data-r="The second law.">the entropy of the universe rises</button>
+   <button data-w="Speed is separate: diamond → graphite has ΔG = −2.9 kJ yet does not visibly happen. Rule: thermodynamics gives direction, not rate.">it is fast</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>4 &nbsp;<m>ΔH = 44.0</m> kJ, <m>ΔS = 118.9</m> J/K. <m>ΔG</m> at 298 K?</h4>
+  <div class="part"><button class="reveal" data-a="#44.0 − 298 × 0.1189 = 8.6# kJ. Positive (this is water evaporating to 1 bar).">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>5 &nbsp;<m>ΔH &gt; 0</m> and <m>ΔS &lt; 0</m>. Spontaneous…</h4>
+  <div class="mc">
+   <button data-w="High T makes it worse: with ΔH = 10 kJ, ΔS = −0.02 kJ/K, at 1000 K ΔG = 10 + 20 = +30 kJ. Rule: ΔH positive and ΔS negative gives ΔG positive at every T.">at high T</button>
+   <button data-w="At 100 K with ΔH = 10 kJ, ΔS = −0.02 kJ/K: ΔG = 10 + 2 = +12 kJ, still positive. Rule: both terms are positive at every T.">at low T</button>
+   <button data-r="ΔH and −TΔS are both positive.">at no temperature</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>6 &nbsp;<m>ΔS°</m> for <b>CaCO₃</b>(s) → <b>CaO</b>(s) + <b>CO₂</b>(g)?</h4>
+  <div class="part"><button class="reveal" data-a="#39.8 + 213.8 − 92.9 = 160.7# J/(mol·K).">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>7 &nbsp;A reaction has <m>ΔG° &lt; 0</m>. Then…</h4>
+  <div class="mc">
+   <button data-r="ln K = −ΔG°/RT is positive.">K is bigger than 1</button>
+   <button data-w="K below 1 needs ln K below 0, so ΔG° above 0. With ΔG° = −10 kJ, K = 57. Rule: ΔG° = −RT ln K.">K is below 1</button>
+   <button data-w="K cannot be negative: it is e to a power. With ΔG° = −10 kJ, K = #e^{4.03}# = 57. Rule: a negative ΔG° gives K above 1.">K is negative</button>
+  </div></div>
+</section>
+
+<!-- 25 -->
+<section class="pg review boss" data-t="Review: 8–14 boss battle">
+ <div class="strip"><div class="n">☠</div><div><small>Problems 8–14</small><h1>Boss battle!</h1></div></div>
+ <div class="hp">BOSS HP <i></i></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>8 &nbsp;<m>ΔG° = −10.0</m> kJ at 298 K. <m>K</m>?</h4>
+  <div class="part"><button class="reveal" data-a="#K = e^{10 000/(8.314 × 298)} = e^{4.04} = 57#.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>9 &nbsp;At equilibrium, which is always zero?</h4>
+  <div class="mc">
+   <button data-w="ΔG° is fixed by the reaction: for N₂O₄ it is +4.8 kJ even at equilibrium. Rule: ΔG = 0 there, ΔG° = −RT ln K.">ΔG°</button>
+   <button data-r="No downhill direction is left.">ΔG</button>
+   <button data-w="ΔH is heat per mole of reaction: N₂O₄ keeps ΔH = +57.2 kJ. Rule: equilibrium makes ΔG zero, not ΔH.">ΔH</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>10 &nbsp;Ethanol boiling: <m>ΔH = 38.6</m> kJ, <m>ΔS = 109.7</m> J/K. Boiling point at 1 bar?</h4>
+  <div class="part"><button class="reveal" data-a="At the boiling point #ΔG = 0#: #T = \frac{38 600}{109.7} = 352# K (79 °C).">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>11 &nbsp;A plot of <m>ln K</m> against <m>\frac{1}{T}</m> slopes <b>up</b> to the right. The reaction is…</h4>
+  <div class="mc">
+   <button data-w="Endothermic gives slope −ΔH/R below 0: for ΔH = +8.3 kJ the slope is −1000 K. Rule: slope = −ΔH°/R.">endothermic</button>
+   <button data-r="Slope −ΔH°/R is positive, so ΔH° is negative.">exothermic</button>
+   <button data-w="Then ln K would be flat: slope = −0/R = 0. Rule: a sloping line means ΔH° is not zero.">thermoneutral</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>12 &nbsp;3.00 mol of ideal gas spreads from 5.0 L to 20.0 L at 300 K, with no heat from outside and no work. <m>ΔS</m> and <m>ΔG</m>?</h4>
+  <div class="part"><button class="reveal" data-a="S depends only on start and end: #ΔS = 3.00 × 8.314 × ln 4 = 34.6# J/K. Ideal gas, ΔH = 0: #ΔG = −300 × 34.6 = −10 400# J. It goes by itself.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>13 &nbsp;For A ⇌ B, <m>ΔG° = 0</m>. Now <m>Q = 0.50</m> at 298 K. <m>ΔG</m>?</h4>
+  <div class="mc">
+   <button data-w="You used ΔG° only: 0 is for Q = 1. Here RT ln 0.50 = 2.479 × (−0.693) = −1.7 kJ. Rule: ΔG = ΔG° + RT ln Q.">0 kJ</button>
+   <button data-r="2.479 × ln 0.50 = −1.7 kJ: forward, toward Q = 1.">−1.7 kJ</button>
+   <button data-w="Sign slip: ln 0.50 = −0.693, so RT ln Q = 2.479 × (−0.693) is negative. Rule: Q below K means ΔG below 0.">+1.7 kJ</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Boss</span>14 &nbsp;For <b>N₂O₄</b> ⇌ 2 <b>NO₂</b> (57.2 kJ, 175.8 J/K): at what <m>T</m> is <m>K = 1</m>? Then, at 1 bar total, what fraction <m>α</m> has split? (<m>K = \frac{4α^2}{1 − α^2}</m>)</h4>
+  <div class="part"><button class="reveal" data-a="K = 1 means ΔG° = 0: #T = \frac{57 200}{175.8} = 325# K. Then #4α^2 = 1 − α^2#, so #α^2 = 0.2# and #α = 0.45#: about 45%.">Show solution</button></div></div>
+ <div class="cm clear"><span class="sfx">Chapter clear!</span>
+  <div class="say j" data-mood="cheer"><div>Downhill in G, not just in H!</div></div></div>
+</section>
+
+<!-- 26 -->
+<section class="pg" data-t="Milestone check">
+ <h2 class="sec">Milestone check</h2>
+ <div class="cm"><svg class="fig" viewBox="0 0 360 130" id="chemu7_mile"></svg>
+  <div class="say d" data-mood="point"><div>Milestone 4 is general chemistry 2. One goal: predict spontaneity with <m>ΔG</m>. Try these without looking back.</div></div></div>
+ <div class="prob"><h4>I can judge an entropy change.</h4>
+  <div class="part">Sign of <m>ΔS</m>: 2 <b>SO₂</b>(g) + <b>O₂</b>(g) → 2 <b>SO₃</b>(g)? <button class="reveal" data-a="Negative: 3 gas moles become 2.">Check</button></div>
+  <a class="chemu7go" href="#p6">Not yet? Page 6 ›</a></div>
+ <div class="prob"><h4>I can predict with ΔG.</h4>
+  <div class="part"><m>ΔH = +50</m> kJ, <m>ΔS = +100</m> J/K. Spontaneous at 600 K? <button class="reveal" data-a="#50 − 600 × 0.100 = −10# kJ: yes.">Check</button></div>
+  <a class="chemu7go" href="#p11">Not yet? Page 11 ›</a></div>
+ <div class="prob"><h4>I can link ΔG and K.</h4>
+  <div class="part"><m>K = 10</m> at 298 K. <m>ΔG°</m>? <button class="reveal" data-a="#−2.479 × ln 10 = −5.7# kJ.">Check</button></div>
+  <a class="chemu7go" href="#p16">Not yet? Page 16 ›</a></div>
+ <div class="side tip"><b>Also</b><span>Milestone 4 also asks for <a href="chemu6.html#p10">rate laws and half-lives</a>, and the Nernst equation, which is next.</span></div>
+ <div class="cm"><div class="say j" data-mood="wow"><div>If ΔG is useful work, can I catch it as electricity?</div></div>
+  <div class="say d" data-mood="happy"><div>Yes. That is a battery: <a href="chemu8.html">electrochemistry</a>, coming next.</div></div></div>
+ <a class="chemu7go" href="chemu8.html">Next: Chemistry U8, Electrochemistry ›</a>
+ <a class="chemu7go" href="chemu6.html">Back: Chemistry U6, Rate laws ›</a>
+</section>
+</div>
+
+<nav id="bar"><button id="prev">‹</button><button id="cbtn">Contents</button><span id="pno"></span><button class="nx" id="next">Next ›</button></nav>
+<div id="toc"><div><h3>Contents</h3><div id="tocl"></div></div></div>
+<script src="book.js"></script>
+<script src="toon.js"></script>
+<script>
+toonFeedback.right=['j','happy'];
+const chemu7_K='#1d2433',chemu7_B='#2f7de1',chemu7_R='#d23c4a',chemu7_G='#0e7c75',chemu7_D='#5b6576',chemu7_V='#7a4fd0',chemu7_Rg=8.314;
+const chemu7_t=(x,y,t,c=chemu7_K,s=12,a='middle')=>label(x,y,t,{c,s,a});
+const chemu7_r=(x,y,w,h,f,o='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}" ${o}/>`;
+const chemu7_c=(x,y,r,f,o='')=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" stroke="${chemu7_K}" stroke-width="1.2" ${o}/>`;
+const chemu7_bx=`stroke="${chemu7_K}" stroke-width="2"`;
+const chemu7_box=(x,y,w,h,f,lines,c=chemu7_K)=>chemu7_r(x,y,w,h,f,`rx="10" ${chemu7_bx}`)+lines.map((l,i)=>chemu7_t(x+w/2,y+h/2+4+(i-(lines.length-1)/2)*16,l,c,12)).join('');
+/* axes on a plot p: x axis at height y0, y axis at x0; ticks [[value,label]] */
+function chemu7_axes(p,x0,y0,xs,ys){return stroke(`M${p.X(x0)} ${p.Y(y0)}H344M${p.X(x0)} 12V${p.svgH-24}`,'#9aa3b2',1.2)
+ +xs.map(([v,l])=>stroke(`M${p.X(v)} ${p.Y(y0)-4}v8`,chemu7_D,1.5)+label(p.X(v),p.Y(y0)+15,l,{c:chemu7_D,s:11,halo:true})).join('')
+ +ys.map(([v,l])=>stroke(`M${p.X(x0)-4} ${p.Y(v)}h8`,chemu7_D,1.5)+chemu7_t(p.X(x0)-6,p.Y(v)+4,l,chemu7_D,11,'end')).join('')}
+const chemu7_plot=(id,x0,x1,y0,y1,H)=>Object.assign(plot(id,x=>y0,x0,x1,y0,y1),{svgH:H});
+const chemu7_path=(p,pts,c,w=3,d='')=>stroke('M'+pts.map(([x,y])=>p.X(x).toFixed(1)+' '+p.Y(y).toFixed(1)).join('L'),c,w,d?`stroke-dasharray="${d}"`:'');
+const chemu7_range=(a,b,n,f)=>Array.from({length:n+1},(_,i)=>{const x=a+(b-a)*i/n;return [x,f(x)]});
+/* total G (kJ) of the flask when the fraction x of 1 mol A has split into 2B, total 1 bar, 298 K, pure A = 0 */
+const chemu7_Gx=(x,dG)=>{const RT=chemu7_Rg*298.15/1000,ln=(n,v)=>n>0?n*Math.log(v):0;return x*dG+RT*(ln(1-x,(1-x)/(1+x))+ln(2*x,2*x/(1+x)))};
+const chemu7_xe=dG=>{const K=Math.exp(-dG/(chemu7_Rg*298.15/1000));return [K,Math.sqrt(K/(4+K))]};
+
+/* cover: cold pack, ice, hill */
+S('chemu7_cover',chemu7_r(0,0,360,180,'#eaf6ff','rx="12"')+stroke('M14 60Q80 20 110 90T214 136',chemu7_K,3)+chemu7_c(52,40,13,'#ffc93c')+chemu7_t(52,45,'G')+arrow(70,42,100,64,chemu7_R,3)
+ +chemu7_t(130,164,'downhill in G',chemu7_R,13)+chemu7_r(24,108,66,44,'#a9d4f5',`rx="12" ${chemu7_bx}`)+chemu7_t(57,135,'ICE PACK',chemu7_K,11)
+ +toonAt('j','wow',222,100,.9)+toonAt('d','point',284,98,.9)+chemu7_box(232,30,104,44,'#fff6d9',['ΔG = ΔH − TΔS']));
+
+/* cold pack scene */
+S('chemu7_pack',bg(150,'#fff6d9')+chemu7_r(90,38,104,84,'#a9d4f5',`rx="18" ${chemu7_bx}`)+Array.from({length:12},(_,k)=>chemu7_c(108+(k%4)*23,88+Math.floor(k/4)*12,4,'#fff')).join('')+chemu7_t(142,60,'COLD PACK')+chemu7_t(142,76,'NH₄NO₃ + water',chemu7_D,11)
+ +[[52,60,86,70],[52,108,86,96],[232,60,198,70],[232,108,198,96]].map(a=>arrow(...a,chemu7_R,3)).join('')+chemu7_t(44,44,'heat in',chemu7_R)+chemu7_t(142,140,'ΔH = +25.7 kJ/mol',chemu7_R)+toonAt('j','wow',252,48,1.1));
+
+/* 4 molecules: 16 arrangements */
+S('chemu7_ways',bg(200)+[1,4,6,4,1].map((w,i)=>{const x=20+i*68,h=w*16,n=4-i;
+ return chemu7_r(x+8,128-h,36,h,i===2?'#8fe0b0':'#a9ccf5',chemu7_bx)+chemu7_t(x+26,120-h,w+(w>1?' ways':' way'),chemu7_K,11)
+ +chemu7_r(x,140,52,30,'#fff',chemu7_bx)+stroke(`M${x+26} 140v30`,chemu7_D,1.2)+Array.from({length:4},(_,k)=>{const left=k<i,j=left?k:k-i;return chemu7_c(x+(left?0:26)+8+(j%2)*11,148+Math.floor(j/2)*13,4,chemu7_B)}).join('')
+ +chemu7_t(x+26,186,i+' left',chemu7_D,11)}).join(''));
+
+/* system and surroundings */
+S('chemu7_surr',bg(160,'#eef7f2')+chemu7_t(180,20,'surroundings (huge, T stays the same)',chemu7_G)+chemu7_box(120,54,120,64,'#fff6d9',['system','ΔS of system'])
+ +arrow(242,86,316,86,chemu7_R,4)+chemu7_t(282,74,'heat out',chemu7_R)+chemu7_t(282,106,'−ΔH',chemu7_R,13)+chemu7_t(62,82,'ΔS of',chemu7_K)+chemu7_t(62,98,'surroundings',chemu7_K)+chemu7_t(180,148,'add both: ΔS of the universe'));
+
+/* entropy of water against T, sketch */
+{const p=chemu7_plot('chemu7_ST',-45,440,0,230,230);
+ S('chemu7_ST',bg(230)+chemu7_axes(p,0,0,[[100,'100'],[200,'200'],[273,'273'],[373,'373']],[[50,'50'],[100,'100'],[150,'150'],[200,'200']])
+ +chemu7_path(p,[[0,0],[40,3],[90,13],[150,23],[273,41]],chemu7_B)+chemu7_path(p,[[273,41],[273,63]],chemu7_R)+chemu7_path(p,[[273,63],[298,70],[373,87]],chemu7_B)+chemu7_path(p,[[373,87],[373,196]],chemu7_R)+chemu7_path(p,[[373,196],[425,200]],chemu7_B)
+ +chemu7_t(p.X(150),p.Y(48),'ice',chemu7_B)+chemu7_t(p.X(316),p.Y(96),'water',chemu7_B)+chemu7_t(p.X(405),p.Y(215),'steam',chemu7_B)+chemu7_t(p.X(266),p.Y(68),'melt +22',chemu7_R,12,'end')+chemu7_t(p.X(366),p.Y(145),'boil +109',chemu7_R,12,'end')
+ +chemu7_t(p.X(0)+8,20,'S (J/(mol·K))',chemu7_D,11,'start')+chemu7_t(348,p.Y(0)-10,'T (K)',chemu7_D,11,'end'))}
+
+/* freezing lake: entropy of the universe against temperature */
+{const f=t=>6010/(t+273.15)-22.0,p=chemu7_plot('chemu7_freeze',-24,22,-2,2,210);
+ S('chemu7_freeze',bg(210,'#eaf6ff')+chemu7_axes(p,-20,0,[[-10,'−10'],[0,'0'],[10,'10'],[20,'20']],[[-1,'−1'],[1,'1']])
+ +chemu7_path(p,chemu7_range(-20,20,40,f),chemu7_B)+plotDot(p,-10,f(-10),'#8fe0b0')+plotDot(p,10,f(10),'#ffb3a1')+plotDot(p,0,f(0))
+ +chemu7_t(p.X(-10)+4,p.Y(f(-10))-10,'+0.8 freezes',chemu7_G,12,'start')+chemu7_t(p.X(10)-4,p.Y(f(10))+18,'−0.8 does not',chemu7_R,12,'end')
+ +chemu7_t(p.X(-20)+8,20,'ΔS of universe (J/K)',chemu7_D,11,'start')+chemu7_t(348,p.Y(0)-10,'t (°C)',chemu7_D,11,'end'))}
+
+/* four cases */
+{const p=chemu7_plot('chemu7_cases',-110,860,-190,190,230),L=[[-60,150,chemu7_G,'ΔH−, ΔS+'],[60,-150,chemu7_R,'ΔH+, ΔS−'],[-60,-150,chemu7_B,'ΔH−, ΔS−'],[60,150,chemu7_V,'ΔH+, ΔS+']];
+ S('chemu7_cases',bg(230)+chemu7_axes(p,0,0,[[200,'200'],[400,'400'],[600,'600']],[[-120,'−120'],[-60,'−60'],[60,'60'],[120,'120']])
+ +L.map(([H,Sv,c])=>chemu7_path(p,[[0,H],[800,H-800*Sv/1000]],c)).join('')
+ +L.map(([H,Sv,c,n])=>label(346,p.Y(H-800*Sv/1000)+(Sv>0?(H>0?-6:14):(H>0?14:-8)),n,{c,s:11,a:'end',halo:true})).join('')
+ +plotDot(p,400,0)+chemu7_t(p.X(0)+8,20,'ΔG (kJ)',chemu7_D,11,'start')+chemu7_t(346,p.Y(0)-7,'T (K)',chemu7_D,11,'end'))}
+
+/* G of ice and water, sketch */
+S('chemu7_phase',bg(190)+stroke('M40 166H340M40 166V16','#9aa3b2',1.4)+stroke('M50 62L320 112',chemu7_B,3)+stroke('M50 34L320 150',chemu7_R,3)
+ +plotDot({X:x=>x,Y:y=>y},164.5,83.2)+stroke('M164.5 83.2V166',chemu7_D,1.4,'stroke-dasharray="4 4"')+chemu7_t(164.5,182,'0 °C')+chemu7_t(336,182,'T',chemu7_D)+chemu7_t(48,22,'G',chemu7_D,12,'start')
+ +chemu7_t(230,86,'ice',chemu7_B,13)+chemu7_t(256,142,'water',chemu7_R,13)+chemu7_t(80,150,'ice is lower',chemu7_B,11)+chemu7_t(280,60,'water is lower',chemu7_R,11));
+
+/* brown flask */
+S('chemu7_flask',bg(160,'#eef1f7')+`<path d="M108 24h28v40l40 66q6 14-10 14H78q-16 0-10-14l40-66z" fill="#e9c29a" ${chemu7_bx}/>`+chemu7_r(104,14,36,12,'#5b6576','rx="3"')
+ +[[100,100],[140,118],[118,130],[90,128],[152,134]].map(([x,y])=>chemu7_c(x,y,5,'#a5521f')).join('')+[[122,92],[112,112]].map(([x,y])=>chemu7_c(x,y,5,'#fff')+chemu7_c(x+9,y,5,'#fff')).join('')
+ +chemu7_t(12,24,'white = N₂O₄',chemu7_D,11,'start')+chemu7_t(12,42,'brown = NO₂',chemu7_R,11,'start')+toonAt('j','confused',254,54,1.1));
+
+/* G = G° + RT ln p */
+{const RT=chemu7_Rg*298.15/1000,p=chemu7_plot('chemu7_Gp',0,5.5,-7,5,190);
+ S('chemu7_Gp',bg(190)+chemu7_axes(p,0,0,[[1,'1'],[2,'2'],[3,'3'],[4,'4'],[5,'5']],[[-4,'−4'],[4,'4']])
+ +chemu7_path(p,chemu7_range(.08,5,120,x=>RT*Math.log(x)),chemu7_B)+plotDot(p,1,0)+plotDot(p,5,RT*Math.log(5),'#ffc93c')
+ +chemu7_t(p.X(5),p.Y(RT*Math.log(5))-10,'+4.0 at 5 bar',chemu7_K,11,'end')+chemu7_t(p.X(0)+8,20,'G − G° (kJ)',chemu7_D,11,'start')+chemu7_t(348,p.Y(0)-10,'p (bar)',chemu7_D,11,'end'))}
+
+/* the valley */
+{const d=4.8,[K,xe]=chemu7_xe(d),p=chemu7_plot('chemu7_valley',-.14,1.08,-2,6,230);
+ S('chemu7_valley',bg(230)+chemu7_axes(p,0,0,[[.25,'25%'],[.5,'50%'],[.75,'75%'],[1,'100%']],[[2,'2'],[4,'4']])
+ +chemu7_path(p,chemu7_range(0,1,100,x=>chemu7_Gx(x,d)),chemu7_B)+plotDot(p,0,0)+plotDot(p,1,d)+plotDot(p,xe,chemu7_Gx(xe,d),'#8fe0b0')
+ +chemu7_t(p.X(xe),p.Y(chemu7_Gx(xe,d))+20,'equilibrium',chemu7_G)+chemu7_t(p.X(1)-10,p.Y(d),'pure NO₂: 4.8',chemu7_K,11,'end')+chemu7_t(p.X(0)+6,p.Y(.9),'pure N₂O₄',chemu7_K,11,'start')
+ +chemu7_t(p.X(0)+8,20,'G (kJ)',chemu7_D,11,'start')+chemu7_t(346,222,'N₂O₄ that has split',chemu7_D,11,'end'))}
+
+/* van 't Hoff: ln K against 1000/T */
+{const f=u=>175.8/chemu7_Rg-57200*u/(1000*chemu7_Rg),p=chemu7_plot('chemu7_vant',2.35,3.6,-4,6,220);
+ S('chemu7_vant',bg(220)+chemu7_axes(p,2.5,0,[[2.75,'2.75'],[3,'3.00'],[3.25,'3.25']],[[-2,'−2'],[2,'2'],[4,'4']])
+ +chemu7_path(p,[[2.55,f(2.55)],[3.45,f(3.45)]],chemu7_B)+[[1000/373.15,'373 K, K = 15'],[1000/350,'350 K, K = 4.4'],[1000/298.15,'298 K, K = 0.14']].map(([u,n],i)=>plotDot(p,u,f(u))+chemu7_t(p.X(u)+(i<2?8:-8),p.Y(f(u))+(i<2?-4:14),n,chemu7_K,11,i<2?'start':'end')).join('')
+ +chemu7_t(p.X(2.5)+8,20,'ln K',chemu7_D,11,'start')+chemu7_t(346,p.Y(0)-10,'1000/T (1/K)',chemu7_D,11,'end'))}
+
+/* SO3 */
+{const mol=(x,y,n)=>chemu7_c(x,y,9,'#ffd36b')+Array.from({length:n},(_,k)=>{const a=-Math.PI/2+k*2*Math.PI/3+(n===2?Math.PI/3:0);return chemu7_c(x+13*Math.cos(a),y+13*Math.sin(a),6,'#ef5f6b')}).join('');
+ S('chemu7_so3',bg(120,'#eef1f7')+mol(36,32,2)+mol(36,76,2)+chemu7_c(88,56,7,'#ef5f6b')+chemu7_c(100,56,7,'#ef5f6b')+chemu7_t(66,60,'+',chemu7_K,18)+arrow(130,66,206,66,chemu7_K,3)+chemu7_t(168,54,'ΔS < 0')+mol(248,62,3)+mol(312,62,3)
+ +chemu7_t(62,112,'3 gas molecules',chemu7_D,11)+chemu7_t(280,112,'2 gas molecules',chemu7_D,11))}
+
+/* coupling: energy levels */
+S('chemu7_atp',bg(190,'#eef7f2')+stroke('M20 90h90',chemu7_K,4)+chemu7_t(65,108,'start')+stroke('M140 54h80',chemu7_K,4)+arrow(110,90,140,56,chemu7_R,3)+chemu7_t(180,44,'+13.8 alone: uphill',chemu7_R)
+ +stroke('M250 134h90',chemu7_K,4)+arrow(110,92,250,132,chemu7_G,4)+chemu7_t(172,142,'with ATP: −16.7',chemu7_G)+chemu7_t(295,154,'sugar-phosphate',chemu7_K,11)+chemu7_t(295,170,'+ ADP',chemu7_K,11)+chemu7_t(65,124,'glucose + ATP',chemu7_K,11)+chemu7_t(14,22,'G',chemu7_D,13,'start'));
+
+/* summary flow */
+S('chemu7_flow',bg(100,'#eef7f2')+[['count: S',14],['ΔG',132],['K',250]].map(([n,x],i)=>chemu7_box(x,26,96,40,'#fff',[n])+(i<2?arrow(x+99,46,x+115,46,chemu7_R,2.5):'')).join('')
+ +chemu7_t(62,86,'ΔS universe',chemu7_D,11)+chemu7_t(180,86,'which way',chemu7_D,11)+chemu7_t(298,86,'how far',chemu7_D,11));
+
+/* milestone path */
+S('chemu7_mile',bg(130,'#eef7f2')+stroke('M30 100C100 100 90 45 180 62S270 35 330 40',chemu7_K,3,'stroke-dasharray="7 6"')
+ +chemu7_c(30,100,9,'#27b3a7')+chemu7_c(180,62,9,'#ffc93c')+chemu7_c(330,40,9,'#fff')+chemu7_t(42,121,'U6: rates')+chemu7_t(184,90,'U7: ΔG')+chemu7_t(350,68,'Milestone 4',chemu7_K,12,'end')
+ +stroke('M330 40V12',chemu7_K,2)+`<path d="M330 12h22l-6 7 6 7h-22z" fill="${chemu7_R}"/>`+toonAt('j','happy',172,0,.55));
+
+/* the two labs */
+{const $=i=>document.getElementById('chemu7_'+i),sg=v=>String(v).replace('-','−');
+ const lab=()=>{const H=+$('H').value,Sv=+$('S').value,T=+$('T').value,G=H-T*Sv/1000,end=H-1200*Sv/1000;
+  const m=Math.ceil(Math.max(100,Math.abs(H),Math.abs(end))/100)*100,p=chemu7_plot('chemu7_sim',-150,1260,-m*1.15,m*1.15,220);
+  S('chemu7_sim',bg(220)+chemu7_axes(p,0,0,[[400,'400'],[800,'800'],[1200,'1200']],[[-m,sg(-m)],[m,m]])+chemu7_path(p,[[0,H],[1200,end]],chemu7_B)
+  +plotDot(p,T,G,G<0?'#8fe0b0':'#ffb3a1')+chemu7_t(p.X(0)+8,20,'ΔG (kJ)',chemu7_D,11,'start')+chemu7_t(346,p.Y(0)-10,'T (K)',chemu7_D,11,'end'));
+  $('oH').textContent=sg(H);$('oS').textContent=sg(Sv);$('oT').textContent=T+' K';
+  const g=+G.toFixed(1);$('rG').textContent=sg(g.toFixed(1))+' kJ';$('rV').textContent=g<0?'goes':g>0?'does not go':'balanced'};
+ ['H','S','T'].forEach(i=>$(i).oninput=lab);lab();
+ const lab2=()=>{const d=+$('D').value,[K,xe]=chemu7_xe(d),pts=chemu7_range(0,1,100,x=>chemu7_Gx(x,d)),ys=pts.map(q=>q[1]),lo=Math.min(...ys),hi=Math.max(...ys,0),r=hi-lo,
+   p=chemu7_plot('chemu7_sim2',-.1,1.08,lo-r*.3,hi+r*.2,210);
+  S('chemu7_sim2',bg(210)+stroke(`M${p.X(0)} ${p.Y(0)}H344M${p.X(0)} 12V186`,'#9aa3b2',1.2)+chemu7_path(p,pts,chemu7_B)+plotDot(p,0,0)+plotDot(p,1,d)+plotDot(p,xe,chemu7_Gx(xe,d),'#8fe0b0')
+  +chemu7_t(p.X(0)+8,18,'G (kJ)',chemu7_D,11,'start')+chemu7_t(p.X(0),202,'pure A',chemu7_D,11)+chemu7_t(346,202,'pure B',chemu7_D,11,'end'));
+  $('oD').textContent=sg(d);$('rK').textContent=K>=10?K.toFixed(0):K.toPrecision(2);$('rx').textContent=(100*xe).toFixed(xe>.995?1:0)+'%'};
+ $('D').oninput=lab2;lab2()}
+</script>
+</body>
+</html>

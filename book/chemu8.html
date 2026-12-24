@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Chemistry U8: Electrochemistry in depth</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=STIX+Two+Text:ital,wght@0,500;1,500&family=Bangers&display=swap">
+<link rel="stylesheet" href="book.css">
+<style>
+/* this chapter only (shared look: book.css) */
+.ex h4 .m,.ex h4 .m span{color:inherit;font-weight:inherit;margin:0}
+.chemu8p{font-size:15px}
+.chemu8go{display:block;margin-top:6px;font-size:13px;font-weight:700;color:var(--teal2)}
+.chemu8eq{display:block;text-align:center;font-weight:800;font-size:14.5px;margin:6px 0;line-height:1.6}
+.board .chemu8eq{color:#fff;font-size:15.5px}
+.board a{color:#ffe08a}
+.tbl td,.tbl th{font-size:13px;padding-left:4px;padding-right:4px}
+.ex .sol>b:not(:first-child){color:inherit;margin-right:0}
+.cover .ep{font-size:13px}
+.mapc em{margin-left:auto;color:var(--dim);font-style:normal;white-space:nowrap}
+</style>
+</head>
+<body>
+<div id="book">
+
+<!-- 1 -->
+<section class="pg" data-t="Cover">
+ <div class="cm cover">
+  <span class="six">U8</span>
+  <span class="ep">CHEMISTRY · UNIVERSITY YEAR 1<br>GENERAL CHEMISTRY 2</span>
+  <h1 style="font-size:27px;margin-top:22px">Electrochemistry<br>in depth</h1>
+  <p style="color:#1d2433;font-weight:700">Battery voltage as it runs down</p>
+  <svg class="fig" viewBox="0 0 360 180" id="chemu8_cover"></svg>
+ </div>
+ <div class="quote">A zinc–copper cell starts at <b>1.10 V</b>. What does it read when <b>99%</b> of its copper ions are used up? 0.01 V?<small>You will work it out on page 14.</small></div>
+ <div class="cast">
+  <div><svg viewBox="0 0 80 80" data-who="j" data-mood="happy"></svg><span><b>Jun</b><br>First year. Thinks 1% of reactant means 1% of the volts.</span></div>
+  <div><svg viewBox="0 0 80 80" data-who="d" data-mood="point"></svg><span><b>Professor Delta</b><br>A cat shaped like Δ, the sign for “change”.</span></div>
+ </div>
+ <div class="mapc">
+  <div><b>?</b>Get ready<em>p. 2</em></div>
+  <div><b>01</b>ΔG and E°<em>p. 3</em></div>
+  <div><b>02</b>The Nernst equation<em>p. 11</em></div>
+  <div><b style="color:var(--teal)">✎</b>Together<em>p. 19</em></div>
+  <div><b style="color:var(--coral)">✦</b>Explore: ships and nerves<em>p. 20</em></div>
+  <div><b style="color:var(--blue)">⚙</b>Tech tool: run a cell down<em>p. 21</em></div>
+  <div><b style="color:var(--violet)">✔</b>Review and boss battle<em>p. 22</em></div>
+  <div><b style="color:var(--violet)">⚑</b>Milestone check<em>p. 25</em></div>
+ </div>
+ <div class="hint">Swipe left or tap Next to turn the page →</div>
+</section>
+
+<!-- 2 -->
+<section class="pg" data-t="Get ready">
+ <div class="cm"><span class="nar">Warm-up</span>
+  <div class="say j" data-mood="proud"><div>Batteries again? Zinc, copper, 1.10 volts. Done.</div></div>
+  <div class="say d" data-mood="think"><div>That is the first second of its life. Six checks, then we watch the rest.</div></div></div>
+ <div class="ready"><div class="from">Chemistry 12 · Cell voltage</div>
+  <h4>1 &nbsp;<m>E°</m> is +0.34 V for <b>Cu²⁺ / Cu</b> and −0.76 V for <b>Zn²⁺ / Zn</b>. <m>E°</m> of the cell?</h4>
+  <div class="part"><button class="reveal" data-a="#0.34 − (−0.76) = 1.10# V (cathode minus anode).">Show answer</button></div>
+  <a class="chemu8go" href="chem11.html#p9">Rusty? Chemistry 12, chapter 11 ›</a></div>
+ <div class="ready"><div class="from">Chemistry 12 · Half-reactions</div>
+  <h4>2 &nbsp;How many electrons move in <b>2Al + 3Cu²⁺ → 2Al³⁺ + 3Cu</b>?</h4>
+  <div class="part"><button class="reveal" data-a="6. Two Al give 3 each, three Cu²⁺ take 2 each.">Show answer</button></div>
+  <a class="chemu8go" href="chem10.html#p9">Rusty? Chemistry 12, chapter 10 ›</a></div>
+ <div class="ready"><div class="from">Chemistry 12 · Equilibrium</div>
+  <h4>3 &nbsp;Which things are left out of an equilibrium expression?</h4>
+  <div class="part"><button class="reveal" data-a="Pure solids and pure liquids. Their concentration does not change.">Show answer</button></div>
+  <a class="chemu8go" href="chem5.html#p9">Rusty? Chemistry 12, chapter 5 ›</a></div>
+ <div class="ready"><div class="from">Physics F8 · Circuits</div>
+  <h4>4 &nbsp;A charge of 10 C moves through 1.5 V. Energy?</h4>
+  <div class="part"><button class="reveal" data-a="#10 × 1.5 = 15# J. One volt is one joule per coulomb.">Show answer</button></div>
+  <a class="chemu8go" href="physf8.html#p9">Rusty? Physics F8 ›</a></div>
+ <div class="ready"><div class="from">Calculus 12 · Logs</div>
+  <h4>5 &nbsp;What is <m>log 1000</m> (base 10)? And <m>ln 1</m>?</h4>
+  <div class="part"><button class="reveal" data-a="3, and 0. Also #ln x = 2.303 log x#.">Show answer</button></div></div>
+ <div class="ready"><div class="from">Calculus 12 · Slope of ln</div>
+  <h4>6 &nbsp;Differentiate <m>y = ln x</m>.</h4>
+  <div class="part"><button class="reveal" data-a="#\frac{dy}{dx} = \frac{1}{x}#.">Show answer</button></div>
+  <a class="chemu8go" href="w7.html#p11">Rusty? Maths chapter 7 ›</a></div>
+</section>
+
+<!-- 3 -->
+<section class="pg" data-ep="1" data-t="01 The flashlight">
+ <div class="strip"><div class="n">01</div><div><small>Episode 1 <span class="stars" data-ep="1"></span></small><h1>ΔG and E°</h1></div></div>
+ <div class="goal"><b>Learning<br>goal</b><div>Link a cell’s voltage to free energy and to the equilibrium constant.</div></div>
+ <p class="lead">A voltmeter is a cheap tool. What it reads tells you the energy of a reaction and how far that reaction will go.</p>
+ <div class="cm"><span class="nar">Power cut in a Richmond kitchen</span>
+  <svg class="fig" viewBox="0 0 360 160" id="chemu8_torch"></svg>
+  <div class="say j" data-mood="confused"><div>One small cell and one big cell both say 1.5 V. So they hold the same energy?</div></div>
+  <div class="say d" data-mood="happy"><div>No. Volts are energy <b>per unit of charge</b>. The big one has more charge to give.</div></div></div>
+ <div class="think"><div class="tag">Think first</div>
+  <div class="q"><b>1</b><div>Cell A pushes 100 C at 1.5 V. Cell B pushes 500 C at 1.5 V. Which gives more energy? <button class="reveal" data-a="B: #500 × 1.5 = 750# J against #100 × 1.5 = 150# J.">Answer</button></div></div>
+  <div class="q"><b>2</b><div>A reaction runs by itself in a battery. What sign do you expect for its free energy change? <button class="reveal" data-a="Negative. It can give energy out as work.">Answer</button></div></div></div>
+</section>
+
+<!-- 4 -->
+<section class="pg" data-ep="1" data-t="01 Charge, work and volts">
+ <h2 class="sec">A mole of electrons</h2>
+ <p class="chemu8p">One electron carries <m>1.6022×10^{−19}</m> C. A mole holds <m>6.0221×10^{23}</m> of them. Multiply:</p>
+ <div class="board"><h4>Faraday constant</h4>
+  <span class="m eq">F = 96 485 C/mol</span>
+  <small><br>The size of the charge on one mole of electrons.</small></div>
+ <svg class="fig" viewBox="0 0 360 200" id="chemu8_fall"></svg>
+ <div class="cap">Electrons “fall” from the zinc side to the copper side, like water over a drop. Volts are the height. Charge is the amount of water.</div>
+ <p class="chemu8p">If <m>n</m> moles of electrons move through a voltage <m>E</m>, the electrical work the cell can do is</p>
+ <div class="board"><h4>Electrical work</h4>
+  <span class="m eq">work out = n F E</span>
+  <small><br>coulombs × volts = joules. <m>n</m> belongs to the balanced equation as you wrote it.</small></div>
+ <div class="see"><b>See</b><div class="chemu8p">For <b>Zn + Cu²⁺ → Zn²⁺ + Cu</b>, <m>n = 2</m> and <m>E = 1.10</m> V: <m>2 × 96 485 × 1.10 = 212 000</m> J. About 212 kJ for each mole of zinc.</div></div>
+ <div class="side"><b>Recall</b><span><m>E = E_{cathode} − E_{anode}</m>. The little ° means standard conditions: 1 mol/L solutions, gases at 1 bar (100 kPa; older tables use 101.3 kPa, almost the same), here 25 °C.</span></div>
+</section>
+
+<!-- 5 -->
+<section class="pg" data-ep="1" data-t="01 Free energy">
+ <p class="chemu8p"><b>Gibbs free energy</b> <m>G = H − TS</m> combines heat content <m>H</m>, temperature <m>T</m> and entropy (spread of energy) <m>S</m>. At fixed <m>T</m> and pressure a reaction can run by itself only if <m>ΔG</m> is below 0 (<a href="chemu7.html#p10">chapter U7</a>).</p>
+ <h2 class="sec">Why it is true</h2>
+ <div class="proof"><h4>The most work a cell can give</h4><ol>
+  <li>Energy: <m>ΔU = q + w</m> (heat in plus work done on the system).</li>
+  <li>Work has two parts: pushing back the air, <m>−PΔV</m>, and electrical work, <m>w_{el}</m>.</li>
+  <li>Run it very slowly, so nothing is wasted (reversible). Then <m>q = TΔS</m>.</li>
+  <li><m>ΔG = ΔU + PΔV − TΔS</m> at fixed <m>T</m>, <m>P</m>.</li>
+  <li>Put 1 to 3 in: almost everything cancels, and <m>ΔG = w_{el}</m>.</li>
+  <li>The cell does work <m>nFE</m> on the outside, so <m>w_{el} = −nFE</m>.</li></ol><div class="qed">∎</div></div>
+ <div class="board"><h4>The bridge equation</h4>
+  <span class="m eq">ΔG = −nFE</span>
+  <span class="m eq">ΔG° = −nFE°</span></div>
+ <table class="tbl"><tr><th>E</th><th>ΔG</th><th>the reaction as written</th></tr>
+  <tr><td>positive</td><td>negative</td><td>runs by itself (spontaneous)</td></tr>
+  <tr><td>zero</td><td>zero</td><td>equilibrium: flat battery</td></tr>
+  <tr><td>negative</td><td>positive</td><td>needs a power supply</td></tr></table>
+ <div class="side tip"><b>Signs</b><span>The minus sign matters. A good battery has a <b>positive</b> voltage and a <b>negative</b> ΔG.</span></div>
+</section>
+
+<!-- 6 -->
+<section class="pg" data-ep="1" data-t="01 How we know">
+ <h2 class="sec">How we know: two meters, one reaction</h2>
+ <p class="chemu8p">First, the voltage must be read with almost no current flowing. A good digital voltmeter has a huge resistance, so the cell is barely disturbed: this is the slow, reversible case of the proof.</p>
+ <svg class="fig" viewBox="0 0 360 190" id="chemu8_cell"></svg>
+ <div class="cap">The zinc–copper (Daniell) cell with a high-resistance voltmeter. Textbook value: 1.10 V.</div>
+ <p class="chemu8p">Second, drop zinc straight into copper sulfate in a calorimeter. Now <b>no</b> electrical work is done, and the heat tells us <m>ΔH°</m>. From tables of <a href="chemu5.html#p16">formation enthalpies</a>:</p>
+ <span class="chemu8eq">ΔH° = (−153.9 for Zn²⁺) − (+64.8 for Cu²⁺) = −218.7 kJ/mol</span>
+ <svg class="fig" viewBox="0 0 360 170" id="chemu8_bars"></svg>
+ <p class="chemu8p">Of the 218.7 kJ, at most <b>212.3 kJ</b> can leave as electricity. The other <b>6.4 kJ</b> must leave as heat, because <m>ΔH = ΔG + TΔS</m> and here <m>ΔS</m> is below zero.</p>
+ <div class="board"><h4>Entropy from a voltmeter</h4>
+  <p>Since <m>\frac{∂ΔG}{∂T} = −ΔS</m> at fixed <m>P</m> (<a href="u9.html#p11">partial derivative</a>, from thermodynamics):</p>
+  <span class="m eq">ΔS° = nF \frac{dE°}{dT}</span>
+  <small><br>Here <m>ΔS° = −\frac{6400}{298.15} = −21.5</m> J/(mol·K), so <m>E°</m> falls about 0.11 mV for each degree of warming.</small></div>
+</section>
+
+<!-- 7 -->
+<section class="pg" data-ep="1" data-t="01 E° and K">
+ <h2 class="sec">How far will it go?</h2>
+ <p class="chemu8p">From <a href="chemu7.html#p16">chapter U7</a>: <m>ΔG° = −RT ln K</m>, where <m>K</m> is the equilibrium constant and <m>R = 8.314</m> J/(mol·K). Set it equal to <m>−nFE°</m>:</p>
+ <div class="board"><h4>Voltage and equilibrium</h4>
+  <span class="m eq">E° = \frac{RT}{nF} ln K</span>
+  <p style="margin-top:8px">At 25 °C, using <m>ln x = 2.303 log x</m>:</p>
+  <span class="m eq">log K = \frac{n E°}{0.0592}</span></div>
+ <svg class="fig" viewBox="0 0 360 200" id="chemu8_tri"></svg>
+ <div class="cap">Know any one of the three, and you can get the other two.</div>
+ <table class="tbl"><tr><th>E° (n = 2)</th><th>0 V</th><th>0.10 V</th><th>0.50 V</th><th>1.10 V</th></tr>
+  <tr><th>K</th><td>1</td><td><m>2.4×10^3</m></td><td><m>8.0×10^{16}</m></td><td><m>1.5×10^{37}</m></td></tr></table>
+ <div class="see"><b>See</b><div class="chemu8p">A few tenths of a volt already mean “goes almost completely”. That is why a voltmeter can measure constants far too big to measure by sampling the solution.</div></div>
+ <div class="cm"><div class="say j" data-mood="wow"><div>K is about a 1 with 37 zeros after it. The copper ions really, really want out.</div></div></div>
+</section>
+
+<!-- 8 -->
+<section class="pg" data-ep="1" data-t="01 Adding half-reactions">
+ <h2 class="sec">Add ΔG, not E°</h2>
+ <p class="chemu8p">Energies add. Volts are energy <b>per electron</b>, so they do not simply add. Suppose we want <b>Fe³⁺ + 3e⁻ → Fe</b> from two table steps:</p>
+ <svg class="fig" viewBox="0 0 360 160" id="chemu8_latimer"></svg>
+ <div class="cap">A Latimer diagram: each arrow is a reduction, with its E° above it.</div>
+ <div class="proof"><h4>Go through the energies</h4><ol>
+  <li>Step 1: <m>ΔG_1 = −1 × F × (+0.77) = −0.77F</m></li>
+  <li>Step 2: <m>ΔG_2 = −2 × F × (−0.45) = +0.90F</m></li>
+  <li>Total: <m>ΔG = +0.13F</m></li>
+  <li>For 3 electrons: <m>E° = −\frac{ΔG}{3F} = −\frac{0.13}{3} = −0.04</m> V</li></ol><div class="qed">∎</div></div>
+ <div class="board"><h4>Combining rule</h4>
+  <span class="m eq">E°_{total} = \frac{n_1 E°_1 + n_2 E°_2}{n_1 + n_2}</span>
+  <small><br>Only for making a new <b>half</b>-reaction. In a whole cell the electrons cancel, and <m>E°_{cathode} − E°_{anode}</m> is already right.</small></div>
+ <div class="see"><b>See</b><div class="chemu8p">Adding the volts would give <m>0.77 + (−0.45) = +0.32</m> V, even the wrong sign.</div></div>
+</section>
+
+<!-- 9 -->
+<section class="pg" data-ep="1" data-t="01 Worked examples">
+ <div class="ex"><h4><span>Example 1</span>Nickel–silver cell: <b>Ni + 2Ag⁺ → Ni²⁺ + 2Ag</b>, <m>E° = 1.06</m> V. Find <m>ΔG°</m> and <m>K</m> at 25 °C.</h4><div class="sol"><b>Solution</b>
+  <m>ΔG° = −2 × 96 485 × 1.06 = −2.05×10^5</m> J<span class="why">Two electrons move; J because V = J/C.</span>
+  <m>log K = \frac{2 × 1.06}{0.05916} = 35.84</m><span class="why">The 25 °C form.</span>
+  <m>K = 10^{35.84} = 6.8×10^{35}</m><span class="why">Undo the log.</span>
+  <div class="ans">−205 kJ/mol; K ≈ 7×10³⁵</div></div></div>
+ <div class="ex"><h4><span>Example 2</span>A hydrogen fuel cell: <b>2H₂ + O₂ → 2H₂O(l)</b>, <m>ΔG° = −474.3</m> kJ, <m>ΔH° = −571.6</m> kJ. Find <m>E°</m> and the best possible efficiency.</h4><div class="sol"><b>Solution</b>
+  <m>n = 4</m><span class="why">Each O atom goes from 0 to −2, and there are two O atoms.</span>
+  <m>E° = \frac{474 300}{4 × 96 485} = 1.23</m> V<span class="why">E° = −ΔG° ÷ nF.</span>
+  <m>\frac{474.3}{571.6} = 0.83</m><span class="why">Electrical work compared with the fuel’s heat.</span>
+  <div class="ans">1.23 V; at most 83% (real stacks give less)</div></div></div>
+ <div class="ex"><h4><span>Example 3</span>Will <b>Cu⁺</b> react with itself, <b>2Cu⁺ → Cu²⁺ + Cu</b>? Use <b>Cu⁺ / Cu</b> +0.52 V and <b>Cu²⁺ / Cu⁺</b> +0.16 V. <em class="tr">stretch</em></h4><div class="sol"><b>Solution</b>
+  cathode: <b>Cu⁺ + e⁻ → Cu</b>, anode: <b>Cu⁺ → Cu²⁺ + e⁻</b><span class="why">One Cu⁺ gains, one loses.</span>
+  <m>E° = 0.52 − 0.16 = 0.36</m> V<span class="why">Positive: it runs.</span>
+  <m>K = 10^{0.36/0.05916} = 1.2×10^6</m><span class="why">n = 1.</span>
+  <div class="ans"><span>Yes. <b>Cu⁺</b> hardly survives in water. This is called <b>disproportionation</b>.</span></div></div></div>
+</section>
+
+<!-- 10 -->
+<section class="pg" data-ep="1" data-t="01 Practice and mistakes">
+ <div class="prob"><div class="goalmini">You can move between E°, ΔG° and K.</div><h4>Problem set 1</h4>
+  <div class="parts">
+   <div class="part">(1) <m>ΔG°</m> for <b>Zn + 2H⁺ → Zn²⁺ + H₂</b>, <m>E° = 0.76</m> V. <button class="reveal" data-a="#−2 × 96 485 × 0.76 = −1.47×10^5# J, so −147 kJ.">Answer</button></div>
+   <div class="part">(2) A cell reaction with <m>n = 2</m> has <m>ΔG° = −88.8</m> kJ. <m>E°</m>? <button class="reveal" data-a="#\frac{88 800}{2 × 96 485} = 0.46# V.">Answer</button></div>
+   <div class="part">(3) <m>K</m> for <b>Sn + Pb²⁺ → Sn²⁺ + Pb</b>, <m>E° = 0.01</m> V? <button class="reveal" data-a="#log K = \frac{2 × 0.01}{0.05916} = 0.34#, so #K = 2.2#. A real mixture stays.">Answer</button></div>
+   <div class="part">(4) <m>K = 1.0×10^{10}</m> and <m>n = 1</m>. <m>E°</m>? <button class="reveal" data-a="#0.05916 × 10 = 0.59# V.">Answer</button></div>
+   <div class="part">(5) <b>Zn + Cu²⁺</b> is written doubled. What happens to <m>E°</m>, <m>ΔG°</m>, <m>K</m>? <button class="reveal" data-a="#E°# stays 1.10 V, #ΔG°# doubles, #K# is squared.">Answer</button></div>
+  </div></div>
+ <div class="cm"><span class="nar">Jun's homework</span>
+  <div class="say j" data-mood="proud"><div>“ΔG° = −2 × 96 485 × 1.10 = −212 267 kJ.”</div></div>
+  <div class="say d shout" data-mood="wow"><div><span class="sfx s">Kaboom?</span> That is a small bomb in a beaker. Coulombs times volts gives <b>joules</b>.</div></div>
+  <div class="say j" data-mood="facepalm"><div>−212 267 J. That is −212 kJ.</div></div></div>
+ <div class="warn"><h4>Common mistake</h4>
+  <p class="no">ΔG° in kJ straight from nFE°, or RT ln K mixing kJ with J.</p>
+  <p class="yes">nFE° and RT ln K are both in J. Divide by 1000 at the end.</p></div>
+ <div class="further"><div class="tag">Think further</div><p class="chemu8p">A real cell powering a lamp reads less than its <m>E°</m>. Which step of the proof broke?</p>
+  <div class="part"><button class="reveal" data-a="Step 3. A current flows quickly, so it is not reversible. Some voltage drives ions and electrodes and ends up as heat.">Show answer</button></div></div>
+</section>
+
+<!-- 11 -->
+<section class="pg" data-ep="2" data-t="02 The fading voltage">
+ <div class="strip"><div class="n">02</div><div><small>Episode 2 <span class="stars" data-ep="2"></span></small><h1>The Nernst equation</h1></div></div>
+ <div class="goal"><b>Learning<br>goal</b><div>Find the voltage at any concentration, and follow it as a cell runs down.</div></div>
+ <div class="cm"><span class="nar">Lab, hour three (made-up readings)</span>
+  <svg class="fig" viewBox="0 0 360 150" id="chemu8_meter"></svg>
+  <div class="say j" data-mood="sad"><div>My cell started at 1.10 V. I left it powering a tiny buzzer. Now it reads less.</div></div>
+  <div class="say d" data-mood="happy"><div>Copper ions are being used up and zinc ions are piling up. The push gets weaker.</div></div></div>
+ <div class="think"><div class="tag">Think first</div>
+  <div class="q"><b>1</b><div>In <b>Zn + Cu²⁺ → Zn²⁺ + Cu</b>, you add more <b>Cu²⁺</b>. Will the voltage rise or fall? <button class="reveal" data-a="Rise. By Le Châtelier the forward reaction is pushed harder.">Answer</button></div></div>
+  <div class="q"><b>2</b><div>What will the meter read when the reaction reaches equilibrium? <button class="reveal" data-a="0 V. No push either way.">Answer</button></div></div></div>
+</section>
+
+<!-- 12 -->
+<section class="pg" data-ep="2" data-t="02 The Nernst equation">
+ <p class="chemu8p">The <b>reaction quotient</b> <m>Q</m> has the same form as <m>K</m>, but uses the concentrations <b>right now</b>. Products on top, reactants below, each to the power of its number in the equation; solids and pure liquids are left out; a gas counts as its pressure ÷ 101.3 kPa.</p>
+ <span class="chemu8eq">Zn + Cu²⁺ → Zn²⁺ + Cu &nbsp;gives&nbsp; Q = [Zn²⁺] ÷ [Cu²⁺]</span>
+ <h2 class="sec">Why it is true</h2>
+ <div class="proof"><h4>Three lines</h4><ol>
+  <li>From <a href="chemu7.html#p15">chapter U7</a>: <m>ΔG = ΔG° + RT ln Q</m>.</li>
+  <li>Swap in <m>ΔG = −nFE</m> and <m>ΔG° = −nFE°</m>.</li>
+  <li>Divide by <m>−nF</m>.</li></ol><div class="qed">∎</div></div>
+ <div class="board"><h4>Nernst equation</h4>
+  <span class="m eq">E = E° − \frac{RT}{nF} ln Q</span>
+  <p style="margin-top:8px">At 25 °C (298.15 K):</p>
+  <span class="m eq">E = E° − \frac{0.0592}{n} log Q</span></div>
+ <svg class="fig" viewBox="0 0 360 120" id="chemu8_q"></svg>
+ <div class="see"><b>See</b><div class="chemu8p">Where 0.0592 comes from: <m>\frac{8.314 × 298.15}{96 485} × 2.303 = 0.0592</m> V.</div></div>
+ <div class="side tip"><b>Model</b><span>Concentrations stand in for “activities”. It is very good for dilute solutions and rougher near 1 mol/L.</span></div>
+</section>
+
+<!-- 13 -->
+<section class="pg" data-ep="2" data-t="02 Testing it">
+ <h2 class="sec">How we know: dilute the copper</h2>
+ <p class="chemu8p">Keep <b>[Zn²⁺]</b> = 1.0 mol/L. Make the copper side 10 times weaker each time. Here <m>Q = 1 ÷ c</m>, so the law says <m>E = 1.10 + 0.0296 log c</m>. (Made-up class readings.)</p>
+ <table class="tbl"><tr><th>c = [Cu²⁺]</th><td>1.0</td><td>0.10</td><td>0.010</td><td>0.0010</td></tr>
+  <tr><th>E measured (V)</th><td>1.100</td><td>1.071</td><td>1.040</td><td>1.012</td></tr>
+  <tr><th>E predicted (V)</th><td>1.100</td><td>1.070</td><td>1.041</td><td>1.011</td></tr></table>
+ <svg class="fig" viewBox="0 0 360 210" id="chemu8_line"></svg>
+ <div class="cap">Plot E against log c and you get a straight line. Its slope is 0.0592 ÷ 2 = 0.0296 V for each factor of ten.</div>
+ <div class="board"><h4>Reading the line</h4>
+  <p>Slope <m>= \frac{0.0592}{n}</m> per factor of 10: it even <b>counts the electrons</b>. Slope 0.059 V means <m>n = 1</m>, 0.030 V means <m>n = 2</m>.</p></div>
+ <div class="side tip"><b>Calculus</b><span><m>\frac{dE}{dc} = \frac{RT}{2Fc}</m> (<a href="w7.html#p11">slope of ln</a>): the same 1 mmol/L change matters far more when <m>c</m> is small.</span></div>
+</section>
+
+<!-- 14 -->
+<section class="pg" data-ep="2" data-t="02 Running down">
+ <h2 class="sec">Watch the cell die</h2>
+ <p class="chemu8p">Start with 1.0 mol/L on both sides, equal volumes. Let <m>x</m> be the fraction of copper ions used up. Then <b>[Cu²⁺]</b> = 1 − x and <b>[Zn²⁺]</b> = 1 + x:</p>
+ <span class="m eq">E(x) = 1.10 − 0.0296 log \frac{1 + x}{1 − x}</span>
+ <svg class="fig" viewBox="0 0 360 220" id="chemu8_run"></svg>
+ <table class="tbl"><tr><th>used up</th><td>0%</td><td>50%</td><td>90%</td><td>99%</td><td>99.9%</td></tr>
+  <tr><th>E (V)</th><td>1.100</td><td>1.086</td><td>1.062</td><td>1.032</td><td>1.002</td></tr></table>
+ <div class="see"><b>Cover puzzle</b><div class="chemu8p">At 99% used: <m>Q = \frac{1.99}{0.01} = 199</m>, so <m>E = 1.10 − 0.0296 × 2.30 = 1.03</m> V. Not 0.01 V!</div></div>
+ <div class="proof"><h4>Why flat, then a cliff?</h4><ol>
+  <li><m>ln Q = ln(1 + x) − ln(1 − x)</m></li>
+  <li><a href="w7.html#p12">Chain rule with ln</a>: <m>\frac{dE}{dx} = −\frac{RT}{2F} (\frac{1}{1 + x} + \frac{1}{1 − x})</m></li>
+  <li>At <m>x = 0</m> the slope is −0.026 V per unit of <m>x</m>. At <m>x = 0.99</m> it is −1.29 V.</li></ol><div class="qed">∎</div></div>
+ <div class="cm"><div class="say j" data-mood="wow"><div>So a battery looks fine for ages, then drops fast at the end!</div></div>
+  <div class="say d" data-mood="think"><div>Same idea in many real batteries. Their exact curves depend on their own chemistry.</div></div></div>
+</section>
+
+<!-- 15 -->
+<section class="pg" data-ep="2" data-t="02 Concentration cells and pH">
+ <h2 class="sec">A battery from one metal</h2>
+ <p class="chemu8p">A <b>concentration cell</b> has the same metal and the same ion on both sides, at different strengths. So <m>E° = 0</m>, and only <m>Q</m> makes the voltage.</p>
+ <svg class="fig" viewBox="0 0 360 190" id="chemu8_conc"></svg>
+ <p class="chemu8p">Nature wants to even them out. In the dilute side copper dissolves (anode); in the strong side copper plates out (cathode):</p>
+ <span class="m eq">E = 0 − \frac{0.0592}{2} log \frac{0.0010}{1.0} = +0.089 V</span>
+ <h2 class="sec">The pH meter</h2>
+ <p class="chemu8p">A glass electrode makes a voltage that depends on the <b>H⁺</b> difference across a thin glass skin. Because <m>pH = −log</m> <b>[H⁺]</b>, Nernst with <m>n = 1</m> gives a straight line:</p>
+ <div class="board"><h4>pH from volts</h4>
+  <p>At 25 °C the reading changes by <b>59.2 mV for each pH unit</b>.</p>
+  <small><br>The meter is first set with solutions of known pH (calibration).</small></div>
+ <div class="see"><b>See</b><div class="chemu8p">Lemon juice at pH 2 against a pH 7 standard: <m>5 × 59.2 = 296</m> mV of difference.</div></div>
+ <div class="cm"><div class="say j" data-mood="happy"><div>My lab pH meter is a voltmeter in disguise.</div></div></div>
+</section>
+
+<!-- 16 -->
+<section class="pg" data-ep="2" data-t="02 Tiny solubility, temperature">
+ <h2 class="sec">Measuring the unmeasurably small</h2>
+ <p class="chemu8p">Silver chloride barely dissolves. Its <b>solubility product</b> <m>K_{sp}</m> = <b>[Ag⁺][Cl⁻]</b> is hard to measure by weighing, but easy with two table values:</p>
+ <table class="tbl"><tr><th>half-reaction</th><th>E° (V)</th></tr>
+  <tr><td><b>Ag⁺ + e⁻ → Ag</b></td><td>+0.800</td></tr>
+  <tr><td><b>AgCl(s) + e⁻ → Ag + Cl⁻</b></td><td>+0.222</td></tr></table>
+ <p class="chemu8p">Second minus first is <b>AgCl(s) → Ag⁺ + Cl⁻</b>:</p>
+ <span class="m eq">log K_{sp} = \frac{0.222 − 0.800}{0.05916} = −9.77</span>
+ <div class="see"><b>See</b><div class="chemu8p"><m>K_{sp} = 1.7×10^{−10}</m>.</div></div>
+ <svg class="fig" viewBox="0 0 360 130" id="chemu8_salt"></svg>
+ <h2 class="sec">Temperature</h2>
+ <p class="chemu8p">In <m>\frac{RT}{nF}</m>, a warmer cell has a bigger factor: 0.0592 V becomes <m>0.0615</m> V at 37 °C and <m>0.0542</m> V at 0 °C (per factor of 10, <m>n = 1</m>). <m>E°</m> itself also shifts a little, as page 6 showed.</p>
+ <div class="side tip"><b>Cold</b><span>A phone on a Whistler chairlift loses voltage mostly because ions move slowly in the cold, not only because of this factor.</span></div>
+</section>
+
+<!-- 17 -->
+<section class="pg" data-ep="2" data-t="02 Worked examples">
+ <div class="ex"><h4><span>Example 4</span>Zinc–copper with <b>[Zn²⁺]</b> = 0.050 and <b>[Cu²⁺]</b> = 2.0 mol/L, 25 °C.</h4><div class="sol"><b>Solution</b>
+  <m>Q = \frac{0.050}{2.0} = 0.025</m><span class="why">Product ion on top, solids left out.</span>
+  <m>E = 1.10 − \frac{0.0592}{2} log 0.025 = 1.10 + 0.047</m><span class="why">log 0.025 = −1.60, so two minus signs make a plus.</span>
+  <div class="ans">1.15 V: above E°, as Q is below 1</div></div></div>
+ <div class="ex"><h4><span>Example 5</span><b>Pt | H₂(101.3 kPa) | H⁺(?) || Cu²⁺(1.0) | Cu</b> reads 0.516 V. Find the pH. <em class="on">pH</em></h4><div class="sol"><b>Solution</b>
+  <b>H₂ + Cu²⁺ → 2H⁺ + Cu</b>, <m>E° = 0.34 − 0.00 = 0.34</m> V, <m>n = 2</m><span class="why">Q = [H⁺]² ÷ [Cu²⁺] = [H⁺]².</span>
+  <m>0.516 = 0.340 − 0.0296 × 2 log</m> <b>[H⁺]</b><span class="why">The square comes down as a factor 2.</span>
+  <m>0.516 = 0.340 + 0.0592 pH</m><span class="why">−log [H⁺] is the pH.</span>
+  <div class="ans">pH = 0.176 ÷ 0.0592 = 3.0</div></div></div>
+ <div class="ex"><h4><span>Example 6</span>The running-down cell of page 14. At what fraction used does it read 1.050 V? <em class="tr">stretch</em></h4><div class="sol"><b>Solution</b>
+  <m>log Q = \frac{1.100 − 1.050}{0.02958} = 1.690</m><span class="why">Solve Nernst for log Q.</span>
+  <m>Q = 49.0 = \frac{1 + x}{1 − x}</m><span class="why">Undo the log.</span>
+  <m>49 − 49x = 1 + x</m>, so <m>x = \frac{48}{50}</m><span class="why">Collect x.</span>
+  <div class="ans">96% used up</div></div></div>
+</section>
+
+<!-- 18 -->
+<section class="pg" data-ep="2" data-t="02 Practice and mistakes">
+ <div class="prob"><div class="goalmini">You can use the Nernst equation.</div><h4>Problem set 2</h4>
+  <div class="parts">
+   <div class="part">(1) <m>Q</m> for <b>Zn + 2Ag⁺ → Zn²⁺ + 2Ag</b>? <button class="reveal" data-a="[Zn²⁺] ÷ [Ag⁺]². The solids are left out.">Answer</button></div>
+   <div class="part">(2) Zinc–copper, <b>[Zn²⁺]</b> = 1.0, <b>[Cu²⁺]</b> = 0.020. <m>E</m>? <button class="reveal" data-a="#Q = 50#, so #E = 1.10 − 0.0296 × 1.70 = 1.05# V.">Answer</button></div>
+   <div class="part">(3) Silver concentration cell, 0.0010 and 0.10 mol/L. <m>E</m>? <button class="reveal" data-a="#n = 1#: #E = 0.0592 × log 100 = 0.118# V.">Answer</button></div>
+   <div class="part">(4) <m>E = 0</m> in the zinc–copper cell. <m>Q</m>? <button class="reveal" data-a="#Q = K = 1.5×10^{37}#.">Answer</button></div>
+   <div class="part">(5) A line of <m>E</m> against <m>log c</m> has slope 0.0197 V. <m>n</m>? <button class="reveal" data-a="#n = \frac{0.0592}{0.0197} = 3#.">Answer</button></div>
+  </div></div>
+ <div class="cm"><span class="nar">Jun's lab report</span>
+  <div class="say j" data-mood="proud"><div>“E = 1.10 − (0.0592 ÷ 2) × ln 199 = 0.94 V.”</div></div>
+  <div class="say d" data-mood="point"><div>0.0592 goes with <b>log</b>, base 10. With ln you need 0.0257 ÷ n.</div></div>
+  <div class="say j" data-mood="think"><div>Right: 1.10 − 0.0128 × 5.29 = 1.03 V.</div></div></div>
+ <div class="warn"><h4>Common mistake</h4>
+  <p class="no">Mixing 0.0592 with ln, or putting reactants on top of Q.</p>
+  <p class="yes">Quick check: more product must <b>lower</b> E.</p></div>
+ <div class="further"><div class="tag">Think further</div><p class="chemu8p">Set <m>E = 0</m> and <m>Q = K</m> in the Nernst equation. What do you get?</p>
+  <div class="part"><button class="reveal" data-a="#0 = E° − \frac{RT}{nF} ln K#, so #E° = \frac{RT}{nF} ln K#: the formula from page 7.">Show answer</button></div></div>
+</section>
+
+<!-- 19 -->
+<section class="pg" data-t="Together">
+ <div class="together"><div class="tag">Together</div>
+  <p class="chemu8p">Cell: <b>Zn | Zn²⁺ (0.10) || Ag⁺ (0.010) | Ag</b>, with <b>Zn²⁺ / Zn</b> −0.76 V and <b>Ag⁺ / Ag</b> +0.80 V. Tap a tile, then its box.</p>
+  <svg class="fig" viewBox="0 0 360 180" id="chemu8_tog"></svg>
+  <p class="chemu8p">Step 1. <m>E°</m> = <span class="blank" data-k="1.56 V"></span></p>
+  <p class="chemu8p">Step 2. Electrons moved, <m>n</m> = <span class="blank" data-k="2"></span></p>
+  <p class="chemu8p">Step 3. <m>Q</m> = 0.10 ÷ (0.010)² = <span class="blank" data-k="1000"></span></p>
+  <p class="chemu8p">Step 4. <m>E = E° − 0.0296 × 3</m> = <span class="blank" data-k="1.47 V"></span></p>
+  <p class="chemu8p">Step 5. <m>ΔG = −nFE</m> = <span class="blank" data-k="−284 kJ"></span></p>
+  <div class="picks"><button>1000</button><button>−284 kJ</button><button>2</button><button>1.47 V</button><button>1.56 V</button></div>
+  <p class="done">Done! Very little silver ion, so the voltage is below E°. It still runs: E is positive.</p></div>
+ <div class="cm"><div class="say j" data-mood="happy"><div>The square on the silver matters. Without it, Q would be only 10.</div></div>
+  <div class="say d" data-mood="happy"><div>Exactly. Powers in Q come from the balanced equation.</div></div></div>
+</section>
+
+<!-- 20 -->
+<section class="pg explore" data-t="Explore: ships and nerves">
+ <div class="strip"><div class="n">✦</div><div><small>Explore &amp; connect</small><h1>Ships and nerves</h1></div></div>
+ <h2 class="sec">A steel hull in salt water</h2>
+ <p class="chemu8p">Boats on the BC coast sit in salt water, a fine electrolyte. Blocks of <b>zinc</b> are often bolted to steel hulls. Zinc (−0.76 V) is lower than iron (−0.45 V), so zinc is the anode and dissolves first. The steel is the cathode and is protected.</p>
+ <svg class="fig" viewBox="0 0 360 170" id="chemu8_hull"></svg>
+ <div class="cap">Sacrificial anode: the zinc is used up, and is replaced now and then.</div>
+ <p class="chemu8p">The push: <m>E° = −0.45 − (−0.76) = 0.31</m> V. See <a href="chem11.html#p19">stopping rust</a>.</p>
+ <h2 class="sec">A nerve cell is a concentration cell</h2>
+ <p class="chemu8p">A cell membrane lets <b>K⁺</b> leak through. With typical textbook values, 140 mmol/L inside and 5 mmol/L outside, at 37 °C (310 K) the voltage inside, compared with outside, settles where Nernst says:</p>
+ <span class="m eq">E = \frac{RT}{F} ln \frac{5}{140}</span>
+ <span class="m eq">= 0.0267 × (−3.33) = −0.089 V</span>
+ <svg class="fig" viewBox="0 0 360 150" id="chemu8_nerve"></svg>
+ <p class="chemu8p">A resting nerve reads about <b>−70 mV</b>, not −89 mV, because other ions leak a little too.</p>
+ <div class="further"><div class="tag">Try it</div><p class="chemu8p">If the outside <b>K⁺</b> rises to 10 mmol/L, what does Nernst give?</p>
+  <div class="part"><button class="reveal" data-a="#0.0267 × ln \frac{10}{140} = −0.071# V, so −71 mV. This is why blood potassium is watched closely in hospital.">Show answer</button></div></div>
+</section>
+
+<!-- 21 -->
+<section class="pg tool" data-t="Tech tool: run a cell down">
+ <div class="strip"><div class="n">⚙</div><div><small>Tech tool</small><h1>The zinc–copper lab</h1></div></div>
+ <div class="cm"><svg class="fig" viewBox="0 0 360 190" id="chemu8_sim"></svg>
+  <label>log [Cu²⁺]: <span id="chemu8_oC"></span><input type="range" id="chemu8_C" min="-4" max="0.3" step="0.1" value="0"></label>
+  <label>log [Zn²⁺]: <span id="chemu8_oZ"></span><input type="range" id="chemu8_Z" min="-4" max="0.3" step="0.1" value="0"></label>
+  <label>Temperature: <span id="chemu8_oT"></span><input type="range" id="chemu8_T" min="273" max="353" step="5" value="298"></label>
+  <div class="read"><div>Q<b id="chemu8_rQ"></b></div><div>cell voltage<b id="chemu8_rE"></b></div><div>ΔG per mole Zn<b id="chemu8_rG"></b></div><div>0.0592 is now<b id="chemu8_rS"></b></div></div></div>
+ <div class="cm"><svg class="fig" viewBox="0 0 360 220" id="chemu8_sim2"></svg>
+  <label>Copper ions used up: <span id="chemu8_oX"></span><input type="range" id="chemu8_X" min="0" max="999" step="1" value="0"></label>
+  <div class="read"><div>[Cu²⁺], mol/L<b id="chemu8_rC"></b></div><div>[Zn²⁺], mol/L<b id="chemu8_rZ"></b></div><div>voltage<b id="chemu8_rV"></b></div><div>slope dE/dx<b id="chemu8_rD"></b></div></div></div>
+ <div class="think"><div class="tag">Try these</div>
+  <div class="q"><b>1</b><div>Find two different settings at 298 K that give <m>Q = 100</m>. Same voltage? <button class="reveal" data-a="Yes, for example log [Cu²⁺] = −2 with log [Zn²⁺] = 0, or −3 with −1. Only the ratio matters: 1.041 V.">Answer</button></div></div>
+  <div class="q"><b>2</b><div>Slide to 99.0%. What is the reading? <button class="reveal" data-a="1.032 V, as on page 14.">Answer</button></div></div></div>
+ <div class="side"><b>Model</b><span>Ideal solutions; <m>E°</m> is held at 1.10 V for every temperature (really it shifts by about 0.1 mV per degree). The lower graph is at 25 °C.</span></div>
+</section>
+
+<!-- 22 -->
+<section class="pg review" data-t="Review: summary">
+ <div class="strip"><div class="n">✔</div><div><small>Chapter review</small><h1>The whole chapter</h1></div></div>
+ <div class="board"><h4>Delta’s summary</h4>
+  <p>❶ <m>F = 96 485</m> C/mol.</p>
+  <p>❷ <m>ΔG = −nFE</m>: positive E, negative ΔG.</p>
+  <p>❸ <m>E° = \frac{RT}{nF} ln K</m>; at 25 °C <m>log K = \frac{nE°}{0.0592}</m></p>
+  <p>❹ New half-reaction: add ΔG, never E°.</p>
+  <p>❺ <m>E = E° − \frac{0.0592}{n} log Q</m> (25 °C)</p>
+  <p>❻ Flat battery: <m>Q = K</m>, <m>E = 0</m>.</p>
+  <p>❼ <m>ΔS° = nF \frac{dE°}{dT}</m></p></div>
+ <svg class="fig" viewBox="0 0 360 100" id="chemu8_flow"></svg>
+ <table class="tbl"><tr><th>you have</th><th>you want</th><th>use</th></tr>
+  <tr><td>E°</td><td>ΔG°</td><td>−nFE°</td></tr>
+  <tr><td>E°</td><td>K</td><td>log K = nE° ÷ 0.0592</td></tr>
+  <tr><td>concentrations</td><td>E</td><td>Nernst</td></tr>
+  <tr><td>E</td><td>a concentration, pH</td><td>Nernst, backwards</td></tr></table>
+</section>
+
+<!-- 23 -->
+<section class="pg review" data-t="Review: 1–7">
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>1 &nbsp;<b>Cu + 2Ag⁺ → Cu²⁺ + 2Ag</b>, <m>E° = 0.46</m> V. <m>ΔG°</m>?</h4>
+  <div class="part"><button class="reveal" data-a="#ΔG° = −2 × 96 485 × 0.46 = −8.9×10^4# J = −89 kJ.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>2 &nbsp;A cell reaction has <m>E° = +0.30</m> V. Then…</h4>
+  <div class="mc">
+   <button data-w="Positive E° means negative ΔG°: #ΔG° = −nF × 0.30# is below 0, and K is above 1. Rule: ΔG° and E° have opposite signs.">ΔG° &gt; 0 and K &lt; 1</button>
+   <button data-r="#ΔG° = −nFE°# is negative, and #ln K = \frac{nFE°}{RT}# is positive.">ΔG° &lt; 0 and K &gt; 1</button>
+   <button data-w="K below 1 needs #log K# below 0, but #n × 0.30 ÷ 0.0592# is positive. Rule: positive E° gives K above 1.">ΔG° &lt; 0 and K &lt; 1</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>3 &nbsp;<m>Q</m> for <b>2Al + 3Cu²⁺ → 2Al³⁺ + 3Cu</b> is…</h4>
+  <div class="mc">
+   <button data-w="Upside down: with Al³⁺ = 0.1 and Cu²⁺ = 1, you get 100 instead of 0.01. Rule: products go on top.">[Cu²⁺]³ ÷ [Al³⁺]²</button>
+   <button data-w="Powers missing: with Al³⁺ = 0.1 and Cu²⁺ = 1 you get 0.1, not 0.01. Rule: each power is the number in the equation.">[Al³⁺] ÷ [Cu²⁺]</button>
+   <button data-r="Products on top, each to its own power; solids left out.">[Al³⁺]² ÷ [Cu²⁺]³</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>4 &nbsp;Zinc–copper with <b>[Zn²⁺]</b> = 1.0 and <b>[Cu²⁺]</b> = 0.010 mol/L. <m>E</m> at 25 °C?</h4>
+  <div class="part"><button class="reveal" data-a="#Q = 100#. #E = 1.10 − 0.0296 × 2 = 1.04# V.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>5 &nbsp;<m>n</m> for <b>2Al + 3Cu²⁺ → 2Al³⁺ + 3Cu</b> is…</h4>
+  <div class="mc">
+   <button data-w="2 is for one Cu²⁺ only. Three of them take #3 × 2 = 6#. Rule: count all electrons in the balanced equation.">2</button>
+   <button data-w="3 is for one Al only. Two Al give #2 × 3 = 6#. Rule: count all electrons in the balanced equation.">3</button>
+   <button data-r="#2 × 3 = 3 × 2 = 6#.">6</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>6 &nbsp;<m>K</m> at 25 °C for the copper–silver cell of question 1?</h4>
+  <div class="part"><button class="reveal" data-a="#log K = \frac{2 × 0.46}{0.05916} = 15.55#, so #K = 3.6×10^{15}#.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>7 &nbsp;Copper concentration cell, 0.010 and 1.0 mol/L. Which side is the anode?</h4>
+  <div class="mc">
+   <button data-w="At the strong side Cu²⁺ plates out, which is reduction: #Q = 0.01 ÷ 1.0# gives E = +0.059 V with that side as cathode. Rule: the dilute side is the anode.">the 1.0 mol/L side</button>
+   <button data-r="Copper dissolves where ions are scarce, evening out the two sides.">the 0.010 mol/L side</button>
+   <button data-w="E° is 0, but #E = 0 − 0.0296 × log 0.010 = 0.059# V is not. Rule: unequal concentrations give a voltage.">neither: E = 0</button>
+  </div></div>
+</section>
+
+<!-- 24 -->
+<section class="pg review boss" data-t="Review: 8–14 boss battle">
+ <div class="strip"><div class="n">☠</div><div><small>Problems 8–14</small><h1>Boss battle!</h1></div></div>
+ <div class="hp">BOSS HP <i></i></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>8 &nbsp;A cell equation is multiplied by 3. What changes?</h4>
+  <div class="mc">
+   <button data-w="E° is per electron: for zinc–copper it stays 1.10 V, not 3.30 V. Rule: never multiply E°.">E° triples, ΔG° triples</button>
+   <button data-r="Three times the electrons at the same voltage: #ΔG° = −nFE°# triples.">ΔG° triples, E° stays</button>
+   <button data-w="ΔG° counts all the moles: #n# goes from 2 to 6, so −212 kJ becomes −637 kJ. Rule: ΔG° scales with the equation.">nothing changes</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>9 &nbsp;Find <m>E°</m> for <b>Cu²⁺ + 2e⁻ → Cu</b> from <b>Cu²⁺ → Cu⁺</b> (+0.16 V) and <b>Cu⁺ → Cu</b> (+0.52 V).</h4>
+  <div class="part"><button class="reveal" data-a="#E° = \frac{1 × 0.16 + 1 × 0.52}{2} = 0.34# V. It matches the table.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>10 &nbsp;A cell is completely flat. Which is true?</h4>
+  <div class="mc">
+   <button data-w="E° is a fixed table value: zinc–copper still has E° = 1.10 V when flat. Rule: E becomes 0, not E°.">E° = 0</button>
+   <button data-w="Q = 1 is the standard mix, where E = E° = 1.10 V for zinc–copper. Rule: flat means Q = K.">Q = 1</button>
+   <button data-r="Equilibrium: #Q = K#, #ΔG = 0#, so #E = 0#.">E = 0 and Q = K</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>11 &nbsp;Two hydrogen electrodes: one standard, one in an unknown acid. The cell reads 0.250 V. pH of the acid?</h4>
+  <div class="part"><button class="reveal" data-a="The unknown side has less H⁺, so it is the anode: #E = 0.0592 × pH#. #pH = \frac{0.250}{0.05916} = 4.23#.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>12 &nbsp;At 25 °C, <m>n = 1</m>. <m>Q</m> becomes 100 times bigger. <m>E</m>…</h4>
+  <div class="mc">
+   <button data-r="#−0.0592 × log 100 = −0.118# V.">falls by 118 mV</button>
+   <button data-w="That is for a factor of 10: #0.0592 × 1#. For 100, #log 100 = 2#. Rule: multiply 59.2 mV by the log of the factor.">falls by 59 mV</button>
+   <button data-w="E is not divided by 100: it changes by #−\frac{RT}{F} ln 100 = −0.118# V. Rule: E depends on the log of Q.">becomes E ÷ 100</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>13 &nbsp;A cell with <m>n = 2</m> has <m>\frac{dE°}{dT} = −4.0×10^{−4}</m> V/K. Find <m>ΔS°</m>.</h4>
+  <div class="part"><button class="reveal" data-a="Use #ΔS° = nF \frac{dE°}{dT}#. Then 2 × 96 485 × #(−4.0×10^{−4})# gives #−77# J/K.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Boss</span>14 &nbsp;<b>Cu | Cu²⁺ (0.010) || Ag⁺ (?) | Ag</b> reads 0.40 V, with <m>E° = 0.46</m> V. Find <b>[Ag⁺]</b>.</h4>
+  <div class="part"><button class="reveal" data-a="#log Q = \frac{0.46 − 0.40}{0.02958} = 2.03#, so #Q = 107#. #Q# is [Cu²⁺] ÷ [Ag⁺]², so [Ag⁺]² = #\frac{0.010}{107} = 9.4×10^{−5}# and [Ag⁺] = #9.7×10^{−3}# mol/L.">Show solution</button></div></div>
+ <div class="cm clear"><span class="sfx">Chapter clear!</span>
+  <div class="say j" data-mood="cheer"><div>I can read a voltmeter like a diary!</div></div></div>
+</section>
+
+<!-- 25 -->
+<section class="pg" data-t="Milestone check">
+ <h2 class="sec">Milestone check</h2>
+ <div class="cm"><svg class="fig" viewBox="0 0 360 130" id="chemu8_mile"></svg>
+  <div class="say d" data-mood="point"><div>Milestone 4 is general chemistry 2. Try one of each without looking back.</div></div></div>
+ <div class="prob"><h4>I can use rate laws and half-lives.</h4>
+  <div class="part">A first-order drug has a half-life of 4.0 h. Fraction left after 12 h? <button class="reveal" data-a="Three half-lives: #\frac{1}{8}#.">Check</button></div>
+  <a class="chemu8go" href="chemu6.html#p16">Not yet? Chemistry U6 ›</a></div>
+ <div class="prob"><h4>I can predict what runs with ΔG.</h4>
+  <div class="part">A cell has <m>E° = −0.20</m> V, <m>n = 2</m>. <m>ΔG°</m>? Does it run by itself? <button class="reveal" data-a="#−2 × 96 485 × (−0.20) = +3.9×10^4# J. No: ΔG° is positive.">Check</button></div>
+  <a class="chemu8go" href="#p5">Not yet? Page 5 ›</a></div>
+ <div class="prob"><h4>I can use the Nernst equation.</h4>
+  <div class="part">Silver concentration cell, 0.0010 and 1.0 mol/L, 25 °C. <m>E</m>? <button class="reveal" data-a="#0.0592 × log 1000 = 0.18# V.">Check</button></div>
+  <a class="chemu8go" href="#p12">Not yet? Page 12 ›</a></div>
+ <div class="cm"><div class="say j" data-mood="wow"><div>Electrons moving changed the chemistry. What if the nucleus itself changes?</div></div>
+  <div class="say d" data-mood="happy"><div>That is nuclear chemistry, the next chapter.</div></div></div>
+ <a class="chemu8go" href="chemu7.html">Back: Chemistry U7, Thermodynamics ›</a>
+</section>
+</div>
+
+<nav id="bar"><button id="prev">‹</button><button id="cbtn">Contents</button><span id="pno"></span><button class="nx" id="next">Next ›</button></nav>
+<div id="toc"><div><h3>Contents</h3><div id="tocl"></div></div></div>
+<script src="book.js"></script>
+<script src="toon.js"></script>
+<script>
+toonFeedback.right=['j','happy'];
+const chemu8_K='#1d2433',chemu8_B='#2f7de1',chemu8_R='#d23c4a',chemu8_G='#0e7c75',chemu8_D='#5b6576';
+const chemu8_Cu='#c97b4a',chemu8_Zn='#9aa3b2',chemu8_F=96485,chemu8_Rg=8.314;
+const chemu8_t=(x,y,t,c=chemu8_K,s=12,a='middle')=>label(x,y,t,{c,s,a});
+const chemu8_r=(x,y,w,h,f,o='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}" ${o}/>`;
+const chemu8_c=(x,y,r,f,o='')=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" stroke="${chemu8_K}" stroke-width="1.2" ${o}/>`;
+const chemu8_bx=`stroke="${chemu8_K}" stroke-width="2"`;
+const chemu8_card=(x,y,w,h,f='#fff')=>chemu8_r(x,y,w,h,f,`rx="10" ${chemu8_bx}`);
+/* beaker with liquid and n ion dots */
+function chemu8_beaker(x,y,w,h,liq,n=0,ion='#fff'){
+ let s=chemu8_r(x+1,y+h*.3,w-2,h*.7-1,liq)+stroke(`M${x} ${y}V${y+h}H${x+w}V${y}`,chemu8_K,2);
+ for(let k=0;k<n;k++)s+=chemu8_c(x+8+(w-16)*((k*.7548777+.13)%1),y+h*.36+(h*.6-6)*((k*.5698403+.37)%1),3,ion);
+ return s}
+/* two half-cells, salt bridge, meter. o: left/right electrode colour, liquids, dot counts, meter text, names */
+function chemu8_pair(o){return chemu8_beaker(34,74,100,90,o.ll,o.nl,o.il)+chemu8_beaker(226,74,100,90,o.lr,o.nr,o.ir)
+ +stroke('M112 116V66H248V116','#cfd9c8',14)+chemu8_t(180,82,'salt bridge',chemu8_D,11)
+ +chemu8_r(54,56,16,86,o.el,chemu8_bx)+chemu8_r(290,56,16,86,o.er,chemu8_bx)
+ +stroke('M62 56V26H142M218 26H298V56',chemu8_K,2.5)+chemu8_card(142,10,76,32,'#fff6d9')+chemu8_t(180,31,o.meter,chemu8_R,14)
+ +chemu8_t(84,182,o.tl)+chemu8_t(276,182,o.tr)}
+/* axes with ticks on a plot */
+function chemu8_axes(p,x0,y0,xs,ys){return stroke(`M${p.X(x0)} ${p.Y(y0)}H344M${p.X(x0)} 12V${p.Y(y0)}`,'#9aa3b2',1.2)
+ +xs.map(([v,l])=>stroke(`M${p.X(v)} ${p.Y(y0)-4}v8`,chemu8_D,1.5)+chemu8_t(p.X(v),p.Y(y0)+15,l,chemu8_D,11)).join('')
+ +ys.map(([v,l])=>stroke(`M${p.X(x0)-4} ${p.Y(v)}h8`,chemu8_D,1.5)+chemu8_t(p.X(x0)-6,p.Y(v)+4,l,chemu8_D,11,'end')).join('')}
+const chemu8_path=(p,pts,c,w=3,d='')=>stroke('M'+pts.map(([x,y])=>p.X(x).toFixed(1)+' '+p.Y(y).toFixed(1)).join('L'),c,w,d?`stroke-dasharray="${d}"`:'');
+const chemu8_cyl=(x,y,w,h,col)=>chemu8_r(x,y,w,h,col,`rx="8" ${chemu8_bx}`)+chemu8_r(x+w/2-7,y-7,14,7,'#9aa3b2',chemu8_bx);
+
+/* cover */
+S('chemu8_cover',chemu8_r(0,0,360,180,'#eaf6ff','rx="12"')+chemu8_cyl(30,44,56,110,'#ffc93c')+chemu8_t(58,96,'1.10 V',chemu8_K,13)+chemu8_t(58,116,'full',chemu8_D)
+ +arrow(94,98,122,98,chemu8_K,3)+chemu8_cyl(130,44,56,110,'#fff')+chemu8_r(132,142,52,10,'#ffb3a1')+chemu8_t(158,96,'? V',chemu8_R,16)+chemu8_t(158,116,'1% left',chemu8_D)
+ +toonAt('j','confused',202,90,.95)+toonAt('d','point',272,86,1));
+
+/* torch: two cells */
+S('chemu8_torch',bg(160,'#fff6d9')+chemu8_cyl(40,70,34,66,'#ffd36b')+chemu8_cyl(112,34,58,102,'#ffd36b')+chemu8_t(57,108,'1.5 V')+chemu8_t(141,90,'1.5 V',chemu8_K,14)
+ +chemu8_t(57,152,'small')+chemu8_t(141,152,'big')+toonAt('j','confused',196,72,.95)+toonAt('d','happy',272,66,1));
+
+/* electrons falling */
+S('chemu8_fall',bg(200,'#eef7f2')+chemu8_card(20,30,116,36,'#d9dee8')+chemu8_t(78,53,'zinc side',chemu8_K,13)+chemu8_card(224,146,116,36,'#ffd9c2')+chemu8_t(282,169,'copper side',chemu8_K,13)
+ +stroke('M136 48C190 48 180 158 224 160',chemu8_B,5)+[[148,50],[167,68],[181,97],[193,127],[207,150]].map(([x,y])=>chemu8_c(x,y,8,'#fff')+chemu8_t(x,y+4,'−',chemu8_B,13)).join('')
+ +stroke('M20 66H60M20 164H224','#9aa3b2',1.5,'stroke-dasharray="4 4"')+stroke('M40 70V160M32 70h16M32 160h16',chemu8_R,2)+chemu8_t(52,120,'1.10 V',chemu8_R,14,'start')
+ +chemu8_t(52,138,'“height”',chemu8_D,11,'start')+chemu8_t(268,60,'2 mol e⁻ =',chemu8_K,13)+chemu8_t(268,78,'“amount”',chemu8_D,11)+chemu8_t(268,96,'192 970 C',chemu8_K,13));
+
+/* Daniell cell */
+S('chemu8_cell',bg(190)+chemu8_pair({ll:'#e3e8f0',lr:'#a9d4f5',nl:7,nr:7,il:'#c3cbd8',ir:chemu8_B,el:chemu8_Zn,er:chemu8_Cu,meter:'1.10 V',tl:'Zn in Zn²⁺ (anode)',tr:'Cu in Cu²⁺ (cathode)'})
+ +arrow(78,18,126,18,chemu8_B,2)+chemu8_t(102,14,'e⁻',chemu8_B));
+
+/* dH, dG, TdS */
+S('chemu8_bars',bg(170)+[['ΔH°: all the energy',218.7,'#ffb3a1','218.7 kJ'],['ΔG°: max electricity',212.3,'#8fe0b0','212.3 kJ'],['TΔS°: must be heat',6.4,'#ffd36b','6.4 kJ']].map(([n,v,c,l],i)=>{const y=14+i*50,w=v*1.15;
+ return chemu8_t(20,y+10,n,chemu8_K,12,'start')+chemu8_r(20,y+16,w,22,c,chemu8_bx)+chemu8_t(28+w,y+32,l,chemu8_K,13,'start')}).join(''));
+
+/* triangle */
+S('chemu8_tri',bg(200,'#eef7f2')+stroke('M180 50L76 148H284Z','#9aa3b2',2.5)+chemu8_card(130,16,100,42)+chemu8_t(180,43,'E°',chemu8_R,19)
+ +chemu8_card(22,130,108,42)+chemu8_t(76,157,'ΔG°',chemu8_G,19)+chemu8_card(230,130,108,42)+chemu8_t(284,157,'K',chemu8_B,19)
+ +chemu8_t(114,88,'ΔG° = −nFE°',chemu8_K,12,'end')+chemu8_t(246,88,'E° = (RT/nF) ln K',chemu8_K,12,'start').replace('x="246"','x="232"')+chemu8_t(180,188,'ΔG° = −RT ln K',chemu8_K,13));
+
+/* Latimer */
+S('chemu8_latimer',bg(160)+[['Fe³⁺',52],['Fe²⁺',180],['Fe',308]].map(([n,x])=>chemu8_card(x-34,50,68,36)+chemu8_t(x,73,n,chemu8_K,15)).join('')
+ +arrow(90,68,142,68,chemu8_B,3)+arrow(218,68,270,68,chemu8_B,3)+chemu8_t(116,42,'+0.77 V',chemu8_B,13)+chemu8_t(116,100,'1 e⁻',chemu8_D,11)+chemu8_t(244,42,'−0.45 V',chemu8_B,13)+chemu8_t(244,100,'2 e⁻',chemu8_D,11)
+ +stroke('M52 90V128H308V92',chemu8_R,2.5,'fill="none"')+arrow(308,110,308,89,chemu8_R,2.5)+chemu8_t(180,121,'−0.04 V',chemu8_R,14)+chemu8_t(180,148,'3 e⁻ (from energies)',chemu8_D,11));
+
+/* voltmeter over time */
+S('chemu8_meter',bg(150,'#eef1f7')+chemu8_card(16,30,74,40,'#fff6d9')+chemu8_t(53,56,'1.10 V',chemu8_K,15)+chemu8_t(53,88,'start',chemu8_D)+arrow(96,50,122,50,chemu8_K,3)
+ +chemu8_card(128,30,74,40,'#fff6d9')+chemu8_t(165,56,'1.07 V',chemu8_R,15)+chemu8_t(165,88,'later',chemu8_D)+chemu8_t(108,124,'buzz… buzz…',chemu8_G,13)
+ +toonAt('j','sad',214,62,.9)+toonAt('d','happy',282,54,.95));
+
+/* Q */
+S('chemu8_q',bg(120,'#fff6d9')+[['Q < K','runs forward','E > 0',62],['Q = K','equilibrium','E = 0',180],['Q > K','runs backward','E < 0',298]].map(([a,b,c,x],i)=>chemu8_card(x-54,14,108,92)+chemu8_t(x,38,a,chemu8_K,15)+chemu8_t(x,64,b,chemu8_D,12)+chemu8_t(x,92,c,[chemu8_G,chemu8_K,chemu8_R][i],15)).join(''));
+
+/* E against log c */
+{const p=plot('chemu8_line',v=>0,-4.1,.4,.99,1.115),f=x=>1.10+.02958*x;
+ S('chemu8_line',bg(210)+chemu8_axes(p,-3.5,.99,[[-3,'−3'],[-2,'−2'],[-1,'−1'],[0,'0']],[[1.02,'1.02'],[1.06,'1.06'],[1.1,'1.10']])
+ +chemu8_path(p,[[-3.3,f(-3.3)],[.2,f(.2)]],chemu8_B)+[[0,1.100],[-1,1.071],[-2,1.040],[-3,1.012]].map(([x,y])=>plotDot(p,x,y)).join('')
+ +chemu8_t(344,p.Y(.99)-10,'log c',chemu8_D,11,'end')+chemu8_t(p.X(-3.5)+10,20,'E (V)',chemu8_D,11,'start')+chemu8_t(p.X(-1.6),p.Y(1.09),'slope 0.0296',chemu8_B,13,'end')+chemu8_t(p.X(-1.2),p.Y(1.015),'dots: readings',chemu8_R,12,'start'))}
+
+/* running down */
+const chemu8_E=x=>1.10-.029578*Math.log10((1+x)/(1-x));
+const chemu8_runPts=Array.from({length:201},(_,i)=>{const x=.999*(1-Math.pow(1-i/200,3));return [x,chemu8_E(x)]});
+function chemu8_runFig(p){return chemu8_axes(p,0,.98,[[0,'0'],[.25,'25'],[.5,'50'],[.75,'75'],[1,'100']],[[1,'1.00'],[1.05,'1.05'],[1.1,'1.10']])
+ +chemu8_path(p,chemu8_runPts,chemu8_B)+chemu8_t(p.X(.62),p.Y(.98)-9,'% used up',chemu8_D,11)+chemu8_t(p.X(0)+10,20,'E (V)',chemu8_D,11,'start')}
+{const p=plot('chemu8_run',v=>0,-.12,1.04,.98,1.12);
+ S('chemu8_run',bg(220)+chemu8_runFig(p)+[0,.5,.9,.99,.999].map(x=>plotDot(p,x,chemu8_E(x))).join('')
+ +chemu8_t(p.X(.4),p.Y(1.102),'almost flat',chemu8_G,13)+chemu8_t(p.X(.93),p.Y(1.008),'cliff',chemu8_R,13,'end'))}
+
+/* concentration cell */
+S('chemu8_conc',bg(190)+chemu8_pair({ll:'#e3f1fc',lr:'#8cc3ee',nl:2,nr:16,il:chemu8_B,ir:chemu8_B,el:chemu8_Cu,er:chemu8_Cu,meter:'0.089 V',tl:'0.0010 M (anode)',tr:'1.0 M (cathode)'})
+ +arrow(78,18,126,18,chemu8_B,2)+chemu8_t(102,14,'e⁻',chemu8_B));
+
+/* AgCl */
+S('chemu8_salt',bg(130,'#eef7f2')+chemu8_beaker(130,16,100,86,'#d9f0ff')+chemu8_r(134,88,92,12,'#e8e8ee',chemu8_bx)+chemu8_c(160,62,9,'#cfd6e2')+chemu8_t(160,66,'+',chemu8_K,13)+chemu8_c(196,74,10,'#b9e6a8')+chemu8_t(196,78,'−',chemu8_K,13)
+ +chemu8_t(122,64,'a few Ag⁺',chemu8_D,12,'end')+chemu8_t(238,78,'a few Cl⁻',chemu8_D,12,'start')+chemu8_t(180,120,'solid AgCl on the bottom',chemu8_K,12));
+
+/* together cell */
+S('chemu8_tog',bg(180)+`<g transform="translate(0,-4)">`+chemu8_pair({ll:'#e3e8f0',lr:'#eef1f7',nl:5,nr:2,il:'#c3cbd8',ir:'#fff',el:chemu8_Zn,er:'#e6e9f0',meter:'? V',tl:'Zn, 0.10 M Zn²⁺',tr:'Ag, 0.010 M Ag⁺'}).replace(/y="182"/g,'y="178"')+`</g>`);
+
+/* hull */
+S('chemu8_hull',bg(170,'#eaf6ff')+chemu8_r(0,70,360,100,'#a9d4f5')+`<path d="M56 40H304L268 128H100Z" fill="#8b95a7" ${chemu8_bx}/>`+chemu8_r(130,18,90,22,'#fff',chemu8_bx)
+ +chemu8_t(180,100,'steel hull (cathode)',chemu8_K,13)+chemu8_r(148,128,62,13,'#e6e9f0',chemu8_bx)+chemu8_t(179,160,'zinc block (anode)',chemu8_K,12)
+ +arrow(222,142,252,120,chemu8_B,2.5)+chemu8_t(254,148,'e⁻ to steel',chemu8_B,12,'start')+chemu8_t(92,152,'Zn²⁺ leaves',chemu8_R,12,'end')+arrow(144,138,100,146,chemu8_R,2.5)+chemu8_t(10,92,'sea water',chemu8_D,11,'start'));
+
+/* membrane */
+S('chemu8_nerve',bg(150,'#fff6d9')+chemu8_r(172,10,16,130,'#ffd36b',chemu8_bx)+chemu8_r(170,62,20,22,'#fff6d9')
+ +Array.from({length:14},(_,k)=>chemu8_c(20+132*((k*.7548777+.13)%1),34+92*((k*.5698403+.37)%1),7,'#cdb6f0')).join('')
+ +chemu8_c(250,108,7,'#cdb6f0')+arrow(150,73,222,73,chemu8_R,2.5)+chemu8_t(86,22,'inside: 140 K⁺')+chemu8_t(274,22,'outside: 5 K⁺')+chemu8_t(230,62,'leak',chemu8_R,12)+chemu8_t(120,142,'−',chemu8_B,16)+chemu8_t(240,142,'+',chemu8_R,16));
+
+/* summary flow */
+S('chemu8_flow',bg(100,'#eef7f2')+[['table E°',8],['ΔG°, K',130],['real E',252]].map(([n,x],i)=>chemu8_card(x,28,100,40)+chemu8_t(x+50,53,n,chemu8_K,13)+(i<2?arrow(x+101,48,x+121,48,chemu8_R,2.5):'')).join('')
+ +chemu8_t(58,88,'cathode − anode',chemu8_D,11)+chemu8_t(180,88,'× nF, or log',chemu8_D,11)+chemu8_t(302,88,'Nernst with Q',chemu8_D,11));
+
+/* milestone path */
+S('chemu8_mile',bg(130,'#eef7f2')+stroke('M30 100C100 100 90 45 180 62S270 35 330 40',chemu8_K,3,'stroke-dasharray="7 6"')
+ +chemu8_c(30,100,9,'#27b3a7')+chemu8_c(180,62,9,'#ffc93c')+chemu8_c(330,40,9,'#fff')+chemu8_t(48,121,'U6: rates')+chemu8_t(180,90,'U8: cells')+chemu8_t(350,68,'Milestone 4',chemu8_K,12,'end')
+ +stroke('M330 40V12',chemu8_K,2)+`<path d="M330 12h22l-6 7 6 7h-22z" fill="${chemu8_R}"/>`+toonAt('j','happy',172,0,.55));
+
+/* sims */
+{const $=i=>document.getElementById('chemu8_'+i),F=chemu8_F,R=chemu8_Rg;
+ const conc=v=>v>=.1?v.toFixed(2):v>=.001?v.toPrecision(2):v.toExponential(1);
+ const cell=()=>{const lc=+$('C').value,lz=+$('Z').value,T=+$('T').value,cu=10**lc,zn=10**lz,lq=lz-lc,sl=R*(T===298?298.15:T)/F*Math.LN10,E=1.10-sl/2*lq,q=10**lq;
+  S('chemu8_sim',bg(190)+chemu8_pair({ll:'#e3e8f0',lr:'#a9d4f5',nl:Math.round((lz+4)*4)+1,nr:Math.round((lc+4)*4)+1,il:'#c3cbd8',ir:chemu8_B,el:chemu8_Zn,er:chemu8_Cu,meter:E.toFixed(3)+' V',tl:conc(zn)+' M Zn²⁺',tr:conc(cu)+' M Cu²⁺'}));
+  $('oC').textContent=lc.toFixed(1).replace('-','−')+' ('+conc(cu)+' M)';$('oZ').textContent=lz.toFixed(1).replace('-','−')+' ('+conc(zn)+' M)';$('oT').textContent=T+' K';
+  $('rQ').textContent=q>=.01&&q<1000?q.toPrecision(3):q.toExponential(1);$('rE').textContent=E.toFixed(3)+' V';$('rG').textContent=(-2*F*E/1000).toFixed(1).replace('-','−')+' kJ';$('rS').textContent=sl.toFixed(4)+' V'};
+ ['C','Z','T'].forEach(i=>$(i).oninput=cell);cell();
+ const run=()=>{const x=+$('X').value/1000,E=chemu8_E(x),p=plot('chemu8_sim2',v=>0,-.12,1.04,.98,1.12),d=-R*298.15/(2*F)*(1/(1+x)+1/(1-x));
+  S('chemu8_sim2',bg(220)+chemu8_runFig(p)+plotSeg(p,x,.98,x,E,chemu8_R,1.8,'4 3')+plotDot(p,x,E,'#ffc93c')+chemu8_t(p.X(.5),p.Y(1.02),(x*100).toFixed(1)+'% used: '+E.toFixed(3)+' V',chemu8_K,14));
+  $('oX').textContent=(x*100).toFixed(1)+'%';$('rC').textContent=(1-x).toFixed(3);$('rZ').textContent=(1+x).toFixed(3);$('rV').textContent=E.toFixed(3)+' V';$('rD').textContent=d.toFixed(3).replace('-','−')+' V'};
+ $('X').oninput=run;run()}
+</script>
+</body>
+</html>
