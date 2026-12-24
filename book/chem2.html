@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Chemistry 12, Chapter 2: Collision theory</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=STIX+Two+Text:ital,wght@0,500;1,500&family=Bangers&display=swap">
+<link rel="stylesheet" href="book.css">
+<style>
+/* this chapter only (shared look: book.css) */
+.chem2eq{display:block;text-align:center;font-weight:800;font-size:16px;margin:6px 0;line-height:1.5}
+.board .chem2eq{color:#fff;font-size:17px}
+.board p{margin-top:6px}
+.tbl td{font-size:13.5px}
+.chem2f{font-weight:800;color:inherit}
+.mapc em{white-space:nowrap;margin-left:auto;color:var(--dim);font-style:normal}
+</style>
+</head>
+<body>
+<div id="book">
+
+<!-- 1 -->
+<section class="pg" data-t="Cover">
+ <div class="cm cover">
+  <span class="six">2</span>
+  <span class="ep">CHEMISTRY 12 · CHAPTER 2</span>
+  <h1>Collision<br>theory</h1>
+  <p style="color:#1d2433;font-weight:700">Particles must hit hard, and the right way round</p>
+  <svg class="fig" viewBox="0 0 360 170" id="chem2cover"></svg>
+ </div>
+ <div class="quote">A dry forest is surrounded by oxygen all summer. So why does it not simply burst into flames by itself?<small>You will answer this on page 21.</small></div>
+ <div class="cast">
+  <div><svg viewBox="0 0 80 80" data-who="j" data-mood="happy"></svg><span><b>Jun</b><br>Grade 12. Thinks every bump makes a reaction.</span></div>
+  <div><svg viewBox="0 0 80 80" data-who="d" data-mood="point"></svg><span><b>Professor Delta</b><br>A cat shaped like Δ, the sign for “change”.</span></div>
+ </div>
+ <div class="mapc">
+  <div><b>01</b>Collision geometry<em>p. 3</em></div>
+  <div><b>02</b>Activation energy<em>p. 8</em></div>
+  <div><b>03</b>Potential energy diagrams<em>p. 12</em></div>
+  <div><b>04</b>Enthalpy ΔH<em>p. 16</em></div>
+  <div><b style="color:var(--teal)">✎</b>Together<em>p. 20</em></div>
+  <div><b style="color:var(--coral)">✦</b>Explore: packs and forests<em>p. 21</em></div>
+  <div><b style="color:var(--blue)">⚙</b>Tech tool: collision lab<em>p. 22</em></div>
+  <div><b style="color:var(--violet)">✔</b>Review and boss battle<em>p. 23</em></div>
+ </div>
+ <div class="hint">Swipe left or tap Next to turn the page →</div>
+</section>
+
+<!-- 2 -->
+<section class="pg" data-t="Get ready">
+ <div class="cm">
+  <span class="nar">After school, chemistry lab</span>
+  <div class="say j" data-mood="happy"><div>Mix two chemicals, the particles bump, and they react. Done!</div></div>
+  <div class="say d" data-mood="think"><div>Some bumps do nothing at all. Six warm-ups first. Tap to check.</div></div>
+ </div>
+ <div class="ready">
+  <div class="from">Foundations · <a href="chemf1.html">Matter</a></div>
+  <h4>1 &nbsp;What are the particles in a gas doing?</h4>
+  <div class="part"><button class="reveal" data-a="Moving fast in all directions, far apart, and colliding with each other and the walls.">Show answer</button></div>
+ </div>
+ <div class="ready">
+  <div class="from">Foundations · <a href="chemf1.html">Matter</a></div>
+  <h4>2 &nbsp;What does temperature tell us about particles?</h4>
+  <div class="part"><button class="reveal" data-a="Their average kinetic (motion) energy. Hotter means faster on average, but not all particles have the same speed.">Show answer</button></div>
+ </div>
+ <div class="ready">
+  <div class="from">Foundations · <a href="chemf3.html">Bonding and naming</a></div>
+  <h4>3 &nbsp;What holds the atoms in a molecule together?</h4>
+  <div class="part"><button class="reveal" data-a="Chemical bonds. Breaking a bond takes in energy; forming a bond gives energy out.">Show answer</button></div>
+ </div>
+ <div class="ready">
+  <div class="from">Foundations · <a href="chemf5.html">Chemical reactions</a></div>
+  <h4>4 &nbsp;In a reaction, what happens to atoms and bonds?</h4>
+  <div class="part"><button class="reveal" data-a="Atoms are kept. Some old bonds break and new bonds form, so atoms get new partners.">Show answer</button></div>
+ </div>
+ <div class="ready">
+  <div class="from">Foundations · <a href="chemf4.html">The mole</a></div>
+  <h4>5 &nbsp;How many moles are in 4.0 g of CH₄ (16 g/mol)?</h4>
+  <div class="part"><button class="reveal" data-a="4.0 g ÷ 16 g/mol = 0.25 mol.">Show answer</button></div>
+ </div>
+ <div class="ready">
+  <div class="from">Grade 12 chapter 1 · <a href="chem1.html">Reaction rates</a></div>
+  <h4>6 &nbsp;Name three things that make a reaction go faster.</h4>
+  <div class="part"><button class="reveal" data-a="Higher temperature, higher concentration (or gas pressure), more surface area, a catalyst, and the nature of the reactants. This chapter explains why.">Show answer</button></div>
+ </div>
+</section>
+
+<!-- 3 -->
+<section class="pg" data-t="01 Collision geometry" data-ep="1">
+ <div class="strip"><div class="n">01</div><div><small>Episode 1 <span class="stars" data-ep="1"></span></small><h1>Collision geometry</h1></div></div>
+ <div class="goal"><b>Learning<br>goal</b><div>Explain why particles must collide, and why they must be turned the right way.</div></div>
+ <p class="lead">Engines, smog and your own cells all run on collisions. To control a reaction, you control the collisions.</p>
+ <div class="cm">
+  <span class="nar">BC Ferries, Tsawwassen dock (a story)</span>
+  <svg class="fig" viewBox="0 0 360 180" id="chem2ferry"></svg>
+  <div class="say j" data-mood="wow"><div>The ferry has to meet the ramp end-on. Sideways, it just goes BONK.</div></div>
+  <div class="say d" data-mood="point"><div>Molecules are picky too. They touch the dock all sorts of ways, but only some ways let atoms swap partners.</div></div>
+ </div>
+ <div class="think">
+  <div class="tag">Think first</div>
+  <div class="q"><b>1</b><div>Two reactant molecules never touch. Can they react? <button class="reveal" data-a="No. Bonds can only change when the particles come into contact, that is, when they collide.">Answer</button></div></div>
+  <div class="q"><b>2</b><div>A CO molecule must take an O atom from NO₂ to become CO₂. Which end of CO should arrive first? <button class="reveal" data-a="The C end. The new bond is between C and the O it takes, so C must touch that O.">Answer</button></div></div>
+ </div>
+</section>
+
+<!-- 4 -->
+<section class="pg" data-t="01 The collision rule" data-ep="1">
+ <div class="board"><h4>Collision theory</h4>
+  <p>Particles can react only when they <b>collide</b>.</p>
+  <p>A collision is <b>successful</b> (it makes products) only if it has <b>both</b>:<br>❶ <b>enough energy</b>, at least the activation energy Eₐ (episode 2),<br>❷ the <b>correct orientation</b>: the right atoms facing each other. This is called <b>collision geometry</b>.</p>
+  <p><small>Reaction rate = how many successful collisions happen each second.</small></p>
+ </div>
+ <p>Our main example. At high temperature (above about 225 °C) chemists picture it as one single collision. Below that it goes in two steps (<a href="chem3.html">chapter 3</a>, mechanisms).</p>
+ <span class="chem2eq">CO(g) + NO₂(g) → CO₂(g) + NO(g)</span>
+ <div class="cm">
+  <svg class="fig" viewBox="0 0 360 250" id="chem2geo"></svg>
+  <div class="cap">Same molecules, same speed. Only the way round is different.</div>
+ </div>
+ <div class="side"><b>Note</b><span><b>Effective collision</b> is another name for a successful one. A collision that fails just bounces: both molecules leave unchanged.</span></div>
+ <div class="side tip"><b>Shapes</b><span>Single atoms are round, so they have no “wrong way round”. Big molecules have many wrong ways and only a few right ones.</span></div>
+</section>
+
+<!-- 5 -->
+<section class="pg" data-t="01 How we know" data-ep="1">
+ <h2 class="sec">How we know: count the bumps</h2>
+ <p>In a gas at room temperature and normal pressure, one molecule collides about <b>a few billion times every second</b> (about <m>10^9</m> to <m>10^{10}</m>).</p>
+ <div class="cm">
+  <span class="nar">Jun does the logic</span>
+  <div class="say j" data-mood="think"><div>If every bump worked, every gas reaction would be over in a tiny fraction of a second.</div></div>
+  <div class="say d" data-mood="point"><div>Yet many take minutes or years. So <b>most collisions fail</b>.</div></div>
+ </div>
+ <h2 class="sec">Watching single collisions</h2>
+ <p>Chemists can fire two thin beams of molecules across each other in a vacuum and catch what flies out (Dudley Herschbach and Yuan T. Lee). The results change with the collision energy and the way the molecules are turned. <b>John Polanyi</b> of the University of Toronto measured the faint infrared glow of freshly made molecules to see where the energy of a reaction goes. All three shared the 1986 Nobel Prize in Chemistry for the dynamics of single reacting collisions.</p>
+ <div class="cm">
+  <svg class="fig" viewBox="0 0 360 180" id="chem2beam"></svg>
+  <div class="cap">Crossed molecular beams (simplified)</div>
+ </div>
+ <table class="tbl"><tr><th>Change (<a href="chem1.html">chapter 1</a>)</th><th>Why, in collision words</th></tr>
+  <tr><td>more concentration or pressure</td><td>more collisions each second</td></tr>
+  <tr><td>more surface area</td><td>more particles exposed to collide</td></tr>
+  <tr><td>higher temperature</td><td>harder (and slightly more) collisions</td></tr>
+  <tr><td>catalyst (chapter 3)</td><td>a route with a lower Eₐ</td></tr></table>
+</section>
+
+<!-- 6 -->
+<section class="pg" data-t="01 Examples 1–3" data-ep="1">
+ <div class="ex"><h4><span>Example 1</span>Which way round?</h4>
+  <div class="sol"><b>Q</b><span class="chem2f">NO(g) + O₃(g) → NO₂(g) + O₂(g)</span>. Ozone is a bent chain O–O–O. Which hit can work: the N of NO on an end O of ozone, or the O of NO on the middle O?<br>
+  The product NO₂ needs a new N–O bond.<span class="why">Look at which bond is new.</span>
+  So N must touch the O it takes.
+  An end O can leave and the other two stay together as O₂.<span class="why">Removing the middle O would not leave an O–O pair.</span>
+  <div class="ans">N end onto an end O</div></div></div>
+ <div class="ex"><h4><span>Example 2</span>Successful collisions per second</h4>
+  <div class="sol"><b>Q</b>(Made-up numbers.) A tiny sample has <m>5.0 × 10^9</m> collisions each second. Only 1 in <m>1.0 × 10^6</m> succeeds. How many successes each second?<br>
+  <m>\frac{5.0 × 10^9}{1.0 × 10^6} = 5.0 × 10^3</m><span class="why">Divide the total by “1 in how many”.</span>
+  <div class="ans">5.0 × 10³ per second</div></div></div>
+ <div class="ex"><h4><span>Example 3</span>Two tests, one after the other</h4>
+  <div class="sol"><b>Q</b>(Made-up.) <m>8.0 × 10^6</m> collisions per second. 1 in 400 has enough energy. Of those, 1 in 5 is turned the right way. Successes per second?<br>
+  Enough energy: <m>8.0 × 10^6 ÷ 400 = 2.0 × 10^4</m>
+  Also right way: <m>2.0 × 10^4 ÷ 5 = 4.0 × 10^3</m><span class="why">A success must pass both tests.</span>
+  <div class="ans">4.0 × 10³ per second</div></div></div>
+</section>
+
+<!-- 7 -->
+<section class="pg" data-t="01 Practice and mistakes" data-ep="1">
+ <div class="prob"><h4>Problem set 1</h4>
+  <div class="parts">
+   <div class="part">(1) What two things does a successful collision need? <button class="reveal" data-a="Enough energy (at least Eₐ) and the correct orientation.">Answer</button></div>
+   <div class="part">(2) You double [CO] and keep everything else. What happens to CO–NO₂ collisions each second? <button class="reveal" data-a="About twice as many, because there are twice as many CO partners for each NO₂.">Answer</button></div>
+   <div class="part">(3) (Made-up.) 3.0 × 10⁸ collisions per second, 1 in 1.5 × 10⁴ succeeds. Successes? <button class="reveal" data-a="#\frac{3.0 × 10^8}{1.5 × 10^4} = 2.0 × 10^4# per second.">Answer</button></div>
+   <div class="part">(4) Why does powdered sugar burn in air far faster than a sugar cube? <button class="reveal" data-a="More surface touches the oxygen, so there are more collisions each second. (Sugar dust can even explode.)">Answer</button></div>
+   <div class="part">(5) Does higher concentration make each collision more likely to be turned correctly? <button class="reveal" data-a="No. It gives more collisions. The share with the right orientation stays about the same.">Answer</button></div>
+  </div>
+ </div>
+ <div class="cm">
+  <span class="nar">Jun's lab notes</span>
+  <div class="say j" data-mood="proud"><div>“Fast molecules always react when they collide.”</div></div>
+  <div class="say d shout" data-mood="sad"><div><span class="sfx">Bonk!</span> Hard but backwards is still a miss.</div></div>
+ </div>
+ <div class="warn"><h4>Common mistake: energy is enough</h4>
+  <p style="font-size:14.5px"><span class="bad">Every hard collision reacts.</span><br>It needs enough energy <b>and</b> the right orientation.</p>
+ </div>
+ <div class="further"><div class="tag">Think further</div>
+  <p>Two single atoms join: <b>Cl + Cl → Cl₂</b>. Why is orientation hardly a problem here?</p>
+  <div class="part"><button class="reveal" data-a="An atom is round, so every direction of approach looks the same.">Show idea</button></div>
+ </div>
+</section>
+
+<!-- 8 -->
+<section class="pg" data-t="02 Activation energy" data-ep="2">
+ <div class="strip"><div class="n">02</div><div><small>Episode 2 <span class="stars" data-ep="2"></span></small><h1>Activation energy</h1></div></div>
+ <div class="goal"><b>Learning<br>goal</b><div>Define activation energy and use it to explain why heating speeds up reactions so much.</div></div>
+ <p class="lead">Activation energy is why fuel can sit safely in a can until a spark arrives.</p>
+ <div class="cm">
+  <span class="nar">Camping near Golden Ears (a story; only where fires are allowed)</span>
+  <svg class="fig" viewBox="0 0 360 170" id="chem2camp"></svg>
+  <div class="say j" data-mood="confused"><div>Wood and air have been touching all day. Nothing. One match and WHOOSH.</div></div>
+  <div class="say d" data-mood="point"><div>The match gives the first particles enough energy to get over a barrier. Then the heat they release pushes their neighbours over.</div></div>
+ </div>
+ <div class="think">
+  <div class="tag">Think first</div>
+  <div class="q"><b>1</b><div>A ball sits in a dip next to a hill, with a deeper valley on the other side. Will it get to the valley by itself? <button class="reveal" data-a="Not without enough push to get over the top, even though the valley is lower.">Answer</button></div></div>
+  <div class="q"><b>2</b><div>In a crowd of molecules at one temperature, do all have the same energy? <button class="reveal" data-a="No. Some are slow, most are in the middle, a few are very fast.">Answer</button></div></div>
+ </div>
+</section>
+
+<!-- 9 -->
+<section class="pg" data-t="02 The barrier and the crowd" data-ep="2">
+ <div class="board"><h4>Activation energy Eₐ</h4>
+  <p>The <b>activation energy</b> is the <b>minimum energy</b> colliding particles need for a reaction to happen.</p>
+  <p><b>Large Eₐ</b>: few collisions succeed, slow reaction.<br><b>Small Eₐ</b>: many succeed, fast reaction.</p>
+  <p><small>It is measured in kJ per mole of reaction.</small></p>
+ </div>
+ <p><b>Why a barrier?</b> As molecules squeeze together, their electron clouds push apart. Old bonds must stretch before new ones can form. The energy for this comes from the motion of the colliding particles.</p>
+ <div class="cm">
+  <svg class="fig" viewBox="0 0 360 220" id="chem2mb"></svg>
+  <div class="cap">How many molecules have each energy (sketch; the heating is exaggerated)</div>
+  <div class="say d" data-mood="happy"><div>Only the molecules to the right of the Eₐ line can react. Heat flattens the curve and fattens that tail.</div></div>
+ </div>
+ <h2 class="sec">Why 10 °C matters so much</h2>
+ <p>Heat from 27 °C to 37 °C. Molecules move only about <b>2% faster</b>, so collisions barely increase. But for Eₐ = 50 kJ/mol, the share of collisions with enough energy grows about <b>1.9 times</b>. Nearly the whole speed-up comes from that share.</p>
+ <div class="side tip"><b>Rule of thumb</b><span>Many reactions near room temperature roughly double their rate for each 10 °C rise. It is only a rough guide.</span></div>
+</section>
+
+<!-- 10 -->
+<section class="pg" data-t="02 Examples 4–6" data-ep="2">
+ <div class="ex"><h4><span>Example 4</span>Which is faster?</h4>
+  <div class="sol"><b>Q</b>Same temperature and concentrations. Reaction A has Eₐ = 40 kJ, reaction B has Eₐ = 100 kJ. Which is likely faster?<br>
+  A's barrier is lower.
+  More collisions reach 40 kJ than 100 kJ.<span class="why">Look at the tail of the energy curve.</span>
+  <div class="ans">A (if orientation is similar)</div></div></div>
+ <div class="ex"><h4><span>Example 5</span>Count the fast ones</h4>
+  <div class="sol"><b>Q</b>(Made-up.) Of 1000 collisions, 40 have enough energy at one temperature and 90 at a higher one. By what factor does the rate grow, if the number of collisions is about the same?<br>
+  <m>90 ÷ 40 = 2.25</m><span class="why">Same orientation share at both temperatures, so it cancels.</span>
+  <div class="ans">about 2.3 times</div></div></div>
+ <div class="ex"><h4><span>Example 6</span>Do the small extra too</h4>
+  <div class="sol"><b>Q</b>(Made-up.) Collisions per second rise from <m>1.00 × 10^6</m> to <m>1.02 × 10^6</m>. The share with enough energy rises from 2.0% to 3.8%. Find the factor, ignoring orientation.<br>
+  Before: <m>1.00 × 10^6 × 0.020 = 2.00 × 10^4</m><br>
+  After: <m>1.02 × 10^6 × 0.038 = 3.88 × 10^4</m>
+  <m>3.88 ÷ 2.00 = 1.94</m><span class="why">The share did almost all the work.</span>
+  <div class="ans">about 1.9 times</div></div></div>
+</section>
+
+<!-- 11 -->
+<section class="pg" data-t="02 Practice and mistakes" data-ep="2">
+ <div class="prob"><h4>Problem set 2</h4>
+  <div class="parts">
+   <div class="part">(1) Define activation energy. <button class="reveal" data-a="The minimum energy colliding particles need for a reaction to happen.">Answer</button></div>
+   <div class="part">(2) Why does food keep longer in a fridge? <button class="reveal" data-a="Cold particles have less energy, so far fewer collisions reach Eₐ. Spoiling reactions slow down.">Answer</button></div>
+   <div class="part">(3) Does heating change Eₐ? <button class="reveal" data-a="No. It changes how many particles can reach it.">Answer</button></div>
+   <div class="part">(4) White phosphorus catches fire in air near room temperature; red phosphorus needs far more heat. Which has the lower Eₐ for burning? <button class="reveal" data-a="White phosphorus: many of its collisions already have enough energy.">Answer</button></div>
+   <div class="part">(5) What does a match do for a campfire? <button class="reveal" data-a="It gives some particles enough energy to pass Eₐ. Their released heat then does the same for others.">Answer</button></div>
+  </div>
+ </div>
+ <div class="cm">
+  <div class="say j" data-mood="happy"><div>Heating makes reactions faster because it lowers the hill.</div></div>
+  <div class="say d shout" data-mood="sad"><div><span class="sfx">Honk!</span> The hill stays. The climbers get stronger.</div></div>
+ </div>
+ <div class="warn"><h4>Common mistake: heat lowers Eₐ</h4>
+  <p style="font-size:14.5px"><span class="bad">A higher temperature lowers Eₐ.</span><br>Heating leaves Eₐ the same and gives more particles enough energy. A <b>catalyst</b> is what offers a lower Eₐ.</p>
+ </div>
+ <div class="further"><div class="tag">Think further</div>
+  <p>Natural gas and air can mix in a room without burning. Why is that still very dangerous?</p>
+  <div class="part"><button class="reveal" data-a="One small spark gives a few particles Eₐ. The reaction releases lots of heat, which pushes the rest over almost at once. Leave, and call the gas company from outside.">Show idea</button></div>
+ </div>
+</section>
+
+<!-- 12 -->
+<section class="pg" data-t="03 Potential energy diagrams" data-ep="3">
+ <div class="strip"><div class="n">03</div><div><small>Episode 3 <span class="stars" data-ep="3"></span></small><h1>Potential energy diagrams</h1></div></div>
+ <div class="goal"><b>Learning<br>goal</b><div>Draw and read a potential energy diagram: reactants, activated complex, products, Eₐ and ΔH.</div></div>
+ <div class="cm">
+  <span class="nar">The Grouse Grind, North Vancouver</span>
+  <svg class="fig" viewBox="0 0 360 180" id="chem2hike"></svg>
+  <div class="say j" data-mood="sad"><div>Puff… up, up, up.</div></div>
+  <div class="say d" data-mood="point"><div>Going up, you <b>store</b> energy because of where you are. That is potential energy. Molecules have a hill like this too.</div></div>
+ </div>
+ <p><b>Potential energy (PE)</b> of molecules is energy stored in the positions of their atoms and electrons. During a collision, <b>kinetic energy</b> (motion) turns into PE: the particles slow down as they climb.</p>
+ <div class="think">
+  <div class="tag">Think first</div>
+  <div class="q"><b>1</b><div>At the top of the hill, are the molecules moving faster or slower than before the collision? <button class="reveal" data-a="Slower. Some motion energy has turned into stored energy.">Answer</button></div></div>
+  <div class="q"><b>2</b><div>Total energy (PE + KE) during one collision: does it change? <button class="reveal" data-a="No, if the two particles are on their own. It only swaps between PE and KE.">Answer</button></div></div>
+ </div>
+</section>
+
+<!-- 13 -->
+<section class="pg" data-t="03 The activated complex" data-ep="3">
+ <div class="cm">
+  <span class="nar">CO meets NO₂</span>
+  <svg class="fig" viewBox="0 0 360 260" id="chem2pe1"></svg>
+  <div class="cap">CO + NO₂ → CO₂ + NO (energies rounded, reactants set to 0)</div>
+ </div>
+ <div class="board"><h4>The activated complex</h4>
+  <p>At the top of the hill the particles form the <b>activated complex</b> (also called the transition state): a short-lived, unstable clump with <b>old bonds partly broken and new bonds partly formed</b>.</p>
+  <span class="chem2eq">O–C···O···N–O</span>
+  <p>It has the <b>highest PE</b>. It can go on to products or fall back to reactants. You cannot bottle it.</p>
+ </div>
+ <div class="box"><h4>Reading the diagram</h4><div style="font-size:14.5px">
+  <b>Eₐ (forward)</b> = PE of complex − PE of reactants<br>
+  <b>Eₐ (reverse)</b> = PE of complex − PE of products<br>
+  <b>ΔH</b> = PE of products − PE of reactants<br>
+  Here: <m>134 − 0 = 134</m> kJ, <m>134 − (−226) = 360</m> kJ and <m>−226 − 0 = −226</m> kJ.
+ </div></div>
+</section>
+
+<!-- 14 -->
+<section class="pg" data-t="03 Examples 7–9" data-ep="3">
+ <div class="cm">
+  <svg class="fig" viewBox="0 0 360 240" id="chem2pe2"></svg>
+  <div class="cap">Diagram for Example 7 (sample data)</div>
+ </div>
+ <div class="ex"><h4><span>Example 7</span>Read all three</h4>
+  <div class="sol"><b>Q</b>Reactants 50 kJ, complex 170 kJ, products 20 kJ. Find Eₐ forward, Eₐ reverse and ΔH.<br>
+  Eₐ(f): <m>170 − 50 = 120</m> kJ<span class="why">Climb from the reactants, not from zero.</span>
+  Eₐ(r): <m>170 − 20 = 150</m> kJ<br>
+  ΔH: <m>20 − 50 = −30</m> kJ<span class="why">Products minus reactants.</span>
+  <div class="ans">120 kJ, 150 kJ, −30 kJ</div></div></div>
+ <div class="ex"><h4><span>Example 8</span>Uphill overall</h4>
+  <div class="sol"><b>Q</b>Reactants 30 kJ, products 90 kJ, complex 140 kJ. Find Eₐ(f), ΔH, Eₐ(r).<br>
+  <m>140 − 30 = 110</m> kJ, then <m>90 − 30 = +60</m> kJ, then <m>140 − 90 = 50</m> kJ<span class="why">Products sit higher, so ΔH is positive.</span>
+  <div class="ans">110 kJ, +60 kJ, 50 kJ</div></div></div>
+ <div class="ex"><h4><span>Example 9</span>Build a diagram</h4>
+  <div class="sol"><b>Q</b>Reactants are at 100 kJ, Eₐ(f) = 65 kJ, ΔH = +25 kJ. Where are the complex and products?<br>
+  Complex: <m>100 + 65 = 165</m> kJ<br>
+  Products: <m>100 + 25 = 125</m> kJ<br>
+  So Eₐ(r) = <m>165 − 125 = 40</m> kJ<span class="why">Draw: flat line, hill to 165, flat line at 125.</span>
+  <div class="ans">165 kJ and 125 kJ</div></div></div>
+</section>
+
+<!-- 15 -->
+<section class="pg" data-t="03 Practice and mistakes" data-ep="3">
+ <div class="cm">
+  <svg class="fig" viewBox="0 0 360 240" id="chem2pe3"></svg>
+  <div class="cap">Diagram for problem set 3 (sample data)</div>
+ </div>
+ <div class="prob"><h4>Problem set 3 (use the diagram)</h4>
+  <div class="parts">
+   <div class="part">(1) Eₐ forward? <button class="reveal" data-a="#180 − 80 = 100# kJ.">Answer</button></div>
+   <div class="part">(2) Eₐ reverse? <button class="reveal" data-a="#180 − 140 = 40# kJ.">Answer</button></div>
+   <div class="part">(3) ΔH forward, and ΔH reverse? <button class="reveal" data-a="Forward #140 − 80 = +60# kJ. Reverse #−60# kJ.">Answer</button></div>
+   <div class="part">(4) At what PE is the activated complex? <button class="reveal" data-a="180 kJ, the top of the curve.">Answer</button></div>
+   <div class="part">(5) Which direction is likely faster under the same conditions? <button class="reveal" data-a="Reverse: its barrier (40 kJ) is lower than the forward one (100 kJ).">Answer</button></div>
+  </div>
+ </div>
+ <div class="cm">
+  <div class="say j" data-mood="happy"><div>The peak is at 180, so Eₐ is 180 kJ!</div></div>
+  <div class="say d shout" data-mood="sad"><div><span class="sfx">Trip!</span> You start your climb at 80, not at sea level.</div></div>
+ </div>
+ <div class="warn"><h4>Common mistake: Eₐ = height of the peak</h4>
+  <p style="font-size:14.5px"><span class="bad">Eₐ = 180 kJ.</span><br>Eₐ is a <b>difference</b>: peak minus starting level, <m>180 − 80 = 100</m> kJ.</p>
+ </div>
+ <div class="further"><div class="tag">Think further</div>
+  <p>A catalyst gives a route with a lower peak. Which of Eₐ(f), Eₐ(r), ΔH change? (More in <a href="chem3.html">chapter 3</a>.)</p>
+  <div class="part"><button class="reveal" data-a="Both Eₐ values drop by the same amount. ΔH stays the same, because reactants and products have not moved.">Show idea</button></div>
+ </div>
+</section>
+
+<!-- 16 -->
+<section class="pg" data-t="04 Enthalpy ΔH" data-ep="4">
+ <div class="strip"><div class="n">04</div><div><small>Episode 4 <span class="stars" data-ep="4"></span></small><h1>Enthalpy ΔH</h1></div></div>
+ <div class="goal"><b>Learning<br>goal</b><div>Tell exothermic from endothermic, write ΔH two ways, and use it in calculations.</div></div>
+ <div class="cm">
+  <span class="nar">Whistler, a cold chairlift (a story)</span>
+  <svg class="fig" viewBox="0 0 360 180" id="chem2packs"></svg>
+  <div class="say j" data-mood="wow"><div>My hand warmer is toasty. And the first-aid cold pack goes icy with one squeeze!</div></div>
+  <div class="say d" data-mood="point"><div>One reaction gives heat out, one takes heat in. Chemists keep score with <b>ΔH</b>.</div></div>
+ </div>
+ <div class="think">
+  <div class="tag">Think first</div>
+  <div class="q"><b>1</b><div>The hand warmer heats your glove. Did the chemicals gain or lose energy? <button class="reveal" data-a="They lost energy. It went into your glove and the air.">Answer</button></div></div>
+  <div class="q"><b>2</b><div>The cold pack chills your ankle. Where did the ankle's heat go? <button class="reveal" data-a="Into the pack: the process inside takes heat in.">Answer</button></div></div>
+ </div>
+</section>
+
+<!-- 17 -->
+<section class="pg" data-t="04 Exo, endo and how we know" data-ep="4">
+ <div class="board"><h4>Enthalpy change</h4>
+  <p><b>Enthalpy</b> (H) is the heat content of a substance. At constant pressure, the heat given out or taken in is the <b>enthalpy change</b>:</p>
+  <span class="chem2eq">ΔH = H(products) − H(reactants)</span>
+  <p><b>Exothermic</b>: gives out heat, <b>ΔH &lt; 0</b>.<br><b>Endothermic</b>: takes in heat, <b>ΔH &gt; 0</b>.</p>
+  <p>Also: <b>ΔH = Eₐ(forward) − Eₐ(reverse)</b></p>
+ </div>
+ <div class="box"><h4>Two ways to write it</h4><div style="font-size:14.5px">
+  <span class="chem2eq">CH₄ + 2O₂ → CO₂ + 2H₂O(l), ΔH = −890 kJ</span>
+  <span class="chem2eq">CH₄ + 2O₂ → CO₂ + 2H₂O(l) + 890 kJ</span>
+  Heat on the <b>product</b> side = exothermic. Heat on the <b>reactant</b> side = endothermic. The 890 kJ goes with the amounts in the equation: 1 mol CH₄ and 2 mol O₂.
+ </div></div>
+ <h2 class="sec">Why: break, then make</h2>
+ <div class="cm">
+  <svg class="fig" viewBox="0 0 360 220" id="chem2bond"></svg>
+  <div class="cap">H₂ + Cl₂ → 2HCl, using average bond energies</div>
+ </div>
+ <p>Breaking bonds <b>takes in</b> energy. Making bonds <b>gives out</b> energy. If more comes out than went in, the reaction is exothermic.</p>
+ <h2 class="sec">How we know: warm some water</h2>
+ <p>Run the reaction in an insulated cup of water (a calorimeter). The heat that the water gains is <b>q = mcΔT</b> (mass × specific heat × temperature change), with water's <b>c = 4.18 J/(g·°C)</b>. The reaction lost that much.</p>
+</section>
+
+<!-- 18 -->
+<section class="pg" data-t="04 Examples 10–12" data-ep="4">
+ <div class="ex"><h4><span>Example 10</span>Scale by moles</h4>
+  <div class="sol"><b>Q</b>How much heat does burning 0.250 mol of CH₄ give (ΔH = −890 kJ per mole CH₄)?<br>
+  <m>0.250 × 890 = 222.5</m> kJ<span class="why">A quarter of the moles, a quarter of the heat.</span>
+  <div class="ans">about 223 kJ released</div></div></div>
+ <div class="ex"><h4><span>Example 11</span>From a calorimeter</h4>
+  <div class="sol"><b>Q</b>(Made-up data.) 0.100 mol of a substance reacts in a cup, and 150 g of water warms by 8.0 °C. Find ΔH per mole.<br>
+  <span class="chem2f">q = mcΔT</span> = <m>150 × 4.18 × 8.0 = 5016</m> J, about 5.0 kJ<span class="why">Heat gained by the water.</span>
+  Per mole: <m>5.0 ÷ 0.100 = 50</m> kJ
+  <div class="ans">ΔH = −50 kJ/mol</div></div>
+  </div>
+ <div class="ex"><h4><span>Example 12</span>Add up the bonds</h4>
+  <div class="sol"><b>Q</b>Bond energies (kJ/mol): H–H 436, Cl–Cl 243, H–Cl 431. Estimate ΔH for H₂ + Cl₂ → 2HCl.<br>
+  Break: <m>436 + 243 = 679</m> kJ<br>
+  Make: <m>2 × 431 = 862</m> kJ<br>
+  <m>679 − 862 = −183</m> kJ<span class="why">Energy in minus energy out.</span>
+  <div class="ans">about −183 kJ, exothermic</div></div></div>
+</section>
+
+<!-- 19 -->
+<section class="pg" data-t="04 Practice and mistakes" data-ep="4">
+ <div class="prob"><h4>Problem set 4</h4>
+  <div class="parts">
+   <div class="part">(1) <b>2H₂ + O₂ → 2H₂O(l) + 572 kJ</b>. ΔH? <button class="reveal" data-a="−572 kJ for the equation as written: heat is on the product side, so it is exothermic.">Answer</button></div>
+   <div class="part">(2) How much heat per mole of H₂ in (1)? <button class="reveal" data-a="#572 ÷ 2 = 286# kJ released.">Answer</button></div>
+   <div class="part">(3) <b>N₂ + O₂ → 2NO, ΔH = +181 kJ</b>. Write heat inside the equation. <button class="reveal" data-a="N₂ + O₂ + 181 kJ → 2NO.">Answer</button></div>
+   <div class="part">(4) Eₐ(f) = 70 kJ, Eₐ(r) = 115 kJ. ΔH? <button class="reveal" data-a="#70 − 115 = −45# kJ, exothermic.">Answer</button></div>
+   <div class="part">(5) 200 g of water cools by 3.0 °C while a salt dissolves. Heat taken in by the salt? <button class="reveal" data-a="<b>q = mcΔT</b> = #200 × 4.18 × 3.0 = 2508# J, about 2.5 kJ. Endothermic.">Answer</button></div>
+   <div class="part">(6) CH₄ + 2O₂ gives 890 kJ per mole CH₄. Heat from 4.0 g of CH₄ (16 g/mol)? <button class="reveal" data-a="#4.0 ÷ 16 = 0.25# mol, so #0.25 × 890 = 222.5#, about 220 kJ.">Answer</button></div>
+  </div>
+ </div>
+ <div class="cm">
+  <div class="say j" data-mood="happy"><div>Fuel releases energy because breaking its bonds lets the energy out.</div></div>
+  <div class="say d shout" data-mood="sad"><div><span class="sfx">Snap!</span> Breaking always costs. The payback comes from the new bonds.</div></div>
+ </div>
+ <div class="warn"><h4>Common mistake: breaking releases energy</h4>
+  <p style="font-size:14.5px"><span class="bad">Breaking a bond gives out energy.</span><br>Breaking takes energy in. Energy comes out when bonds form.</p>
+ </div>
+ <div class="further"><div class="tag">Think further</div>
+  <p>Burning methane is very exothermic. Why does a gas stove still need a spark?</p>
+  <div class="part"><button class="reveal" data-a="ΔH says how much heat comes out overall. Eₐ is the barrier at the start. A big negative ΔH does not remove the barrier.">Show idea</button></div>
+ </div>
+</section>
+
+<!-- 20 -->
+<section class="pg" data-t="Together">
+ <div class="cm">
+  <span class="nar">All four episodes on one diagram</span>
+  <svg class="fig" viewBox="0 0 360 240" id="chem2pe4"></svg>
+  <div class="cap">A(g) + B(g) → C(g) (sample data)</div>
+ </div>
+ <div class="together">
+  <div class="tag">Together</div>
+  <p>Read the diagram. Tap a tile, then a box.</p>
+  <p style="margin-top:8px"><b>1</b> Eₐ forward = <span class="blank" data-k="90"></span> kJ</p>
+  <p><b>2</b> ΔH = <span class="blank" data-k="−40"></span> kJ</p>
+  <p><b>3</b> The reaction is <span class="blank" data-k="exothermic"></span></p>
+  <p><b>4</b> Eₐ reverse = <span class="blank" data-k="130"></span> kJ</p>
+  <p><b>5</b> The top of the hill is the activated <span class="blank" data-k="complex"></span></p>
+  <p><b>6</b> A collision needs enough energy and the right <span class="blank" data-k="orientation"></span></p>
+  <div class="picks"><button>+40</button><button>130</button><button>complex</button><button>150</button><button>exothermic</button><button>90</button><button>endothermic</button><button>orientation</button><button>−40</button></div>
+  <p class="done">All correct. Check: Eₐ(f) − Eₐ(r) = 90 − 130 = −40 = ΔH.</p>
+ </div>
+ <div class="further"><div class="tag">Think further</div>
+  <p>Can an endothermic reaction have Eₐ(forward) smaller than ΔH?</p>
+  <div class="part"><button class="reveal" data-a="No. The top of the hill must be at least as high as the products, so Eₐ(f) is at least ΔH.">Show idea</button></div>
+ </div>
+</section>
+
+<!-- 21 -->
+<section class="pg explore" data-t="Explore: packs and forests">
+ <div class="strip"><div class="n">✦</div><div><small>Explore &amp; connect</small><h1>Packs and forests</h1></div></div>
+ <h2 class="sec">Inside the two packs</h2>
+ <div class="cm">
+  <svg class="fig" viewBox="0 0 360 150" id="chem2inside"></svg>
+  <span class="chem2eq">4Fe(s) + 3O₂(g) → 2Fe₂O₃(s)<br>ΔH = −1648 kJ</span>
+  <p style="font-size:14.5px">A hand warmer is fast rusting (salt and carbon help it along). Open the wrapper, and oxygen gets in. With 5.6 g of iron (0.100 mol): <m>0.100 ÷ 4 × 1648 = 41</m> kJ, released over hours.</p>
+  <span class="chem2eq">NH₄NO₃(s) → NH₄⁺(aq) + NO₃⁻(aq)<br>ΔH = +26 kJ</span>
+  <p style="font-size:14.5px">A cold pack dissolves a salt in water. With 0.20 mol in 100 g of water: heat taken in <m>0.20 × 26 = 5.2</m> kJ, so the temperature falls by about <m>5200 ÷ (100 × 4.18) = 12</m> °C.</p>
+ </div>
+ <h2 class="sec">BC's summer question</h2>
+ <p>Burning wood is strongly exothermic, and oxygen collides with every branch all day. The forest does not burst into flame because the activation energy is high. <b>Lightning or people</b> supply it. After that, the heat released keeps feeding the next bit of fuel. Hot, dry, windy weather makes it easier: fuel needs less extra heating, and fresh oxygen keeps arriving. Check BC fire bans before you light anything.</p>
+ <div class="think"><div class="tag">Think</div>
+  <div class="q"><b>1</b><div>Why does water on a fire help, in energy terms? <button class="reveal" data-a="Warming and boiling water takes in a lot of heat, so fewer particles in the fuel can reach Eₐ. It also gets in the way of oxygen.">Answer</button></div></div>
+  <div class="q"><b>2</b><div>Why do wood chips light faster than a log? <button class="reveal" data-a="More surface for O₂ to collide with, and thin pieces heat up quickly.">Answer</button></div></div>
+ </div>
+</section>
+
+<!-- 22 -->
+<section class="pg tool" data-t="Tech tool: collision lab">
+ <div class="strip"><div class="n">⚙</div><div><small>Tech tool</small><h1>Collision lab</h1></div></div>
+ <p style="font-size:15px">Set the hill, then throw one collision at it. It reacts only if the energy reaches the peak <b>and</b> it is turned the right way.</p>
+ <svg class="fig" viewBox="0 0 360 260" id="chem2tool"></svg>
+ <div class="cap">Dashed red or gold line: reactant energy + this collision's energy. The ball shows how far up the hill it gets.</div>
+ <label>Eₐ forward: <span id="chem2av">130</span> kJ</label><input type="range" id="chem2a" min="90" max="200" step="10" value="130">
+ <label>ΔH: <span id="chem2hv">−40</span> kJ</label><input type="range" id="chem2h" min="-100" max="80" step="10" value="-40">
+ <label>energy of this collision: <span id="chem2ev">60</span> kJ</label><input type="range" id="chem2e" min="0" max="220" step="10" value="60">
+ <label>temperature: <span id="chem2tv">600</span> K</label><input type="range" id="chem2t" min="300" max="1000" step="50" value="600">
+ <div class="picks"><button id="chem2good">Right way round</button><button id="chem2bad">Wrong way round</button></div>
+ <div class="read">
+  <div>this collision<b id="chem2res">bounces</b></div>
+  <div>type<b id="chem2type">exothermic</b></div>
+  <div>Eₐ reverse<b id="chem2rev">170 kJ</b></div>
+  <div>share with energy ≥ Eₐ<b id="chem2f"></b></div>
+ </div>
+ <p style="font-size:13px;color:var(--dim)"><b>Beyond Chemistry 12:</b> the share is estimated with the university formula <b>share ≈ e^(−Eₐ/RT)</b>. You do not need it for Chemistry 12. (K = °C + 273.)</p>
+</section>
+
+<!-- 23 -->
+<section class="pg review" data-t="Review: summary and Basic">
+ <div class="strip"><div class="n">✔</div><div><small>Chapter 2 · Collision theory</small><h1>Review</h1></div></div>
+ <div class="board"><h4>Delta's summary</h4>
+  <p>❶ React only by colliding. Success needs <span style="color:#ffe48a">enough energy + right orientation</span>.</p>
+  <p>❷ Eₐ = minimum energy needed. Heat does not change it.</p>
+  <p>❸ Peak = activated complex: unstable, highest PE.</p>
+  <p>❹ ΔH = H(products) − H(reactants) = Eₐ(f) − Eₐ(r).</p>
+  <p>❺ Exothermic ΔH &lt; 0. Endothermic ΔH &gt; 0.</p>
+ </div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>01 &nbsp;A successful collision needs…</h4>
+  <div class="mc">
+   <button data-w="Speed alone is not enough: a hard O-end hit of CO on NO₂ brings no C next to the O it must take, so 0 CO₂ forms. Rule: energy and orientation, both.">only a high speed</button>
+   <button data-r="It must reach Eₐ and have the right atoms facing each other.">enough energy and correct orientation</button>
+   <button data-w="A gentle hit of 5 kJ on a 134 kJ barrier cannot react, however well aimed. Rule: energy and orientation, both.">only the right orientation</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>02 &nbsp;Why does raising the temperature speed up a reaction so much?</h4>
+  <div class="part"><button class="reveal" data-a="A much larger share of particles has energy of at least Eₐ. Collisions also become a little more frequent, but that is the small part. Eₐ itself does not change.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>03 &nbsp;The activated complex is…</h4>
+  <div class="mc">
+   <button data-w="Stable products sit in a valley. In CO + NO₂ the products are at −226 kJ, the complex at +134 kJ. Rule: the complex is at the peak.">a stable product</button>
+   <button data-w="It is at the maximum, not the minimum: +134 kJ compared with 0 kJ for reactants. Rule: highest PE, least stable.">the lowest-energy point</button>
+   <button data-r="Bonds are partly broken and partly formed, at the highest PE, and it lasts only an instant.">an unstable clump at the peak</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>04 &nbsp;<b>2SO₂ + O₂ → 2SO₃ + 198 kJ</b>. Give ΔH and say if it is exothermic or endothermic.</h4>
+  <div class="part"><button class="reveal" data-a="ΔH = −198 kJ (for 2 mol SO₂ reacting). Heat is a product, so it is exothermic.">Show solution</button></div></div>
+</section>
+
+<!-- 24 -->
+<section class="pg review" data-t="Review: Standard 05–10">
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>05 &nbsp;Reactants 40 kJ, peak 130 kJ, products 10 kJ. Eₐ(forward)?</h4>
+  <div class="mc">
+   <button data-w="Read the peak's height, 130. The climb starts at 40: #130 − 40 = 90#. Rule: Eₐ is peak minus reactants.">130 kJ</button>
+   <button data-r="Peak minus reactants: #130 − 40 = 90# kJ.">90 kJ</button>
+   <button data-w="That is the reverse barrier, #130 − 10 = 120#. Rule: forward starts at the reactants.">120 kJ</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>06 &nbsp;For the same numbers, find ΔH and Eₐ(reverse), and check them.</h4>
+  <div class="part"><button class="reveal" data-a="<b>ΔH</b> = #10 − 40 = −30# kJ. <b>Eₐ(r)</b> = #130 − 10 = 120# kJ. Check: <b>Eₐ(f) − Eₐ(r)</b> = #90 − 120 = −30# kJ ✓">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>07 &nbsp;Endothermic, ΔH = +50 kJ, Eₐ(reverse) = 35 kJ. Eₐ(forward)?</h4>
+  <div class="mc">
+   <button data-w="Subtracted the wrong way: #35 − 50 = −15#, and a barrier cannot be negative. Rule: Eₐ(f) = Eₐ(r) + ΔH.">−15 kJ</button>
+   <button data-w="#50 − 35 = 15# kJ would leave the peak below the products, which sit 50 kJ above the start. Rule: Eₐ(f) = Eₐ(r) + ΔH.">15 kJ</button>
+   <button data-r="<b>Eₐ(f) = ΔH + Eₐ(r)</b> = #50 + 35 = 85# kJ.">85 kJ</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>08 &nbsp;How much heat does burning 8.0 g of CH₄ give? (16 g/mol, 890 kJ per mole.)</h4>
+  <div class="part"><button class="reveal" data-a="#8.0 ÷ 16 = 0.50# mol. #0.50 × 890 = 445# kJ, about 450 kJ released.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>09 &nbsp;Which change raises the share of collisions that have enough energy?</h4>
+  <div class="mc">
+   <button data-w="More reactant gives more collisions, say 200 per second instead of 100, but the share with enough energy is still the same, say 2%. Rule: concentration changes the number, not the share.">doubling a concentration</button>
+   <button data-r="Hotter particles have more kinetic energy, so a bigger share reaches Eₐ.">raising the temperature</button>
+   <button data-w="Crushing a solid exposes more surface: more collisions, same energies. 2% stays 2%. Rule: surface area changes the number, not the share.">grinding a solid to powder</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>10 &nbsp;Draw (in words) a PE diagram for an endothermic reaction with reactants at 20 kJ, Eₐ = 80 kJ, ΔH = +30 kJ.</h4>
+  <div class="part"><button class="reveal" data-a="Flat line at 20 kJ, curve up to a peak at #20 + 80 = 100# kJ (activated complex), curve down to a flat line at #20 + 30 = 50# kJ. Eₐ(reverse) = #100 − 50 = 50# kJ.">Show solution</button></div></div>
+</section>
+
+<!-- 25 -->
+<section class="pg review boss" data-t="Boss battle and chapter clear">
+ <div class="strip"><div class="n">☠</div><div><small>Challenge 11–14</small><h1>Boss battle!</h1></div></div>
+ <div class="cm">
+  <svg class="fig" viewBox="0 0 360 140" id="chem2boss"></svg>
+  <div class="say d" data-mood="point"><div>Meet the Bouncer. It turns collisions away at the door. Get yours in!</div></div>
+ </div>
+ <div class="hp">BOSS HP <i></i></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>11 &nbsp;Reaction X: Eₐ = 25 kJ, ΔH = +20 kJ. Reaction Y: Eₐ = 150 kJ, ΔH = −300 kJ. Which forward reaction is likely faster at the same temperature?</h4>
+  <div class="mc">
+   <button data-w="Judged by ΔH. Y releases 300 kJ, but it must first climb 150 kJ, six times X's 25 kJ. Rule: rate depends on Eₐ, not ΔH.">Y, it is very exothermic</button>
+   <button data-r="X has the much smaller barrier (25 kJ), so far more collisions succeed, even though it is endothermic.">X</button>
+   <button data-w="Equal temperature gives the same spread of energies, but many more reach 25 kJ than 150 kJ. Rule: lower Eₐ, faster.">the same speed</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>12 &nbsp;(Made-up.) 6.0 × 10⁸ collisions per second; 1 in 2000 has enough energy; 1 in 10 of those is oriented well. A catalyst raises “enough energy” to 1 in 50. New and old successes per second?</h4>
+  <div class="part"><button class="reveal" data-a="Old: #6.0 × 10^8 ÷ 2000 = 3.0 × 10^5#, then #÷ 10 = 3.0 × 10^4#. New: #6.0 × 10^8 ÷ 50 = 1.2 × 10^7#, then #÷ 10 = 1.2 × 10^6#. That is 40 times faster.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>13 &nbsp;The reverse of CO + NO₂ → CO₂ + NO (Eₐ = 134 kJ, ΔH = −226 kJ) has…</h4>
+  <div class="mc">
+   <button data-w="Gave the forward barrier. Reverse climbs from −226 up to +134, which is 360 kJ. Rule: Eₐ(r) = Eₐ(f) − ΔH.">Eₐ = 134 kJ, ΔH = +226 kJ</button>
+   <button data-w="Subtracted instead: #226 − 134 = 92#. From −226 to +134 is 360. Rule: Eₐ(r) = Eₐ(f) − ΔH.">Eₐ = 92 kJ, ΔH = +226 kJ</button>
+   <button data-r="<b>Eₐ(r) = Eₐ(f) − ΔH</b> = #134 − (−226) = 360# kJ, and ΔH flips sign to +226 kJ.">Eₐ = 360 kJ, ΔH = +226 kJ</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>14 &nbsp;Explain with collision theory: a mixture of H₂ and O₂ sits for years, yet explodes with one spark.</h4>
+  <div class="part"><button class="reveal" data-a="The gases collide billions of times a second, but Eₐ is high, so almost no collision succeeds at room temperature. A spark gives a few particles enough energy. Their reaction releases much heat (very exothermic), which gives more particles enough energy, faster and faster.">Show solution</button></div></div>
+ <div class="cm clear">
+  <span class="sfx">Chapter clear!</span>
+  <div class="say j" data-mood="cheer"><div>Hit hard, hit the right way round!</div></div>
+  <div class="say d" data-mood="point"><div>Next, chapter 3: what if a reaction needs more than one collision? Meet mechanisms and catalysts. Later, <a href="chem4.html">chapter 4</a> runs the hill both ways. Look back: <a href="chem1.html">chapter 1</a>.</div></div>
+  <p style="text-align:center;font-weight:800">Stars collected: <span class="startotal">0</span></p>
+ </div>
+</section>
+
+</div>
+
+<nav id="bar"><button id="prev">‹</button><button id="cbtn">Contents</button><span id="pno"></span><button class="nx" id="next">Next ›</button></nav>
+<div id="toc"><div><h3>Contents</h3><div id="tocl"></div></div></div>
+<script src="book.js"></script>
+<script src="toon.js"></script>
+<script>
+toonFeedback.right=['j','happy'];
+/* ---- pictures ---- */
+const chem2_I='#1d2433',chem2_T='#16a39a',chem2_C='#ef5f6b',chem2_B='#2f7de1',chem2_V='#7a5cd6',chem2_D='#0e7c75',chem2_R='#c0303c';
+const chem2_t=(x,y,s,o={})=>label(x,y,s,{s:o.s,w:o.w||700,c:o.c,a:o.a,halo:o.halo});
+const chem2_r=(x,y,w,h,f,rx=8)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${f}" stroke="${chem2_I}" stroke-width="2"/>`;
+const chem2_dot=(x,y,r,f)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" stroke="${chem2_I}" stroke-width="1.5"/>`;
+const chem2_at=(x,y,el,r=13)=>chem2_dot(x,y,r,{C:'#4a5263',O:'#ef5f6b',N:'#2f7de1',H:'#fff',Cl:'#7ccf6b'}[el])+chem2_t(x,y+4,el,{s:11,w:900,c:el==='H'||el==='Cl'?chem2_I:'#fff'});
+const chem2_bd=(x1,y1,x2,y2)=>stroke(`M${x1} ${y1}L${x2} ${y2}`,chem2_I,4);
+/* CO with C on the right (flip: O on the right); NO2 bent, one O on the left */
+const chem2_co=(x,y,flip)=>chem2_bd(x-22,y,x,y)+chem2_at(x-22,y,flip?'C':'O')+chem2_at(x,y,flip?'O':'C');
+const chem2_no2=(x,y)=>chem2_bd(x,y,x+20,y-14)+chem2_bd(x+20,y-14,x+28,y-38)+chem2_at(x,y,'O')+chem2_at(x+20,y-14,'N')+chem2_at(x+28,y-38,'O');
+{let s=chem2_r(8,14,344,146,'#eafaf8',12)+toonAt('d','point',16,76,1)+toonAt('j','wow',264,76,1);
+ s+=chem2_co(126,84)+chem2_no2(170,84)+arrow(62,84,88,84,chem2_T,3)+arrow(260,54,226,60,chem2_C,3);
+ s+=stroke('M150 58l-5-14M158 56l1-16M167 58l8-13','#e79b00',3)+label(180,148,'BANG? or bounce?',{s:16,w:900});S('chem2cover',s)}
+{let s=`<rect width="360" height="180" rx="12" fill="#cfe8fb"/><path d="M0 140h360v40H0z" fill="#4f95d6"/>`;
+ const ship=(x,y)=>`<path d="M${x} ${y}h84l22 14-22 14H${x}z" fill="#fff" stroke="${chem2_I}" stroke-width="2"/>`+chem2_r(x+18,y-12,44,12,'#2f7de1',2);
+ s+=ship(20,44)+arrow(132,58,168,58,chem2_D,3)+chem2_r(178,44,30,28,'#9aa3b2',3)+label(268,54,'end-on: docks ✓',{c:chem2_D});
+ s+=`<g transform="rotate(90 70 124)">${ship(34,110)}</g>`+chem2_r(178,112,30,28,'#9aa3b2',3)+arrow(100,126,160,126,chem2_R,3)+label(268,122,'sideways: BONK ✗',{c:chem2_R})+label(193,92,'ramp',{s:11});S('chem2ferry',s)}
+{let s=bg(250);
+ s+=label(14,20,'Right way round: C meets O',{a:'start',c:chem2_D})+chem2_co(84,76)+arrow(102,76,126,76,chem2_T,3)+chem2_no2(146,76);
+ s+=arrow(204,62,230,62,chem2_I,3)+chem2_bd(250,62,294,62)+chem2_at(250,62,'O')+chem2_at(272,62,'C')+chem2_at(294,62,'O')+chem2_bd(316,62,340,62)+chem2_at(316,62,'N')+chem2_at(340,62,'O')+label(272,94,'CO₂',{s:12})+label(328,94,'NO',{s:12});
+ s+=stroke('M10 112H350','#c4ccd8',2,'stroke-dasharray="6 5"');
+ s+=label(14,134,'Wrong way round: O meets O',{a:'start',c:chem2_R})+chem2_co(84,194,true)+arrow(102,194,126,194,chem2_T,3)+chem2_no2(146,194);
+ s+=arrow(204,182,230,182,chem2_I,3)+label(292,178,'BOING!',{s:18,w:900,c:chem2_R})+label(292,198,'no change',{s:12})+label(180,236,'C never touches the O, so no CO₂ forms',{s:12});S('chem2geo',s)}
+{let s=bg(180);
+ s+=chem2_r(14,66,54,34,'#e8f1fd')+label(41,88,'oven A',{s:11})+chem2_r(150,8,60,30,'#f0ebff')+label(180,27,'oven B',{s:11});
+ [88,108,128,148].forEach(x=>s+=chem2_dot(x,83,5,chem2_B));[48,64].forEach(y=>s+=chem2_dot(180,y,5,chem2_C));
+ s+=arrow(72,104,164,104,chem2_B)+arrow(196,42,196,70,chem2_C)+stroke('M174 77l12 12M186 77l-12 12','#e79b00',3);
+ s+=arrow(188,90,256,134,chem2_V)+`<path d="M258 108q44 22 6 60" fill="none" stroke="${chem2_I}" stroke-width="6"/>`+label(318,140,'detector',{s:11})+label(92,140,'crossing point:',{s:11})+label(92,156,'single collisions',{s:11});S('chem2beam',s)}
+{let s=`<rect width="360" height="170" rx="12" fill="#2b2b4a"/><path d="M0 138h360v32H0z" fill="#4c6b3c"/>`;
+ [30,66,312,340].forEach(x=>s+=`<path d="M${x-20} 138L${x} 62l20 76z" fill="#1f5c42" stroke="${chem2_I}" stroke-width="1.5"/>`);
+ s+=stroke('M150 142l60-14M150 128l60 14','#8a5a2a',10)+`<path d="M160 128q-4-30 22-52q-2 18 14 26q14 14 4 26z" fill="#ff8a3d" stroke="${chem2_I}" stroke-width="2"/><path d="M172 126q0-16 12-24q12 14 4 24z" fill="#ffd93d"/>`;
+ s+=toonAt('j','confused',92,84,.75)+toonAt('d','point',226,84,.75)+label(180,26,'O₂ + wood + one match',{c:'#fff'});S('chem2camp',s)}
+{const X=e=>40+e/8*300,Y=f=>180-f*370;const f=(e,k)=>Math.sqrt(e)*Math.exp(-e/k)/Math.pow(k,1.5);
+ const path=(k,a)=>{let d='';for(let i=0;i<=100;i++){const e=a+(8-a)*i/100;d+=(i?'L':'M')+X(e).toFixed(1)+' '+Y(f(e,k)).toFixed(1)}return d};
+ let s=bg(220)+`<path d="${path(1.7,4)}L340 180L${X(4)} 180z" fill="#ffd2a8"/><path d="${path(1,4)}L340 180L${X(4)} 180z" fill="#9fc4f5"/>`;
+ s+=stroke(path(1,0),chem2_B,3)+stroke(path(1.7,0),'#e0763a',3)+stroke('M40 14V180H344','#5b6576',1.5);
+ [0,2,4,6,8].forEach(v=>s+=stroke(`M${X(v)} 180v5`,'#5b6576',1.5)+chem2_t(X(v),196,v,{s:11}));
+ s+=stroke(`M${X(4)} 180V40`,chem2_R,2,'stroke-dasharray="5 4"')+label(X(4),34,'Eₐ',{c:chem2_R,s:13});
+ s+=label(96,44,'cooler',{a:'start',c:chem2_B})+label(116,100,'hotter',{a:'start',c:'#a4501c'})+label(268,130,'enough energy',{s:11})+label(192,213,'kinetic energy (relative units) →',{s:11})+label(8,12,'number of molecules',{a:'start',s:11});S('chem2mb',s)}
+{let s=`<rect width="360" height="180" rx="12" fill="#cfe8fb"/><path d="M0 180V160L60 156L210 34Q232 22 252 36L300 92L360 100V180z" fill="#6f9c5e" stroke="${chem2_I}" stroke-width="2"/>`;
+ s+=stroke('M62 154l30-18-6-8 40-24-4-10 36-22 0-10 48-28','#f4e3b0',3)+toonAt('j','sad',94,84,.6)+arrow(36,150,36,60,chem2_V,3)+label(46,74,'PE up',{a:'start',c:chem2_V,s:13})+label(232,18,'top',{s:12})+label(280,170,'bottom to top: stored energy',{s:11,c:'#fff',a:'middle'});S('chem2hike',s)}
+/* PE diagram: R, T (peak), P in kJ; y axis from lo to hi with ticks */
+function chem2_pe(o){const H=o.H||240,Y=v=>H-32-(v-o.lo)/(o.hi-o.lo)*(H-62);let s=bg(H)+stroke(`M44 24V${H-22}H344`,'#5b6576',1.5);
+ o.ticks.forEach(v=>s+=chem2_t(39,Y(v)+4,v<0?'−'+-v:v,{a:'end',s:11,w:600})+stroke(`M44 ${Y(v)}h-4`,'#5b6576',1.5));
+ s+=label(8,14,'PE (kJ)',{a:'start',s:11})+label(195,H-7,'reaction progress →',{s:11});
+ s+=stroke(`M108 ${Y(o.T)}H276M108 ${Y(o.R)}H340`,'#9aa3b2',1.2,'stroke-dasharray="4 4"');
+ s+=stroke(`M48 ${Y(o.R)}H108C148 ${Y(o.R)} 156 ${Y(o.T)} 188 ${Y(o.T)}S236 ${Y(o.P)} 270 ${Y(o.P)}H340`,chem2_V,3.5);
+ if(o.under)s+=o.under(Y);
+ if(o.arrows){s+=arrow(108,Y(o.R),108,Y(o.T),chem2_T,2.5)+arrow(276,Y(o.P),276,Y(o.T),chem2_C,2.5)+arrow(330,Y(o.R),330,Y(o.P),chem2_I,2.5);
+  const m=(a,b)=>(Y(a)+Y(b))/2+4;
+  s+=chem2_t(103,m(o.R,o.T),o.a,{a:'end',c:chem2_D,s:11,halo:true})+chem2_t(282,m(o.P,o.T),o.b,{a:'start',c:chem2_R,s:11,halo:true})+chem2_t(324,m(o.R,o.P),o.h,{a:'end',s:11,halo:true});}
+ if(o.names){s+=chem2_t(o.rx||76,Y(o.R)+16,o.names[0],{s:11,halo:true})+chem2_t(o.px||306,Y(o.P)+(o.P<o.R?16:-7),o.names[1],{s:11,halo:true})+chem2_t(188,Y(o.T)-8,o.names[2]||'activated complex',{s:11,halo:true})}
+ return s}
+S('chem2pe1',chem2_pe({H:260,R:0,T:134,P:-226,lo:-260,hi:160,ticks:[-200,-100,0,100],arrows:1,a:'Eₐ 134',b:'Eₐ(r) 360',h:'ΔH −226',names:['CO + NO₂','CO₂ + NO']}));
+S('chem2pe2',chem2_pe({R:50,T:170,P:20,lo:0,hi:180,ticks:[0,20,50,100,150,170],rx:88,names:['reactants 50','products 20','peak 170']}));
+S('chem2pe3',chem2_pe({R:80,T:180,P:140,lo:0,hi:200,ticks:[0,40,80,120,140,180],names:['reactants','products']}));
+S('chem2pe4',chem2_pe({R:60,T:150,P:20,lo:0,hi:170,ticks:[0,20,60,100,150],names:['A + B (60)','C (20)','peak 150']}));
+{let s=`<rect width="360" height="180" rx="12" fill="#e8f1fd"/><path d="M0 150q90-18 180-4t180-6v40H0z" fill="#fff"/>`+stroke('M0 24L360 44','#5b6576',3);
+ s+=stroke('M180 34v66','#5b6576',3)+stroke('M130 100v30h104M130 130h-12',chem2_I,5)+toonAt('j','wow',140,62,.9);
+ s+=chem2_r(18,70,76,56,'#ffe0c2')+label(56,94,'hand',{s:12})+label(56,110,'warmer',{s:12})+stroke('M36 62q6-8 0-14M56 62q6-8 0-14M76 62q6-8 0-14',chem2_C,3)+label(56,146,'heat OUT',{c:chem2_R,s:13});
+ s+=chem2_r(266,70,76,56,'#cfe3fb')+label(304,94,'cold',{s:12})+label(304,110,'pack',{s:12})+arrow(304,50,304,68,chem2_B,3)+label(304,146,'heat IN',{c:chem2_B,s:13});S('chem2packs',s)}
+{const Y=v=>180-v/1000*150;let s=bg(220)+stroke('M46 20V180H344','#5b6576',1.5);
+ [0,200,400,600,800].forEach(v=>s+=chem2_t(41,Y(v)+4,v,{a:'end',s:11,w:600})+stroke(`M46 ${Y(v)}h-4`,'#5b6576',1.5));
+ const lv=(x,v,a,b)=>stroke(`M${x} ${Y(v)}h80`,chem2_V,4)+chem2_t(x+40,Y(v)+(b?16:-7),a,{s:11});
+ s+=lv(54,183,'H₂ + Cl₂',1)+lv(162,862,'2H + 2Cl atoms')+lv(260,0,'2HCl',1);
+ s+=arrow(150,Y(183),172,Y(862),chem2_C,3)+arrow(234,Y(862),290,Y(0),chem2_T,3);
+ s+=label(152,Y(520),'break +679',{a:'end',c:chem2_R,halo:true})+label(270,Y(560),'make −862',{a:'start',c:chem2_D,halo:true})+label(196,212,'net: 679 − 862 = −183 kJ',{s:12})+label(8,12,'energy (kJ)',{a:'start',s:11});S('chem2bond',s)}
+{let s=bg(150);
+ s+=chem2_r(24,22,140,100,'#ffe0c2',16)+chem2_r(196,22,140,100,'#cfe3fb',16)+label(94,16,'HAND WARMER',{s:11})+label(266,16,'COLD PACK',{s:11});
+ for(let i=0;i<14;i++)s+=chem2_dot(46+(i%5)*24,54+Math.floor(i/5)*22,6,'#8d97a8');
+ s+=label(94,138,'iron powder + O₂ → rust',{s:11});
+ s+=`<path d="M198 74q35-8 69 0t67 0v34q0 12-14 12H212q-14 0-14-12z" fill="#7fb6ee"/><ellipse cx="266" cy="52" rx="42" ry="18" fill="#fff" stroke="${chem2_I}" stroke-width="2"/>`+label(266,56,'salt',{s:11})+label(266,106,'water',{s:11})+label(266,138,'squeeze: they mix',{s:11});S('chem2inside',s)}
+{let s=`<rect width="360" height="140" rx="12" fill="#2b1d38"/>`+chem2_r(130,44,100,88,'#7a5cd6',22)+chem2_r(146,62,68,22,'#1d2433',8)+chem2_dot(164,73,6,'#ffe48a')+chem2_dot(196,73,6,'#ffe48a')+stroke('M154 108h52','#fff',4)+stroke('M130 80q-40 6-44-30M230 80q40 6 44-30',chem2_V,10);
+ s+=label(180,28,'THE BOUNCER',{s:16,w:900,c:'#ffe48a'})+toonAt('d','point',18,58)+toonAt('j','wow',262,58);S('chem2boss',s)}
+/* ---- tech tool ---- */
+{const $=id=>document.getElementById(id),R=60;let good=true;
+ const share=(E,T)=>{const n=Math.exp(E*1000/(8.314*T));let e=Math.floor(Math.log10(n)),m=+(n/10**e).toFixed(1);if(m===10){m=1;e++}return `1 in ${m.toFixed(1)}×10<sup>${e}</sup>`};
+ const draw=()=>{const a=+$('chem2a').value,h=+$('chem2h').value,e=+$('chem2e').value,T=+$('chem2t').value,T0=R+a,P=R+h,enough=e>=a,ok=enough&&good;
+  const sg=v=>(v<0?'−':'+')+Math.abs(v);
+  $('chem2av').textContent=a;$('chem2hv').textContent=h?sg(h):0;$('chem2ev').textContent=e;$('chem2tv').textContent=T;
+  $('chem2rev').textContent=(a-h)+' kJ';$('chem2type').textContent=h<0?'exothermic':h>0?'endothermic':'no heat change';
+  $('chem2f').innerHTML=share(a,T);$('chem2res').textContent=ok?'REACTS!':'bounces';
+  const Y=v=>228-(v+60)/360*198,y=Y(R+e);
+  /* the ball sits on the rising side of the hill, at the height its energy can reach */
+  const fr=Math.min(1,e/a);let lo=0,hi=1;for(let i=0;i<30;i++){const u=(lo+hi)/2;3*u*u-2*u*u*u<(enough&&!ok?.5:fr)?lo=u:hi=u}
+  const u=ok?1:lo,v=1-u,bx=v*v*v*108+3*v*v*u*148+3*v*u*u*156+u*u*u*188,by=ok?y:Y(R+(3*u*u-2*u*u*u)*a);
+  const line=stroke(`M116 ${y}H188`,ok?'#e79b00':chem2_R,2.5,'stroke-dasharray="6 4"'),ball=chem2_dot(bx,by,8,ok?'#ffc93c':chem2_C);
+  let s=chem2_pe({H:260,R,T:T0,P,lo:-60,hi:300,ticks:[0,60,120,180,240,300],arrows:1,under:()=>line,a:'Eₐ '+a,b:'Eₐ(r) '+(a-h),h:'ΔH '+(h?sg(h):0)})+ball;
+  s+=label(352,14,ok?'over the top: products!':!enough?'not enough energy':'wrong way round: bounces',{a:'end',s:12,c:ok?chem2_D:chem2_R});
+  S('chem2tool',s);$('chem2good').style.outline=good?'2px solid var(--teal)':'';$('chem2bad').style.outline=good?'':'2px solid var(--coral)'};
+ ['chem2a','chem2h','chem2e','chem2t'].forEach(i=>$(i).oninput=draw);
+ $('chem2good').onclick=()=>{good=true;draw()};$('chem2bad').onclick=()=>{good=false;draw()};draw()}
+</script>
+</body>
+</html>
