@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Chemistry 12, Chapter 3: Mechanisms and catalysts</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=STIX+Two+Text:ital,wght@0,500;1,500&family=Bangers&display=swap">
+<link rel="stylesheet" href="book.css">
+<style>
+/* this chapter only (shared look: book.css) */
+.chem3eq{display:block;text-align:center;font-weight:800;font-size:15.5px;margin:6px 0;line-height:1.6}
+.board .chem3eq{color:#fff;font-size:16px}
+.board p{margin-top:6px}
+.tbl td{font-size:13.5px}
+.mapc em{white-space:nowrap;margin-left:auto;color:var(--dim);font-style:normal}
+.picks button,.blank{font-family:inherit;font-size:15px;font-weight:700}
+.chem3chk{display:flex;gap:8px;align-items:center;font-weight:700}
+.chem3chk input{width:20px;height:20px}
+</style>
+</head>
+<body>
+<div id="book">
+
+<!-- 1 -->
+<section class="pg" data-t="Cover">
+ <div class="cm cover">
+  <span class="six">3</span>
+  <span class="ep">CHEMISTRY 12 · CHAPTER 3</span>
+  <h1>Mechanisms<br>and catalysts</h1>
+  <p style="color:#1d2433;font-weight:700">The secret steps inside a reaction</p>
+  <svg class="fig" viewBox="0 0 360 170" id="chem3_cover"></svg>
+ </div>
+ <div class="quote">One chlorine atom high above Earth can wreck about 100 000 ozone molecules. How can one atom do so much damage and not get used up?<small>You will answer this on page 17.</small></div>
+ <div class="cast">
+  <div><svg viewBox="0 0 80 80" data-who="j" data-mood="happy"></svg><span><b>Jun</b><br>Grade 12. Thinks an equation shows everything.</span></div>
+  <div><svg viewBox="0 0 80 80" data-who="d" data-mood="point"></svg><span><b>Professor Delta</b><br>A cat shaped like Δ, the sign for “change”.</span></div>
+ </div>
+ <div class="mapc">
+  <div><b>01</b>Steps of a reaction<em>p. 3</em></div>
+  <div><b>02</b>The slow step<em>p. 8</em></div>
+  <div><b>03</b>Catalysts and the ozone layer<em>p. 14</em></div>
+  <div><b style="color:var(--coral)">✦</b>Explore: cleaner air in BC<em>p. 22</em></div>
+  <div><b style="color:var(--blue)">⚙</b>Tech tool: two-hill builder<em>p. 23</em></div>
+  <div><b style="color:var(--violet)">✔</b>Review and boss battle<em>p. 24</em></div>
+ </div>
+ <div class="hint">Swipe left or tap Next to turn the page →</div>
+</section>
+
+<!-- 2 -->
+<section class="pg" data-t="Get ready">
+ <div class="cm">
+  <span class="nar">Monday, chemistry lab</span>
+  <div class="say j" data-mood="happy"><div>An equation tells me what goes in and what comes out. What else is there?</div></div>
+  <div class="say d" data-mood="think"><div>What happens <b>in between</b>. First, six warm-ups. Tap to check.</div></div>
+ </div>
+ <div class="ready">
+  <div class="from">Chapter 1 · <a href="chem1.html">Reaction rates</a></div>
+  <h4>1 &nbsp;What does “reaction rate” mean?</h4>
+  <div class="part"><button class="reveal" data-a="How fast a reactant is used up, or a product is made: a change in amount divided by the time.">Show answer</button></div>
+ </div>
+ <div class="ready">
+  <div class="from">Chapter 1 · <a href="chem1.html">Reaction rates</a></div>
+  <h4>2 &nbsp;What does a catalyst do?</h4>
+  <div class="part"><button class="reveal" data-a="It speeds up a reaction without being used up overall, by giving an easier path.">Show answer</button></div>
+ </div>
+ <div class="ready">
+  <div class="from">Chapter 2 · <a href="chem2.html">Collision theory</a></div>
+  <h4>3 &nbsp;What two things must a collision have to succeed?</h4>
+  <div class="part"><button class="reveal" data-a="Enough energy (at least the activation energy) and the right orientation (the right way round).">Show answer</button></div>
+ </div>
+ <div class="ready">
+  <div class="from">Chapter 2 · <a href="chem2.html">Collision theory</a></div>
+  <h4>4 &nbsp;What is the activated complex?</h4>
+  <div class="part"><button class="reveal" data-a="A very short-lived cluster at the top of the energy hill, with old bonds half broken and new bonds half made.">Show answer</button></div>
+ </div>
+ <div class="ready">
+  <div class="from">Chapter 2 · <a href="chem2.html">Enthalpy ΔH</a></div>
+  <h4>5 &nbsp;Reactants have 50 kJ of potential energy and products have 20 kJ. Find ΔH.</h4>
+  <div class="part"><button class="reveal" data-a="ΔH = products − reactants = 20 − 50 = −30 kJ. Exothermic.">Show answer</button></div>
+ </div>
+ <div class="ready">
+  <div class="from">Foundations · <a href="chemf5.html">Chemical reactions</a></div>
+  <h4>6 &nbsp;Is this balanced? 2NO + O₂ → 2NO₂</h4>
+  <div class="part"><button class="reveal" data-a="Yes. Each side has 2 N atoms and 4 O atoms.">Show answer</button></div>
+ </div>
+</section>
+
+<!-- 3 -->
+<section class="pg" data-t="01 Steps of a reaction" data-ep="1">
+ <div class="strip"><div class="n">01</div><div><small>Episode 1 <span class="stars" data-ep="1"></span></small><h1>Steps of a reaction</h1></div></div>
+ <div class="goal"><b>Learning<br>goal</b><div>Break a reaction into simple steps, and add the steps back into the overall equation.</div></div>
+ <p class="lead">Car exhaust, smog and the ozone layer only make sense when you know the steps.</p>
+ <div class="cm">
+  <span class="nar">A burger truck in Richmond (story)</span>
+  <svg class="fig" viewBox="0 0 360 180" id="chem3_burger"></svg>
+  <div class="say j" data-mood="happy"><div>Order: bun + patty + cheese → burger. One move!</div></div>
+  <div class="say d" data-mood="point"><div>Watch the cook. First the cheese goes on the patty. <b>Then</b> that goes in the bun. Two moves.</div></div>
+  <div class="say j" data-mood="think"><div>The cheesy patty is made, then used. It never shows up on the order.</div></div>
+  <div class="say d" data-mood="happy"><div>Remember that in-between thing. Molecules have them too.</div></div>
+ </div>
+ <div class="think">
+  <div class="tag">Think first</div>
+  <div class="q"><b>1</b><div>Five marbles are rolling around a box. How often will all five hit each other at the very same instant? <button class="reveal" data-a="Almost never. Two marbles meeting is common. Five at once is wildly unlikely. Molecules are the same.">Answer</button></div></div>
+  <div class="q"><b>2</b><div>The equation <b>4HBr + O₂ → 2H₂O + 2Br₂</b> has how many molecules on the left? Could they all collide at once? <button class="reveal" data-a="Five molecules. A five-way collision is far too rare, yet the reaction goes at a good speed (at a few hundred °C). So it must happen in smaller steps.">Answer</button></div></div>
+ </div>
+</section>
+
+<!-- 4 -->
+<section class="pg" data-t="01 Elementary steps" data-ep="1">
+ <div class="board"><h4>Mechanism</h4>
+  <p>An <b>elementary step</b> is a change that happens in one go: one collision (or one particle breaking apart).</p>
+  <p>A <b>reaction mechanism</b> is the series of elementary steps that adds up to the overall equation.</p>
+  <p>A <b>reaction intermediate</b> is made in one step and used up in a later step. It is not in the overall equation.</p>
+ </div>
+ <p>The brown gas NO₂ reacts with CO. The overall equation is <b>NO₂ + CO → NO + CO₂</b>. At lower temperatures (below about 225 °C), the evidence fits this mechanism:</p>
+ <div class="cm">
+  <svg class="fig" viewBox="0 0 360 250" id="chem3_mech"></svg>
+  <div class="cap">Red = O, blue = N, grey = C. NO₃ is the intermediate.</div>
+ </div>
+ <table class="tbl"><tr><th>Particles in one step</th><th>Name</th><th>How common</th></tr>
+  <tr><td>1 (it breaks or rearranges)</td><td>unimolecular</td><td>common</td></tr>
+  <tr><td>2 collide</td><td>bimolecular</td><td>very common</td></tr>
+  <tr><td>3 collide at once</td><td>termolecular</td><td>rare</td></tr></table>
+ <div class="side tip"><b>Words</b><span><i>Uni</i> = one, <i>bi</i> = two, <i>ter</i> = three. Steps with four or more particles at once are not used in mechanisms.</span></div>
+</section>
+
+<!-- 5 -->
+<section class="pg" data-t="01 How we know" data-ep="1">
+ <h2 class="sec">How we know the steps are real</h2>
+ <p>We cannot watch one molecule with our eyes. But an intermediate exists for a short time, so fast instruments can catch it. It absorbs its own colours of light, like a fingerprint.</p>
+ <div class="cm">
+  <span class="nar">Flash! Flash! (a model experiment)</span>
+  <svg class="fig" viewBox="0 0 360 210" id="chem3_inter"></svg>
+  <div class="cap">Reactant falls, the intermediate rises then falls, the product climbs (model data)</div>
+  <div class="say j" data-mood="wow"><div>The middle one shows up and then disappears!</div></div>
+  <div class="say d" data-mood="point"><div>That hump is the sign of an intermediate. At the start there is none, and at the end there is none.</div></div>
+ </div>
+ <div class="box"><h4>A mechanism must pass two tests</h4><div>
+  <p style="font-size:14.5px"><b>1.</b> The steps add up to the overall equation.<br><b>2.</b> It agrees with experiments (which concentrations change the speed, which intermediates are found).</p>
+ </div></div>
+ <div class="side"><b>Careful</b><span>Passing both tests does not prove a mechanism is true. It means “not ruled out yet”. New evidence can change it.</span></div>
+</section>
+
+<!-- 6 -->
+<section class="pg" data-t="01 Examples 1–3" data-ep="1">
+ <div class="ex"><h4><span>Example 1</span>Add the steps</h4>
+  <div class="sol"><b>Q</b>Step 1: <b>NO₂ + NO₂ → NO₃ + NO</b><br>Step 2: <b>NO₃ + CO → NO₂ + CO₂</b><br>Find the overall equation.
+  <span class="why">Write all left sides together, then all right sides.</span>
+  NO₂ + NO₂ + NO₃ + CO → NO₃ + NO + NO₂ + CO₂
+  <span class="why">Cross out what is on both sides: one NO₃ and one NO₂.</span>
+  <div class="ans">NO₂ + CO → NO + CO₂</div></div></div>
+ <div class="ex"><h4><span>Example 2</span>Spot the intermediate</h4>
+  <div class="sol"><b>Q</b>Step 1: <b>NO₂ + F₂ → NO₂F + F</b><br>Step 2: <b>F + NO₂ → NO₂F</b><br>Give the overall equation and the intermediate.
+  <span class="why">F is on the right of step 1 and the left of step 2, so it cancels.</span>
+  Overall: <b>2NO₂ + F₂ → 2NO₂F</b>
+  <span class="why">Check atoms: 2 N, 4 O, 2 F on each side.</span>
+  <div class="ans">intermediate: F</div></div></div>
+ <div class="ex"><h4><span>Example 3</span>Find the missing step</h4>
+  <div class="sol"><b>Q</b>Overall: <b>2NO + 2H₂ → N₂ + 2H₂O</b><br>Step 1: <b>2NO → N₂O₂</b><br>Step 2: <b>N₂O₂ + H₂ → N₂O + H₂O</b><br>Find step 3.
+  <span class="why">Add steps 1 and 2 first. N₂O₂ cancels.</span>
+  So far: 2NO + H₂ → N₂O + H₂O
+  <span class="why">Still needed: use up N₂O and one more H₂; make N₂ and one more H₂O.</span>
+  <div class="ans">N₂O + H₂ → N₂ + H₂O</div></div></div>
+</section>
+
+<!-- 7 -->
+<section class="pg" data-t="01 Practice and mistakes" data-ep="1">
+ <div class="prob"><h4>Problem set 1</h4>
+  <div class="parts">
+   <div class="part">(1) What is made in one step and used in a later one? <button class="reveal" data-a="A reaction intermediate.">Answer</button></div>
+   <div class="part">(2) Name the molecularity of <b>O + O₃ → 2O₂</b>. <button class="reveal" data-a="Two particles collide: bimolecular.">Answer</button></div>
+   <div class="part">(3) Add: <b>H₂ + ICl → HI + HCl</b> and <b>HI + ICl → I₂ + HCl</b>. <button class="reveal" data-a="HI cancels: H₂ + 2ICl → I₂ + 2HCl.">Answer</button></div>
+   <div class="part">(4) In (3), name the intermediate. <button class="reveal" data-a="HI: made in the first step, used in the second.">Answer</button></div>
+   <div class="part">(5) Why is <b>4HBr + O₂ → 2H₂O + 2Br₂</b> not one elementary step? <button class="reveal" data-a="It would need five molecules to collide at once, with enough energy and the right way round. That is far too unlikely.">Answer</button></div>
+  </div>
+ </div>
+ <div class="cm">
+  <span class="nar">Jun's homework</span>
+  <div class="say j" data-mood="proud"><div>“Overall: NO₂ + NO₂ + NO₃ + CO → NO₃ + NO + NO₂ + CO₂.” I kept everything, to be safe.</div></div>
+  <div class="say d shout" data-mood="sad"><div><span class="sfx">Meow-no!</span> The same thing on both sides must cancel.</div></div>
+ </div>
+ <div class="warn"><h4>Common mistake: intermediates in the answer</h4>
+  <p style="font-size:14.5px"><span class="bad">Every formula in the steps goes in the overall equation.</span><br>Intermediates cancel. They never appear in the <b>overall</b> equation.</p>
+ </div>
+ <div class="further"><div class="tag">Think further</div>
+  <p>A student proposes one step: <b>NO₂ + CO → NO + CO₂</b>. It adds up perfectly. Why is that not enough?</p>
+  <div class="part"><button class="reveal" data-a="It also has to agree with experiments. In one step, more CO would mean more collisions and a faster reaction. Below about 225 °C, adding CO hardly changes the speed (episode 2).">Show idea</button></div>
+ </div>
+</section>
+
+<!-- 8 -->
+<section class="pg" data-t="02 The slow step" data-ep="2">
+ <div class="strip"><div class="n">02</div><div><small>Episode 2 <span class="stars" data-ep="2"></span></small><h1>The slow step</h1></div></div>
+ <div class="goal"><b>Learning<br>goal</b><div>Find the rate-determining step, and read a two-hill energy diagram.</div></div>
+ <div class="cm">
+  <span class="nar">Tsawwassen ferry terminal (made-up numbers)</span>
+  <svg class="fig" viewBox="0 0 360 180" id="chem3_ferry"></svg>
+  <div class="say j" data-mood="confused"><div>The ramp loads 20 cars a minute. Why are we creeping?</div></div>
+  <div class="say d" data-mood="point"><div>The ticket booth passes only 4 a minute. The ramp can never get more than the booth gives it.</div></div>
+  <div class="say j" data-mood="think"><div>So a super-fast ramp would not help at all.</div></div>
+  <div class="say d" data-mood="happy"><div>Right. Speed up the <b>slowest</b> part, or nothing changes.</div></div>
+ </div>
+ <div class="think">
+  <div class="tag">Think first</div>
+  <div class="q"><b>1</b><div>The booth speeds up to 8 cars a minute. The ramp stays at 20. How fast do cars board now? <button class="reveal" data-a="8 cars a minute. The booth is still the slowest part.">Answer</button></div></div>
+  <div class="q"><b>2</b><div>Instead, the ramp speeds up to 40, and the booth stays at 4. <button class="reveal" data-a="Still 4 cars a minute. Making a fast part faster does nothing.">Answer</button></div></div>
+ </div>
+</section>
+
+<!-- 9 -->
+<section class="pg" data-t="02 Rate-determining step" data-ep="2">
+ <div class="board"><h4>Rate-determining step</h4>
+  <p>The <b>rate-determining step</b> (RDS) is the slowest step in a mechanism. It limits the rate of the whole reaction.</p>
+  <p><small>It is <b>usually the step with the highest energy barrier</b> (on a diagram, the highest hilltop, which here is also the biggest Eₐ): few collisions have enough energy to get over it.</small></p>
+ </div>
+ <div class="cm">
+  <span class="nar">Molecule traffic jam</span>
+  <svg class="fig" viewBox="0 0 360 170" id="chem3_funnel"></svg>
+  <span class="chem3eq">NO₂ + NO₂ → NO₃ + NO &nbsp; <span style="color:var(--coral)">slow (RDS)</span><br>NO₃ + CO → NO₂ + CO₂ &nbsp; <span style="color:var(--teal2)">fast</span></span>
+  <div class="say d" data-mood="point"><div>Each NO₃ is grabbed by CO almost as soon as it appears. CO waits around, like the empty ramp.</div></div>
+ </div>
+ <div class="side"><b>So?</b><span>To speed up the whole reaction, help the slow step: add a substance it uses, warm it up, or find a path that avoids its high hill.</span></div>
+</section>
+
+<!-- 10 -->
+<section class="pg" data-t="02 Two-hill diagrams" data-ep="2">
+ <h2 class="sec">One hill for each step</h2>
+ <p>Each elementary step has its own energy hill and its own activated complex. The intermediate rests in the <b>valley</b> between the hills.</p>
+ <div class="cm">
+  <svg class="fig" viewBox="0 0 360 240" id="chem3_pe"></svg>
+  <div class="cap">A two-step exothermic reaction (model values)</div>
+  <div class="say j" data-mood="wow"><div>A mountain pass, a little valley, then a second, smaller pass.</div></div>
+ </div>
+ <table class="tbl"><tr><th></th><th>Activated complex</th><th>Intermediate</th></tr>
+  <tr><td>where</td><td>top of a hill</td><td>bottom of a valley</td></tr>
+  <tr><td>life</td><td>cannot be bottled; gone at once</td><td>short, but it is a real substance</td></tr></table>
+ <div class="box"><h4>Reading the diagram</h4><div>
+  <span class="chem3eq">Eₐ of a step = its hilltop − where that step starts<br>ΔH = final products − first reactants</span>
+  <p style="font-size:14.5px">Here: Eₐ₁ = <b>80 − 0 = 80</b> kJ, Eₐ₂ = <b>55 − 30 = 25</b> kJ, ΔH = <b>−40 − 0 = −40</b> kJ. Step 1 has the highest barrier, so it is usually the slow one.</p>
+ </div></div>
+</section>
+
+<!-- 11 -->
+<section class="pg" data-t="02 How we know" data-ep="2">
+ <h2 class="sec">How we find the slow step</h2>
+ <p>Change one concentration at a time and time the reaction. Only what reacts <b>in or before</b> the slow step can change the speed much.</p>
+ <table class="tbl"><tr><th>Run (below 225 °C)</th><th>[NO₂] (M)</th><th>[CO] (M)</th><th>Starting rate (M/s)</th></tr>
+  <tr><td>A</td><td>0.10</td><td>0.10</td><td>0.0050</td></tr>
+  <tr><td>B</td><td>0.10</td><td><b>0.20</b></td><td>0.0050</td></tr>
+  <tr><td>C</td><td><b>0.20</b></td><td>0.10</td><td>0.020</td></tr></table>
+ <div class="cap">Made-up numbers that follow the real pattern</div>
+ <div class="cm">
+  <svg class="fig" viewBox="0 0 360 200" id="chem3_bars"></svg>
+  <div class="say d" data-mood="point"><div>A → B: twice the CO, same rate. So CO is <b>not</b> in the slow step.</div></div>
+  <div class="say j" data-mood="wow"><div>A → C: twice the NO₂, four times the rate. <b>0.020 ÷ 0.0050 = 4</b>.</div></div>
+  <div class="say d" data-mood="happy"><div>Two NO₂ must meet. Twice as many partners, and each has twice as many to meet: <b>2 × 2 = 4</b>.</div></div>
+ </div>
+ <div class="side tip"><b>Note</b><span>That “× 4” works because the slow step is an elementary collision of two NO₂. You cannot read this from the overall equation.</span></div>
+</section>
+
+<!-- 12 -->
+<section class="pg" data-t="02 Examples 4–6" data-ep="2">
+ <div class="ex"><h4><span>Example 4</span>Which change speeds it up?</h4>
+  <div class="sol"><b>Q</b><b>H₂ + 2ICl → I₂ + 2HCl</b><br>Step 1: H₂ + ICl → HI + HCl (slow)<br>Step 2: HI + ICl → I₂ + HCl (fast)<br>Which speeds up the reaction more: more H₂, or a faster step 2?
+  <span class="why">Step 1 is the RDS.</span>
+  H₂ reacts in step 1, so more H₂ means more step-1 collisions.
+  <span class="why">Step 2 already waits for HI. Making it faster changes little.</span>
+  <div class="ans">add more H₂</div></div></div>
+ <div class="ex"><h4><span>Example 5</span>A fast step first</h4>
+  <div class="sol"><b>Q</b>Step 1: O₃ → O₂ + O (fast)<br>Step 2: O + O₃ → 2O₂ (slow)<br>Give the overall equation, the intermediate and the RDS.
+  <span class="why">Add the steps. O cancels.</span>
+  2O₃ → 3O₂
+  <span class="why">The RDS is the slow step, even when it is not first.</span>
+  <div class="ans">2O₃ → 3O₂; O; step 2</div></div></div>
+ <div class="ex"><h4><span>Example 6</span>Read the two hills</h4>
+  <div class="sol"><b>Q</b>Use the diagram on page 10. Find Eₐ for the <i>overall reverse</i> climb from the products to the highest hilltop.
+  <span class="why">Highest hilltop = 80 kJ. Products = −40 kJ.</span>
+  <b>80 − (−40) = 120</b> kJ
+  <span class="why">Check: forward 80 − reverse 120 = −40 = ΔH ✓</span>
+  <div class="ans">120 kJ</div></div></div>
+</section>
+
+<!-- 13 -->
+<section class="pg" data-t="02 Practice and mistakes" data-ep="2">
+ <div class="prob"><h4>Problem set 2</h4>
+  <div class="parts">
+   <div class="part">(1) Three steps take 0.001 s, 5 s and 0.02 s. Which is the RDS? <button class="reveal" data-a="The 5 s step: the slowest one.">Answer</button></div>
+   <div class="part">(2) A two-hill diagram has how many activated complexes and intermediates? <button class="reveal" data-a="Two activated complexes (one per hilltop) and one intermediate (the valley).">Answer</button></div>
+   <div class="part">(3) Reactants 10 kJ, hill 1 at 40 kJ, valley 25 kJ, hill 2 at 90 kJ, products 0 kJ. Find both Eₐ. <button class="reveal" data-a="Eₐ₁ = 40 − 10 = 30 kJ. Eₐ₂ = 90 − 25 = 65 kJ.">Answer</button></div>
+   <div class="part">(4) In (3), which step is slow, and what is ΔH? <button class="reveal" data-a="Step 2: it has the highest energy barrier (a 65 kJ climb to the top at 90 kJ). ΔH = 0 − 10 = −10 kJ.">Answer</button></div>
+   <div class="part">(5) In the NO₂ + CO table, what happens to the rate if only [CO] is made 10 times bigger? <button class="reveal" data-a="It stays about 0.0050 M/s. CO is not in the slow step.">Answer</button></div>
+  </div>
+ </div>
+ <div class="cm">
+  <span class="nar">Jun's quiz</span>
+  <div class="say j" data-mood="happy"><div>“The first step is always the rate-determining step.”</div></div>
+  <div class="say d shout" data-mood="wow"><div><span class="sfx">Hiss!</span> Look at the ozone example: step 2 was the slow one.</div></div>
+ </div>
+ <div class="warn"><h4>Common mistake: first = slow</h4>
+  <p style="font-size:14.5px"><span class="bad">The first step is the RDS.</span><br>The <b>slowest</b> step is the RDS, wherever it sits.</p>
+ </div>
+ <div class="further"><div class="tag">Think further</div>
+  <p>Why can a reaction with a very negative ΔH still be slow?</p>
+  <div class="part"><button class="reveal" data-a="ΔH compares only the start and the end. Speed depends on the hills in between. A tall hill makes a slow step, however low the products are.">Show idea</button></div>
+ </div>
+</section>
+
+<!-- 14 -->
+<section class="pg" data-t="03 Catalysts" data-ep="3">
+ <div class="strip"><div class="n">03</div><div><small>Episode 3 <span class="stars" data-ep="3"></span></small><h1>Catalysts and the ozone layer</h1></div></div>
+ <div class="goal"><b>Learning<br>goal</b><div>Explain how a catalyst works in a mechanism, and how one catalyst damages ozone.</div></div>
+ <div class="cm">
+  <span class="nar">Science fair, teacher's demo behind a shield</span>
+  <svg class="fig" viewBox="0 0 360 180" id="chem3_foam"></svg>
+  <div class="say j" data-mood="wow"><div>One spoon of potassium iodide and the foam shoots up!</div></div>
+  <div class="say d" data-mood="point"><div>Hydrogen peroxide was already breaking apart, very slowly: <b>2H₂O₂ → 2H₂O + O₂</b>. Iodide ions, I⁻, give it a faster route.</div></div>
+  <div class="say j" data-mood="think"><div>So does the foam eat up the iodide?</div></div>
+  <div class="say d" data-mood="happy"><div>No. That is the trick. Turn the page.</div></div>
+ </div>
+ <div class="side"><b>Safety</b><span>The strong peroxide used in this demo burns skin. It is a teacher-only demo with goggles and gloves.</span></div>
+ <div class="think">
+  <div class="tag">Think first</div>
+  <div class="q"><b>1</b><div>A ski lift carries you up and comes back empty for the next person. Is the lift used up? <button class="reveal" data-a="No. It takes part in every trip and ends where it started, ready again. A catalyst does the same.">Answer</button></div></div>
+ </div>
+</section>
+
+<!-- 15 -->
+<section class="pg" data-t="03 A new path" data-ep="3">
+ <div class="board"><h4>Catalyst</h4>
+  <p>A <b>catalyst</b> speeds up a reaction by providing a <b>different mechanism with a lower activation energy</b>. It is used in one step and made again in a later step.</p>
+  <p><small>It does not change ΔH or the amounts at equilibrium.</small></p>
+ </div>
+ <span class="chem3eq">Step 1: H₂O₂ + I⁻ → H₂O + IO⁻ (slow)<br>Step 2: H₂O₂ + IO⁻ → H₂O + O₂ + I⁻ (fast)<br>Overall: 2H₂O₂ → 2H₂O + O₂</span>
+ <table class="tbl"><tr><th></th><th>First it is…</th><th>Later it is…</th><th>Here</th></tr>
+  <tr><td><b>catalyst</b></td><td>used up</td><td>made again</td><td>I⁻</td></tr>
+  <tr><td><b>intermediate</b></td><td>made</td><td>used up</td><td>IO⁻</td></tr></table>
+ <div class="cm">
+  <svg class="fig" viewBox="0 0 360 230" id="chem3_cat"></svg>
+  <div class="cap">Per mole of H₂O₂ (rounded values; the shapes are a sketch)</div>
+  <div class="say d" data-mood="point"><div>Lower hills: many more collisions now have enough energy. Same start, same finish.</div></div>
+ </div>
+ <div class="side tip"><b>Words</b><span>A catalyst in the same phase as the reactants (all dissolved, or all gas) is <b>homogeneous</b>. One in a different phase (a solid with gases) is <b>heterogeneous</b>. I⁻ here is homogeneous.</span></div>
+</section>
+
+<!-- 16 -->
+<section class="pg" data-t="03 Surfaces and enzymes" data-ep="3">
+ <h2 class="sec">A catalyst you can drive with</h2>
+ <p>A car's <b>catalytic converter</b> has a honeycomb coated with platinum, palladium and rhodium. The metals are solid and the exhaust is gas, so they are heterogeneous catalysts.</p>
+ <div class="cm">
+  <span class="nar">On the metal surface</span>
+  <svg class="fig" viewBox="0 0 360 170" id="chem3_surf"></svg>
+  <div class="cap">Stick, react, let go. The surface is free again.</div>
+  <span class="chem3eq">2CO + O₂ → 2CO₂<br>2NO + 2CO → N₂ + 2CO₂</span>
+ </div>
+ <div class="side"><b>Why fast?</b><span>On the surface, bonds in O₂ or NO are weakened, and the partners are held close together. That path has a lower Eₐ. More surface means more places to react.</span></div>
+ <h2 class="sec">Catalysts inside you</h2>
+ <div class="cm">
+  <p style="font-size:14.5px"><b>Enzymes</b> are catalysts made by living things, mostly proteins. <b>Catalase</b> in your liver breaks down H₂O₂, a harmful by-product of your cells, extremely fast. Each enzyme has a shaped pocket, the <b>active site</b>, that fits its own molecule.</p>
+  <div class="say j" data-mood="wow"><div>So that's why peroxide fizzes on a cut!</div></div>
+ </div>
+</section>
+
+<!-- 17 -->
+<section class="pg" data-t="03 The ozone layer" data-ep="3">
+ <h2 class="sec">Our sunscreen in the sky</h2>
+ <p>Between about 15 and 35 km up, there is extra <b>ozone</b>, O₃. It soaks up much of the Sun's harmful ultraviolet (UV) light. Sunlight both makes it and breaks it, naturally.</p>
+ <p>Some human-made gases, <b>CFCs</b> (once used in fridges and spray cans), drift up there. UV light snaps a chlorine atom off: <b>CF₂Cl₂ → CF₂Cl + Cl</b>. Then:</p>
+ <span class="chem3eq">Step 1: Cl + O₃ → ClO + O₂<br>Step 2: ClO + O → Cl + O₂<br>Overall: O₃ + O → 2O₂</span>
+ <div class="cm">
+  <span class="nar">The chlorine merry-go-round</span>
+  <svg class="fig" viewBox="0 0 360 240" id="chem3_cycle"></svg>
+  <div class="say j" data-mood="wow"><div>Cl comes out of step 2 as good as new. It goes round again!</div></div>
+  <div class="say d" data-mood="point"><div>So Cl is the <b>catalyst</b> and ClO is the <b>intermediate</b>. One Cl atom can go round about 100 000 times before something else traps it. That answers page 1.</div></div>
+ </div>
+ <div class="side tip"><b>Canada</b><span>In 1987 many countries signed the <b>Montreal Protocol</b> in Montreal, Canada, to phase out CFCs. The ozone layer is slowly recovering.</span></div>
+</section>
+
+<!-- 18 -->
+<section class="pg" data-t="03 How we know" data-ep="3">
+ <h2 class="sec">How we caught the culprit</h2>
+ <p>In 1985, British scientists reported that spring ozone over Antarctica had dropped sharply. In 1987, research planes flew into the thin region and measured ozone and ClO at the same time.</p>
+ <div class="cm">
+  <span class="nar">Flying south… (a sketch of the pattern)</span>
+  <svg class="fig" viewBox="0 0 360 200" id="chem3_antar"></svg>
+  <div class="cap">Where ClO shoots up, ozone drops (shapes only, not real data)</div>
+  <div class="say d" data-mood="point"><div>The intermediate was right there, at the scene of the crime. That is strong support for a chlorine mechanism.</div></div>
+  <div class="say j" data-mood="think"><div>Like finding wet footprints.</div></div>
+ </div>
+ <div class="side"><b>More</b><span>Over the pole, extra steps on icy clouds and ClO pairs also matter. The two-step cycle above is the simple core, most important higher up where free O atoms are common.</span></div>
+ <div class="box"><h4>Catalysed or not: what changes?</h4><div>
+  <table class="tbl"><tr><th>Changes</th><th>Does not change</th></tr>
+  <tr><td>mechanism, Eₐ, rate</td><td>ΔH, reactant and product energies, equilibrium amounts</td></tr></table>
+ </div></div>
+</section>
+
+<!-- 19 -->
+<section class="pg" data-t="03 Examples 7–9" data-ep="3">
+ <div class="ex"><h4><span>Example 7</span>Catalyst or intermediate?</h4>
+  <div class="sol"><b>Q</b>Step 1: <b>2NO + O₂ → 2NO₂</b><br>Step 2: <b>2NO₂ + 2SO₂ → 2NO + 2SO₃</b><br>Sort NO and NO₂.
+  <span class="why">NO: used in step 1, made again in step 2.</span>
+  <span class="why">NO₂: made in step 1, used in step 2.</span>
+  Overall: 2SO₂ + O₂ → 2SO₃
+  <div class="ans">NO catalyst, NO₂ intermediate</div></div></div>
+ <div class="ex"><h4><span>Example 8</span>Catalysed reverse reaction</h4>
+  <div class="sol"><b>Q</b>For H₂O₂ → H₂O + ½O₂, ΔH = −98 kJ. Eₐ is 75 kJ alone and 57 kJ with I⁻. Find both reverse Eₐ.
+  <span class="why">Reverse climb = forward Eₐ − ΔH.</span>
+  Alone: <b>75 − (−98) = 173</b> kJ. With I⁻: <b>57 − (−98) = 155</b> kJ.
+  <span class="why">Both directions drop by the same 18 kJ, so both speed up.</span>
+  <div class="ans">173 kJ and 155 kJ</div></div></div>
+ <div class="ex"><h4><span>Example 9</span>One catalyst, many ozone</h4>
+  <div class="sol"><b>Q</b>Suppose 0.010 mol of Cl atoms each goes round the cycle 100 000 times. How much O₃ is destroyed?
+  <span class="why">Each trip removes 1 O₃ (step 1) per Cl.</span>
+  <b>0.010 × 100000 = 1000</b> mol O₃
+  <span class="why">That is <b>1000 × 48.0 = 48000</b> g = 48 kg of ozone, from 0.35 g of chlorine.</span>
+  <div class="ans">1.0 × 10³ mol (48 kg)</div></div></div>
+</section>
+
+<!-- 20 -->
+<section class="pg" data-t="03 Practice and mistakes" data-ep="3">
+ <div class="prob"><h4>Problem set 3</h4>
+  <div class="parts">
+   <div class="part">(1) Does a catalyst change ΔH? <button class="reveal" data-a="No. The start and the end have the same energies.">Answer</button></div>
+   <div class="part">(2) Solid MnO₂ speeds up the breakdown of dissolved H₂O₂. Which kind of catalyst? <button class="reveal" data-a="Heterogeneous: a solid catalyst with a dissolved reactant.">Answer</button></div>
+   <div class="part">(3) In the ozone cycle, which species is used and then made again? <button class="reveal" data-a="Cl. It is the catalyst.">Answer</button></div>
+   <div class="part">(4) Why does a catalytic converter use a honeycomb? <button class="reveal" data-a="A huge surface area: many more places for gas molecules to stick and react.">Answer</button></div>
+   <div class="part">(5) A catalyst lowers Eₐ from 100 kJ to 70 kJ. ΔH = −20 kJ. Find the new reverse Eₐ. <button class="reveal" data-a="70 − (−20) = 90 kJ.">Answer</button></div>
+  </div>
+ </div>
+ <div class="cm">
+  <span class="nar">Jun's poster</span>
+  <div class="say j" data-mood="proud"><div>“A catalyst does not take part in the reaction. It just watches.”</div></div>
+  <div class="say d shout" data-mood="sad"><div><span class="sfx">Scratch!</span> Iodide turned into IO⁻ and back!</div></div>
+ </div>
+ <div class="warn"><h4>Common mistake: the bystander catalyst</h4>
+  <p style="font-size:14.5px"><span class="bad">A catalyst does not react.</span><br>It <b>does</b> react, then it is <b>made again</b>. No net change in its amount.</p>
+ </div>
+ <div class="further"><div class="tag">Think further</div>
+  <p>An inhibitor slows a reaction. How could one stop the chlorine cycle?</p>
+  <div class="part"><button class="reveal" data-a="By reacting with Cl or ClO and locking them up. In the air, methane turns Cl into HCl, and NO₂ joins ClO to make ClONO₂. Both take chlorine out of the cycle for a while.">Show idea</button></div>
+ </div>
+</section>
+
+<!-- 21 -->
+<section class="pg" data-t="Together" data-ep="3">
+ <div class="cm">
+  <span class="nar">Case file: the second suspect</span>
+  <div class="say d" data-mood="point"><div>Nitrogen monoxide, NO, from some sources also reaches the upper air. Solve this one with me.</div></div>
+ </div>
+ <div class="together">
+  <div class="tag">Together</div>
+  <p><b>Step 1:</b> NO + O₃ → NO₂ + O₂<br><b>Step 2:</b> NO₂ + O → NO + O₂</p>
+  <p style="margin-top:8px">Cross out what is on both sides. The overall equation is <span class="blank" data-k="O₃ + O → 2O₂"></span>.</p>
+  <p>NO is used, then made again, so NO is the <span class="blank" data-k="catalyst"></span>.</p>
+  <p>NO₂ is made, then used, so NO₂ is the <span class="blank" data-k="intermediate"></span>.</p>
+  <p>Both steps are collisions of two particles: <span class="blank" data-k="bimolecular"></span>.</p>
+  <p>With a catalyst, ΔH is <span class="blank" data-k="the same"></span>.</p>
+  <div class="picks"><button>intermediate</button><button>the same</button><button>smaller</button><button>O₃ + O → 2O₂</button><button>unimolecular</button><button>catalyst</button><button>bimolecular</button></div>
+  <p class="done">Case closed! NO works just like Cl: a little goes a long way.</p>
+ </div>
+ <div class="cm">
+  <svg class="fig" viewBox="0 0 360 150" id="chem3_case"></svg>
+  <div class="say j" data-mood="happy"><div>Find what goes round in a circle, and you have the catalyst.</div></div>
+ </div>
+</section>
+
+<!-- 22 -->
+<section class="pg explore" data-t="Explore: cleaner air in BC">
+ <div class="strip"><div class="n">✦</div><div><small>Explore &amp; connect</small><h1>Cleaner air in BC</h1></div></div>
+ <div class="cm">
+  <span class="nar">Lower Mainland, 1992 to 2014</span>
+  <svg class="fig" viewBox="0 0 360 180" id="chem3_bc"></svg>
+  <p style="font-size:14.5px">The mountains can trap smog in the Fraser Valley. From 1992 to 2014, the <b>AirCare</b> program tested vehicle exhaust. A worn-out converter let through more CO, NO and unburned fuel, so the car could fail.</p>
+  <div class="say j" data-mood="think"><div>So a tiny layer of metal helps keep the view of the mountains clear.</div></div>
+ </div>
+ <div class="box"><h4>Catalysts around you</h4><div>
+  <table class="tbl"><tr><th>Where</th><th>Catalyst</th><th>Job</th></tr>
+  <tr><td>car exhaust</td><td>Pt, Pd, Rh</td><td>removes CO and NO</td></tr>
+  <tr><td>your liver</td><td>catalase</td><td>breaks down H₂O₂</td></tr>
+  <tr><td>fertilizer plant (<a href="chem4.html">Haber</a>)</td><td>iron</td><td>makes NH₃ faster</td></tr>
+  <tr><td>ozone layer</td><td>Cl (unwanted)</td><td>destroys O₃</td></tr></table>
+ </div></div>
+ <div class="side tip"><b>At home</b><span>With an adult: a slice of raw potato in drugstore (3%) hydrogen peroxide fizzes. Potato has catalase. Wear eye protection. A boiled slice barely fizzes, because heat wrecks the enzyme's shape.</span></div>
+ <div class="further"><div class="tag">Think further</div>
+  <p>A converter turns CO into CO₂. Does it solve climate change?</p>
+  <div class="part"><button class="reveal" data-a="No. It removes poisonous gases, but CO₂ is a greenhouse gas. A catalyst changes how fast and by what path; burning fuel still makes CO₂.">Show idea</button></div>
+ </div>
+</section>
+
+<!-- 23 -->
+<section class="pg tool" data-t="Tech tool: two-hill builder">
+ <div class="strip"><div class="n">⚙</div><div><small>Tech tool</small><h1>Two-hill builder</h1></div></div>
+ <p style="font-size:14.5px">Set the climb for each step. Then switch on a catalyst and see what moves and what stays. (A simple model: here the catalyst halves each climb.)</p>
+ <svg class="fig" viewBox="0 0 360 240" id="chem3_tool"></svg>
+ <label>Eₐ of step 1: <span id="chem3_av"></span> kJ</label><input type="range" id="chem3_a" min="40" max="120" step="20" value="80">
+ <label>Eₐ of step 2: <span id="chem3_bv"></span> kJ</label><input type="range" id="chem3_b" min="20" max="100" step="20" value="40">
+ <label class="chem3chk"><input type="checkbox" id="chem3_c"> Add a catalyst</label>
+ <div class="read">
+  <div>Slow step (RDS)<b id="chem3_rds"></b></div><div>Bigger climb now<b id="chem3_top"></b></div>
+  <div>Steps 1 and 2 now<b id="chem3_eas"></b></div><div>ΔH<b id="chem3_dh"></b></div>
+ </div>
+ <div class="think">
+  <div class="tag">Try this</div>
+  <div class="q"><b>1</b><div>Make step 2 the slow one. <button class="reveal" data-a="Choose Eₐ₂ bigger than Eₐ₁, for example Eₐ₁ = 40 kJ and Eₐ₂ = 80 kJ. The second hill becomes the big climb.">Answer</button></div></div>
+  <div class="q"><b>2</b><div>Switch the catalyst on. What did not move? <button class="reveal" data-a="The reactant and product levels, so ΔH stays −40 kJ. Only the hills dropped.">Answer</button></div></div>
+ </div>
+</section>
+
+<!-- 24 -->
+<section class="pg review" data-t="Review: summary and Basic">
+ <div class="strip"><div class="n">✔</div><div><small>Chapter review</small><h1>Summary and Basic</h1></div></div>
+ <div class="board"><h4>The whole chapter</h4>
+  <p>• A <b>mechanism</b> = elementary steps that add up to the overall equation.<br>
+  • <b>Intermediate</b>: made, then used.<br>
+  • <b>Catalyst</b>: used, then made again; new path, lower Eₐ, same ΔH.<br>
+  • <b>Rate-determining step</b>: the slowest one, usually the step with the highest energy barrier.<br>
+  • Ozone: Cl + O₃ → ClO + O₂, then ClO + O → Cl + O₂.</p>
+ </div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>1 &nbsp;An elementary step is…</h4>
+  <div class="mc">
+   <button data-w="Mixed it up with the overall equation, which may sum 2 or more steps. 2 steps are not 1 collision. Rule: an elementary step happens in one go.">the overall equation</button>
+   <button data-r="One collision, or one particle breaking apart, in one go.">a change that happens in a single event</button>
+   <button data-w="Took “step” to mean the slow one. In a 2-step mechanism both steps are elementary. Rule: fast or slow, each single event is a step.">only the slowest change</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>2 &nbsp;Add: Cl₂ → 2Cl; Cl + CO → COCl; COCl + Cl → COCl₂.</h4>
+  <div class="part"><button class="reveal" data-a="2Cl and COCl cancel: Cl₂ + CO → COCl₂.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>3 &nbsp;Name the intermediates in question 2.</h4>
+  <div class="part"><button class="reveal" data-a="Cl and COCl: each is made in one step and used in a later one. Neither is in Cl₂ + CO → COCl₂.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>4 &nbsp;A catalyst is added. ΔH was −60 kJ. Now it is…</h4>
+  <div class="mc">
+   <button data-w="Lowered ΔH along with the hill: −60 − 20 = −80 kJ is wrong, both ends stay put. Rule: a catalyst changes Eₐ, never ΔH.">more negative than −60 kJ</button>
+   <button data-w="Treated ΔH like Eₐ and made it smaller, say −40 kJ. Products minus reactants is still −60 kJ. Rule: a catalyst changes Eₐ, never ΔH.">less negative than −60 kJ</button>
+   <button data-r="Same reactants and products, so the same energy difference.">still −60 kJ</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>5 &nbsp;Steps take 2 s, 0.01 s and 0.5 s. The RDS is…</h4>
+  <div class="mc">
+   <button data-w="Picked the fastest: 0.01 s is the shortest wait, 200 times quicker than 2 s. Rule: the slowest step sets the rate.">the 0.01 s step</button>
+   <button data-r="It takes the longest, so it holds everything back.">the 2 s step</button>
+   <button data-w="Picked the last step (0.5 s). Its place does not matter; 2 s is 4 times longer. Rule: the slowest step sets the rate.">the 0.5 s step</button>
+  </div></div>
+</section>
+
+<!-- 25 -->
+<section class="pg review" data-t="Review: Standard 6–10">
+ <div class="strip"><div class="n">✔</div><div><small>Chapter review</small><h1>Standard</h1></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>6 &nbsp;Read the diagram: both Eₐ, the RDS and ΔH. (model values)</h4>
+  <svg class="fig" viewBox="0 0 360 210" id="chem3_q6"></svg>
+  <div class="part"><button class="reveal" data-a="Eₐ₁ = 60 − 20 = 40 kJ. Eₐ₂ = 110 − 40 = 70 kJ. Step 2 has the highest barrier (a 70 kJ climb to the top at 110 kJ), so it is the RDS. ΔH = 0 − 20 = −20 kJ.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>7 &nbsp;H₂O₂ + Br₂ → 2H⁺ + 2Br⁻ + O₂, then H₂O₂ + 2H⁺ + 2Br⁻ → Br₂ + 2H₂O. The catalyst is…</h4>
+  <div class="mc">
+   <button data-r="Br₂ is used in step 1 and made again in step 2.">Br₂</button>
+   <button data-w="Br⁻ is made first (step 1) and used later (step 2): 2 made, 2 used. That is an intermediate. Rule: a catalyst is used first.">Br⁻</button>
+   <button data-w="O₂ is made in step 1 and stays: 1 O₂ in the overall 2H₂O₂ → 2H₂O + O₂. It is a product. Rule: a catalyst cancels out.">O₂</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>8 &nbsp;Overall NO₂ + CO → NO + CO₂. Step 1 is 2NO₂ → NO₃ + NO. Write step 2.</h4>
+  <div class="part"><button class="reveal" data-a="NO₃ + CO → NO₂ + CO₂. Adding: one NO₂ and NO₃ cancel, leaving NO₂ + CO → NO + CO₂.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>9 &nbsp;A + B → C (slow), then C + D → E (fast). Which barely changes the rate?</h4>
+  <div class="mc">
+   <button data-w="A is in the slow step: doubling A doubles A–B collisions, say 100 → 200 per second. Rule: slow-step reactants matter.">doubling [A]</button>
+   <button data-w="B is in the slow step too: 100 → 200 collisions per second. Rule: slow-step reactants matter.">doubling [B]</button>
+   <button data-r="D only enters after the slow step. C is still supplied at the same pace.">doubling [D]</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>10 &nbsp;4HBr + O₂ → 2H₂O + 2Br₂ goes by: HBr + O₂ → HOOBr; HOOBr + HBr → 2HOBr; (HOBr + HBr → H₂O + Br₂) twice. Check the sum and name the intermediates.</h4>
+  <div class="part"><button class="reveal" data-a="Left: HBr + HBr + 2HBr = 4HBr, and O₂. Right: 2H₂O + 2Br₂. HOOBr and HOBr cancel: they are the intermediates.">Show solution</button></div></div>
+</section>
+
+<!-- 26 -->
+<section class="pg review boss" data-t="Boss battle and chapter clear">
+ <div class="strip"><div class="n">☠</div><div><small>Challenge 11–14</small><h1>Boss battle!</h1></div></div>
+ <div class="cm">
+  <svg class="fig" viewBox="0 0 360 140" id="chem3_boss"></svg>
+  <div class="say d" data-mood="point"><div>Meet the Ozone Muncher. It goes round and round. Break its cycle!</div></div>
+ </div>
+ <div class="hp">BOSS HP <i></i></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>11 &nbsp;Forward Eₐ = 90 kJ and ΔH = +20 kJ. A catalyst makes forward Eₐ = 50 kJ. The catalysed reverse Eₐ is…</h4>
+  <div class="mc">
+   <button data-w="That is the old reverse value: 90 − 20 = 70 kJ. The catalyst lowers it too. Rule: reverse Eₐ = forward Eₐ − ΔH, on the same path.">70 kJ</button>
+   <button data-r="50 − 20 = 30 kJ.">30 kJ</button>
+   <button data-w="Ignored ΔH and copied the forward value, 50. The products sit 20 kJ higher, so the climb back is 50 − 20 = 30. Rule: reverse Eₐ = forward Eₐ − ΔH.">50 kJ</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>12 &nbsp;(Made-up.) 2.0 × 10⁻³ mol Cl goes round the ozone cycle 5.0 × 10⁴ times. Find the mass of O₃ destroyed (48.0 g/mol).</h4>
+  <div class="part"><button class="reveal" data-a="Moles O₃ = 2.0 × 10⁻³ × 5.0 × 10⁴ = 100 mol. Mass = 100 × 48.0 = 4800 g = 4.8 kg.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>13 &nbsp;For 2NO₂ + F₂ → 2NO₂F, tests show: doubling [NO₂] doubles the rate, and doubling [F₂] doubles the rate. Which slow first step fits?</h4>
+  <div class="mc">
+   <button data-w="Two NO₂ in the slow step would make doubling [NO₂] give 2 × 2 = 4 times the rate, not 2. Rule: match the slow step to the data.">NO₂ + NO₂ → NO₃ + NO</button>
+   <button data-r="One NO₂ and one F₂ collide: doubling either one doubles the collisions.">NO₂ + F₂ → NO₂F + F</button>
+   <button data-w="F₂ alone splitting would ignore NO₂: doubling [NO₂] would give 1 × the rate, but tests show 2 ×. Rule: match the slow step to the data.">F₂ → 2F</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>14 &nbsp;A student says: “A catalyst makes more product, because the reaction goes faster.” Fix the claim.</h4>
+  <div class="part"><button class="reveal" data-a="A catalyst gets you the product sooner, not more of it. It lowers Eₐ for forward and reverse alike, so at equilibrium the amounts are the same (chapter 4), and Keq is unchanged (chapter 5). ΔH is unchanged.">Show solution</button></div></div>
+ <div class="cm clear">
+  <span class="sfx">Chapter clear!</span>
+  <div class="say j" data-mood="happy"><div>Equations are just the movie poster. Mechanisms are the movie.</div></div>
+  <div class="say d" data-mood="point"><div>Next, <a href="chem4.html">chapter 4</a>: run the hill both ways and meet equilibrium. Then <a href="chem5.html">chapter 5</a> puts a number on it, K<sub>eq</sub>, which a catalyst never changes.</div></div>
+ </div>
+</section>
+
+</div>
+
+<nav id="bar"><button id="prev">‹</button><button id="cbtn">Contents</button><span id="pno"></span><button class="nx" id="next">Next ›</button></nav>
+<div id="toc"><div><h3>Contents</h3><div id="tocl"></div></div></div>
+<script src="book.js"></script>
+<script src="toon.js"></script>
+<script>
+/* choice feedback: Jun happy when right */
+toonFeedback.right=['j','happy'];
+
+/* ---- pictures ---- */
+const chem3_I='#1d2433',chem3_T='#16a39a',chem3_C='#ef5f6b',chem3_B='#2f7de1',chem3_V='#7a5cd6',chem3_td='#0e7c75',chem3_cd='#c0303c';
+const chem3_t=(x,y,s,o={})=>label(x,y,s,{s:o.s,w:o.w||700,c:o.c,a:o.a,halo:o.halo});
+const chem3_r=(x,y,w,h,f,rx=8)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${f}" stroke="${chem3_I}" stroke-width="2"/>`;
+const chem3_dot=(x,y,r,f)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" stroke="${chem3_I}" stroke-width="1.5"/>`;
+const chem3_ar=(x1,y1,x2,y2,c=chem3_I)=>arrow(x1,y1,x2,y2,c,2.5);
+/* a molecule: atoms in a little cluster. O red, N blue, C grey */
+function chem3_mol(x,y,k){const col={O:'#ef5f6b',N:'#2f7de1',C:'#8d97a8'};
+ const at={NO2:[['O',-13,7],['O',13,7],['N',0,-3]],NO3:[['O',-14,8],['O',14,8],['O',0,-17],['N',0,0]],NO:[['N',-7,0],['O',8,0]],CO:[['C',-7,0],['O',8,0]],CO2:[['O',-15,0],['O',15,0],['C',0,0]]}[k];
+ return at.map(([e,dx,dy])=>chem3_dot(x+dx,y+dy,9,col[e])+chem3_t(x+dx,y+dy+4,e,{s:10,c:'#fff',w:900})).join('')}
+/* energy diagram: levels = [start, hill 1, valley, hill 2, end] in kJ */
+function chem3_path(X,Y,l){const x=[0.02,0.3,0.52,0.72,0.98].map(X),y=l.map(Y);
+ let d=`M${X(-0.06)} ${y[0]}H${x[0]+8}`;for(let i=0;i<4;i++){const a=i?x[i]:x[0]+8,m=(x[i+1]-a)/2;d+=`C${a+m} ${y[i]} ${x[i+1]-m} ${y[i+1]} ${x[i+1]} ${y[i+1]}`}return d+`H${X(1.06)}`}
+function chem3_frame(H,lo,hi,ticks,yl){const X=u=>66+u*252,Y=v=>H-30-(v-lo)/(hi-lo)*(H-54);
+ let s=`<rect width="360" height="${H}" rx="12" fill="#f4f6f9"/>`+stroke(`M44 18V${H-24}H346`,'#5b6576',1.5);
+ ticks.forEach(v=>s+=chem3_t(39,Y(v)+4,String(v).replace('-','−'),{a:'end',s:11,w:600})+stroke(`M44 ${Y(v)}h-4`,'#5b6576',1.5));
+ return {X,Y,s:s+chem3_t(8,12,yl,{a:'start',s:11})+chem3_t(195,H-8,'reaction progress →',{s:11})}}
+
+/* cover */
+{let s=chem3_r(8,16,344,146,'#eafaf8',12);
+ s+=stroke('M24 140H74C110 140 112 44 140 44S168 104 186 104S214 70 232 70S262 148 300 148H336',chem3_V,5);
+ s+=toonAt('j','wow',30,40,.62)+toonAt('d','point',270,66,.9)+chem3_t(186,124,'valley',{c:chem3_V})+chem3_t(232,58,'hill 2')+chem3_t(56,126,'start')+chem3_t(84,38,'hill 1')+chem3_t(284,36,'STEP by STEP!',{s:14,w:900,c:chem3_cd});S('chem3_cover',s)}
+/* burger */
+{const bun=(x,y)=>`<path d="M${x-22} ${y}q22-24 44 0z" fill="#e2a457" stroke="${chem3_I}" stroke-width="2"/>`+chem3_r(x-22,y+1,44,8,'#e2a457',4),
+ patty=(x,y)=>chem3_r(x-22,y,44,10,'#7a4a2a',5),cheese=(x,y)=>`<path d="M${x-22} ${y}h44l-8 9-8-6-14 0z" fill="#ffc93c" stroke="${chem3_I}" stroke-width="1.5"/>`;
+ let s=`<rect width="360" height="180" rx="12" fill="#fff6d9"/>`;
+ s+=chem3_t(12,20,'step 1',{a:'start',w:900})+patty(50,48)+chem3_t(90,57,'+',{s:18})+cheese(130,48)+chem3_ar(166,52,212,52)+patty(258,52)+cheese(258,44)+chem3_t(258,82,'cheesy patty',{c:chem3_V});
+ s+=chem3_t(12,108,'step 2',{a:'start',w:900})+patty(50,142)+cheese(50,134)+chem3_t(90,146,'+',{s:18})+bun(130,138)+chem3_ar(166,142,212,142);
+ s+=bun(258,128)+cheese(258,139)+patty(258,143)+chem3_r(236,156,44,9,'#e2a457',4)+chem3_t(310,148,'burger');S('chem3_burger',s)}
+/* NO2 + CO mechanism */
+{let s=`<rect width="360" height="250" rx="12" fill="#f4f6f9"/>`;
+ const row=(y,a,b,c,d,n1,n2,n3,n4)=>chem3_mol(40,y,a)+chem3_t(82,y+5,'+',{s:18})+chem3_mol(124,y,b)+chem3_ar(156,y,196,y)+chem3_mol(232,y,c)+chem3_t(276,y+5,'+',{s:18})+chem3_mol(318,y,d)+[[40,n1],[124,n2],[232,n3],[318,n4]].map(([x,n])=>chem3_t(x,y+36,n,{s:12})).join('');
+ s+=chem3_t(12,20,'Step 1 (slow)',{a:'start',w:900,c:chem3_cd})+row(58,'NO2','NO2','NO3','NO','NO₂','NO₂','NO₃','NO');
+ s+=chem3_t(12,120,'Step 2 (fast)',{a:'start',w:900,c:chem3_td})+row(158,'NO3','CO','NO2','CO2','NO₃','CO','NO₂','CO₂');
+ s+=`<rect x="10" y="206" width="340" height="34" rx="8" fill="#fff" stroke="${chem3_I}" stroke-width="2"/>`+chem3_t(180,228,'Overall: NO₂ + CO → NO + CO₂',{s:13,w:900});S('chem3_mech',s)}
+/* intermediate graph */
+{const X=t=>48+t/10*292,Y=v=>174-v*146;let s=`<rect width="360" height="210" rx="12" fill="#f4f6f9"/>`+stroke('M48 20V174H340','#5b6576',1.5);
+ [0,2,4,6,8,10].forEach(v=>s+=stroke(`M${X(v)} 174v5`,'#9aa3b2',1.5)+chem3_t(X(v),190,v,{s:11}));
+ [0,0.5,1].forEach(v=>s+=chem3_t(43,Y(v)+4,v.toFixed(1),{a:'end',s:11})+stroke(`M48 ${Y(v)}h-4`,'#5b6576',1.5));
+ s+=chem3_t(194,205,'time (ms)',{s:11})+chem3_t(8,13,'relative amount',{a:'start',s:11});
+ const line=(f,c)=>{let d='';for(let k=0;k<=100;k++){const t=k/10;d+=(k?'L':'M')+X(t).toFixed(1)+' '+Y(f(t)).toFixed(1)}return stroke(d,c,3)};
+ const a=t=>Math.exp(-t/2),b=t=>(Math.exp(-t/2)-Math.exp(-t))*1,p=t=>1-a(t)-b(t);
+ s+=line(a,chem3_B)+line(b,chem3_C)+line(p,chem3_T)+chem3_t(X(1.1),Y(.72),'reactant',{a:'start',c:chem3_B})+chem3_t(X(3.2),Y(.33),'intermediate',{a:'start',c:chem3_cd,halo:true})+chem3_t(X(8.2),Y(.82),'product',{c:chem3_td});S('chem3_inter',s)}
+/* ferry */
+{const car=(x,y,c)=>chem3_r(x,y,26,11,c,4)+chem3_r(x+6,y-7,14,8,'#dbe9fb',3)+chem3_dot(x+6,y+12,3.5,'#555')+chem3_dot(x+20,y+12,3.5,'#555');
+ let s=`<rect width="360" height="180" rx="12" fill="#cfe8fb"/><path d="M0 132h262v48H0z" fill="#c9ccd3"/><path d="M262 132h98v48h-98z" fill="#4f95d6"/>`;
+ [8,38,68,98].forEach((x,i)=>s+=car(x,108,[chem3_C,chem3_T,'#ffc93c',chem3_V][i]));
+ s+=chem3_r(138,64,34,68,'#fff',4)+chem3_r(145,74,20,18,'#9bbbe4',3)+chem3_t(155,56,'BOOTH',{w:900})+car(190,108,chem3_B);
+ s+=`<path d="M268 130l12-40h62l-8 40z" fill="#fff" stroke="${chem3_I}" stroke-width="2"/>`+chem3_r(290,70,36,20,'#fff',3)+chem3_t(312,120,'ferry')+stroke('M236 132h34','#5b6576',7);
+ s+=chem3_t(70,30,'long queue!',{s:15,w:900,c:chem3_cd})+chem3_t(155,162,'4 cars/min (slow)',{c:chem3_cd})+chem3_t(268,48,'ramp: up to 20/min',{c:chem3_td});S('chem3_ferry',s)}
+/* funnel: slow neck then fast */
+{let s=`<rect width="360" height="170" rx="12" fill="#f4f6f9"/>`;
+ [[24,50],[48,74],[30,96],[62,52],[70,100],[52,122],[88,76],[28,128],[84,120],[96,96]].forEach(([x,y])=>s+=chem3_mol(x,y,'NO2').replace(/<text[^>]*>[^<]*<\/text>/g,''));
+ s+=stroke('M112 36L160 76H190L232 36M112 148L160 98H190L232 148',chem3_I,3);
+ s+=chem3_mol(175,87,'NO3').replace(/<text[^>]*>[^<]*<\/text>/g,'')+chem3_ar(198,87,268,87,chem3_td)+chem3_mol(302,87,'CO2').replace(/<text[^>]*>[^<]*<\/text>/g,'');
+ s+=chem3_t(60,22,'NO₂ waiting',{s:12})+chem3_t(175,20,'narrow: slow',{c:chem3_cd})+chem3_ar(175,27,175,62,chem3_cd)+chem3_t(268,122,'fast',{c:chem3_td})+chem3_t(304,64,'CO₂ out',{s:11});S('chem3_funnel',s)}
+/* two hills */
+{const g=chem3_frame(240,-60,100,[-40,0,30,55,80],'PE (kJ)'),{X,Y}=g;
+ let s=g.s+stroke(`M44 ${Y(0)}H346`,'#9aa3b2',1,'stroke-dasharray="3 4"')+stroke(chem3_path(X,Y,[0,80,30,55,-40]),chem3_V,3.5);
+ s+=chem3_ar(X(.3),Y(0),X(.3),Y(80),chem3_td)+chem3_t(X(.3)-4,Y(42),'Eₐ₁',{a:'end',c:chem3_td})+chem3_ar(X(.72),Y(30),X(.72),Y(55),chem3_cd)+chem3_t(X(.72)+4,Y(34),'Eₐ₂',{a:'start',c:chem3_cd,halo:true})+stroke(`M${X(.52)} ${Y(30)}H${X(.74)}`,'#9aa3b2',1.2,'stroke-dasharray="3 3"');
+ s+=chem3_ar(X(.98),Y(0),X(.98),Y(-40))+chem3_t(X(.98)-5,Y(-20),'ΔH',{a:'end'});
+ s+=chem3_t(X(.3),Y(80)-7,'complex 1: 80',{s:11})+chem3_t(X(.74),Y(55)-7,'complex 2: 55',{s:11})+chem3_t(X(.5),Y(30)+16,'intermediate: 30',{s:11,c:chem3_V})+chem3_t(X(.08),Y(0)+15,'reactants: 0',{s:11})+chem3_t(X(.8),Y(-40)+15,'products: −40',{s:11});S('chem3_pe',s)}
+/* rate bars */
+{const Y=v=>158-v/0.022*120;let s=`<rect width="360" height="200" rx="12" fill="#f4f6f9"/>`+stroke('M52 24V158H344','#5b6576',1.5);
+ [0,0.005,0.01,0.015,0.02].forEach(v=>s+=stroke(`M52 ${Y(v)}H344`,'#d8dee8',1)+chem3_t(47,Y(v)+4,v.toFixed(3),{a:'end',s:11}));
+ [['A',.005,86,chem3_B],['B',.005,170,chem3_B],['C',.02,254,chem3_C]].forEach(([n,v,x,c])=>s+=chem3_r(x,Y(v),50,158-Y(v),c,3)+chem3_t(x+25,Y(v)-6,v===.02?'0.020':'0.0050',{s:12,halo:true})+chem3_t(x+25,174,'run '+n));
+ s+=chem3_t(195,191,'B: CO doubled · C: NO₂ doubled',{s:11})+chem3_t(8,14,'rate (M/s)',{a:'start',s:11});S('chem3_bars',s)}
+/* foam */
+{let s=`<rect width="360" height="180" rx="12" fill="#f0ebff"/>`+chem3_r(10,160,340,10,'#a8743f',3);
+ s+=`<path d="M164 78h32v30l20 46q3 8-8 8h-56q-11 0-8-8l20-46z" fill="#fff" stroke="${chem3_I}" stroke-width="2.5"/><path d="M148 130h64l10 24q2 6-8 6h-68q-10 0-8-6z" fill="#e8d3a2"/>`;
+ s+=`<path d="M167 80q-18-4-10-18q-24-6-6-22q-8-22 20-18q8-20 26-2q28-8 20 20q24 10-2 22q10 18-20 18z" fill="#ffe48a" stroke="${chem3_I}" stroke-width="2"/>`;
+ s+=chem3_t(180,52,'O₂ foam',{s:13,w:900})+toonAt('d','wow',34,86,.9)+toonAt('j','wow',258,86,.9)+chem3_t(288,40,'FWOOSH!',{s:18,w:900,c:chem3_cd})+stroke('M108 20V158','#9bbbe4',5)+chem3_t(74,30,'shield',{s:11});S('chem3_foam',s)}
+/* catalysed path */
+{const g=chem3_frame(230,-130,100,[-98,0,57,75],'PE (kJ)'),{X,Y}=g;
+ let s=g.s+stroke(`M${X(-.04)} ${Y(0)}H${X(.14)}C${X(.3)} ${Y(0)} ${X(.3)} ${Y(75)} ${X(.46)} ${Y(75)}C${X(.64)} ${Y(75)} ${X(.66)} ${Y(-98)} ${X(.86)} ${Y(-98)}H${X(1.06)}`,chem3_V,3.5);
+ s+=stroke(chem3_path(X,Y,[0,57,15,32,-98]),chem3_T,3,'stroke-dasharray="7 4"');
+ s+=chem3_t(X(.55),Y(75)-4,'no catalyst: Eₐ = 75',{a:'start',c:chem3_V,s:11})+chem3_t(X(.01),Y(57)-4,'with I⁻: 57',{a:'start',c:chem3_td,s:11})+chem3_ar(X(.18),Y(52),X(.27),Y(48),chem3_td);
+ s+=chem3_ar(X(.98),Y(0),X(.98),Y(-98))+chem3_t(X(1.08),Y(10),'ΔH = −98',{a:'end'})+chem3_t(X(.06),Y(0)+15,'H₂O₂',{s:11})+chem3_t(X(.74),Y(-98)+16,'H₂O + ½O₂',{s:11});S('chem3_cat',s)}
+/* surface */
+{let s=`<rect width="360" height="170" rx="12" fill="#f4f6f9"/>`;
+ const atom=(x,y,e)=>chem3_dot(x,y,9,{O:chem3_C,C:'#8d97a8'}[e])+chem3_t(x,y+4,e,{s:10,c:'#fff',w:900});
+ [10,128,246].forEach(x=>{s+=chem3_r(x,108,104,24,'#d9d2c3',4);for(let k=0;k<6;k++)s+=chem3_dot(x+12+k*16,116,7,'#b9bfc9')});
+ s+=atom(34,99,'O')+atom(54,99,'O')+atom(86,99,'C')+atom(86,82,'O');
+ s+=atom(160,99,'O')+atom(176,86,'C')+atom(192,76,'O')+atom(214,99,'O');
+ s+=atom(268,40,'O')+atom(286,40,'C')+atom(304,40,'O')+chem3_ar(286,86,286,58,chem3_td)+atom(326,99,'O');
+ s+=chem3_t(62,20,'1. stick',{w:900})+chem3_t(180,20,'2. react',{w:900})+chem3_t(298,20,'3. let go',{w:900})+chem3_t(62,42,'O₂ splits;',{s:11})+chem3_t(62,56,'CO sticks',{s:11})+chem3_t(298,64,'CO₂',{a:'start',s:11})+chem3_t(180,154,'metal surface (Pt, Pd, Rh)',{s:12});S('chem3_surf',s)}
+/* chlorine cycle */
+{let s=`<rect width="360" height="240" rx="12" fill="#dcecfb"/>`;
+ const bub=(x,y,t,f)=>chem3_dot(x,y,27,f)+chem3_t(x,y+5,t,{s:15,w:900});
+ s+=stroke('M150 62C82 70 70 150 126 176',chem3_V,5)+chem3_ar(112,166,134,180,chem3_V)+stroke('M234 176C292 150 276 70 212 62',chem3_V,5)+chem3_ar(230,70,208,61,chem3_V);
+ s+=bub(180,56,'Cl','#9be7a0')+bub(180,188,'ClO','#ffe48a');
+ s+=chem3_t(46,88,'O₃ goes in',{c:chem3_cd})+chem3_ar(52,96,92,112,chem3_cd)+chem3_t(46,160,'O₂ comes out',{c:chem3_td})+chem3_ar(92,134,54,148,chem3_td);
+ s+=chem3_t(314,160,'O goes in',{c:chem3_cd})+chem3_ar(308,148,270,132,chem3_cd)+chem3_t(314,88,'O₂ comes out',{c:chem3_td})+chem3_ar(268,112,306,96,chem3_td);
+ s+=chem3_t(180,122,'step 1 ↙  ↖ step 2',{s:11})+chem3_t(180,20,'catalyst',{c:chem3_td,w:900})+chem3_t(180,232,'intermediate',{c:'#8a5a00',w:900});S('chem3_cycle',s)}
+/* Antarctic sketch */
+{let s=`<rect width="360" height="200" rx="12" fill="#f4f6f9"/>`+stroke('M40 22V168H344','#5b6576',1.5);
+ s+=stroke('M46 56C100 52 160 60 190 64S230 140 270 142S320 146 340 144',chem3_B,3.5)+stroke('M46 154C100 156 160 150 190 146S230 60 270 54S320 52 340 54',chem3_C,3.5,'stroke-dasharray="8 4"');
+ s+=chem3_t(52,44,'ozone O₃',{a:'start',c:chem3_B})+chem3_t(52,142,'ClO',{a:'start',c:chem3_cd})+chem3_t(192,184,'flying south →',{s:11})+chem3_t(8,14,'amount',{a:'start',s:11})+stroke('M206 26V168','#9aa3b2',1.5,'stroke-dasharray="4 4"')+chem3_t(276,28,'inside the hole',{s:11});S('chem3_antar',s)}
+/* case file */
+{let s=`<rect width="360" height="150" rx="12" fill="#fff6d9"/>`+stroke('M150 40C100 50 100 104 150 112M210 112C260 104 260 50 210 40',chem3_V,4)+chem3_ar(138,106,154,113,chem3_V)+chem3_ar(222,46,206,40,chem3_V);
+ s+=chem3_dot(180,34,22,'#9be7a0')+chem3_t(180,39,'NO',{w:900,s:14})+chem3_dot(180,118,22,'#ffe48a')+chem3_t(180,123,'NO₂',{w:900,s:14})+chem3_t(84,80,'O₃ → O₂')+chem3_t(278,80,'O → O₂')+toonAt('d','think',8,80,.8)+toonAt('j','happy',288,80,.8);S('chem3_case',s)}
+/* BC valley */
+{const car=(x,y)=>chem3_r(x,y,44,16,chem3_C,6)+chem3_r(x+10,y-11,22,13,'#dbe9fb',4)+chem3_dot(x+11,y+17,6,'#555')+chem3_dot(x+33,y+17,6,'#555');
+ let s=`<rect width="360" height="180" rx="12" fill="#cfe8fb"/><path d="M0 140L70 48l46 60 50-78 64 96 42-52 88 66v0H0z" fill="#8d97a8" stroke="${chem3_I}" stroke-width="2"/><path d="M0 140h360v40H0z" fill="#9aa3b2"/>`;
+ s+=`<rect x="0" y="96" width="360" height="26" fill="#d9b98a" opacity=".6"/>`+chem3_t(260,113,'smog layer',{halo:true});
+ s+=car(150,148)+chem3_r(96,154,44,12,'#e8d3a2',3)+chem3_t(118,164,'conv.',{s:10})+stroke('M150 160H140M96 160H80',chem3_I,2.5);
+ s+=chem3_t(52,156,'CO₂, N₂',{c:'#fff',w:900})+chem3_t(282,164,'CO, NO in engine',{c:chem3_I,s:11})+chem3_ar(230,160,200,160);S('chem3_bc',s)}
+/* boss */
+{let s=`<rect width="360" height="140" rx="12" fill="#2b1d38"/>`+toonAt('d','point',20,56)+toonAt('j','wow',266,60);
+ s+=chem3_dot(180,80,42,'#8fce5a')+chem3_dot(164,68,9,'#fff')+chem3_dot(196,68,9,'#fff')+chem3_dot(166,70,4,chem3_I)+chem3_dot(194,70,4,chem3_I)+`<path d="M154 92q26 30 52 0l-9 6-8-6-9 8-9-8-8 6z" fill="#fff" stroke="${chem3_I}" stroke-width="1.5"/>`;
+ s+=chem3_t(180,20,'THE OZONE MUNCHER',{s:14,w:900,c:'#ffe48a'})+chem3_t(180,135,'Cl',{s:13,w:900,c:'#fff'})+stroke('M120 92q-12-34 14-54M240 92q12-34-14-54','#ffe48a',3)+chem3_t(96,56,'O₃',{s:14,c:'#ffe48a'})+chem3_t(264,56,'O₃',{s:14,c:'#ffe48a'});S('chem3_boss',s)}
+/* review question 6 */
+{const g=chem3_frame(210,-20,125,[0,20,40,60,110],'PE (kJ)'),{X,Y}=g;
+ let s=g.s;[0,20,40,60,110].forEach(v=>s+=stroke(`M44 ${Y(v)}H346`,'#d8dee8',1));
+ s+=stroke(chem3_path(X,Y,[20,60,40,110,0]),chem3_V,3.5)+chem3_t(X(.05),Y(20)+15,'reactants',{s:11,a:'start'})+chem3_t(X(.9),Y(0)+15,'products',{s:11});S('chem3_q6',s)}
+
+/* ---- tech tool: two hills ---- */
+{const $=id=>document.getElementById(id);
+ const draw=()=>{const a=+$('chem3_a').value,b=+$('chem3_b').value,on=$('chem3_c').checked,I=10,E=-40;
+  const g=chem3_frame(240,-60,135,[-40,0,40,80,120],'PE (kJ)'),{X,Y}=g;
+  let s=g.s+stroke(chem3_path(X,Y,[0,a,I,I+b,E]),on?'#b9a9ea':chem3_V,on?2.5:3.5);
+  if(on)s+=stroke(chem3_path(X,Y,[0,a/2,I,I+b/2,E]),chem3_T,3.5,'stroke-dasharray="7 4"');
+  const p=on?a/2:a,q=on?I+b/2:I+b;
+  s+=chem3_t(X(.3),Y(p)-7,'hill 1: '+p,{halo:true,c:on?chem3_td:chem3_V})+chem3_t(X(.74),Y(q)-7,'hill 2: '+q,{halo:true,c:on?chem3_td:chem3_V})+chem3_t(X(.5),Y(I)+17,'valley: 10',{s:11})+chem3_t(X(.02),Y(0)+15,'start: 0',{s:11})+chem3_t(X(.9),Y(E)+15,'end: −40',{s:11});
+  S('chem3_tool',s);
+  const e1=on?a/2:a,e2=on?b/2:b;
+  $('chem3_av').textContent=a;$('chem3_bv').textContent=b;
+  /* use the barriers shown now (catalysed or not) */
+  $('chem3_rds').textContent=e1>e2?'step 1':e2>e1?'step 2':'a tie (equal climbs)';
+  $('chem3_top').textContent=Math.max(e1,e2)+' kJ';
+  $('chem3_eas').textContent=e1+' and '+e2+' kJ';
+  $('chem3_dh').textContent='−40 kJ'};
+ ['chem3_a','chem3_b','chem3_c'].forEach(i=>{$(i).oninput=draw;$(i).onchange=draw});draw()}
+</script>
+</body>
+</html>

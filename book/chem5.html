@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Chemistry 12, Chapter 5: The equilibrium constant</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=STIX+Two+Text:ital,wght@0,500;1,500&family=Bangers&display=swap">
+<link rel="stylesheet" href="book.css">
+<style>
+/* this chapter only (shared look: book.css) */
+.chem5eq{display:block;text-align:center;font-weight:800;font-size:16px;margin:6px 0;line-height:1.6}
+.chem5eq .fr,.chem5f .fr{margin:0 4px}
+.board .chem5eq{color:#fff;font-size:17px}
+.board .fr>span:first-child{border-color:#fff}
+.board p{margin-top:6px}
+.tbl td{font-size:13.5px}
+.tbl .blank{min-width:52px;height:26px;font-size:15px}
+.mapc em{white-space:nowrap;margin-left:auto;color:var(--dim);font-style:normal}
+.picks button,.blank{font-family:inherit;font-weight:700}
+</style>
+</head>
+<body>
+<div id="book">
+
+<!-- 1 -->
+<section class="pg" data-t="Cover">
+ <div class="cm cover">
+  <span class="six">5</span>
+  <span class="ep">CHEMISTRY 12 · CHAPTER 5</span>
+  <h1>The equilibrium<br>constant</h1>
+  <p style="color:#1d2433;font-weight:700">Predict how far a reaction goes</p>
+  <svg class="fig" viewBox="0 0 360 160" id="c5cover"></svg>
+ </div>
+ <div class="quote">Three sealed flasks. Three different mixtures. One secret number hides in all of them. Can you find it?<small>You will find it on page 4.</small></div>
+ <div class="cast">
+  <div><svg viewBox="0 0 80 80" data-who="j" data-mood="happy"></svg><span><b>Jun</b><br>Grade 12. Likes a number he can trust.</span></div>
+  <div><svg viewBox="0 0 80 80" data-who="d" data-mood="point"></svg><span><b>Professor Delta</b><br>A cat shaped like Δ, the sign for “change”.</span></div>
+ </div>
+ <div class="mapc">
+  <div><b>01</b><span>Writing K<sub>eq</sub></span><em>p. 3</em></div>
+  <div><b>02</b>Solids and liquids<em>p. 8</em></div>
+  <div><b>03</b>ICE tables<em>p. 12</em></div>
+  <div><b>04</b><span>What changes K<sub>eq</sub></span><em>p. 17</em></div>
+  <div><b style="color:var(--coral)">✦</b>Explore: limestone<em>p. 22</em></div>
+  <div><b style="color:var(--blue)">⚙</b>Tech tool: the K finder<em>p. 23</em></div>
+  <div><b style="color:var(--violet)">✔</b>Review and boss battle<em>p. 24</em></div>
+ </div>
+ <div class="hint">Swipe left or tap Next to turn the page →</div>
+</section>
+
+<!-- 2 -->
+<section class="pg" data-t="Get ready">
+ <div class="cm">
+  <span class="nar">Before we start</span>
+  <div class="say j" data-mood="happy"><div>Last chapter I said which way a reaction shifts. Now what?</div></div>
+  <div class="say d" data-mood="point"><div>Now we say <b>how far</b>, with a number. Six warm-ups first.</div></div>
+ </div>
+ <div class="ready">
+  <div class="from"><a href="chem4.html">Chapter 4 · Dynamic equilibrium</a></div>
+  <h4>1 &nbsp;What is equal at dynamic equilibrium?</h4>
+  <div class="part"><button class="reveal" data-a="The forward rate and the reverse rate. The concentrations stay constant, but they are usually not equal.">Show answer</button></div>
+ </div>
+ <div class="ready">
+  <div class="from"><a href="chemf7.html">Foundations · Solutions</a></div>
+  <h4>2 &nbsp;0.60 mol of gas is in a 2.0 L flask. Find its concentration.</h4>
+  <div class="part"><button class="reveal" data-a="0.60 mol ÷ 2.0 L = 0.30 mol/L = 0.30 M. Square brackets [ ] mean “concentration of”.">Show answer</button></div>
+ </div>
+ <div class="ready">
+  <div class="from"><a href="chemf6.html">Foundations · Stoichiometry</a></div>
+  <h4>3 &nbsp;N₂ + 3H₂ → 2NH₃. If 0.10 M of N₂ is used, how much H₂ is used and NH₃ made?</h4>
+  <div class="part"><button class="reveal" data-a="Ratio 1 : 3 : 2, so 0.30 M H₂ is used and 0.20 M NH₃ is made.">Show answer</button></div>
+ </div>
+ <div class="ready">
+  <div class="from">Maths · powers</div>
+  <h4>4 &nbsp;Find 0.20² and 10³ ÷ 10⁻².</h4>
+  <div class="part"><button class="reveal" data-a="0.20² = 0.040. 10³ ÷ 10⁻² = 10⁵.">Show answer</button></div>
+ </div>
+ <div class="ready">
+  <div class="from">Maths · square roots</div>
+  <h4>5 &nbsp;Solve x² ÷ (0.60 − x)² = 4, with 0 &lt; x &lt; 0.60.</h4>
+  <div class="part"><button class="reveal" data-a="Take the square root of both sides: x ÷ (0.60 − x) = 2, so x = 1.20 − 2x, 3x = 1.20, x = 0.40.">Show answer</button></div>
+ </div>
+ <div class="ready">
+  <div class="from"><a href="chem4.html#p13">Chapter 4 · temperature</a></div>
+  <h4>6 &nbsp;An exothermic reaction is heated. Which way does it shift?</h4>
+  <div class="part"><button class="reveal" data-a="Left, toward the endothermic (reverse) direction.">Show answer</button></div>
+ </div>
+</section>
+
+<!-- 3 -->
+<section class="pg" data-t="01 Writing Keq" data-ep="1">
+ <div class="strip"><div class="n">01</div><div><small>Episode 1 <span class="stars" data-ep="1"></span></small><h1>Writing K<sub>eq</sub></h1></div></div>
+ <div class="goal"><b>Learning<br>goal</b><div>Write the equilibrium constant expression for any reaction, calculate it, and say what its size means.</div></div>
+ <p class="lead">Chemists use this number to plan factories, to make medicines, and to predict what happens in your blood.</p>
+ <div class="cm">
+  <span class="nar">The lab, three flasks at 100 °C</span>
+  <svg class="fig" viewBox="0 0 360 180" id="c5three"></svg>
+  <div class="cap">Three equilibrium mixtures of <b>N₂O₄(g) ⇌ 2NO₂(g)</b> (model data, as in chapter 4)</div>
+  <div class="say j" data-mood="think"><div>Each flask started with a different amount. All the numbers differ. There is no pattern.</div></div>
+  <div class="say d" data-mood="point"><div>Try dividing. Product over reactant, maybe?</div></div>
+ </div>
+ <div class="think">
+  <div class="tag">Think first</div>
+  <div class="q"><b>1</b><div>Work out [NO₂] ÷ [N₂O₄] for flasks A and B. Same? <button class="reveal" data-a="A: 0.060 ÷ 0.010 = 6.0. B: 0.120 ÷ 0.040 = 3.0. Not the same.">Answer</button></div></div>
+  <div class="q"><b>2</b><div>The equation makes <b>2</b> NO₂. Now try [NO₂]² ÷ [N₂O₄] for A and B. <button class="reveal" data-a="A: 0.0036 ÷ 0.010 = 0.36. B: 0.0144 ÷ 0.040 = 0.36. The same!">Answer</button></div></div>
+ </div>
+</section>
+
+<!-- 4 -->
+<section class="pg" data-t="01 How we know" data-ep="1">
+ <h2 class="sec">How we know: measure, then test</h2>
+ <table class="tbl"><tr><th>Flask</th><th>[N₂O₄]</th><th>[NO₂]</th><th>[NO₂]/[N₂O₄]</th><th>[NO₂]²/[N₂O₄]</th></tr>
+  <tr><td>A</td><td>0.010</td><td>0.060</td><td>6.0</td><td><b>0.36</b></td></tr>
+  <tr><td>B</td><td>0.040</td><td>0.120</td><td>3.0</td><td><b>0.36</b></td></tr>
+  <tr><td>C</td><td>0.090</td><td>0.180</td><td>2.0</td><td><b>0.36</b></td></tr></table>
+ <div class="cm">
+  <svg class="fig" viewBox="0 0 360 220" id="c5curve"></svg>
+  <div class="cap">Every equilibrium mixture at 100 °C lands on one curve: [NO₂]² = 0.36 [N₂O₄]</div>
+  <div class="say j" data-mood="wow"><div>The secret number is 0.36!</div></div>
+ </div>
+ <p>Norwegian chemists Guldberg and Waage found this pattern in 1864. It is called the <b>law of mass action</b>.</p>
+ <div class="proof"><h4>Why it works (for this one-step reaction)</h4>
+  <ol>
+   <li>One N₂O₄ splits on its own, so forward rate = k<sub>f</sub>[N₂O₄].</li>
+   <li>Two NO₂ must collide, so reverse rate = k<sub>r</sub>[NO₂]².</li>
+   <li>At equilibrium the rates are equal: k<sub>f</sub>[N₂O₄] = k<sub>r</sub>[NO₂]².</li>
+   <li>Rearrange: <span class="fr"><span>[NO₂]²</span><span>[N₂O₄]</span></span> = <span class="fr"><span>k<sub>f</sub></span><span>k<sub>r</sub></span></span>. Both k’s are fixed at one temperature, so the ratio is a constant.</li>
+  </ol>
+  <p style="margin-top:6px">Reactions with many steps end with the same kind of expression, taken from the <b>overall</b> equation.</p>
+ </div>
+</section>
+
+<!-- 5 -->
+<section class="pg" data-t="01 The definition" data-ep="1">
+ <div class="board"><h4>The equilibrium constant expression</h4>
+  <p>For <b>a</b>A + <b>b</b>B ⇌ <b>c</b>C + <b>d</b>D (all gases or dissolved):</p>
+  <span class="chem5eq">K<sub>eq</sub> = <span class="fr"><span>[C]<sup>c</sup>[D]<sup>d</sup></span><span>[A]<sup>a</sup>[B]<sup>b</sup></span></span></span>
+  <p>❶ <b>Products on top</b>, reactants underneath.<br>❷ Each coefficient becomes a <b>power</b>.<br>❸ Use <b>equilibrium</b> concentrations in mol/L.<br>❹ Multiply the terms; never add them.</p>
+  <p><small>One value for one equation at one temperature. In this course K<sub>eq</sub> is written without units.</small></p>
+ </div>
+ <h2 class="sec">What the size tells you</h2>
+ <div class="cm">
+  <svg class="fig" viewBox="0 0 360 150" id="c5size"></svg>
+  <div class="say d" data-mood="happy"><div>Big K: mostly products at the end. Small K: mostly reactants. It says <b>how far</b>, not <b>how fast</b>.</div></div>
+ </div>
+ <div class="box"><h4>Change the equation, change K</h4><div style="font-size:14.5px">
+  N₂O₄ ⇌ 2NO₂ has K = 0.36 at 100 °C.<br>
+  <b>Reversed</b> (2NO₂ ⇌ N₂O₄): K = 1 ÷ 0.36 = <b>2.8</b>.<br>
+  <b>Doubled</b> (2N₂O₄ ⇌ 4NO₂): K = 0.36² = <b>0.13</b>.<br>
+  <span class="why">Flipping the equation flips the fraction. Doubling every coefficient doubles every power.</span>
+  So always write the equation next to a K value.
+ </div></div>
+</section>
+
+<!-- 6 -->
+<section class="pg" data-t="01 Examples 1–3" data-ep="1">
+ <div class="ex"><h4><span>Example 1</span>Write the expression <em class="on">on-ramp</em></h4>
+  <div class="sol"><b>Q</b>2SO₂(g) + O₂(g) ⇌ 2SO₃(g)<br>
+  Products on top: [SO₃]²<span class="why">Coefficient 2 becomes a power.</span>
+  Reactants below: [SO₂]²[O₂]<span class="why">O₂ has coefficient 1, so no power is written.</span>
+  <div class="ans chem5f"><span>K<sub>eq</sub> = <span class="fr"><span>[SO₃]²</span><span>[SO₂]²[O₂]</span></span></span></div></div></div>
+ <div class="ex"><h4><span>Example 2</span>Calculate K<sub>eq</sub></h4>
+  <div class="sol"><b>Q</b>N₂(g) + 3H₂(g) ⇌ 2NH₃(g). At equilibrium: [N₂] = 0.50 M, [H₂] = 0.20 M, [NH₃] = 0.10 M (made-up values).<br>
+  <span class="chem5f">K<sub>eq</sub> = <span class="fr"><span>[NH₃]²</span><span>[N₂][H₂]³</span></span></span>
+  <span class="why">Write the expression before the numbers.</span>
+  Top: 0.10² = 0.010. Bottom: 0.50 × 0.20³ = 0.50 × 0.0080 = 0.0040.<span class="why">Power first, then multiply.</span>
+  K<sub>eq</sub> = 0.010 ÷ 0.0040 = 2.5
+  <div class="ans"><span>K<sub>eq</sub> = 2.5</span></div></div></div>
+ <div class="ex"><h4><span>Example 3</span>Find a missing concentration <em class="tr">harder</em></h4>
+  <div class="sol"><b>Q</b>At 100 °C, [N₂O₄] = 0.25 M at equilibrium. K<sub>eq</sub> = 0.36. Find [NO₂].<br>
+  0.36 = [NO₂]² ÷ 0.25<br>
+  [NO₂]² = 0.36 × 0.25 = 0.090<span class="why">Multiply both sides by 0.25.</span>
+  [NO₂] = √0.090 = 0.30 M<span class="why">A concentration cannot be negative.</span>
+  Check: 0.30² ÷ 0.25 = 0.36 ✓
+  <div class="ans">[NO₂] = 0.30 M</div></div></div>
+</section>
+
+<!-- 7 -->
+<section class="pg" data-t="01 Practice and mistakes" data-ep="1">
+ <div class="prob"><h4>Problem set 1</h4>
+  <div class="parts">
+   <div class="part">(1) Write K<sub>eq</sub> for H₂(g) + I₂(g) ⇌ 2HI(g). <button class="reveal" data-a="Keq = [HI]² / ([H₂][I₂])">Answer</button></div>
+   <div class="part">(2) Write K<sub>eq</sub> for 4NH₃(g) + 5O₂(g) ⇌ 4NO(g) + 6H₂O(g). <button class="reveal" data-a="Keq = [NO]⁴[H₂O]⁶ / ([NH₃]⁴[O₂]⁵). Water is a gas here, so it stays in.">Answer</button></div>
+   <div class="part">(3) PCl₅(g) ⇌ PCl₃(g) + Cl₂(g): [PCl₅] = 0.80, [PCl₃] = [Cl₂] = 0.20 M. Find K<sub>eq</sub>. <button class="reveal" data-a="(0.20 × 0.20) / 0.80 = 0.040 / 0.80 = 0.050">Answer</button></div>
+   <div class="part">(4) K<sub>eq</sub> = 4.0 × 10⁸. Mostly products or reactants? <button class="reveal" data-a="Products: the top of the fraction is far bigger than the bottom.">Answer</button></div>
+   <div class="part">(5) A ⇌ B has K<sub>eq</sub> = 50. Find K<sub>eq</sub> for B ⇌ A. <button class="reveal" data-a="1 / 50 = 0.020">Answer</button></div>
+  </div>
+ </div>
+ <div class="cm">
+  <span class="nar">Jun’s homework</span>
+  <div class="say j" data-mood="proud"><div>For N₂ + 3H₂ ⇌ 2NH₃ I wrote 2[NH₃] ÷ ([N₂] + 3[H₂]). Done!</div></div>
+  <div class="say d shout" data-mood="facepalm"><div><span class="sfx">Bonk!</span> Coefficients are powers. Terms multiply.</div></div>
+ </div>
+ <div class="warn"><h4>Common mistake: coefficients as multipliers</h4>
+  <p style="font-size:14.5px"><span class="no">2[NH₃] ÷ ([N₂] + 3[H₂])</span><br><span class="yes">[NH₃]² ÷ ([N₂][H₂]³)</span></p>
+ </div>
+ <div class="further"><div class="tag">Think further</div>
+  <p>A reaction has a huge K<sub>eq</sub>, yet a flask of the reactants sits for a year with no change. How can both be true?</p>
+  <div class="part"><button class="reveal" data-a="Keq tells how far, not how fast. The activation energy can be so high that the rate is nearly zero. H₂ and O₂ at room temperature are like this.">Show idea</button></div>
+ </div>
+</section>
+
+<!-- 8 -->
+<section class="pg" data-t="02 Solids and liquids" data-ep="2">
+ <div class="strip"><div class="n">02</div><div><small>Episode 2 <span class="stars" data-ep="2"></span></small><h1>Solids and liquids</h1></div></div>
+ <div class="goal"><b>Learning<br>goal</b><div>Tell homogeneous from heterogeneous equilibria, and know what to leave out of K<sub>eq</sub>.</div></div>
+ <div class="cm">
+  <span class="nar">A limestone furnace, about 800 °C</span>
+  <svg class="fig" viewBox="0 0 360 190" id="c5two"></svg>
+  <span class="chem5eq">CaCO₃(s) ⇌ CaO(s) + CO₂(g)</span>
+  <div class="say j" data-mood="happy"><div>The right box has far more rock. So far more CO₂, right?</div></div>
+  <div class="say d" data-mood="point"><div>Count the gas. Same [CO₂] in both sealed boxes.</div></div>
+  <div class="say j" data-mood="confused"><div>More rock changes nothing?!</div></div>
+ </div>
+ <div class="think">
+  <div class="tag">Think first</div>
+  <div class="q"><b>1</b><div>You have 1 cm³ of CaCO₃ and then 10 cm³. Which has more <b>moles per litre of solid</b>? <button class="reveal" data-a="Neither. Ten times the moles sit in ten times the volume. The ratio is the same.">Answer</button></div></div>
+ </div>
+</section>
+
+<!-- 9 -->
+<section class="pg" data-t="02 The rule and why" data-ep="2">
+ <div class="cm">
+  <span class="nar">Why a pure solid never changes</span>
+  <svg class="fig" viewBox="0 0 360 150" id="c5block"></svg>
+ </div>
+ <p>The “concentration” of a pure solid or liquid is fixed by its <b>density</b>. It is a constant, so chemists fold it into K<sub>eq</sub> and do not write it. Water works the same way: 1000 g/L ÷ 18.0 g/mol = <b>55.6 mol/L</b>, always.</p>
+ <div class="board"><h4>What goes into K<sub>eq</sub></h4>
+  <p><b>Put in:</b> gases (g) and dissolved substances (aq).<br><b>Leave out:</b> pure solids (s) and pure liquids (l), including water as the solvent.</p>
+  <span class="chem5eq">CaCO₃(s) ⇌ CaO(s) + CO₂(g)<br>K<sub>eq</sub> = [CO₂]</span>
+  <p><small>The solid must still be there. If all the CaCO₃ is gone, there is no equilibrium.</small></p>
+ </div>
+ <div class="cm">
+  <svg class="fig" viewBox="0 0 360 160" id="c5kinds"></svg>
+  <div class="cap"><b>Homogeneous</b>: everything in one phase. <b>Heterogeneous</b>: two or more phases.</div>
+ </div>
+ <div class="side tip"><b>How we know</b><span>Seal different amounts of CaCO₃ and CaO in furnaces at the same temperature. Every one settles at the same CO₂ concentration, about 0.0027 M near 800 °C (rounded).</span></div>
+</section>
+
+<!-- 10 -->
+<section class="pg" data-t="02 Examples 4–6" data-ep="2">
+ <div class="ex"><h4><span>Example 4</span>Mixed phases <em class="on">on-ramp</em></h4>
+  <div class="sol"><b>Q</b>Fe₃O₄(s) + 4H₂(g) ⇌ 3Fe(s) + 4H₂O(g)<br>
+  Cross out Fe₃O₄(s) and Fe(s).<span class="why">Pure solids.</span>
+  Keep H₂(g) and H₂O(g).<span class="why">Water is a gas here.</span>
+  <div class="ans chem5f"><span>K<sub>eq</sub> = <span class="fr"><span>[H₂O]⁴</span><span>[H₂]⁴</span></span></span></div></div></div>
+ <div class="ex"><h4><span>Example 5</span>Calculate with a solid</h4>
+  <div class="sol"><b>Q</b>NH₄Cl(s) ⇌ NH₃(g) + HCl(g). A sealed 2.0 L flask holds some white solid, 0.010 mol NH₃ and 0.010 mol HCl at equilibrium (made-up values).<br>
+  [NH₃] = [HCl] = 0.010 ÷ 2.0 = 0.0050 M<span class="why">Moles to mol/L first.</span>
+  K<sub>eq</sub> = [NH₃][HCl]<span class="why">The solid is left out; there is no denominator.</span>
+  = 0.0050 × 0.0050 = 2.5 × 10⁻⁵
+  <div class="ans"><span>K<sub>eq</sub> = 2.5 × 10⁻⁵</span></div></div></div>
+ <div class="ex"><h4><span>Example 6</span>Metals in solution</h4>
+  <div class="sol"><b>Q</b>Zn(s) + Cu²⁺(aq) ⇌ Zn²⁺(aq) + Cu(s). K<sub>eq</sub> is about 10³⁷ at 25 °C. Write it and explain what it means.<br>
+  <span class="chem5f">K<sub>eq</sub> = <span class="fr"><span>[Zn²⁺]</span><span>[Cu²⁺]</span></span></span><span class="why">Both metals are solids.</span>
+  The top is about 10³⁷ times the bottom.<span class="why">Huge K: products strongly favoured.</span>
+  <div class="ans">zinc takes practically all the Cu²⁺ out</div></div></div>
+</section>
+
+<!-- 11 -->
+<section class="pg" data-t="02 Practice and mistakes" data-ep="2">
+ <div class="prob"><h4>Problem set 2: write K<sub>eq</sub></h4>
+  <div class="parts">
+   <div class="part">(1) C(s) + CO₂(g) ⇌ 2CO(g) <button class="reveal" data-a="Keq = [CO]² / [CO₂]">Answer</button></div>
+   <div class="part">(2) Br₂(l) ⇌ Br₂(g) <button class="reveal" data-a="Keq = [Br₂(g)]">Answer</button></div>
+   <div class="part">(3) Ag⁺(aq) + Cl⁻(aq) ⇌ AgCl(s) <button class="reveal" data-a="Keq = 1 / ([Ag⁺][Cl⁻]). The only product is a solid, so the top is 1.">Answer</button></div>
+   <div class="part">(4) CH₃COOH(aq) + H₂O(l) ⇌ CH₃COO⁻(aq) + H₃O⁺(aq) <button class="reveal" data-a="Keq = [CH₃COO⁻][H₃O⁺] / [CH₃COOH]. Water is the solvent, a pure liquid: left out.">Answer</button></div>
+   <div class="part">(5) Is (4) homogeneous or heterogeneous? <button class="reveal" data-a="Homogeneous: everything that changes is dissolved in one liquid solution. (1), (2) and (3) each have two phases, so they are heterogeneous.">Answer</button></div>
+  </div>
+ </div>
+ <div class="cm">
+  <div class="say j" data-mood="happy"><div>Water is always left out. Easy!</div></div>
+  <div class="say d shout" data-mood="sad"><div><span class="sfx">Sploosh!</span> Read the state. Steam is a gas.</div></div>
+ </div>
+ <div class="warn"><h4>Common mistake: dropping H₂O(g)</h4>
+  <p style="font-size:14.5px">CO(g) + H₂O(g) ⇌ CO₂(g) + H₂(g)<br><span class="no">K = [CO₂][H₂] ÷ [CO]</span><br><span class="yes">K = [CO₂][H₂] ÷ ([CO][H₂O])</span></p>
+ </div>
+ <div class="further"><div class="tag">Think further</div>
+  <p>A lid comes off a furnace where CaCO₃(s) ⇌ CaO(s) + CO₂(g). What happens to the rock?</p>
+  <div class="part"><button class="reveal" data-a="CO₂ drifts away, so [CO₂] never reaches Keq. The forward reaction keeps going until all the CaCO₃ has turned into CaO.">Show idea</button></div>
+ </div>
+</section>
+
+<!-- 12 -->
+<section class="pg" data-t="03 ICE tables" data-ep="3">
+ <div class="strip"><div class="n">03</div><div><small>Episode 3 <span class="stars" data-ep="3"></span></small><h1>ICE tables</h1></div></div>
+ <div class="goal"><b>Learning<br>goal</b><div>Find equilibrium concentrations, or K<sub>eq</sub>, from starting amounts.</div></div>
+ <p class="lead">You can easily measure what you put in. ICE tables work out what is there at the end.</p>
+ <div class="cm">
+  <span class="nar">The purple flask, about 450 °C</span>
+  <svg class="fig" viewBox="0 0 360 170" id="c5hi"></svg>
+  <span class="chem5eq">H₂(g) + I₂(g) ⇌ 2HI(g)</span>
+  <div class="say j" data-mood="think"><div>I put in 0.50 M H₂ and 0.50 M I₂. The purple fades, and at the end there is 0.11 M H₂. But K needs all three!</div></div>
+  <div class="say d" data-mood="happy"><div>One measurement is enough. The equation tells you the rest.</div></div>
+ </div>
+ <div class="think">
+  <div class="tag">Think first</div>
+  <div class="q"><b>1</b><div>How much H₂ was used? How much I₂ must be left? <button class="reveal" data-a="0.50 − 0.11 = 0.39 M of H₂ used. One I₂ is used for each H₂, so 0.11 M I₂ is left.">Answer</button></div></div>
+  <div class="q"><b>2</b><div>How much HI was made? <button class="reveal" data-a="Two HI for each H₂: 2 × 0.39 = 0.78 M.">Answer</button></div></div>
+ </div>
+</section>
+
+<!-- 13 -->
+<section class="pg" data-t="03 The ICE method" data-ep="3">
+ <div class="board"><h4>ICE = Initial, Change, Equilibrium</h4>
+  <p>❶ Balance the equation. Turn moles into mol/L.<br>❷ <b>I</b>: starting concentrations.<br>❸ <b>C</b>: changes, in the ratio of the coefficients. Reactants and products have <b>opposite signs</b>.<br>❹ <b>E</b> = I + C.<br>❺ Put the <b>E row only</b> into K<sub>eq</sub>.</p>
+ </div>
+ <table class="tbl"><tr><th>M</th><th>H₂</th><th>I₂</th><th>2HI</th></tr>
+  <tr><td><b>I</b></td><td>0.50</td><td>0.50</td><td>0</td></tr>
+  <tr><td><b>C</b></td><td>−0.39</td><td>−0.39</td><td>+0.78</td></tr>
+  <tr><td><b>E</b></td><td>0.11</td><td>0.11</td><td>0.78</td></tr></table>
+ <span class="chem5eq">K<sub>eq</sub> = <span class="fr"><span>(0.78)²</span><span>(0.11)(0.11)</span></span> = 50</span>
+ <div class="cm">
+  <svg class="fig" viewBox="0 0 360 190" id="c5bars"></svg>
+  <div class="cap">Start and end of the purple flask</div>
+ </div>
+ <div class="side"><b>Why?</b><span>Atoms are not lost. Each H₂ that disappears gives its two H atoms to two HI. So the changes must follow the coefficients, even though the starting amounts can be anything.</span></div>
+</section>
+
+<!-- 14 -->
+<section class="pg" data-t="03 Examples 7–8" data-ep="3">
+ <div class="ex"><h4><span>Example 7</span>Find K<sub>eq</sub> <em class="on">on-ramp</em></h4>
+  <div class="sol"><b>Q</b>4.0 mol SO₂ and 2.0 mol O₂ go into a 2.0 L flask. At equilibrium [SO₃] = 1.60 M (made-up values).<br>2SO₂(g) + O₂(g) ⇌ 2SO₃(g)
+  <table class="tbl"><tr><th>M</th><th>2SO₂</th><th>O₂</th><th>2SO₃</th></tr><tr><td>I</td><td>2.00</td><td>1.00</td><td>0</td></tr><tr><td>C</td><td>−1.60</td><td>−0.80</td><td>+1.60</td></tr><tr><td>E</td><td>0.40</td><td>0.20</td><td>1.60</td></tr></table>
+  <span class="why">4.0 mol ÷ 2.0 L = 2.00 M. O₂ changes by half as much as SO₂.</span>
+  <span class="chem5f">K<sub>eq</sub> = <span class="fr"><span>(1.60)²</span><span>(0.40)²(0.20)</span></span></span> = 2.56 ÷ 0.032 = 80
+  <div class="ans"><span>K<sub>eq</sub> = 80</span></div></div></div>
+ <div class="ex"><h4><span>Example 8</span>Find the equilibrium amounts <em class="tr">uses x</em></h4>
+  <div class="sol"><b>Q</b>H₂(g) + I₂(g) ⇌ 2HI(g), K<sub>eq</sub> = 49 (made-up, another temperature). Start: 0.90 M H₂, 0.90 M I₂.
+  <table class="tbl"><tr><th>M</th><th>H₂</th><th>I₂</th><th>2HI</th></tr><tr><td>I</td><td>0.90</td><td>0.90</td><td>0</td></tr><tr><td>C</td><td>−x</td><td>−x</td><td>+2x</td></tr><tr><td>E</td><td>0.90 − x</td><td>0.90 − x</td><td>2x</td></tr></table>
+  <span class="chem5f">49 = <span class="fr"><span>(2x)²</span><span>(0.90 − x)²</span></span></span>
+  <span class="why">The right side is a perfect square: take the square root.</span>
+  7 = 2x ÷ (0.90 − x), so 6.3 − 7x = 2x, x = 0.70<span class="why">Only the positive root makes sense.</span>
+  Check: 1.40² ÷ 0.20² = 49 ✓
+  <div class="ans">H₂ = I₂ = 0.20 M, HI = 1.40 M</div></div></div>
+</section>
+
+<!-- 15 -->
+<section class="pg" data-t="03 Trial Keq and Together" data-ep="3">
+ <h2 class="sec"><span>Which way will it go? Trial K<sub>eq</sub></span></h2>
+ <p>Put the concentrations you have <b>right now</b> into the K expression. The result is the <b>trial K<sub>eq</sub></b> (also called the reaction quotient, Q). You will use the same test in the next chapter to predict whether a precipitate forms.</p>
+ <div class="cm">
+  <svg class="fig" viewBox="0 0 360 130" id="c5qk"></svg>
+ </div>
+ <div class="ex"><h4><span>Example 9</span>Check the direction</h4>
+  <div class="sol"><b>Q</b>Same reaction, K<sub>eq</sub> = 49. A flask holds [H₂] = [I₂] = 0.10 M and [HI] = 1.00 M.<br>
+  Trial = 1.00² ÷ (0.10 × 0.10) = 100<br>
+  100 &gt; 49: too much product.<span class="why">To shrink the fraction, HI must be used up.</span>
+  <div class="ans">shifts left</div></div></div>
+ <div class="together">
+  <div class="tag">Together</div>
+  <p>CO(g) + Cl₂(g) ⇌ COCl₂(g). Start 0.50 M CO and 0.50 M Cl₂. At the end [COCl₂] = 0.30 M. Tap a tile, then a box.</p>
+  <table class="tbl"><tr><th>M</th><th>CO</th><th>Cl₂</th><th>COCl₂</th></tr>
+   <tr><td>I</td><td>0.50</td><td>0.50</td><td>0</td></tr>
+   <tr><td>C</td><td><span class="blank" data-k="−0.30"></span></td><td>−0.30</td><td><span class="blank" data-k="+0.30"></span></td></tr>
+   <tr><td>E</td><td><span class="blank" data-k="0.20"></span></td><td>0.20</td><td>0.30</td></tr></table>
+  <p>K<sub>eq</sub> = 0.30 ÷ (0.20 × 0.20) = <span class="blank" data-k="7.5"></span></p>
+  <div class="picks"><button>0.20</button><button>+0.30</button><button>1.5</button><button>7.5</button><button>−0.30</button><button>+0.60</button></div>
+  <p class="done">All four fit: the reactants fall by 0.30 M, the product rises by 0.30 M, and K<sub>eq</sub> = 7.5.</p>
+ </div>
+</section>
+
+<!-- 16 -->
+<section class="pg" data-t="03 Practice and mistakes" data-ep="3">
+ <div class="prob"><h4>Problem set 3</h4>
+  <div class="parts">
+   <div class="part">(1) PCl₅(g) ⇌ PCl₃(g) + Cl₂(g). Start 1.00 M PCl₅; end 0.20 M PCl₃. Find K<sub>eq</sub>. <button class="reveal" data-a="PCl₅ = 0.80, PCl₃ = Cl₂ = 0.20. Keq = 0.040 / 0.80 = 0.050">Answer</button></div>
+   <div class="part">(2) CO + H₂O ⇌ CO₂ + H₂ (all gases), K<sub>eq</sub> = 4.0. Start 0.60 M CO and 0.60 M H₂O. Find [H₂]. <button class="reveal" data-a="4.0 = x² / (0.60 − x)², so 2 = x / (0.60 − x), x = 0.40 M.">Answer</button></div>
+   <div class="part">(3) H₂ + I₂ ⇌ 2HI, K<sub>eq</sub> = 49. Start with only 0.90 M HI. Find [H₂]. <button class="reveal" data-a="E: H₂ = I₂ = x, HI = 0.90 − 2x. 7 = (0.90 − 2x) / x, so 9x = 0.90, x = 0.10 M. HI = 0.70 M.">Answer</button></div>
+   <div class="part">(4) K<sub>eq</sub> = 49, mixture [H₂] = 0.50, [I₂] = 0.50, [HI] = 0.50. Which way? <button class="reveal" data-a="Trial = 0.25 / 0.25 = 1.0. Less than 49, so it shifts right.">Answer</button></div>
+   <div class="part">(5) 2NO₂ ⇌ N₂O₄: NO₂ falls by 0.040 M. What is the change in N₂O₄? <button class="reveal" data-a="+0.020 M: one N₂O₄ for every two NO₂.">Answer</button></div>
+  </div>
+ </div>
+ <div class="cm">
+  <div class="say j" data-mood="proud"><div>For the SO₃ flask I used 2.00, 1.00 and 1.60. K = 0.64. Quick!</div></div>
+  <div class="say d shout" data-mood="sad"><div><span class="sfx">Wrong row!</span> Those I values are gone.</div></div>
+ </div>
+ <div class="warn"><h4>Common mistake: starting values in K<sub>eq</sub></h4>
+  <p style="font-size:14.5px"><span class="no">(1.60)² ÷ ((2.00)² × 1.00) = 0.64</span><br><span class="yes">(1.60)² ÷ ((0.40)² × 0.20) = 80</span><br>Only the <b>E</b> row belongs in K<sub>eq</sub>.</p>
+ </div>
+ <div class="further"><div class="tag">Think further</div>
+  <p>Start the H₂ + I₂ flask with 0.90 M of each, or with 1.80 M HI only. Why must both end the same?</p>
+  <div class="part"><button class="reveal" data-a="They hold the same atoms in the same volume (0.90 M H₂ + 0.90 M I₂ can make exactly 1.80 M HI), and K is the same. So there is only one equilibrium mixture: 0.20, 0.20, 1.40.">Show idea</button></div>
+ </div>
+</section>
+
+<!-- 17 -->
+<section class="pg" data-t="04 What changes Keq" data-ep="4">
+ <div class="strip"><div class="n">04</div><div><small>Episode 4 <span class="stars" data-ep="4"></span></small><h1>What changes K<sub>eq</sub></h1></div></div>
+ <div class="goal"><b>Learning<br>goal</b><div>Know which changes move the equilibrium, and the one change that moves K<sub>eq</sub> itself.</div></div>
+ <div class="cm">
+  <span class="nar">Jun pokes the flask</span>
+  <svg class="fig" viewBox="0 0 360 140" id="c5poke"></svg>
+  <div class="say j" data-mood="cheer"><div>I added H₂. It shifted right and made more HI. So K got bigger!</div></div>
+  <div class="say d" data-mood="point"><div>Calculate before you cheer.</div></div>
+ </div>
+ <table class="tbl"><tr><th>M (K<sub>eq</sub> = 49)</th><th>H₂</th><th>I₂</th><th>HI</th><th>fraction</th></tr>
+  <tr><td>old equilibrium</td><td>0.200</td><td>0.200</td><td>1.400</td><td><b>49</b></td></tr>
+  <tr><td>H₂ just added</td><td>0.650</td><td>0.200</td><td>1.400</td><td>15</td></tr>
+  <tr><td>new equilibrium</td><td>0.546</td><td>0.096</td><td>1.607</td><td><b>49</b></td></tr></table>
+ <div class="think">
+  <div class="tag">Think first</div>
+  <div class="q"><b>1</b><div>The fraction dropped to 15. Why did the reaction go right? <button class="reveal" data-a="The fraction was too small, so more HI had to form (and H₂ and I₂ be used) until it was 49 again.">Answer</button></div></div>
+ </div>
+</section>
+
+<!-- 18 -->
+<section class="pg" data-t="04 Concentration and volume" data-ep="4">
+ <p>Adding or removing a substance changes the <b>trial</b> value for a moment. The reaction then shifts until the fraction equals the <b>same K<sub>eq</sub></b>. That is <i>why</i> Le Châtelier’s principle works.</p>
+ <h2 class="sec">Squeeze the flask</h2>
+ <div class="cm">
+  <svg class="fig" viewBox="0 0 360 220" id="c5squeeze"></svg>
+  <div class="cap"><b>N₂O₄ ⇌ 2NO₂</b> at 100 °C: the volume is halved at the dashed line</div>
+ </div>
+ <table class="tbl"><tr><th></th><th>[N₂O₄]</th><th>[NO₂]</th><th>[NO₂]²/[N₂O₄]</th></tr>
+  <tr><td>before</td><td>0.040</td><td>0.120</td><td>0.36</td></tr>
+  <tr><td>just squeezed</td><td>0.080</td><td>0.240</td><td>0.72</td></tr>
+  <tr><td>new equilibrium</td><td>0.103</td><td>0.193</td><td>0.36</td></tr></table>
+ <p style="font-size:14.5px">Both concentrations doubled, but NO₂ is squared, so the fraction doubled. 0.72 &gt; 0.36: shift <b>left</b>, toward fewer gas moles. (The last row is rounded.)</p>
+ <div class="side"><b>Note</b><span>H₂ + I₂ ⇌ 2HI has 2 gas moles on each side. Squeezing multiplies top and bottom by the same amount, so nothing shifts.</span></div>
+</section>
+
+<!-- 19 -->
+<section class="pg" data-t="04 Temperature and catalysts" data-ep="4">
+ <div class="board"><h4>Only temperature changes K<sub>eq</sub></h4>
+  <p><b>Endothermic</b> forward (ΔH &gt; 0): heating makes K<sub>eq</sub> <b>bigger</b>.</p>
+  <p><b>Exothermic</b> forward (ΔH &lt; 0): heating makes K<sub>eq</sub> <b>smaller</b>.</p>
+  <p>Concentration, pressure, volume and catalysts: K<sub>eq</sub> <b>unchanged</b>.</p>
+ </div>
+ <div class="cm">
+  <svg class="fig" viewBox="0 0 360 210" id="c5temp"></svg>
+  <div class="cap">N₂O₄ ⇌ 2NO₂, ΔH = +57 kJ: K<sub>eq</sub> rises with temperature (simple model values)</div>
+ </div>
+ <p><b>Why:</b> K<sub>eq</sub> = k<sub>f</sub> ÷ k<sub>r</sub>. Heating speeds both, but it speeds up the direction with the bigger activation energy (the endothermic one) more. The ratio changes.</p>
+ <div class="cm">
+  <svg class="fig" viewBox="0 0 360 150" id="c5cat"></svg>
+  <div class="say d" data-mood="happy"><div>A catalyst lowers <b>both</b> hills by the same amount (<a href="chem3.html">chapter 3</a>), so it multiplies <b>both</b> k values by the same factor. The factor cancels in the ratio.</div></div>
+ </div>
+</section>
+
+<!-- 20 -->
+<section class="pg" data-t="04 Examples 10–12" data-ep="4">
+ <div class="ex"><h4><span>Example 10</span>Which way does K go? <em class="on">on-ramp</em></h4>
+  <div class="sol"><b>Q</b>2SO₂(g) + O₂(g) ⇌ 2SO₃(g), ΔH = −198 kJ. The temperature is raised.<br>
+  Forward is exothermic.<span class="why">ΔH is negative.</span>
+  Heating shifts left: less SO₃ on top, more SO₂ and O₂ below.
+  <div class="ans"><span>K<sub>eq</sub> gets smaller</span></div></div></div>
+ <div class="ex"><h4><span>Example 11</span>Find ΔH’s sign from data</h4>
+  <div class="sol"><b>Q</b>A ⇌ B has K<sub>eq</sub> = 2.0 at 300 K and 8.0 at 400 K (made-up).<br>
+  Heating made K bigger, so more product formed.
+  Heating favours the endothermic direction.<span class="why">From chapter 4.</span>
+  <div class="ans">forward is endothermic, ΔH &gt; 0</div></div></div>
+ <div class="ex"><h4><span>Example 12</span>Four changes at once <em class="tr">exam style</em></h4>
+  <div class="sol"><b>Q</b>N₂(g) + 3H₂(g) ⇌ 2NH₃(g), ΔH = −92 kJ. For each change give the shift and K<sub>eq</sub>.
+  <table class="tbl"><tr><th>change</th><th>shift</th><th>K<sub>eq</sub></th></tr>
+   <tr><td>add N₂</td><td>right</td><td>same</td></tr>
+   <tr><td>halve the volume</td><td>right</td><td>same</td></tr>
+   <tr><td>add iron catalyst</td><td>none</td><td>same</td></tr>
+   <tr><td>heat</td><td>left</td><td>smaller</td></tr></table>
+  <span class="why">Volume: 4 gas moles on the left, 2 on the right. Only heating changes K.</span>
+  <div class="ans"><span>only temperature touches K<sub>eq</sub></span></div></div></div>
+</section>
+
+<!-- 21 -->
+<section class="pg" data-t="04 Practice and mistakes" data-ep="4">
+ <div class="prob"><h4>Problem set 4</h4>
+  <div class="parts">
+   <div class="part">(1) N₂(g) + O₂(g) ⇌ 2NO(g), ΔH = +181 kJ. Heat it. K<sub>eq</sub>? <button class="reveal" data-a="Bigger: the forward reaction is endothermic.">Answer</button></div>
+   <div class="part">(2) Remove some NO from that flask. K<sub>eq</sub>? <button class="reveal" data-a="Unchanged. The reaction shifts right until the same value returns.">Answer</button></div>
+   <div class="part">(3) K<sub>eq</sub> falls when a reaction is cooled. Sign of ΔH? <button class="reveal" data-a="Positive: cooling shifts toward the exothermic (reverse) side, so the forward reaction is endothermic.">Answer</button></div>
+   <div class="part">(4) A catalyst makes k<sub>f</sub> 1000 times bigger. What happens to k<sub>r</sub>? <button class="reveal" data-a="It also becomes 1000 times bigger, so Keq = kf / kr is unchanged.">Answer</button></div>
+   <div class="part">(5) K<sub>eq</sub> = 80, trial value 120. Which way, and does K<sub>eq</sub> change? <button class="reveal" data-a="Shift left. Keq stays 80; the trial value falls to meet it.">Answer</button></div>
+  </div>
+ </div>
+ <div class="cm">
+  <div class="say j" data-mood="happy"><div>Shift right means K goes up. Always.</div></div>
+  <div class="say d shout" data-mood="sad"><div><span class="sfx">Nope!</span> Only if temperature caused the shift.</div></div>
+ </div>
+ <div class="warn"><h4>Common mistake: “a shift changes K”</h4>
+  <p style="font-size:14.5px"><span class="no">Adding reactant increases K<sub>eq</sub>.</span><br><span class="yes">The mixture changes; K<sub>eq</sub> does not. Only temperature changes it.</span></p>
+ </div>
+ <div class="further"><div class="tag">Think further</div>
+  <p>The Haber process loses K when heated, but still runs at 400–500 °C. Why accept a smaller K?</p>
+  <div class="part"><button class="reveal" data-a="K says how far, not how fast. A warm reactor reaches equilibrium quickly; removing NH₃ and recycling the gases makes up for the smaller yield (chapter 4).">Show idea</button></div>
+ </div>
+</section>
+
+<!-- 22 -->
+<section class="pg explore" data-t="Explore: limestone">
+ <div class="strip"><div class="n">✦</div><div><small>Explore &amp; connect</small><h1>Limestone, from quarry to cave</h1></div></div>
+ <p>Limestone is mostly CaCO₃. BC has a lot of it: large quarries on <b>Texada Island</b> dig it out, and water has carved caves into it on Vancouver Island, such as the <b>Horne Lake Caves</b>.</p>
+ <div class="cm">
+  <span class="nar">The lime kiln</span>
+  <svg class="fig" viewBox="0 0 360 180" id="c5kiln"></svg>
+  <p style="font-size:14.5px">Heating limestone makes lime, CaO, used in cement and in industry. K<sub>eq</sub> = [CO₂] grows as the kiln gets hotter (endothermic), and moving gas sweeps the CO₂ away, so the trial value stays below K<sub>eq</sub>. The reaction runs to the end.</p>
+ </div>
+ <div class="cm">
+  <span class="nar">Drip… drip…</span>
+  <svg class="fig" viewBox="0 0 360 200" id="c5cave"></svg>
+  <span class="chem5eq">CaCO₃(s) + CO₂(aq) + H₂O(l) ⇌ Ca²⁺(aq) + 2HCO₃⁻(aq)<br><br>K<sub>eq</sub> = <span class="fr"><span>[Ca²⁺][HCO₃⁻]²</span><span>[CO₂]</span></span></span>
+  <p style="font-size:14.5px">Rainwater soaking through soil picks up CO₂ and dissolves a little rock (shift right). In the cave, the air holds less CO₂, so CO₂ leaves the drop. The trial value becomes too big, the reaction shifts left, and solid CaCO₃ is left behind: a <b>stalactite</b>, very slowly.</p>
+ </div>
+ <div class="think"><div class="tag">Think</div>
+  <div class="q"><b>1</b><div>Why are CaCO₃ and H₂O missing from that K<sub>eq</sub>? <button class="reveal" data-a="One is a pure solid, the other the solvent (a pure liquid). Their concentrations are constant.">Answer</button></div></div>
+  <div class="q"><b>2</b><div>White scale builds up inside a kettle in hard-water places. Heating drives CO₂ out. Explain. <button class="reveal" data-a="With less CO₂ in the water the trial value is too big, so the reaction shifts left and CaCO₃ settles out.">Answer</button></div></div>
+ </div>
+</section>
+
+<!-- 23 -->
+<section class="pg tool" data-t="Tech tool: the K finder">
+ <div class="strip"><div class="n">⚙</div><div><small>Tech tool</small><h1>The K finder</h1></div></div>
+ <p style="font-size:15px"><b>H₂(g) + I₂(g) ⇌ 2HI(g)</b>, K<sub>eq</sub> = 49 (fixed temperature, made-up value). Choose what goes in. The tool finds the trial value and the equilibrium mixture.</p>
+ <svg class="fig" viewBox="0 0 360 220" id="c5tool"></svg>
+ <label>start H₂: <span id="c5av">0.90</span> M</label><input type="range" id="c5a" min="0" max="1" step="0.05" value="0.9">
+ <label>start I₂: <span id="c5bv">0.90</span> M</label><input type="range" id="c5b" min="0" max="1" step="0.05" value="0.9">
+ <label>start HI: <span id="c5hv">0.00</span> M</label><input type="range" id="c5h" min="0" max="1" step="0.05" value="0">
+ <div class="read">
+  <div>trial value at start<b id="c5q">0</b></div>
+  <div>shift<b id="c5s">right →</b></div>
+  <div>end [H₂], [I₂], [HI]<b id="c5e">0.20, 0.20, 1.40</b></div>
+  <div>fraction at the end<b id="c5k">49</b></div>
+ </div>
+ <div class="cm"><div class="say d" data-mood="point"><div>Missions: make it shift left. Then find two different starts that end in the same mixture.</div></div></div>
+</section>
+
+<!-- 24 -->
+<section class="pg review" data-t="Review: summary and Basic">
+ <div class="strip"><div class="n">✔</div><div><small>Chapter 5 · The equilibrium constant</small><h1>Review</h1></div></div>
+ <div class="board"><h4>Delta’s summary</h4>
+  <p>❶ K<sub>eq</sub> = products over reactants, coefficients as powers.</p>
+  <p>❷ Big K: mostly products. Small K: mostly reactants.</p>
+  <p>❸ Leave out (s) and (l). Keep (g) and (aq).</p>
+  <p>❹ ICE: only the E row goes into K<sub>eq</sub>.</p>
+  <p>❺ Trial &lt; K: shift right. Trial &gt; K: shift left.</p>
+  <p>❻ Only temperature changes K<sub>eq</sub>.</p>
+ </div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>01 &nbsp;K<sub>eq</sub> for 2NO(g) + O₂(g) ⇌ 2NO₂(g) is…</h4>
+  <div class="mc">
+   <button data-r="Products on top, each coefficient as a power: [NO₂]² over [NO]²[O₂].">[NO₂]² ÷ ([NO]²[O₂])</button>
+   <button data-w="Upside down. That is K for the reverse reaction: if this K were 4, it gives 0.25. Rule: products go on top.">([NO]²[O₂]) ÷ [NO₂]²</button>
+   <button data-w="Used coefficients as multipliers. With [NO₂] = 3, 2[NO₂] is 6 but [NO₂]² is 9. Rule: coefficients become powers.">2[NO₂] ÷ (2[NO] + [O₂])</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>02 &nbsp;K<sub>eq</sub> = 2 × 10⁻⁹. At equilibrium there is…</h4>
+  <div class="mc">
+   <button data-w="Read small as large. 2 × 10⁻⁹ is 0.000000002, far below 1. Rule: K much less than 1 means reactants are favoured.">mostly products</button>
+   <button data-r="K is far below 1, so the bottom of the fraction (reactants) is much bigger.">mostly reactants</button>
+   <button data-w="Equal amounts would give a fraction like 1 for A ⇌ B, not 0.000000002. Rule: the size of K shows which side is favoured.">equal amounts</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>03 &nbsp;Write K<sub>eq</sub> for 2H₂O₂(aq) ⇌ 2H₂O(l) + O₂(g).</h4>
+  <div class="part"><button class="reveal" data-a="Keq = [O₂] / [H₂O₂]². H₂O(l) is a pure liquid (the solvent), so it is left out.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>04 &nbsp;2HI(g) ⇌ H₂(g) + I₂(g). At equilibrium [HI] = 0.70 M, [H₂] = [I₂] = 0.10 M. Find K<sub>eq</sub>.</h4>
+  <div class="part"><button class="reveal" data-a="(0.10 × 0.10) / 0.70² = 0.010 / 0.49 = 0.020. It is 1/49, the reverse of the HI reaction.">Show solution</button></div></div>
+</section>
+
+<!-- 25 -->
+<section class="pg review" data-t="Review: Standard 05–09">
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>05 &nbsp;A ⇌ 2B. Start 1.00 M A, no B. At the end [B] = 0.80 M. K<sub>eq</sub> = ?</h4>
+  <div class="mc">
+   <button data-w="Used the start value of A: 0.64 ÷ 1.00 = 0.64. But 0.40 M of A was used. Rule: only E values go into K.">0.64</button>
+   <button data-w="Took A used = B made: A = 1.00 − 0.80 = 0.20, so 0.64 ÷ 0.20 = 3.2. Each A makes 2 B. Rule: changes follow the coefficients.">3.2</button>
+   <button data-r="B made 0.80, so A used 0.40 and A = 0.60. K = 0.80² ÷ 0.60 = 1.1.">1.1</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>06 &nbsp;C(s) + CO₂(g) ⇌ 2CO(g). You add more C(s). What happens?</h4>
+  <div class="mc">
+   <button data-w="Treated solid carbon like a dissolved reactant. Its concentration stays the same: with [CO] = 0.50 and [CO₂] = 0.25, the trial value is 0.50² ÷ 0.25 = 1.0 before and after. Rule: adding a pure solid causes no shift.">shifts right</button>
+   <button data-r="C(s) is not in Keq = [CO]²/[CO₂], so nothing changes.">no shift, same K</button>
+   <button data-w="K changes only with temperature. 1 g or 10 g of carbon gives the same [CO]²/[CO₂]. Rule: only temperature changes K.">K gets bigger</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>07 &nbsp;Br₂(g) + Cl₂(g) ⇌ 2BrCl(g), K<sub>eq</sub> = 4.0 (made-up). Start 0.60 M Br₂ and 0.60 M Cl₂. Find all three at the end.</h4>
+  <div class="part"><button class="reveal" data-a="4.0 = (2x)² / (0.60 − x)², so 2 = 2x / (0.60 − x), 1.20 − 2x = 2x, x = 0.30. Br₂ = Cl₂ = 0.30 M, BrCl = 0.60 M. Check: 0.36 / 0.09 = 4.0.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>08 &nbsp;PCl₅(g) ⇌ PCl₃(g) + Cl₂(g), K<sub>eq</sub> = 0.050. A flask holds 0.10 M of each. What happens?</h4>
+  <div class="mc">
+   <button data-w="Compared backwards. Trial = 0.010 ÷ 0.10 = 0.10, which is above 0.050, so there is too much product. Rule: trial greater than K, shift left.">shifts right</button>
+   <button data-w="Equal concentrations do not mean equilibrium: the fraction is 0.10, not 0.050. Rule: equilibrium only when trial equals K.">nothing: already at equilibrium</button>
+   <button data-r="Trial = (0.10 × 0.10) / 0.10 = 0.10 is greater than 0.050, so it shifts left.">shifts left</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>09 &nbsp;CO(g) + 2H₂(g) ⇌ CH₃OH(g): K<sub>eq</sub> is 14 at one temperature and 2.0 at a higher one (made-up). Is the forward reaction endothermic or exothermic?</h4>
+  <div class="part"><button class="reveal" data-a="Heating made K smaller, so heating pushed the reaction left, toward the endothermic side. The forward reaction is exothermic.">Show solution</button></div></div>
+</section>
+
+<!-- 26 -->
+<section class="pg review boss" data-t="Boss battle and chapter clear">
+ <div class="strip"><div class="n">☠</div><div><small>Challenge 10–13</small><h1>Boss battle!</h1></div></div>
+ <div class="cm">
+  <svg class="fig" viewBox="0 0 360 140" id="c5boss"></svg>
+  <div class="say d" data-mood="point"><div>Meet the K-Keeper. It guards one number. Get past it.</div></div>
+  <div class="hp" data-hits="4">BOSS HP <i></i></div>
+ </div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>10 &nbsp;2A(g) ⇌ B(g) has K<sub>eq</sub> = 9.0. Find K<sub>eq</sub> for ½B ⇌ A.</h4>
+  <div class="mc">
+   <button data-w="Only flipped: 1 ÷ 9.0 = 0.11. That is B ⇌ 2A. The equation was also halved. Rule: halving coefficients takes the square root of K.">0.11</button>
+   <button data-r="Reverse: 1/9.0 for B ⇌ 2A. Halve it: square root, 1/3 = 0.33.">0.33</button>
+   <button data-w="Only halved: √9.0 = 3.0. That is A ⇌ ½B, the wrong direction. Rule: reversing the equation takes 1 ÷ K.">3.0</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>11 &nbsp;2NH₃(g) ⇌ N₂(g) + 3H₂(g). 2.00 mol NH₃ is put in a 1.00 L flask. At the end [H₂] = 0.60 M. Find K<sub>eq</sub>.</h4>
+  <div class="part"><button class="reveal" data-a="C: H₂ +0.60, N₂ +0.20, NH₃ −0.40. E: NH₃ 1.60, N₂ 0.20, H₂ 0.60. Keq = (0.20 × 0.60³) / 1.60² = 0.0432 / 2.56 = 0.017">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>12 &nbsp;H₂ + I₂ ⇌ 2HI, K<sub>eq</sub> = 49. At equilibrium [H₂] = 0.10 M and [I₂] = 0.40 M. [HI] = ?</h4>
+  <div class="mc">
+   <button data-w="Forgot the square root: 49 × 0.10 × 0.40 = 1.96 is [HI]², not [HI]. Check: 1.96² ÷ 0.04 = 96, not 49. Rule: undo the power at the end.">1.96 M</button>
+   <button data-w="Added the reactants: √(49 × 0.50) = 4.9. But 4.9² ÷ 0.04 = 600, not 49. Rule: multiply the terms in K, never add.">4.9 M</button>
+   <button data-r="[HI]² = 49 × 0.10 × 0.40 = 1.96, so [HI] = 1.4 M.">1.4 M</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>13 &nbsp;N₂O₄ ⇌ 2NO₂ is at equilibrium (0.040 M, 0.120 M). The volume is suddenly doubled. Find the trial value, the shift and the final K<sub>eq</sub>.</h4>
+  <div class="part"><button class="reveal" data-a="Concentrations halve: 0.020 and 0.060. Trial = 0.0036 / 0.020 = 0.18, below 0.36, so shift right (more gas moles). Temperature is unchanged, so Keq ends at 0.36.">Show solution</button></div></div>
+ <div class="cm clear">
+  <span class="sfx">CHAPTER CLEAR!</span>
+  <svg viewBox="0 0 80 80" data-who="j" data-mood="cheer" style="width:90px;height:90px;display:block;margin:6px auto"></svg>
+  <p style="font-weight:800">Stars collected: <span class="startotal">0</span></p>
+  <p style="font-size:14px">Next: <b>Solubility</b>, where K gets a new name, K<sub>sp</sub>.</p>
+ </div>
+</section>
+</div>
+
+<nav id="bar"><button id="prev">‹</button><button id="cbtn">Contents</button><span id="pno"></span><button class="nx" id="next">Next ›</button></nav>
+<div id="toc"><div><h3>Contents</h3><div id="tocl"></div></div></div>
+<script src="book.js"></script>
+<script src="toon.js"></script>
+<script>
+/* chapter 5 pictures and the K finder */
+const chem5_T='#16a39a',chem5_C='#ef5f6b',chem5_B='#2f7de1',chem5_V='#7a5cd6',chem5_N='#a4501c';
+const chem5_r=(x,y,w,h,f='#fff',r=8)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${f}" stroke="${INK}" stroke-width="2"/>`;
+const chem5_dot=(x,y,r,c)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" stroke="${INK}" stroke-width="1"/>`;
+/* a sealed flask with n dots of colour c, scattered in a fixed pattern */
+const chem5_dots=(x,y,w,h,n,c,r=4,seed=1)=>{let s='';for(let i=0;i<n;i++){const a=((i*.618+seed*.13)%1),b=((i*.414+seed*.29)%1);s+=chem5_dot((x+r+2+a*(w-2*r-4)).toFixed(1),(y+r+2+b*(h-2*r-4)).toFixed(1),r,c)}return s};
+
+{let s='';[['A',24,'#f3e3d3'],['B',138,'#e2b894'],['C',252,'#c9793f']].forEach(([n,x,f],i)=>{s+=`<path d="M${x+30} 14h24v34l28 60q6 16-12 16h-56q-18 0-12-16l28-60z" fill="${f}" stroke="${INK}" stroke-width="2.5"/>`+label(x+42,94,'K = 0.36',{s:13,c:'#fff',x:'stroke="#1d2433" stroke-width="3" paint-order="stroke"'})});
+ s+=toonAt('j','wow',4,104,.65)+toonAt('d','point',304,104,.65);S('c5cover',s)}
+
+{let s=bg(180);[['A',14,'0.010','0.060','#f3e3d3'],['B',132,'0.040','0.120','#e2b894'],['C',250,'0.090','0.180','#c9793f']].forEach(([n,x,a,b,f])=>{s+=chem5_r(x,30,96,86,f,16)+chem5_r(x+32,18,32,14,'#8d97a8',3)+label(x+48,80,n,{s:28,c:INK,halo:true})+label(x+48,136,'N₂O₄ '+a+' M')+label(x+48,156,'NO₂ '+b+' M',{c:chem5_N})});
+ s+=label(180,174,'darker brown = more NO₂',{s:11,w:600});S('c5three',s)}
+
+{const p=plot('c5curve',x=>Math.sqrt(.36*Math.max(x,0)),-.014,.108,-.032,.215);
+ let d='';for(let k=0;k<=80;k++){const x=.108*(k/80)**2;d+=(k?'L':'M')+p.X(x).toFixed(1)+' '+p.Y(Math.sqrt(.36*x)).toFixed(1)}
+ S('c5curve',p.svg.replace(/<path d="M[\d.]+ [\d.-]+L[^>]*>/,stroke(d,chem5_B,3))+plotTicks(p,220,[[.02,'0.02'],[.04,'0.04'],[.06,'0.06'],[.08,'0.08'],[.1,'0.10']],[[.06,'0.06'],[.12,'0.12'],[.18,'0.18']])+
+ [[.01,.06,'A'],[.04,.12,'B'],[.09,.18,'C']].map(([x,y,n])=>plotDot(p,x,y)+label(p.X(x)+(n==='A'?14:0),p.Y(y)+(n==='A'?8:-9),n,{halo:true})).join('')+
+ label(p.X(0)+6,14,'[NO₂] (M)',{a:'start',s:11})+label(340,p.Y(0)-8,'[N₂O₄] (M)',{a:'end',s:11}))}
+
+{let s=bg(150)+`<defs><linearGradient id="chem5g"><stop offset="0" stop-color="#2f7de1"/><stop offset=".5" stop-color="#cfd6e2"/><stop offset="1" stop-color="#ef5f6b"/></linearGradient></defs><rect x="20" y="62" width="320" height="18" rx="9" fill="url(#chem5g)" stroke="${INK}" stroke-width="2"/>`;
+ [['10⁻⁶',40],['10⁻³',110],['1',180],['10³',250],['10⁶',320]].forEach(([t,x])=>s+=stroke(`M${x} 62v18`,INK,1.5)+label(x,98,t));
+ s+=label(70,24,'K small',{c:'#1f5fb0',s:14})+label(70,44,'mostly reactants',{s:11})+label(180,24,'K near 1',{s:14})+label(180,44,'both',{s:11})+label(290,24,'K big',{c:'#c0303c',s:14})+label(290,44,'mostly products',{s:11});
+ s+=arrow(150,122,30,122,chem5_B)+arrow(210,122,330,122,chem5_C)+label(180,126,'K',{s:14})+label(180,144,'size of the number',{s:11,w:600});S('c5size',s)}
+
+{let s=bg(190);[[14,156,1,'a little solid'],[190,156,3,'lots of solid']].forEach(([x,w,k,t])=>{s+=chem5_r(x,24,w,136,'#fff',12)+chem5_dots(x+6,30,w-12,58,14,chem5_V,4,1);
+ const h=k===1?20:62;s+=`<path d="M${x+22} 158q${(w-44)/2} ${-2*h} ${w-44} 0z" fill="#c8ccd6" stroke="${INK}" stroke-width="2"/>`+label(x+w/2,154,'CaCO₃ + CaO',{s:11,halo:true})+label(x+w/2,16,t)+label(x+w/2,180,'[CO₂] = 0.0027 M',{c:'#5a3fb0'})});S('c5two',s)}
+
+{let s=bg(150);const cube=(x,y,a)=>chem5_r(x,y,a,a,'#c8ccd6',3)+Array.from({length:((a-4)/12|0)**2},(_,i,q)=>{const n=(a-4)/12|0;return chem5_dot(x+(a-12*n)/2+6+12*(i%n),y+(a-12*n)/2+6+12*(i/n|0),4,'#5b6576')}).join('');
+ s+=cube(48,56,36)+cube(206,20,100)+label(66,112,'1 cm³')+label(256,138,'bigger lump')+label(66,132,'2.71 g/cm³',{s:11,w:600})+label(138,72,'same',{s:13,c:'#0e7c75'})+label(138,90,'packing',{s:13,c:'#0e7c75'})+label(138,108,'27 mol/L',{s:13,c:'#0e7c75'});S('c5block',s)}
+
+{let s=bg(160);s+=chem5_r(16,20,150,102,'#fff',14)+chem5_dots(20,24,142,94,12,chem5_V,5,3)+chem5_dots(20,24,142,94,12,chem5_T,5,7);
+ s+=chem5_r(194,20,150,102,'#fff',14)+chem5_dots(198,24,142,58,14,chem5_V,5,3)+`<path d="M200 120q69-60 138 0z" fill="#c8ccd6" stroke="${INK}" stroke-width="2"/>`;
+ s+=label(91,140,'homogeneous',{s:13})+label(91,155,'all gas',{s:11,w:600})+label(269,140,'heterogeneous',{s:13})+label(269,155,'gas + solid',{s:11,w:600});S('c5kinds',s)}
+
+{let s=bg(170);[[24,'start','#8a4fbf',.85],[222,'at equilibrium','#8a4fbf',.22]].forEach(([x,t,c,o])=>{s+=chem5_r(x,26,114,108,'#fff',20)+`<rect x="${x+2}" y="28" width="110" height="104" rx="18" fill="${c}" opacity="${o}"/>`+label(x+57,156,t)});
+ s+=label(81,84,'H₂ + I₂',{s:15,halo:true})+label(279,74,'mostly HI',{s:15,halo:true})+label(279,96,'some I₂ left',{s:11,halo:true})+arrow(148,80,212,80)+label(180,70,'wait',{s:12})+label(180,16,'purple = I₂ gas');S('c5hi',s)}
+
+{const H=190,Y=v=>150-v*150;let s=bg(H);[['H₂',20,.5,.11],['I₂',132,.5,.11],['HI',244,0,.78]].forEach(([n,x,a,b])=>{
+ s+=chem5_r(x+12,Y(a),34,a*150,'#cfd6e2',2)+chem5_r(x+52,Y(b),34,b*150,chem5_T,2)+label(x+29,Y(a)-6,a.toFixed(2))+label(x+69,Y(b)-6,b.toFixed(2),{c:'#0e7c75'})+label(x+49,168,n,{s:14})});
+ s+=stroke('M16 150H344','#5b6576',1.5)+label(180,184,'grey = initial, teal = equilibrium (M)',{s:11,w:600});S('c5bars',s)}
+
+{let s=bg(130)+stroke('M20 66H340','#5b6576',3)+chem5_dot(180,66,9,'#ffc93c')+label(180,96,'trial = K',{s:13})+label(180,112,'at equilibrium',{s:11,w:600});
+ s+=label(66,96,'trial < K',{s:13,c:'#1f5fb0'})+label(66,112,'too little product',{s:11,w:600})+label(294,96,'trial > K',{s:13,c:'#c0303c'})+label(294,112,'too much product',{s:11,w:600});
+ s+=arrow(40,44,150,44,chem5_B,4)+label(95,32,'shift right →',{c:'#1f5fb0'})+arrow(320,44,210,44,chem5_C,4)+label(265,32,'← shift left',{c:'#c0303c'});S('c5qk',s)}
+
+{let s=bg(140)+chem5_r(130,30,100,96,'#f0e6fa',22)+chem5_r(164,18,32,14,'#8d97a8',3)+chem5_dots(136,40,88,80,16,'#8a4fbf',5,4);
+ s+=label(52,38,'more H₂!',{s:14,c:'#c0303c'})+arrow(66,50,126,62,chem5_C,4)+toonAt('j','cheer',20,60,.9)+toonAt('d','think',268,58,.9)+label(304,36,'K = ?',{s:16});S('c5poke',s)}
+
+{/* volume halved at t = 4: jump, then slide to the new equilibrium */
+ const u=t=>1-Math.exp(-(t-4)/1.1),p=plot('c5squeeze',()=>0,-1.6,10.8,-.045,.29);
+ const line=(f,a,b,c)=>{let d='';for(let k=0;k<=60;k++){const t=a+(b-a)*k/60;d+=(k?'L':'M')+p.X(t).toFixed(1)+' '+p.Y(f(t)).toFixed(1)}return stroke(d,c,3)};
+ const no2=t=>.240+(.1930-.240)*u(t),n2=t=>.080+(.1035-.080)*u(t);
+ S('c5squeeze',bg(220)+stroke(`M${p.X(0)} 10V${p.Y(0)}H344`,'#9aa3b2',1.5)+plotTicks(p,220,[],[[.04,'0.04'],[.12,'0.12'],[.2,'0.20']])+
+ line(()=>.04,0,4,chem5_V)+line(n2,4,10,chem5_V)+line(()=>.12,0,4,chem5_N)+line(no2,4,10,chem5_N)+stroke(`M${p.X(4)} ${p.Y(.04)}V${p.Y(.08)}`,chem5_V,3)+stroke(`M${p.X(4)} ${p.Y(.12)}V${p.Y(.24)}`,chem5_N,3)+
+ stroke(`M${p.X(4)} 14V${p.Y(0)}`,'#5b6576',1,'stroke-dasharray="4 4"')+label(p.X(1.6),p.Y(.12)-8,'NO₂ 0.120',{c:chem5_N})+label(p.X(1.6),p.Y(.04)-8,'N₂O₄ 0.040',{c:'#5a3fb0'})+
+ label(p.X(4)+6,p.Y(.24)-6,'0.240',{a:'start',c:chem5_N})+label(p.X(9),p.Y(.193)-8,'0.193',{c:chem5_N})+label(p.X(9),p.Y(.1035)-8,'0.103',{c:'#5a3fb0'})+label(p.X(0)+6,16,'M',{a:'start'})+label(340,214,'time →',{a:'end',s:11}))}
+
+{const pts=[[60,.039],[80,.127],[100,.36],[120,.92]],K=T=>.36*Math.exp(57200/8.314*(1/373.15-1/(T+273.15))),p=plot('c5temp',K,44,121,-.14,1.06);
+ /* the engine's y axis sits at x = 0, far off this picture, so draw our own */
+ let s=bg(210)+`<path d="${p.svg.match(/d="(M[\d.]+ [\d.-]+L[^"]+)"/)[1]}" fill="none" stroke="${chem5_C}" stroke-width="3"/>`+stroke(`M${p.X(52)} 12V${p.Y(0)}H344`,'#5b6576',1.5);
+ [0,.25,.5,.75,1].forEach(v=>s+=stroke(`M${p.X(52)-4} ${p.Y(v)}h8`,'#5b6576',1.5)+label(p.X(52)-8,p.Y(v)+4,v,{a:'end',s:11,w:600}));
+ pts.forEach(([T,v])=>s+=chem5_dot(p.X(T),p.Y(v),5,chem5_C)+label(p.X(T)-4,p.Y(v)-10,T===60?'0.039':T===80?'0.13':v.toFixed(2),{halo:true})+label(p.X(T),p.Y(0)+15,T,{s:11,w:600}));
+ S('c5temp',s+label(p.X(52)+8,18,'Keq',{a:'start'})+label(200,206,'temperature (°C)',{s:11}))}
+
+{const col=(x,t,a,b,f)=>chem5_r(x,30,146,100,f,12)+label(x+73,20,t,{s:13})+label(x+73,60,'kf = '+a,{s:14})+label(x+73,86,'kr = '+b,{s:14})+label(x+73,116,'kf ÷ kr = 0.36',{c:'#0e7c75'});
+ S('c5cat',bg(150)+col(14,'no catalyst','0.36','1.0','#fff')+col(200,'with catalyst','36','100','#e3f6f4')+label(180,146,'example rate constants (made up)',{s:11,w:600}))}
+
+{let s=bg(180)+`<path d="M50 122L330 82v44L50 166z" fill="#c9793f" stroke="${INK}" stroke-width="2"/>`;
+ [[96,128],[140,122],[186,115],[232,108],[280,102]].forEach(([x,y])=>s+=chem5_r(x-12,y,24,20,'#d8dbe2',6));
+ s+=`<path d="M22 158q-14-22 6-38q-2 14 12 14q10 16-18 24z" fill="#ffc93c" stroke="${INK}" stroke-width="2"/>`+label(24,176,'flame')+label(346,62,'limestone in',{a:'end'})+arrow(318,68,308,84);
+ s+=arrow(70,66,226,66,chem5_V,3)+label(140,56,'CO₂ swept away',{c:'#5a3fb0',s:13})+arrow(78,162,52,172)+label(86,176,'CaO out',{a:'start'})+label(180,24,'CaCO₃(s) ⇌ CaO(s) + CO₂(g)',{s:14});S('c5kiln',s)}
+
+{let s=bg(200,'#3a3f52')+`<path d="M0 0h360v46l-30 8-26-14-40 18-30-16-40 12-44-18-40 20-40-14-30 8-40-10z" fill="#b9a58a" stroke="${INK}" stroke-width="2"/>`;
+ [[72,48,70],[180,40,108],[280,44,56]].forEach(([x,y,h])=>s+=`<path d="M${x-16} ${y}L${x} ${y+h}L${x+16} ${y}z" fill="#efe3cc" stroke="${INK}" stroke-width="2"/><path d="M${x} ${y+h+6}q6 10 0 14q-6-4 0-14z" fill="#7cc4ff"/>`);
+ s+=`<path d="M0 200v-22l50-8 40 10 60-6 24-20 22 22 70 6 50-12 44 8v22z" fill="#8d7a62" stroke="${INK}" stroke-width="2"/>`;
+ s+=label(128,96,'CO₂ ↑',{c:'#fff',s:14})+label(280,140,'CaCO₃ stays',{c:'#fff'})+toonAt('d','wow',8,108,.75)+label(180,22,'limestone roof',{s:13});S('c5cave',s)}
+
+{let s=bg(140,'#2b1d38')+toonAt('j','wow',270,60,.95)+toonAt('d','point',14,60,.95);
+ s+=`<path d="M128 130l8-88h88l8 88z" fill="${chem5_V}" stroke="#fff" stroke-width="2"/>`+chem5_dot(162,68,9,'#fff')+chem5_dot(198,68,9,'#fff')+chem5_dot(163,69,4,INK)+chem5_dot(197,69,4,INK)+stroke('M158 90q22-10 44 0','#fff',3)+label(180,118,'K',{s:28,c:'#ffe48a'})+label(180,28,'THE K-KEEPER',{s:16,w:900,c:'#ffe48a'});S('c5boss',s)}
+
+/* ---- K finder: H2 + I2 <=> 2HI, K = 49 ---- */
+{const $=id=>document.getElementById(id),K=49;
+ const calc=()=>{const a=+$('c5a').value,b=+$('c5b').value,h=+$('c5h').value;
+  /* (h+2x)² = K(a−x)(b−x); the smaller root is the one that keeps every amount positive or zero */
+  const A=K-4,B=K*(a+b)+4*h,C=K*a*b-h*h,x=(B-Math.sqrt(Math.max(0,B*B-4*A*C)))/(2*A),e=[a-x,b-x,h+2*x].map(v=>Math.abs(v)<5e-7?0:v);
+  const top=h*h,bot=a*b,Q=bot?top/bot:top?Infinity:null;
+  const f=v=>v===0?'0':v>=1000?v.toFixed(0):v>=10?String(+v.toPrecision(3)):v.toPrecision(2);
+  $('c5av').textContent=a.toFixed(2);$('c5bv').textContent=b.toFixed(2);$('c5hv').textContent=h.toFixed(2);
+  $('c5q').textContent=Q===null?'none':Q===Infinity?'huge (÷ 0)':f(Q);
+  $('c5s').textContent=Math.abs(x)<.0005?'none':x>0?'right →':'← left';
+  /* small amounts get 3 decimals, so the shown numbers still give about 49 */
+  const g=v=>v>0&&v<.1?v.toFixed(3):v.toFixed(2);
+  $('c5e').textContent=e.map(g).join(', ');
+  const made=e[0]>1e-9&&e[1]>1e-9;$('c5k').textContent=made?(e[2]*e[2]/(e[0]*e[1])).toFixed(0):'no equilibrium';
+  const Y=v=>180-v*72;let s=bg(220);
+  [0,.5,1,1.5,2].forEach(v=>s+=stroke(`M40 ${Y(v)}H344`,'#d8dee8',1)+label(34,Y(v)+4,v,{a:'end',s:11,w:600}));
+  ['H₂','I₂','HI'].forEach((n,i)=>{const x0=60+i*100,s0=[a,b,h][i];s+=chem5_r(x0,Y(s0),30,s0*72,'#cfd6e2',2)+chem5_r(x0+36,Y(e[i]),30,e[i]*72,chem5_T,2)+label(x0+15,Y(s0)-5,s0.toFixed(2),{s:11})+label(x0+51,Y(e[i])-5,g(e[i]),{s:11,c:'#0e7c75'})+label(x0+33,198,n,{s:14})});
+  s+=label(8,16,'M',{a:'start'})+label(180,214,'grey = start, teal = equilibrium',{s:11,w:600});S('c5tool',s)};
+ ['c5a','c5b','c5h'].forEach(i=>$(i).oninput=calc);calc()}
+</script>
+</body>
+</html>
