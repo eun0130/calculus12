@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Chemistry 12, Chapter 4: Dynamic equilibrium</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=STIX+Two+Text:ital,wght@0,500;1,500&family=Bangers&display=swap">
+<link rel="stylesheet" href="book.css">
+<style>
+/* comic parts (mock-up; copied from w6.html) */
+.pg{background:radial-gradient(#e9eef5 1px,transparent 1.2px) 0 0/12px 12px,#fff}
+.cm{border:2.5px solid #1d2433;border-radius:10px;background:#fff;padding:10px;box-shadow:3px 3px 0 #1d2433}
+.cm+.cm{margin-top:12px}
+.nar{display:inline-block;background:var(--sun);border:2px solid #1d2433;font-weight:800;font-size:13px;padding:2px 8px;border-radius:4px;transform:rotate(-1deg);margin-bottom:6px}
+.say{display:flex;gap:8px;align-items:flex-end;margin-top:8px}
+.say.j{flex-direction:row-reverse}
+.say>svg{flex:none;width:62px;height:62px}
+.say.big>svg{width:96px;height:96px}
+.say>div{position:relative;background:#fff;border:2px solid #1d2433;border-radius:18px;padding:7px 11px;font-size:15px;line-height:1.5;max-width:calc(100% - 70px)}
+.say.big>div{max-width:calc(100% - 104px)}
+.say.d>div{border-bottom-left-radius:4px;background:#eafaf8}
+.say.j>div{border-bottom-right-radius:4px;background:#fff7e0}
+.say>div b.who{display:block;font-size:11px;letter-spacing:.04em;color:var(--dim)}
+.say.shout>div{border-width:3px;font-weight:700}
+.sfx{font-family:Bangers,Impact,sans-serif;letter-spacing:1px;color:var(--coral);font-size:30px;line-height:1;-webkit-text-stroke:1px #1d2433;transform:rotate(-6deg);display:inline-block}
+.sfx.s{font-size:22px}
+.board{background:#21473f;color:#f3f7f1;border:6px solid #a8743f;border-radius:8px;padding:12px;box-shadow:3px 3px 0 #1d2433;font-size:15px}
+.board h4{font-family:Bangers,Impact,sans-serif;letter-spacing:1px;font-size:22px;color:#ffe48a;font-weight:400}
+.board .m{color:#fff}
+.board .eq{font-size:1.3em}
+.board .fr>span:first-child{border-color:#fff}
+.board .rt>span{border-color:#fff}
+.board small{color:#cfe3d8}
+.thought{border-style:dashed}
+.cover{background:linear-gradient(160deg,#16a39a,#37c6b6 60%,#ffe48a);color:#fff;text-align:left;position:relative}
+.cover h1{font-family:Bangers,Impact,sans-serif;letter-spacing:1.5px;font-size:46px;line-height:.95;font-weight:400;-webkit-text-stroke:1.2px #1d2433;color:#fff}
+.cover .ep{font-weight:900;font-size:15px;color:#1d2433;background:#fff;border:2px solid #1d2433;display:inline-block;padding:1px 8px;border-radius:4px}
+.cover .six{position:absolute;right:12px;top:4px;font-family:Bangers,Impact,sans-serif;font-size:84px;line-height:1;color:#ffe48a;-webkit-text-stroke:2px #1d2433}
+.cast{display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:13px}
+.cast>div{display:flex;gap:6px;align-items:center;background:var(--card);border-radius:10px;padding:6px}
+.cast svg{width:52px;height:52px;flex:none}
+.mc .fb svg{width:36px;height:36px;float:left;margin:0 6px 0 0}
+.ex{box-shadow:3px 3px 0 #1d2433;border:2.5px solid #1d2433}
+.ex h4 em{font-style:normal;font-size:11px;font-weight:800;color:#fff;background:var(--violet);border-radius:5px;padding:1px 6px;margin-left:4px;vertical-align:2px}
+.ex h4 em.on{background:var(--teal)}.ex h4 em.tr{background:var(--coral)}
+.prob{background:#fff;border:2.5px solid #1d2433;border-radius:10px;padding:10px;box-shadow:3px 3px 0 #1d2433}
+.warn{box-shadow:3px 3px 0 #1d2433}
+.together,.further{box-shadow:3px 3px 0 #1d2433;border:2.5px solid #1d2433}
+.further{border-radius:10px}
+/* wrong and right formulas: red with a cross, green with a tick */
+.w6no{color:#d23c4a;font-weight:700}.w6no::before{content:"✗ ";font-weight:900}
+.w6yes{color:var(--teal2);font-weight:700}.w6yes::before{content:"✓ ";font-weight:900}
+.w6ok{display:none;margin-top:8px;color:var(--teal2);font-weight:700}
+/* exact statements and the proof */
+.thm{border:2.5px solid #1d2433;border-radius:10px;background:#f7f4ff;box-shadow:3px 3px 0 #1d2433;overflow:hidden}
+.thm h4{background:var(--violet);color:#fff;padding:6px 12px;font-size:15.5px}
+.thm>div{padding:10px 12px;font-size:15px}
+.proof{border:2.5px dashed var(--violet);border-radius:10px;padding:10px 12px;background:#fff;font-size:14.5px}
+.proof h4{color:var(--violet);font-size:15.5px}
+.proof ol{padding-left:20px;display:grid;gap:5px;margin-top:6px}
+.proof .qed{text-align:right;font-weight:800;color:var(--violet)}
+/* little star counter, nothing is stored */
+.w6stars{display:inline-block;margin-left:8px;font-size:12px;font-weight:800;color:#8a5a00;background:#fff3c4;border:1.5px solid #e79b00;border-radius:99px;padding:0 8px;vertical-align:3px}
+.tblx td,.tblx th{font-family:"STIX Two Text",serif;font-size:15px}
+.tblx .hot{background:#fff07a;font-weight:700}
+.tblx .dec{color:#b9a0a3;text-decoration:none}
+/* boss battle and chapter clear */
+.boss .strip{background:linear-gradient(90deg,#3a1d2b,#7a2335);color:#fff}
+.boss .strip h1{color:#ffe48a;font-family:Bangers,Impact,sans-serif;letter-spacing:1.5px;font-weight:400;font-size:30px}
+.boss .strip small{color:#ffc0c8}.boss .strip .n{color:#ffe48a;font-size:30px}
+.boss .prob{border-color:#7a2335;box-shadow:3px 3px 0 #7a2335}
+.hp{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:800;color:#7a2335}
+.hp i{flex:1;height:10px;border:2px solid #1d2433;border-radius:6px;background:linear-gradient(90deg,#ef5f6b var(--hp,100%),#fff 0)}
+.clear{text-align:center;background:linear-gradient(160deg,#ffe48a,#fff 70%)}
+.clear .sfx{font-size:40px}
+.tool .read b{font-size:17px}
+.ex h4 em{white-space:nowrap}
+.ex .sol>b{color:var(--coral);margin-right:6px}
+.mc .fb .m{white-space:normal}
+.mc{grid-template-columns:minmax(0,1fr)}
+.ready{padding:8px 12px}.ready h4{font-size:15px;margin-bottom:2px}
+.review .prob{padding:8px 10px}.review .mc{gap:5px;margin-top:6px}.review .mc button{padding:5px 10px}
+.tool label{font-size:14px;font-weight:700;display:block;margin-top:6px}
+.cover .six{color:#ffe48a}
+.chem4eq{display:block;text-align:center;font-weight:800;font-size:16px;margin:6px 0;line-height:1.5}
+.board .chem4eq{color:#fff;font-size:17px}
+.board p{margin-top:6px}
+.tbl td{font-size:13.5px}
+.mapc em{white-space:nowrap}
+</style>
+</head>
+<body>
+<div id="book">
+
+<!-- 1 -->
+<section class="pg" data-t="Cover">
+ <div class="cm cover">
+  <span class="six">4</span>
+  <span class="ep">CHEMISTRY 12 · CHAPTER 4</span>
+  <h1>Dynamic<br>equilibrium</h1>
+  <p style="color:#1d2433;font-weight:700">A reaction that runs both ways at once</p>
+  <svg class="fig" viewBox="0 0 360 170" id="c4cover"></svg>
+ </div>
+ <div class="quote">You hike high in the Rockies and suddenly you puff like a steam train. The mountain air is still 21% oxygen. So what changed?<small>You will answer this on page 19.</small></div>
+ <div class="cast">
+  <div><svg viewBox="0 0 80 80" data-who="j" data-mood="happy"></svg><span><b>Jun</b><br>Grade 12. Thinks “finished” reactions have stopped.</span></div>
+  <div><svg viewBox="0 0 80 80" data-who="d" data-mood="point"></svg><span><b>Professor Delta</b><br>A cat shaped like Δ, the sign for “change”.</span></div>
+ </div>
+ <div class="mapc">
+  <div><b>01</b>Reversible reactions<em style="margin-left:auto;color:var(--dim);font-style:normal">p. 3</em></div>
+  <div><b>02</b>Le Châtelier's principle<em style="margin-left:auto;color:var(--dim);font-style:normal">p. 8</em></div>
+  <div><b>03</b>Temperature, pressure, catalysts<em style="margin-left:auto;color:var(--dim);font-style:normal">p. 12</em></div>
+  <div><b>04</b>Haber process and hemoglobin<em style="margin-left:auto;color:var(--dim);font-style:normal">p. 17</em></div>
+  <div><b style="color:var(--coral)">✦</b>Explore: the fizzy ocean<em style="margin-left:auto;color:var(--dim);font-style:normal">p. 22</em></div>
+  <div><b style="color:var(--blue)">⚙</b>Tech tool: push the balance<em style="margin-left:auto;color:var(--dim);font-style:normal">p. 23</em></div>
+  <div><b style="color:var(--violet)">✔</b>Review and boss battle<em style="margin-left:auto;color:var(--dim);font-style:normal">p. 24</em></div>
+ </div>
+ <div class="hint">Swipe left or tap Next to turn the page →</div>
+</section>
+
+<!-- 2 -->
+<section class="pg" data-t="Get ready">
+ <div class="cm">
+  <span class="nar">Monday, chemistry lab</span>
+  <div class="say j" data-mood="happy"><div><b class="who">JUN</b>A reaction goes from left to right, then it is done. Easy chapter!</div></div>
+  <div class="say d" data-mood="think"><div><b class="who">PROF. DELTA</b>Hmm. We will see. First, six warm-ups. Tap to check.</div></div>
+ </div>
+ <div class="ready">
+  <div class="from">Foundations · <a href="../science/index.html#chem">The mole</a></div>
+  <h4>1 &nbsp;How many moles are in 36 g of water (18 g/mol)?</h4>
+  <div class="part"><button class="reveal" data-a="36 g ÷ 18 g/mol = 2.0 mol.">Show answer</button></div>
+ </div>
+ <div class="ready">
+  <div class="from">Foundations · <a href="../science/index.html#chem">The mole</a></div>
+  <h4>2 &nbsp;0.30 mol of gas is in a 2.0 L flask. What is its concentration?</h4>
+  <div class="part"><button class="reveal" data-a="0.30 mol ÷ 2.0 L = 0.15 mol/L. We write [gas] = 0.15 M. Square brackets mean “concentration of”.">Show answer</button></div>
+ </div>
+ <div class="ready">
+  <div class="from">Foundations · <a href="../science/index.html#chem">Chemical reactions</a></div>
+  <h4>3 &nbsp;Balance: N₂ + H₂ → NH₃</h4>
+  <div class="part"><button class="reveal" data-a="N₂ + 3H₂ → 2NH₃. Two N and six H on each side.">Show answer</button></div>
+ </div>
+ <div class="ready">
+  <div class="from">Foundations · <a href="../science/index.html#chem">Chemical reactions</a></div>
+  <h4>4 &nbsp;In 2SO₂ + O₂ → 2SO₃, how much O₂ reacts with 0.40 mol SO₂?</h4>
+  <div class="part"><button class="reveal" data-a="The ratio SO₂ : O₂ is 2 : 1, so 0.20 mol O₂.">Show answer</button></div>
+ </div>
+ <div class="ready">
+  <div class="from">Grade 12 chapter 2 · <a href="../science/index.html#chem">Collision theory</a></div>
+  <h4>5 &nbsp;Why does a reaction go faster with more concentrated reactants?</h4>
+  <div class="part"><button class="reveal" data-a="More particles in the same space means more collisions each second, so more successful ones.">Show answer</button></div>
+ </div>
+ <div class="ready">
+  <div class="from">Grade 12 chapter 2 · <a href="../science/index.html#chem">Collision theory</a></div>
+  <h4>6 &nbsp;What are activation energy Eₐ and ΔH?</h4>
+  <div class="part"><button class="reveal" data-a="Eₐ is the smallest energy a collision needs to react. ΔH is energy of products minus energy of reactants: negative = exothermic (gives out heat), positive = endothermic (takes in heat).">Show answer</button></div>
+ </div>
+</section>
+
+<!-- 3 -->
+<section class="pg" data-t="01 Reversible reactions" data-ep="1">
+ <div class="strip"><div class="n">01</div><div><small>Episode 1</small><h1>Reversible reactions</h1></div></div>
+ <div class="goal"><b>Learning<br>goal</b><div>Explain why equilibrium is <i>dynamic</i>: things keep happening, but nothing seems to change.</div></div>
+ <p class="lead">Your blood, the ocean and the factory that makes fertilizer all use reactions that can run backward.</p>
+ <div class="cm">
+  <span class="nar">At a mall, on the way home</span>
+  <svg class="fig" viewBox="0 0 360 190" id="c4esc"></svg>
+  <div class="say d" data-mood="point"><div>Two escalators. Each minute, 20 people ride <b style="color:var(--teal2)">up</b> and 20 ride <b style="color:var(--coral)">down</b>.</div></div>
+  <div class="say j" data-mood="think"><div>So there are always 12 people upstairs and 30 downstairs. Nothing is happening.</div></div>
+  <div class="say d shout" data-mood="wow"><div><span class="sfx">Nothing?!</span> 40 people ride every minute. Only the <b>counts</b> stay the same.</div></div>
+  <div class="say j" data-mood="wow"><div>Oh. Same rate both ways, so the numbers freeze. But the numbers on each floor don't have to be equal.</div></div>
+ </div>
+ <div class="think">
+  <div class="tag">Think first</div>
+  <div class="q"><b>1</b><div>The up escalator speeds up to 25 per minute, the down one stays at 20. What happens upstairs? <button class="reveal" data-a="It gains #25 − 20 = 5# people each minute. Not balanced any more.">Answer</button></div></div>
+  <div class="q"><b>2</b><div>A pop bottle is closed. CO₂ leaves the drink and also goes back in. Can the amount of gas above the drink stay steady? <button class="reveal" data-a="Yes, when gas leaves the liquid as fast as it returns. Open the cap and the gas escapes, so the balance is lost.">Answer</button></div></div>
+ </div>
+</section>
+
+<!-- 4 -->
+<section class="pg" data-t="01 Dynamic equilibrium" data-ep="1">
+ <p>Many reactions can go both ways. The products can turn back into reactants. We call this a <b>reversible reaction</b> and write it with a double arrow ⇌.</p>
+ <div class="cm">
+  <span class="nar">Our lab flask, at 100 °C</span>
+  <span class="chem4eq">N₂O₄(g) ⇌ 2NO₂(g)<br><small>colourless ⇌ brown</small></span>
+  <p style="font-size:14.5px">Left to right is the <b>forward</b> reaction. Right to left is the <b>reverse</b> reaction. Put 0.100 M of colourless N₂O₄ in a sealed flask and watch.</p>
+  <svg class="fig" viewBox="0 0 360 210" id="c4conc"></svg>
+  <div class="cap">Concentrations change, then level off at 0.040 M and 0.120 M (model data)</div>
+ </div>
+ <div class="cm">
+  <svg class="fig" viewBox="0 0 360 190" id="c4rate"></svg>
+  <div class="cap">The two rates meet, and stay equal</div>
+  <div class="say j" data-mood="confused"><div>The lines go flat. So the reaction stopped?</div></div>
+  <div class="say d" data-mood="point"><div>Look at the rates. They meet, but they are <b>not zero</b>. N₂O₄ still splits and NO₂ still joins.</div></div>
+ </div>
+ <div class="board"><h4>Dynamic equilibrium</h4>
+  <p>A reversible reaction in a <b>closed system</b> is at dynamic equilibrium when the <b>forward rate equals the reverse rate</b>.</p>
+  <p><b>Dynamic</b>: particles keep reacting.<br><b>Equilibrium</b>: what you can see or measure (colour, concentration, pressure) stays constant.</p>
+  <p><small>Needs: a closed system (no matter gets in or out) and a constant temperature.</small></p>
+ </div>
+ <div class="side"><b>Why?</b><span>More reactant means more collisions (collision theory). As N₂O₄ is used up, the forward rate falls. As NO₂ builds up, the reverse rate rises. They must meet.</span></div>
+</section>
+
+<!-- 5 -->
+<section class="pg" data-t="01 How we know, and energy" data-ep="1">
+ <h2 class="sec">How we know: start from either end</h2>
+ <div class="cm">
+  <svg class="fig" viewBox="0 0 360 180" id="c4both"></svg>
+  <p style="font-size:14.5px">Flask A starts with 0.100 M N₂O₄. Flask B starts with 0.200 M NO₂ (the same atoms). Keep both at 100 °C. Both end at <b>0.040 M N₂O₄ and 0.120 M NO₂</b>, the same brown. So the reaction really can run both ways.</p>
+ </div>
+ <div class="side tip"><b>Also</b><span>Chemists can tag some atoms with a heavier isotope. At equilibrium the tags still move into the other substance, although the concentrations stay fixed. That is proof that it is dynamic.</span></div>
+ <h2 class="sec">The PE diagram, both ways</h2>
+ <div class="cm">
+  <svg class="fig" viewBox="0 0 360 220" id="c4pe"></svg>
+  <div class="say d" data-mood="happy"><div>One hill, two travellers. Forward climbs from the left, reverse climbs from the right.</div></div>
+ </div>
+ <div class="box"><h4>Forward and reverse energies</h4><div>
+  <span class="chem4eq">ΔH<sub>forward</sub> = Eₐ(forward) − Eₐ(reverse)</span>
+  <p style="font-size:14.5px">In the picture: <m>80 − 50 = +30</m> kJ, so forward is endothermic. The reverse has <m>ΔH = −30</m> kJ, same size, opposite sign.</p>
+ </div></div>
+</section>
+
+<!-- 6 -->
+<section class="pg" data-t="01 Examples 1–3" data-ep="1">
+ <div class="ex"><h4><span>Example 1</span>Find the missing concentration</h4>
+  <div class="sol"><b>Q</b>A flask starts with 0.100 M N₂O₄ and no NO₂. At equilibrium [N₂O₄] = 0.040 M. Find [NO₂].<br>
+  N₂O₄ used: <m>0.100 − 0.040 = 0.060</m> M<span class="why">Used = start − end.</span>
+  NO₂ made: <m>0.060 × 2 = 0.120</m> M<span class="why">The equation makes 2 NO₂ from each N₂O₄.</span>
+  <div class="ans">[NO₂] = 0.120 M</div></div></div>
+ <div class="ex"><h4><span>Example 2</span>Equilibrium or not?</h4>
+  <div class="sol"><b>Q</b>(a) a closed pop bottle, (b) the same bottle left open, (c) a burning campfire.<br>
+  (a) Yes<span class="why">Closed, both directions happen, pressure stays steady.</span>
+  (b) No<span class="why">CO₂ escapes, so it cannot come back.</span>
+  (c) No<span class="why">Wood and oxygen keep being used; smoke leaves.</span>
+  <div class="ans">only (a)</div></div></div>
+ <div class="ex"><h4><span>Example 3</span>Energy of the reverse reaction</h4>
+  <div class="sol"><b>Q</b>A forward reaction has Eₐ = 75 kJ and ΔH = −40 kJ. Find Eₐ of the reverse.<br>
+  Products sit 40 kJ below the reactants.<span class="why">ΔH is negative: exothermic.</span>
+  From the products, climb those 40 kJ, then 75 kJ more: <m>75 + 40 = 115</m> kJ<span class="why">Same hilltop, lower starting point.</span>
+  Check: <m>75 − 115 = −40</m> kJ ✓
+  <div class="ans">Eₐ(reverse) = 115 kJ</div></div></div>
+</section>
+
+<!-- 7 -->
+<section class="pg" data-t="01 Practice and mistakes" data-ep="1">
+ <div class="prob"><h4>Problem set 1</h4>
+  <div class="parts">
+   <div class="part">(1) Which two things are equal at equilibrium? <button class="reveal" data-a="The forward rate and the reverse rate.">Answer</button></div>
+   <div class="part">(2) Eₐ(forward) = 120 kJ, Eₐ(reverse) = 90 kJ. Find ΔH. <button class="reveal" data-a="#120 − 90 = +30# kJ, endothermic.">Answer</button></div>
+   <div class="part">(3) H₂ + I₂ ⇌ 2HI. Start: 0.50 M H₂, 0.50 M I₂. End: 0.11 M H₂. Find [HI]. <button class="reveal" data-a="H₂ used: #0.50 − 0.11 = 0.39# M. HI made: #2 × 0.39 = 0.78# M.">Answer</button></div>
+   <div class="part">(4) Why must the container be sealed for NO₂ and N₂O₄? <button class="reveal" data-a="Gas would leak out. Then the reverse reaction could not keep up and the amounts would keep changing.">Answer</button></div>
+   <div class="part">(5) A graph shows all concentrations flat. Can you say the reactions stopped? <button class="reveal" data-a="No. Flat lines mean each substance is made as fast as it is used.">Answer</button></div>
+  </div>
+ </div>
+ <div class="cm">
+  <span class="nar">Jun's lab report</span>
+  <div class="say j" data-mood="happy"><div>“At equilibrium, the concentrations of reactants and products are equal.”</div></div>
+  <div class="say d shout" data-mood="sad"><div><span class="sfx">Beep!</span> Look at our flask: 0.040 M and 0.120 M.</div></div>
+ </div>
+ <div class="warn"><h4>Common mistake: equal amounts</h4>
+  <p style="font-size:14.5px"><span class="bad">Concentrations are equal.</span><br><b>Rates</b> are equal. Concentrations are <b>constant</b>, usually not equal.</p>
+ </div>
+ <div class="further"><div class="tag">Think further</div>
+  <p>A sealed flask of water at 20 °C has liquid and vapour. Write it as a reversible change, and say what stays constant.</p>
+  <div class="part"><button class="reveal" data-a="H₂O(l) ⇌ H₂O(g). Evaporation rate = condensation rate, so the vapour pressure stays constant. It is a physical equilibrium.">Show idea</button></div>
+ </div>
+</section>
+
+<!-- 8 -->
+<section class="pg" data-t="02 Le Châtelier's principle" data-ep="2">
+ <div class="strip"><div class="n">02</div><div><small>Episode 2</small><h1>Le Châtelier's principle</h1></div></div>
+ <div class="goal"><b>Learning<br>goal</b><div>Predict which way an equilibrium shifts when you add or remove a substance.</div></div>
+ <div class="cm">
+  <span class="nar">SkyTrain, Commercial–Broadway, 8 a.m.</span>
+  <svg class="fig" viewBox="0 0 360 180" id="c4train"></svg>
+  <div class="say d" data-mood="point"><div>Platform ⇌ train. People get on and people get off. Suppose it is balanced.</div></div>
+  <div class="say j" data-mood="wow"><div>Then a whole school group floods the platform!</div></div>
+  <div class="say d" data-mood="happy"><div>Now more people get on than off. Some of the crowd moves into the train until the rates match again.</div></div>
+  <div class="say j" data-mood="think"><div>So not all of them leave the platform. It ends a bit more crowded than before.</div></div>
+ </div>
+ <div class="think">
+  <div class="tag">Think first</div>
+  <div class="q"><b>1</b><div>Riders inside the train get off at a big stop. Which way do people now move more? <button class="reveal" data-a="With fewer riders in the train, fewer get off and there is room. For a moment more get on than off: toward the train.">Answer</button></div></div>
+ </div>
+</section>
+
+<!-- 9 -->
+<section class="pg" data-t="02 The principle and why" data-ep="2">
+ <div class="board"><h4>Le Châtelier's principle</h4>
+  <p>If a system at equilibrium is disturbed by a <b>stress</b>, it <b>shifts</b> in the direction that <b>partly</b> reduces the stress, until a new equilibrium is reached.</p>
+  <p><small>Shift right = the forward reaction runs ahead for a while. Shift left = the reverse does.</small></p>
+ </div>
+ <span class="chem4eq">N₂(g) + 3H₂(g) ⇌ 2NH₃(g)</span>
+ <div class="cm">
+  <span class="nar">ZAP! Extra H₂ pumped in</span>
+  <svg class="fig" viewBox="0 0 360 220" id="c4add"></svg>
+  <div class="cap">Add 1.00 M H₂. Then all three move to a new equilibrium. (Sample data, rounded.)</div>
+ </div>
+ <table class="tbl"><tr><th>[ ] in M</th><th>N₂</th><th>H₂</th><th>NH₃</th></tr>
+  <tr><td>old equilibrium</td><td>1.00</td><td>2.00</td><td>0.50</td></tr>
+  <tr><td>just after adding</td><td>1.00</td><td>3.00</td><td>0.50</td></tr>
+  <tr><td>new equilibrium</td><td>0.89</td><td>2.67</td><td>0.72</td></tr></table>
+ <p><b>Why it happens:</b> extra H₂ means more collisions with N₂, so the forward rate jumps above the reverse rate. Net NH₃ forms. That uses up reactants (forward slows) and builds up product (reverse speeds up) until the rates match again.</p>
+ <div class="box"><h4>Concentration rules</h4><div style="font-size:14.5px">
+  <table class="tbl"><tr><th>You…</th><th>Shift</th></tr>
+   <tr><td>add a reactant</td><td>right</td></tr><tr><td>remove a reactant</td><td>left</td></tr>
+   <tr><td>add a product</td><td>left</td></tr><tr><td>remove a product</td><td>right</td></tr></table>
+  Adding more of a pure solid or liquid does <b>not</b> shift it: its concentration does not change.
+ </div></div>
+</section>
+
+<!-- 10 -->
+<section class="pg" data-t="02 Examples 4–6" data-ep="2">
+ <div class="cm">
+  <span class="nar">The blood-red test tube</span>
+  <span class="chem4eq">Fe³⁺(aq) + SCN⁻(aq) ⇌ FeSCN²⁺(aq)<br><small>pale yellow + colourless ⇌ deep red</small></span>
+  <svg class="fig" viewBox="0 0 360 140" id="c4tubes"></svg>
+ </div>
+ <div class="ex"><h4><span>Example 4</span>Add SCN⁻</h4>
+  <div class="sol"><b>Q</b>A few drops of KSCN are added. What happens?<br>
+  Stress: more SCN⁻.<span class="why">KSCN releases SCN⁻ ions.</span>
+  The system uses some up: shift right.<span class="why">Forward rate is now bigger.</span>
+  More FeSCN²⁺ forms, [Fe³⁺] falls.
+  <div class="ans">darker red</div></div></div>
+ <div class="ex"><h4><span>Example 5</span>Take Fe³⁺ away</h4>
+  <div class="sol"><b>Q</b>NaF is added. F⁻ grabs Fe³⁺ ions. What happens?<br>
+  Stress: less free Fe³⁺.<span class="why">A removed substance is a stress too.</span>
+  The system replaces some: shift left.
+  FeSCN²⁺ breaks up.
+  <div class="ans">colour fades</div></div></div>
+ <div class="ex"><h4><span>Example 6</span>Read the numbers</h4>
+  <div class="sol"><b>Q</b>In the ammonia table on page 9, how much N₂ reacted, and do the other changes fit?<br>
+  N₂: <m>1.00 − 0.89 = 0.11</m> M used.
+  H₂: <m>3.00 − 3 × 0.11 = 2.67</m> M<span class="why">3 H₂ per N₂.</span>
+  NH₃: <m>0.50 + 2 × 0.11 = 0.72</m> M<span class="why">2 NH₃ per N₂.</span>
+  <div class="ans">yes; H₂ ends above its old 2.00 M</div></div></div>
+</section>
+
+<!-- 11 -->
+<section class="pg" data-t="02 Practice and Together" data-ep="2">
+ <div class="prob"><h4>Problem set 2: CO(g) + 2H₂(g) ⇌ CH₃OH(g)</h4>
+  <div class="parts">
+   <div class="part">(1) Add CO. Shift? <button class="reveal" data-a="Right, to use some of the added CO.">Answer</button></div>
+   <div class="part">(2) In (1), what happens to [H₂]? <button class="reveal" data-a="It falls, because H₂ reacts with the extra CO.">Answer</button></div>
+   <div class="part">(3) Cool out the CH₃OH as liquid and drain it. Shift? <button class="reveal" data-a="Right. The gas CH₃OH was removed (ignore the temperature effect here), so the system makes more.">Answer</button></div>
+   <div class="part">(4) Remove some H₂. Shift? <button class="reveal" data-a="Left, to replace some H₂. [CO] rises and [CH₃OH] falls.">Answer</button></div>
+   <div class="part">(5) Yellow CrO₄²⁻ and orange Cr₂O₇²⁻: 2CrO₄²⁻ + 2H⁺ ⇌ Cr₂O₇²⁻ + H₂O. Add acid. Colour? <button class="reveal" data-a="Acid adds H⁺, shift right: the solution turns orange.">Answer</button></div>
+  </div>
+ </div>
+ <div class="together">
+  <div class="tag">Together</div>
+  <p>CO₂(g) + H₂(g) ⇌ CO(g) + H₂O(g). We add H₂. Tap a tile, then a box.</p>
+  <p style="margin-top:8px"><b>1</b> The system shifts <span class="blank" data-k="right"></span></p>
+  <p><b>2</b> [CO₂] goes <span class="blank" data-k="down"></span></p>
+  <p><b>3</b> [CO] goes <span class="blank" data-k="up"></span></p>
+  <p><b>4</b> The new [H₂] ends <span class="blank" data-k="above"></span> its value before the addition</p>
+  <div class="picks"><button>up</button><button>below</button><button>right</button><button>above</button><button>left</button><button>down</button></div>
+  <p class="w6ok">Right shift, CO₂ down, CO up, and H₂ still above its old value: only part of the stress is undone.</p>
+ </div>
+ <div class="warn"><h4>Common mistake: “it undoes everything”</h4>
+  <div class="say j" data-mood="happy"><div>I added H₂, the system used it up, so H₂ is back to 2.00 M.</div></div>
+  <div class="say d" data-mood="point"><div>No. It went 2.00 → 3.00 → 2.67 M. The shift is only <b>partial</b>.</div></div>
+ </div>
+ <div class="further"><div class="tag">Think further</div>
+  <p>Factories keep removing the product while the reaction runs. Why is that clever?</p>
+  <div class="part"><button class="reveal" data-a="The equilibrium keeps shifting right to replace it, so far more reactant ends up as product.">Show idea</button></div>
+ </div>
+</section>
+
+<!-- 12 -->
+<section class="pg" data-t="03 Temperature, pressure, catalysts" data-ep="3">
+ <div class="strip"><div class="n">03</div><div><small>Episode 3</small><h1>Temperature, pressure, catalysts</h1></div></div>
+ <div class="goal"><b>Learning<br>goal</b><div>Predict shifts from heating, squeezing and catalysts, and connect them to enthalpy and entropy.</div></div>
+ <div class="cm">
+  <span class="nar">Two sealed tubes of the same gas</span>
+  <svg class="fig" viewBox="0 0 360 180" id="c4flask"></svg>
+  <div class="say j" data-mood="wow"><div>Same gas, same amount. The hot one is dark brown and the icy one is nearly clear!</div></div>
+  <div class="say d" data-mood="point"><div>N₂O₄(g) + 57 kJ ⇌ 2NO₂(g). Splitting N₂O₄ takes in heat: <b>ΔH = +57 kJ</b>.</div></div>
+ </div>
+ <div class="think">
+  <div class="tag">Think first</div>
+  <div class="q"><b>1</b><div>Write heat as if it were a reactant. You add heat. Which way does it shift? <button class="reveal" data-a="Right, to use some of the added heat. More brown NO₂.">Answer</button></div></div>
+  <div class="q"><b>2</b><div>You squeeze a syringe of this gas. Which side takes less room: 1 N₂O₄ or 2 NO₂? <button class="reveal" data-a="1 N₂O₄: fewer molecules push less on the walls.">Answer</button></div></div>
+ </div>
+</section>
+
+<!-- 13 -->
+<section class="pg" data-t="03 Temperature, enthalpy, entropy" data-ep="3">
+ <div class="box"><h4>Temperature rule</h4><div style="font-size:15px">
+  <b>Heating</b> shifts toward the <b>endothermic</b> direction. <b>Cooling</b> shifts toward the <b>exothermic</b> direction.<br>
+  Exothermic forward: A ⇌ B + heat. Endothermic forward: A + heat ⇌ B.
+ </div></div>
+ <p><b>Why:</b> heating speeds up <i>both</i> directions, but it helps the one with the higher hill (bigger Eₐ) more. That is always the endothermic direction, so it runs ahead.</p>
+ <div class="side"><b>Note</b><span>Adding or removing a substance changes amounts, but not the balance ratio called K<sub>eq</sub> (next chapter). Only <b>temperature</b> changes K<sub>eq</sub>.</span></div>
+ <h2 class="sec">The tug-of-war: enthalpy and entropy</h2>
+ <p><b>Enthalpy</b> (H) is the heat content. Nature tends toward <b>lower</b> enthalpy, like a ball rolling downhill. <b>Entropy</b> (S) measures how spread out the particles and their energy are (often called randomness or disorder). Nature tends toward <b>higher</b> entropy. Gas has far more entropy than liquid or solid, and more gas molecules means more entropy.</p>
+ <div class="cm">
+  <svg class="fig" viewBox="0 0 360 170" id="c4tug"></svg>
+  <div class="say d" data-mood="happy"><div>When the two pull <b>opposite ways</b>, you get an equilibrium. Heat makes entropy pull harder.</div></div>
+ </div>
+ <table class="tbl"><tr><th>Lower H favours</th><th>Higher S favours</th><th>Result</th></tr>
+  <tr><td>products</td><td>products</td><td>goes nearly to completion</td></tr>
+  <tr><td>products</td><td>reactants</td><td>equilibrium can form</td></tr>
+  <tr><td>reactants</td><td>products</td><td>equilibrium can form</td></tr>
+  <tr><td>reactants</td><td>reactants</td><td>hardly reacts</td></tr></table>
+ <p style="font-size:14.5px">For N₂O₄ ⇌ 2NO₂: enthalpy favours N₂O₄ (lower energy), entropy favours 2NO₂ (more gas molecules).</p>
+</section>
+
+<!-- 14 -->
+<section class="pg" data-t="03 Pressure and catalysts" data-ep="3">
+ <h2 class="sec">Pressure and volume (gases)</h2>
+ <div class="cm">
+  <svg class="fig" viewBox="0 0 360 170" id="c4syr"></svg>
+  <div class="cap">Squeeze: darker at once, then it fades part of the way</div>
+ </div>
+ <div class="box"><h4>Pressure rule</h4><div style="font-size:15px">
+  <b>Smaller volume</b> (higher pressure): shift to the side with <b>fewer gas moles</b>.<br>
+  <b>Bigger volume</b>: shift to the side with more gas moles.<br>
+  Equal gas moles on both sides: <b>no shift</b>. Count only gases.
+ </div></div>
+ <p><b>Why:</b> a shift toward fewer molecules lowers the pressure again, partly undoing the squeeze.</p>
+ <div class="side"><b>Trap</b><span>Pumping in helium at fixed volume raises total pressure, but each reacting gas keeps the same concentration. No shift.</span></div>
+ <h2 class="sec">Catalysts</h2>
+ <div class="cm">
+  <svg class="fig" viewBox="0 0 360 190" id="c4cat"></svg>
+  <div class="say d" data-mood="point"><div>A catalyst opens a lower route. The hill drops by the same amount from <b>both</b> sides.</div></div>
+  <div class="say j" data-mood="think"><div>So both directions speed up equally.</div></div>
+ </div>
+ <div class="board"><h4>Catalyst rule</h4>
+  <p>A catalyst does <b>not</b> shift the equilibrium and does not change the amounts or ΔH. It only gets you there <b>sooner</b>.</p>
+ </div>
+ <svg class="fig" viewBox="0 0 360 170" id="c4catg"></svg>
+</section>
+
+<!-- 15 -->
+<section class="pg" data-t="03 Examples 7–9" data-ep="3">
+ <div class="ex"><h4><span>Example 7</span>Three stresses</h4>
+  <div class="sol"><b>Q</b>2SO₂(g) + O₂(g) ⇌ 2SO₃(g), ΔH = −198 kJ. Heat it; squeeze it; add a catalyst.<br>
+  Heat: shift left.<span class="why">Forward gives out heat, so heating favours reverse.</span>
+  Squeeze: shift right.<span class="why">3 gas moles on the left, 2 on the right.</span>
+  Catalyst: no shift.<span class="why">Both rates rise equally.</span>
+  <div class="ans">left, right, none</div></div></div>
+ <div class="ex"><h4><span>Example 8</span>The icy tube</h4>
+  <div class="sol"><b>Q</b>A tube of N₂O₄ and NO₂ goes into ice water. Explain the colour.<br>
+  Forward is endothermic (ΔH = +57 kJ).
+  Cooling favours the exothermic direction: left.<span class="why">The system releases some heat to replace what was taken.</span>
+  Brown NO₂ becomes colourless N₂O₄.
+  <div class="ans">paler</div></div></div>
+ <div class="ex"><h4><span>Example 9</span>Watch the count</h4>
+  <div class="sol"><b>Q</b>CO(g) + H₂O(g) ⇌ CO₂(g) + H₂(g), ΔH = −41 kJ. How can we get more H₂: squeeze or cool?<br>
+  Gas moles: <m>1 + 1 = 2</m> left, <m>1 + 1 = 2</m> right.<span class="why">Equal, so squeezing does nothing to the position.</span>
+  Forward is exothermic, so cooling shifts right.
+  <div class="ans">cool it (but then it is slower: add a catalyst)</div></div></div>
+</section>
+
+<!-- 16 -->
+<section class="pg" data-t="03 Practice and mistakes" data-ep="3">
+ <div class="prob"><h4>Problem set 3: CaCO₃(s) ⇌ CaO(s) + CO₂(g), ΔH = +178 kJ</h4>
+  <div class="parts">
+   <div class="part">(1) Raise the temperature. <button class="reveal" data-a="Shift right (endothermic direction): more CO₂.">Answer</button></div>
+   <div class="part">(2) Make the volume smaller. <button class="reveal" data-a="Gas moles: 0 left, 1 right. Shift left, toward fewer gas moles.">Answer</button></div>
+   <div class="part">(3) Add more solid CaCO₃. <button class="reveal" data-a="No shift. The concentration of a pure solid does not change.">Answer</button></div>
+   <div class="part">(4) Which side does entropy favour? <button class="reveal" data-a="The right: it makes a gas.">Answer</button></div>
+   <div class="part">(5) PCl₅(g) ⇌ PCl₃(g) + Cl₂(g). Squeeze. <button class="reveal" data-a="1 gas mole left, 2 right: shift left.">Answer</button></div>
+   <div class="part">(6) Add a catalyst. More CO₂ in the end? <button class="reveal" data-a="No. Same amount of CO₂, just sooner.">Answer</button></div>
+  </div>
+ </div>
+ <div class="cm">
+  <div class="say j" data-mood="happy"><div>I squeezed the NO₂ syringe. It shifts to N₂O₄, so it gets paler than before.</div></div>
+  <div class="say d shout" data-mood="sad"><div><span class="sfx">Squish!</span> Remember: only part of the stress is undone.</div></div>
+ </div>
+ <div class="warn"><h4>Common mistake: the colour after squeezing</h4>
+  <p style="font-size:14.5px"><span class="bad">Paler than before the squeeze.</span><br>It is darker than before (same molecules in less space), then fades a little (shift to N₂O₄). Final colour is still <b>darker</b> than at the start.</p>
+ </div>
+ <div class="further"><div class="tag">Think further</div>
+  <p>H₂(g) + I₂(g) ⇌ 2HI(g). You halve the volume. The purple I₂ looks darker. Did it shift?</p>
+  <div class="part"><button class="reveal" data-a="No: 2 gas moles on each side. It is darker only because the same I₂ is in half the space.">Show idea</button></div>
+ </div>
+</section>
+
+<!-- 17 -->
+<section class="pg" data-t="04 Haber process" data-ep="4">
+ <div class="strip"><div class="n">04</div><div><small>Episode 4</small><h1>Haber process and hemoglobin</h1></div></div>
+ <div class="goal"><b>Learning<br>goal</b><div>Use Le Châtelier to explain how we make ammonia and how blood carries oxygen.</div></div>
+ <p class="lead">Air is about 78% N₂, but plants cannot use it. Ammonia (NH₃) makes fertilizer that helps grow food for billions of people (one estimate: nearly half the world). Fritz Haber made it from N₂ and H₂ in his lab in 1909; Carl Bosch’s team at BASF scaled it up, and the first factory opened in 1913.</p>
+ <div class="cm">
+  <span class="nar">Inside an ammonia plant</span>
+  <svg class="fig" viewBox="0 0 360 260" id="c4haber"></svg>
+  <span class="chem4eq">N₂(g) + 3H₂(g) ⇌ 2NH₃(g), ΔH = −92 kJ</span>
+ </div>
+ <div class="think">
+  <div class="tag">Think first</div>
+  <div class="q"><b>1</b><div>Which pressure gives more NH₃, high or low? <button class="reveal" data-a="High: 4 gas moles become 2.">Answer</button></div></div>
+  <div class="q"><b>2</b><div>Which temperature gives more NH₃ at equilibrium? <button class="reveal" data-a="Low, because the forward reaction is exothermic. But low also means slow...">Answer</button></div></div>
+ </div>
+</section>
+
+<!-- 18 -->
+<section class="pg" data-t="04 The great compromise" data-ep="4">
+ <h2 class="sec">Yield against speed</h2>
+ <div class="cm">
+  <svg class="fig" viewBox="0 0 360 220" id="c4yield"></svg>
+  <div class="cap">Approximate % NH₃ at equilibrium, starting with N₂ : H₂ = 1 : 3 (rounded from published measurements)</div>
+ </div>
+ <table class="tbl"><tr><th>% NH₃</th><th>100 atm</th><th>200 atm</th><th>300 atm</th></tr>
+  <tr><td>400 °C</td><td>25</td><td>36</td><td>46</td></tr>
+  <tr><td>500 °C</td><td>11</td><td>18</td><td>26</td></tr></table>
+ <div class="board"><h4>The industrial compromise</h4>
+  <p>❶ <b>About 400–500 °C.</b> Cooler gives more NH₃ but too slowly.</p>
+  <p>❷ <b>About 200 atm.</b> Higher gives more, but thick pipes and pumps cost more and are riskier.</p>
+  <p>❸ <b>Iron catalyst.</b> Faster, no shift.</p>
+  <p>❹ <b>Cool and remove liquid NH₃.</b> Keeps pulling the balance right.</p>
+  <p>❺ <b>Recycle</b> the unreacted N₂ and H₂.</p>
+ </div>
+ <div class="cm"><div class="say j" data-mood="confused"><div>Only 18% at 500 °C? Is the plant wasting the rest?</div></div>
+ <div class="say d" data-mood="happy"><div>No. The leftover gas goes round again and again. Almost all of it becomes ammonia in the end.</div></div></div>
+</section>
+
+<!-- 19 -->
+<section class="pg" data-t="04 Hemoglobin and altitude" data-ep="4">
+ <h2 class="sec">Your blood is an equilibrium</h2>
+ <p><b>Hemoglobin</b> (Hb) is the red protein in red blood cells. One Hb can hold up to four O₂.</p>
+ <div class="board"><span class="chem4eq">Hb(aq) + 4O₂(aq) ⇌ Hb(O₂)₄(aq)</span><p style="text-align:center"><small>Hb + oxygen ⇌ oxyhemoglobin</small></p></div>
+ <div class="cm">
+  <svg class="fig" viewBox="0 0 360 160" id="c4blood"></svg>
+  <p style="font-size:14.5px"><b>Lungs:</b> lots of O₂, shift right, Hb loads up. <b>Working muscles:</b> little O₂, shift left, Hb lets go. One equilibrium does both jobs.</p>
+ </div>
+ <div class="cm">
+  <span class="nar">Hiking in the Rockies, 3000 m</span>
+  <svg class="fig" viewBox="0 0 360 180" id="c4mount"></svg>
+  <div class="say j" data-mood="sad"><div>Puff… puff… my head hurts.</div></div>
+  <div class="say d" data-mood="point"><div>The air is still 21% O₂, but the <b>pressure</b> is lower, so each breath holds fewer O₂ molecules and less O₂ dissolves in your blood. The balance shifts <b>left</b>: less oxyhemoglobin reaches your muscles.</div></div>
+  <div class="say j" data-mood="think"><div>And if I stay a few weeks?</div></div>
+  <div class="say d" data-mood="happy"><div>Your body makes more red cells and Hb. More Hb is more reactant, so it shifts <b>right</b> and you carry more O₂.</div></div>
+ </div>
+ <div class="side tip"><b>Danger</b><span>Carbon monoxide also binds Hb, about 200–250 times more strongly than O₂: Hb + CO ⇌ Hb·CO (simplified). Treatment is pure oxygen, which pushes CO off. Keep a CO alarm at home.</span></div>
+</section>
+
+<!-- 20 -->
+<section class="pg" data-t="04 Examples 10–12" data-ep="4">
+ <div class="ex"><h4><span>Example 10</span>Read the yield table</h4>
+  <div class="sol"><b>Q</b>A plant runs at 200 atm. Out of every 500 mol of gas leaving the reactor, how much is NH₃ at 400 °C and at 500 °C?<br>
+  400 °C: <m>0.36 × 500 = 180</m> mol<span class="why">36% from the table.</span>
+  500 °C: <m>0.18 × 500 = 90</m> mol<span class="why">Heating shifted the exothermic reaction left.</span>
+  <div class="ans">180 mol and 90 mol</div></div></div>
+ <div class="ex"><h4><span>Example 11</span>How thin is mountain air?</h4>
+  <div class="sol"><b>Q</b>Air pressure is about 101 kPa at Vancouver and 70 kPa at 3000 m. O₂ is 21%. Compare the O₂ pressures.<br>
+  Vancouver: <m>0.21 × 101 = 21</m> kPa
+  Mountain: <m>0.21 × 70 = 15</m> kPa<span class="why">Each gas gives its share of the total pressure.</span>
+  Ratio: <m>70 ÷ 101 = 0.69</m><span class="why">Use the unrounded pressures (the 21% cancels). About 31% less O₂ pressure, so Hb + 4O₂ shifts left.</span>
+  <div class="ans">about 31% less</div></div></div>
+ <div class="ex"><h4><span>Example 12</span>Rescue with oxygen</h4>
+  <div class="sol"><b>Q</b>Why does pure O₂ help someone with CO poisoning?<br>
+  Two equilibria share the same Hb.<span class="why">Hb + 4O₂ ⇌ Hb(O₂)₄ and Hb + CO ⇌ Hb·CO.</span>
+  Pure O₂ shifts the first right, using free Hb.
+  With less free Hb, the second shifts left: Hb·CO breaks up.
+  <div class="ans">O₂ frees the hemoglobin from CO</div></div></div>
+</section>
+
+<!-- 21 -->
+<section class="pg" data-t="04 Practice and mistakes" data-ep="4">
+ <div class="prob"><h4>Problem set 4</h4>
+  <div class="parts">
+   <div class="part">(1) Why not run the Haber process at 25 °C? <button class="reveal" data-a="The yield would be high, but the reaction would be far too slow.">Answer</button></div>
+   <div class="part">(2) Why cool the gas after the reactor? <button class="reveal" data-a="NH₃ becomes liquid first and is removed, so the next pass shifts right to make more.">Answer</button></div>
+   <div class="part">(3) Does the iron raise the % NH₃ at equilibrium? <button class="reveal" data-a="No. It only reaches equilibrium faster.">Answer</button></div>
+   <div class="part">(4) Which way does Hb + 4O₂ ⇌ Hb(O₂)₄ shift in a hard-working leg? <button class="reveal" data-a="Left: O₂ is being used up there, so Hb releases more.">Answer</button></div>
+   <div class="part">(5) Why do some athletes train at high altitude? <button class="reveal" data-a="The body makes more Hb and red cells. Back at sea level they can carry more O₂ for a while.">Answer</button></div>
+  </div>
+ </div>
+ <div class="cm">
+  <div class="say j" data-mood="happy"><div>A catalyst is so good, let's add more iron to get more ammonia!</div></div>
+  <div class="say d shout" data-mood="sad"><div><span class="sfx">Clonk!</span> Sooner, not more.</div></div>
+ </div>
+ <div class="warn"><h4>Common mistake: catalyst = bigger yield</h4>
+  <p style="font-size:14.5px"><span class="bad">A catalyst shifts right.</span><br>A catalyst speeds forward <b>and</b> reverse equally. Same yield, less waiting.</p>
+ </div>
+ <div class="further"><div class="tag">Think further</div>
+  <p>A catalyst gives no extra yield, yet it raises how much NH₃ a plant makes per day. How?</p>
+  <div class="part"><button class="reveal" data-a="It lets the plant run cooler while still being fast. Cooler means a better yield, and faster means more passes each day.">Show idea</button></div>
+ </div>
+</section>
+
+<!-- 22 -->
+<section class="pg explore" data-t="Explore: the fizzy ocean">
+ <div class="strip"><div class="n">✦</div><div><small>Explore &amp; connect</small><h1>The fizzy ocean</h1></div></div>
+ <p>The ocean takes up CO₂ from the air. Then a chain of equilibria starts:</p>
+ <div class="cm">
+  <svg class="fig" viewBox="0 0 360 250" id="c4sea"></svg>
+ </div>
+ <p>More CO₂ in the air pushes the first two steps <b>right</b>, making more H⁺ (more acidic water). That extra H⁺ pushes the last step, HCO₃⁻ ⇌ H⁺ + CO₃²⁻, to the <b>left</b>: H⁺ joins carbonate ions, so less CO₃²⁻ is left. Shellfish need CO₃²⁻ to build shells of CaCO₃. On our coast, an Oregon oyster hatchery lost whole batches of larvae in acidic water around 2007–2008, and a scallop farm near Qualicum Beach, BC, lost about 10 million scallops in 2013. Many hatcheries now test and adjust their seawater.</p>
+ <div class="cm">
+  <span class="nar">Clam gardens</span>
+  <svg class="fig" viewBox="0 0 360 150" id="c4clam"></svg>
+  <p style="font-size:14.5px">For at least 3500 years, Coast Salish and other First Peoples of the coast have built <b>clam gardens</b>: rock walls at the low-tide line that make wide, flat beaches where clams grow well. Beach sand often holds crushed shell. Researchers are testing whether that shell helps young clams in acidic water (a 2026 lab study found it partly did): CaCO₃(s) ⇌ Ca²⁺(aq) + CO₃²⁻(aq) can give carbonate back to the water around it.</p>
+ </div>
+ <div class="think"><div class="tag">Think</div>
+  <div class="q"><b>1</b><div>Acidic water removes CO₃²⁻. Which way does the shell equilibrium above shift? <button class="reveal" data-a="Right: CaCO₃ dissolves to replace some carbonate.">Answer</button></div></div>
+  <div class="q"><b>2</b><div>Why does warm pop go flat faster? Dissolving CO₂ is exothermic. <button class="reveal" data-a="Warming favours the endothermic direction: CO₂(aq) goes back to CO₂(g).">Answer</button></div></div>
+ </div>
+</section>
+
+<!-- 23 -->
+<section class="pg tool" data-t="Tech tool: push the balance">
+ <div class="strip"><div class="n">⚙</div><div><small>Tech tool</small><h1>Push the balance</h1></div></div>
+ <p style="font-size:15px">A sealed 1 L flask: N₂O₄(g) ⇌ 2NO₂(g), ΔH = +57 kJ. It starts balanced at 100 °C (a simple model). Move a slider. The bars jump (the stress), then slide to the new equilibrium.</p>
+ <svg class="fig" viewBox="0 0 360 230" id="c4tool"></svg>
+ <label>add NO₂: <span id="c4av">0.000</span> M</label><input type="range" id="c4a" min="0" max="0.1" step="0.005" value="0">
+ <label>add N₂O₄: <span id="c4bv">0.000</span> M</label><input type="range" id="c4b" min="0" max="0.1" step="0.005" value="0">
+ <label>temperature: <span id="c4tv">100</span> °C</label><input type="range" id="c4t" min="60" max="120" step="5" value="100">
+ <div class="picks"><button id="c4again">Replay shift</button><button id="c4reset">Reset</button></div>
+ <div class="read">
+  <div>shift<b id="c4s">none</b></div>
+  <div>K<sub>eq</sub> (next chapter)<b id="c4k">0.36</b></div>
+ </div>
+ <div class="cm"><div class="say d" data-mood="point"><div>Try this: add 0.050 M NO₂. It drops again, but not all the way to 0.120. Then only heat: watch NO₂ climb and the flask turn browner.</div></div></div>
+</section>
+
+<!-- 24 -->
+<section class="pg review" data-t="Review: summary and Basic">
+ <div class="strip"><div class="n">✔</div><div><small>Chapter 4 · Dynamic equilibrium</small><h1>Review</h1></div></div>
+ <div class="board"><h4>Delta's summary</h4>
+  <p>❶ Equilibrium: closed system, forward rate = reverse rate, amounts constant.</p>
+  <p>❷ ΔH = Eₐ(forward) − Eₐ(reverse).</p>
+  <p>❸ Le Châtelier: a stress is <b>partly</b> undone.</p>
+  <p>❹ Heat → endothermic side. Squeeze → fewer gas moles. Catalyst → no shift.</p>
+  <p>❺ Lower enthalpy and higher entropy pull; opposite pulls give equilibrium.</p>
+ </div>
+ <div class="sum"><h4>Three words to keep</h4><p style="font-size:14.5px"><span class="hl">rates equal</span>, <span class="hl">shift is partial</span>, <span class="hl">only temperature changes K<sub>eq</sub></span>.</p></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>01 &nbsp;At dynamic equilibrium…</h4>
+  <div class="mc">
+   <button data-w="Mixed up “equal” with “constant”. Our flask has 0.040 M and 0.120 M: not equal, yet balanced. Rule: at equilibrium the rates are equal, not the amounts.">concentrations are equal</button>
+   <button data-r="Both directions keep running at the same rate, so every concentration stays constant.">forward rate = reverse rate</button>
+   <button data-w="Flat lines are not stopped reactions. Tagged atoms still move across at a rate above 0. Rule: equilibrium is dynamic.">both reactions have stopped</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>02 &nbsp;Eₐ(forward) = 55 kJ, Eₐ(reverse) = 85 kJ. Find ΔH. Which way does heating shift it?</h4>
+  <div class="part"><button class="reveal" data-a="#ΔH = 55 − 85 = −30# kJ: forward is exothermic. Heating favours the endothermic direction, so it shifts left.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>03 &nbsp;2SO₂ + O₂ ⇌ 2SO₃. You add O₂. What happens to [SO₂]?</h4>
+  <div class="mc">
+   <button data-w="Shifted the wrong way. A left shift would make SO₂ (0.2 M for each 0.1 M O₂ made) and add even more O₂ to the stress. Rule: add a reactant, shift right.">it rises</button>
+   <button data-r="Shift right uses some O₂ and also uses SO₂ (2 for each O₂), so [SO₂] falls.">it falls</button>
+   <button data-w="Thought only O₂ changes. But each 0.1 M O₂ that reacts takes 0.2 M SO₂ with it. Rule: a shift changes every gas in the equation.">no change</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>04 &nbsp;A catalyst at equilibrium…</h4>
+  <div class="mc">
+   <button data-w="Speed is not yield. If both rates go from 2 to 20, they are still equal, so no net change. Rule: a catalyst never shifts.">makes more product</button>
+   <button data-w="ΔH is fixed by start and end energies. Eₐ 80 and 50 without a catalyst, 60 and 30 with one: #80 − 50 = 60 − 30 = +30# kJ. Rule: a catalyst lowers both hills equally, ΔH stays.">lowers ΔH</button>
+   <button data-r="Both Eₐ values drop by the same amount, so both rates rise equally. Position unchanged, reached sooner.">speeds both directions equally</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>05 &nbsp;Red FeSCN²⁺ mixture: what do you see when Fe³⁺ is removed, and why?</h4>
+  <div class="part"><button class="reveal" data-a="It turns paler. Removing a reactant makes Fe³⁺ + SCN⁻ ⇌ FeSCN²⁺ shift left, breaking up some red ions.">Show solution</button></div></div>
+</section>
+
+<!-- 25 -->
+<section class="pg review" data-t="Review: Standard 06–09">
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>06 &nbsp;Which shifts right when the volume is made smaller?</h4>
+  <div class="mc">
+   <button data-r="3 gas moles become 2 (2NO + O₂ ⇌ 2NO₂), so squeezing shifts right.">2NO(g) + O₂(g) ⇌ 2NO₂(g)</button>
+   <button data-w="Equal gas moles: 1 + 1 = 2 and 2. Squeezing raises both sides alike. Rule: equal gas moles, no shift.">H₂(g) + I₂(g) ⇌ 2HI(g)</button>
+   <button data-w="Counted the wrong side: 1 gas mole becomes 2, so it shifts left. Rule: squeezing goes to fewer gas moles.">PCl₅(g) ⇌ PCl₃(g) + Cl₂(g)</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>07 &nbsp;2SO₂ + O₂ ⇌ 2SO₃. Start: 1.00 M SO₂, 0.60 M O₂. End: 0.70 M SO₃. Find the others.</h4>
+  <div class="part"><button class="reveal" data-a="SO₂ used = SO₃ made (2 : 2) = 0.70 M, so SO₂ left: #1.00 − 0.70 = 0.30# M. O₂ used is half: 0.35 M, so O₂ left: #0.60 − 0.35 = 0.25# M.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>08 &nbsp;N₂ + O₂ ⇌ 2NO, ΔH = +181 kJ. Why do hot car engines make NO?</h4>
+  <div class="mc">
+   <button data-w="Squeezing cannot do it: 2 gas moles on each side (1 + 1 = 2). Rule: equal gas moles, pressure does not shift.">high pressure shifts it right</button>
+   <button data-r="Forward is endothermic, so high temperature shifts right and more NO is present at equilibrium (and it forms fast).">heat shifts it right</button>
+   <button data-w="Took it as exothermic. ΔH = +181 kJ is positive, so heat is used going right. Rule: positive ΔH means heating shifts right.">heat shifts it left, leaving NO</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>09 &nbsp;Explain, with Le Châtelier, why a hiker is breathless at 3000 m and feels better after some weeks.</h4>
+  <div class="part"><button class="reveal" data-a="Lower O₂ pressure: Hb + 4O₂ ⇌ Hb(O₂)₄ shifts left, so less O₂ is carried. Over weeks the body makes more Hb; more reactant shifts it right and more O₂ is carried.">Show solution</button></div></div>
+</section>
+
+<!-- 26 -->
+<section class="pg review boss" data-t="Boss battle and chapter clear">
+ <div class="strip"><div class="n">☠</div><div><small>Challenge 10–13</small><h1>Boss battle!</h1></div></div>
+ <div class="cm">
+  <svg class="fig" viewBox="0 0 360 140" id="c4boss"></svg>
+  <div class="say d" data-mood="point"><div>Meet the Shifter. It pushes every equilibrium it sees. Predict its moves.</div></div>
+ </div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>10 &nbsp;Helium is pumped into a rigid tank holding N₂ + 3H₂ ⇌ 2NH₃.</h4>
+  <div class="mc">
+   <button data-w="Total pressure rose, but [N₂] = 1.00 M stays 1.00 M: same moles, same volume. Rule: only a change in the reacting concentrations shifts it.">shifts right</button>
+   <button data-r="Volume is fixed, so no reacting concentration changes. Helium does not react. No shift.">no shift</button>
+   <button data-w="Treated He as a product. It is not in the equation, so it adds 0 M to NH₃. Rule: an inert gas at fixed volume does not shift.">shifts left</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>11 &nbsp;For A(g) ⇌ B(g), what happened at 5 s? (sample data)</h4>
+  <svg class="fig" viewBox="0 0 360 180" id="c4q11"></svg>
+  <div class="part"><button class="reveal" data-a="B was added: only B jumps (0.40 → 0.70 M). Then it shifts left: B falls 0.10 M to 0.60 M and A rises 0.10 M to 0.30 M. Check: the ratio B : A is 0.40 : 0.20 = 2 before and 0.60 : 0.30 = 2 after (same temperature). A temperature or volume change would not make one line jump alone.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>12 &nbsp;NaOH is added to orange 2CrO₄²⁻ + 2H⁺ ⇌ Cr₂O₇²⁻ + H₂O.</h4>
+  <div class="mc">
+   <button data-w="Missed that OH⁻ removes H⁺. Losing 0.1 M of a reactant cannot push right. Rule: remove a reactant, shift left.">more orange</button>
+   <button data-w="NaOH is not in the equation, but its OH⁻ turns H⁺ into water, so [H⁺] drops from, say, 0.1 M to nearly 0. Rule: check what the added thing reacts with.">no change</button>
+   <button data-r="OH⁻ removes H⁺, so it shifts left and makes yellow CrO₄²⁻.">turns yellow</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>13 &nbsp;Design conditions for 2SO₂ + O₂ ⇌ 2SO₃, ΔH = −198 kJ (the first big step to sulfuric acid). Give a reason for each.</h4>
+  <div class="part"><button class="reveal" data-a="Medium-high temperature (about 450 °C): lower gives more SO₃ but is slow. A catalyst (V₂O₅): speed. Extra O₂ (cheap, from air): shifts right. Remove SO₃: shifts right. Only a little above normal pressure: it would help (3 → 2 moles), but the yield is already high.">Show solution</button></div></div>
+ <div class="cm clear">
+  <span class="sfx">Chapter clear!</span>
+  <div class="say j" data-mood="happy"><div>Equilibrium is not “stopped”. It is two busy escalators!</div></div>
+  <div class="say d" data-mood="point"><div>Next, chapter 5: the equilibrium constant tells <i>how far</i> a reaction goes.</div></div>
+ </div>
+</section>
+
+</div>
+
+<nav id="bar"><button id="prev">‹</button><button id="cbtn">Contents</button><span id="pno"></span><button class="nx" id="next">Next ›</button></nav>
+<div id="toc"><div><h3>Contents</h3><div id="tocl"></div></div></div>
+<span id="tgOk" hidden></span>
+<script src="book.js"></script>
+<script src="toon.js"></script>
+<script>
+document.querySelectorAll('.say').forEach(s=>{const who=s.classList.contains('j')?'j':'d';s.insertAdjacentHTML('afterbegin',`<svg viewBox="0 0 80 80" aria-hidden="true">${toon(who,s.dataset.mood||'happy')}</svg>`)});
+document.querySelectorAll('svg[data-who]').forEach(s=>s.innerHTML=toon(s.dataset.who,s.dataset.mood));
+document.querySelectorAll('.mc').forEach(g=>g.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{const fb=g.querySelector('.fb'),r='r' in b.dataset;fb.insertAdjacentHTML('afterbegin',`<svg viewBox="0 0 80 80">${toon(r?'j':'d',r?'happy':'point')}</svg>`)})));
+document.querySelectorAll('.together').forEach(t=>t.addEventListener('click',()=>{const bl=[...t.querySelectorAll('.blank')];if(bl.every(x=>x.classList.contains('ok')))t.querySelector('.w6ok').style.display='block'}));
+
+/* ---- pictures ---- */
+const chem4_I='#1d2433',chem4_T='#16a39a',chem4_C='#ef5f6b',chem4_B='#2f7de1',chem4_V='#7a5cd6';
+const chem4_t=(x,y,s,o={})=>`<text x="${x}" y="${y}" font-size="${o.s||12}" font-weight="${o.w||700}" fill="${o.c||chem4_I}" text-anchor="${o.a||'middle'}">${s}</text>`;
+const chem4_r=(x,y,w,h,f,rx=8)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${f}" stroke="${chem4_I}" stroke-width="2"/>`;
+const chem4_l=(d,c=chem4_I,w=2,x='')=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" ${x}/>`;
+const chem4_ar=(x1,y1,x2,y2,c=chem4_I)=>{const a=Math.atan2(y2-y1,x2-x1),p=d=>`${(x2-9*Math.cos(a+d)).toFixed(1)} ${(y2-9*Math.sin(a+d)).toFixed(1)}`;return chem4_l(`M${x1} ${y1}L${x2} ${y2}M${p(.5)}L${x2} ${y2}L${p(-.5)}`,c,3)};
+const chem4_dot=(x,y,r,f)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" stroke="${chem4_I}" stroke-width="1.5"/>`;
+const chem4_man=(x,y,c)=>chem4_dot(x,y,5,'#ffd9b8')+`<path d="M${x-6} ${y+19}q0-13 6-13t6 13z" fill="${c}" stroke="${chem4_I}" stroke-width="1.5"/>`;
+const chem4_cat=(x,y,mood,k=1,who='d')=>`<g transform="translate(${x} ${y}) scale(${k})">${toon(who,mood)}</g>`;
+/* graph with ticks: returns maps and frame */
+function chem4_ax(H,x1,y1,xs,ys,xl,yl){const X=v=>48+v/x1*292,Y=v=>H-36-v/y1*(H-60);
+ let s=`<rect width="360" height="${H}" rx="12" fill="#f4f6f9"/>`;
+ ys.forEach(v=>s+=chem4_l(`M48 ${Y(v)}H340`,'#d8dee8',1)+chem4_t(43,Y(v)+4,v,{a:'end',s:11,w:600}));
+ xs.forEach(v=>s+=chem4_l(`M${X(v)} ${H-36}v5`,'#9aa3b2',1.5)+chem4_t(X(v),H-20,v,{s:11,w:600}));
+ s+=chem4_l(`M48 20V${H-36}H340`,'#5b6576',1.5)+chem4_t(194,H-5,xl,{s:11})+chem4_t(8,14,yl,{a:'start',s:11});
+ return {X,Y,s,line:(f,a,b,c,x='')=>{let d='';for(let k=0;k<=80;k++){const t=a+(b-a)*k/80;d+=(k?'L':'M')+X(t).toFixed(1)+' '+Y(f(t)).toFixed(1)}return chem4_l(d,c,3,x)}}}
+{let s=chem4_r(8,20,344,140,'#eafaf8',12);
+ s+=chem4_cat(16,76,'wow',1)+chem4_cat(264,76,'think',1,'j');
+ s+=`<path d="M160 50h40v26l24 60q4 14-10 14h-68q-14 0-10-14l24-60z" fill="#fff" stroke="${chem4_I}" stroke-width="2.5"/><path d="M146 114h68l9 22q4 10-7 10h-72q-11 0-7-10z" fill="#d9925a"/>`;
+ [[165,126],[188,134],[200,122],[176,102],[181,80]].forEach(([x,y],i)=>s+=chem4_dot(x,y,5,i%2?'#fff':'#a55a2a'));
+ s+=chem4_ar(120,60,240,60,chem4_T)+chem4_ar(240,78,206,78,chem4_C)+chem4_l('M154 78H122',chem4_C,3)+chem4_t(180,42,'⇌ both ways!',{s:15,w:900});S('c4cover',s)}
+{let s=`<rect width="360" height="190" rx="12" fill="#f4f6f9"/>`+chem4_r(10,55,100,12,'#9aa3b2',3)+chem4_r(250,155,100,12,'#9aa3b2',3);
+ s+=chem4_l('M108 62L256 158',chem4_I,10)+chem4_l('M108 62L256 158','#9be7dd',5);
+ s+=chem4_l('M80 68L228 164',chem4_I,10)+chem4_l('M80 68L228 164','#fbb',5);
+ [[30,36],[60,36],[90,36]].forEach(([x,y])=>s+=chem4_man(x,y,chem4_B));
+ [[272,136],[292,136],[312,136],[332,136]].forEach(([x,y])=>s+=chem4_man(x,y,'#ffc93c'));
+ s+=chem4_man(160,76,chem4_T)+chem4_man(204,104,chem4_T)+chem4_man(122,82,chem4_C)+chem4_man(178,118,chem4_C);
+ s+=chem4_ar(248,128,200,97,chem4_T)+chem4_ar(96,112,142,142,chem4_C)+chem4_t(256,90,'up: 20 per min',{c:'#0e7c75'})+chem4_t(84,160,'down: 20 per min',{c:'#c0303c'})+chem4_t(60,20,'12 upstairs',{s:13,w:900})+chem4_t(305,182,'30 downstairs',{s:13,w:900});S('c4esc',s)}
+{const g=chem4_ax(210,10,0.14,[0,2,4,6,8,10],[0,0.04,0.08,0.12],'time (s)','concentration (M)');
+ S('c4conc',g.s+g.line(t=>.04+.06*Math.exp(-t/1.5),0,10,chem4_V)+g.line(t=>.12*(1-Math.exp(-t/1.5)),0,10,'#b5651d')+chem4_dot(g.X(0),g.Y(.1),4,chem4_V)+chem4_t(g.X(.5),g.Y(.1),'0.100',{a:'start',c:chem4_V})+chem4_t(g.X(10),g.Y(.12)-8,'NO₂ 0.120',{a:'end',c:'#8a4a12'})+chem4_t(g.X(10),g.Y(.04)-8,'N₂O₄ 0.040',{a:'end',c:chem4_V}))}
+{const g=chem4_ax(190,10,1,[0,2,4,6,8,10],[],'time (s)','reaction rate');
+ S('c4rate',g.s+g.line(t=>.4+.55*Math.exp(-t/1.3),0,10,chem4_T)+g.line(t=>.4*(1-Math.exp(-t/1.3)),0,10,chem4_C)+chem4_t(g.X(1.5),g.Y(.82),'forward',{a:'start',c:'#0e7c75'})+chem4_t(g.X(1.8),g.Y(.13),'reverse',{a:'start',c:'#c0303c'})+chem4_l(`M${g.X(6)} ${g.Y(.95)}V${g.Y(0)}`,'#9aa3b2',1.5,'stroke-dasharray="4 4"')+chem4_t(g.X(8),g.Y(.6),'equilibrium'))}
+{const tube=(x,c,a,b)=>chem4_r(x,38,48,104,c,20)+chem4_t(x+24,30,a)+chem4_t(x+24,160,b,{s:11});
+ S('c4both',tube(20,'#fff','start A','N₂O₄ 0.100 M')+chem4_ar(76,90,110,90)+tube(118,'#d9a070','end A','same brown')+tube(194,'#d9a070','end B','same brown')+chem4_ar(286,90,250,90)+tube(292,'#8a4a22','start B','NO₂ 0.200 M')+chem4_t(180,176,'both ends: 0.040 M N₂O₄, 0.120 M NO₂',{s:11}))}
+{const Y=e=>180-e*1.4;let s=`<rect width="360" height="220" rx="12" fill="#f4f6f9"/>`+chem4_l('M44 16V196H344','#5b6576',1.5);
+ [0,20,40,60,80].forEach(v=>s+=chem4_t(39,Y(v)+4,v,{a:'end',s:11,w:600})+chem4_l(`M44 ${Y(v)}h-4`,'#5b6576',1.5));
+ s+=chem4_t(8,12,'PE (kJ)',{a:'start',s:11})+chem4_t(195,212,'reaction progress →',{s:11});
+ s+=chem4_l(`M48 ${Y(0)}H100C140 ${Y(0)} 150 ${Y(80)} 185 ${Y(80)}S230 ${Y(30)} 275 ${Y(30)}H340`,chem4_V,3.5);
+ s+=chem4_l(`M100 ${Y(80)}H258M100 ${Y(0)}H334`,'#9aa3b2',1.2,'stroke-dasharray="4 4"');
+ s+=chem4_ar(115,Y(0),115,Y(80),chem4_T)+chem4_t(108,104,'Eₐ fwd',{a:'end',c:'#0e7c75'})+chem4_t(108,120,'80',{a:'end',c:'#0e7c75'});
+ s+=chem4_ar(250,Y(30),250,Y(80),chem4_C)+chem4_t(257,92,'Eₐ rev 50',{a:'start',c:'#c0303c'});
+ s+=chem4_ar(318,Y(0),318,Y(30),chem4_I)+chem4_t(310,164,'ΔH = +30',{a:'end'})+chem4_t(72,174,'reactants',{s:11})+chem4_t(312,130,'products',{s:11});S('c4pe',s)}
+{let s=`<rect width="360" height="180" rx="12" fill="#f4f6f9"/>`+chem4_r(150,22,200,102,'#cfe3fb',16)+chem4_r(158,34,56,44,'#fff',4)+chem4_r(286,34,56,44,'#fff',4)+chem4_r(225,34,50,84,'#9bbbe4',3)+chem4_dot(180,128,11,'#555')+chem4_dot(320,128,11,'#555')+chem4_r(8,138,344,14,'#9aa3b2',3);
+ [[20,100],[44,108],[66,96],[88,110],[110,100],[132,108],[30,116],[76,118],[120,118]].forEach(([x,y],i)=>s+=chem4_man(x,y,[chem4_C,chem4_T,'#ffc93c'][i%3]));
+ [[172,54],[196,58],[304,54],[328,58],[250,90]].forEach(([x,y])=>s+=chem4_man(x,y,chem4_B));
+ s+=chem4_ar(110,62,218,62,chem4_T)+chem4_ar(218,80,150,80,chem4_C)+chem4_t(118,52,'on',{c:'#0e7c75'})+chem4_t(120,96,'off',{c:'#c0303c'})+chem4_t(70,30,'CROWD!',{s:18,w:900,c:chem4_C})+chem4_t(180,170,'platform ⇌ train',{s:13});S('c4train',s)}
+{const g=chem4_ax(220,10,3.5,[0,2,4,6,8,10],[0,1,2,3],'time (s)','concentration (M)');
+ const f=(a,b,c)=>t=>t<3?a:c+(b-c)*Math.exp(-(t-3)/1.1);
+ let s=g.s+chem4_l(`M${g.X(3)} 20V${g.Y(0)}`,chem4_C,1.5,'stroke-dasharray="4 4"')+chem4_t(g.X(3)+4,24,'H₂ added',{a:'start',c:'#c0303c'});
+ s+=chem4_l(`M${g.X(0)} ${g.Y(2)}H${g.X(3)}V${g.Y(3)}`,chem4_B,3)+g.line(f(2,3,2.67),3.001,10,chem4_B);
+ s+=g.line(f(1,1,.89),0,10,chem4_V)+g.line(f(.5,.5,.72),0,10,'#e0763a');
+ s+=chem4_t(340,g.Y(2.67)-8,'H₂ 2.67',{a:'end',c:chem4_B})+chem4_t(340,g.Y(.89)-7,'N₂ 0.89',{a:'end',c:chem4_V})+chem4_t(340,g.Y(.72)+15,'NH₃ 0.72',{a:'end',c:'#a4501c'})+chem4_t(g.X(.2),g.Y(2)-7,'2.00',{a:'start',c:chem4_B})+chem4_t(g.X(.2),g.Y(1)-7,'1.00',{a:'start',c:chem4_V})+chem4_t(g.X(.2),g.Y(.5)+15,'0.50',{a:'start',c:'#a4501c'});S('c4add',s)}
+{const tube=(x,c,a)=>`<path d="M${x} 20V96a22 22 0 0 0 44 0V20" fill="#fff" stroke="${chem4_I}" stroke-width="2"/><path d="M${x+3} 48V96a19 19 0 0 0 38 0V48z" fill="${c}"/>`+chem4_t(x+22,136,a);
+ S('c4tubes',tube(40,'#d8434e','start')+tube(158,'#8c101c','+ SCN⁻')+tube(276,'#f3d9a0','+ F⁻')+chem4_t(62,14,'red',{s:11})+chem4_t(180,14,'darker red',{s:11})+chem4_t(298,14,'faded',{s:11}))}
+{const tube=(x,c,a)=>chem4_r(x,52,44,92,c,20),water=(x,c)=>chem4_r(x,100,124,56,c,10);
+ let s=tube(68,'#7a3b18')+tube(248,'#f3e6d8')+water(28,'rgba(239,95,107,.35)')+water(208,'rgba(47,125,225,.3)');
+ s+=chem4_t(90,40,'HOT water')+chem4_t(270,40,'ICE water')+chem4_t(90,174,'dark brown: more NO₂',{s:11})+chem4_t(270,174,'pale: more N₂O₄',{s:11});
+ [[38,90],[48,78],[138,88]].forEach(([x,y])=>s+=chem4_l(`M${x} ${y}q6-8 0-14`,chem4_C,2.5));
+ [[218,112],[310,118],[226,136]].forEach(([x,y])=>s+=chem4_r(x,y,14,14,'#fff',3));S('c4flask',s)}
+{let s=`<rect width="360" height="170" rx="12" fill="#f4f6f9"/>`+chem4_l('M40 90H320','#a8743f',6)+chem4_l('M180 76v28',chem4_I,2,'stroke-dasharray="3 3"');
+ s+=chem4_cat(14,44,'point',.9)+chem4_cat(274,44,'think',.9,'j');
+ s+=chem4_t(62,30,'ENTHALPY',{w:900,c:chem4_V})+chem4_t(62,136,'wants lower energy',{s:11})+chem4_t(62,154,'here: N₂O₄',{s:13,c:chem4_V});
+ s+=chem4_t(298,30,'ENTROPY',{w:900,c:'#0e7c75'})+chem4_t(298,136,'wants more spread',{s:11})+chem4_t(298,154,'here: 2NO₂',{s:13,c:'#0e7c75'});
+ s+=chem4_ar(160,66,110,66,chem4_V)+chem4_ar(200,66,250,66,chem4_T)+chem4_t(180,122,'N₂O₄ ⇌ 2NO₂');S('c4tug',s)}
+{const syr=(x,w,c,a,n)=>{let s=chem4_r(x,50,w,44,c,4)+chem4_l(`M${x+w} 72h24M${x+w+24} 56v32`,chem4_I,4)+chem4_l(`M${x} 72h-8`,chem4_I,4);return s+chem4_t(x+w/2,40,a)+chem4_t(x+w/2,116,n,{s:11})};
+ S('c4syr',syr(14,74,'#e2b894','1. start','balanced')+syr(142,42,'#8a4a22','2. squeezed','darkest')+syr(248,42,'#b8784a','3. after shift','a bit paler')+chem4_t(180,146,'step 3 is still darker than step 1')+chem4_t(180,164,'2NO₂ → N₂O₄ lowers the number of molecules',{s:11}))}
+{let s=`<rect width="360" height="190" rx="12" fill="#f4f6f9"/>`+chem4_l('M30 14V168H344','#5b6576',1.5)+chem4_t(8,12,'PE',{a:'start',s:11})+chem4_t(190,184,'reaction progress →',{s:11});
+ s+=chem4_l('M36 140H90C135 140 145 30 180 30S230 100 280 100H340',chem4_V,3.5)+chem4_l('M90 140C135 140 145 70 180 70S230 100 280 100',chem4_T,3.5,'stroke-dasharray="7 5"');
+ s+=chem4_t(228,34,'no catalyst',{a:'start',c:chem4_V})+chem4_t(228,66,'with catalyst',{a:'start',c:'#0e7c75'})+chem4_ar(180,34,180,66,chem4_C)+chem4_t(65,158,'reactants',{s:11})+chem4_t(312,118,'products',{s:11});S('c4cat',s)}
+{const g=chem4_ax(170,10,1,[0,2,4,6,8,10],[],'time (s)','amount of product');
+ S('c4catg',g.s+g.line(t=>.75*(1-Math.exp(-t/.8)),0,10,chem4_T)+g.line(t=>.75*(1-Math.exp(-t/2.6)),0,10,chem4_V)+chem4_t(g.X(1.6),g.Y(.82),'with catalyst',{a:'start',c:'#0e7c75'})+chem4_t(g.X(3),g.Y(.35),'without',{a:'start',c:chem4_V})+chem4_t(g.X(10),g.Y(.82),'same final level',{a:'end'}))}
+{const box=(x,y,w,a,b,f)=>chem4_r(x,y,w,48,f)+chem4_t(x+w/2,y+21,a)+chem4_t(x+w/2,y+38,b,{s:11,w:600});
+ let s=box(10,12,130,'N₂ from air','H₂ from natural gas','#e8f1fd')+chem4_ar(142,36,196,36)+box(200,12,150,'Compressor','about 200 atm','#f0ebff');
+ s+=chem4_ar(275,62,275,98)+box(200,102,150,'Reactor','Fe, 400–500 °C','#fdecee')+chem4_ar(275,152,275,188)+box(200,192,150,'Cooler','NH₃ turns liquid','#e3f6f4');
+ s+=chem4_ar(198,216,144,216)+box(20,192,120,'Liquid NH₃','to fertilizer','#fff6d9');
+ s+=chem4_l('M240 242v10H168V36','#e0763a',3,'stroke-dasharray="7 5"')+chem4_t(160,110,'recycle',{a:'end',c:'#a4501c'})+chem4_t(160,126,'N₂ + H₂',{a:'end',c:'#a4501c'});S('c4haber',s)}
+{const X=p=>48+(p-100)/200*270+10,H=220,Y=v=>H-36-v/50*(H-60);let s=`<rect width="360" height="${H}" rx="12" fill="#f4f6f9"/>`;
+ [0,10,20,30,40,50].forEach(v=>s+=chem4_l(`M48 ${Y(v)}H340`,'#d8dee8',1)+chem4_t(43,Y(v)+4,v,{a:'end',s:11,w:600}));
+ [100,200,300].forEach(p=>s+=chem4_t(X(p),H-20,p,{s:11,w:600}));
+ s+=chem4_l(`M48 20V${H-36}H340`,'#5b6576',1.5)+chem4_t(194,H-5,'pressure (atm)',{s:11})+chem4_t(8,14,'% NH₃',{a:'start',s:11});
+ [[[25,36,46],chem4_B,'400 °C'],[[11,18,26],chem4_C,'500 °C']].forEach(([v,c,n])=>{s+=chem4_l(v.map((y,i)=>(i?'L':'M')+X(100+100*i)+' '+Y(y)).join(''),c,3);v.forEach((y,i)=>s+=chem4_dot(X(100+100*i),Y(y),4,c)+chem4_t(X(100+100*i)+(i?-4:8),Y(y)-9,y,{c}));s+=chem4_t(X(250),Y(v[1]+(v[2]-v[1])/2)+22,n,{c})});S('c4yield',s)}
+{const cell=(x,y)=>`<ellipse cx="${x}" cy="${y}" rx="30" ry="20" fill="#e4505c" stroke="${chem4_I}" stroke-width="2"/><ellipse cx="${x}" cy="${y}" rx="11" ry="7" fill="#b93642"/>`,o2=(x,y)=>chem4_dot(x,y,5,chem4_B)+chem4_dot(x+8,y,5,chem4_B);
+ let s=chem4_r(6,30,110,100,'#fdecee',30)+chem4_r(244,30,110,100,'#fff6d9',20)+chem4_t(61,20,'LUNGS')+chem4_t(299,20,'MUSCLE');
+ [[18,50],[40,70],[20,100],[60,48],[88,64],[70,112],[94,98],[42,116]].forEach(([x,y])=>s+=o2(x,y));s+=o2(276,66)+cell(68,88)+cell(292,106);
+ s+=chem4_ar(124,62,236,62,chem4_C)+chem4_t(180,52,'loaded with O₂',{s:11})+chem4_ar(236,108,124,108,chem4_V)+chem4_t(180,126,'empty, back again',{s:11})+chem4_t(61,150,'shift right',{c:'#c0303c'})+chem4_t(299,150,'shift left',{c:chem4_V});S('c4blood',s)}
+{let s=`<rect width="360" height="180" rx="12" fill="#cfe8fb"/><path d="M0 180L90 62l34 36L214 24l70 92 26-28 50 60v32z" fill="#8d97a8" stroke="${chem4_I}" stroke-width="2"/><path d="M188 46l26-22 24 32-14-6-10 10-10-12z" fill="#fff" stroke="${chem4_I}" stroke-width="1.5"/>`;
+ s+=chem4_cat(114,66,'sad',.6,'j')+chem4_t(214,16,'3000 m: 70 kPa')+chem4_t(214,150,'O₂: 15 kPa',{s:14,c:'#fff'})+chem4_t(78,170,'sea level: O₂ 21 kPa',{c:'#fff'});
+ [[30,30],[60,52],[140,26],[320,36],[336,70]].forEach(([x,y])=>s+=chem4_dot(x,y,4,'#fff')+chem4_dot(x+7,y,4,'#fff'));S('c4mount',s)}
+{const step=(y,a,f)=>chem4_r(50,y,260,34,f)+chem4_t(180,y+22,a,{s:13});
+ let s=step(8,'CO₂(g) in the air','#fff')+chem4_ar(180,44,180,62)+step(64,'CO₂(aq) dissolved in the sea','#e8f1fd')+chem4_ar(180,100,180,118)+step(120,'H⁺(aq) + HCO₃⁻(aq)','#e3f6f4')+chem4_ar(180,156,180,174)+step(176,'2H⁺(aq) + CO₃²⁻(aq)','#f0ebff');
+ s+=chem4_t(194,58,'⇌ dissolve',{a:'start',s:11})+chem4_t(194,114,'⇌ + H₂O',{a:'start',s:11})+chem4_t(194,170,'⇌ splits again',{a:'start',s:11})+chem4_t(180,232,'extra H⁺ pushes the last step back up:')+chem4_t(180,246,'less CO₃²⁻ for shells',{c:'#c0303c'});S('c4sea',s)}
+{let s=`<rect width="360" height="150" rx="12" fill="#cfe8fb"/><path d="M0 78h250v72H0z" fill="#e8d3a2"/><path d="M250 58h110v92H250z" fill="#4f95d6"/>`;
+ for(let y=132;y>60;y-=19)s+=chem4_dot(240+(y%2)*8,y,13,'#8d97a8')+chem4_dot(262-(y%3)*3,y+8,10,'#a9b1bf');
+ [[30,110],[80,126],[130,104],[180,128]].forEach(([x,y])=>s+=`<path d="M${x} ${y}q14-18 28 0q-14 8-28 0z" fill="#fff" stroke="${chem4_I}" stroke-width="1.5"/>`+chem4_l(`M${x+14} ${y-8}v10M${x+7} ${y-5}l4 7M${x+21} ${y-5}l-4 7`,'#9aa3b2',1));
+ s+=chem4_t(100,50,'flat clam terrace',{s:13})+chem4_t(286,40,'rock wall + sea',{s:13})+chem4_ar(280,46,258,66)+chem4_t(120,146,'clams and crushed shell',{s:11});S('c4clam',s)}
+{let s=`<rect width="360" height="140" rx="12" fill="#2b1d38"/>`+chem4_l('M70 74q-40-10-46-44M290 74q40-10 46-44',chem4_V,10);
+ s+=chem4_cat(20,56,'point')+`<path d="M120 126q-6-92 60-92t60 92l-20-12-20 12-20-12-20 12-20-12z" fill="${chem4_V}" stroke="#fff" stroke-width="2"/>`+chem4_dot(160,70,10,'#fff')+chem4_dot(200,70,10,'#fff')+chem4_dot(162,72,4,chem4_I)+chem4_dot(198,72,4,chem4_I)+chem4_l('M158 92q22 14 44 0','#fff',3)+chem4_t(180,24,'THE SHIFTER',{s:16,w:900,c:'#ffe48a'})+chem4_t(300,70,'⇌',{s:36,c:'#ffe48a'})+chem4_cat(266,62,'wow',1,'j');S('c4boss',s)}
+{const g=chem4_ax(180,10,0.8,[0,5,10],[0,0.2,0.4,0.6],'time (s)','concentration (M)');
+ const e=t=>Math.exp(-(t-5));
+ S('c4q11',g.s+g.line(()=>.2,0,5,chem4_T)+g.line(t=>.3-.1*e(t),5,10,chem4_T)+g.line(()=>.4,0,5,chem4_C)+chem4_l(`M${g.X(5)} ${g.Y(.4)}V${g.Y(.7)}`,chem4_C,3)+g.line(t=>.6+.1*e(t),5,10,chem4_C)+chem4_t(g.X(1),g.Y(.4)-7,'B 0.40',{c:'#c0303c'})+chem4_t(g.X(1),g.Y(.2)-7,'A 0.20',{c:'#0e7c75'})+chem4_t(g.X(5)+6,g.Y(.7)+2,'0.70',{a:'start',c:'#c0303c'})+chem4_t(340,g.Y(.6)-7,'B 0.60',{a:'end',c:'#c0303c'})+chem4_t(340,g.Y(.3)+16,'A 0.30',{a:'end',c:'#0e7c75'}))}
+
+/* ---- tech tool: N2O4 <=> 2NO2, K from van 't Hoff, K = 0.36 at 100 °C ---- */
+{const $=id=>document.getElementById(id);let raf=0,from,to;
+ const K=T=>.36*Math.exp(57200/8.314*(1/373.15-1/(T+273.15)));
+ const draw=(n,y)=>{const Y=v=>190-v/0.35*160;let s=`<rect width="360" height="230" rx="12" fill="#f4f6f9"/>`;
+  [0,0.1,0.2,0.3].forEach(v=>s+=chem4_l(`M46 ${Y(v)}H250`,'#d8dee8',1)+chem4_t(40,Y(v)+4,v,{a:'end',s:11}));
+  [[70,n,'#cbbdf2','N₂O₄'],[166,y,'#c9793f','NO₂']].forEach(([x,v,c,name])=>s+=chem4_r(x,Y(v),60,v/0.35*160,c,3)+chem4_t(x+30,Y(v)-6,v.toFixed(3),{s:13}).replace('<text ','<text paint-order="stroke" stroke="#f4f6f9" stroke-width="4" ')+chem4_t(x+30,210,name,{s:13}));
+  [[100,.04,chem4_V],[196,.12,'#8a4a12']].forEach(([x,v,c])=>s+=chem4_l(`M${x-36} ${Y(v)}h72`,c,2,'stroke-dasharray="4 3"'));
+  s+=chem4_t(8,16,'M',{a:'start'})+chem4_t(150,224,'dashed line = starting equilibrium',{s:11,w:600});
+  s+=chem4_r(278,70,56,100,'#fff',18)+`<rect x="280" y="72" width="52" height="96" rx="16" fill="#8a4a22" opacity="${Math.min(1,y/.28).toFixed(2)}"/>`+chem4_t(306,60,'flask')+chem4_t(306,190,'colour',{s:11});
+  S('c4tool',s)};
+ const run=()=>{cancelAnimationFrame(raf);let t0;const step=t=>{t0??=t;const u=Math.max(0,Math.min(1,(t-t0-500)/1300)),k=1-(1-u)**3;draw(from[0]+(to[0]-from[0])*k,from[1]+(to[1]-from[1])*k);if(u<1)raf=requestAnimationFrame(step)};draw(...from);raf=requestAnimationFrame(step)};
+ const calc=()=>{const a=+$('c4a').value,b=+$('c4b').value,T=+$('c4t').value,k=K(T),c=.04+b+(.12+a)/2,y=(-k/2+Math.sqrt(k*k/4+4*k*c))/2;
+  from=[.04+b,.12+a];to=[c-y/2,y];const d=y-from[1];
+  $('c4av').textContent=a.toFixed(3);$('c4bv').textContent=b.toFixed(3);$('c4tv').textContent=T;$('c4k').textContent=k.toFixed(2);
+  $('c4s').textContent=Math.abs(d)<.0008?'none':d>0?'right →':'← left';run()};
+ ['c4a','c4b','c4t'].forEach(i=>$(i).oninput=calc);$('c4again').onclick=run;
+ $('c4reset').onclick=()=>{$('c4a').value=0;$('c4b').value=0;$('c4t').value=100;calc()};
+ calc()}
+</script>
+</body>
+</html>

@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Geology 12, Chapter 9: Earthquakes</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=STIX+Two+Text:ital,wght@0,500;1,500&family=Bangers&display=swap">
+<link rel="stylesheet" href="book.css">
+<style>
+/* comic parts (mock-up; move to book.css when approved) */
+.pg{background:radial-gradient(#e9eef5 1px,transparent 1.2px) 0 0/12px 12px,#fff}
+.cm{border:2.5px solid #1d2433;border-radius:10px;background:#fff;padding:10px;box-shadow:3px 3px 0 #1d2433}
+.cm+.cm{margin-top:12px}
+.nar{display:inline-block;background:var(--sun);border:2px solid #1d2433;font-weight:800;font-size:13px;padding:2px 8px;border-radius:4px;transform:rotate(-1deg);margin-bottom:6px}
+.say{display:flex;gap:8px;align-items:flex-end;margin-top:8px}
+.say.j{flex-direction:row-reverse}
+.say>svg{flex:none;width:62px;height:62px}
+.say.big>svg{width:96px;height:96px}
+.say>div{position:relative;background:#fff;border:2px solid #1d2433;border-radius:18px;padding:7px 11px;font-size:15px;line-height:1.5;max-width:calc(100% - 70px)}
+.say.big>div{max-width:calc(100% - 104px)}
+.say.d>div{border-bottom-left-radius:4px;background:#eafaf8}
+.say.j>div{border-bottom-right-radius:4px;background:#fff7e0}
+.say>div b.who{display:block;font-size:11px;letter-spacing:.04em;color:var(--dim)}
+.say.shout>div{border-width:3px;font-weight:700}
+.sfx{font-family:Bangers,Impact,sans-serif;letter-spacing:1px;color:var(--coral);font-size:30px;line-height:1;-webkit-text-stroke:1px #1d2433;transform:rotate(-6deg);display:inline-block}
+.sfx.s{font-size:22px}
+.board{background:#21473f;color:#f3f7f1;border:6px solid #a8743f;border-radius:8px;padding:12px;box-shadow:3px 3px 0 #1d2433;font-size:15px}
+.board h4{font-family:Bangers,Impact,sans-serif;letter-spacing:1px;font-size:22px;color:#ffe48a;font-weight:400}
+.board .m{color:#fff}
+.board .eq{font-size:1.3em}
+.board .fr>span:first-child{border-color:#fff}
+.board .rt>span{border-color:#fff}
+.board small{color:#cfe3d8}
+.thought{border-style:dashed}
+.cover{background:linear-gradient(160deg,#16a39a,#37c6b6 60%,#ffe48a);color:#fff;text-align:left;position:relative}
+.cover h1{font-family:Bangers,Impact,sans-serif;letter-spacing:1.5px;font-size:46px;line-height:.95;font-weight:400;-webkit-text-stroke:1.2px #1d2433;color:#fff}
+.cover .ep{font-weight:900;font-size:15px;color:#1d2433;background:#fff;border:2px solid #1d2433;display:inline-block;padding:1px 8px;border-radius:4px}
+.cover .six{position:absolute;right:12px;top:4px;font-family:Bangers,Impact,sans-serif;font-size:84px;line-height:1;color:#ffe48a;-webkit-text-stroke:2px #1d2433}
+.cast{display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:13px}
+.cast>div{display:flex;gap:6px;align-items:center;background:var(--card);border-radius:10px;padding:6px}
+.cast svg{width:52px;height:52px;flex:none}
+.mc .fb svg{width:36px;height:36px;float:left;margin:0 6px 0 0}
+.ex{box-shadow:3px 3px 0 #1d2433;border:2.5px solid #1d2433}
+.ex h4 em{font-style:normal;font-size:11px;font-weight:800;color:#fff;background:var(--violet);border-radius:5px;padding:1px 6px;margin-left:4px;vertical-align:2px}
+.ex h4 em.on{background:var(--teal)}.ex h4 em.tr{background:var(--coral)}
+.prob{background:#fff;border:2.5px solid #1d2433;border-radius:10px;padding:10px;box-shadow:3px 3px 0 #1d2433}
+.warn{box-shadow:3px 3px 0 #1d2433}
+.together,.further{box-shadow:3px 3px 0 #1d2433;border:2.5px solid #1d2433}
+.further{border-radius:10px}
+/* wrong and right formulas: red with a cross, green with a tick */
+.geol9no{color:#d23c4a;font-weight:700}.geol9no::before{content:"✗ ";font-weight:900}
+.geol9yes{color:var(--teal2);font-weight:700}.geol9yes::before{content:"✓ ";font-weight:900}
+.geol9ok{display:none;margin-top:8px;color:var(--teal2);font-weight:700}
+/* exact statements and the proof */
+.thm{border:2.5px solid #1d2433;border-radius:10px;background:#f7f4ff;box-shadow:3px 3px 0 #1d2433;overflow:hidden}
+.thm h4{background:var(--violet);color:#fff;padding:6px 12px;font-size:15.5px}
+.thm>div{padding:10px 12px;font-size:15px}
+.proof{border:2.5px dashed var(--violet);border-radius:10px;padding:10px 12px;background:#fff;font-size:14.5px}
+.proof h4{color:var(--violet);font-size:15.5px}
+.proof ol{padding-left:20px;display:grid;gap:5px;margin-top:6px}
+.proof .qed{text-align:right;font-weight:800;color:var(--violet)}
+/* little star counter, nothing is stored */
+.geol9stars{display:inline-block;margin-left:8px;font-size:12px;font-weight:800;color:#8a5a00;background:#fff3c4;border:1.5px solid #e79b00;border-radius:99px;padding:0 8px;vertical-align:3px}
+.tblx td,.tblx th{font-family:"STIX Two Text",serif;font-size:15px}
+.tblx .hot{background:#fff07a;font-weight:700}
+.tblx .dec{color:#b9a0a3;text-decoration:none}
+/* boss battle and chapter clear */
+.boss .strip{background:linear-gradient(90deg,#3a1d2b,#7a2335);color:#fff}
+.boss .strip h1{color:#ffe48a;font-family:Bangers,Impact,sans-serif;letter-spacing:1.5px;font-weight:400;font-size:30px}
+.boss .strip small{color:#ffc0c8}.boss .strip .n{color:#ffe48a;font-size:30px}
+.boss .prob{border-color:#7a2335;box-shadow:3px 3px 0 #7a2335}
+.hp{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:800;color:#7a2335}
+.hp i{flex:1;height:10px;border:2px solid #1d2433;border-radius:6px;background:linear-gradient(90deg,#ef5f6b var(--hp,100%),#fff 0)}
+.clear{text-align:center;background:linear-gradient(160deg,#ffe48a,#fff 70%)}
+.clear .sfx{font-size:40px}
+.tool .read b{font-size:17px}
+.ex h4 em{white-space:nowrap}
+.ex .sol>b{color:var(--coral);margin-right:6px}
+.mc .fb .m{white-space:normal}
+.mc{grid-template-columns:minmax(0,1fr)}
+.ready{padding:8px 12px}.ready h4{font-size:15px;margin-bottom:2px}
+.review .prob{padding:8px 10px}.review .mc{gap:5px;margin-top:6px}.review .mc button{padding:5px 10px}
+.tool label{font-size:14px;font-weight:700;display:block;margin-top:6px}
+.cover{background:linear-gradient(160deg,#8a6a3d,#c79b5f 60%,#ffe48a)}
+.toc9>div{justify-content:flex-start}.toc9 em{margin-left:auto;color:var(--dim);font-style:normal;white-space:nowrap}
+.tblx td,.tblx th{font-family:Inter,sans-serif;font-size:13px}
+</style>
+</head>
+<body>
+<div id="book">
+
+<!-- 1 -->
+<section class="pg" data-t="Cover">
+ <div class="cm cover">
+  <span class="six">9</span>
+  <span class="ep">GEOLOGY 12</span>
+  <h1>Earth<br>quakes</h1>
+  <p style="color:#1d2433;font-weight:700">Getting ready for the Big One</p>
+  <svg class="fig" viewBox="0 0 360 200" id="cover"></svg>
+ </div>
+ <div class="quote">A quake hits somewhere. One station on a lab wall shows two bumps, 10 seconds apart. How far away was it?<small>You will answer this on page 10.</small></div>
+ <div class="cast">
+  <div><svg viewBox="0 0 80 80" data-who="j" data-mood="happy"></svg><span><b>Jun</b><br>Grade 12, Richmond. Sleeps through drills.</span></div>
+  <div><svg viewBox="0 0 80 80" data-who="d" data-mood="point"></svg><span><b>Professor Delta</b><br>A cat shaped like Δ. Δt is a time gap.</span></div>
+ </div>
+ <div class="mapc toc9">
+  <div><b>✓</b>Get ready<em>p. 2</em></div>
+  <div><b>01</b>Seismic waves<em>p. 3</em></div>
+  <div><b>02</b>Locating an epicentre<em>p. 9</em></div>
+  <div><b>03</b>Magnitude and hazards<em>p. 16</em></div>
+  <div><b style="color:var(--coral)">✦</b>Explore: the night of 1700<em>p. 22</em></div>
+  <div><b style="color:var(--violet)">✔</b>Review and boss battle<em>p. 23</em></div>
+ </div>
+ <div class="hint">Swipe left or tap Next to turn the page →</div>
+</section>
+
+<!-- 2 -->
+<section class="pg" data-t="Get ready">
+ <div class="cm"><span class="nar">Monday morning</span>
+  <div class="say j" data-mood="think"><div>Earthquakes. That's just “the ground shakes”, right?</div></div>
+  <div class="say d" data-mood="point"><div>Then this will be a short quiz. Six checks from earlier grades. Tap to see.</div></div></div>
+ <div class="ready"><div class="from">Science · speed</div><h4>1 &nbsp;A bus goes 120 km in 2 h. Its speed?</h4><div class="part"><button class="reveal" data-a="#120 ÷ 2 = 60# km/h. Speed = distance ÷ time.">Show answer</button></div></div>
+ <div class="ready"><div class="from">Science · speed</div><h4>2 &nbsp;How long to go 30 km at 6 km/s?</h4><div class="part"><button class="reveal" data-a="#30 ÷ 6 = 5# s. Time = distance ÷ speed.">Show answer</button></div></div>
+ <div class="ready"><div class="from">Geology · plate boundaries</div><h4>3 &nbsp;At a subduction zone, which plate goes down?</h4><div class="part"><button class="reveal" data-a="The denser one, usually the ocean plate. It slides under the other plate.">Show answer</button></div></div>
+ <div class="ready"><div class="from">Science · states of matter</div><h4>4 &nbsp;Can a liquid keep its shape when you push it sideways?</h4><div class="part"><button class="reveal" data-a="No. A liquid flows. It cannot spring back from a sideways (shear) push. Keep this for page 6.">Show answer</button></div></div>
+ <div class="ready"><div class="from">Geology · rocks</div><h4>5 &nbsp;What is a fault?</h4><div class="part"><button class="reveal" data-a="A break in rock where the two sides have moved past each other.">Show answer</button></div></div>
+ <div class="ready"><div class="from">Geology · Earth's layers</div><h4>6 &nbsp;Name Earth's layers from the outside in.</h4><div class="part"><button class="reveal" data-a="Crust, mantle, outer core, inner core.">Show answer</button></div></div>
+ <div class="cm"><div class="say j" data-mood="happy"><div>Easy so far. When does it get weird?</div></div>
+  <div class="say d" data-mood="happy"><div>Page 6. The Earth has a shadow.</div></div></div>
+</section>
+
+<!-- 3 ep1 opener -->
+<section class="pg" data-t="01 Seismic waves" data-ep="1">
+ <div class="strip"><div class="n">01</div><div><small>Episode 1</small><h1>Seismic waves</h1></div></div>
+ <div class="goal"><b>Learning<br>goal</b><div>Say where a quake starts, tell P, S and surface waves apart, and use waves to see inside the Earth.</div></div>
+ <p class="lead">Every quake sends out waves. They shake buildings, and they also carry messages from deep underground.</p>
+ <div class="cm">
+  <span class="nar">ShakeOut drill, third Thursday of October</span>
+  <svg class="fig" viewBox="0 0 360 170" id="drill"></svg>
+  <div class="say d shout" data-mood="wow"><div><span class="sfx">RUMBLE!</span> Drill! Drop, cover, hold on!</div></div>
+  <div class="say j" data-mood="confused"><div>It's only a drill. Why do we care about waves?</div></div>
+  <div class="say d" data-mood="point"><div>A real quake gives you <b>two knocks</b>. First a quick bump, then the big shake. The gap is your head start.</div></div>
+ </div>
+ <div class="think"><div class="tag">Think first</div>
+  <div class="q"><b>1</b><div>Two runners leave together. One is faster. Far from the start, is the gap between them bigger or smaller? <button class="reveal" data-a="Bigger. The longer the race, the more the slow one falls behind.">Answer</button></div></div>
+  <div class="q"><b>2</b><div>So if the gap between two knocks is long, is the quake near or far? <button class="reveal" data-a="Far. A big gap means a long trip. You will measure this in Episode 2.">Answer</button></div></div>
+ </div>
+</section>
+
+<!-- 4 focus, depth -->
+<section class="pg" data-t="01 Where a quake starts">
+ <h2 class="sec">Where a quake starts</h2>
+ <p style="font-size:15px">Plates keep moving, but a fault can be <b>stuck</b>. Rock bends and stores energy, like a stretched elastic. When the fault suddenly slips, the rock snaps back and the energy leaves as <b>seismic waves</b>. This idea is called <b>elastic rebound</b>.</p>
+ <svg class="fig" viewBox="0 0 360 220" id="focus"></svg>
+ <div class="cap">The slip starts at the focus, here 12 km down.</div>
+ <div class="board"><h4>Definitions</h4>
+  <b style="color:#ffe48a">Focus</b> (hypocentre): the point underground where the rock first breaks.<br>
+  <b style="color:#ffe48a">Epicentre</b>: the point on the surface <b>directly above</b> the focus.
+ </div>
+ <table class="tbl tblx"><tr><th>class</th><th>focus depth</th><th>where you find them</th></tr>
+  <tr><td><b>shallow</b></td><td>0–70 km</td><td>most quakes; usually the most damage</td></tr>
+  <tr><td><b>medium</b> (intermediate)</td><td>70–300 km</td><td>inside sinking plates</td></tr>
+  <tr><td><b>deep</b></td><td>300–700 km</td><td>deep in sinking plates only</td></tr></table>
+ <div class="side tip"><b>BC note</b><span>The 2001 Nisqually quake near Olympia, Washington, was felt in Vancouver. Its focus was about 52 km down, inside the sinking plate. That counts as shallow.</span></div>
+ <div class="cm"><div class="say j" data-mood="think"><div>So a deep quake is safer?</div></div>
+  <div class="say d" data-mood="point"><div>Often, for the same size. The waves travel farther before they reach you, and they spread out.</div></div></div>
+</section>
+
+<!-- 5 wave types -->
+<section class="pg" data-t="01 P, S and surface waves">
+ <h2 class="sec">Three kinds of wave</h2>
+ <svg class="fig" viewBox="0 0 360 270" id="waves"></svg>
+ <div class="board"><h4>Exact definitions</h4>
+  <b style="color:#ffe48a">P wave</b> (primary): rock is squeezed and stretched <b>along</b> the direction the wave travels. Goes through solids, liquids and gases. About 6 km/s in the crust.<br>
+  <b style="color:#ffe48a">S wave</b> (secondary): rock moves <b>side to side</b>, across the direction of travel. Goes through <b>solids only</b>. About 3.5 km/s.<br>
+  <b style="color:#ffe48a">Surface waves</b>: travel along the ground. Slowest, with big motions, so they often do the most damage.
+ </div>
+ <div class="side"><b>Why</b><span>A squeeze works in anything: water and air push back when squeezed. A side-to-side push needs stiff stuff that springs back. A liquid just flows, so <b>S waves stop</b> there.</span></div>
+ <div class="side tip"><b>Memory</b><span><b>P</b> = Primary, Push-pull, arrives first. <b>S</b> = Secondary, Shake sideways, arrives second.</span></div>
+ <div class="cm"><div class="say j" data-mood="wow"><div>A slinky! Push the end: P. Flick it sideways: S.</div></div></div>
+</section>
+
+<!-- 6 layers -->
+<section class="pg" data-t="01 How we know: Earth's layers">
+ <h2 class="sec">How we know what is inside</h2>
+ <p style="font-size:15px">Nobody has drilled past the crust (deepest hole: about 12 km). But after a big quake, stations all over the world listen. Where the waves arrive, and where they do not, draws the inside.</p>
+ <svg class="fig" viewBox="0 0 360 340" id="earth"></svg>
+ <div class="cap">Angles are measured at Earth's centre, from the epicentre.</div>
+ <table class="tbl tblx"><tr><th>clue</th><th>what it tells us</th></tr>
+  <tr><td>No S waves beyond about 104°</td><td>something <b>liquid</b> blocks them: the outer core</td></tr>
+  <tr><td>No direct P waves from about 104° to 140°</td><td>P waves <b>bend</b> at the core: the <b>P shadow zone</b></td></tr>
+  <tr><td>Weak P waves do appear inside that shadow</td><td>they bend and bounce at an <b>inner core</b> (Inge Lehmann, 1936; later data showed it is solid)</td></tr>
+  <tr><td>Waves suddenly speed up a few tens of km down</td><td>crust meets mantle: the <b>Moho</b> (Mohorovičić, 1909)</td></tr></table>
+ <div class="cm"><div class="say j" data-mood="wow"><div>So the Earth's shadow is like an X-ray!</div></div>
+  <div class="say d" data-mood="happy"><div>Exactly. The core starts about 2900 km down, and we never touched it.</div></div></div>
+</section>
+
+<!-- 7 examples -->
+<section class="pg" data-t="01 Examples 1–3">
+ <div class="ex"><h4><span>Example 1</span>A focus is 12 km deep. A town is 35 km from the epicentre along flat ground. Classify the quake and find the straight distance from focus to town.</h4><div class="sol">
+  <b>Solution</b>12 km is between 0 and 70 km: <b>shallow</b>.
+  <span class="why">Use the depth table.</span>
+  The epicentre is straight above the focus, so there is a right angle there.
+  <span class="m eq">d = \sqrt{35^2 + 12^2} = \sqrt{1369} = 37</span>
+  <span class="why">Pythagoras: 35 km flat, 12 km down. The answer is in km.</span>
+  <div class="ans">shallow, 37 km</div></div></div>
+ <div class="ex"><h4><span>Example 2</span>A station is 150 km from a quake. P waves go 6.0 km/s, surface waves about 3.0 km/s. When does each arrive?</h4><div class="sol">
+  <b>Solution</b>P: 150 ÷ 6.0 = 25 s.
+  <span class="why">Time = distance ÷ speed.</span>
+  Surface: 150 ÷ 3.0 = 50 s.
+  <span class="why">Half the speed, twice the time. So surface waves come last.</span>
+  <div class="ans">25 s and 50 s</div></div></div>
+ <div class="ex"><h4><span>Example 3</span>Stations sit 60°, 120° and 160° from an epicentre. What does each record directly?</h4><div class="sol">
+  <b>Solution</b><b>60°:</b> P and S.
+  <span class="why">Path stays in the solid mantle.</span>
+  <b>120°:</b> no direct P, no S.
+  <span class="why">Inside the P shadow (104° to 140°), and past the S limit.</span>
+  <b>160°:</b> P only.
+  <span class="why">P gets through the liquid core; S cannot.</span>
+  <div class="ans">P+S; neither (only weak waves); P only</div></div></div>
+</section>
+
+<!-- 8 practice -->
+<section class="pg" data-t="01 Practice and mistakes">
+ <div class="prob"><h4>Problem 1 &nbsp;Quick checks</h4><div class="parts">
+  <div class="part">(1) The point on the surface above the focus is the… <button class="reveal" data-a="epicentre.">Answer</button></div>
+  <div class="part">(2) A focus is 450 km deep. Class? <button class="reveal" data-a="Deep: it is between 300 and 700 km.">Answer</button></div>
+  <div class="part">(3) Which wave goes through water? <button class="reveal" data-a="The P wave. S waves need a solid.">Answer</button></div>
+  <div class="part">(4) P time for 90 km at 6 km/s? <button class="reveal" data-a="#90 ÷ 6 = 15# s.">Answer</button></div>
+  <div class="part">(5) S time for 70 km at 3.5 km/s? <button class="reveal" data-a="#70 ÷ 3.5 = 20# s.">Answer</button></div>
+ </div></div>
+ <div class="cm"><span class="nar">On the quiz</span>
+  <div class="say j" data-mood="happy"><div>Easy. The epicentre is where the rock breaks, deep down.</div></div>
+  <div class="say d shout" data-mood="sad"><div><span class="sfx">Bonk!</span> That is the <b>focus</b>.</div></div></div>
+ <div class="warn"><h4>Common mistake: focus vs epicentre</h4>
+  <p class="geol9no">The epicentre is where the slip starts.</p>
+  <p class="geol9yes">The focus is where the slip starts. The epicentre is on the surface above it.</p>
+  <p style="font-size:14.5px"><b>Rule:</b> “epi” means <b>upon</b>. The epicentre sits upon the focus.</p></div>
+ <div class="further"><div class="tag">Think further</div>
+  <p>The Moon has “moonquakes”. If S waves travelled through every part of a planet, what could you say about its inside?</p>
+  <div class="part"><button class="reveal" data-a="No part that the waves crossed is liquid. A liquid layer would block S waves and leave an S shadow.">Show idea</button></div></div>
+</section>
+
+<!-- 9 ep2 opener -->
+<section class="pg" data-t="02 Locating an epicentre" data-ep="2">
+ <div class="strip"><div class="n">02</div><div><small>Episode 2</small><h1>Locating an epicentre</h1></div></div>
+ <div class="goal"><b>Learning<br>goal</b><div>Read the S–P time lag from a seismogram, turn it into a distance, and pin down the epicentre with three stations.</div></div>
+ <p class="lead">Before anyone can send help or a tsunami warning, computers need to know where the quake is. It takes seconds.</p>
+ <div class="cm"><span class="nar">A lab at UBC</span>
+  <svg class="fig" viewBox="0 0 360 150" id="seis0"></svg>
+  <div class="say j" data-mood="wow"><div>Look! A small wiggle, a quiet bit, then a giant one.</div></div>
+  <div class="say d" data-mood="point"><div>That picture is a <b>seismogram</b>. The machine is a <b>seismometer</b>. The first jump is the P wave, the second is the S wave.</div></div>
+  <div class="say j" data-mood="think"><div>And the quiet bit in the middle?</div></div>
+  <div class="say d" data-mood="happy"><div>That is the <b>S–P lag</b>, Δt. It is a ruler.</div></div></div>
+ <div class="think"><div class="tag">Think first</div>
+  <div class="q"><b>1</b><div>P takes 20 s and S takes 34 s to arrive. What is Δt? <button class="reveal" data-a="#34 − 20 = 14# s.">Answer</button></div></div>
+  <div class="q"><b>2</b><div>A closer station: is its Δt larger or smaller? <button class="reveal" data-a="Smaller. Less distance, less time for P to pull ahead.">Answer</button></div></div></div>
+</section>
+
+<!-- 10 lag rule -->
+<section class="pg" data-t="02 The lag rule">
+ <h2 class="sec">From lag to distance</h2>
+ <p style="font-size:15px">Use about <b>6 km/s</b> for P and <b>3.5 km/s</b> for S. (Real speeds change with depth and rock, so labs use measured travel-time tables.)</p>
+ <div class="board"><h4>Why it works</h4>
+  <span class="m eq">Δt = t_S − t_P = \frac{d}{3.5} − \frac{d}{6}</span>
+  <span class="m eq">Δt = d (\frac{1}{3.5} − \frac{1}{6}) = \frac{d}{8.4}</span>
+  <small>Check: 1/3.5 − 1/6 = 2.5/21 = 1/8.4.</small>
+  <span class="m eq">d ≈ 8.4 × Δt</span>
+  <small>d in km, Δt in s. Each second of lag means about 8.4 km.</small></div>
+ <svg class="fig" viewBox="0 0 360 230" id="tt"></svg>
+ <div class="cap">Travel-time graph. The vertical gap between the lines is the lag.</div>
+ <div class="cm"><div class="say j" data-mood="wow"><div>So the cover question: 10 s of lag is <m>8.4 × 10 = 84</m> km!</div></div>
+  <div class="say d" data-mood="happy"><div>Yes. P needs 14 s and S needs 24 s. The gap is 10 s.</div></div></div>
+</section>
+
+<!-- 11 tool -->
+<section class="pg tool" data-t="02 Tool: the wave race">
+ <div class="strip"><div class="n">⚙</div><div><small>Simulation</small><h1>The wave race</h1></div></div>
+ <p style="font-size:15px">Slide the station farther from the quake. Watch both arrivals and the lag.</p>
+ <svg class="fig" viewBox="0 0 360 200" id="sim"></svg>
+ <label for="geol9d">distance from quake: <span id="geol9dv">84</span> km</label>
+ <input type="range" id="geol9d" min="21" max="420" step="21" value="84">
+ <div class="read">
+  <div>P arrives<b id="geol9p">14.0 s</b></div>
+  <div>S arrives<b id="geol9s">24.0 s</b></div>
+  <div>lag Δt<b id="geol9l">10.0 s</b></div>
+  <div>8.4 × Δt<b id="geol9k">84 km</b></div></div>
+ <div class="cm"><div class="say j" data-mood="happy"><div>Double the distance, double the lag.</div></div>
+  <div class="say d" data-mood="point"><div>Yes: the lag is proportional to distance. Early warning systems use the fast P wave to warn you before the S wave hits.</div></div></div>
+</section>
+
+<!-- 12 triangulation -->
+<section class="pg" data-t="02 Three circles">
+ <h2 class="sec">Why three stations?</h2>
+ <p style="font-size:15px">One station knows <b>how far</b>, not <b>which way</b>. So the quake can be anywhere on a circle around it.</p>
+ <svg class="fig" viewBox="0 0 360 130" id="one2"></svg>
+ <div class="cap">One circle: anywhere on the ring. Two circles: two possible points.</div>
+ <svg class="fig" viewBox="0 0 360 310" id="tri"></svg>
+ <div class="cap">A practice map (made-up stations). The three circles meet at one point: the epicentre E.</div>
+ <div class="board"><h4>Triangulation: the steps</h4>
+  <small>① Read Δt on each seismogram.<br>② Change it to distance: d ≈ 8.4 × Δt.<br>③ Draw a circle of that radius round each station, to the map's scale.<br>④ Where all three meet is the epicentre.</small></div>
+ <div class="side tip"><b>Note</b><span>Real circles make a small triangle, not a perfect point, because speeds vary and the focus has depth. More stations make it better.</span></div>
+</section>
+
+<!-- 13 examples -->
+<section class="pg" data-t="02 Examples 4–6">
+ <div class="ex"><h4><span>Example 4</span>A station reads Δt = 15 s. How far is the quake? Check it.</h4><div class="sol">
+  <b>Solution</b><m>d ≈ 8.4 × 15 = 126</m> km.
+  <span class="why">Each second of lag is 8.4 km.</span>
+  Check: P takes 126 ÷ 6 = 21 s. S takes 126 ÷ 3.5 = 36 s.
+  <span class="why">36 − 21 = 15 s. It matches.</span>
+  <div class="ans">126 km</div></div></div>
+ <div class="ex"><h4><span>Example 5</span>A quake is 210 km away. When do P and S arrive after it starts? Find the lag.</h4><div class="sol">
+  <b>Solution</b><m>t_P = 210 ÷ 6 = 35</m> s, <m>t_S = 210 ÷ 3.5 = 60</m> s.
+  <span class="why">Same distance, two speeds.</span>
+  <m>Δt = 60 − 35 = 25</m> s.
+  <span class="why">Check: 210 ÷ 8.4 = 25.</span>
+  <div class="ans">35 s, 60 s, lag 25 s</div></div></div>
+ <div class="ex"><h4><span>Example 6</span>P reaches a station at 10:15:42. The lag is 20 s. When did the quake start?</h4><div class="sol">
+  <b>Solution</b><m>d ≈ 8.4 × 20 = 168</m> km.
+  <span class="why">Lag gives distance first.</span>
+  P trip: 168 ÷ 6 = 28 s.
+  <span class="why">Then distance gives P's travel time.</span>
+  Start: 10:15:42 − 28 s = 10:15:14.
+  <span class="why">The quake began before the P wave arrived, so subtract.</span>
+  <div class="ans">10:15:14</div></div></div>
+</section>
+
+<!-- 14 practice -->
+<section class="pg" data-t="02 Practice">
+ <div class="prob"><h4>Problem 2 &nbsp;Lags and distances</h4><div class="parts">
+  <div class="part">(1) Δt = 5 s. Distance? <button class="reveal" data-a="#8.4 × 5 = 42# km.">Answer</button></div>
+  <div class="part">(2) Δt = 25 s. Distance? <button class="reveal" data-a="#8.4 × 25 = 210# km.">Answer</button></div>
+  <div class="part">(3) A quake is 336 km away. Lag? <button class="reveal" data-a="#336 ÷ 8.4 = 40# s.">Answer</button></div>
+  <div class="part"><span>(4) For 42 km, find <m>t_P</m> and <m>t_S</m>.</span> <button class="reveal" data-a="#42 ÷ 6 = 7# s and #42 ÷ 3.5 = 12# s. Lag 5 s.">Answer</button></div>
+  <div class="part">(5) P arrives 14:00:30, lag 10 s. Start time? <button class="reveal" data-a="#d = 84# km, P trip #84 ÷ 6 = 14# s. Start 14:00:16.">Answer</button></div></div></div>
+ <div class="prob"><h4>Problem 3 &nbsp;Read the map on page 12</h4><div class="parts">
+  <div class="part">Stations A, B and C are 84 km, 126 km and 168 km from E. What lag did each record? <button class="reveal" data-a="A: #84 ÷ 8.4 = 10# s. B: #126 ÷ 8.4 = 15# s. C: #168 ÷ 8.4 = 20# s.">Answer</button></div></div></div>
+ <div class="cm"><div class="say d" data-mood="happy"><div>Now the team-up, then watch Jun make a classic slip.</div></div></div>
+</section>
+
+<!-- 15 together -->
+<section class="pg" data-t="02 Together and mistakes">
+ <div class="together"><div class="tag">Together</div>
+  <p>A station reads a lag of 30 s. Tap a tile, then a box.</p>
+  <p style="margin-top:8px"><b>1</b> Distance: 8.4 × 30 = <span class="blank" data-k="252 km"></span></p>
+  <p><b>2</b> P time: 252 ÷ 6 = <span class="blank" data-k="42 s"></span></p>
+  <p><b>3</b> S time: 252 ÷ 3.5 = <span class="blank" data-k="72 s"></span></p>
+  <p><b>4</b> Check the lag: 72 − 42 = <span class="blank" data-k="30 s"></span></p>
+  <div class="picks"><button>72 s</button><button>30 s</button><button>252 km</button><button>180 km</button><button>42 s</button></div>
+  <p class="geol9ok" id="tgOk">The check gives 30 s again. The distance is right.</p></div>
+ <div class="cm"><span class="nar">The lab report</span>
+  <div class="say j" data-mood="happy"><div>Lag 10 s, P speed 6 km/s. So d = 6 × 10 = 60 km!</div></div>
+  <div class="say d shout" data-mood="wow"><div><span class="sfx">Wrong race!</span> The lag is not P's travel time.</div></div></div>
+ <div class="warn"><h4>Common mistake: lag × wave speed</h4>
+  <p class="geol9no">d = 6 × Δt = 60 km</p>
+  <p class="geol9yes">d ≈ 8.4 × Δt = 84 km</p>
+  <p style="font-size:14.5px">Test 60 km: P takes 10 s, S takes 17.1 s, so the lag is only 7.1 s, not 10. <b>Rule:</b> the lag belongs to <b>both</b> waves, so use 8.4.</p></div>
+ <div class="further"><div class="tag">Think further</div>
+  <p>Why would a warning system be unable to warn people right at the epicentre?</p>
+  <div class="part"><button class="reveal" data-a="Near the quake, P and S arrive almost together: the lag is tiny. There is no time to send a warning. Farther away there are seconds to tens of seconds.">Show idea</button></div></div>
+</section>
+
+<!-- 16 ep3 opener -->
+<section class="pg" data-t="03 Magnitude and hazards" data-ep="3">
+ <div class="strip"><div class="n">03</div><div><small>Episode 3</small><h1>Magnitude and hazards</h1></div></div>
+ <div class="goal"><b>Learning<br>goal</b><div>Compare the size and the effects of quakes, and explain tsunamis, liquefaction and damage in cities.</div></div>
+ <p class="lead">Two quakes can have the same size and do very different harm. Where you are, what you stand on and what you built all matter.</p>
+ <div class="cm"><span class="nar">The SkyTrain, going home to Richmond</span>
+  <svg class="fig" viewBox="0 0 360 160" id="train"></svg>
+  <div class="say j" data-mood="think"><div>Everyone talks about “the Big One”. How big is big?</div></div>
+  <div class="say d" data-mood="point"><div>Off our coast, two plates are stuck. The last giant slip was in <b>1700</b>: about magnitude <b>9</b>.</div></div>
+  <div class="say j" data-mood="wow"><div>And Richmond is flat and soft…</div></div></div>
+ <div class="think"><div class="tag">Think first</div>
+  <div class="q"><b>1</b><div>Is a magnitude 8 quake “a bit more” than a 7? <button class="reveal" data-a="No. Its seismogram wiggle is 10 times as big, and it releases about 32 times the energy.">Answer</button></div></div>
+  <div class="q"><b>2</b><div>Same quake, two towns. Can one have much more damage? <button class="reveal" data-a="Yes. Distance, soil and building quality differ.">Answer</button></div></div></div>
+</section>
+
+<!-- 17 subduction -->
+<section class="pg" data-t="03 Cascadia and the Big One">
+ <h2 class="sec">The Cascadia Subduction Zone</h2>
+ <p style="font-size:15px">Off Vancouver Island, the small <b>Juan de Fuca plate</b> slides east under the <b>North American plate</b>, a few centimetres each year. The zone runs about 1000 km, down to northern California.</p>
+ <svg class="fig" viewBox="0 0 360 230" id="subd"></svg>
+ <div class="cap">Not to scale. Quakes can start in three places.</div>
+ <table class="tbl tblx"><tr><th>source</th><th>depth</th><th>example</th></tr>
+  <tr><td>in the upper plate</td><td>shallow</td><td>1946 Vancouver Island, M7.3</td></tr>
+  <tr><td>in the sinking plate</td><td>often 40–60 km</td><td>2001 Nisqually, M6.8</td></tr>
+  <tr><td><b>megathrust</b>: the stuck contact</td><td>shallow</td><td>1700 Cascadia, about M9</td></tr></table>
+ <div class="cm"><div class="say d" data-mood="point"><div>“The Big One” means another megathrust. Natural Resources Canada and the USGS put the chance in the next 50 years at about 10 to 15 percent. Nobody can say when, so be ready.</div></div></div>
+</section>
+
+<!-- 18 magnitude -->
+<section class="pg" data-t="03 Richter, Mercalli, energy">
+ <h2 class="sec">Two ways to measure a quake</h2>
+ <div class="board"><h4>Definitions</h4>
+  <b style="color:#ffe48a">Magnitude</b> measures the <b>size at the source</b>: one number per quake. The <b>Richter scale</b> (1935) uses the biggest wiggle on a seismogram, adjusted for distance. Each +1 means <b>10×</b> the wiggle and about <b>32×</b> the energy. Richter’s method stops working well for very large quakes, so scientists now use <b>moment magnitude</b> (from fault area × slip × rock stiffness). It keeps the same ×32 energy step. The “about M9” for 1700 is a moment magnitude.<br>
+  <b style="color:#ffe48a">Intensity</b> measures the <b>effects at a place</b>: the <b>Modified Mercalli scale</b>, I to XII (Roman numbers). One quake has many intensities.</div>
+ <svg class="fig" viewBox="0 0 360 250" id="ladder"></svg>
+ <div class="cap">Energy compared with M5. Each step up is ×32, so two steps are about ×1000.</div>
+ <table class="tbl tblx"><tr><th>Mercalli</th><th>what people notice</th></tr>
+  <tr><td>I</td><td>not felt, only instruments</td></tr>
+  <tr><td>III</td><td>felt indoors, like a truck passing</td></tr>
+  <tr><td>VI</td><td>felt by all; some furniture moves, plaster cracks</td></tr>
+  <tr><td>VIII</td><td>heavy damage to weak buildings, chimneys fall</td></tr>
+  <tr><td>X</td><td>most masonry destroyed, ground cracks</td></tr></table>
+ <div class="side"><b>Why ×32</b><span>Energy grows faster than wiggle size: a stronger quake also slips a bigger area and lasts longer. The standard energy formula gives <m>10^{1.5} ≈ 31.6</m> per step.</span></div>
+</section>
+
+<!-- 19 examples -->
+<section class="pg" data-t="03 Examples 7–9">
+ <div class="ex"><h4><span>Example 7</span>Compare a magnitude 7 with a magnitude 5 quake.</h4><div class="sol">
+  <b>Solution</b>Two steps apart. Wiggle: 10 × 10 = 100 times.
+  <span class="why">Amplitude multiplies by 10 each step.</span>
+  Energy: 32 × 32 = 1024, about 1000 times.
+  <span class="why">Energy multiplies by about 32 each step. We do not add.</span>
+  <div class="ans">100× wiggle, about 1000× energy</div></div></div>
+ <div class="ex"><h4><span>Example 8</span>How many magnitude 6 quakes release the energy of one magnitude 9?</h4><div class="sol">
+  <b>Solution</b>Three steps: 32 × 32 × 32 = 32 768.
+  <span class="why">One factor of 32 per step.</span>
+  <div class="ans">about 32 000 (small quakes cannot “use up” a big one)</div></div></div>
+ <div class="ex"><h4><span>Example 9</span>A tsunami crosses 100 km of sea 2000 m deep. Its speed is <m>v = \sqrt{gh}</m> (a shallow-water rule; h = depth). How long does it take?</h4><div class="sol">
+  <b>Solution</b><m>v = \sqrt{9.8 × 2000} = \sqrt{19600} = 140</m> m/s.
+  <span class="why">g = 9.8 m/s². A tsunami is so long that even deep ocean is “shallow” to it.</span>
+  Time = 100 000 m ÷ 140 m/s ≈ 714 s ≈ 12 min.
+  <span class="why">Near the coast the water is shallower, so it slows down and grows taller. Real trips are a bit longer.</span>
+  <div class="ans">about 12 minutes</div></div></div>
+</section>
+
+<!-- 20 hazards -->
+<section class="pg" data-t="03 Liquefaction, tsunami, cities">
+ <h2 class="sec">Liquefaction: ground that turns to soup</h2>
+ <svg class="fig" viewBox="0 0 360 190" id="liq"></svg>
+ <div class="box"><h4>Definition: liquefaction</h4><div style="font-size:15px">Strong shaking raises the water pressure between grains of <b>loose, water-filled sand or silt</b>. The grains lose contact and the ground behaves like a <b>liquid</b>. Buildings sink or tilt; pipes float up.</div></div>
+ <div class="side tip"><b>Richmond</b><span>Much of it sits on young Fraser River delta sand and silt with a high water table. That is high risk. Soft ground also <b>amplifies</b> (makes bigger) shaking.</span></div>
+ <h2 class="sec">Tsunami</h2>
+ <svg class="fig" viewBox="0 0 360 180" id="tofino"></svg>
+ <p style="font-size:15px">A megathrust lifts the sea floor, and the water above moves as a series of waves. The District of Tofino says the first wave could reach its shore 15 to 30 minutes after a Cascadia quake. <b>Long or strong shaking, or the sea pulling back, is your warning.</b> Go to high ground at once. Do not wait for a message, and do not go to watch.</p>
+ <h2 class="sec">City infrastructure</h2>
+ <table class="tbl tblx"><tr><th>weak point</th><th>danger</th><th>fix</th></tr>
+  <tr><td>old brick buildings</td><td>walls fall</td><td>bolt and brace (retrofit)</td></tr>
+  <tr><td>bridges, overpasses</td><td>spans slide off</td><td>wrap columns, add seats</td></tr>
+  <tr><td>gas and water pipes</td><td>fires, no water</td><td>flexible joints, shut-off valves</td></tr>
+  <tr><td>soft ground</td><td>sinking, tilting</td><td>deep piles, densify soil</td></tr></table>
+</section>
+
+<!-- 21 practice -->
+<section class="pg" data-t="03 Practice and mistakes">
+ <div class="prob"><h4>Problem 4 &nbsp;Size and harm</h4><div class="parts">
+  <div class="part">(1) M6 vs M4: how much more energy? <button class="reveal" data-a="Two steps: #32 × 32 ≈ 1000# times.">Answer</button></div>
+  <div class="part">(2) M8 vs M5: how much bigger is the wiggle? <button class="reveal" data-a="Three steps: #10 × 10 × 10 = 1000# times.">Answer</button></div>
+  <div class="part">(3) Which scale depends on where you stand? <button class="reveal" data-a="Mercalli intensity. Magnitude is one number for the quake.">Answer</button></div>
+  <div class="part">(4) What two things must the soil have to liquefy? <button class="reveal" data-a="Loose sand or silt, and water filling its pores (plus strong shaking).">Answer</button></div>
+  <div class="part">(5) Tsunami speed where the sea is 1000 m deep? <button class="reveal" data-a="#\sqrt{9.8 × 1000} = \sqrt{9800} ≈ 99# m/s, about 360 km/h.">Answer</button></div></div></div>
+ <div class="cm"><div class="say j" data-mood="happy"><div>M8 is one bigger than M7, so about one more unit of energy.</div></div>
+  <div class="say d shout" data-mood="sad"><div><span class="sfx">Meow-no!</span> It is <b>times</b> 32, not plus 1.</div></div></div>
+ <div class="warn"><h4>Common mistake: the scale is not a ruler</h4>
+  <p class="geol9no">M8 has 8/7 the energy of M7.</p>
+  <p class="geol9yes">M8 has about 32 times the energy of M7.</p>
+  <p style="font-size:14.5px">Tiny check: from M5 the ladder goes 1, 32, 1000. <b>Rule:</b> each step <b>multiplies</b>.</p></div>
+ <div class="further"><div class="tag">Think further</div>
+  <p>Your family lives in a house on soft delta soil. Name two things you can do before the Big One.</p>
+  <div class="part"><button class="reveal" data-a="For example: strap the water heater and tall shelves; keep water, food and a light for at least 72 hours; agree on a meeting place; know how to shut off gas; practise Drop, Cover, Hold On.">Show idea</button></div></div>
+</section>
+
+<!-- 22 explore -->
+<section class="pg explore" data-t="Explore: the night of 1700">
+ <div class="strip"><div class="n">✦</div><div><small>Explore &amp; connect · First Peoples knowledge</small><h1>The night of 1700</h1></div></div>
+ <p style="font-size:15px">First Peoples along this coast kept accounts of great geologic events, told across many generations. They are knowledge and records, and they belong to the nations who keep them. Below we only paraphrase what published sources record.</p>
+ <div class="box"><h4>What the accounts describe</h4><div style="font-size:15px">
+  <b>Huu-ay-aht</b> (west coast of Vancouver Island): an account recorded in 1964 tells that one night the land shook, a big wave smashed into the beach, and the people of the Pachena Bay village were lost. <b>Cowichan</b> accounts tell of shaking so strong that people could not stand. <b>Quileute</b> and <b>Hoh</b> (Washington) accounts tell of a fight between Thunderbird and Whale that shook the mountains.<br><small style="color:var(--dim)">Sources: Ludwin and others, “Dating the 1700 Cascadia earthquake: great coastal earthquakes in Native stories”, Seismological Research Letters, 2005; Huu-ay-aht First Nations. Not every account can be tied to 1700 itself.</small></div></div>
+ <svg class="fig" viewBox="0 0 360 200" id="clues"></svg>
+ <p style="font-size:15px">Scientists found matching clues. <b>Ghost forests</b> of red cedar died when the coast suddenly dropped, and tree rings show their last growth was in 1699. <b>Sand layers</b> lie over old marsh soil. In Japan, written records tell of a tsunami with no local quake. Together: <b>26 January 1700, about 9 p.m.</b></p>
+ <div class="think"><div class="tag">Think first</div>
+  <div class="q"><b>1</b><div>Why are several kinds of evidence stronger than one? <button class="reveal" data-a="Each has its own weak points. When oral histories, trees, sand and Japanese records agree, chance is a poor explanation.">Answer</button></div></div>
+  <div class="q"><b>2</b><div>A winter night: why would that make the disaster worse, and how does it link the evidence? <button class="reveal" data-a="People were likely asleep in their houses, in cold and dark, with little chance to escape. The Huu-ay-aht account says it happened at night, which fits the time (about 9 p.m.) worked out from the Japanese records.">Answer</button></div></div></div>
+ <div class="cm"><div class="say j" data-mood="think"><div>The accounts were kept long before scientists read the tree rings.</div></div>
+  <div class="say d" data-mood="happy"><div>Yes. Listening well is part of good science.</div></div></div>
+</section>
+
+<!-- 23 review summary -->
+<section class="pg review" data-t="Review: summary">
+ <div class="strip"><div class="n">✔</div><div><small>Chapter 9 · Earthquakes</small><h1>Review</h1></div></div>
+ <div class="board"><h4>Delta's summary</h4>
+  <small>❶ <b>Focus</b> is where it breaks; <b>epicentre</b> is above it. Shallow 0–70, medium 70–300, deep 300–700 km.</small><br>
+  <small>❷ <b>P</b>: squeeze, fastest, any material. <b>S</b>: sideways, solids only. Surface waves: slow, damaging.</small><br>
+  <small>❸ No S beyond 104° → liquid outer core. P shadow 104°–140°.</small><br>
+  <small>❹ Distance from the lag; three circles find the epicentre.</small>
+  <span class="m eq">d ≈ 8.4 × Δt</span>
+  <small>❺ Magnitude: +1 = 10× wiggle, about 32× energy. Mercalli = effects at a place.</small><br>
+  <small>❻ Hazards: shaking, liquefaction, tsunami, fire and broken lifelines.</small></div>
+ <table class="tbl tblx"><tr><th>remember</th><th>because</th></tr>
+  <tr><td><span class="hl">lag, not speed</span></td><td>8.4 comes from both speeds</td></tr>
+  <tr><td><span class="hl">multiply by 32</span></td><td>magnitude is a log scale</td></tr>
+  <tr><td><span class="hl">long shaking → go up</span></td><td>the first wave can come in 15 to 30 min</td></tr></table>
+ <div class="cm"><div class="say d" data-mood="point"><div>Next: 5 Basic, 5 Standard, then the <b>Boss</b>. Try each on paper first.</div></div></div>
+</section>
+
+<!-- 24 basic -->
+<section class="pg review" data-t="Review: Basic 01–05">
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>01 &nbsp;The epicentre is…</h4>
+  <div class="mc">
+   <button data-w="That is the focus. A focus 12 km down has its epicentre at 0 km depth, straight above. Rule: focus underground, epicentre on the surface.">where the rock first breaks</button>
+   <button data-r="It is the surface point straight above the focus.">the surface point above the focus</button>
+   <button data-w="Damage can be worst elsewhere, such as on soft soil 30 km away. The epicentre is set by position: straight above the focus. Rule: it is geometry, not damage.">the place with the worst damage</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>02 &nbsp;Classify focus depths of 25 km, 150 km and 500 km.</h4>
+  <div class="part"><button class="reveal" data-a="25 km: shallow (0–70). 150 km: medium (70–300). 500 km: deep (300–700).">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>03 &nbsp;Which waves can cross a liquid?</h4>
+  <div class="mc">
+   <button data-w="S waves need a material that springs back from a sideways push. A liquid flows, so S gets 0 km through it. Rule: S waves travel in solids only.">S only</button>
+   <button data-r="P waves squeeze and stretch, and liquids push back against squeezing.">P only</button>
+   <button data-w="P can, S cannot: that is why no S appears beyond 104°. Both together would leave no S shadow. Rule: liquid stops S.">both P and S</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>04 &nbsp;Δt = 5 s. How far is the quake? Check with <m>t_P</m> and <m>t_S</m>.</h4>
+  <div class="part"><button class="reveal" data-a="#8.4 × 5 = 42# km. P: #42 ÷ 6 = 7# s. S: #42 ÷ 3.5 = 12# s. Lag #12 − 7 = 5# s.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>05 &nbsp;Which is measured at one place and can differ from town to town?</h4>
+  <div class="mc">
+   <button data-w="Magnitude is one number for the whole quake: an M6.8 is 6.8 in every town. Rule: magnitude = source, intensity = place.">magnitude</button>
+   <button data-r="Mercalli intensity describes the effects where you are.">Mercalli intensity</button>
+   <button data-w="Energy released belongs to the source: one M7 releases about 32 times that of one M6, wherever you stand. Rule: energy goes with magnitude.">energy released</button></div></div>
+</section>
+
+<!-- 25 standard -->
+<section class="pg review" data-t="Review: Standard 06–10">
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>06 &nbsp;A quake is 336 km away. What is the S–P lag?</h4>
+  <div class="mc">
+   <button data-w="That is the P travel time, #336 ÷ 6 = 56# s. The lag is #96 − 56 = 40# s. Rule: subtract the two arrival times.">56 s</button>
+   <button data-r="#336 ÷ 8.4 = 40# s. P: 56 s, S: 96 s.">40 s</button>
+   <button data-w="That is the S travel time, #336 ÷ 3.5 = 96# s. The lag is #96 − 56 = 40# s. Rule: the lag is S time minus P time.">96 s</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>07 &nbsp;For a quake 294 km away, find <m>t_P</m>, <m>t_S</m> and <m>Δt</m>.</h4>
+  <div class="part"><button class="reveal" data-a="#t_P = 294 ÷ 6 = 49# s. #t_S = 294 ÷ 3.5 = 84# s. #Δt = 84 − 49 = 35# s; check #294 ÷ 8.4 = 35#.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>08 &nbsp;How much more energy does M8 release than M6?</h4>
+  <div class="mc">
+   <button data-w="You subtracted: #8 − 6 = 2#. Each step multiplies: one step is 32, two are #32 × 32 ≈ 1000#. Rule: multiply 32 for every step.">2 times</button>
+   <button data-w="You added: #32 + 32 = 64#. M6 to M7 is ×32, then M7 to M8 is ×32 again: #32 × 32 = 1024#. Rule: steps multiply.">about 64 times</button>
+   <button data-r="Two steps: #32 × 32 ≈ 1000#.">about 1000 times</button>
+   <button data-w="That is the wiggle size: #10 × 10 = 100#. Energy uses 32 per step: #32 × 32 ≈ 1000#. Rule: 10 for amplitude, 32 for energy.">100 times</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>09 &nbsp;Why might a house in Richmond suffer more than one on solid rock at the same distance?</h4>
+  <div class="part"><button class="reveal" data-a="Loose, wet delta sand and silt can amplify shaking and can liquefy: water pressure rises, grains lose contact, and the house sinks or tilts. Bedrock does neither.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>10 &nbsp;What two wave observations show the outer core is liquid and give a P shadow?</h4>
+  <div class="part"><button class="reveal" data-a="S waves do not arrive beyond about 104°, so they cannot cross the outer core: it is liquid. P waves bend when they enter the core, leaving no direct P from about 104° to 140°.">Show solution</button></div></div>
+</section>
+
+<!-- 26 boss -->
+<section class="pg review boss" data-t="Boss battle and chapter clear">
+ <div class="strip"><div class="n">👊</div><div><small>Challenge</small><h1>Boss battle</h1></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:#7a2335">Boss</span>11 &nbsp;P arrives at 08:00:50 and the lag is 15 s. When did the quake start?</h4>
+  <div class="mc">
+   <button data-r="#d = 8.4 × 15 = 126# km. P trip #126 ÷ 6 = 21# s. So 08:00:50 − 21 s = 08:00:29.">08:00:29</button>
+   <button data-w="You subtracted the lag: #50 − 15 = 35#. P has been travelling #126 ÷ 6 = 21# s, so #50 − 21 = 29#. Rule: subtract P's travel time, not the lag.">08:00:35</button>
+   <button data-w="You subtracted S's time: #126 ÷ 3.5 = 36# s, #50 − 36 = 14#. S has not arrived when P does. Rule: with a P arrival, subtract P's time, 21 s.">08:00:14</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:#7a2335">Boss</span>12 &nbsp;Why can two stations alone not fix an epicentre? What fixes it?</h4>
+  <div class="part"><button class="reveal" data-a="Two circles usually cross at two points, so there are two candidates. A third station's circle passes through only one of them.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:#7a2335">Boss</span>13 &nbsp;You are on a Tofino beach. The ground shakes hard for over a minute. Best action?</h4>
+  <div class="mc">
+   <button data-w="Waiting wastes the head start: a wave could arrive in 15 minutes, and a message may be late or networks down. Rule: the shaking is the warning.">wait for a phone alert</button>
+   <button data-r="Walk to high ground or inland at once and stay there; more waves may follow for hours.">drop and cover, then go to high ground at once</button>
+   <button data-w="By the time the sea pulls back you may have only minutes, and sometimes the water rises with no pull-back. Even in 10 m of water near shore, #\sqrt{9.8 × 10} ≈ 10# m/s, faster than most runners. Rule: leave before you see it.">go and watch whether the sea pulls back</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:#7a2335">Boss</span>14 &nbsp;A station is 252 km from a megathrust quake. Waves start at 21:00:00. Give P and S arrival times, and explain what the gap is useful for.</h4>
+  <div class="part"><button class="reveal" data-a="P: #252 ÷ 6 = 42# s, so 21:00:42. S: #252 ÷ 3.5 = 72# s, so 21:01:12. The 30 s gap lets a warning system use P to tell people to drop before strong S shaking arrives.">Show solution</button></div></div>
+ <div class="cm clear"><span class="sfx">Chapter clear!</span>
+  <svg class="fig" viewBox="0 0 360 110" id="clear"></svg>
+  <div class="say j" data-mood="happy"><div>I'm not sleeping through the next drill.</div></div>
+  <div class="say d" data-mood="happy"><div>Best result I could ask for.</div></div></div>
+</section>
+
+</div>
+<nav id="bar"><button id="cbtn">☰</button><button id="prev">‹</button><span id="pno"></span><button id="next" class="nx">Next ›</button></nav>
+<div id="toc"><div><h3>Contents</h3><div id="tocl"></div></div></div>
+<script src="book.js"></script>
+<script src="toon.js"></script>
+<script>
+document.querySelectorAll('.say').forEach(s=>{const who=s.classList.contains('j')?'j':'d';s.insertAdjacentHTML('afterbegin',`<svg viewBox="0 0 80 80" aria-hidden="true">${toon(who,s.dataset.mood||'happy')}</svg>`)});
+document.querySelectorAll('svg[data-who]').forEach(s=>s.innerHTML=toon(s.dataset.who,s.dataset.mood));
+document.querySelectorAll('.mc').forEach(g=>g.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{const fb=g.querySelector('.fb'),r='r' in b.dataset;fb.insertAdjacentHTML('afterbegin',`<svg viewBox="0 0 80 80">${toon(r?'j':'d',r?'happy':'point')}</svg>`)})));
+
+const geol9_I='#1d2433';
+const geol9_t=(x,y,s,o={})=>`<text x="${x}" y="${y}" font-size="${o.s||12}" font-weight="${o.w||700}" text-anchor="${o.a||'middle'}" fill="${o.c||geol9_I}"${o.halo?' stroke="#fff" stroke-width="3" paint-order="stroke"':''}>${s}</text>`;
+const geol9_l=(x1,y1,x2,y2,c=geol9_I,w=2,x='')=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}" ${x}/>`;
+const geol9_arrow=(x1,y1,x2,y2,c=geol9_I,w=2.5)=>{const a=Math.atan2(y2-y1,x2-x1),p=k=>`${(x2-9*Math.cos(a+k)).toFixed(1)},${(y2-9*Math.sin(a+k)).toFixed(1)}`;return geol9_l(x1,y1,x2,y2,c,w)+`<polygon points="${x2},${y2} ${p(.45)} ${p(-.45)}" fill="${c}"/>`};
+const geol9_bg=(h,c='#f4f6f9')=>`<rect width="360" height="${h}" rx="12" fill="${c}"/>`;
+const geol9_toon=(who,mood,x,y,k)=>`<g transform="translate(${x} ${y}) scale(${k})">${toon(who,mood)}</g>`;
+/* seismogram path: quiet, P at xp, S at xs */
+function geol9_trace(x0,x1,y,xp,xs,ap,as){let d=`M${x0} ${y}`;for(let x=x0+2;x<=x1;x+=2){let a=1;if(x>=xs)a=as*Math.exp(-(x-xs)/70)+2;else if(x>=xp)a=ap*Math.exp(-(x-xp)/60)+1.5;d+=`L${x} ${(y+a*((x/2)%2?1:-1)*(.65+.35*Math.abs(Math.sin(x*.37)))).toFixed(1)}`}return `<path d="${d}" fill="none" stroke="${geol9_I}" stroke-width="1.3" stroke-linejoin="round"/>`}
+
+/* cover: seismogram and shaking city */
+S('cover',`<rect y="120" width="360" height="80" fill="#6d5330"/><g stroke="${geol9_I}" stroke-width="2"><g transform="rotate(-4 60 120)" fill="#7cc4ff"><rect x="35" y="50" width="46" height="70"/></g><rect x="92" y="70" width="42" height="50" fill="#ef5f6b"/><g transform="rotate(5 165 120)" fill="#fff"><rect x="146" y="34" width="38" height="86"/></g></g>
+<path d="M0 148l60 6 20-14 24 30 26-22 30 12h200" fill="none" stroke="#ffe48a" stroke-width="3"/><rect x="200" y="30" width="148" height="70" rx="8" fill="#fff" stroke="${geol9_I}" stroke-width="2.5"/>${geol9_trace(206,342,65,232,276,9,30)}${geol9_t(224,94,'P',{c:'#2f7de1',halo:1})}${geol9_t(270,94,'S',{c:'#ef5f6b',halo:1})}${geol9_toon('j','wow',8,122,.95)}${geol9_toon('d','point',270,118,1)}`);
+
+S('drill',`${geol9_bg(170,'#fff6d9')}<rect y="140" width="360" height="30" fill="#d9c39a"/><g stroke="${geol9_I}" stroke-width="2.5"><rect x="70" y="62" width="200" height="14" fill="#a8743f"/><path d="M84 76v64M256 76v64"/></g>${geol9_toon('j','confused',118,72,.9)}${geol9_toon('d','point',184,72,.9)}
+<rect x="12" y="14" width="110" height="34" rx="6" fill="#fff" stroke="${geol9_I}" stroke-width="2"/>${geol9_t(67,36,'DROP · COVER',{s:11,w:900})}<rect x="238" y="14" width="110" height="34" rx="6" fill="#fff" stroke="${geol9_I}" stroke-width="2"/>${geol9_t(293,36,'HOLD ON',{s:12,w:900})}<path d="M20 100l8-8-8-8 8-8M340 100l-8-8 8-8-8-8" fill="none" stroke="#ef5f6b" stroke-width="3"/>`);
+
+S('focus',`${geol9_bg(220,'#e8f1fd')}<rect y="60" width="360" height="160" fill="#c79b5f"/><path d="M0 60h360" stroke="${geol9_I}" stroke-width="3"/><path d="M122 60L238 215" stroke="#7a2335" stroke-width="4" stroke-dasharray="9 5"/>
+<g fill="none" stroke="#fff" stroke-width="2"><circle cx="180" cy="138" r="22"/><circle cx="180" cy="138" r="40"/><circle cx="180" cy="138" r="58"/></g>${geol9_l(180,138,180,60,geol9_I,2,'stroke-dasharray="4 4"')}<circle cx="180" cy="138" r="8" fill="#ef5f6b" stroke="${geol9_I}" stroke-width="2"/><circle cx="180" cy="60" r="6" fill="#ffc93c" stroke="${geol9_I}" stroke-width="2"/>
+${geol9_t(180,42,'epicentre (on the surface)',{s:13,w:800})}${geol9_t(197,142,'focus',{a:'start',s:14,w:900,halo:1})}${geol9_t(175,100,'12 km',{a:'end',halo:1})}${geol9_t(245,205,'fault',{a:'start',s:13,c:'#7a2335',halo:1})}${geol9_t(62,205,'seismic waves',{s:13,halo:1})}${geol9_arrow(96,100,56,92)}${geol9_arrow(264,100,304,92)}`);
+
+/* wave types */
+{let h=geol9_bg(270);
+ const panel=(y,title,c)=>geol9_t(10,y,title,{a:'start',w:900,c,s:13});
+ h+=panel(20,'P wave: squeeze and stretch','#2f7de1');
+ for(let i=0;i<52;i++){const x=14+i*6.4+Math.sin(i/52*6*Math.PI)*8;h+=geol9_l(x.toFixed(1),32,x.toFixed(1),68,'#2f7de1',2)}
+ h+=geol9_arrow(60,80,300,80)+geol9_t(180,94,'wave travels →  rock moves ↔',{s:11});
+ h+=panel(116,'S wave: side to side','#ef5f6b');
+ for(let i=0;i<=40;i++){const x=16+i*8.2,y=148+Math.sin(i/40*4*Math.PI)*20;h+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3.6" fill="#ef5f6b"/>`}
+ h+=geol9_arrow(60,178,300,178)+geol9_t(180,192,'wave travels →  rock moves ↕',{s:11});
+ h+=panel(214,'Surface wave: rolls along the ground','#8a6a3d');
+ let d='M12 244';for(let x=12;x<=348;x+=3)d+=`L${x} ${(244+Math.sin(x/22)*11).toFixed(1)}`;
+ h+=`<path d="${d}L348 266H12Z" fill="#c79b5f" stroke="${geol9_I}" stroke-width="2"/><rect x="168" y="216" width="18" height="24" fill="#fff" stroke="${geol9_I}" stroke-width="2" transform="rotate(12 177 240)"/>`;
+ S('waves',h)}
+
+/* Earth: epicentre at top; angle measured from the top */
+{const cx=180,cy=170,R=132,Rc=72;
+ const pt=(deg,r=R)=>[+(cx+r*Math.sin(deg*Math.PI/180)).toFixed(1),+(cy-r*Math.cos(deg*Math.PI/180)).toFixed(1)];
+ const arc=(a,b,r,c)=>{const p=pt(a,r),q=pt(b,r);return `<path d="M${p}A${r} ${r} 0 0 1 ${q}" fill="none" stroke="${c}" stroke-width="9"/>`};
+ let h=geol9_bg(340)+`<circle cx="${cx}" cy="${cy}" r="${R}" fill="#f3c98b" stroke="${geol9_I}" stroke-width="2.5"/><circle cx="${cx}" cy="${cy}" r="${Rc}" fill="#ffa24c" stroke="${geol9_I}" stroke-width="2"/><circle cx="${cx}" cy="${cy}" r="30" fill="#ffe48a" stroke="${geol9_I}" stroke-width="2"/>`;
+ for(const s of [1,-1]){
+  for(const [a,bend] of [[45,122],[75,108],[100,92]]){const q=pt(s*a);h+=`<path d="M${pt(0)}Q${pt(s*a/2,bend-14)} ${q}" fill="none" stroke="#2f7de1" stroke-width="2"/><circle cx="${q[0]}" cy="${q[1]}" r="3" fill="#2f7de1"/>`}
+  h+=`<path d="M${pt(0)}L${pt(s*140,Rc)}Q${pt(s*152,100)} ${pt(s*150)}" fill="none" stroke="#2f7de1" stroke-width="2" stroke-dasharray="5 3"/>`}
+ h+=arc(104,140,R+8,'#7a5cd6')+arc(-140,-104,R+8,'#7a5cd6');
+ h+=`<circle cx="${cx}" cy="${cy-R}" r="8" fill="#ef5f6b" stroke="${geol9_I}" stroke-width="2"/>`+geol9_t(cx,22,'epicentre 0°',{w:900});
+ h+=geol9_t(cx,cy+4,'inner',{s:11,w:900})+geol9_t(cx,cy+17,'core',{s:11,w:900})+geol9_t(cx,cy+52,'liquid outer core',{s:11,w:900,halo:1})+geol9_t(cx,cy+96,'mantle',{s:12,w:900,halo:1});
+ const a=pt(104,R+22),b=pt(140,R+22);
+ h+=geol9_t(318,200,'104°',{a:'start',halo:1})+geol9_t(b[0]+4,b[1]+8,'140°',{a:'start',halo:1})+geol9_t(354,276,'P shadow',{a:'end',c:'#7a5cd6',w:900,halo:1})+geol9_t(6,276,'P shadow',{a:'start',c:'#7a5cd6',w:900,halo:1});
+ h+=geol9_t(180,330,'blue = P wave paths (dashed: through the core)',{s:11,c:'#2f7de1'});
+ S('earth',h)}
+
+S('seis0',`${geol9_bg(150)}<rect x="10" y="14" width="340" height="100" rx="8" fill="#fff" stroke="${geol9_I}" stroke-width="2"/>${geol9_trace(18,342,64,96,172,14,44)}
+${geol9_l(96,20,96,108,'#2f7de1',2,'stroke-dasharray="4 3"')}${geol9_l(172,20,172,108,'#ef5f6b',2,'stroke-dasharray="4 3"')}${geol9_t(96,130,'P arrives',{c:'#2f7de1',w:900})}${geol9_t(188,130,'S arrives',{a:'start',c:'#ef5f6b',w:900})}${geol9_arrow(134,142,96,142)}${geol9_arrow(134,142,172,142)}${geol9_t(134,139,'Δt')}`);
+
+/* travel-time graph */
+{const X=d=>44+d, Y=t=>196-t*2;let h=geol9_bg(230);
+ for(let d=0;d<=300;d+=50)h+=geol9_l(X(d),196,X(d),16,'#d8dee8',1)+geol9_t(X(d),210,d,{s:11});
+ for(let t=0;t<=90;t+=15)h+=geol9_l(44,Y(t),344,Y(t),'#d8dee8',1)+geol9_t(36,Y(t)+4,t,{s:11,a:'end'});
+ h+=geol9_l(44,196,344,196)+geol9_l(44,196,44,16)+geol9_t(194,225,'distance (km)',{s:11})+geol9_t(8,12,'time (s)',{s:11,a:'start'});
+ h+=geol9_l(X(0),Y(0),X(300),Y(50),'#2f7de1',3)+geol9_l(X(0),Y(0),X(300),Y(300/3.5),'#ef5f6b',3);
+ h+=geol9_t(308,Y(50)+28,'P wave',{c:'#2f7de1',w:900,halo:1})+geol9_t(262,Y(78),'S wave',{c:'#ef5f6b',w:900,halo:1});
+ h+=geol9_l(X(84),Y(14),X(84),Y(24),geol9_I,4)+`<circle cx="${X(84)}" cy="${Y(14)}" r="4" fill="#2f7de1"/><circle cx="${X(84)}" cy="${Y(24)}" r="4" fill="#ef5f6b"/>`+geol9_t(X(84)-6,Y(34),'84 km: Δt = 10 s',{halo:1});
+ S('tt',h)}
+
+/* simulation */
+function geol9_sim(){const d=+geol9d.value,tp=d/6,ts=d/3.5,k=2.4,X=t=>40+t*k;
+ let h=geol9_bg(200)+geol9_t(20,22,'quake',{a:'start',s:11});
+ const sx=40+d/420*300;
+ h+=geol9_l(40,50,340,50,'#8a6a3d',5)+`<circle cx="40" cy="50" r="8" fill="#ef5f6b" stroke="${geol9_I}" stroke-width="2"/><path d="M${sx-9} 46l9-20 9 20z" fill="#16a39a" stroke="${geol9_I}" stroke-width="2"/>`+geol9_t(Math.max(112,Math.min(305,sx)),18,'station, '+d+' km',{s:11,w:900});
+ h+=geol9_t(20,88,'seismogram (0 to 120 s)',{a:'start',s:11})+`<rect x="10" y="94" width="340" height="80" rx="8" fill="#fff" stroke="${geol9_I}" stroke-width="2"/>`+geol9_trace(40,344,134,Math.round(X(tp)/2)*2,Math.round(X(ts)/2)*2,10,30);
+ h+=geol9_l(X(tp),100,X(tp),170,'#2f7de1',2,'stroke-dasharray="4 3"')+geol9_l(X(ts),100,X(ts),170,'#ef5f6b',2,'stroke-dasharray="4 3"')+geol9_t(X(tp)-4,110,'P',{a:'end',c:'#2f7de1',w:900,halo:1})+geol9_t(X(ts)+4,110,'S',{a:'start',c:'#ef5f6b',w:900,halo:1});
+ for(let t=0;t<=120;t+=30)h+=geol9_l(X(t),174,X(t),179)+geol9_t(X(t),192,t+' s',{s:11});
+ S('sim',h);geol9dv.textContent=d;geol9p.textContent=tp.toFixed(1)+' s';geol9s.textContent=ts.toFixed(1)+' s';geol9l.textContent=(ts-tp).toFixed(1)+' s';geol9k.textContent=Math.round(8.4*(ts-tp))+' km'}
+geol9d.oninput=geol9_sim;geol9_sim();
+
+/* one circle, two circles */
+S('one2',`${geol9_bg(130)}<circle cx="80" cy="64" r="46" fill="none" stroke="#2f7de1" stroke-width="3"/><path d="M74 70l6-13 6 13z" fill="#16a39a" stroke="${geol9_I}" stroke-width="1.5"/>${geol9_t(80,124,'1 station: a ring',{s:11})}
+<g fill="none" stroke-width="3"><circle cx="232" cy="60" r="46" stroke="#2f7de1"/><circle cx="292" cy="60" r="40" stroke="#ef5f6b"/></g>${(()=>{const x=232+(46*46-40*40+3600)/120,y=Math.sqrt(46*46-(x-232)**2);return [60-y,60+y].map(v=>`<circle cx="${x.toFixed(1)}" cy="${v.toFixed(1)}" r="6" fill="#ffc93c" stroke="${geol9_I}" stroke-width="2"/>`).join('')})()}${geol9_t(262,124,'2 stations: 2 points',{s:11})}`);
+
+/* triangulation: E at (120,110) km; map scale 0.8 px per km, y north */
+{const k=.8,X=x=>40+x*k,Y=y=>260-y*k,E=[120,110],st=[['A',36,110,84,'#2f7de1'],['B',120,236,126,'#ef5f6b'],['C',254.4,9.2,168,'#7a5cd6']];
+ let h=`<defs><clipPath id="geol9_cp"><rect width="360" height="310" rx="12"/></clipPath></defs>`+geol9_bg(310,'#eef6ee')+`<g clip-path="url(#geol9_cp)">`;
+ for(const [n,x,y,r,c] of st)h+=`<circle cx="${X(x)}" cy="${Y(y)}" r="${r*k}" fill="none" stroke="${c}" stroke-width="2.5"/>`;
+ h+=`</g>`;
+ for(const [n,x,y,r,c] of st){h+=geol9_l(X(x),Y(y),X(E[0]),Y(E[1]),c,1.5,'stroke-dasharray="4 4"')+`<path d="M${X(x)-9} ${Y(y)+7}l9-17 9 17z" fill="${c}" stroke="${geol9_I}" stroke-width="1.5"/>`;
+  h+=geol9_t((X(x)+X(E[0]))/2+(n==='B'?30:0),(Y(y)+Y(E[1]))/2-(n==='B'?0:7),r+' km',{c,w:900,halo:1})}
+ h+=geol9_t(X(36)-14,Y(110)+22,'A',{s:14,w:900,halo:1})+geol9_t(X(120)-18,Y(236)+6,'B',{s:14,w:900,halo:1})+geol9_t(X(254.4)+18,Y(9.2)+6,'C',{s:14,w:900,halo:1});
+ h+=`<circle cx="${X(E[0])}" cy="${Y(E[1])}" r="8" fill="#ffc93c" stroke="${geol9_I}" stroke-width="2.5"/>`+geol9_t(X(E[0])+6,Y(E[1])+24,'E',{s:15,w:900,halo:1});
+ h+=geol9_l(268,30,308,30,geol9_I,3)+geol9_t(288,46,'50 km',{s:11})+geol9_t(334,34,'N ↑',{s:13,w:900});
+ S('tri',h)}
+
+S('train',`${geol9_bg(160,'#e8f1fd')}<path d="M0 96l60-50 40 34 46-52 60 70z" fill="#9db7d8"/><rect y="124" width="360" height="36" fill="#c7b186"/><g stroke="${geol9_I}" stroke-width="2.5"><path d="M50 124v-22M180 124v-22M310 124v-22"/><path d="M0 102h360" stroke-width="7" stroke="#9aa3b2"/><rect x="60" y="62" width="170" height="36" rx="14" fill="#fff"/><path d="M62 88h166" stroke="#2f7de1" stroke-width="5"/></g>${[78,112,146,180].map(x=>`<rect x="${x}" y="68" width="24" height="14" rx="3" fill="#7cc4ff" stroke="${geol9_I}" stroke-width="1.5"/>`).join('')}${geol9_toon('j','think',274,34,.8)}${geol9_t(180,148,'Richmond: flat, soft delta land',{s:12,w:900})}`);
+
+S('subd',`${geol9_bg(230,'#e8f1fd')}<path d="M0 90H150V70H0Z" fill="#7cc4ff"/><path d="M0 90H150L360 200V230H330L140 118H0Z" fill="#6d5330" stroke="${geol9_I}" stroke-width="2"/>
+<path d="M150 90L200 66l30-28 26 26 40-10 64 12V200Z" fill="#c79b5f" stroke="${geol9_I}" stroke-width="2"/><path d="M160 95L240 137" stroke="#ef5f6b" stroke-width="7"/>
+${geol9_arrow(20,104,90,104,'#fff')}${geol9_t(12,134,'Juan de Fuca plate',{a:'start',w:900})}${geol9_t(352,122,'North American',{a:'end',w:900})}${geol9_t(352,137,'plate',{a:'end',w:900})}${geol9_t(20,62,'Pacific Ocean',{a:'start',c:'#2f7de1'})}${geol9_t(246,28,'Vancouver Is.',{s:11})}
+<g fill="#ffc93c" stroke="${geol9_I}" stroke-width="2"><circle cx="262" cy="84" r="7"/><circle cx="290" cy="178" r="7"/><circle cx="196" cy="114" r="7"/></g>
+${geol9_t(274,88,'① upper plate',{a:'start',s:11,halo:1})}${geol9_t(278,196,'② sinking plate',{a:'end',s:11,halo:1})}${geol9_l(196,121,150,160)}${geol9_t(105,174,'③ megathrust (stuck)',{s:12,w:900,c:'#c02d3c'})}`);
+
+/* magnitude ladder */
+{let h=geol9_bg(250);const rows=[['M5','×1',6],['M6','×32',50],['M7','×1000',100],['M8','×32 000',160],['M9','×1 000 000',220]];
+ rows.forEach(([m,e,w],i)=>{const y=206-i*46;h+=geol9_t(12,y+22,m,{a:'start',s:16,w:900})+`<rect x="52" y="${y+4}" width="${w}" height="28" rx="6" fill="hsl(${40-i*10} 85% ${62-i*4}%)" stroke="${geol9_I}" stroke-width="2"/>`+geol9_t(60+w,y+23,e,{a:'start',w:900,s:13});
+  if(i<4)h+=geol9_t(346,y+2,'×32 ↑',{a:'end',s:11,c:'#c02d3c',w:900})});
+ h+=geol9_t(180,14,'bar lengths are not to scale',{s:10,c:'#5b6576'});S('ladder',h)}
+
+S('liq',`${geol9_bg(190)}${[0,1].map(i=>{const x=i*182+4;let g=`<rect x="${x}" y="72" width="170" height="92" fill="${i?'#9fc9e8':'#e5d3a8'}" stroke="${geol9_I}" stroke-width="2"/>`;
+ for(let r=0;r<4;r++)for(let c=0;c<8;c++){const jx=i?((r*7+c*5)%5-2)*2.4:0,jy=i?((r*3+c*7)%5-2)*2:0;g+=`<circle cx="${x+15+c*20+(r%2)*6+jx}" cy="${84+r*22+jy}" r="${i?7:10}" fill="#c79b5f" stroke="${geol9_I}" stroke-width="1.5"/>`}
+ g+=`<rect x="${x+58}" y="${i?52:28}" width="50" height="44" fill="#fff" stroke="${geol9_I}" stroke-width="2.5" ${i?`transform="rotate(14 ${x+83} 74)"`:''}/>`;
+ return g+geol9_t(x+85,182,i?'shaking: grains float, soup':'before: grains touch',{s:11,w:900})}).join('')}`);
+
+S('tofino',`${geol9_bg(180,'#e8f1fd')}<path d="M0 120q20-10 40 0t40 0 40 0 30 0v60H0z" fill="#2f7de1"/><path d="M140 180V124L250 96l40-40h70v124z" fill="#8fbf7f" stroke="${geol9_I}" stroke-width="2"/>
+<path d="M6 116q34-52 62-18q-20-6-20 20z" fill="#fff" stroke="${geol9_I}" stroke-width="2"/><g stroke="${geol9_I}" stroke-width="2.5"><path d="M196 110V84"/><rect x="164" y="28" width="66" height="58" rx="6" fill="#2f7de1"/></g>
+<path d="M172 70q10-24 24-14q-10 0-8 14z" fill="#fff"/><path d="M200 70l12-20 12 20z" fill="#fff"/>${geol9_t(197,44,'TSUNAMI',{s:11,w:900,c:'#fff'})}${geol9_t(197,81,'HAZARD ZONE',{s:8,w:900,c:'#fff'})}${geol9_arrow(246,110,306,52,'#1d2433',4)}${geol9_t(322,44,'high ground',{s:11,w:900})}${geol9_t(70,150,'Tofino surf',{c:'#fff',w:900})}${geol9_toon('j','wow',250,108,.8)}`);
+
+S('clues',`${geol9_bg(200,'#fff6d9')}<rect y="118" width="360" height="30" fill="#8a6a3d"/><rect y="134" width="360" height="8" fill="#ffe48a"/>
+${[30,62,94].map(x=>`<path d="M${x} 118V40M${x} 66l-14-14M${x} 82l13-15" stroke="#9a9a9a" stroke-width="6" fill="none" stroke-linecap="round"/>`).join('')}
+${geol9_t(64,166,'ghost forest',{w:900})}${geol9_t(64,182,'last ring 1699',{s:11})}${geol9_t(180,166,'sand layer',{w:900})}${geol9_t(180,182,'left by a tsunami',{s:11})}${geol9_l(178,153,178,142)}
+<rect x="246" y="26" width="96" height="78" rx="6" fill="#fff" stroke="${geol9_I}" stroke-width="2"/><path d="M262 40v50M280 40v38M298 40v50M316 40v30" stroke="${geol9_I}" stroke-width="3" stroke-dasharray="7 4"/>${geol9_t(296,166,'Japan',{w:900})}${geol9_t(296,182,'written records',{s:11})}`);
+
+S('clear',`${geol9_toon('j','happy',100,10,1.2)}${geol9_toon('d','happy',170,10,1.2)}<g fill="#ffc93c" stroke="${geol9_I}" stroke-width="2">${[[40,40],[70,80],[290,35],[320,80]].map(([x,y])=>`<path d="M${x} ${y-14}l4 9 10 1-8 7 3 10-9-6-9 6 3-10-8-7 10-1z"/>`).join('')}</g>`);
+</script>
+</body>
+</html>

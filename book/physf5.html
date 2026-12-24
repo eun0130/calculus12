@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Physics F5: Forces and Newton's laws</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=STIX+Two+Text:ital,wght@0,500;1,500&family=Bangers&display=swap">
+<link rel="stylesheet" href="book.css">
+<style>
+/* comic parts (mock-up; move to book.css when approved) */
+.pg{background:radial-gradient(#e9eef5 1px,transparent 1.2px) 0 0/12px 12px,#fff}
+.cm{border:2.5px solid #1d2433;border-radius:10px;background:#fff;padding:10px;box-shadow:3px 3px 0 #1d2433}
+.cm+.cm{margin-top:12px}
+.nar{display:inline-block;background:var(--sun);border:2px solid #1d2433;font-weight:800;font-size:13px;padding:2px 8px;border-radius:4px;transform:rotate(-1deg);margin-bottom:6px}
+.say{display:flex;gap:8px;align-items:flex-end;margin-top:8px}
+.say.j{flex-direction:row-reverse}
+.say>svg{flex:none;width:62px;height:62px}
+.say.big>svg{width:96px;height:96px}
+.say>div{position:relative;background:#fff;border:2px solid #1d2433;border-radius:18px;padding:7px 11px;font-size:15px;line-height:1.5;max-width:calc(100% - 70px)}
+.say.big>div{max-width:calc(100% - 104px)}
+.say.d>div{border-bottom-left-radius:4px;background:#eafaf8}
+.say.j>div{border-bottom-right-radius:4px;background:#fff7e0}
+.say>div b.who{display:block;font-size:11px;letter-spacing:.04em;color:var(--dim)}
+.say.shout>div{border-width:3px;font-weight:700}
+.sfx{font-family:Bangers,Impact,sans-serif;letter-spacing:1px;color:var(--coral);font-size:30px;line-height:1;-webkit-text-stroke:1px #1d2433;transform:rotate(-6deg);display:inline-block}
+.sfx.s{font-size:22px}
+.board{background:#21473f;color:#f3f7f1;border:6px solid #a8743f;border-radius:8px;padding:12px;box-shadow:3px 3px 0 #1d2433;font-size:15px}
+.board h4{font-family:Bangers,Impact,sans-serif;letter-spacing:1px;font-size:22px;color:#ffe48a;font-weight:400}
+.board .m{color:#fff}
+.board .eq{font-size:1.3em}
+.board .fr>span:first-child{border-color:#fff}
+.board .rt>span{border-color:#fff}
+.board small{color:#cfe3d8}
+.thought{border-style:dashed}
+.cover{background:linear-gradient(160deg,#16a39a,#37c6b6 60%,#ffe48a);color:#fff;text-align:left;position:relative}
+.cover h1{font-family:Bangers,Impact,sans-serif;letter-spacing:1.5px;font-size:46px;line-height:.95;font-weight:400;-webkit-text-stroke:1.2px #1d2433;color:#fff}
+.cover .ep{font-weight:900;font-size:15px;color:#1d2433;background:#fff;border:2px solid #1d2433;display:inline-block;padding:1px 8px;border-radius:4px}
+.cover .six{position:absolute;right:12px;top:4px;font-family:Bangers,Impact,sans-serif;font-size:84px;line-height:1;color:#ffe48a;-webkit-text-stroke:2px #1d2433}
+.cast{display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:13px}
+.cast>div{display:flex;gap:6px;align-items:center;background:var(--card);border-radius:10px;padding:6px}
+.cast svg{width:52px;height:52px;flex:none}
+.mc .fb svg{width:36px;height:36px;float:left;margin:0 6px 0 0}
+.ex{box-shadow:3px 3px 0 #1d2433;border:2.5px solid #1d2433}
+.ex h4 em{font-style:normal;font-size:11px;font-weight:800;color:#fff;background:var(--violet);border-radius:5px;padding:1px 6px;margin-left:4px;vertical-align:2px}
+.ex h4 em.on{background:var(--teal)}.ex h4 em.tr{background:var(--coral)}
+.prob{background:#fff;border:2.5px solid #1d2433;border-radius:10px;padding:10px;box-shadow:3px 3px 0 #1d2433}
+.warn{box-shadow:3px 3px 0 #1d2433}
+.together,.further{box-shadow:3px 3px 0 #1d2433;border:2.5px solid #1d2433}
+.further{border-radius:10px}
+/* wrong and right formulas: red with a cross, green with a tick */
+/* exact statements and the proof */
+.thm{border:2.5px solid #1d2433;border-radius:10px;background:#f7f4ff;box-shadow:3px 3px 0 #1d2433;overflow:hidden}
+.thm h4{background:var(--violet);color:#fff;padding:6px 12px;font-size:15.5px}
+.thm>div{padding:10px 12px;font-size:15px}
+.proof{border:2.5px dashed var(--violet);border-radius:10px;padding:10px 12px;background:#fff;font-size:14.5px}
+.proof h4{color:var(--violet);font-size:15.5px}
+.proof ol{padding-left:20px;display:grid;gap:5px;margin-top:6px}
+.proof .qed{text-align:right;font-weight:800;color:var(--violet)}
+/* little star counter, nothing is stored */
+.tblx td,.tblx th{font-family:"STIX Two Text",serif;font-size:15px}
+.tblx .hot{background:#fff07a;font-weight:700}
+.tblx .dec{color:#b9a0a3;text-decoration:none}
+/* boss battle and chapter clear */
+.boss .strip{background:linear-gradient(90deg,#3a1d2b,#7a2335);color:#fff}
+.boss .strip h1{color:#ffe48a;font-family:Bangers,Impact,sans-serif;letter-spacing:1.5px;font-weight:400;font-size:30px}
+.boss .strip small{color:#ffc0c8}.boss .strip .n{color:#ffe48a;font-size:30px}
+.boss .prob{border-color:#7a2335;box-shadow:3px 3px 0 #7a2335}
+.hp{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:800;color:#7a2335}
+.hp i{flex:1;height:10px;border:2px solid #1d2433;border-radius:6px;background:linear-gradient(90deg,#ef5f6b var(--hp,100%),#fff 0)}
+.clear{text-align:center;background:linear-gradient(160deg,#ffe48a,#fff 70%)}
+.clear .sfx{font-size:40px}
+.tool .read b{font-size:17px}
+.ex h4 em{white-space:nowrap}
+.ex .sol>b{color:var(--coral);margin-right:6px}
+.mc .fb .m{white-space:normal}
+.mc{grid-template-columns:minmax(0,1fr)}
+.ready{padding:8px 12px}.ready h4{font-size:15px;margin-bottom:2px}
+.review .prob{padding:8px 10px}.review .mc{gap:5px;margin-top:6px}.review .mc button{padding:5px 10px}
+.tool label{font-size:14px;font-weight:700;display:block;margin-top:6px}
+.physf5no{color:#d23c4a;font-weight:700}.physf5no::before{content:"✗ ";font-weight:900}
+.physf5yes{color:var(--teal2);font-weight:700}.physf5yes::before{content:"✓ ";font-weight:900}
+.physf5ok{display:none;margin-top:8px;color:var(--teal2);font-weight:700}
+.ex h4 .m,.ex h4 .m span{color:inherit;font-weight:inherit;margin:0}
+.parts .part>span{flex:1 1 100%}
+.physf5go{display:block;margin-top:6px;font-size:13px;font-weight:700;color:var(--teal2)}
+</style>
+</head>
+<body>
+<div id="book">
+
+<!-- 1 -->
+<section class="pg" data-t="Cover">
+ <div class="cm cover">
+  <span class="six">F5</span>
+  <span class="ep">PHYSICS · FOUNDATIONS F5</span>
+  <h1>Forces and<br>Newton's laws</h1>
+  <p style="color:#1d2433;font-weight:700">Pushes, pulls, and why seatbelts work</p>
+  <svg class="fig" viewBox="0 0 360 190" id="cover"></svg>
+ </div>
+ <div class="quote">A hockey puck slides across the whole rink. Nobody is pushing it. So what keeps it going?<small>You will answer this on page 4.</small></div>
+ <div class="cast">
+  <div><svg viewBox="0 0 80 80" data-who="j" data-mood="happy"></svg><span><b>Jun</b><br>Took Physics 11. Remembers “F = ma”. Not sure what it means.</span></div>
+  <div><svg viewBox="0 0 80 80" data-who="d" data-mood="point"></svg><span><b>Professor Delta</b><br>A cat shaped like Δ, the sign for “change”.</span></div>
+ </div>
+ <div class="mapc">
+  <div><b>?</b>Do you remember?<em style="margin-left:auto;color:var(--dim);font-style:normal">p. 2</em></div>
+  <div><b>01</b>Newton's three laws<em style="margin-left:auto;color:var(--dim);font-style:normal">p. 4</em></div>
+  <div><b>02</b>Free-body diagrams<em style="margin-left:auto;color:var(--dim);font-style:normal">p. 9</em></div>
+  <div><b>03</b>Weight, normal force, tension<em style="margin-left:auto;color:var(--dim);font-style:normal">p. 12</em></div>
+  <div><b>04</b>Friction<em style="margin-left:auto;color:var(--dim);font-style:normal">p. 16</em></div>
+  <div><b style="color:var(--coral)">✦</b>Explore: canoes and seatbelts<em style="margin-left:auto;color:var(--dim);font-style:normal">p. 20</em></div>
+  <div><b style="color:var(--blue)">⚙</b>Tech tool: the ski slope<em style="margin-left:auto;color:var(--dim);font-style:normal">p. 21</em></div>
+  <div><b style="color:var(--violet)">✔</b>Review and boss battle<em style="margin-left:auto;color:var(--dim);font-style:normal">p. 22</em></div>
+ </div>
+ <div class="hint">Swipe left or tap Next to turn the page →</div>
+</section>
+
+<!-- 2 -->
+<section class="pg" data-t="Do you remember?">
+ <div class="cm">
+  <span class="nar">Before we start</span>
+  <div class="say d" data-mood="happy"><div>Five quick ones. A wrong answer is useful: it tells you exactly where to read.</div></div>
+ </div>
+ <div class="prob"><h4>1 &nbsp;A puck slides on perfectly smooth ice. What force keeps it moving forward?</h4>
+  <div class="mc">
+   <button data-w="You added a “force of motion”. No object touches the puck from behind, so there is no forward force: 0 N. Test: name who is pushing. Nobody. Rule: every force needs something that does the pushing.">The force of the hit, still inside it</button>
+   <button data-w="Ice pushes straight up (the normal force), not forward. A 0.17 kg puck gets 1.7 N upward and 0 N forward. Rule: a normal force is perpendicular to the surface.">The ice</button>
+   <button data-r="No force is needed. With zero net force, a moving thing keeps the same speed and direction: #a = 0#.">No force is needed</button>
+  </div>
+  <a class="physf5go" href="#p4">Missed it? Read 01, page 4 ›</a>
+ </div>
+ <div class="prob"><h4>2 &nbsp;The net force on a 2.0 kg cart is 10 N. Its acceleration is…</h4>
+  <div class="mc">
+   <button data-w="You multiplied: #10 × 2.0 = 20#. But then a heavier cart would speed up faster, which is backwards. Rule: #a = \frac{F_{\t{net}}}{m}#.">20 m/s²</button>
+   <button data-r="#a = \frac{F_{\t{net}}}{m} = \frac{10}{2.0} = 5.0# m/s².">5.0 m/s²</button>
+   <button data-w="You divided upside down: #2.0 ÷ 10 = 0.20#. Check: #F = ma = 2.0 × 0.20 = 0.40# N, not 10 N. Rule: force on top, mass underneath.">0.20 m/s²</button>
+  </div>
+  <a class="physf5go" href="#p6">Missed it? Read 01, page 6 ›</a>
+ </div>
+ <div class="prob"><h4>3 &nbsp;A 6.0 kg backpack hangs still on a hook. The hook pulls up with about…</h4>
+  <div class="mc">
+   <button data-w="6.0 is the mass in kg, not a force. Weight is #6.0 × 9.8 = 59# N, and the hook must match it. Rule: change kg to N with #mg#.">6.0 N</button>
+   <button data-w="It hangs still, so you thought no force is needed. But gravity pulls down 59 N, and with 0 N up the net force is 59 N down: it would fall. Rule: still means forces add to zero.">0 N</button>
+   <button data-r="Still means net force zero: up #= mg = 6.0 × 9.8 = 58.8 ≈ 59# N.">59 N</button>
+  </div>
+  <a class="physf5go" href="#p9">Missed it? Read 02, page 9 ›</a>
+ </div>
+ <div class="prob"><h4>4 &nbsp;You press down with 30 N on a 10 kg box resting on a level floor. The floor pushes up with…</h4>
+  <div class="mc">
+   <button data-w="That is only the weight, #10 × 9.8 = 98# N. Your 30 N also presses down: #98 + 30 = 128# N. Rule: find the normal force from all up and down forces.">98 N</button>
+   <button data-r="Up = down: #N = 98 + 30 = 128# N, about 130 N.">about 130 N</button>
+   <button data-w="You subtracted: #98 − 30 = 68# N. That would be for pulling up. Pushing down adds: #98 + 30 = 128# N. Rule: down forces add to the weight.">68 N</button>
+  </div>
+  <a class="physf5go" href="#p13">Missed it? Read 03, page 13 ›</a>
+ </div>
+ <div class="prob"><h4>5 &nbsp;You push a stalled car with 150 N and it does not move. The resisting force from the car's tyres and axles is…</h4>
+  <div class="mc">
+   <button data-w="Then the net force would be 150 N, and for a 1200 kg car #a = 0.125# m/s²: it would move. It does not. Rule: not speeding up means net force zero.">0 N</button>
+   <button data-w="You used the limit, say 240 N. With 150 N forward and 240 N back, the car would roll backwards: net 90 N back. Rule: resistance at rest only matches your push.">as large as it can ever be</button>
+   <button data-r="It is at rest, so forces cancel: resistance = 150 N, backward.">150 N</button>
+  </div>
+  <a class="physf5go" href="#p16">Missed it? Read 04, page 16 ›</a>
+ </div>
+</section>
+
+<!-- 3 -->
+<section class="pg" data-t="Get ready">
+ <div class="cm"><span class="nar">Warm-up</span>
+  <div class="say j" data-mood="think"><div>Forces again. Can we check the old stuff first?</div></div>
+  <div class="say d" data-mood="happy"><div>Six checks from motion and vectors. Think, then tap.</div></div></div>
+ <div class="ready"><div class="from">Chapter F3 · Motion in a line</div>
+  <h4>1 &nbsp;A SkyTrain goes from 0 to 18 m/s in 15 s. Acceleration?</h4>
+  <div class="part"><button class="reveal" data-a="#a = \frac{Δv}{Δt} = \frac{18}{15} = 1.2# m/s².">Show answer</button></div></div>
+ <div class="ready"><div class="from">Chapter F3 · Motion in a line</div>
+  <h4>2 &nbsp;It brakes from 20 m/s to 0 in 10 s. Acceleration?</h4>
+  <div class="part"><button class="reveal" data-a="#\frac{0 − 20}{10} = −2.0# m/s². The minus sign: it points backward, against the motion.">Show answer</button></div></div>
+ <div class="ready"><div class="from">Chapter F2 · Vectors</div>
+  <h4>3 &nbsp;Add 5 N east and 3 N west.</h4>
+  <div class="part"><button class="reveal" data-a="Opposite directions subtract: #5 − 3 = 2# N east.">Show answer</button></div></div>
+ <div class="ready"><div class="from">Chapter F2 · Vectors</div>
+  <h4>4 &nbsp;Add 3 N east and 4 N north.</h4>
+  <div class="part"><button class="reveal" data-a="At right angles use Pythagoras: #\sqrt{3^2 + 4^2} = 5# N, north of east.">Show answer</button></div></div>
+ <div class="ready"><div class="from">Chapter F2 · Vectors</div>
+  <h4>5 &nbsp;What are sin 30° and cos 30°?</h4>
+  <div class="part"><button class="reveal" data-a="sin 30° = 0.50 and cos 30° = 0.87. Set your calculator to degrees.">Show answer</button></div></div>
+ <div class="ready"><div class="from">Chapter F4 · Equations of motion</div>
+  <h4>6 &nbsp;You drop a ball. About how fast is it after 2.0 s (no air)?</h4>
+  <div class="part"><button class="reveal" data-a="#v = gt = 9.8 × 2.0 = 19.6 ≈ 20# m/s. #g = 9.8# m/s².">Show answer</button></div></div>
+</section>
+
+<!-- 4 -->
+<section class="pg" data-t="01 The puck that keeps going">
+ <div class="strip"><div class="n">01</div><div><small>Episode 1</small><h1>Newton's three laws</h1></div></div>
+ <div class="goal"><b>Learning<br>goal</b><div>Say what forces do and do not do, and use all three of Newton's laws.</div></div>
+ <p class="lead">A <b>force</b> is a push or a pull that one object puts on another. It is measured in <b>newtons</b> (N). One newton is about the weight of a small apple.</p>
+ <div class="cm">
+  <span class="nar">Rogers Arena, after practice</span>
+  <svg class="fig" viewBox="0 0 360 170" id="rink"></svg>
+  <div class="say j" data-mood="happy"><div>I hit the puck once. It's still going! So the hit must be travelling inside it, pushing.</div></div>
+  <div class="say d shout" data-mood="wow"><div><span class="sfx">Nope!</span> The stick stopped pushing the moment they lost touch. No touch, no stick force.</div></div>
+  <div class="say j" data-mood="confused"><div>Then why doesn't it stop?</div></div>
+  <div class="say d" data-mood="point"><div>Flip the question. <b>What would stop it?</b> Smooth ice has very little friction. Nothing pushes back, so it has no reason to change.</div></div>
+ </div>
+ <div class="think"><div class="tag">Think first</div>
+  <div class="q"><b>1</b><div>The same hit on a carpet: the puck stops in 1 m. Why? <button class="reveal" data-a="The carpet pushes backward on it (friction). A backward force slows it down.">Answer</button></div></div>
+  <div class="q"><b>2</b><div>Imagine ice with no friction and no walls. When does the puck stop? <button class="reveal" data-a="Never. With zero net force it keeps the same speed in a straight line.">Answer</button></div></div>
+ </div>
+ <div class="side"><b>Key idea</b><span>Force is not needed to <b>keep</b> moving. Force is needed to <b>change</b> motion: speed up, slow down or turn.</span></div>
+</section>
+
+<!-- 5 -->
+<section class="pg" data-t="01 First law: inertia">
+ <div class="board"><h4>Newton's first law</h4>
+  An object stays at rest, or keeps moving at constant speed in a straight line, unless a <b>net force</b> acts on it.
+  <small><br><b>Net force</b> = all the forces on the object added as vectors.</small></div>
+ <p style="font-size:15px">The stubbornness to change is called <b>inertia</b>. More mass means more inertia: a full grocery cart is harder to start and harder to stop.</p>
+ <div class="cm">
+  <span class="nar">SkyTrain, braking into Waterfront</span>
+  <svg class="fig" viewBox="0 0 360 170" id="train"></svg>
+  <div class="say j" data-mood="wow"><div>The train brakes and something throws me forward!</div></div>
+  <div class="say d" data-mood="point"><div>Nothing throws you. You were going 15 m/s and you <b>keep</b> going 15 m/s. The train slows under you until a handrail or the floor slows you too.</div></div>
+ </div>
+ <h2 class="sec">How we know: Galileo's ramps</h2>
+ <svg class="fig" viewBox="0 0 360 150" id="galileo"></svg>
+ <p style="font-size:15px">A ball rolls down one ramp and up another. With little friction it climbs almost to the starting height. Make the second ramp flatter: it rolls farther to reach that height. Make it <b>flat</b>: it never gets there, so it should roll forever. Galileo reasoned this out; Newton made it a law.</p>
+ <div class="warn"><h4>Myth buster</h4>
+  <p class="physf5no">“A moving object needs a force to keep it moving.”</p>
+  <p class="physf5yes">With zero net force, velocity stays the same. On a bike you pedal on flat road only to cancel air drag and friction.</p></div>
+</section>
+
+<!-- 6 -->
+<section class="pg" data-t="01 Second law: F = ma">
+ <div class="cm"><span class="nar">Lab day</span>
+  <div class="say d" data-mood="point"><div>A cart on a low-friction track. We change one thing at a time and measure the acceleration.</div></div></div>
+ <div class="cap">Sample lab results (model data for learning).</div>
+ <table class="tbl"><tr><th>net force (N)</th><th>mass (kg)</th><th>a (m/s²)</th></tr>
+  <tr><td>1.0</td><td>0.50</td><td>2.0</td></tr><tr><td>2.0</td><td>0.50</td><td>4.0</td></tr><tr><td>3.0</td><td>0.50</td><td>6.0</td></tr>
+  <tr><td>2.0</td><td>1.0</td><td>2.0</td></tr><tr><td>2.0</td><td>2.0</td><td>1.0</td></tr></table>
+ <svg class="fig" viewBox="0 0 360 200" id="graphFa"></svg>
+ <p style="font-size:15px">Double the force: double the acceleration. Double the mass: half the acceleration.</p>
+ <div class="board"><h4>Newton's second law</h4>
+  <span class="m eq">a = \frac{F_{\t{net}}}{m} \t{ or } F_{\t{net}} = ma</span>
+  Acceleration points the same way as the net force.
+  <small><br>1 N = 1 kg·m/s²: the net force that gives 1 kg an acceleration of 1 m/s².</small></div>
+ <div class="ex"><h4><span>Example 1</span>A stick gives a 0.17 kg puck a net force of 8.5 N for 0.10 s. It starts from rest. Final speed?</h4><div class="sol">
+  <m>a = \frac{8.5}{0.17} = 50</m> m/s²<span class="why">Second law: net force over mass.</span>
+  <m>v = at = 50 × 0.10 = 5.0</m> m/s<span class="why">Constant acceleration from rest.</span>
+  <div class="ans">5.0 m/s</div></div></div>
+ <div class="ex"><h4><span>Example 2</span>Two friends push a stalled 1200 kg car, 250 N each. Resistance is 200 N. Speed after 4.0 s from rest?</h4><div class="sol">
+  <svg class="fig" viewBox="0 0 360 150" id="car"></svg>
+  <m>F_{\t{net}} = 250 + 250 − 200 = 300</m> N forward<span class="why">Add forward, subtract backward.</span>
+  <m>a = \frac{300}{1200} = 0.25</m> m/s²<span class="why">Weight and floor force cancel up and down.</span>
+  <m>v = at = 0.25 × 4.0 = 1.0</m> m/s<span class="why">Walking pace.</span>
+  <div class="ans">1.0 m/s</div></div></div>
+</section>
+
+<!-- 7 -->
+<section class="pg" data-t="01 Third law: pairs">
+ <div class="cm"><span class="nar">Two skaters</span>
+  <svg class="fig" viewBox="0 0 360 160" id="skaters"></svg>
+  <div class="say j" data-mood="wow"><div>I only pushed Maya, but <b>I</b> slid backward too!</div></div>
+  <div class="say d" data-mood="happy"><div>You cannot touch without being touched back.</div></div></div>
+ <div class="board"><h4>Newton's third law</h4>
+  If A pushes B, then B pushes A with a force of the <b>same size</b> in the <b>opposite direction</b>.
+  <span class="m eq">F_{\t{A on B}} = −F_{\t{B on A}}</span>
+  <small>The two forces come at the same time, are the same kind, and act on <b>different</b> objects.</small></div>
+ <div class="ex"><h4><span>Example 3</span>Jun (60 kg) and Maya (40 kg) push apart with 120 N. Each acceleration?</h4><div class="sol">
+  Jun: <m>a = \frac{120}{60} = 2.0</m> m/s², backward<span class="why">Same force on both.</span>
+  Maya: <m>a = \frac{120}{40} = 3.0</m> m/s², the other way<span class="why">Less mass, more acceleration.</span></div></div>
+ <div class="cm"><div class="say j" data-mood="confused"><div>Equal and opposite… so they cancel! Then how can anything move?</div></div>
+  <div class="say d shout" data-mood="point"><div><span class="sfx s">Trap!</span> Forces cancel only when they act on the <b>same</b> object. One of this pair is on you, the other on Maya.</div></div></div>
+ <div class="side tip"><b>Check</b><span>To find a partner, swap the names: “floor pushes foot” pairs with “foot pushes floor”. Gravity on you pairs with <b>your</b> pull on the Earth, not with the floor's push.</span></div>
+ <div class="see"><b>See</b><div style="font-size:14.5px">Walking: your foot pushes the ground <b>backward</b>, the ground pushes you <b>forward</b>. On slick ice this fails, and you barely move.</div></div>
+</section>
+
+<!-- 8 -->
+<section class="pg" data-t="01 Practice">
+ <div class="prob"><div class="goalmini">You can use all three laws.</div><h4>Problem set 1</h4>
+  <div class="parts">
+   <div class="part">(1) Which law: a tablecloth is yanked and the plates stay put? <button class="reveal" data-a="First law: the plates were at rest, and the short, small friction force barely changes that.">Answer</button></div>
+   <div class="part">(2) Net force on a 60 kg rider when a train brakes at 1.2 m/s²? <button class="reveal" data-a="#F = ma = 60 × 1.2 = 72# N, backward (against the motion).">Answer</button></div>
+   <div class="part">(3) A 24 N net force gives a sled 3.0 m/s². Mass? <button class="reveal" data-a="#m = \frac{F}{a} = \frac{24}{3.0} = 8.0# kg.">Answer</button></div>
+   <div class="part">(4) A swimmer pushes the pool wall with 150 N. What force moves her? <button class="reveal" data-a="The wall pushes her with 150 N, the other way. The force on the wall does not act on her.">Answer</button></div>
+   <div class="part">(5) A 1000 kg car cruises straight at a steady 100 km/h. Net force? <button class="reveal" data-a="Zero. Constant velocity means #a = 0#. The engine's push just cancels drag and friction.">Answer</button></div>
+  </div></div>
+ <div class="cm"><span class="nar">Jun's homework</span>
+  <div class="say j" data-mood="happy"><div>“The puck moves right at 5 m/s, so there must be a net force to the right.”</div></div>
+  <div class="say d" data-mood="sad"><div>Speed is not force. Look at whether the velocity <b>changes</b>.</div></div></div>
+ <div class="warn"><h4>Common mistake: force follows velocity</h4>
+  <p class="physf5no">Moving right, so net force right.</p>
+  <p class="physf5yes">Net force points the way of <b>acceleration</b>. A braking car moves forward with a net force backward.</p></div>
+ <div class="further"><div class="tag">Think further</div>
+  <p>A horse pulls a cart. The cart pulls back just as hard. Why can they start moving?</p>
+  <div class="part"><button class="reveal" data-a="Look at one object. The cart feels the horse's pull forward and a smaller resistance back: net forward. The horse pushes the ground back, and the ground pushes it forward more than the cart pulls back.">Show idea</button></div></div>
+</section>
+
+<!-- 9 -->
+<section class="pg" data-t="02 Drawing forces">
+ <div class="strip"><div class="n">02</div><div><small>Episode 2</small><h1>Free-body diagrams</h1></div></div>
+ <div class="goal"><b>Learning<br>goal</b><div>Draw every force on one object, and use the drawing to find the net force.</div></div>
+ <div class="cm"><span class="nar">School hallway</span>
+  <svg class="fig" viewBox="0 0 360 200" id="pack"></svg>
+  <div class="say j" data-mood="think"><div>My backpack just hangs there. No forces, right?</div></div>
+  <div class="say d" data-mood="point"><div>Two big ones. They cancel. Zero <b>net</b> force is not the same as zero forces.</div></div></div>
+ <p style="font-size:15px">A <b>free-body diagram</b> (FBD) shows <b>one</b> object, alone, with an arrow for each force <b>on</b> it. Arrow length shows size; arrow direction shows direction.</p>
+ <div class="box"><h4>Recipe</h4><div style="font-size:15px">
+  <div class="q"><b>1</b><div>Choose <b>one</b> object. Draw it as a dot.</div></div>
+  <div class="q"><b>2</b><div>Gravity: always down, size <m>mg</m>.</div></div>
+  <div class="q"><b>3</b><div>Go round what <b>touches</b> it: surface (normal, friction), rope (tension), hand (applied push), air (drag).</div></div>
+  <div class="q"><b>4</b><div>Draw each arrow from the dot and label it.</div></div>
+  <div class="q"><b>5</b><div>Pick a positive direction and add. Sum = <m>ma</m>.</div></div></div></div>
+ <div class="warn"><h4>Never draw these</h4>
+  <p class="physf5no">A “force of motion”, or an arrow called <m>ma</m>.</p>
+  <p class="physf5yes"><m>ma</m> is the <b>result</b> of adding the arrows. It is not one more push.</p></div>
+</section>
+
+<!-- 10 -->
+<section class="pg" data-t="02 Gallery and examples">
+ <h2 class="sec">Three scenes, three diagrams</h2>
+ <div class="cm"><span class="nar">Puck gliding (0.17 kg)</span><svg class="fig" viewBox="0 0 360 180" id="fbdPuck"></svg>
+  <div class="cap">Up and down cancel. Nothing sideways: constant velocity.</div></div>
+ <div class="cm"><span class="nar">SkyTrain rider braking (60 kg, 1.2 m/s²)</span><svg class="fig" viewBox="0 0 360 290" id="fbdRider"></svg>
+  <div class="cap">Train moving right. Floor friction points left: the only unbalanced force.</div></div>
+ <div class="cm"><span class="nar">Box pulled right (8.0 kg)</span><svg class="fig" viewBox="0 0 360 260" id="fbdBox"></svg></div>
+ <div class="ex"><h4><span>Example 1</span>Find the box's acceleration.</h4><div class="sol">
+  Up and down: <m>78 − 78 = 0</m><span class="why">No up or down motion.</span>
+  Right: <m>40 − 16 = 24</m> N<span class="why">Right is positive.</span>
+  <m>a = \frac{24}{8.0} = 3.0</m> m/s²<span class="why">Second law.</span>
+  <div class="ans">3.0 m/s², right</div></div></div>
+ <div class="ex"><h4><span>Example 2</span>You yank the 6.0 kg backpack up with 71 N. Acceleration?</h4><div class="sol">
+  <m>F_g = 6.0 × 9.8 = 58.8</m> N<span class="why">Weight first.</span>
+  <m>F_{\t{net}} = 71 − 58.8 = 12.2</m> N up<br>
+  <m>a = \frac{12.2}{6.0} = 2.0</m> m/s²<span class="why">Up pull beats gravity, so it speeds up upward.</span>
+  <div class="ans">2.0 m/s², up</div></div></div>
+ <div class="ex"><h4><span>Example 3</span>Two ropes pull a 10 kg sled on smooth ice: 30 N east and 40 N north. Acceleration?</h4><div class="sol">
+  <svg class="fig" viewBox="0 0 360 170" id="ropes"></svg>
+  <m>F_{\t{net}} = \sqrt{30^2 + 40^2} = 50</m> N<span class="why">Arrows at right angles.</span>
+  <m>a = \frac{50}{10} = 5.0</m> m/s², 53° north of east<span class="why">tan θ = 40 ÷ 30.</span></div></div>
+</section>
+
+<!-- 11 -->
+<section class="pg" data-t="02 Together and practice">
+ <div class="together"><div class="tag">Together</div>
+  <p>A 20 kg crate is pushed right with 90 N. Friction is 50 N. Tap a tile, then a box.</p>
+  <p style="margin-top:8px"><b>1</b> Weight: <span class="blank" data-k="196 N"></span> down</p>
+  <p><b>2</b> Floor pushes up: <span class="blank" data-k="196 N"></span></p>
+  <p><b>3</b> Net force: <span class="blank" data-k="40 N"></span> right</p>
+  <p><b>4</b> Acceleration: <span class="blank" data-k="2.0 m/s²"></span></p>
+  <div class="picks"><button>40 N</button><button>196 N</button><button>2.0 m/s²</button><button>20 N</button><button>196 N</button><button>140 N</button></div>
+  <p class="physf5ok">Weight, floor, net, acceleration. That is the whole routine.</p></div>
+ <div class="prob"><h4>Problem set 2</h4>
+  <div class="parts">
+   <div class="part">(1) A book rests on a desk. Name both forces on it. <button class="reveal" data-a="Gravity down and the desk's normal force up. Equal size, since it stays still.">Answer</button></div>
+   <div class="part">(2) A thrown ball at the top of its path (no air). Forces? <button class="reveal" data-a="Only gravity, down. No “force of the throw” is left.">Answer</button></div>
+   <div class="part">(3) 60 N right, 45 N left on a 5.0 kg box. <m>a</m>? <button class="reveal" data-a="Net #60 − 45 = 15# N right. #a = \frac{15}{5.0} = 3.0# m/s² right.">Answer</button></div>
+   <div class="part">(4) A 70 kg skydiver falls at steady speed. Air drag? <button class="reveal" data-a="Steady speed: net zero, so drag #= mg = 70 × 9.8 = 686 ≈ 690# N up.">Answer</button></div>
+   <div class="part">(5) Forces 9.0 N north and 12 N west. Size of the net force? <button class="reveal" data-a="#\sqrt{9.0^2 + 12^2} = 15# N, north of west.">Answer</button></div>
+  </div></div>
+ <div class="cm"><div class="say j" data-mood="happy"><div>My diagram for a rolling ball has “force of rolling” on it.</div></div>
+  <div class="say d" data-mood="point"><div>Ask: <b>who</b> is pushing? If you can't name an object, erase the arrow.</div></div></div>
+ <div class="warn"><h4>Common mistake: partner on the same diagram</h4>
+  <p class="physf5no">Box diagram with “box pushes floor” drawn on it.</p>
+  <p class="physf5yes">Draw only forces <b>on</b> the box. “Box pushes floor” belongs on the floor's diagram.</p></div>
+ <div class="further"><div class="tag">Think further</div><p>A car speeds up. Which force on the car points forward?</p>
+  <div class="part"><button class="reveal" data-a="Friction from the road on the driving tyres. The tyres push the road back, so the road pushes the car forward.">Show idea</button></div></div>
+</section>
+
+<!-- 12 -->
+<section class="pg" data-t="03 Weight">
+ <div class="strip"><div class="n">03</div><div><small>Episode 3</small><h1>Weight, normal force, tension</h1></div></div>
+ <div class="goal"><b>Learning<br>goal</b><div>Tell mass from weight, and find the push of a surface and the pull of a rope.</div></div>
+ <div class="cm"><span class="nar">Earth and Moon</span>
+  <svg class="fig" viewBox="0 0 360 170" id="moon"></svg>
+  <div class="say j" data-mood="wow"><div>On the Moon I'd weigh less? Would there be less of me?</div></div>
+  <div class="say d" data-mood="happy"><div>Same Jun, same amount of stuff. Only the <b>pull</b> is weaker.</div></div></div>
+ <div class="box"><h4>Two different things</h4><div style="font-size:15px">
+  <b>Mass</b> <m>m</m> (kg): how much matter; how hard to speed up. Same everywhere.<br>
+  <b>Weight</b> <m>F_g</m> (N): the force of gravity on you. Changes with place.</div></div>
+ <div class="board"><h4>Weight</h4><span class="m eq">F_g = mg</span>Near Earth <m>g = 9.8</m> N/kg (the same as 9.8 m/s²). On the Moon about 1.6.<small><br>A 60 kg person: 588 N on Earth, 96 N on the Moon.</small></div>
+ <div class="warn"><h4>Myth buster</h4><p class="physf5no">“Heavier things fall faster.”</p>
+  <p class="physf5yes">Without air, all fall the same way. More mass means more pull, but also more inertia:</p>
+  <span class="m eq">a = \frac{F_g}{m} = \frac{mg}{m} = g</span></div>
+ <table class="tbl"><tr><th>mass (kg)</th><th>weight (N)</th><th>a = F ÷ m (m/s²)</th></tr><tr><td>1.0</td><td>9.8</td><td>9.8</td></tr><tr><td>5.0</td><td>49</td><td>9.8</td></tr></table>
+ <p style="font-size:15px"><b>How we know:</b> in 1971, Apollo 15 astronaut David Scott dropped a hammer and a falcon feather on the airless Moon. They landed together. On Earth a feather is slow only because air pushes on it.</p>
+</section>
+
+<!-- 13 -->
+<section class="pg" data-t="03 Normal force">
+ <h2 class="sec">The normal force</h2>
+ <p style="font-size:15px">A surface that is pressed pushes back, <b>perpendicular</b> to itself (“normal” means at a right angle). The floor bends a tiny bit, like a very stiff spring, and pushes just hard enough to stop you sinking. There is <b>no formula that is always true</b>: find it from the forces.</p>
+ <div class="cm"><span class="nar">One 10 kg box, three ways</span>
+  <svg class="fig" viewBox="0 0 360 214" id="normals"></svg>
+  <div class="say j" data-mood="confused"><div>I memorized <m>N = mg</m>.</div></div>
+  <div class="say d shout" data-mood="wow"><div><span class="sfx s">Only sometimes!</span> Level floor, nothing else pushing up or down, and no up or down acceleration.</div></div></div>
+ <table class="tbl"><tr><th>case</th><th>up = down</th><th>N</th></tr>
+  <tr><td>resting</td><td><m>N = 98</m></td><td>98 N</td></tr>
+  <tr><td>push down 30 N</td><td><m>N = 98 + 30</m></td><td>128 N</td></tr>
+  <tr><td>pull up 30 N</td><td><m>N + 30 = 98</m></td><td>68 N</td></tr></table>
+ <div class="ex"><h4><span>Example 1</span>A 60 kg person in an elevator accelerating up at 1.5 m/s². Scale reading (normal force)?</h4><div class="sol">
+  <m>N − mg = ma</m><span class="why">Up is positive. The net force is up.</span>
+  <m>N = 60 × (9.8 + 1.5) = 678</m> N<span class="why">You feel heavier: the floor must hold you and speed you up.</span>
+  <div class="ans">about 680 N</div></div></div>
+ <h2 class="sec">On a slope (Whistler)</h2>
+ <svg class="fig" viewBox="0 0 360 230" id="slopeN"></svg>
+ <p style="font-size:15px">Split gravity into two parts (components): into the snow, <m>mg cos θ</m>, and down the hill, <m>mg sin θ</m>. The skier does not move into the snow, so <m>N = mg cos θ</m>.</p>
+ <div class="ex"><h4><span>Example 2</span>A 70 kg skier on a 20° slope. Normal force and down-hill part?</h4><div class="sol">
+  <m>mg = 70 × 9.8 = 686</m> N<br>
+  <m>N = 686 cos 20° = 645</m> N<span class="why">Less than the weight: the slope holds only part of it.</span>
+  Down-hill: <m>686 sin 20° = 235</m> N<span class="why">This part makes her speed up.</span></div></div>
+</section>
+
+<!-- 14 -->
+<section class="pg" data-t="03 Tension">
+ <h2 class="sec">Tension: the pull of a rope</h2>
+ <p style="font-size:15px">A rope, chain or string can only <b>pull</b>, along its length. That pull is <b>tension</b> <m>T</m>. For a light rope, the tension is the same all along it.</p>
+ <div class="cm"><span class="nar">Tug of war</span>
+  <svg class="fig" viewBox="0 0 360 130" id="tug"></svg>
+  <div class="say j" data-mood="happy"><div>100 N from each side, so the rope's tension is 200 N.</div></div>
+  <div class="say d" data-mood="point"><div>It is <b>100 N</b>. Tie one end to a wall: the wall pulls 100 N too. Same rope, same tension.</div></div></div>
+ <div class="ex"><h4><span>Example 3</span>Two sleds on smooth ice, joined by a rope. You pull the front one (20 kg) with 60 N. The back one is 10 kg. Find <m>a</m> and the rope tension.</h4><div class="sol">
+  <svg class="fig" viewBox="0 0 360 140" id="sleds"></svg>
+  Both together: <m>a = \frac{60}{30} = 2.0</m> m/s²<span class="why">The rope is inside the system, so only 60 N counts.</span>
+  Back sled alone: <m>T = ma = 10 × 2.0 = 20</m> N<span class="why">The rope is the only sideways force on it.</span>
+  Check front sled: <m>60 − 20 = 40 = 20 × 2.0</m><span class="why">It works.</span>
+  <div class="ans">2.0 m/s², 20 N</div></div></div>
+ <div class="side tip"><b>Note</b><span>A spring scale measures tension. Hang a 1.0 kg mass still and it reads 9.8 N.</span></div>
+</section>
+
+<!-- 15 -->
+<section class="pg" data-t="03 Practice">
+ <div class="prob"><h4>Problem set 3</h4>
+  <div class="parts">
+   <div class="part">(1) Weight of a 2.5 kg laptop bag? <button class="reveal" data-a="#2.5 × 9.8 = 24.5 ≈ 25# N.">Answer</button></div>
+   <div class="part">(2) A dog weighs 196 N on Earth. Its mass on Mars? <button class="reveal" data-a="#m = \frac{196}{9.8} = 20# kg. Mass is the same on Mars.">Answer</button></div>
+   <div class="part">(3) A 5.0 kg box, you pull up with 20 N. It stays on the table. <m>N</m>? <button class="reveal" data-a="#N = 49 − 20 = 29# N.">Answer</button></div>
+   <div class="part">(4) A 4.0 kg lamp hangs from a cord. Tension? <button class="reveal" data-a="#T = mg = 4.0 × 9.8 = 39# N.">Answer</button></div>
+   <div class="part">(5) A 50 kg climber is lowered at steady speed. Rope tension? <button class="reveal" data-a="Steady speed: #a = 0#, so #T = 50 × 9.8 = 490# N.">Answer</button></div>
+   <div class="part">(6) 80 kg snowboarder on a 30° slope. <m>N</m>? <button class="reveal" data-a="#N = 80 × 9.8 × cos 30° = 679 ≈ 680# N.">Answer</button></div>
+  </div></div>
+ <div class="cm"><div class="say j" data-mood="happy"><div>The elevator starts going down, faster and faster. <m>N = mg + ma</m>.</div></div>
+  <div class="say d" data-mood="sad"><div>Watch the direction. Acceleration is <b>down</b>, so <m>mg − N = ma</m>: you feel lighter.</div></div></div>
+ <div class="warn"><h4>Common mistake: N = mg every time</h4>
+  <p class="physf5no">60 kg in an elevator accelerating down at 1.5 m/s²: <m>N = 588</m> N.</p>
+  <p class="physf5yes"><m>N = 60 × (9.8 − 1.5) = 498</m> N, about 500 N.</p></div>
+ <div class="further"><div class="tag">Think further</div><p>The elevator cable snaps (the brakes fail too). What does the scale read?</p>
+  <div class="part"><button class="reveal" data-a="Zero. #a = g#, so #N = m(g − g) = 0#. You and the floor fall together. This is weightlessness, as for astronauts in orbit.">Show idea</button></div></div>
+</section>
+
+<!-- 16 -->
+<section class="pg" data-t="04 The stalled car">
+ <div class="strip"><div class="n">04</div><div><small>Episode 4</small><h1>Friction</h1></div></div>
+ <div class="goal"><b>Learning<br>goal</b><div>Tell static from kinetic friction and calculate both.</div></div>
+ <div class="cm"><span class="nar">A car stalls on a flat street</span>
+  <svg class="fig" viewBox="0 0 360 180" id="stall"></svg>
+  <div class="say j" data-mood="sad"><div>I push with 150 N. Nothing. Is resistance stronger than me?</div></div>
+  <div class="say d" data-mood="think"><div>It is exactly 150 N. Push 200 N and it becomes 200 N. It matches you, up to a limit.</div></div>
+  <div class="say j" data-mood="wow"><div>And once it rolls, it feels easier!</div></div></div>
+ <p style="font-size:15px">For a car in neutral this resistance comes mostly from the tyres flexing and the axles (rolling resistance). At rest it acts like static friction: it matches your push, up to a limit. To study <b>friction</b> cleanly, we now use a sliding crate.</p>
+ <p style="font-size:15px"><b>Friction</b> acts <b>along</b> the surface and opposes sliding (or the attempt to slide). Up close, even smooth surfaces are bumpy. The bumps catch and stick where they touch.</p>
+ <svg class="fig" viewBox="0 0 360 110" id="bumps"></svg>
+ <div class="box"><h4>Two kinds</h4><div style="font-size:15px">
+  <b>Static</b> <m>f_s</m>: not sliding. It takes whatever size is needed, up to a maximum.<br>
+  <b>Kinetic</b> <m>f_k</m>: sliding. About constant, usually a bit smaller than the maximum static.</div></div>
+ <div class="side"><b>Surprise</b><span>Friction is not always backward. When you walk, static friction on your shoe points <b>forward</b>.</span></div>
+</section>
+
+<!-- 17 -->
+<section class="pg" data-t="04 The friction law">
+ <p style="font-size:15px"><b>How we know:</b> pull a wooden block at steady speed with a spring scale. Steady speed means the scale reads the friction. Sample results (model data):</p>
+ <table class="tbl"><tr><th>mass (kg)</th><th>N (N)</th><th><m>f_k</m> (N)</th><th><m>f_k ÷ N</m></th></tr>
+  <tr><td>2.0</td><td>19.6</td><td>7.8</td><td>0.40</td></tr><tr><td>4.0</td><td>39.2</td><td>15.7</td><td>0.40</td></tr><tr><td>6.0</td><td>58.8</td><td>23.5</td><td>0.40</td></tr></table>
+ <p style="font-size:15px">Friction grows in step with the normal force. The ratio depends on the two materials. Turning the block on its side hardly changes it.</p>
+ <div class="board"><h4>Friction law</h4>
+  <span class="m eq">f_s ≤ μ_s N</span><span class="m eq">f_k = μ_k N</span>
+  <m>μ</m> (“mew”) is the <b>coefficient of friction</b>, a number with no units.<small><br>Usually <m>μ_s</m> is bigger than <m>μ_k</m>. This is a good model, not an exact law of nature.</small></div>
+ <div class="ex"><h4><span>Example 1</span>A 30 kg crate, <m>μ_s = 0.50</m>, <m>μ_k = 0.40</m>. You push with 100 N, then 150 N.</h4><div class="sol">
+  <m>N = 30 × 9.8 = 294</m> N<span class="why">Level floor, horizontal push.</span>
+  Limit: <m>0.50 × 294 = 147</m> N<br>
+  100 N: below the limit, so <m>f_s = 100</m> N, at rest<span class="why">Friction only matches the push.</span>
+  150 N: above the limit, so it slides. <m>f_k = 0.40 × 294 = 118</m> N<br>
+  <m>a = \frac{150 − 117.6}{30} = 1.1</m> m/s²<span class="why">Net force over mass.</span></div></div>
+ <svg class="fig" viewBox="0 0 360 220" id="graphF"></svg>
+ <div class="cap">The same crate: friction rises with your push, then drops when it breaks free.</div>
+</section>
+
+<!-- 18 -->
+<section class="pg" data-t="04 Snow and ice">
+ <div class="cm"><span class="nar">Whistler, green run</span>
+  <svg class="fig" viewBox="0 0 360 230" id="slopeF"></svg>
+  <div class="say j" data-mood="happy"><div>Waxed skis, so no friction!</div></div>
+  <div class="say d" data-mood="point"><div>A little. Say <m>μ_k = 0.10</m>. Let's see what it does.</div></div></div>
+ <div class="ex"><h4><span>Example 2</span>70 kg skier, 20° slope, <m>μ_k = 0.10</m>. Acceleration?</h4><div class="sol">
+  <m>N = 686 cos 20° = 645</m> N<br>
+  <m>f_k = 0.10 × 645 = 64</m> N, up the hill<span class="why">Against the sliding.</span>
+  <m>F_{\t{net}} = 235 − 64 = 171</m> N down the hill
+  <m>a = \frac{171}{70} = 2.4</m> m/s²<span class="why">Mass cancels if you do it with letters: a = g(sin θ − μ cos θ).</span>
+  <div class="ans">2.4 m/s²</div></div></div>
+ <div class="ex"><h4><span>Example 3</span>A puck slides off at 10 m/s on ice with <m>μ_k = 0.050</m>. How far does it go?</h4><div class="sol">
+  <m>a = −\frac{μ_k mg}{m} = −μ_k g = −0.49</m> m/s²<span class="why">Friction is the only sideways force.</span>
+  <m>0 = v^2 + 2ad</m>, so <m>d = \frac{10^2}{2 × 0.49} = 102</m> m<span class="why">Constant acceleration.</span>
+  <div class="ans">about 1.0 × 10² m</div></div></div>
+ <div class="side tip"><b>Note</b><span>Braking with tyres not skidding uses <b>static</b> friction, the bigger one. Anti-lock brakes keep it that way.</span></div>
+</section>
+
+<!-- 19 -->
+<section class="pg" data-t="04 Practice">
+ <div class="prob"><h4>Problem set 4</h4>
+  <div class="parts">
+   <div class="part">(1) 10 kg box, <m>μ_s = 0.60</m>. Least push to start it? <button class="reveal" data-a="Just over #0.60 × 98 = 59# N.">Answer</button></div>
+   <div class="part">(2) Same box, you push 20 N. Friction? <button class="reveal" data-a="20 N: it does not move, so friction matches. Not 59 N.">Answer</button></div>
+   <div class="part">(3) 25 kg box sliding, <m>μ_k = 0.30</m>. Friction? <button class="reveal" data-a="#0.30 × 25 × 9.8 = 73.5 ≈ 74# N, opposite to the motion.">Answer</button></div>
+   <div class="part">(4) A car brakes with <m>a = μg</m>, <m>μ = 0.70</m>, from 14 m/s. Stopping distance? <button class="reveal" data-a="#a = 6.86# m/s². #d = \frac{14^2}{2 × 6.86} = 14# m.">Answer</button></div>
+   <div class="part">(5) A skier stands on a 20° slope, <m>μ_s = 0.12</m>. Can she stay still? <button class="reveal" data-a="Down-hill 235 N. Maximum friction #0.12 × 645 = 77# N. No, she slides.">Answer</button></div>
+  </div></div>
+ <div class="cm"><div class="say j" data-mood="happy"><div>Friction is <m>μ_s N = 59</m> N, so pushing 20 N moves it backward at 39 N!</div></div>
+  <div class="say d" data-mood="wow"><div>A box that runs at you? <span class="sfx s">No!</span> 59 N is the ceiling, not the value.</div></div></div>
+ <div class="warn"><h4>Common mistake: static friction is always μN</h4>
+  <p class="physf5no"><m>f_s = μ_s N</m> always.</p>
+  <p class="physf5yes"><m>f_s ≤ μ_s N</m>. It equals <m>μ_s N</m> only when the object is about to slip.</p></div>
+ <div class="further"><div class="tag">Think further</div><p>Tilt a board until a coin just starts to slide, at angle θ. Show that <m>μ_s = tan θ</m>.</p>
+  <div class="part"><button class="reveal" data-a="About to slip: #mg sin θ = μ_s mg cos θ#. Cancel #mg#: #μ_s = \frac{sin θ}{cos θ} = tan θ#. The mass does not matter.">Show idea</button></div></div>
+</section>
+
+<!-- 20 -->
+<section class="pg explore" data-t="Explore: canoes and seatbelts">
+ <div class="strip"><div class="n">✦</div><div><small>Explore &amp; connect</small><h1>Canoes and seatbelts</h1></div></div>
+ <div class="cm"><span class="nar">On the BC coast</span>
+  <svg class="fig" viewBox="0 0 360 170" id="canoe"></svg>
+  <p style="font-size:14.5px">First Peoples of the BC coast have long carved dugout canoes from a single red cedar log, and carved paddles too. A paddler pulls the blade <b>back</b> against the water; the water pushes the paddle, and so the canoe, <b>forward</b>. Skilled paddlers learn, by teaching and practice, how to set the blade for a strong push: real knowledge of forces. Newton's third law is one way to describe it.</p></div>
+ <div class="cm"><span class="nar">Why seatbelts work</span>
+  <svg class="fig" viewBox="0 0 360 180" id="belt"></svg>
+  <p style="font-size:14.5px">A car at 14 m/s stops suddenly. By the first law, you keep going at 14 m/s. Something must stop you. A 60 kg rider:</p>
+  <table class="tbl"><tr><th>stopped by</th><th>time</th><th>a = 14 ÷ t</th><th>force 60a</th></tr>
+   <tr><td>hard dashboard</td><td>0.010 s</td><td>1400 m/s²</td><td>84 000 N</td></tr>
+   <tr><td>belt and airbag</td><td>0.10 s</td><td>140 m/s²</td><td>8400 N</td></tr></table>
+  <p style="font-size:14.5px">Ten times the stopping time, one tenth the force. (Sample values for the idea.)</p></div>
+ <div class="further"><div class="tag">Try it</div><p>Why does a paddle with a wide blade give a stronger push than a stick?</p>
+  <div class="part"><button class="reveal" data-a="It pushes more water back at once. The water then pushes forward on the blade with a larger force (third law).">Show idea</button></div></div>
+</section>
+
+<!-- 21 -->
+<section class="pg tool" data-t="Tech tool: the ski slope">
+ <div class="strip"><div class="n">⚙</div><div><small>Tech tool</small><h1>Build a ski slope</h1></div></div>
+ <div class="cm"><svg class="fig" viewBox="0 0 360 270" id="sim"></svg>
+  <label>Slope angle θ: <b id="physf5va"></b><input type="range" id="physf5a" min="0" max="45" value="20"></label>
+  <label>Static coefficient μs: <b id="physf5vs"></b><input type="range" id="physf5s" min="0" max="100" value="12"></label>
+  <label>Kinetic coefficient μk: <b id="physf5vk"></b><input type="range" id="physf5k" min="0" max="100" value="10"></label>
+  <div class="read"><div>Normal force<b id="physf5rn"></b></div><div>Down-hill pull<b id="physf5rd"></b></div><div>Friction<b id="physf5rf"></b></div><div>Acceleration<b id="physf5ra"></b></div></div>
+  <p style="font-size:14px;font-weight:700" id="physf5msg"></p></div>
+ <div class="think"><div class="tag">Try these</div>
+  <div class="q"><b>1</b><div>Set μs = 0.50. At what angle does the skier start to slide? <button class="reveal" data-a="At the first angle with #tan θ &gt; 0.50#: about 27°.">Answer</button></div></div>
+  <div class="q"><b>2</b><div>Set both μ to 0 and θ = 30°. What is <m>a</m>? <button class="reveal" data-a="#g sin 30° = 4.9# m/s².">Answer</button></div></div></div>
+ <div class="side"><b>Model</b><span>Skier 70 kg, starting at rest, no air drag. μk cannot be set above μs here.</span></div>
+</section>
+
+<!-- 22 -->
+<section class="pg review" data-t="Review: summary">
+ <div class="strip"><div class="n">✔</div><div><small>Chapter review</small><h1>The whole chapter</h1></div></div>
+ <div class="board"><h4>Newton's laws</h4>
+  <b>1.</b> No net force: velocity stays the same.<br><b>2.</b> <m>F_{\t{net}} = ma</m>, same direction as <m>a</m>.<br><b>3.</b> A on B = minus B on A, on different objects.</div>
+ <div class="sum"><h4>Forces</h4><table class="tbl"><tr><th>force</th><th>direction</th><th>size</th></tr>
+  <tr><td>weight</td><td>down</td><td><m>mg</m></td></tr>
+  <tr><td>normal</td><td>out of the surface</td><td>from the forces</td></tr>
+  <tr><td>tension</td><td>along the rope, pulling</td><td>from the forces</td></tr>
+  <tr><td>static friction</td><td>along surface</td><td><m>≤ μ_s N</m></td></tr>
+  <tr><td>kinetic friction</td><td>against sliding</td><td><m>μ_k N</m></td></tr></table></div>
+ <div class="sum"><h4>Routine for any problem</h4><p style="font-size:15px"><span class="hl">One object → free-body diagram → add forces in each direction → sum = ma.</span></p></div>
+ <svg class="fig" viewBox="0 0 360 120" id="flow"></svg>
+</section>
+
+<!-- 23 -->
+<section class="pg review" data-t="Review: 1–6">
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>1 &nbsp;A puck glides on frictionless ice at constant velocity. The net force on it is…</h4>
+  <div class="mc">
+   <button data-w="You linked force to velocity. Constant velocity gives #a = 0#, so #F = m × 0 = 0# N, however fast it goes. Rule: net force goes with acceleration.">forward</button>
+   <button data-r="Constant velocity: #a = 0#, so #F_{\t{net}} = 0#. Gravity and normal force cancel.">zero</button>
+   <button data-w="You imagined something slowing it. On frictionless ice the backward force is 0 N, so speed stays. Rule: no contact backward, no backward force.">backward</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>2 &nbsp;What net force gives a 1500 kg car 2.0 m/s²?</h4>
+  <div class="part"><button class="reveal" data-a="#F_{\t{net}} = ma = 1500 × 2.0 = 3000# N, in the direction of the acceleration.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>3 &nbsp;The weight of a 5.0 kg bag on Earth is…</h4>
+  <div class="mc">
+   <button data-w="That is the mass number, 5.0, with the wrong unit. #5.0 × 9.8 = 49# N. Rule: weight #= mg#, in newtons.">5.0 N</button>
+   <button data-w="You divided: #9.8 ÷ 5.0 = 1.96#. A 1 kg bag alone weighs 9.8 N, so 5 kg must be more. Rule: multiply mass by g.">2.0 N</button>
+   <button data-r="#F_g = mg = 5.0 × 9.8 = 49# N.">49 N</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>4 &nbsp;The Earth pulls an apple down with 1.0 N. Give the third-law partner of this force.</h4>
+  <div class="part"><button class="reveal" data-a="The apple pulls the Earth up with 1.0 N. Not the hand or branch: that acts on the apple. The Earth hardly moves because its mass is huge.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>5 &nbsp;A 10 kg box on a level floor is pulled straight up with 40 N. It stays on the floor. The normal force is…</h4>
+  <div class="mc">
+   <button data-w="Forgot the rope: #mg = 98# N. Then up forces #98 + 40 = 138# N beat 98 N down and the box would fly. Rule: up total equals down total.">98 N</button>
+   <button data-r="#N + 40 = 98#, so #N = 58# N.">58 N</button>
+   <button data-w="Added instead: #98 + 40 = 138# N. The rope helps hold the box, so the floor does less: #98 − 40 = 58#. Rule: an upward pull lowers N.">138 N</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>6 &nbsp;A SkyTrain speeds up from 0 to 12 m/s in 10 s. What friction force acts forward on a 55 kg rider, and what minimum <m>μ_s</m> stops her shoes slipping?</h4>
+  <div class="part"><button class="reveal" data-a="#a = 1.2# m/s². #f = 55 × 1.2 = 66# N. Need #66 ≤ μ_s × 55 × 9.8#, so #μ_s ≥ 0.12#.">Show solution</button></div></div>
+</section>
+
+<!-- 24 -->
+<section class="pg review boss" data-t="Review: 7–12 boss battle">
+ <div class="strip"><div class="n">☠</div><div><small>Problems 7–12</small><h1>Boss battle!</h1></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>7 &nbsp;A 40 kg crate, <m>μ_s = 0.60</m>, <m>μ_k = 0.50</m>. You push with 200 N. Friction?</h4>
+  <div class="mc">
+   <button data-w="That is the static limit #0.60 × 392 = 235# N. A 235 N friction would beat your 200 N and push it at you. Rule: static friction only matches the push.">235 N</button>
+   <button data-w="That is kinetic, #0.50 × 392 = 196# N, for a sliding crate. 200 N is below the 235 N limit, so it never starts. Rule: check the static limit first.">196 N</button>
+   <button data-r="Limit #0.60 × 40 × 9.8 = 235# N. 200 N is less, so it stays still: #f_s = 200# N.">200 N</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>8 &nbsp;A 25 kg sled is pulled level with 100 N, <m>μ_k = 0.20</m>. Acceleration?</h4>
+  <div class="part"><button class="reveal" data-a="#N = 245# N, #f_k = 0.20 × 245 = 49# N. #a = \frac{100 − 49}{25} = 2.0# m/s².">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>9 &nbsp;A 70 kg person rides an elevator moving <b>up</b> but slowing at 2.0 m/s². Floor force?</h4>
+  <div class="mc">
+   <button data-w="Used motion, not acceleration: #70 × (9.8 + 2.0) = 826# N. Slowing while going up means #a# is down. Rule: use the direction of #a#.">826 N</button>
+   <button data-r="#a# is down: #mg − N = ma#, so #N = 70 × (9.8 − 2.0) = 546 ≈ 550# N.">about 550 N</button>
+   <button data-w="Used #N = mg = 686# N. Then net force is 0 and the speed could not change, but it is slowing. Rule: #N = mg# only when vertical #a = 0#.">686 N</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>10 &nbsp;On smooth ice you pull a 15 kg sled with 40 N. It drags a 5.0 kg sled by a rope. Rope tension?</h4>
+  <div class="part"><button class="reveal" data-a="Together #a = \frac{40}{20} = 2.0# m/s². Back sled: #T = 5.0 × 2.0 = 10# N.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>11 &nbsp;A skier slides on a frictionless 30° slope. Acceleration?</h4>
+  <div class="mc">
+   <button data-w="Used all of gravity: 9.8 m/s² is for free fall. On 30° only #g sin 30° = 4.9# m/s² points down the hill. Rule: use the along-slope part.">9.8 m/s²</button>
+   <button data-w="Used cos: #9.8 cos 30° = 8.5#. At 0° that gives 9.8, yet a flat floor gives no sliding. Rule: down-hill part is #g sin θ#.">8.5 m/s²</button>
+   <button data-r="#a = g sin θ = 9.8 × 0.50 = 4.9# m/s², for any mass.">4.9 m/s²</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>12 &nbsp;A box on a ramp starts to slip at 27°. Then <m>μ_k = 0.40</m>. Find <m>μ_s</m> and the sliding acceleration at 27°.</h4>
+  <div class="part"><button class="reveal" data-a="#μ_s = tan 27° = 0.51#. #a = g(sin θ − μ_k cos θ)#. So #a = 9.8(0.454 − 0.356) = 0.96# m/s².">Show solution</button></div></div>
+ <div class="cm clear"><span class="sfx">Chapter clear!</span>
+  <div class="say j" data-mood="happy"><div>One object, draw its forces, add them. I actually get it!</div></div></div>
+</section>
+
+<!-- 25 -->
+<section class="pg" data-t="Where you will use this">
+ <h2 class="sec">Where you will use this</h2>
+ <div class="cm"><svg class="fig" viewBox="0 0 360 150" id="next3"></svg></div>
+ <div class="sum"><h4>Grade 12: Equilibrium and torque</h4><p style="font-size:15px">Bridges and cranes: forces that add to zero (your first law), plus turning effects.</p></div>
+ <div class="sum"><h4>Grade 12: Circular motion</h4><p style="font-size:15px">Turning is accelerating, so there is a net force toward the centre. Your free-body diagrams find it.</p></div>
+ <div class="sum"><h4>Grade 12: Gravitation and orbits</h4><p style="font-size:15px">Weight <m>mg</m> grows into Newton's law of gravitation between any two masses, which holds satellites in orbit.</p></div>
+ <div class="cm"><div class="say d" data-mood="happy"><div>If one feels shaky, come back to this chapter. Forces are the base of all three.</div></div>
+  <div class="say j" data-mood="wow"><div>So a seatbelt is Newton's first law… with a buckle.</div></div></div>
+</section>
+</div>
+
+<nav id="bar"><button id="prev">‹</button><button id="cbtn">Contents</button><span id="pno"></span><button class="nx" id="next">Next ›</button></nav>
+<div id="toc"><div><h3>Contents</h3><div id="tocl"></div></div></div>
+<script src="book.js"></script>
+<script src="toon.js"></script>
+<script>
+/* characters in every speech row, and on the cover */
+document.querySelectorAll('.say').forEach(s=>{const who=s.classList.contains('j')?'j':'d';s.insertAdjacentHTML('afterbegin',`<svg viewBox="0 0 80 80" aria-hidden="true">${toon(who,s.dataset.mood||'happy')}</svg>`)});
+document.querySelectorAll('svg[data-who]').forEach(s=>s.innerHTML=toon(s.dataset.who,s.dataset.mood));
+document.querySelectorAll('.mc').forEach(g=>g.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{const r='r' in b.dataset;g.querySelector('.fb').insertAdjacentHTML('afterbegin',`<svg viewBox="0 0 80 80">${toon(r?'j':'d',r?'happy':'point')}</svg>`)})));
+document.querySelectorAll('.together').forEach(t=>t.addEventListener('click',()=>{if([...t.querySelectorAll('.blank')].every(x=>x.classList.contains('ok')))t.querySelector('.physf5ok').style.display='block'}));
+/* keep a question's words and maths in one line of text */
+document.querySelectorAll('.parts .part').forEach(p=>{const b=p.querySelector('.reveal'),t=document.createElement('span');while(p.firstChild!==b)t.append(p.firstChild);p.prepend(t)});
+/* skip-ahead links #pN turn to page N */
+document.querySelectorAll('a[href^="#p"]').forEach(a=>a.onclick=e=>{e.preventDefault();go(+a.getAttribute('href').slice(2)-1)});
+
+/* picture helpers */
+const physf5_K='#1d2433',physf5_G='#7a5cd6',physf5_N='#0e7c75',physf5_F='#d23c4a',physf5_P='#2f7de1',physf5_T='#c77700';
+const physf5_t=(x,y,t,c=physf5_K,a='middle',z=12)=>`<text x="${x}" y="${y}" text-anchor="${a}" font-size="${z}" font-weight="800" fill="${c}">${t}</text>`;
+const physf5_r=(x,y,w,h,f,o='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}" ${o}/>`;
+const physf5_box=(x,y,w,h,f='#ffc93c')=>physf5_r(x,y,w,h,f,`rx="4" stroke="${physf5_K}" stroke-width="2"`);
+const physf5_c=(x,y,r,f)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" stroke="${physf5_K}" stroke-width="2"/>`;
+const physf5_l=(d,c=physf5_K,w=2,x='')=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" ${x}/>`;
+/* arrow from (x,y), angle in degrees (0 = right, 90 = up), length in px */
+function physf5_a(x,y,deg,len,c,w=4){const a=deg*Math.PI/180,ux=Math.cos(a),uy=-Math.sin(a),h=Math.min(11,len*.6),ex=x+ux*len,ey=y+uy*len,bx=ex-ux*h,by=ey-uy*h,k=h*.55;
+ return `<path d="M${x} ${y}L${bx} ${by}" stroke="${c}" stroke-width="${w}"/><path d="M${ex} ${ey}L${bx-uy*k} ${by+ux*k}L${bx+uy*k} ${by-ux*k}Z" fill="${c}"/>`}
+/* free-body diagram: list of [deg, newtons, label, colour, label x, label y, anchor]; every arrow is newtons × s pixels */
+function physf5_fbd(cx,cy,s,list){return list.map(([d,n,l,c,dx,dy,an])=>{const a=d*Math.PI/180;return physf5_a(cx,cy,d,n*s,c)+physf5_t(cx+Math.cos(a)*n*s+dx,cy-Math.sin(a)*n*s+dy,l,c,an||'start')}).join('')+`<circle cx="${cx}" cy="${cy}" r="6" fill="${physf5_K}"/>`}
+const physf5_who=(w,m,x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})">${toon(w,m)}</g>`;
+const physf5_floor=(y,x=10,w=340)=>physf5_l(`M${x} ${y}H${x+w}`,physf5_K,3);
+
+/* cover */
+S('cover',`${physf5_r(0,0,360,190,'#eaf6ff','rx="12"')}${physf5_l('M0 160H360','#9cc7e8',3)}${physf5_l('M250 0V190','#ef5f6b',5,'opacity=".35"')}
+<ellipse cx="176" cy="156" rx="24" ry="9" fill="${physf5_K}"/>${physf5_l('M112 150h28M104 162h30','#5b6576',3)}${physf5_a(206,154,0,72,physf5_F,6)}
+${physf5_who('j','wow',14,62,1.3)}${physf5_who('d','point',258,56,1.35)}
+<text x="180" y="52" text-anchor="middle" font-family="Bangers,Impact,sans-serif" font-size="27" fill="${physf5_K}">WHO IS PUSHING?</text>${physf5_t(182,130,'puck: 0.17 kg')}`);
+
+/* rink */
+S('rink',`${physf5_r(0,0,360,170,'#eaf6ff','rx="10"')}${physf5_l('M10 120H350','#9cc7e8',3)}
+${[70,170,270].map((x,i)=>`<ellipse cx="${x}" cy="112" rx="20" ry="8" fill="${physf5_K}" opacity="${[.35,.6,1][i]}"/>${physf5_a(x-14,86,0,46,physf5_P)}${physf5_t(x+8,76,'8 m/s',physf5_P)}${physf5_t(x,142,['0 s','1 s','2 s'][i])}`).join('')}
+${physf5_l('M20 20L44 108h16','#a8743f',6)}${physf5_t(96,30,'hit, then no more touching',physf5_K,'start')}${physf5_t(180,162,'8 m between pictures: same speed',physf5_N)}`);
+
+/* SkyTrain */
+S('train',`${physf5_r(8,22,344,112,'#e8f1fd',`rx="18" stroke="${physf5_K}" stroke-width="2"`)}${[24,104,252].map(x=>physf5_r(x,40,58,38,'#fff',`rx="6" stroke="${physf5_K}"`)).join('')}${physf5_floor(134)}
+${[60,300].map(x=>physf5_c(x,142,8,'#5b6576')).join('')}
+<g transform="rotate(14 190 130)">${physf5_c(190,66,13,'#ffd9b8')}${physf5_l('M190 79V108L178 130M190 108l14 22M190 88l24 6',physf5_P,6)}</g>
+${physf5_a(238,100,0,66,physf5_N)}${physf5_t(342,93,'you: 15 m/s',physf5_N,'end')}${physf5_a(150,156,180,70,physf5_F)}${physf5_t(158,160,'brakes push the train back',physf5_F,'start')}${physf5_t(180,15,'train moving →  and slowing')}`);
+
+/* Galileo ramps */
+S('galileo',`${physf5_r(0,0,360,150,'#f4f6f9','rx="10"')}${physf5_l('M20 25H340','#9aa3b2',1.5,'stroke-dasharray="5 5"')}${physf5_l('M20 25L100 120H130',physf5_K,3)}
+${physf5_l('M130 120L210 25',physf5_P,3)}${physf5_l('M130 120L290 25',physf5_T,3)}${physf5_l('M130 120H345',physf5_F,3)}${physf5_c(30,28,9,'#ffc93c')}
+${physf5_t(30,16,'start')}${physf5_t(170,57,'steep',physf5_P,'end')}${physf5_t(316,60,'gentle: farther',physf5_T)}${physf5_t(270,111,'flat: forever?',physf5_F)}${physf5_t(180,142,'dashed line = starting height')}`);
+
+/* a against F */
+{const X=f=>50+f*90,Y=a=>165-a*22;S('graphFa',`${physf5_r(0,0,360,200,'#f4f6f9','rx="10"')}${physf5_l(`M50 15V165H340`)}
+${[1,2,3].map(f=>physf5_l(`M${X(f)} 161v8`)+physf5_t(X(f),182,f)).join('')}${[2,4,6].map(a=>physf5_l(`M46 ${Y(a)}h8`)+physf5_t(40,Y(a)+4,a,physf5_K,'end')).join('')}
+${physf5_l(`M${X(0)} ${Y(0)}L${X(3)} ${Y(6)}`,physf5_P,3)}${[1,2,3].map(f=>physf5_c(X(f),Y(2*f),5,'#ef5f6b')).join('')}
+${physf5_t(195,196,'net force (N)')}${physf5_t(58,20,'a (m/s²)',physf5_K,'start')}${physf5_t(330,120,'cart 0.50 kg',physf5_P,'end')}`)}
+
+/* car seen from above: 1 N = 0.4 px */
+S('car',`${physf5_r(0,0,360,150,'#f4f6f9','rx="10"')}${physf5_box(130,40,120,70,'#2f7de1')}${physf5_r(196,48,26,54,'#e8f1fd')}
+${physf5_a(30,55,0,100,physf5_P)}${physf5_a(30,95,0,100,physf5_P)}${physf5_a(330,75,180,80,physf5_F)}
+${physf5_t(70,45,'250 N',physf5_P)}${physf5_t(70,115,'250 N',physf5_P)}${physf5_t(296,62,'200 N',physf5_F)}${physf5_t(190,30,'1200 kg, seen from above')}${physf5_t(180,138,'motion →')}`);
+
+/* skaters */
+S('skaters',`${physf5_r(0,0,360,160,'#eaf6ff','rx="10"')}${physf5_floor(132)}${physf5_who('j','wow',96,58,.95)}
+${physf5_c(226,72,17,'#ffd9b8')}<path d="M206 132q0-42 20-42t20 42z" fill="#ef5f6b" stroke="${physf5_K}" stroke-width="2"/>${physf5_c(220,70,2,physf5_K)}${physf5_c(232,70,2,physf5_K)}
+${physf5_a(146,98,180,72,physf5_F)}${physf5_a(214,98,0,72,physf5_F)}${physf5_t(70,88,'120 N on Jun',physf5_F)}${physf5_t(292,88,'120 N on Maya',physf5_F)}
+${physf5_t(134,150,'Jun 60 kg')}${physf5_t(226,150,'Maya 40 kg')}${physf5_t(180,22,'same size, opposite, different people')}`);
+
+/* backpack on a hook: 1 N = 1.2 px */
+S('pack',`${physf5_r(0,0,360,200,'#f4f6f9','rx="10"')}${physf5_r(20,10,130,180,'#e4d3bb')}${physf5_l('M85 30v22q0 14 12 6','#5b6576',5)}
+<path d="M55 150V95q0-30 30-30t30 30v55q0 10-10 10H65q-10 0-10-10z" fill="#2f7de1" stroke="${physf5_K}" stroke-width="2"/>${physf5_box(66,115,38,30,'#e8f1fd')}${physf5_t(85,180,'6.0 kg')}
+${physf5_a(180,100,0,34,physf5_K)}
+${physf5_fbd(268,100,1.2,[[90,59,'T = 59 N',physf5_T,10,10],[270,59,'Fg = 59 N',physf5_G,10,0]])}${physf5_t(268,195,'free-body diagram')}`);
+
+/* gallery */
+S('fbdPuck',`${physf5_fbd(150,90,40,[[90,1.7,'N = 1.7 N',physf5_N,10,10],[270,1.7,'Fg = 1.7 N',physf5_G,10,0]])}${physf5_a(230,90,0,70,'#9aa3b2',2)}${physf5_t(265,80,'velocity','#5b6576')}${physf5_t(265,108,'not a force!','#5b6576')}`);
+S('fbdRider',`${physf5_fbd(180,145,.2,[[90,588,'N = 590 N',physf5_N,10,8],[270,588,'Fg = 590 N',physf5_G,10,0],[180,72,'friction 72 N',physf5_F,-6,4,'end']])}${physf5_t(300,140,'motion →','#5b6576')}`);
+S('fbdBox',`${physf5_fbd(160,130,1.4,[[90,78.4,'N = 78 N',physf5_N,10,10],[270,78.4,'Fg = 78 N',physf5_G,10,0],[0,40,'pull 40 N',physf5_P,8,4],[180,16,'friction 16 N',physf5_F,-8,4,'end']])}`);
+S('ropes',`${physf5_r(0,0,360,170,'#eaf6ff','rx="10"')}${physf5_a(130,148,0,90,physf5_P)}${physf5_a(130,148,90,120,physf5_T)}${physf5_a(130,148,53.13,150,physf5_F)}
+${physf5_l('M220 148V28H130','#9aa3b2',1.5,'stroke-dasharray="5 5"')}<circle cx="130" cy="148" r="6" fill="${physf5_K}"/>
+${physf5_t(175,166,'30 N east',physf5_P)}${physf5_t(122,88,'40 N north',physf5_T,'end')}${physf5_t(230,40,'net 50 N',physf5_F,'start')}${physf5_t(164,140,'53°',physf5_K,'start')}`);
+
+/* Earth and Moon */
+S('moon',`${physf5_r(0,0,180,170,'#e8f1fd')}${physf5_r(180,0,180,170,'#23283a')}${physf5_l('M0 130H180','#0e7c75',4)}${physf5_l('M180 130H360','#cfd6e2',4)}
+${physf5_who('j','happy',20,54,.95)}${physf5_who('j','wow',200,54,.95)}${physf5_a(130,58,270,59,physf5_F)}${physf5_a(310,58,270,9.6,'#ffc93c')}
+${physf5_t(130,48,'588 N',physf5_F)}${physf5_t(310,48,'96 N','#ffc93c')}${physf5_t(90,150,'Earth, 60 kg')}${physf5_t(270,150,'Moon, 60 kg','#fff')}`);
+
+/* one box, three normal forces: 1 N = 0.55 px */
+{const s=.55,col=(x,n,extra,lab,title)=>physf5_box(x-30,100,60,44,'#f3e3b5')+physf5_l(`M${x-48} 145H${x+48}`,physf5_K,3)+physf5_t(x,207,title)
+ +physf5_a(x-8,122,90,n*s,physf5_N)+physf5_t(x-12,122-n*s-5,lab,physf5_N)+physf5_a(x-8,122,270,98*s,physf5_G)+physf5_t(x-12,122+98*s+14,'98 N',physf5_G)+extra;
+ S('normals',`${col(60,98,'','N 98','resting')}${col(180,128,physf5_a(204,83,270,30*s,physf5_P)+physf5_t(208,78,'push 30',physf5_P),'N 128','push down')}${col(300,68,physf5_a(316,100,90,30*s,physf5_P)+physf5_t(326,62,'pull 30',physf5_P),'N 68','pull up')}`)}
+
+/* skier on a slope: point on the snow (px,py), angle 20 degrees */
+function physf5_hill(px,py,deg){const t=Math.tan(deg*Math.PI/180),y=x=>py+(x-px)*t;return `<path d="M10 ${y(10)}L350 ${y(350)}V${Math.max(y(350),y(10))+8}H10Z" fill="#dfeaf5" stroke="${physf5_K}" stroke-width="2"/>`}
+const physf5_ski=(x,y,deg)=>`<g transform="translate(${x} ${y}) rotate(${deg})">${physf5_l('M-30 0H34',physf5_F,5)}${physf5_box(-11,-26,22,23,'#2f7de1')}${physf5_c(2,-34,8,'#ffd9b8')}</g>`;
+{const c=Math.cos(Math.PI/9),sn=Math.sin(Math.PI/9),x=170,y=118,cx=x+14*sn,cy=y-14*c,s=.15;
+ S('slopeN',`${physf5_hill(x,y,20)}${physf5_ski(x,y,20)}${physf5_a(cx,cy,250,645*s,'#b7a5ee',3)}${physf5_a(cx,cy,340,235*s,'#b7a5ee',3)}
+ ${physf5_fbd(cx,cy,s,[[70,645,'N = 645 N',physf5_N,8,8],[270,686,'mg = 686 N',physf5_G,8,4]])}
+ ${physf5_t(cx-40,cy+84,'645 N',physf5_G,'end')}${physf5_t(cx-40,cy+98,'into snow',physf5_G,'end')}${physf5_t(cx+45,cy+4,'235 N downhill',physf5_G,'start')}${physf5_t(30,218,'θ = 20°',physf5_K,'start')}`)}
+{const c=Math.cos(Math.PI/9),sn=Math.sin(Math.PI/9),x=180,y=118,cx=x+14*sn,cy=y-14*c,s=.15;
+ S('slopeF',`${physf5_hill(x,y,20)}${physf5_ski(x,y,20)}${physf5_fbd(cx,cy,s,[[70,645,'N = 645 N',physf5_N,8,8],[270,686,'mg = 686 N',physf5_G,8,0],[160,64,'',physf5_F,0,0]])}${physf5_t(cx-20,cy-26,'friction 64 N',physf5_F,'end')}${physf5_a(260,70,340,60,'#9aa3b2',2)}${physf5_t(292,60,'sliding','#5b6576')}${physf5_t(30,222,'θ = 20°',physf5_K,'start')}`)}
+
+/* tug of war */
+S('tug',`${physf5_r(0,0,360,130,'#f4f6f9','rx="10"')}${physf5_floor(100)}${physf5_l('M80 62H280','#a8743f',6)}${physf5_who('j','happy',14,26,.95)}${physf5_who('d','point',270,26,.95)}
+${physf5_a(130,40,180,50,physf5_P)}${physf5_a(230,40,0,50,physf5_P)}${physf5_t(105,30,'100 N',physf5_P)}${physf5_t(255,30,'100 N',physf5_P)}${physf5_t(180,84,'tension = 100 N',physf5_T)}${physf5_t(180,122,'nobody moves')}`);
+
+/* two sleds */
+S('sleds',`${physf5_r(0,0,360,140,'#eaf6ff','rx="10"')}${physf5_floor(100)}${physf5_box(40,66,56,30)}${physf5_box(170,56,80,40,'#ef5f6b')}${physf5_l('M96 82H170','#a8743f',4)}
+${physf5_a(250,76,0,90,physf5_P)}${physf5_t(295,66,'60 N',physf5_P)}${physf5_a(96,48,0,30,physf5_T)}${physf5_t(111,38,'T = 20 N',physf5_T)}${physf5_t(68,120,'10 kg')}${physf5_t(210,120,'20 kg')}${physf5_a(214,24,0,40,'#9aa3b2',2)}${physf5_t(262,28,'a = 2.0 m/s²','#5b6576','start')}`);
+
+/* stalled car */
+S('stall',`${physf5_r(0,0,360,180,'#f4f6f9','rx="10"')}${physf5_floor(140)}<path d="M130 126V100h30l18-30h60l22 30h38v26z" fill="#ef5f6b" stroke="${physf5_K}" stroke-width="2.5" stroke-linejoin="round"/>${physf5_c(166,126,14,'#5b6576')}${physf5_c(266,126,14,'#5b6576')}
+${physf5_who('j','sad',50,62,.95)}${physf5_a(55,48,0,75,physf5_P)}${physf5_t(92,36,'push 150 N',physf5_P)}${physf5_a(325,48,180,75,physf5_F)}${physf5_t(288,36,'resist 150 N',physf5_F)}${physf5_t(180,166,'not moving: net force 0')}`);
+
+/* rough surfaces up close */
+S('bumps',`${physf5_r(0,0,360,110,'#f4f6f9','rx="10"')}<path d="M20 52V20H340V52l-20 8-18-10-24 14-22-12-26 8-24-10-22 14-26-12-22 10-24-8-26 8-20-10z" fill="#ffd27a" stroke="${physf5_K}" stroke-width="2"/>
+<path d="M20 90V66l20 8 24-10 22 9 26-11 24 8 24-12 24 12 24-8 24 8 22-10 24 12 22-8 20 6v20z" fill="#a9c3df" stroke="${physf5_K}" stroke-width="2"/>${physf5_t(180,37,'block, sliding →')}${physf5_t(180,105,'table: friction on block points ←',physf5_F)}`);
+
+/* friction against push, 30 kg crate */
+{const X=f=>46+f*1.45,Y=f=>180-f;S('graphF',`${physf5_r(0,0,360,220,'#f4f6f9','rx="10"')}${physf5_l('M46 14V180H346')}
+${[50,100,150,200].map(v=>physf5_l(`M${X(v)} 176v8`)+physf5_t(X(v),197,v)).join('')}${[50,100,150].map(v=>physf5_l(`M42 ${Y(v)}h8`)+physf5_t(38,Y(v)+4,v,physf5_K,'end')).join('')}
+${physf5_l(`M${X(0)} ${Y(0)}L${X(147)} ${Y(147)}`,physf5_P,3.5)}${physf5_l(`M${X(147)} ${Y(147)}V${Y(118)}`,'#9aa3b2',2,'stroke-dasharray="4 4"')}${physf5_l(`M${X(147)} ${Y(118)}H${X(200)}`,physf5_F,3.5)}
+${physf5_c(X(147),Y(147),4,'#2f7de1')}${physf5_t(X(147)-8,Y(147)-4,'max 147 N',physf5_P,'end')}${physf5_t(X(174),Y(118)+18,'118 N',physf5_F)}${physf5_t(X(60),Y(60)+22,'static',physf5_P,'start')}${physf5_t(X(172),Y(118)+34,'kinetic',physf5_F)}
+${physf5_t(196,214,'your push (N)')}${physf5_t(54,20,'friction (N)',physf5_K,'start')}`)}
+
+/* canoe */
+S('canoe',`${physf5_r(0,0,360,170,'#eaf6ff','rx="10"')}${physf5_r(0,112,360,58,'#8cc4ea')}<path d="M50 96q20 34 60 34h140q40 0 70-48l-26 16H86z" fill="#a8743f" stroke="${physf5_K}" stroke-width="2.5" stroke-linejoin="round"/>
+${physf5_c(176,54,12,'#ffd9b8')}${physf5_l('M176 66V98M176 76l26 10',physf5_N,7)}${physf5_l('M206 66L188 138','#5b3a1d',5)}<ellipse cx="186" cy="146" rx="7" ry="15" transform="rotate(14 186 146)" fill="#5b3a1d"/>
+${physf5_a(176,146,180,66,physf5_F)}${physf5_t(104,166,'paddle pushes water',physf5_F)}${physf5_a(200,146,0,66,physf5_P)}${physf5_t(276,166,'water pushes paddle',physf5_P)}${physf5_a(236,44,0,60,physf5_N)}${physf5_t(266,34,'canoe goes',physf5_N)}`);
+
+/* seatbelt */
+S('belt',`${physf5_r(0,0,360,180,'#f4f6f9','rx="10"')}${physf5_l('M40 40V150H170','#5b6576',8)}${physf5_c(92,56,17,'#ffd9b8')}${physf5_l('M88 74L84 138H140',physf5_P,16)}${physf5_l('M62 72L106 134H66','#1d2433',5)}
+${physf5_a(214,110,180,84,physf5_F)}${physf5_t(222,106,'belt pushes back:',physf5_F,'start')}${physf5_t(222,122,'8400 N',physf5_F,'start')}${physf5_a(140,36,0,60,physf5_N)}${physf5_t(208,40,'you keep 14 m/s',physf5_N,'start')}${physf5_t(180,172,'longer stopping time, smaller force')}`);
+
+/* flow */
+S('flow',`${[['1 object',6],['forces',96],['add',186],['= ma',276]].map(([t,x],i)=>physf5_box(x,35,78,46,['#fff6d9','#e8f1fd','#f0ebff','#e3f6f4'][i])+physf5_t(x+39,63,t,physf5_K,'middle',14)+(i<3?physf5_a(x+79,58,0,11,physf5_K,2):'')).join('')}${physf5_t(180,106,'the same four steps every time',physf5_N)}`);
+
+/* Grade 12 preview */
+S('next3',`${physf5_r(0,0,360,150,'#f4f6f9','rx="10"')}${physf5_l('M15 70H105',physf5_K,6)}<path d="M60 74l-14 26h28z" fill="#5b6576"/>${physf5_box(14,48,20,19)}${physf5_box(86,48,20,19)}${physf5_t(60,130,'balance')}
+<circle cx="180" cy="70" r="36" fill="none" stroke="#9aa3b2" stroke-width="2" stroke-dasharray="5 5"/>${physf5_c(216,70,9,'#ef5f6b')}${physf5_a(205,70,180,24,physf5_F)}${physf5_a(216,60,90,32,physf5_P)}${physf5_t(180,130,'turning')}
+<ellipse cx="300" cy="70" rx="46" ry="32" fill="none" stroke="#9aa3b2" stroke-width="2" stroke-dasharray="5 5"/>${physf5_c(300,70,17,'#2f7de1')}${physf5_c(346,70,7,'#ffc93c')}${physf5_a(339,70,180,20,physf5_F)}${physf5_t(300,130,'orbits')}`);
+
+/* slope tool: skier 70 kg, g = 9.8, 1 N = 0.15 px */
+function physf5_sim(){const deg=+physf5a.value,ms=physf5s.value/100;if(+physf5k.value>+physf5s.value)physf5k.value=physf5s.value;
+ const mk=physf5k.value/100,r=deg*Math.PI/180,W=686,N=W*Math.cos(r),D=W*Math.sin(r),slide=D>ms*N+1e-9,f=slide?mk*N:D,a=slide?(D-f)/70:0,x=180,y=148,cx=x+14*Math.sin(r),cy=y-14*Math.cos(r),s=.15;
+ S('sim',`${physf5_r(0,0,360,270,'#eaf6ff','rx="10"')}${physf5_hill(x,y,deg)}${physf5_ski(x,y,deg)}${physf5_fbd(cx,cy,s,[[90-deg,N,'',physf5_N,0,0],[270,W,'',physf5_G,0,0]].concat(f>.5?[[180-deg,f,'',physf5_F,0,0]]:[]))}
+ ${physf5_t(348,20,'normal '+Math.round(N)+' N',physf5_N,'end')}${physf5_t(348,37,'weight 686 N',physf5_G,'end')}${physf5_t(348,54,'friction '+Math.round(f)+' N (uphill)',physf5_F,'end')}`);
+ physf5va.textContent=deg+'°';physf5vs.textContent=ms.toFixed(2);physf5vk.textContent=mk.toFixed(2);
+ physf5rn.textContent=Math.round(N)+' N';physf5rd.textContent=Math.round(D)+' N';physf5rf.textContent=Math.round(f)+' N';physf5ra.textContent=a.toFixed(1)+' m/s²';
+ physf5msg.textContent=slide?'Sliding: kinetic friction.':deg?'Standing still: static friction matches the down-hill pull.':'Flat ground: nothing pulls her along the snow.'}
+[physf5a,physf5s,physf5k].forEach(e=>e.oninput=physf5_sim);physf5_sim();
+</script>
+</body>
+</html>

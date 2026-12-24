@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Science 10, Chapter 8: Energy</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=STIX+Two+Text:ital,wght@0,500;1,500&family=Bangers&display=swap">
+<link rel="stylesheet" href="book.css">
+<style>
+/* comic parts (mock-up; move to book.css when approved) */
+.pg{background:radial-gradient(#e9eef5 1px,transparent 1.2px) 0 0/12px 12px,#fff}
+.cm{border:2.5px solid #1d2433;border-radius:10px;background:#fff;padding:10px;box-shadow:3px 3px 0 #1d2433}
+.cm+.cm{margin-top:12px}
+.nar{display:inline-block;background:var(--sun);border:2px solid #1d2433;font-weight:800;font-size:13px;padding:2px 8px;border-radius:4px;transform:rotate(-1deg);margin-bottom:6px}
+.say{display:flex;gap:8px;align-items:flex-end;margin-top:8px}
+.say.j{flex-direction:row-reverse}
+.say>svg{flex:none;width:62px;height:62px}
+.say.big>svg{width:96px;height:96px}
+.say>div{position:relative;background:#fff;border:2px solid #1d2433;border-radius:18px;padding:7px 11px;font-size:15px;line-height:1.5;max-width:calc(100% - 70px)}
+.say.big>div{max-width:calc(100% - 104px)}
+.say.d>div{border-bottom-left-radius:4px;background:#eafaf8}
+.say.j>div{border-bottom-right-radius:4px;background:#fff7e0}
+.say>div b.who{display:block;font-size:11px;letter-spacing:.04em;color:var(--dim)}
+.say.shout>div{border-width:3px;font-weight:700}
+.sfx{font-family:Bangers,Impact,sans-serif;letter-spacing:1px;color:var(--coral);font-size:30px;line-height:1;-webkit-text-stroke:1px #1d2433;transform:rotate(-6deg);display:inline-block}
+.sfx.s{font-size:22px}
+.board{background:#21473f;color:#f3f7f1;border:6px solid #a8743f;border-radius:8px;padding:12px;box-shadow:3px 3px 0 #1d2433;font-size:15px}
+.board h4{font-family:Bangers,Impact,sans-serif;letter-spacing:1px;font-size:22px;color:#ffe48a;font-weight:400}
+.board .m{color:#fff}
+.board .eq{font-size:1.3em}
+.board .fr>span:first-child{border-color:#fff}
+.board .rt>span{border-color:#fff}
+.board small{color:#cfe3d8}
+.thought{border-style:dashed}
+.cover{background:linear-gradient(160deg,#16a39a,#37c6b6 60%,#ffe48a);color:#fff;text-align:left;position:relative}
+.cover h1{font-family:Bangers,Impact,sans-serif;letter-spacing:1.5px;font-size:46px;line-height:.95;font-weight:400;-webkit-text-stroke:1.2px #1d2433;color:#fff}
+.cover .ep{font-weight:900;font-size:15px;color:#1d2433;background:#fff;border:2px solid #1d2433;display:inline-block;padding:1px 8px;border-radius:4px}
+.cover .six{position:absolute;right:12px;top:4px;font-family:Bangers,Impact,sans-serif;font-size:84px;line-height:1;color:#ffe48a;-webkit-text-stroke:2px #1d2433}
+.cast{display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:13px}
+.cast>div{display:flex;gap:6px;align-items:center;background:var(--card);border-radius:10px;padding:6px}
+.cast svg{width:52px;height:52px;flex:none}
+.mc .fb svg{width:36px;height:36px;float:left;margin:0 6px 0 0}
+.ex{box-shadow:3px 3px 0 #1d2433;border:2.5px solid #1d2433}
+.ex h4 em{font-style:normal;font-size:11px;font-weight:800;color:#fff;background:var(--violet);border-radius:5px;padding:1px 6px;margin-left:4px;vertical-align:2px}
+.ex h4 em.on{background:var(--teal)}.ex h4 em.tr{background:var(--coral)}
+.prob{background:#fff;border:2.5px solid #1d2433;border-radius:10px;padding:10px;box-shadow:3px 3px 0 #1d2433}
+.warn{box-shadow:3px 3px 0 #1d2433}
+.together,.further{box-shadow:3px 3px 0 #1d2433;border:2.5px solid #1d2433}
+.further{border-radius:10px}
+/* science: exact law, mistake lines, review */
+.sci8no{color:#d23c4a;font-weight:700}.sci8no::before{content:"✗ ";font-weight:900}
+.sci8yes{color:var(--teal2);font-weight:700}.sci8yes::before{content:"✓ ";font-weight:900}
+.ex h4 .m,.ex h4 .m span{color:inherit;margin:0;font-size:inherit}
+.tblx td,.tblx th{font-family:"STIX Two Text",serif;font-size:15px}
+.tblx .hot{background:#fff07a;font-weight:700}
+.tblx .dec{color:#b9a0a3;text-decoration:none}
+/* boss battle and chapter clear */
+.boss .strip{background:linear-gradient(90deg,#3a1d2b,#7a2335);color:#fff}
+.boss .strip h1{color:#ffe48a;font-family:Bangers,Impact,sans-serif;letter-spacing:1.5px;font-weight:400;font-size:30px}
+.boss .strip small{color:#ffc0c8}.boss .strip .n{color:#ffe48a;font-size:30px}
+.boss .prob{border-color:#7a2335;box-shadow:3px 3px 0 #7a2335}
+.hp{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:800;color:#7a2335}
+.hp i{flex:1;height:10px;border:2px solid #1d2433;border-radius:6px;background:linear-gradient(90deg,#ef5f6b var(--hp,100%),#fff 0)}
+.clear{text-align:center;background:linear-gradient(160deg,#ffe48a,#fff 70%)}
+.clear .sfx{font-size:40px}
+.tool .read b{font-size:17px}
+.ex h4 em{white-space:nowrap}
+.ex .sol>b{color:var(--coral);margin-right:6px}
+.mc .fb .m{white-space:normal}
+.mc{grid-template-columns:minmax(0,1fr)}
+.ready{padding:8px 12px}.ready h4{font-size:15px;margin-bottom:2px}
+.review .prob{padding:8px 10px}.review .mc{gap:5px;margin-top:6px}.review .mc button{padding:5px 10px}
+.tool label{font-size:14px;font-weight:700;display:block;margin-top:6px}
+</style>
+</head>
+<body>
+<div id="book">
+
+<section class="pg" data-t="Cover">
+<div class="cm cover"><span class="six">8</span><span class="ep">SCIENCE 10 · CHAPTER 8</span><h1>Energy</h1><p style="color:#1d2433;font-weight:700">Half-pipes, ski jumps and hot chocolate</p><svg class="fig" viewBox="0 0 360 200" id="sci8_cover"></svg></div>
+<div class="quote">A skateboarder has no motor. So how does she get up the other side of the half-pipe?<small>You will answer this on page 3.</small></div>
+<div class="cast"><div><svg viewBox="0 0 80 80" data-who="j" data-mood="happy"></svg><span><b>Jun</b><br>Skates a bit. Refreshing science before Grade 12.</span></div><div><svg viewBox="0 0 80 80" data-who="d" data-mood="point"></svg><span><b>Professor Delta</b><br>A cat shaped like Δ, the sign for “change”.</span></div></div>
+<div class="mapc"><div><b>01</b>Potential and kinetic energy<em style="margin-left:auto;color:var(--dim);font-style:normal;white-space:nowrap">p. 3</em></div><div><b>02</b>Conservation of energy<em style="margin-left:auto;color:var(--dim);font-style:normal;white-space:nowrap">p. 9</em></div><div><b>03</b>Heat: Q = mcΔT<em style="margin-left:auto;color:var(--dim);font-style:normal;white-space:nowrap">p. 16</em></div><div><b>✦</b>Explore: BC Hydro dams<em style="margin-left:auto;color:var(--dim);font-style:normal;white-space:nowrap">p. 22</em></div><div><b>⚙</b>Tech tool: skate the ramp<em style="margin-left:auto;color:var(--dim);font-style:normal;white-space:nowrap">p. 23</em></div><div><b>✔</b>Review and boss battle<em style="margin-left:auto;color:var(--dim);font-style:normal;white-space:nowrap">p. 24</em></div></div>
+<div class="hint">Swipe left or tap Next to turn the page →</div>
+</section>
+
+<section class="pg" data-t="Get ready">
+<div class="cm"><span class="nar">Before we start</span><div class="say d" data-mood="happy"><div><b class="who">PROF. DELTA</b>Six quick warm-ups from earlier grades. No marks. Guess first, then tap.</div></div></div>
+<div class="ready"><div class="from">Grade 8 science · mass and weight</div><h4>1 &nbsp;A bag has a mass of 2.0 kg. What force does gravity pull it with? (<m>g = 9.8</m> m/s²)</h4><div class="part"><button class="reveal" data-a="Weight #= mg = 2.0 × 9.8 = 19.6# N (newtons).">Show answer</button></div></div>
+<div class="ready"><div class="from">Grade 8 maths · squares</div><h4>2 &nbsp;What is <m>6^2</m>? And is it the same as <m>6 × 2</m>?</h4><div class="part"><button class="reveal" data-a="#6^2 = 6 × 6 = 36#. No: #6 × 2 = 12#. Squaring means a number times itself.">Show answer</button></div></div>
+<div class="ready"><div class="from">Grade 9 maths · rearranging</div><h4>3 &nbsp;<m>40 = 8x</m>. Find <m>x</m>.</h4><div class="part"><button class="reveal" data-a="Divide both sides by 8: #x = 5#.">Show answer</button></div></div>
+<div class="ready"><div class="from">Grade 8 science · speed</div><h4>4 &nbsp;A bike goes 30 m in 5.0 s. What is its speed?</h4><div class="part"><button class="reveal" data-a="#30 ÷ 5.0 = 6.0# m/s: six metres every second.">Show answer</button></div></div>
+<div class="ready"><div class="from">Grade 8 science · temperature</div><h4>5 &nbsp;Water warms from 12 °C to 45 °C. What is the change, <m>ΔT</m>?</h4><div class="part"><button class="reveal" data-a="#ΔT = T_{\t{final}} − T_{\t{start}} = 45 − 12 = 33# °C.">Show answer</button></div></div>
+<div class="ready"><div class="from">Grade 9 maths · percent</div><h4>6 &nbsp;What is 15% of 200?</h4><div class="part"><button class="reveal" data-a="#0.15 × 200 = 30#.">Show answer</button></div></div>
+<div class="cm"><div class="say j" data-mood="happy"><div><b class="who">JUN</b>Not too bad. Where is the skate park?</div></div><div class="say d" data-mood="point"><div><b class="who">PROF. DELTA</b>Next page. Bring your helmet.</div></div></div>
+</section>
+
+<section class="pg" data-t="01 Potential and kinetic energy">
+<div class="strip"><div class="n">01</div><div><small>Episode 1</small><h1>Potential and kinetic energy</h1></div></div>
+<div class="goal"><b>Learning<br>goal</b><div>Tell stored (potential) energy from motion (kinetic) energy, and calculate both.</div></div>
+<p class="lead"><b>Energy</b> is the ability to make things change: to move, lift or warm them. It is measured in <b>joules (J)</b>. Lifting an apple 1 m takes about 1 J.</p>
+<div class="cm"><span class="nar">Saturday, the half-pipe</span><svg class="fig" viewBox="0 0 360 180" id="sci8_pipe"></svg><div class="say j" data-mood="confused"><div><b class="who">JUN</b>I just stand at the top and tip forward. No pushing. Why do I get so fast?</div></div><div class="say d" data-mood="point"><div><b class="who">PROF. DELTA</b>Up there you are <b>high</b>. That height is saved-up energy. On the way down you spend it on <b>speed</b>.</div></div><div class="say j" data-mood="wow"><div><b class="who">JUN</b>And then the speed carries me back up the other side!</div></div></div>
+<div class="think"><div class="tag">Think first</div><div class="q"><b>1</b><div>Where on the ramp is Jun fastest? <button class="reveal" data-a="At the bottom. All the height has been traded for speed.">Answer</button></div></div><div class="q"><b>2</b><div>Where does Jun stop for a moment? <button class="reveal" data-a="At the highest point on each side. No speed there, only height.">Answer</button></div></div></div>
+</section>
+
+<section class="pg" data-t="01 Gravitational potential energy">
+<div class="box"><h4>Definition: gravitational potential energy</h4><div style="font-size:15px"><b>Gravitational potential energy</b> (<m>E_p</m>, or PE) is the energy an object has because of its height.<span class="m eq">E_p = mgh</span><span style="font-size:14px;color:var(--dim)"><m>m</m> = mass in kg · <m>g</m> = 9.8 m/s², the pull of gravity near Earth · <m>h</m> = height in m above a level you choose · <m>E_p</m> in joules</span></div></div>
+<svg class="fig" viewBox="0 0 360 190" id="sci8_height"></svg><div class="cap">Jun and board: 50 kg, at the top of a 2.0 m ramp.</div>
+<div class="see"><b>See</b><div>At the top: <m>E_p = 50 × 9.8 × 2.0 = 980</m> J.<br>Half way, at 1.0 m: <m>50 × 9.8 × 1.0 = 490</m> J.<br>At the bottom, <m>h = 0</m>: <m>E_p = 0</m> J.</div></div>
+<h2 class="sec">Why <m>mgh</m>?</h2>
+<p style="font-size:15px">To lift something slowly, you push up with a force equal to its weight, <m>mg</m>. The energy you give is <b>work</b>: force × distance. The distance is <m>h</m>. So the stored energy is <m>mg × h</m>.</p>
+<div class="side tip"><b>Note</b><span><b>Height is measured from a level you pick</b> (the reference level). Here it is the bottom of the ramp. Only the <b>change</b> in height matters.</span></div>
+</section>
+
+<section class="pg" data-t="01 Kinetic energy and how we know">
+<div class="board"><h4>Kinetic energy</h4><b>Kinetic energy</b> (<m>E_k</m>, or KE) is the energy of motion.<span class="m eq">E_k = \frac{1}{2} mv^2</span><small><m>m</m> = mass in kg · <m>v</m> = speed in m/s. Square the speed <b>first</b>, then multiply by the mass, then take half.</small></div>
+<h2 class="sec">How we know: drop tests</h2>
+<p style="font-size:15px">Drop a ball past a speed sensor. Ignore air resistance (the push of air). Ideal results look like this (model data, worked out with <m>g = 9.8</m> m/s²; a real sensor gives values a little lower).</p>
+<table class="tbl tblx"><tr><th>drop height <i>h</i> (m)</th><th>speed <i>v</i> (m/s)</th><th><i>v</i>² (m²/s²)</th></tr><tr><td>0.50</td><td>3.13</td><td>9.8</td></tr><tr><td>1.00</td><td>4.43</td><td>19.6</td></tr><tr><td>2.00</td><td>6.26</td><td>39.2</td></tr></table>
+<svg class="fig" viewBox="0 0 360 200" id="sci8_v2"></svg><div class="cap">v² against h is a straight line through zero.</div>
+<div class="al" style="font-size:15px"><span>pattern:</span><span><m>v^2 = 2gh</m></span><span>halve it:</span><span><m>\frac{1}{2}v^2 = gh</m></span><span>times <m>m</m>:</span><span><m>\frac{1}{2}mv^2 = mgh</m></span></div>
+<p style="font-size:15px">The right side is the <m>E_p</m> that disappeared. So the left side is the energy that showed up as motion.</p>
+</section>
+
+<section class="pg" data-t="01 Examples 1–3">
+<div class="ex"><h4><span>Example 1</span>A 3.0 kg salmon leaps 1.2 m up a waterfall. How much <m>E_p</m> does it gain? <em class="on">on-ramp</em></h4><div class="sol"><b>Solution</b><span class="m eq">E_p = mgh = 3.0 × 9.8 × 1.2</span><span class="why">The bottom of the fall is the reference level, so h = 1.2 m.</span><span class="m eq">E_p = 35.3 \t{ J}</span><span class="why">The data have 2 significant figures (trusted digits), so round to 2.</span><div class="ans">about 35 J</div></div></div>
+<div class="ex"><h4><span>Example 2</span>Jun and board (50 kg) roll at 6.0 m/s. Find <m>E_k</m>. <em>standard</em></h4><div class="sol"><b>Solution</b><span class="m eq">v^2 = 6.0^2 = 36</span><span class="why">Square only the speed, before anything else.</span><span class="m eq">E_k = \frac{1}{2} × 50 × 36 = 900 \t{ J}</span><span class="why">Half of 50 is 25, and 25 × 36 = 900.</span><div class="ans">900 J</div></div></div>
+<div class="ex"><h4><span>Example 3</span>A 0.16 kg hockey puck has 72 J of <m>E_k</m>. How fast is it? <em class="tr">trap</em></h4><div class="sol"><b>Solution</b><span class="m eq">72 = \frac{1}{2} × 0.16 × v^2 = 0.08 v^2</span><span class="why">Put in what you know first.</span><span class="m eq">v^2 = \frac{72}{0.08} = 900</span><span class="why">Divide both sides by 0.08.</span><span class="m eq">v = \sqrt{900} = 30 \t{ m/s}</span><span class="why">The trap: 900 is v², not v. Take the square root.</span><div class="ans">30 m/s</div></div></div>
+</section>
+
+<section class="pg" data-t="01 Practice">
+<div class="prob"><div class="goalmini">You can find both kinds of energy.</div><h4>Problem 1 &nbsp;Find <m>E_p</m> of a 4.0 kg cat tree shelf 2.0 m up.</h4><div class="mc"><button data-w="You left out #g#: #4.0 × 2.0 = 8#. Gravity pulls each kg with 9.8 N, so #4.0 × 9.8 × 2.0 = 78#. Rule: #E_p = mgh#, all three.">8.0 J</button><button data-r="#E_p = 4.0 × 9.8 × 2.0 = 78.4#, about 78 J.">78 J</button><button data-w="You took half: #\frac{1}{2} × 78 = 39#. The half belongs to kinetic energy. At 2.0 m it is #4.0 × 9.8 × 2.0 = 78#. Rule: no ½ in #mgh#.">39 J</button></div></div>
+<div class="prob"><h4>Problem 2 &nbsp;A 1200 kg car drives at 10 m/s. Find <m>E_k</m>.</h4><div class="part"><button class="reveal" data-a="#\frac{1}{2} × 1200 × 10^2 = 600 × 100 = 60000# J, or 60 kJ (kilojoules: 1 kJ = 1000 J).">Show solution</button></div></div>
+<div class="prob"><h4>Problem 3 &nbsp;You double your speed. Your <m>E_k</m> becomes…</h4><div class="mc"><button data-w="You forgot the square. Try 1 kg: at 2 m/s, #E_k = 2# J; at 4 m/s, #E_k = 8# J. That is 4 times. Rule: #E_k# grows with #v^2#.">2 times as big</button><button data-w="Speed is in the formula, so #E_k# changes. For 1 kg, 2 m/s gives 2 J and 4 m/s gives 8 J. Rule: #E_k = \frac{1}{2}mv^2#.">the same</button><button data-r="#(2v)^2 = 4v^2#. For 1 kg: 2 J becomes 8 J.">4 times as big</button></div></div>
+<div class="prob"><h4>Problem 4 &nbsp;A 50 kg skater has <m>E_p = 1470</m> J. How high is she?</h4><div class="part"><button class="reveal" data-a="#h = \frac{E_p}{mg} = \frac{1470}{50 × 9.8} = \frac{1470}{490} = 3.0# m.">Show solution</button></div></div>
+<div class="prob"><h4>Problem 5 &nbsp;Which has more <m>E_k</m>: a 0.50 kg ball at 8.0 m/s or a 2.0 kg ball at 4.0 m/s?</h4><div class="part"><button class="reveal" data-a="Light ball: #\frac{1}{2} × 0.50 × 64 = 16# J. Heavy ball: #\frac{1}{2} × 2.0 × 16 = 16# J. A tie! 4 times the mass, but half the speed.">Show solution</button></div></div>
+</section>
+
+<section class="pg" data-t="01 Mistake and think further">
+<div class="cm"><span class="nar">At the park</span><div class="say j" data-mood="happy"><div><b class="who">JUN</b>I am 50 kg at 6 m/s. So <m>E_k = \frac{1}{2} × 50 × 6 = 150</m> J.</div></div><div class="say d shout" data-mood="sad"><div><b class="who">PROF. DELTA</b><span class="sfx s">Wipeout!</span> The little ² is not decoration.</div></div><div class="say j" data-mood="wow"><div><b class="who">JUN</b>6 squared is 36. So it is 900 J. Six times more!</div></div></div>
+<div class="warn"><h4>Common mistake: forgetting to square the speed</h4><p class="sci8no"><m>E_k = \frac{1}{2}mv = 150</m> J</p><p class="sci8yes"><m>E_k = \frac{1}{2}mv^2 = 900</m> J</p><p style="font-size:14.5px">Check the units: kg × (m/s)² gives joules. Without the square it does not. <b>Rule:</b> square the speed first.</p></div>
+<div class="further"><div class="tag">Think further</div><p>A 1500 kg car brakes to a stop. Compare its <m>E_k</m> at 30 km/h (8.33 m/s) and 60 km/h (16.7 m/s). Why do school zones have low limits?</p><svg class="fig" viewBox="0 0 360 130" id="sci8_brake"></svg><div class="part"><button class="reveal" data-a="30 km/h: #\frac{1}{2} × 1500 × 8.33^2 ≈ 5.2 × 10^4# J. 60 km/h: #≈ 2.1 × 10^5# J. That is 4 times. With the same braking force, the car needs about 4 times the distance to stop.">Show idea</button></div></div>
+</section>
+
+<section class="pg" data-t="02 Conservation of energy">
+<div class="strip"><div class="n">02</div><div><small>Episode 2</small><h1>Conservation of energy</h1></div></div>
+<div class="goal"><b>Learning<br>goal</b><div>Use the law of conservation of energy to follow energy as it changes form.</div></div>
+<p class="lead">Energy is like money moving between your pockets. It changes pocket, but the total is the same.</p>
+<div class="cm"><span class="nar">Whistler, the ski jump</span><svg class="fig" viewBox="0 0 360 200" id="sci8_jump"></svg><div class="say j" data-mood="wow"><div><b class="who">JUN</b>She goes really fast at the bottom! Where did all that come from?</div></div><div class="say d" data-mood="point"><div><b class="who">PROF. DELTA</b>From the climb. 30 m of height, traded for speed.</div></div><div class="say j" data-mood="think"><div><b class="who">JUN</b>If I add up the height energy and the speed energy, is it always the same?</div></div><div class="say d" data-mood="happy"><div><b class="who">PROF. DELTA</b>Almost. There is a third pocket. Let us find it.</div></div></div>
+<div class="think"><div class="tag">Think first</div><div class="q"><b>1</b><div>At the start she is still. What kind of energy does she have? <button class="reveal" data-a="Gravitational potential energy only: height, no speed.">Answer</button></div></div><div class="q"><b>2</b><div>Her skis rub on the snow. What gets a tiny bit warmer? <button class="reveal" data-a="The skis, the snow and the air. That is thermal energy.">Answer</button></div></div></div>
+</section>
+
+<section class="pg" data-t="02 The law and transformations">
+<div class="board"><h4>Law of conservation of energy</h4><p style="font-size:17px"><b>Energy cannot be created or destroyed.</b> It can only change from one form to another, or move from one object to another. In a system that lets no energy in or out, the total stays the same.</p><span class="m eq">E_{\t{total at start}} = E_{\t{total at end}}</span></div>
+<div class="side"><b>New words</b><span>A <b>system</b> is the part of the world you choose to watch. A <b>transformation</b> is a change from one form of energy to another. <b>Thermal energy</b> is the energy of jiggling particles; more jiggle feels warmer.</span></div>
+<h2 class="sec">Energy changes form</h2>
+<svg class="fig" viewBox="0 0 360 190" id="sci8_flow"></svg><div class="cap">The ski jump as a flow diagram.</div>
+<table class="tbl"><tr><th>thing</th><th>energy goes from → to</th></tr><tr><td>toaster</td><td>electrical → thermal and light</td></tr><tr><td>your legs on a bike</td><td>chemical → kinetic and thermal</td></tr><tr><td>phone charging</td><td>electrical → chemical</td></tr><tr><td>campfire</td><td>chemical → thermal and light</td></tr></table>
+<div class="side tip"><b>Tip</b><span>With no friction: <m>mgh_1 + \frac{1}{2}mv_1^2 = mgh_2 + \frac{1}{2}mv_2^2</m>. Position 1 is before, position 2 is after.</span></div>
+</section>
+
+<section class="pg" data-t="02 Energy bar charts">
+<h2 class="sec">Energy bar charts</h2>
+<p style="font-size:15px">A <b>bar chart of energy</b> shows each pocket. The dashed line is the total. Here is the skier (60 kg, 30 m drop). Start total: <m>60 × 9.8 × 30 = 17640</m> J, about 17.6 kJ.</p>
+<svg class="fig" viewBox="0 0 360 230" id="sci8_bars"></svg><div class="cap">Values in kJ (model data). Each group of bars adds to 17.6 kJ.</div>
+<table class="tbl tblx"><tr><th>place</th><th>PE</th><th>KE</th><th>thermal</th><th>total</th></tr><tr><td>start, 30 m</td><td>17.6</td><td>0</td><td>0</td><td>17.6</td></tr><tr><td>half way, 15 m</td><td>8.8</td><td>7.5</td><td>1.3</td><td>17.6</td></tr><tr><td>take-off, 0 m</td><td>0</td><td>15.0</td><td>2.6</td><td>17.6</td></tr></table>
+<div class="cm"><div class="say j" data-mood="wow"><div><b class="who">JUN</b>The yellow bar is small but it grows.</div></div><div class="say d" data-mood="point"><div><b class="who">PROF. DELTA</b>That is friction and air resistance. The energy is not gone. It warmed the snow and air.</div></div><div class="say j" data-mood="think"><div><b class="who">JUN</b>So I cannot easily get it back, but it still counts.</div></div></div>
+</section>
+
+<section class="pg" data-t="02 How we know: Joule">
+<h2 class="sec">How we know</h2>
+<div class="cm"><span class="nar">England, 1840s</span><div class="say d" data-mood="point"><div><b class="who">PROF. DELTA</b>James Joule let falling weights turn paddles inside water. Then he measured the temperature very carefully.</div></div></div>
+<svg class="fig" viewBox="0 0 360 210" id="sci8_joule"></svg><div class="cap">Falling weights turn the paddles; the water warms.</div>
+<p style="font-size:15px">The weights lost height energy but hardly sped up. Where did it go? The water got warmer, by only about a degree. Every time, the same amount of falling (work) gave the same warming. Today the unit of energy, the joule, is named after him.</p>
+<div class="see"><b>See</b><div style="font-size:14.5px">A modern version (model numbers): two 10 kg weights (20 kg in all) fall 2.0 m, ten times. <br><m>E = 10 × 20 × 9.8 × 2.0 = 3920</m> J.<br>Put into 1.0 kg of water, it warms by about 0.94 °C. (Episode 3 shows how to get 0.94.)</div></div>
+<div class="box"><h4>Why this matters</h4><div style="font-size:15px">Height energy, motion energy and thermal energy are the <b>same stuff</b>, all in joules. That is why we can add them, and why the total can stay fixed.</div></div>
+</section>
+
+<section class="pg" data-t="02 Examples 4–6">
+<div class="ex"><h4><span>Example 4</span>The skier starts from rest, 30 m above take-off. No friction. How fast at take-off? <em class="on">on-ramp</em></h4><div class="sol"><b>Solution</b><span class="m eq">mgh = \frac{1}{2} mv^2</span><span class="why">All the PE becomes KE.</span><span class="m eq">v^2 = 2gh = 2 × 9.8 × 30 = 588</span><span class="why">m is on both sides, so it cancels. Mass does not matter here!</span><span class="m eq">v = \sqrt{588} = 24 \t{ m/s}</span><span class="why">About 87 km/h.</span><div class="ans">24 m/s</div></div></div>
+<div class="ex"><h4><span>Example 5</span>Same jump, 60 kg, but 15% of the energy becomes thermal. How fast now? <em>standard</em></h4><div class="sol"><b>Solution</b><span class="m eq">E_{\t{thermal}} = 0.15 × 17640 = 2646 \t{ J}</span><span class="why">15% of the starting total.</span><span class="m eq">E_k = 17640 − 2646 = 14994 \t{ J}</span><span class="why">The total is fixed, so KE gets the rest.</span><span class="m eq">v^2 = \frac{2 × 14994}{60} = 499.8, v = 22 \t{ m/s}</span><span class="why">A bit slower than 24 m/s. That makes sense.</span><div class="ans">22 m/s</div></div></div>
+<div class="ex"><h4><span>Example 6</span>A skater passes the bottom of a ramp at 5.0 m/s. How high can she roll up? No friction. <em class="tr">trap</em></h4><div class="sol"><b>Solution</b><span class="m eq">\frac{1}{2} mv^2 = mgh</span><span class="why">Now KE turns into PE: the same trade backwards.</span><span class="m eq">h = \frac{v^2}{2g} = \frac{25}{19.6} = 1.3 \t{ m}</span><span class="why">No mass needed. A heavy and a light skater reach the same height.</span><div class="ans">1.3 m</div></div></div>
+</section>
+
+<section class="pg" data-t="02 Practice">
+<div class="prob"><div class="goalmini">You can track energy from place to place.</div><h4>Problem 1 &nbsp;A 10 kg rock falls 5.0 m from rest. Its <m>E_k</m> just before landing (no air)?</h4><div class="mc"><button data-r="#E_p# at top #= 10 × 9.8 × 5.0 = 490# J, and all of it becomes #E_k#.">490 J</button><button data-w="You left out #g#: #10 × 5 = 50#. The lost #E_p# is #10 × 9.8 × 5.0 = 490#. Rule: #E_k# gained equals the #mgh# lost.">50 J</button><button data-w="0 J is its #E_k# at the start, before it moves. After 5.0 m, #490# J of #E_p# has turned into motion. Rule: energy changes form, it does not stay put.">0 J</button></div></div>
+<div class="prob"><h4>Problem 2 &nbsp;Same rock, half way down (2.5 m). Give <m>E_p</m> and <m>E_k</m>.</h4><div class="part"><button class="reveal" data-a="#E_p = 10 × 9.8 × 2.5 = 245# J. #E_k = 490 − 245 = 245# J. Half and half.">Show solution</button></div></div>
+<div class="prob"><h4>Problem 3 &nbsp;A roller coaster starts at rest 20 m high. No friction. Speed when it is 8.0 m high?</h4><div class="part"><button class="reveal" data-a="Height dropped #= 12# m. #v = \sqrt{2 × 9.8 × 12} = \sqrt{235.2} = 15# m/s.">Show solution</button></div></div>
+<div class="prob"><h4>Problem 4 &nbsp;With no pushing, a skater reaches a little lower each swing. Why?</h4><div class="mc"><button data-w="Energy is never destroyed. If 980 J becomes 900 J of height energy, the other 80 J is thermal: #900 + 80 = 980#. Rule: the total is conserved.">Energy is destroyed</button><button data-r="Friction warms the wheels, ramp and air. Less is left for height.">Some energy becomes thermal energy</button><button data-w="#g# stays 9.8 m/s². A 50 kg skater at 1.0 m has #490# J on every swing. Rule: look for where the energy went, such as friction.">Gravity gets stronger</button></div></div>
+<div class="prob"><h4>Problem 5 &nbsp;A 70 kg skier drops 20 m and reaches 18 m/s. How much became thermal?</h4><div class="part"><button class="reveal" data-a="#E_p = 70 × 9.8 × 20 = 13720# J. #E_k = \frac{1}{2} × 70 × 18^2 = 11340# J. Thermal #= 13720 − 11340 = 2380# J, about 2400 J.">Show solution</button></div></div>
+</section>
+
+<section class="pg" data-t="02 Mistake and Together">
+<div class="cm"><span class="nar">Rolling to a stop</span><div class="say j" data-mood="sad"><div><b class="who">JUN</b>I stopped. PE zero, KE zero. My 980 J vanished!</div></div><div class="say d" data-mood="point"><div><b class="who">PROF. DELTA</b>Touch your wheels.</div></div><div class="say j" data-mood="wow"><div><b class="who">JUN</b>Warm! The energy moved there.</div></div></div>
+<div class="warn"><h4>Common mistake: “the energy is used up”</h4><p class="sci8no">At rest, the energy is gone.</p><p class="sci8yes">At rest, it is now thermal energy in the wheels, ramp and air.</p><p style="font-size:14.5px">Start 980 J = end 980 J. <b>Rule:</b> always ask “where did it go?”</p></div>
+<div class="together"><div class="tag">Together</div><div class="say j" data-mood="think"><div><b class="who">JUN</b>Let me fill the pockets for a 40 kg skater starting 3.0 m up, no friction.</div></div><p style="margin-top:8px">Tap a tile, then tap a box.</p><p><b>1</b> Top: <m>E_p = 40 × 9.8 × 3.0 =</m> <span class="blank" data-k="1176 J"></span></p><p><b>2</b> At 1.0 m: <m>E_p =</m> <span class="blank" data-k="392 J"></span></p><p><b>3</b> At 1.0 m: <m>E_k = 1176 − 392 =</m> <span class="blank" data-k="784 J"></span></p><p><b>4</b> Total at 1.0 m: <span class="blank" data-k="1176 J"></span></p><div class="picks"><button>784 J</button><button>1176 J</button><button>120 J</button><button>392 J</button><button>1568 J</button><button>1176 J</button></div><p id="tgOk" style="display:none;color:var(--teal2);font-weight:700">Same total at the top and at 1.0 m. Speed there: 6.3 m/s.</p></div>
+<div class="further"><div class="tag">Think further</div><p>A ball is dropped from 2.0 m and bounces back to only 1.5 m. What fraction of its energy left the “height” pocket, and where did it go?</p><svg class="fig" viewBox="0 0 360 140" id="sci8_bounce"></svg><div class="part"><button class="reveal" data-a="Height energy is proportional to #h#: #\frac{1.5}{2.0} = 0.75#. So 25% changed to thermal energy and sound, in the ball, floor and air.">Show idea</button></div></div>
+</section>
+
+<section class="pg" data-t="03 Heat Q = mcΔT">
+<div class="strip"><div class="n">03</div><div><small>Episode 3</small><h1>Heat: Q = mcΔT</h1></div></div>
+<div class="goal"><b>Learning<br>goal</b><div>Calculate the heat needed to warm something, and tell open from closed systems.</div></div>
+<p class="lead"><b>Heat</b> (<m>Q</m>) is thermal energy moving from a warmer thing to a cooler thing, because of the temperature difference.</p>
+<div class="cm"><span class="nar">After skating, the kitchen</span><svg class="fig" viewBox="0 0 360 180" id="sci8_cocoa"></svg><div class="say j" data-mood="sad"><div><b class="who">JUN</b>My fingers are frozen. Hot chocolate, now.</div></div><div class="say d" data-mood="happy"><div><b class="who">PROF. DELTA</b>One mug: 0.25 kg of water, from the 10 °C tap to a cozy 70 °C.</div></div><div class="say j" data-mood="think"><div><b class="who">JUN</b>How much energy is that? More than my half-pipe 980 J?</div></div><div class="say d" data-mood="wow"><div><b class="who">PROF. DELTA</b>Guess first. Then be surprised.</div></div></div>
+<div class="think"><div class="tag">Think first</div><div class="q"><b>1</b><div>Which needs more energy: heating 1 mug or 2 mugs? <button class="reveal" data-a="2 mugs: twice the mass needs twice the heat.">Answer</button></div></div><div class="q"><b>2</b><div>You wrap your cold hands round the mug. Which way does heat flow? <button class="reveal" data-a="From the hot mug to your cool hands. Heat always goes warm → cool on its own.">Answer</button></div></div></div>
+</section>
+
+<section class="pg" data-t="03 Open and closed systems">
+<h2 class="sec">What can get in or out?</h2>
+<svg class="fig" viewBox="0 0 360 190" id="sci8_systems"></svg>
+<table class="tbl"><tr><th>system</th><th>matter in/out?</th><th>energy in/out?</th><th>example</th></tr><tr><td><b>open</b></td><td>yes</td><td>yes</td><td>mug, no lid</td></tr><tr><td><b>closed</b></td><td>no</td><td>yes</td><td>sealed bottle</td></tr><tr><td><b>isolated</b></td><td>no</td><td>no</td><td>perfect thermos</td></tr></table>
+<div class="side"><b>Recall</b><span><b>Matter</b> is stuff with mass, like steam. A real thermos is not perfect, so it is only nearly isolated.</span></div>
+<div class="box"><h4>Heat moves three ways</h4><div style="font-size:15px"><b>Conduction</b>: particle bumps particle (spoon handle gets hot).<br><b>Convection</b>: warm fluid rises and carries energy (water circling in a pot).<br><b>Radiation</b>: energy travels as waves, even through space (the Sun on your face).</div></div>
+<div class="cm"><div class="say j" data-mood="think"><div><b class="who">JUN</b>So conservation of energy still works in an open mug?</div></div><div class="say d" data-mood="point"><div><b class="who">PROF. DELTA</b>Yes! But some energy leaves the mug. Count the room too, and the total matches.</div></div></div>
+</section>
+
+<section class="pg" data-t="03 Q = mcΔT and how we know">
+<div class="board"><h4>The heat equation</h4><span class="m eq">Q = mcΔT</span><small><m>Q</m> = heat in J · <m>m</m> = mass in kg · <m>c</m> = specific heat capacity, J/(kg·°C) · <m>ΔT</m> = final temperature − starting temperature, in °C</small><p style="margin-top:6px"><b>Specific heat capacity</b> is the heat needed to warm 1 kg of a material by 1 °C.</p></div>
+<table class="tbl"><tr><th>material</th><th><i>c</i>, J/(kg·°C)</th></tr><tr><td>water</td><td>4180</td></tr><tr><td>ice</td><td>2100</td></tr><tr><td>aluminum</td><td>900</td></tr><tr><td>iron</td><td>450</td></tr><tr><td>copper</td><td>385</td></tr></table>
+<h2 class="sec">How we know</h2><p style="font-size:15px">Heat water with an electric heater that reports its joules. Keep the lid on.</p>
+<svg class="fig" viewBox="0 0 360 170" id="sci8_heater"></svg><div class="cap">Double the mass: half the rise. Double the heat: double the rise. (Model data.)</div>
+<p style="font-size:15px">So <m>ΔT</m> goes up with <m>Q</m> and down with <m>m</m>. The number that stays fixed, <m>\frac{Q}{mΔT} = \frac{4180}{0.10 × 10} = 4180</m>, belongs to water itself. That is <m>c</m>.</p>
+<div class="side tip"><b>Note</b><span><m>Q = mcΔT</m> is for warming or cooling only. Melting and boiling need extra energy while the temperature stays put.</span></div>
+</section>
+
+<section class="pg" data-t="03 Examples 7–9">
+<div class="ex"><h4><span>Example 7</span>Warm 0.25 kg of water from 10 °C to 70 °C. <em class="on">on-ramp</em></h4><div class="sol"><b>Solution</b><span class="m eq">ΔT = 70 − 10 = 60 \t{ °C}</span><span class="why">Always the change, final minus start.</span><span class="m eq">Q = 0.25 × 4180 × 60 = 62700 \t{ J}</span><span class="why">That is 63 kJ: as much as lifting Jun (50 kg) about 128 m!</span><div class="ans">about 63 kJ</div></div></div>
+<div class="ex"><h4><span>Example 8</span>A 0.50 kg bottle of water at 15 °C takes in 41 800 J. Final temperature? <em>standard</em></h4><div class="sol"><b>Solution</b><span class="m eq">ΔT = \frac{Q}{mc} = \frac{41800}{0.50 × 4180} = 20 \t{ °C}</span><span class="why">Divide Q by m and c together.</span><span class="m eq">T = 15 + 20 = 35 \t{ °C}</span><span class="why">ΔT is the rise. Add it to the start.</span><div class="ans">35 °C</div></div></div>
+<div class="ex"><h4><span>Example 9</span>A 0.20 kg aluminum pot cools from 100 °C to 20 °C. Find <m>Q</m>. <em class="tr">trap</em></h4><div class="sol"><b>Solution</b><span class="m eq">ΔT = 20 − 100 = −80 \t{ °C}</span><span class="why">Cooling: final is smaller, so ΔT is negative.</span><span class="m eq">Q = 0.20 × 900 × (−80) = −14400 \t{ J}</span><span class="why">The minus sign means the pot gave away heat. The kitchen gained 14 400 J.</span><div class="ans">−14 kJ (14 kJ released)</div></div></div>
+</section>
+
+<section class="pg" data-t="03 Practice">
+<div class="prob"><div class="goalmini">You can find Q, ΔT or c.</div><h4>Problem 1 &nbsp;Warm 2.0 kg of water by 5.0 °C. <m>Q</m> = ?</h4><div class="mc"><button data-w="You left out #c#: #2.0 × 5.0 = 10#. Each kg of water needs 4180 J per °C: #2.0 × 4180 × 5.0 = 41800#. Rule: #Q = mcΔT#, all three.">10 J</button><button data-w="You left out the mass: #4180 × 5.0 = 20900#, which is only 1 kg. Two kg need twice: #41800#. Rule: more mass, more heat.">20 900 J</button><button data-r="#Q = 2.0 × 4180 × 5.0 = 41800# J.">41 800 J</button></div></div>
+<div class="prob"><h4>Problem 2 &nbsp;0.50 kg of a metal takes 2250 J and warms 10 °C. Find <m>c</m>. Which metal?</h4><div class="part"><button class="reveal" data-a="#c = \frac{Q}{mΔT} = \frac{2250}{0.50 × 10} = 450# J/(kg·°C). That is iron.">Show solution</button></div></div>
+<div class="prob"><h4>Problem 3 &nbsp;A mug of cocoa with no lid, steaming. What kind of system?</h4><div class="mc"><button data-r="Steam (matter) and heat (energy) both leave.">open</button><button data-w="Closed means no matter gets out. Here steam leaves, so the mass drops, say from 0.250 kg to 0.248 kg. Rule: steam escaping = open.">closed</button><button data-w="Isolated means nothing gets in or out. This mug loses steam and cools from 70 °C to 20 °C. Rule: if heat and matter leave, it is open.">isolated</button></div></div>
+<div class="prob"><h4>Problem 4 &nbsp;How much heat warms a 0.40 kg iron pan from 20 °C to 120 °C?</h4><div class="part"><button class="reveal" data-a="#ΔT = 120 − 20 = 100# °C. #Q = 0.40 × 450 × 100 = 18000# J, or 18 kJ.">Show solution</button></div></div>
+<div class="prob"><h4>Problem 5 &nbsp;1 kg of water and 1 kg of iron each get 4180 J. Which gets hotter?</h4><div class="part"><button class="reveal" data-a="Water: #ΔT = \frac{4180}{4180} = 1.0# °C. Iron: #\frac{4180}{450} = 9.3# °C. Iron, because its #c# is small. Water is slow to warm and slow to cool.">Show solution</button></div></div>
+</section>
+
+<section class="pg" data-t="03 Mistake and think further">
+<div class="cm"><span class="nar">Jun at the kettle</span><div class="say j" data-mood="happy"><div><b class="who">JUN</b>Mug from 10 to 70: <m>Q = 0.25 × 4180 × 70 = 73150</m> J.</div></div><div class="say d shout" data-mood="sad"><div><b class="who">PROF. DELTA</b><span class="sfx s">Too hot!</span> You paid for 0 to 10 °C too. The water was already at 10 °C.</div></div></div>
+<div class="warn"><h4>Common mistake: using the final temperature</h4><p class="sci8no"><m>Q = mcT_{final}</m></p><p class="sci8yes"><m>Q = mc(T_{final} − T_{start})</m></p><p style="font-size:14.5px">Right: <m>0.25 × 4180 × 60 = 62700</m> J. <b>Rule:</b> subtract first.</p></div>
+<svg class="fig" viewBox="0 0 360 150" id="sci8_thermo"></svg><div class="cap">Only the gap between the two readings counts.</div>
+<div class="further"><div class="tag">Think further</div><p>Pour 0.20 kg of water at 90 °C into 0.10 kg of water at 10 °C in a perfect thermos. What is the final temperature?</p><div class="part"><button class="reveal" data-a="Isolated: heat lost = heat gained. #0.20 · c · (90 − T) = 0.10 · c · (T − 10)#. Cancel #c#: #18 − 0.20T = 0.10T − 1#, so #19 = 0.30T# and #T = 63# °C. Closer to the hot one, because there is more of it.">Show idea</button></div></div>
+</section>
+
+<section class="pg explore" data-t="Explore: BC Hydro dams">
+<div class="strip"><div class="n">✦</div><div><small>Explore &amp; connect</small><h1>Power from a BC river</h1></div></div>
+<p style="font-size:15px">About 9 of every 10 units of BC’s electricity come from <b>hydroelectric dams</b>. Water held high has <m>E_p</m>. It falls, spins a <b>turbine</b> (a wheel with blades), and the turbine spins a <b>generator</b> that makes electricity.</p>
+<svg class="fig" viewBox="0 0 360 200" id="sci8_dam"></svg>
+<div class="see"><b>See</b><div style="font-size:14.5px">1000 kg of water (1 m³) falls 50 m: <br><m>E_p = 1000 × 9.8 × 50 = 490000</m> J = 490 kJ.<br>If 90% becomes electricity: 441 kJ. That could heat about <b>7 mugs</b> of cocoa. The other 10% mostly warms things.</div></div>
+<p style="font-size:15px"><b>Global impact:</b> greenhouse gases like <b>CO<sub>2</sub></b> trap heat and warm the planet. Rough totals over a plant’s whole life (building it too):</p>
+<svg class="fig" viewBox="0 0 360 180" id="sci8_co2"></svg><div class="cap">Grams of CO₂ (or the same warming from other gases) per kWh. Middle (median) values from the IPCC, 2014; real plants vary. 1 kWh = 3.6 million J.</div>
+<div class="box"><h4>Local impacts: Site C on the Peace River</h4><div style="font-size:15px">An earth dam 60 m high and about 1 km long near Fort St. John. BC Hydro says it makes about as much electricity as 450 000 homes use in a year. Its 83 km reservoir (lake), filled in 2024, flooded farmland, wildlife habitat and places of cultural importance. Some <b>Treaty 8 First Nations</b> opposed it: West Moberly and Prophet River First Nations went to court, saying it harmed their treaty rights to hunt, fish and use the land. Both later reached settlement agreements with BC Hydro and the province (Prophet River in 2020, West Moberly in 2022).</div></div>
+<div class="side"><b>Salmon</b><span>On the Columbia River, big dams blocked salmon from reaching upper BC. The <b>Syilx Okanagan, Ktunaxa and Secwépemc Nations</b> are leading work with Canada and BC to bring the salmon back, called “Bringing the Salmon Home”.</span></div>
+<div class="think"><div class="tag">Connect</div><div class="q"><b>1</b><div>Hydro has low CO<sub>2</sub>. Does that make a dam harmless? <button class="reveal" data-a="No. It can help the climate (global) and still harm a valley, fish and people (local). A fair decision weighs both, and listens to the people who live there.">Answer</button></div></div></div>
+</section>
+
+<section class="pg tool" data-t="Tech tool: skate the ramp">
+<div class="strip"><div class="n">⚙</div><div><small>Tech tool</small><h1>Skate the ramp</h1></div></div>
+<p style="font-size:15px">Jun and board (50 kg) start at rest at the top left, 2.0 m up. Drag to move along the ramp and watch the bars.</p>
+<svg class="fig" viewBox="0 0 360 160" id="sci8_sim"></svg>
+<svg class="fig" viewBox="0 0 360 170" id="sci8_simbars"></svg>
+<label for="sci8_pos">Position: left top → right top</label><input type="range" id="sci8_pos" min="-100" max="100" value="-100">
+<label><input type="checkbox" id="sci8_rough"> Rough ramp (friction on)</label>
+<div class="read"><div>height<b id="sci8_h"></b></div><div>speed<b id="sci8_v"></b></div></div>
+<div class="see"><b>Try</b><div style="font-size:14.5px">1. Where is the speed biggest?<br>2. Turn friction on. Can Jun still reach the right top? <button class="reveal" data-a="No. In this model Jun stops at 1.62 m: 794 J of PE plus 186 J of thermal makes 980 J.">Answer</button></div></div>
+<div class="cap">A simple model: it follows the first trip from left to right only.</div>
+</section>
+
+<section class="pg review" data-t="Review: summary and Basic 01–05">
+<div class="strip"><div class="n">✔</div><div><small>Review</small><h1>Chapter 8 in one board</h1></div></div>
+<div class="board"><h4>Remember</h4><p><m>E_p = mgh</m> (height)</p><p><m>E_k = \frac{1}{2}mv^2</m> (motion)</p><p><m>Q = mcΔT</m> (heat)</p><p>Energy is never created or destroyed.</p><p>Open: matter and energy move. Closed: energy only. Isolated: neither.</p><small>Use kg, m, s, °C. Answers come out in joules.</small></div>
+<div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>01 &nbsp;<m>E_p</m> of 5.0 kg at 4.0 m?</h4><div class="mc"><button data-w="Left out #g#: #5.0 × 4.0 = 20#. Each kg weighs 9.8 N, so #5.0 × 9.8 × 4.0 = 196#. Rule: #E_p = mgh#.">20 J</button><button data-r="#5.0 × 9.8 × 4.0 = 196# J.">196 J</button><button data-w="Used the #E_k# shape: #\frac{1}{2} × 5.0 × 4.0^2 = 40#. 4.0 is a height, not a speed: #5.0 × 9.8 × 4.0 = 196#. Rule: height uses #mgh#.">40 J</button></div></div>
+<div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>02 &nbsp;<m>E_k</m> of a 0.40 kg ball at 10 m/s?</h4><div class="part"><button class="reveal" data-a="#\frac{1}{2} × 0.40 × 10^2 = 20# J.">Show solution</button></div></div>
+<div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>03 &nbsp;Which sentence is the law of conservation of energy?</h4><div class="mc"><button data-w="A machine only changes the form. A heater taking in 100 J gives out 100 J of heat, never 120 J. Rule: energy is not created.">Energy can be made by machines</button><button data-w="It spreads out as thermal energy but is still there: 980 J at the start #= 794 + 186# J later. Rule: energy is not destroyed.">Energy slowly disappears</button><button data-r="Nothing is created or destroyed.">Energy changes form, but the total stays the same</button></div></div>
+<div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>04 &nbsp;Heat 1.5 kg of water from 20 °C to 80 °C. <m>Q</m>?</h4><div class="part"><button class="reveal" data-a="#ΔT = 60# °C. #Q = 1.5 × 4180 × 60 = 376200# J, about #3.8 × 10^5# J.">Show solution</button></div></div>
+<div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>05 &nbsp;A sealed can of soup is warming in hot water. The can is a…</h4><div class="mc"><button data-r="No soup gets in or out, but heat gets in.">closed system</button><button data-w="Open needs matter to move. 0.40 kg of soup stays 0.40 kg inside a sealed can. Rule: sealed means no matter moves.">open system</button><button data-w="Isolated lets no energy in. This soup warms from 20 °C to 60 °C, so energy got in. Rule: warming means energy crossed the boundary.">isolated system</button></div></div>
+</section>
+
+<section class="pg review" data-t="Review: Standard 06–10">
+<div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>06 &nbsp;A stone drops 5.0 m from rest, no air. Speed just before landing?</h4><div class="part"><button class="reveal" data-a="#v = \sqrt{2gh} = \sqrt{2 × 9.8 × 5.0} = \sqrt{98} = 9.9# m/s.">Show solution</button></div></div>
+<div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>07 &nbsp;A skater starts at rest 3.0 m up a smooth ramp. Speed when 1.0 m up?</h4><div class="mc"><button data-w="Used all 3.0 m: #\sqrt{2 × 9.8 × 3.0} = 7.7#. She is still 1.0 m up, so only 2.0 m was traded: #\sqrt{39.2} = 6.3#. Rule: use the height dropped.">7.7 m/s</button><button data-w="Used the height left: #\sqrt{2 × 9.8 × 1.0} = 4.4#. The speed comes from the 2.0 m she dropped: #\sqrt{39.2} = 6.3#. Rule: use the height dropped.">4.4 m/s</button><button data-r="She dropped 2.0 m: #v = \sqrt{2 × 9.8 × 2.0} = 6.3# m/s.">6.3 m/s</button></div></div>
+<div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>08 &nbsp;A 60 kg runner has 750 J of <m>E_k</m>. Speed?</h4><div class="part"><button class="reveal" data-a="#v^2 = \frac{2 × 750}{60} = 25#, so #v = 5.0# m/s.">Show solution</button></div></div>
+<div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>09 &nbsp;Which is the energy path in a hydro dam?</h4><div class="mc"><button data-w="The water starts still and high, so it starts with #E_p#: 1000 kg at 50 m holds 490 kJ. No chemical store is made. Rule: high water first, then motion, then electricity.">kinetic → potential → chemical</button><button data-r="High water falls, spins the turbine, and the generator makes electricity (plus some thermal).">potential → kinetic → electrical</button><button data-w="That is a pump lifting water: it uses electricity to store height energy. A dam releasing water gives energy out, say 441 kJ from 490 kJ. Rule: follow where the energy starts.">electrical → kinetic → potential</button></div></div>
+<div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>10 &nbsp;Using 490 g/kWh for gas and 24 g/kWh for hydro, compare the CO₂ for 100 kWh.</h4><div class="part"><button class="reveal" data-a="Gas: #490 × 100 = 49000# g #= 49# kg. Hydro: #24 × 100 = 2400# g #= 2.4# kg. Gas is about 20 times more.">Show solution</button></div></div>
+<svg class="fig" viewBox="0 0 360 110" id="sci8_rev"></svg>
+<div class="cm"><div class="say j" data-mood="think"><div><b class="who">JUN</b>Half way. My brain has thermal energy now.</div></div></div>
+</section>
+
+<section class="pg review boss" data-t="Boss battle and chapter clear">
+<div class="strip"><div class="n">☠</div><div><small>Challenge 11–14</small><h1>Boss battle!</h1></div></div>
+<div class="cm"><svg class="fig" viewBox="0 0 360 140" id="sci8_boss"></svg><div class="hp">BOSS HP <i id="sci8_hp"></i></div><div class="say d" data-mood="point"><div><b class="who">PROF. DELTA</b>Frostbyte, the Energy Thief! Each boss problem you open takes a quarter of its HP.</div></div></div>
+<div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>11 &nbsp;2000 J heats 0.10 kg of copper. How much warmer does it get?</h4><div class="mc"><button data-w="Forgot the mass: #2000 ÷ 385 = 5.2#. That is for 1 kg. With 0.10 kg: #\frac{2000}{0.10 × 385} = 52#. Rule: #ΔT = \frac{Q}{mc}#.">5.2 °C</button><button data-r="#ΔT = \frac{2000}{0.10 × 385} = \frac{2000}{38.5} = 52# °C.">52 °C</button><button data-w="Multiplied by the mass: #2000 × 0.10 ÷ 385 = 0.52#. Less metal must warm more, not less: #2000 ÷ 38.5 = 52#. Rule: divide by both #m# and #c#.">0.52 °C</button></div></div>
+<div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>12 &nbsp;A 65 kg jumper drops 40 m and leaves at 25 m/s. How much energy became thermal, and what percent?</h4><div class="part"><button class="reveal" data-a="#E_p = 65 × 9.8 × 40 = 25480# J. #E_k = \frac{1}{2} × 65 × 25^2 = 20312.5# J. Thermal #= 5167.5# J, about 5.2 kJ, which is 20%.">Show solution</button></div></div>
+<div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>13 &nbsp;Water falls 100 m. If all its <m>E_p</m> warms it, about how much hotter is it at the bottom?</h4><div class="mc"><button data-w="That is #gh = 980#, the joules for each kg. Each kg needs 4180 J per °C, so #980 ÷ 4180 = 0.23#. Rule: divide by #c#.">980 °C</button><button data-w="Slipped a place: #980 ÷ 418 = 2.3#. Water has #c = 4180#, so #980 ÷ 4180 = 0.23#. Rule: check the value of #c#.">2.3 °C</button><button data-r="#mgh = mcΔT#, so #ΔT = \frac{gh}{c} = \frac{980}{4180} = 0.23# °C. Mass cancels.">0.23 °C</button></div></div>
+<div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>14 &nbsp;In a perfect thermos, mix 0.30 kg of water at 80 °C with 0.20 kg at 20 °C. Final temperature?</h4><div class="part"><button class="reveal" data-a="#0.30(80 − T) = 0.20(T − 20)#, so #24 − 0.30T = 0.20T − 4#, #28 = 0.50T#, #T = 56# °C.">Show solution</button></div></div>
+<div class="cm clear"><span class="sfx">Chapter clear!</span><svg class="fig" viewBox="0 0 360 110" id="sci8_clear"></svg><div class="say j" data-mood="happy"><div><b class="who">JUN</b>Height, speed, heat. Same joules, different pockets!</div></div><div class="say d" data-mood="happy"><div><b class="who">PROF. DELTA</b>Next chapter: the universe, where all that energy began.</div></div></div>
+</section>
+
+</div>
+<nav id="bar"><button id="prev">‹</button><button id="cbtn">Contents</button><span id="pno"></span><button class="nx" id="next">Next ›</button></nav>
+<div id="toc"><div><h3>Contents</h3><div id="tocl"></div></div></div>
+<script src="book.js"></script>
+<script src="toon.js"></script>
+<script>
+/* cast: a face on every speech row, and on every choice feedback */
+document.querySelectorAll('svg[data-who]').forEach(s=>s.innerHTML=toon(s.dataset.who,s.dataset.mood));
+document.querySelectorAll('.say').forEach(s=>s.insertAdjacentHTML('afterbegin',`<svg viewBox="0 0 80 80" aria-hidden="true">${toon(s.classList.contains('j')?'j':'d',s.dataset.mood)}</svg>`));
+document.querySelectorAll('.mc button').forEach(b=>b.addEventListener('click',()=>b.parentElement.querySelector('.fb').insertAdjacentHTML('afterbegin',`<svg viewBox="0 0 80 80">${toon('d','r' in b.dataset?'happy':'sad')}</svg>`)));
+
+/* picture helpers */
+const sci8_ink='#1d2433';
+const sci8_t=(x,y,s,a='')=>`<text x="${x}" y="${y}" font-size="12" font-weight="800" text-anchor="middle" ${a}>${s}</text>`;
+const sci8_bg=(h,c='#f4f6f9')=>`<rect width="360" height="${h}" rx="12" fill="${c}"/>`;
+const sci8_who=(w,m,x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s/80})">${toon(w,m)}</g>`;
+const sci8_line=(d,c=sci8_ink,w=2,extra='')=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" ${extra}/>`;
+const sci8_arrow=(x1,y1,x2,y2,c=sci8_ink)=>{const a=Math.atan2(y2-y1,x2-x1),p=d=>`${(x2-9*Math.cos(a+d)).toFixed(1)} ${(y2-9*Math.sin(a+d)).toFixed(1)}`;return sci8_line(`M${x1} ${y1}L${x2} ${y2}M${p(.5)}L${x2} ${y2}L${p(-.5)}`,c,2.5)};
+/* a person on a board, feet at (x,y), tilted by a degrees */
+const sci8_skater=(x,y,a=0)=>`<g transform="translate(${x} ${y}) rotate(${a})"><rect x="-17" y="-8" width="34" height="5" rx="2.5" fill="${sci8_ink}"/><circle cx="-11" cy="-1.5" r="3" fill="#ef5f6b"/><circle cx="11" cy="-1.5" r="3" fill="#ef5f6b"/>${sci8_line('M-7 -8L-3 -19L0 -23L5 -17L8 -8M0 -23V-35M-11 -28L0 -32L11 -27','#2f7de1',4)}<circle cy="-42" r="7" fill="#ffd9b8" stroke="${sci8_ink}" stroke-width="1.5"/><path d="M-8 -43q0-9 8-9t8 9z" fill="#ffc93c" stroke="${sci8_ink}" stroke-width="1.5"/></g>`;
+/* stacked look-alike bars: groups of [PE,KE,thermal] */
+const sci8_col=['#2f7de1','#ef5f6b','#ffc93c'];
+function sci8_bar(x,base,v,scale,c,label,w=26){const h=v*scale;return `<rect x="${x}" y="${base-h}" width="${w}" height="${h}" fill="${c}" stroke="${sci8_ink}" stroke-width="${h?1.5:0}"/>`+sci8_t(x+w/2,base-h-4,label,'style="font-size:11px"')}
+const sci8_key=(y,names=['PE (height)','KE (motion)','thermal'])=>names.map((n,i)=>`<rect x="${50+i*104}" y="${y-10}" width="12" height="12" fill="${sci8_col[i]}" stroke="${sci8_ink}"/>`+sci8_t(66+i*104,y,n,'text-anchor="start" style="text-anchor:start;font-size:11.5px"')).join('');
+/* half-pipe: x in -1..1 */
+const sci8_px=x=>180+x*140, sci8_py=(x,base,H)=>base-H*x*x;
+const sci8_ramp=(base,H,fill='#c9a27a')=>{let d=`M${sci8_px(-1)} ${base-H}`;for(let k=-20;k<=20;k++)d+=`L${sci8_px(k/20)} ${sci8_py(k/20,base,H).toFixed(1)}`;return `<path d="${d}V${base+14}H${sci8_px(-1)}Z" fill="${fill}" stroke="${sci8_ink}" stroke-width="2.5" stroke-linejoin="round"/>`};
+const sci8_tilt=(x,H)=>Math.atan(2*H*-x/140)*180/Math.PI;
+
+S('sci8_cover',sci8_bg(200,'#dff4ff')+`<circle cx="315" cy="34" r="18" fill="#ffc93c" stroke="${sci8_ink}" stroke-width="2"/>`+sci8_ramp(170,110)+sci8_skater(sci8_px(-.75),sci8_py(-.75,170,110),sci8_tilt(-.75,110))+sci8_who('d','wow',150,70,66)+`<text x="208" y="50" font-family="Bangers,Impact" font-size="30" fill="#ef5f6b" stroke="${sci8_ink}" stroke-width="1">WHOOSH!</text>`);
+
+S('sci8_pipe',sci8_bg(180,'#fff7e0')+sci8_ramp(150,100)+[-1,0,.8].map(x=>sci8_skater(sci8_px(x*.93),sci8_py(x*.93,150,100),sci8_tilt(x*.93,100))).join('')+
+ sci8_t(58,16,'high: stored')+sci8_t(180,88,'low: fast!','fill="#c9414c"')+sci8_arrow(146,100,214,100,'#c9414c')+sci8_t(300,22,'high again'));
+
+S('sci8_height',sci8_bg(190)+sci8_line('M10 160H350',sci8_ink,2,'stroke-dasharray="6 4"')+sci8_ramp(160,110)+sci8_skater(sci8_px(-.93),sci8_py(-.93,160,110),sci8_tilt(-.93,110))+sci8_skater(sci8_px(0),160)+
+ sci8_arrow(318,160,318,53,'#0e7c75')+sci8_arrow(318,53,318,158,'#0e7c75')+sci8_t(324,110,'h = 2.0 m','style="text-anchor:start;font-size:11px"  transform="rotate(-90 334 110)"')+
+ sci8_t(100,30,'top: 980 J of PE','fill="#2f7de1"')+sci8_t(180,104,'bottom: h = 0')+sci8_t(180,186,'reference level','fill="#5b6576"'));
+
+{const X=h=>50+h*135,Y=v=>165-v*3.4;
+S('sci8_v2',sci8_bg(200)+sci8_line(`M50 16V165H345`,'#9aa3b2',1.5)+[0,.5,1,1.5,2].map(h=>sci8_line(`M${X(h)} 165v5`,'#9aa3b2',1.5)+sci8_t(X(h),182,h)).join('')+[0,10,20,30,40].map(v=>sci8_line(`M45 ${Y(v)}h5`,'#9aa3b2',1.5)+sci8_t(40,Y(v)+4,v,'style="text-anchor:end"')).join('')+
+ sci8_line(`M${X(0)} ${Y(0)}L${X(2.1)} ${Y(41.16)}`,'#2f7de1',3)+[[.5,9.8],[1,19.6],[2,39.2]].map(([h,v])=>`<circle cx="${X(h)}" cy="${Y(v)}" r="5" fill="#ef5f6b" stroke="${sci8_ink}" stroke-width="1.5"/>`).join('')+sci8_t(56,14,'v² (m²/s²)','style="text-anchor:start"')+sci8_t(310,196,'h (m)'))}
+
+S('sci8_brake',sci8_bg(130)+[['30 km/h',52,28],['60 km/h',208,86]].map(([n,v,y])=>sci8_t(12,y+5,n,'style="text-anchor:start"')+`<rect x="76" y="${y-12}" width="${v}" height="26" fill="#ef5f6b" stroke="${sci8_ink}" stroke-width="1.5"/>`+sci8_t(84+v,y+6,v===52?'52 kJ':'208 kJ','style="text-anchor:start"')).join('')+sci8_t(180,121,'kinetic energy of a 1500 kg car'));
+
+S('sci8_jump',sci8_bg(200,'#dff0ff')+`<path d="M20 36Q70 60 130 130Q170 172 230 156L240 152V200H20Z" fill="#fff" stroke="${sci8_ink}" stroke-width="2.5"/><path d="M262 200L360 150V200Z" fill="#fff" stroke="${sci8_ink}" stroke-width="2"/>`+
+ sci8_skater(38,45,28)+sci8_skater(292,120,8)+sci8_line('M236 152Q262 136 283 122','#5b6576',2,'stroke-dasharray="4 4"')+sci8_line('M20 36H190M190 152H236',sci8_ink,1.5,'stroke-dasharray="4 4"')+sci8_arrow(180,152,180,38,'#0e7c75')+sci8_arrow(180,38,180,150,'#0e7c75')+sci8_t(186,90,'30 m','style="text-anchor:start"')+sci8_t(104,26,'start: at rest')+sci8_t(214,180,'take-off'));
+
+S('sci8_flow',sci8_bg(190)+[[10,14,'PE (height)','#e2eeff'],[126,14,'KE (speed)','#fdecee'],[126,126,'thermal','#fff2c4'],[248,14,'PE again','#e2eeff']].map(([x,y,n,c])=>`<rect x="${x}" y="${y}" width="102" height="44" rx="10" fill="${c}" stroke="${sci8_ink}" stroke-width="2"/>`+sci8_t(x+51,y+27,n)).join('')+
+ sci8_arrow(112,36,126,36)+sci8_arrow(228,36,248,36)+sci8_arrow(177,58,177,124,'#c48a00')+sci8_t(185,86,'friction and','style="text-anchor:start;font-size:11.5px"')+sci8_t(185,101,'air resistance','style="text-anchor:start;font-size:11.5px"')+sci8_t(61,80,'in-run top','fill="#5b6576"')+sci8_t(299,80,'if she climbs','fill="#5b6576"'));
+
+{const k=8,base=180,g=[['start',[17.6,0,0]],['half way',[8.8,7.5,1.3]],['take-off',[0,15.0,2.6]]];
+S('sci8_bars',sci8_bg(230)+sci8_line(`M14 ${base-17.6*k}H346`,sci8_ink,1.5,'stroke-dasharray="6 4"')+sci8_t(346,13,'total 17.6 kJ','style="text-anchor:end"')+sci8_line(`M14 ${base}H346`,sci8_ink,2)+
+ g.map(([n,v],i)=>v.map((x,j)=>sci8_bar(22+i*112+j*32,base,x,k,sci8_col[j],x||'0')).join('')+sci8_t(67+i*112,base+16,n)).join('')+sci8_key(220))}
+
+S('sci8_joule',sci8_bg(210,'#fff7e0')+`<path d="M118 80V180H242V80" fill="#cfeaff" stroke="${sci8_ink}" stroke-width="3"/>`+sci8_line('M180 34V160',sci8_ink,4)+[105,135].map(y=>`<rect x="140" y="${y}" width="80" height="14" rx="3" fill="#9aa3b2" stroke="${sci8_ink}" stroke-width="2"/>`).join('')+
+ `<rect x="166" y="34" width="28" height="18" fill="#c9a27a" stroke="${sci8_ink}" stroke-width="2"/>`+[[52,166],[308,194]].map(([x,e])=>sci8_line(`M${e} 40H${x}V104`,sci8_ink,2)+`<circle cx="${x}" cy="40" r="9" fill="#fff" stroke="${sci8_ink}" stroke-width="2"/><rect x="${x-22}" y="104" width="44" height="38" rx="5" fill="#2f7de1" stroke="${sci8_ink}" stroke-width="2"/>`+sci8_t(x,128,'10 kg','fill="#fff"')+sci8_arrow(x,148,x,182,'#c9414c')).join('')+
+ `<rect x="256" y="66" width="8" height="70" rx="4" fill="#fff" stroke="${sci8_ink}" stroke-width="2"/><circle cx="260" cy="138" r="8" fill="#ef5f6b" stroke="${sci8_ink}" stroke-width="2"/>`+sci8_line('M260 136V86','#ef5f6b',4)+sci8_line('M242 130H252',sci8_ink,2)+sci8_t(180,200,'water and paddles')+sci8_t(180,22,'weights fall, paddles turn'));
+
+S('sci8_bounce',sci8_bg(140)+sci8_line('M16 120H344')+sci8_line('M60 30V118',sci8_ink,1.5,'stroke-dasharray="4 4"')+sci8_line('M60 30Q100 40 120 118Q150 52 200 52','#2f7de1',3)+[[60,28],[120,112],[200,52]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="9" fill="#ef5f6b" stroke="${sci8_ink}" stroke-width="2"/>`).join('')+sci8_t(78,22,'2.0 m','style="text-anchor:start"')+sci8_t(218,56,'1.5 m','style="text-anchor:start"')+sci8_t(120,136,'bonk: heat and sound'));
+
+const sci8_mug=(x,y,lid)=>`<path d="M${x} ${y}h52v46q0 10-10 10h-32q-10 0-10-10z" fill="#fff" stroke="${sci8_ink}" stroke-width="2.5"/>`+sci8_line(`M${x+52} ${y+10}q20 0 16 16q-3 12-16 12`,sci8_ink,3)+`<rect x="${x+4}" y="${y+4}" width="44" height="10" fill="#8a5a3a"/>`+(lid?`<rect x="${x-4}" y="${y-8}" width="60" height="10" rx="4" fill="#2f7de1" stroke="${sci8_ink}" stroke-width="2"/>`:sci8_line(`M${x+15} ${y-6}q-8-10 0-18t0-16M${x+37} ${y-6}q-8-10 0-18t0-16`,'#9aa3b2',3));
+S('sci8_cocoa',sci8_bg(180,'#fff0e2')+sci8_who('j','happy',14,70,100)+sci8_mug(160,100,false)+`<rect x="262" y="44" width="12" height="96" rx="6" fill="#fff" stroke="${sci8_ink}" stroke-width="2"/><circle cx="268" cy="146" r="12" fill="#ef5f6b" stroke="${sci8_ink}" stroke-width="2"/>`+sci8_line('M268 142V60','#ef5f6b',6)+sci8_t(282,66,'70 °C: after','style="text-anchor:start"')+sci8_t(282,128,'10 °C: tap','style="text-anchor:start"')+sci8_t(186,174,'0.25 kg of water'));
+
+S('sci8_systems',sci8_bg(190)+[['open',34],['closed',154],['isolated',274]].map(([n,x],i)=>{const cx=x+26;return sci8_t(cx,180,n,'style="font-size:14px"')+
+ (i===0?sci8_mug(x,90,false):i===1?`<path d="M${x+14} 68h24v14l10 12v52h-44v-52l10-12z" fill="#cfeaff" stroke="${sci8_ink}" stroke-width="2.5"/><rect x="${x+12}" y="58" width="28" height="11" fill="#2f7de1" stroke="${sci8_ink}" stroke-width="2"/>`:`<rect x="${x+6}" y="72" width="40" height="76" rx="10" fill="#9aa3b2" stroke="${sci8_ink}" stroke-width="5"/><rect x="${x+12}" y="56" width="28" height="18" rx="4" fill="#ef5f6b" stroke="${sci8_ink}" stroke-width="2"/>`)+
+ (i<2?sci8_arrow(cx+30,120,cx+52,96,'#c9414c')+sci8_t(cx+40,88,'heat','fill="#c9414c"'):'')}).join('')+sci8_t(60,28,'steam out','fill="#5b6576"')+sci8_t(180,28,'sealed')+sci8_t(300,28,'sealed, wrapped'));
+
+S('sci8_heater',sci8_bg(170)+[[60,'0.10 kg','4180 J',10],[180,'0.20 kg','4180 J',5],[300,'0.10 kg','8360 J',20]].map(([x,m,q,d])=>`<rect x="${x-34}" y="${d===5?46:70}" width="68" height="${d===5?66:42}" fill="#cfeaff" stroke="${sci8_ink}" stroke-width="2.5"/>`+sci8_line(`M${x-18} 36V98h8l5-8 7 8 6-8 8 8V36`,'#ef5f6b',2.5)+sci8_t(x,130,m)+sci8_t(x,146,q+' in')+sci8_t(x,163,'rise '+d+' °C','fill="#c9414c"')).join('')+sci8_t(180,22,'same water, three tests'));
+
+S('sci8_thermo',sci8_bg(150)+[[90,'start 10 °C',20],[230,'final 70 °C',80]].map(([x,n,h])=>`<rect x="${x}" y="20" width="14" height="96" rx="7" fill="#fff" stroke="${sci8_ink}" stroke-width="2"/><circle cx="${x+7}" cy="122" r="12" fill="#ef5f6b" stroke="${sci8_ink}" stroke-width="2"/>`+sci8_line(`M${x+7} 118V${114-h}`,'#ef5f6b',7)+sci8_t(x+7,147,n)).join('')+sci8_line('M104 94H230M104 34H230',sci8_ink,1.5,'stroke-dasharray="4 4"')+sci8_arrow(167,92,167,36,'#0e7c75')+sci8_t(159,68,'ΔT = 60 °C','style="text-anchor:end"'));
+
+S('sci8_dam',sci8_bg(200,'#dff0ff')+`<path d="M0 44H130V160H0Z" fill="#7cc4ff"/><path d="M0 160H130V172H250V186H360V200H0Z" fill="#c9a27a" stroke="${sci8_ink}" stroke-width="2"/><path d="M130 34H156L206 172H130Z" fill="#cfd6e2" stroke="${sci8_ink}" stroke-width="2.5"/><path d="M250 172H360V186H250Z" fill="#7cc4ff"/>`+
+ sci8_line('M126 70L212 156H252','#2f7de1',9)+`<circle cx="222" cy="156" r="15" fill="#ffc93c" stroke="${sci8_ink}" stroke-width="2.5"/>`+sci8_line('M222 143V169M209 156H235M213 147L231 165M231 147L213 165')+`<rect x="208" y="104" width="30" height="24" rx="4" fill="#ef5f6b" stroke="${sci8_ink}" stroke-width="2"/>`+sci8_line('M223 141V128',sci8_ink,4)+sci8_line('M238 114L290 60M290 90V38M276 44H304M290 60L340 50',sci8_ink,2)+
+ sci8_arrow(60,46,60,170,'#0e7c75')+sci8_t(68,110,'50 m','style="text-anchor:start"')+sci8_t(62,30,'reservoir: PE')+sci8_t(222,197,'turbine: KE')+sci8_t(244,120,'generator','style="text-anchor:start"')+sci8_t(304,28,'power lines'));
+
+S('sci8_co2',sci8_bg(180)+[['coal',820],['natural gas',490],['solar',48],['hydro',24],['wind',11]].map(([n,v],i)=>{const y=14+i*32,w=v*.28;return sci8_t(88,y+16,n,'style="text-anchor:end"')+`<rect x="96" y="${y+2}" width="${w}" height="20" fill="${i<2?'#ef5f6b':'#16a39a'}" stroke="${sci8_ink}" stroke-width="1.2"/>`+sci8_t(102+w,y+17,v,'style="text-anchor:start"')}).join(''));
+
+S('sci8_rev',sci8_bg(110,'#ece6ff')+[[20,'height','mgh','#e2eeff'],[132,'motion','½mv²','#fdecee'],[244,'heat','mcΔT','#fff2c4']].map(([x,n,f,c])=>`<rect x="${x}" y="24" width="96" height="62" rx="12" fill="${c}" stroke="${sci8_ink}" stroke-width="2"/>`+sci8_t(x+48,48,n)+sci8_t(x+48,72,f,'style="font-size:17px"')).join('')+sci8_t(180,104,'all in joules'));
+
+S('sci8_boss',sci8_bg(140,'#2b1d33')+`<path d="M180 14l16 28 34-14-12 34 34 12-34 16 14 34-36-12-16 24-16-24-36 12 14-34-34-16 34-12-12-34 34 14z" fill="#9fd3ff" stroke="${sci8_ink}" stroke-width="3" stroke-linejoin="round"/>`+sci8_line('M160 62l16 8M200 62l-16 8',sci8_ink,4)+sci8_line('M162 98l8-8 10 8 10-8 8 8',sci8_ink,3)+sci8_who('j','point',20,50,80)+sci8_who('d','point',262,50,80));
+
+S('sci8_clear',sci8_bg(110,'#fff6d9')+sci8_who('j','happy',90,14,84)+sci8_who('d','happy',186,14,84)+[[36,30],[60,80],[310,34],[330,82],[180,20]].map(([x,y])=>`<text x="${x}" y="${y}" font-size="22" fill="#e79b00" text-anchor="middle">★</text>`).join(''));
+
+/* boss HP: a quarter off for each boss problem opened */
+{const boss=[...document.querySelectorAll('.boss .prob')];boss.forEach(p=>p.addEventListener('click',e=>{if(!e.target.closest('button'))return;p.dataset.hit=1;sci8_hp.style.setProperty('--hp',(100-25*boss.filter(q=>q.dataset.hit).length)+'%')}))}
+
+/* skater simulator: 50 kg, 2.0 m half-pipe, total 980 J; rough ramp turns up to 196 J into thermal energy */
+function sci8_sim(){
+ const rough=sci8_rough.checked;let x=sci8_pos.value/100;const stopped=rough&&x>=.9;if(stopped)x=.9;
+ const pe=980*x*x,th=rough?98*(x+1):0,ke=Math.max(0,980-pe-th),h=2*x*x,v=Math.sqrt(2*ke/50);
+ S('sci8_sim',sci8_bg(160,'#fff7e0')+sci8_line('M14 46H346','#5b6576',1.5,'stroke-dasharray="5 4"')+sci8_t(180,40,'start height 2.0 m','fill="#5b6576"')+sci8_ramp(136,90,rough?'#b08a66':'#c9a27a')+sci8_skater(sci8_px(x),sci8_py(x,136,90),sci8_tilt(x,90))+(stopped?sci8_t(180,66,'stops here: no KE left','fill="#c9414c"'):''));
+ const base=132,k=.1;
+ S('sci8_simbars',sci8_bg(170)+sci8_line(`M14 ${base-98}H346`,sci8_ink,1.5,'stroke-dasharray="6 4"')+[['PE',pe,sci8_col[0]],['KE',ke,sci8_col[1]],['thermal',th,sci8_col[2]],['total',980,'#16a39a']].map(([n,val,c],i)=>sci8_bar(34+i*80,base,val,k,c,Math.round(val)+' J',52)+sci8_t(60+i*80,base+18,n)).join(''));
+ sci8_h.textContent=h.toFixed(2)+' m';sci8_v.textContent=v.toFixed(1)+' m/s'}
+sci8_pos.oninput=sci8_rough.onchange=sci8_sim;sci8_sim();
+</script>
+</body>
+</html>

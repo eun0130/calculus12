@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Anatomy &amp; Physiology 12, Chapter 7: Homeostasis</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=STIX+Two+Text:ital,wght@0,500;1,500&family=Bangers&display=swap">
+<link rel="stylesheet" href="book.css">
+<style>
+/* comic parts (mock-up; move to book.css when approved) */
+.pg{background:radial-gradient(#e9eef5 1px,transparent 1.2px) 0 0/12px 12px,#fff}
+.cm{border:2.5px solid #1d2433;border-radius:10px;background:#fff;padding:10px;box-shadow:3px 3px 0 #1d2433}
+.cm+.cm{margin-top:12px}
+.nar{display:inline-block;background:var(--sun);border:2px solid #1d2433;font-weight:800;font-size:13px;padding:2px 8px;border-radius:4px;transform:rotate(-1deg);margin-bottom:6px}
+.say{display:flex;gap:8px;align-items:flex-end;margin-top:8px}
+.say.j{flex-direction:row-reverse}
+.say>svg{flex:none;width:62px;height:62px}
+.say.big>svg{width:96px;height:96px}
+.say>div{position:relative;background:#fff;border:2px solid #1d2433;border-radius:18px;padding:7px 11px;font-size:15px;line-height:1.5;max-width:calc(100% - 70px)}
+.say.big>div{max-width:calc(100% - 104px)}
+.say.d>div{border-bottom-left-radius:4px;background:#eafaf8}
+.say.j>div{border-bottom-right-radius:4px;background:#fff7e0}
+.say>div b.who{display:block;font-size:11px;letter-spacing:.04em;color:var(--dim)}
+.say.shout>div{border-width:3px;font-weight:700}
+.sfx{font-family:Bangers,Impact,sans-serif;letter-spacing:1px;color:var(--coral);font-size:30px;line-height:1;-webkit-text-stroke:1px #1d2433;transform:rotate(-6deg);display:inline-block}
+.sfx.s{font-size:22px}
+.board{background:#21473f;color:#f3f7f1;border:6px solid #a8743f;border-radius:8px;padding:12px;box-shadow:3px 3px 0 #1d2433;font-size:15px}
+.board h4{font-family:Bangers,Impact,sans-serif;letter-spacing:1px;font-size:22px;color:#ffe48a;font-weight:400}
+.board .m{color:#fff}
+.board .eq{font-size:1.3em}
+.board .fr>span:first-child{border-color:#fff}
+.board .rt>span{border-color:#fff}
+.board small{color:#cfe3d8}
+.thought{border-style:dashed}
+.cover{background:linear-gradient(160deg,#16a39a,#37c6b6 60%,#ffe48a);color:#fff;text-align:left;position:relative}
+.cover h1{font-family:Bangers,Impact,sans-serif;letter-spacing:1.5px;font-size:46px;line-height:.95;font-weight:400;-webkit-text-stroke:1.2px #1d2433;color:#fff}
+.cover .ep{font-weight:900;font-size:15px;color:#1d2433;background:#fff;border:2px solid #1d2433;display:inline-block;padding:1px 8px;border-radius:4px}
+.cover .six{position:absolute;right:12px;top:4px;font-family:Bangers,Impact,sans-serif;font-size:84px;line-height:1;color:#ffe48a;-webkit-text-stroke:2px #1d2433}
+.cast{display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:13px}
+.cast>div{display:flex;gap:6px;align-items:center;background:var(--card);border-radius:10px;padding:6px}
+.cast svg{width:52px;height:52px;flex:none}
+.mc .fb svg{width:36px;height:36px;float:left;margin:0 6px 0 0}
+.ex{box-shadow:3px 3px 0 #1d2433;border:2.5px solid #1d2433}
+.ex h4 em{font-style:normal;font-size:11px;font-weight:800;color:#fff;background:var(--violet);border-radius:5px;padding:1px 6px;margin-left:4px;vertical-align:2px}
+.ex h4 em.on{background:var(--teal)}.ex h4 em.tr{background:var(--coral)}
+.prob{background:#fff;border:2.5px solid #1d2433;border-radius:10px;padding:10px;box-shadow:3px 3px 0 #1d2433}
+.warn{box-shadow:3px 3px 0 #1d2433}
+.together,.further{box-shadow:3px 3px 0 #1d2433;border:2.5px solid #1d2433}
+.further{border-radius:10px}
+/* wrong and right ideas */
+.no{color:#d23c4a;font-weight:700}.no::before{content:"✗ ";font-weight:900}
+.yes{color:var(--teal2);font-weight:700}.yes::before{content:"✓ ";font-weight:900}
+.together .done{display:none;margin-top:8px;color:var(--teal2);font-weight:700}
+.together .blank,.picks button{font-family:Inter,sans-serif;font-size:14px}
+.mc .fb svg{width:36px;height:36px;float:left;margin:0 6px 0 0}
+.ex h4 em{white-space:nowrap;font-style:normal;font-size:11px;font-weight:800;color:#fff;background:var(--violet);border-radius:5px;padding:1px 6px;margin-left:4px;vertical-align:2px}
+.ex .sol>b{color:var(--coral);margin-right:6px}
+.ex ol,.prob ol,.board ol,.box ol{padding-left:20px}
+.ready{padding:8px 12px}.ready h4{font-size:15px;margin-bottom:2px}
+.review .prob{padding:8px 10px}.review .mc button{padding:5px 10px}
+.mc{grid-template-columns:minmax(0,1fr)}
+.tool label{font-size:14px;font-weight:700;display:block;margin-top:6px}
+.boss .strip{background:linear-gradient(90deg,#3a1d2b,#7a2335);color:#fff}
+.boss .strip h1{color:#ffe48a;font-family:Bangers,Impact,sans-serif;letter-spacing:1.5px;font-weight:400;font-size:30px}
+.boss .strip small{color:#ffc0c8}.boss .strip .n{color:#ffe48a;font-size:30px}
+.boss .prob{border-color:#7a2335;box-shadow:3px 3px 0 #7a2335}
+</style>
+</head>
+<body>
+<div id="book">
+
+<section class="pg" data-t="Cover">
+ <div class="cm cover">
+  <span class="six">7</span>
+  <span class="ep">ANATOMY &amp; PHYSIOLOGY 12</span>
+  <h1>Homeo&shy;stasis</h1>
+  <p style="color:#1d2433;font-weight:700">The body’s thermostat</p>
+  <svg class="fig" viewBox="0 0 360 180" id="cover"></svg>
+ </div>
+ <div class="quote">On January 1 the sea at English Bay is usually only 5 to 7 °C. A swimmer jumps in, but deep inside stays close to 37 °C. How?<small>The answer is on page 10.</small></div>
+ <div class="cast">
+  <div><svg viewBox="0 0 80 80" data-who="j" data-mood="happy"></svg><span><b>Jun</b><br>Grade 12. Hates cold water.</span></div>
+  <div><svg viewBox="0 0 80 80" data-who="d" data-mood="happy"></svg><span><b>Professor Delta</b><br>Δ means change. The body fights some Δ.</span></div>
+ </div>
+ <div class="mapc">
+  <div><b>01</b>Levels of organization<em data-go="01" style="margin-left:auto;color:var(--dim);font-style:normal"></em></div>
+  <div><b>02</b>Negative feedback<em data-go="02" style="margin-left:auto;color:var(--dim);font-style:normal"></em></div>
+  <div><b style="color:var(--blue)">⚙</b>Tool: body thermostat<em data-go="Tool" style="margin-left:auto;color:var(--dim);font-style:normal"></em></div>
+  <div><b>03</b>Positive feedback<em data-go="03" style="margin-left:auto;color:var(--dim);font-style:normal"></em></div>
+  <div><b style="color:var(--coral)">✦</b>Explore and connect<em data-go="Explore" style="margin-left:auto;color:var(--dim);font-style:normal"></em></div>
+  <div><b style="color:var(--violet)">✔</b>Review and boss battle<em data-go="Review" style="margin-left:auto;color:var(--dim);font-style:normal"></em></div>
+ </div>
+ <div class="hint">Swipe left or tap Next to turn the page →</div>
+</section>
+
+<section class="pg" data-t="Get ready">
+ <div class="cm">
+  <span class="nar">January 1, on the beach</span>
+  <div class="say j" data-mood="confused"><div>People run <i>into</i> the sea in January. Why don’t they just turn into ice pops?</div></div>
+  <div class="say d" data-mood="happy"><div>Your body defends its inside. First, six quick checks from earlier classes. Tap to see.</div></div>
+ </div>
+ <div class="ready"><div class="from">Science 8 · Cells</div><h4>1 &nbsp;What is the smallest living unit?</h4>
+  <div class="part"><button class="reveal" data-a="The <b>cell</b>. Molecules and organelles are smaller, but they are not alive on their own.">Show answer</button></div></div>
+ <div class="ready"><div class="from">Life Sciences 11 · Organelles</div><h4>2 &nbsp;Which organelle releases most of a cell’s usable energy (ATP)?</h4>
+  <div class="part"><button class="reveal" data-a="The <b>mitochondrion</b>, by cellular respiration. Some of that energy leaves as heat.">Show answer</button></div></div>
+ <div class="ready"><div class="from">Chapter 1 · Acids and bases</div><h4>3 &nbsp;pH falls from 7.4 to 7.2. More acidic or less?</h4>
+  <div class="part"><button class="reveal" data-a="<b>More acidic</b>. A lower pH means more hydrogen ions (H⁺).">Show answer</button></div></div>
+ <div class="ready"><div class="from">Chapter 2 · Enzymes</div><h4>4 &nbsp;What can happen to an enzyme that gets far too hot?</h4>
+  <div class="part"><button class="reveal" data-a="It <b>denatures</b>: it loses its shape, so it stops working well.">Show answer</button></div></div>
+ <div class="ready"><div class="from">Chapter 3 · Membranes</div><h4>5 &nbsp;What is diffusion?</h4>
+  <div class="part"><button class="reveal" data-a="Particles spread from where they are <b>more</b> concentrated to where they are <b>less</b> concentrated.">Show answer</button></div></div>
+ <div class="ready"><div class="from">Science 10 · Reactions</div><h4>6 &nbsp;Name the two waste products of cellular respiration.</h4>
+  <div class="part"><button class="reveal" data-a="<b>Carbon dioxide</b> and <b>water</b>. More exercise means more CO₂.">Show answer</button></div></div>
+</section>
+
+<!-- episode 1 -->
+<section class="pg" data-t="01 Levels of organization" data-ep="1">
+ <div class="strip"><div class="n">01</div><div><small>Episode 1</small><h1>Levels of organization</h1></div></div>
+ <div class="goal"><b>Learning<br>goal</b><div>Order the levels from molecule to organism, and explain how they work together to keep the inside steady.</div></div>
+ <div class="cm">
+  <span class="nar">Polar Bear Swim, English Bay</span>
+  <svg class="fig" viewBox="0 0 360 170" id="bay"></svg>
+  <div class="say j" data-mood="wow"><div><span class="sfx">SPLASH!</span> C-c-cold! Which part of me noticed first?</div></div>
+  <div class="say d" data-mood="point"><div>Sensors in your skin. Then nerves, your brain, your muscles. No single cell can do this alone. It takes a team, built in layers.</div></div>
+ </div>
+ <div class="think"><div class="tag">Think first</div>
+  <div class="q"><b>1</b><div>Your teeth chatter. Which tissue is doing the work? <button class="reveal" data-a="<b>Muscle tissue</b>. Fast, small contractions (shivering) release heat.">Answer</button></div></div>
+  <div class="q"><b>2</b><div>Is the heart one tissue or several? <button class="reveal" data-a="<b>Several</b>: muscle, connective, nervous and a lining (epithelial). That makes it an organ.">Answer</button></div></div>
+ </div>
+</section>
+
+<section class="pg" data-t="01 From molecules to you" data-ep="1">
+ <p class="lead">A living body is organized from micro (very small) to macro (large). Each level is built from the one before and can do new things.</p>
+ <svg class="fig" viewBox="0 0 360 340" id="ladder"></svg>
+ <div class="board"><h4>The levels</h4>
+  <b>molecule → organelle → cell → tissue → organ → organ system → organism</b><br>
+  <small><b>Organelle:</b> a small structure in a cell with its own job. <b>Tissue:</b> similar cells working together. <b>Organ:</b> two or more tissue types with one main job. <b>Organ system:</b> organs that work as a team. <b>Organism:</b> one whole living thing.</small>
+ </div>
+ <table class="tbl"><tr><th>Tissue type</th><th>Main job</th><th>Where</th></tr>
+  <tr><td>Epithelial</td><td>covers and lines</td><td>skin surface, gut lining</td></tr>
+  <tr><td>Connective</td><td>supports and joins</td><td>bone, blood, tendon</td></tr>
+  <tr><td>Muscle</td><td>contracts</td><td>legs, heart, gut wall</td></tr>
+  <tr><td>Nervous</td><td>sends signals</td><td>brain, nerves</td></tr></table>
+</section>
+
+<section class="pg" data-t="01 Homeostasis: the steady inside" data-ep="1">
+ <div class="box"><h4>Definition: homeostasis</h4><div>
+  <b>Homeostasis</b> is the process of keeping the body’s internal conditions within a narrow, healthy range while the outside changes.
+  <br><span style="font-size:14px;color:var(--dim)">The <b>internal environment</b> is the blood and the fluid around your cells. <b>Set point</b>: the value the body holds it near.</span></div></div>
+ <table class="tbl"><tr><th>Condition</th><th>Typical range</th></tr>
+  <tr><td>Core body temperature</td><td>about 36.5 to 37.5 °C</td></tr>
+  <tr><td>Blood pH</td><td>7.35 to 7.45</td></tr>
+  <tr><td>Fasting blood glucose</td><td>about 4 to 6 mmol/L</td></tr></table>
+ <h2 class="sec">How we know</h2>
+ <svg class="fig" viewBox="0 0 360 150" id="hotroom"></svg>
+ <p style="font-size:15px">In 1774–1775 the doctor Charles Blagden and his co-workers (and a dog) went into a dry room heated above 100 °C, once up to about 127 °C. A raw steak left in the room cooked. Their own bodies stayed far cooler than the air, close to normal. Something inside was actively removing heat. (Never try this.)</p>
+ <div class="side"><b>History</b><span>Claude Bernard (France, 1800s) wrote about the steady “internal environment”. Walter Cannon (USA) named it <b>homeostasis</b> in the 1920s.</span></div>
+ <div class="side tip"><b>Why it matters</b><span>Enzymes are proteins with a shape. Too hot or the wrong pH, and the shape changes. Cell reactions then slow or fail.</span></div>
+</section>
+
+<section class="pg" data-t="01 Organ systems work together" data-ep="1">
+ <h2 class="sec">A team of systems</h2>
+ <svg class="fig" viewBox="0 0 360 250" id="team"></svg>
+ <div class="cap">Every system gives something to the blood or takes something from it.</div>
+ <div class="ex"><h4><span>Example 1</span>Put in order, smallest first: tissue, protein, person, stomach, muscle cell, digestive system, mitochondrion</h4><div class="sol">
+  <b>Solution</b>Name the level of each one first.
+  <span class="why">protein = molecule, mitochondrion = organelle, muscle cell = cell, stomach = organ.</span>
+  <div class="ans">protein → mitochondrion → muscle cell → tissue → stomach → digestive system → person</div></div></div>
+ <div class="ex"><h4><span>Example 2</span>Is blood a tissue or an organ?</h4><div class="sol">
+  <b>Solution</b>Blood is red cells, white cells and platelets in a liquid called plasma.
+  <span class="why">An organ needs two or more tissue types built into one structure. Blood is one type: connective.</span>
+  <div class="ans">A connective tissue</div></div></div>
+ <div class="ex"><h4><span>Example 3</span>A red blood cell is about 7 µm wide. About how many fit side by side in 1 mm?</h4><div class="sol">
+  <b>Solution</b>Change to the same unit: 1 mm = 1000 µm (micrometres).
+  <span class="why">Divide the length by the width of one cell.</span>
+  <m>1000 ÷ 7 = 142.9</m>
+  <span class="why">7 µm is only a rough, typical size, so give a rounded answer, not 142.9.</span>
+  <div class="ans">about 140 cells</div></div></div>
+</section>
+
+<section class="pg" data-t="01 Practice and mistakes" data-ep="1">
+ <div class="prob"><h4>Problem 1 &nbsp;Name the level</h4>
+  <div class="parts">
+   <div class="part">(1) insulin <button class="reveal" data-a="<b>Molecule</b>: it is a protein hormone.">Answer</button></div>
+   <div class="part">(2) nucleus <button class="reveal" data-a="<b>Organelle</b>: a structure inside a cell that holds the DNA.">Answer</button></div>
+   <div class="part">(3) a neuron <button class="reveal" data-a="<b>Cell</b>: one nerve cell. Many neurons with support cells make nervous tissue.">Answer</button></div>
+   <div class="part">(4) the skin <button class="reveal" data-a="<b>Organ</b>: it has epithelial, connective, muscle and nervous tissue.">Answer</button></div>
+   <div class="part">(5) heart, blood vessels and blood <button class="reveal" data-a="<b>Organ system</b>: the cardiovascular system. They share one job, moving substances around.">Answer</button></div>
+   <div class="part">(6) In the cold swim, name two systems that help. <button class="reveal" data-a="<b>Nervous</b> (sensors and brain send signals) and <b>muscular</b> (shivering makes heat). Cardiovascular also: skin vessels narrow.">Answer</button></div>
+  </div></div>
+ <div class="cm">
+  <div class="say j" data-mood="happy"><div>Homeostasis means my body never changes. Easy!</div></div>
+  <div class="say d" data-mood="sad"><div><span class="sfx s">Bzzt!</span> It changes all the time, a little, then gets pulled back.</div></div>
+ </div>
+ <div class="warn"><h4>Common mistake: “steady” means “frozen”</h4>
+  <p class="no">Core temperature is exactly 37.0 °C every second.</p>
+  <p class="yes">It moves up and down in a small range around the set point.</p>
+  <p style="font-size:14.5px">For example, it is usually a bit lower early in the morning than in the evening. <b>Rule:</b> homeostasis is a range held by constant correction.</p></div>
+ <div class="further"><div class="tag">Think further</div>
+  <p>One cell in a pond has no organ systems. How can it still keep its inside steady?</p>
+  <div class="part"><button class="reveal" data-a="Its membrane controls what enters and leaves, and its organelles do the jobs. For example, some freshwater cells pump out extra water.">Show idea</button></div></div>
+</section>
+
+<!-- episode 2 -->
+<section class="pg" data-t="02 Negative feedback" data-ep="2">
+ <div class="strip"><div class="n">02</div><div><small>Episode 2</small><h1>Negative feedback</h1></div></div>
+ <div class="goal"><b>Learning<br>goal</b><div>Name the five parts of a feedback loop and show how negative feedback returns a value to its set point.</div></div>
+ <div class="cm">
+  <span class="nar">A hot August hike, North Shore</span>
+  <svg class="fig" viewBox="0 0 360 170" id="hike"></svg>
+  <div class="say j" data-mood="sad"><div>My face is red and I am dripping. My body is broken!</div></div>
+  <div class="say d" data-mood="happy"><div>It is working perfectly. Sweat and a red face are your cooling team.</div></div>
+ </div>
+ <div class="think"><div class="tag">Think first</div>
+  <div class="q"><b>1</b><div>How does sweat cool you? <button class="reveal" data-a="Water needs energy to <b>evaporate</b>. It takes that heat from your skin.">Answer</button></div></div>
+  <div class="q"><b>2</b><div>When you cool back down, what should the sweating do? <button class="reveal" data-a="<b>Slow down</b>. The signal that started it has gone.">Answer</button></div></div>
+ </div>
+</section>
+
+<section class="pg" data-t="02 The five parts of a loop" data-ep="2">
+ <div class="board"><h4>Negative feedback</h4>
+  A change sets off a response that <b>opposes</b> (reverses) that change.
+  <ol><li><b>Stimulus</b>: the change.</li><li><b>Receptor</b>: senses it.</li><li><b>Control centre</b>: compares with the set point and decides.</li><li><b>Effector</b>: a muscle or gland that acts.</li><li><b>Response</b>: what the action does.</li></ol>
+  <small>“Negative” means “pushes back”. It does not mean “bad”.</small></div>
+ <svg class="fig" viewBox="0 0 360 260" id="loopGen"></svg>
+ <div class="cap">The last arrow closes the loop: the response changes the stimulus.</div>
+ <h2 class="sec">Why it settles</h2>
+ <p style="font-size:15px">The response is large when the value is far from the set point, and small when it is near. So the gap shrinks, and the action fades out. A simple model: the gap halves every 10 minutes.</p>
+ <table class="tbl"><tr><th>time (min)</th><td>0</td><td>10</td><td>20</td><td>30</td></tr>
+  <tr><th>gap (°C)</th><td>2.0</td><td>1.0</td><td>0.5</td><td>0.25</td></tr>
+  <tr><th>temperature (°C)</th><td>39.0</td><td>38.0</td><td>37.5</td><td>37.25</td></tr></table>
+</section>
+
+<section class="pg" data-t="02 Too hot, too cold" data-ep="2">
+ <p class="lead">The control centre for temperature is the <b>hypothalamus</b>, a small region of the brain. Temperature receptors sit in the skin and in the hypothalamus itself.</p>
+ <svg class="fig" viewBox="0 0 360 260" id="loopHot"></svg>
+ <div class="cap">Too hot: lose more heat. <b>Vasodilation</b> = skin blood vessels widen.</div>
+ <svg class="fig" viewBox="0 0 360 260" id="loopCold"></svg>
+ <div class="cap">Too cold: save and make heat. <b>Vasoconstriction</b> = skin blood vessels narrow.</div>
+ <div class="side tip"><b>Cover answer</b><span>In the cold sea, vessels near the skin narrow and muscles shiver. The core is protected for a while, but water removes heat fast, so swimmers get out soon.</span></div>
+</section>
+
+<section class="pg tool" data-t="Tool: body thermostat">
+ <div class="strip"><div class="n">⚙</div><div><small>Simulation</small><h1>Body thermostat</h1></div></div>
+ <p style="font-size:15px">Pick a starting core temperature. Then slide time and watch the loop pull it back to the 37 °C set point. Switch the loop off to see the difference. This is a simple model, not real patient data.</p>
+ <svg class="fig" viewBox="0 0 360 210" id="tool"></svg>
+ <label>Starting temperature: <span id="v0"></span> °C<input type="range" id="s0" min="35.5" max="39" step="0.1" value="39"></label>
+ <label>Time: <span id="vt"></span> min<input type="range" id="st" min="0" max="60" step="1" value="10"></label>
+ <label>Gap halves every <span id="vh"></span> min<input type="range" id="sh" min="5" max="30" step="1" value="10"></label>
+ <label><input type="checkbox" id="on" checked> Feedback loop on</label>
+ <div class="read"><div>Temperature now<b id="rT"></b></div><div>Gap from 37 °C<b id="rG"></b></div></div>
+ <div class="cm"><div class="say d" data-mood="point"><div id="rMsg"></div></div></div>
+ <div class="further"><div class="tag">Try it</div>
+  <p>Start at 36.0 °C with a 10 min halving time. When is the gap 0.25 °C?</p>
+  <div class="part"><button class="reveal" data-a="The gap goes 1.0 → 0.5 → 0.25. That is two halvings: <b>20 min</b>, at 36.75 °C.">Show idea</button></div></div>
+</section>
+
+<section class="pg" data-t="02 A big lunch: blood glucose" data-ep="2">
+ <div class="cm"><span class="nar">SkyTrain food court, noon</span>
+  <div class="say j" data-mood="happy"><div>Rice bowl, bun and juice. Where does all that sugar go?</div></div>
+  <div class="say d" data-mood="point"><div>Into your blood as <b>glucose</b>. Then your <b>pancreas</b> gets to work.</div></div></div>
+ <svg class="fig" viewBox="0 0 360 200" id="gluc"></svg>
+ <table class="tbl"><tr><th>min after lunch</th><td>0</td><td>30</td><td>60</td><td>90</td><td>120</td></tr>
+  <tr><th>glucose (mmol/L)</th><td>5.0</td><td>7.5</td><td>7.0</td><td>5.8</td><td>5.0</td></tr></table>
+ <div class="cap">Model (sample) values showing the usual shape in a person without diabetes. Not real patient data.</div>
+ <div class="box"><h4>Two hormones with opposite jobs</h4><div style="font-size:15px">
+  A <b>hormone</b> is a chemical messenger carried in the blood.<br>
+  <b>Insulin</b> (from beta cells): glucose <b>high</b>. Muscle and fat cells take up more glucose; the liver stores it as <b>glycogen</b> (a long chain of glucose).<br>
+  <b>Glucagon</b> (from alpha cells): glucose <b>low</b>. The liver breaks glycogen down and releases glucose.</div></div>
+ <svg class="fig" viewBox="0 0 360 274" id="loopGluc"></svg>
+ <h2 class="sec">How we know</h2>
+ <p style="font-size:15px">In 1889, removing a dog’s pancreas was found to cause diabetes. In 1921, in Toronto, Frederick Banting and Charles Best showed that an extract from the pancreas lowered a diabetic dog’s high blood sugar. The active substance was insulin.</p>
+</section>
+
+<section class="pg" data-t="02 Breathing and CO2" data-ep="2">
+ <h2 class="sec">Blood carbon dioxide</h2>
+ <p style="font-size:15px">Working muscles make CO₂. In blood, CO₂ joins water and forms carbonic acid, which releases H⁺:</p>
+ <div class="board" style="text-align:center">CO₂ + H₂O ⇌ H₂CO₃ ⇌ H⁺ + HCO₃⁻<br><small>More CO₂ → more H⁺ → lower pH. The sign ⇌ means it can go both ways.</small></div>
+ <svg class="fig" viewBox="0 0 360 260" id="loopCO2"></svg>
+ <p style="font-size:15px"><b>Chemoreceptors</b> (chemical sensors) are in the brain stem and in large arteries near the heart and neck. The control centre is the <b>medulla oblongata</b> in the brain stem.</p>
+ <div class="see"><b>See</b><div style="font-size:14.5px">Hold your breath for a short moment and you feel a growing urge to breathe. That urge comes mostly from rising CO₂, not from missing oxygen.</div></div>
+</section>
+
+<section class="pg" data-t="02 Examples" data-ep="2">
+ <div class="ex"><h4><span>Example 4</span>Label the loop: Jun steps out of the sea and shivers</h4><div class="sol">
+  <b>Solution</b>Start with the change, then follow the signal.
+  <ol><li>Stimulus: body temperature falls.</li><li>Receptor: temperature receptors in skin and hypothalamus.</li><li>Control centre: hypothalamus.</li><li>Effector: skeletal muscles.</li><li>Response: shivering releases heat; temperature rises.</li></ol>
+  <span class="why">The response (warming) is opposite to the stimulus (cooling), so it is negative feedback.</span>
+  <div class="ans">negative feedback</div></div></div>
+ <div class="ex"><h4><span>Example 5</span>Use the lunch table. How much does glucose rise, and when is it back?</h4><div class="sol">
+  <b>Solution</b>The start is 5.0 and the highest value is 7.5.
+  <m>7.5 − 5.0 = 2.5</m> mmol/L
+  <span class="why">It returns to 5.0 at 120 min. While glucose is high, insulin is high and glucagon is low.</span>
+  <div class="ans">rises 2.5 mmol/L; back after 2 hours</div></div></div>
+ <div class="ex"><h4><span>Example 6</span>Jun sprints for a bus. Why does breathing speed up, and why does it slow again?</h4><div class="sol">
+  <b>Solution</b>Muscles respire faster, so blood CO₂ rises and pH falls a little.
+  <span class="why">Chemoreceptors sense this. The medulla tells the diaphragm and rib muscles to work faster and deeper.</span>
+  More CO₂ leaves through the lungs, so pH rises back.
+  <span class="why">With the stimulus gone, the signal to breathe hard fades.</span>
+  <div class="ans">CO₂ up → breathe more → CO₂ down</div></div></div>
+</section>
+
+<section class="pg" data-t="02 Disease: diabetes" data-ep="2">
+ <h2 class="sec">When a loop breaks</h2>
+ <p style="font-size:15px">A <b>disease</b> can be seen as homeostasis out of balance. In <b>diabetes mellitus</b> the glucose loop does not work well, so blood glucose stays high.</p>
+ <svg class="fig" viewBox="0 0 360 200" id="diab"></svg>
+ <table class="tbl"><tr><th>min after meal</th><td>0</td><td>30</td><td>60</td><td>90</td><td>120</td></tr>
+  <tr><th>typical (mmol/L)</th><td>5.0</td><td>7.5</td><td>7.0</td><td>5.8</td><td>5.0</td></tr>
+  <tr><th>untreated diabetes</th><td>8.0</td><td>12.0</td><td>14.0</td><td>13.0</td><td>12.0</td></tr></table>
+ <div class="cap">Model (sample) values for comparing shapes. Not real patient data and not for diagnosing anyone.</div>
+ <table class="tbl"><tr><th></th><th>Type 1</th><th>Type 2</th></tr>
+  <tr><th>broken part</th><td>beta cells are destroyed by the immune system</td><td>cells respond weakly to insulin; output may later fall</td></tr>
+  <tr><th>insulin</th><td>very little or none</td><td>present, but not enough for the need</td></tr></table>
+ <div class="side"><b>In the loop</b><span>Type 1 breaks the control and signal step. Type 2 mainly weakens the effectors’ reply.</span></div>
+</section>
+
+<section class="pg" data-t="02 Practice and mistakes" data-ep="2">
+ <div class="prob"><h4>Problem 2 &nbsp;Work the loops</h4>
+  <div class="parts">
+   <div class="part">(1) Too hot: name two effectors. <button class="reveal" data-a="<b>Sweat glands</b> and the smooth muscle in <b>skin blood vessels</b> (it relaxes, so the vessels widen).">Answer</button></div>
+   <div class="part">(2) You skip breakfast. Which hormone rises? <button class="reveal" data-a="<b>Glucagon</b>. Glucose is drifting low, so the liver breaks glycogen into glucose.">Answer</button></div>
+   <div class="part">(3) In the 10 min model, start at 38.6 °C. Temperature after 20 min? <button class="reveal" data-a="Gap: 38.6 − 37 = 1.6. After 10 min 0.8, after 20 min 0.4. Temperature 37 + 0.4 = <b>37.4 °C</b>.">Answer</button></div>
+   <div class="part">(4) Blood CO₂ falls below normal. What happens to breathing? <button class="reveal" data-a="It <b>slows or gets shallower</b>. CO₂ then builds back up, which is again opposite to the change.">Answer</button></div>
+   <div class="part">(5) Why does a furnace with a thermostat behave like this? <button class="reveal" data-a="Cold room → sensor → thermostat compares → furnace on → warmer → furnace off. The response removes its own cause.">Answer</button></div>
+  </div></div>
+ <div class="cm">
+  <div class="say j" data-mood="happy"><div>Sweating is negative feedback because it is gross. Very negative.</div></div>
+  <div class="say d" data-mood="confused"><div>Nice try. The word is about <b>direction</b>, not feelings.</div></div></div>
+ <div class="warn"><h4>Common mistake: “negative” means “goes down”</h4>
+  <p class="no">Negative feedback always lowers the value.</p>
+  <p class="yes">It reverses the change: high comes down, low goes up.</p>
+  <p style="font-size:14.5px">Shivering <i>raises</i> a low temperature from 36.0 toward 37 °C, and it is negative feedback. <b>Rule:</b> negative = opposes the change.</p></div>
+ <div class="further"><div class="tag">Think further</div>
+  <p>Why might a loop with a slow effector overshoot the set point, like a shower that goes hot, cold, hot?</p>
+  <div class="part"><button class="reveal" data-a="The action keeps going while the result is still on its way. By the time the sensor reads the set point, too much has been done, so the loop must reverse.">Show idea</button></div></div>
+</section>
+
+<!-- episode 3 -->
+<section class="pg" data-t="03 Positive feedback" data-ep="3">
+ <div class="strip"><div class="n">03</div><div><small>Episode 3</small><h1>Positive feedback</h1></div></div>
+ <div class="goal"><b>Learning<br>goal</b><div>Explain how positive feedback grows a change, when that helps, and when it becomes a dangerous spiral.</div></div>
+ <div class="cm">
+  <span class="nar">Homework night. Ouch!</span>
+  <svg class="fig" viewBox="0 0 360 160" id="cut"></svg>
+  <div class="say j" data-mood="wow"><div>Paper cut! My textbook attacked me!</div></div>
+  <div class="say d" data-mood="point"><div>Watch. In a few minutes the bleeding stops by itself. To do that, your blood <b>speeds up</b> its own reaction.</div></div>
+ </div>
+ <div class="think"><div class="tag">Think first</div>
+  <div class="q"><b>1</b><div>For a leak, is a slow gentle correction or a fast growing one better? <button class="reveal" data-a="<b>Fast and growing</b>: the hole must be sealed quickly.">Answer</button></div></div>
+  <div class="q"><b>2</b><div>What must happen once the hole is sealed? <button class="reveal" data-a="The process must <b>stop</b>, or the clot could grow and block the vessel.">Answer</button></div></div>
+ </div>
+</section>
+
+<section class="pg" data-t="03 Blood clotting" data-ep="3">
+ <div class="board"><h4>Positive feedback</h4>
+  A change sets off a response that makes the <b>same change bigger</b>. The loop runs until an event ends it.
+  <small>“Positive” means “adds more”. It does not mean “good”.</small></div>
+ <svg class="fig" viewBox="0 0 360 260" id="loopClot"></svg>
+ <div class="box"><h4>From plug to clot</h4><div style="font-size:15px"><ol>
+  <li>The vessel wall tears. <b>Platelets</b> (tiny cell pieces) stick there.</li>
+  <li>Stuck platelets release chemicals that call more platelets. This is the positive loop.</li>
+  <li>A chain of clotting proteins makes the enzyme <b>thrombin</b>. Thrombin also speeds up its own production.</li>
+  <li>Thrombin turns <b>fibrinogen</b> (dissolved) into <b>fibrin</b> (threads). The net traps blood cells.</li></ol></div></div>
+ <h2 class="sec">How we know</h2>
+ <p style="font-size:15px">Blood in a plain tube clots. Add a chemical that captures calcium ions, and it stays liquid. Add calcium back, and it clots. So calcium is needed. (Clotting also needs proteins made with the help of vitamin K.)</p>
+ <div class="side tip"><b>Off switch</b><span>Healthy vessel lining nearby releases substances that hold back clotting, so the clot stays where the damage is.</span></div>
+</section>
+
+<section class="pg" data-t="03 Childbirth" data-ep="3">
+ <h2 class="sec">Oxytocin and labour</h2>
+ <p style="font-size:15px">At the end of pregnancy, the baby’s head presses on the <b>cervix</b> (the opening of the uterus).</p>
+ <svg class="fig" viewBox="0 0 360 274" id="loopOxy"></svg>
+ <svg class="fig" viewBox="0 0 360 170" id="contr"></svg>
+ <div class="cap">Model picture: each contraction is stronger than the last, until birth ends the stretching.</div>
+ <div class="see"><b>How we know</b><div style="font-size:14.5px">In 1906 Henry Dale noticed that an extract from the back (posterior) part of the pituitary gland made the uterus of a pregnant cat contract. The active hormone was later identified as <b>oxytocin</b>. Hospitals can give it to strengthen labour.</div></div>
+</section>
+
+<section class="pg" data-t="03 Dangerous spirals" data-ep="3">
+ <p class="lead">Positive feedback is risky when nothing ends it. A failing negative loop can turn into a spiral.</p>
+ <svg class="fig" viewBox="0 0 360 290" id="spirals"></svg>
+ <div class="side"><b>Heat stroke</b><span>Core temperature about 40 °C or more, with the brain affected. The hypothalamus stops controlling well. Hotter cells react faster and make even more heat.</span></div>
+ <div class="side"><b>Hypothermia</b><span>Core below 35 °C. Deeper cold slows the brain and muscles, shivering fades, so less heat is made.</span></div>
+ <div class="side"><b>Acidosis</b><span>Blood pH below 7.35. If breathing is badly weakened, CO₂ builds up; very high CO₂ can dull the breathing centre, which weakens breathing more.</span></div>
+ <svg class="fig" viewBox="0 0 360 190" id="spiralG"></svg>
+ <div class="cap">Model: the same hot day with a working loop and with a failed one.</div>
+ <div class="side tip"><b>Breaking it</b><span>A spiral needs a push from outside the loop: cooling or warming the person, and medical care. In an emergency, call 911.</span></div>
+</section>
+
+<section class="pg" data-t="03 Examples" data-ep="3">
+ <div class="ex"><h4><span>Example 7</span>Negative or positive? (a) Blood pressure rises, so the heart slows. (b) Platelets call more platelets.</h4><div class="sol">
+  <b>Solution</b>Ask one question: does the response push against the change, or with it?
+  <span class="why">(a) A slower heart lowers pressure: against the rise. (b) More platelets call even more: with the change.</span>
+  <div class="ans">(a) negative &nbsp;(b) positive</div></div></div>
+ <div class="ex"><h4><span>Example 8</span>A platelet model: 10 stick first, and the number doubles each step. How many after 4 steps?</h4><div class="sol">
+  <b>Solution</b>Multiply by 2 at each step.
+  <m>10 → 20 → 40 → 80 → 160</m>
+  <span class="why">The added amount grows: 10, 20, 40, 80. A growing change is the mark of positive feedback. (A model, not real counts.)</span>
+  <div class="ans">160 platelets</div></div></div>
+ <div class="ex"><h4><span>Example 9</span>In a model spiral the gap above 37 °C doubles every 20 min. Start at 40 °C. Temperature after 40 min?</h4><div class="sol">
+  <b>Solution</b>Gap at start: <m>40 − 37 = 3</m> °C.
+  <span class="why">40 minutes is two doubling times.</span>
+  <m>3 → 6 → 12</m>, so the model says <m>37 + 12 = 49</m> °C.
+  <span class="why">No body survives that. Real spirals need urgent outside help long before, and the model stops being true.</span>
+  <div class="ans">49 °C on paper only</div></div></div>
+</section>
+
+<section class="pg" data-t="03 Practice and mistakes" data-ep="3">
+ <div class="prob"><h4>Problem 3 &nbsp;Spot the spiral</h4>
+  <div class="parts">
+   <div class="part">(1) What is the stimulus in the childbirth loop? <button class="reveal" data-a="<b>Stretching of the cervix</b> by the baby’s head.">Answer</button></div>
+   <div class="part">(2) What ends that loop? <button class="reveal" data-a="<b>Birth</b>. The cervix is no longer stretched, so the oxytocin signal falls.">Answer</button></div>
+   <div class="part">(3) Name the protein that forms the clot’s threads. <button class="reveal" data-a="<b>Fibrin</b>, made from fibrinogen by thrombin.">Answer</button></div>
+   <div class="part">(4) Why does very deep cold lead to more cooling? <button class="reveal" data-a="Muscles and brain slow, so shivering and heat production drop. Less heat → colder → even less heat.">Answer</button></div>
+   <div class="part">(5) The platelet model: 10 doubling each step. First step with more than 100? <button class="reveal" data-a="10, 20, 40, 80, 160. It passes 100 at <b>step 4</b>.">Answer</button></div>
+  </div></div>
+ <div class="cm">
+  <div class="say j" data-mood="happy"><div>Positive feedback is the good one, negative is the bad one.</div></div>
+  <div class="say d" data-mood="wow"><div><span class="sfx">NOPE!</span> Negative feedback keeps you alive every minute.</div></div></div>
+ <div class="warn"><h4>Common mistake: positive = good</h4>
+  <p class="no">Heat stroke is negative feedback because it is harmful.</p>
+  <p class="yes">It is positive feedback: heat leads to more heat.</p>
+  <p style="font-size:14.5px">Clotting (helpful) and heat stroke (harmful) are both positive loops. <b>Rule:</b> name a loop by direction, not by good or bad.</p></div>
+ <div class="further"><div class="tag">Think further</div>
+  <p>Why does the body use positive feedback so rarely?</p>
+  <div class="part"><button class="reveal" data-a="It moves a value away from balance. It is only safe for jobs with a clear finish, like sealing a cut or giving birth.">Show idea</button></div></div>
+</section>
+
+<section class="pg explore" data-t="Explore and connect">
+ <div class="strip"><div class="n">✦</div><div><small>Explore and connect</small><h1>Balance, two ways</h1></div></div>
+ <div class="together"><div class="tag">Together</div>
+  <p>Jun runs on a hot day. Tap a tile, then a box.</p>
+  <p style="margin-top:8px"><b>1</b> Stimulus: core temperature <span class="blank" data-k="rises"></span></p>
+  <p><b>2</b> Control centre: the <span class="blank" data-k="hypothalamus"></span></p>
+  <p><b>3</b> Effectors: <span class="blank" data-k="sweat glands"></span></p>
+  <p><b>4</b> Temperature then <span class="blank" data-k="falls"></span>, so this is <span class="blank" data-k="negative"></span> feedback.</p>
+  <div class="picks"><button>falls</button><button>pancreas</button><button>negative</button><button>rises</button><button>hypothalamus</button><button>positive</button><button>sweat glands</button></div>
+  <p class="done" id="tgOk">The response opposes the change. Loop complete!</p>
+ </div>
+ <h2 class="sec">A First Peoples link: whole-person balance</h2>
+ <p style="font-size:15px">The <b>First Nations Health Authority</b> (FNHA) in BC shares a <i>First Nations Perspective on Health and Wellness</i>, drawn as circles. The person is at the centre. Around them are the mental, emotional, spiritual and physical parts of wellness, which the FNHA says must stay in balance. Next come values (respect, wisdom, responsibility, relationships), then land, family, community and Nations.</p>
+ <p style="font-size:15px">Biology’s homeostasis describes one part of this: the physical balance inside the body. The two ideas are not the same, but both treat health as something kept in balance.</p>
+ <h2 class="sec">Keeping warm on a wet coast</h2>
+ <svg class="fig" viewBox="0 0 360 150" id="cedar"></svg>
+ <p style="font-size:15px">Coastal First Peoples, such as the Nuu-chah-nulth and Coast Salish, wove rain hats and capes from <b>cedar bark</b> (some hats also used spruce root). The tight weave sheds rain; you can see examples at UBC’s Museum of Anthropology. Dry skin loses heat more slowly, so clothing helps homeostasis from the outside. Choosing clothes and shade is <b>behaviour</b>, another way to regulate temperature.</p>
+ <div class="further"><div class="tag">Ask and reflect</div>
+  <p>Name one thing you do to stay in balance that is behaviour, not an automatic loop.</p>
+  <div class="part"><button class="reveal" data-a="Examples: drinking water when thirsty, adding a layer, resting in shade, eating when hungry.">Show ideas</button></div></div>
+</section>
+
+<section class="pg review" data-t="Review: summary">
+ <div class="strip"><div class="n">✔</div><div><small>Review</small><h1>Everything in one board</h1></div></div>
+ <div class="board"><h4>Chapter 7 on one board</h4>
+  <ol><li>molecule → organelle → cell → tissue → organ → organ system → organism</li>
+  <li><b>Homeostasis</b>: internal conditions kept within a narrow range.</li>
+  <li>Loop: stimulus → receptor → control centre → effector → response.</li>
+  <li><b>Negative</b>: opposes the change (temperature, glucose, CO₂).</li>
+  <li><b>Positive</b>: grows the change until something ends it (clotting, labour) or becomes a spiral (heat stroke, hypothermia, acidosis).</li>
+  <li>Disease can be a broken loop (diabetes).</li></ol></div>
+ <svg class="fig" viewBox="0 0 360 170" id="sumFig"></svg>
+ <table class="tbl" style="font-size:12px;table-layout:fixed;overflow-wrap:anywhere"><tr><th>Loop</th><th>Sensor</th><th>Control</th><th>Effector</th></tr>
+  <tr><td>temperature</td><td>heat sensors</td><td>hypo&shy;thalamus</td><td>sweat glands, muscles, skin vessels</td></tr>
+  <tr><td>glucose</td><td>pancreas cells</td><td>pancreas cells</td><td>liver, muscle, fat</td></tr>
+  <tr><td>CO₂</td><td>chemical sensors</td><td>medulla</td><td>breathing muscles</td></tr></table>
+ <div class="cm"><div class="say j" data-mood="happy"><div>Negative pushes back. Positive piles on. Got it!</div></div>
+ <div class="say d" data-mood="happy"><div>Then on to the problems: Basic, Standard, and the boss.</div></div></div>
+</section>
+
+<section class="pg review" data-t="Review: Basic 01–05">
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>01 &nbsp;Which is correct, smallest to largest?</h4>
+  <div class="mc">
+   <button data-w="You put organ before tissue. An organ is built from tissues: the stomach has 4 tissue types, so tissue (1 type) comes first. Rule: each level is made of the level below.">cell, organ, tissue</button>
+   <button data-r="Similar cells make a tissue, and two or more tissues make an organ.">cell, tissue, organ</button>
+   <button data-w="You started with tissue. One tissue holds many cells, for example millions of muscle cells, so the cell is smaller. Rule: cells build tissues.">tissue, cell, organ</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>02 &nbsp;Define homeostasis in your own words.</h4>
+  <div class="part"><button class="reveal" data-a="Keeping internal conditions within a narrow healthy range while the outside changes. Example: core temperature near 37 °C in a 5 °C wind.">Show answer</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>03 &nbsp;In temperature control, the control centre is the…</h4>
+  <div class="mc">
+   <button data-w="You picked an effector. Sweat glands only act after a signal arrives: signal first, sweat second. Rule: the control centre compares and decides.">sweat glands</button>
+   <button data-r="The hypothalamus compares the temperature with the set point and sends signals.">hypothalamus</button>
+   <button data-w="You picked the glucose organ. The pancreas responds to glucose, such as 7.5 mmol/L, not to 39 °C. Rule: temperature is run by the hypothalamus.">pancreas</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>04 &nbsp;Blood glucose rises after lunch. What does insulin do?</h4>
+  <div class="part"><button class="reveal" data-a="It makes muscle and fat cells take up glucose and helps the liver store it as glycogen, so blood glucose falls, for example from 7.5 back to 5.0 mmol/L.">Show answer</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>05 &nbsp;Which is positive feedback?</h4>
+  <div class="mc">
+   <button data-w="Shivering opposes cooling: 36.0 °C moves back toward 37. Rule: a response against the change is negative feedback.">shivering when cold</button>
+   <button data-w="Faster breathing removes CO₂, so a pH that dipped to 7.38 climbs back toward 7.40. That opposes the change. Rule: opposing means negative.">breathing faster in exercise</button>
+   <button data-r="Platelets call more platelets: 10 → 20 → 40 in the model. The change grows.">platelets calling platelets</button></div></div>
+</section>
+
+<section class="pg review" data-t="Review: Standard 06–10">
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>06 &nbsp;Glucose is 3.8 mmol/L, below the usual range. What happens?</h4>
+  <div class="mc">
+   <button data-w="You chose the hormone that lowers glucose. From 3.8 it would fall further from the 4 to 6 range. Rule: low glucose calls glucagon.">insulin rises</button>
+   <button data-r="Glucagon rises; the liver turns glycogen into glucose, lifting 3.8 back into the 4 to 6 range.">glucagon rises</button>
+   <button data-w="You mixed up glycogen and glucagon. Storing more glucose would take 3.8 even lower. Rule: glucagon is the hormone, glycogen is the store.">liver stores more glycogen</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>07 &nbsp;Write the full loop for high blood CO₂ (five parts).</h4>
+  <div class="part"><button class="reveal" data-a="Stimulus: CO₂ rises, pH falls. Receptor: chemoreceptors. Control: medulla oblongata. Effector: diaphragm and rib muscles. Response: deeper, faster breathing removes CO₂, pH rises.">Show answer</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>08 &nbsp;Model: the gap from 37 °C halves every 10 min. Start 35.4 °C. Temperature after 30 min?</h4>
+  <div class="mc">
+   <button data-w="You halved the gap only once: 1.6 ÷ 2 = 0.8, giving 36.2. But 30 min is 3 halvings: 0.2. Rule: count 30 ÷ 10 = 3 halvings.">36.2 °C</button>
+   <button data-r="Gap 37 − 35.4 = 1.6. Halve three times: 0.8, 0.4, 0.2. Temperature 37 − 0.2 = 36.8 °C.">36.8 °C</button>
+   <button data-w="You added the small gap above 37: 37 + 0.2. The start was below 37 and negative feedback approaches from below: 35.4 → 36.2 → 36.6 → 36.8. Rule: stay on the same side.">37.2 °C</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>09 &nbsp;Why is a fever-like 41 °C dangerous for cells? Use the word enzyme.</h4>
+  <div class="part"><button class="reveal" data-a="Enzymes are proteins with a working shape. High temperature can disturb that shape (denaturation starts), so vital reactions go wrong.">Show answer</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>10 &nbsp;Which best describes type 1 diabetes?</h4>
+  <div class="mc">
+   <button data-w="That describes type 2 mainly: insulin is present but cells answer weakly. In type 1 the insulin level is near zero, so there is little to answer. Rule: type 1 = signal missing.">cells ignore plenty of insulin</button>
+   <button data-r="Beta cells are destroyed, so little or no insulin is made and glucose stays high, for example 12 mmol/L two hours after a meal.">beta cells are destroyed</button>
+   <button data-w="Alpha cells make glucagon, which raises glucose. Losing them would push glucose down, not keep it at 12 mmol/L. Rule: insulin comes from beta cells.">alpha cells are destroyed</button></div></div>
+</section>
+
+<section class="pg review boss" data-t="Review: Boss battle">
+ <div class="strip"><div class="n">☠</div><div><small>Challenge 11–15</small><h1>Boss battle!</h1></div></div>
+ <div class="cm"><svg class="fig" viewBox="0 0 360 130" id="boss"></svg>
+  <div class="say d" data-mood="point"><div>The Spiral Monster grows when you are wrong about direction. Five hits!</div></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>11 &nbsp;Readings every 10 min: 38.5, 39.1, 40.0, 41.4 °C. What is going on?</h4>
+  <div class="mc">
+   <button data-w="Negative feedback would shrink the gap. Here the gap above 37 grows: 1.5, 2.1, 3.0, 4.4. Rule: a growing gap is not being corrected.">negative feedback working</button>
+   <button data-r="The rises are 0.6, 0.9, 1.4 °C: each bigger than the last, a positive-feedback spiral needing urgent help.">positive-feedback spiral</button>
+   <button data-w="A new set point would level off near one value. These steps grow: 0.6, 0.9, 1.4. Rule: a stable set point stops changing.">a new steady set point</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>12 &nbsp;Compare clotting with shivering: stimulus, direction, and how each ends.</h4>
+  <div class="part"><button class="reveal" data-a="Clotting: a torn vessel; positive (platelets call more); ends when the wound is sealed and healthy lining holds it back. Shivering: low temperature; negative (it raises temperature); ends as temperature returns to the set point.">Show answer</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>13 &nbsp;A drug blocks glucagon’s action. After a long night without food, blood glucose would most likely…</h4>
+  <div class="mc">
+   <button data-w="Without glucagon the liver gets no order to release glucose, so nothing lifts a value like 4.0 upward. Rule: glucagon raises glucose.">rise</button>
+   <button data-r="The liver releases less glucose, so levels can drift below the usual 4 to 6 mmol/L range.">fall</button>
+   <button data-w="Insulin only lowers glucose. It cannot replace glucagon’s job of raising it, so 4.0 cannot be held by insulin. Rule: opposite hormones are not spares for each other.">stay the same, insulin covers it</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>14 &nbsp;Trace the cold-water swim through all levels: give one example of a molecule, organelle, cell, tissue, organ and organ system that help.</h4>
+  <div class="part"><button class="reveal" data-a="Molecule: ATP. Organelle: mitochondrion (releases energy and heat). Cell: muscle fibre. Tissue: muscle tissue. Organ: a thigh muscle. System: muscular system. Organism: Jun, shivering.">Show answer</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>15 &nbsp;Jun says: “A loop that raises a value must be positive feedback.” Show with an example why this is wrong.</h4>
+  <div class="part"><button class="reveal" data-a="Shivering raises temperature, for example from 36.0 toward 37 °C, but it opposes the fall. So it is negative feedback. The test is whether the response reverses the change or grows it, not whether the value goes up.">Show answer</button></div></div>
+ <div class="cm" style="text-align:center"><span class="sfx">CHAPTER CLEAR!</span>
+  <div class="say j" data-mood="happy"><div>I am a walking thermostat. A warm one, please.</div></div></div>
+</section>
+
+</div>
+<nav id="bar"><button id="prev">‹</button><button id="cbtn">Contents</button><span id="pno"></span><button class="nx" id="next">Next ›</button></nav>
+<div id="toc"><div><h3>Contents</h3><div id="tocl"></div></div></div>
+<script src="book.js"></script>
+<script src="toon.js"></script>
+<script>
+document.querySelectorAll('.say').forEach(s=>s.insertAdjacentHTML('afterbegin',`<svg viewBox="0 0 80 80" aria-hidden="true">${toon(s.classList.contains('j')?'j':'d',s.dataset.mood||'happy')}</svg>`));
+document.querySelectorAll('svg[data-who]').forEach(s=>s.innerHTML=toon(s.dataset.who,s.dataset.mood));
+document.querySelectorAll('.mc button').forEach(b=>b.addEventListener('click',()=>{const r='r' in b.dataset;b.parentNode.querySelector('.fb').insertAdjacentHTML('afterbegin',`<svg viewBox="0 0 80 80">${toon(r?'j':'d',r?'happy':'point')}</svg>`)}));
+document.querySelectorAll('[data-go]').forEach(e=>{const i=P.findIndex(p=>p.dataset.t.startsWith(e.dataset.go));e.textContent='p. '+(i+1)});
+
+/* pictures */
+const anat7_ink='#1d2433';
+const anat7_t=(x,y,t,o='',fs=12)=>`<text x="${x}" y="${y}" font-size="${fs}" font-weight="800" ${o}>${t}</text>`;
+const anat7_mid='text-anchor="middle"';
+const anat7_box=(x,y,w,h,fill,r=10)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${fill}" stroke="${anat7_ink}" stroke-width="2"/>`;
+const anat7_defs=id=>`<defs><marker id="${id}ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="${anat7_ink}"/></marker></defs>`;
+const anat7_arrow=(id,d,dash='')=>`<path d="${d}" fill="none" stroke="${anat7_ink}" stroke-width="2.2" marker-end="url(#${id}ar)" ${dash?'stroke-dasharray="4 3"':''}/>`;
+const anat7_g=(x,y,s,who,mood)=>`<g transform="translate(${x} ${y}) scale(${s})">${toon(who,mood)}</g>`;
+/* five-part feedback loop: parts = [stimulus, receptor, control, effector, response], each with up to 3 lines */
+function anat7_loop(id,parts,sign,note){
+ const pos=[[110,4,140],[218,86,136],[206,190,148],[6,190,148],[6,86,136]],names=['STIMULUS','RECEPTOR','CONTROL CENTRE','EFFECTOR','RESPONSE'],cols=['#fdecee','#e8f1fd','#f0ebff','#e3f6f4','#fff6d9'];
+ const H=+document.getElementById(id).viewBox.baseVal.height;
+ let s=anat7_defs(id)+`<rect width="360" height="${H}" rx="12" fill="#fbfcfe"/>`;
+ parts.forEach((lines,i)=>{const [x,y,w]=pos[i];s+=anat7_box(x,y,w,64,cols[i])+anat7_t(x+w/2,y+14,names[i],anat7_mid+' fill="#5b6576"',10)+lines.map((l,k)=>anat7_t(x+w/2,y+(lines.length<3?33:29)+k*14,l,anat7_mid,11.5)).join('')});
+ s+=anat7_arrow(id,'M252 36Q292 44 290 82')+anat7_arrow(id,'M292 152V186')+anat7_arrow(id,'M204 222H158')+anat7_arrow(id,'M70 188V154')+anat7_arrow(id,'M70 84Q68 40 106 36',1);
+ const c=sign==='-'?'#0e7c75':'#d23c4a';
+ s+=`<circle cx="180" cy="126" r="34" fill="#fff" stroke="${c}" stroke-width="3"/>`+anat7_t(180,136,sign==='-'?'−':'+',anat7_mid+` fill="${c}"`,30)+anat7_t(180,176,note,anat7_mid+` fill="${c}"`,11);
+ S(id,s)}
+anat7_loop('loopGen',[['a value moves','away from','the set point'],['senses the','change'],['compares with','the set point'],['muscle or','gland acts'],['pushes the','value back']],'-','opposes');
+anat7_loop('loopHot',[['core temperature','rises above 37 °C'],['thermo-','receptors'],['hypothalamus'],['sweat glands,','skin vessels'],['sweating and','vasodilation:','heat is lost']],'-','cools');
+anat7_loop('loopCold',[['core temperature','falls below 37 °C'],['thermo-','receptors'],['hypothalamus'],['muscles,','skin vessels'],['shivering and','vasoconstriction:','warmer']],'-','warms');
+anat7_loop('loopGluc',[['blood glucose','rises after','lunch'],['beta cells of','the pancreas'],['beta cells release','insulin'],['liver, muscle','and fat cells'],['take up or store','glucose: the','level falls']],'-','lowers');
+{const e=document.getElementById('loopGluc');e.insertAdjacentHTML('beforeend',anat7_t(180,268,'Low glucose runs the mirror loop with glucagon.',anat7_mid+' fill="#5b6576"',11))}
+anat7_loop('loopCO2',[['blood CO₂ rises,','pH falls'],['chemo-','receptors'],['medulla','oblongata'],['diaphragm and','rib muscles'],['faster, deeper','breathing:','CO₂ falls']],'-','lowers');
+anat7_loop('loopClot',[['vessel wall','is torn'],['platelets meet','the exposed','wall'],['stuck platelets','release','chemicals'],['more platelets','arrive and','stick'],['bigger plug,','even more','chemicals']],'+','grows');
+anat7_loop('loopOxy',[['cervix is','stretched by','the baby'],['stretch','receptors'],['hypothalamus and','pituitary release','oxytocin'],['muscle of','the uterus'],['stronger','contractions:','more stretch']],'+','grows');
+{const e=document.getElementById('loopOxy');e.insertAdjacentHTML('beforeend',anat7_t(180,268,'Birth ends the stretching, so the loop stops.',anat7_mid+' fill="#5b6576"',11))}
+
+const anat7_sea=(y,h)=>`<path d="M0 ${y}q22-8 45 0t45 0t45 0t45 0t45 0t45 0t45 0t45 0V${y+h}H0z" fill="#3f8fd6"/>`;
+S('cover',`<rect width="360" height="180" rx="10" fill="#dff1fb"/><path d="M0 96L60 40L100 80L150 30L230 100L290 50L360 100V120H0Z" fill="#7fa8b8"/><path d="M60 40l-14 14 14-4 10 8zM150 30l-16 17 17-5 12 9z" fill="#fff"/>${anat7_g(52,56,1.2,'j','wow')}${anat7_g(220,56,1.2,'d','happy')}${anat7_sea(132,48)}<g fill="#fff" stroke="${anat7_ink}" stroke-width="1.5">${anat7_box(148,58,30,86,'#fff',15)}<circle cx="163" cy="142" r="21" fill="#ef5f6b"/><rect x="157" y="88" width="12" height="44" fill="#ef5f6b" stroke="none"/></g>${anat7_t(163,48,'37 °C',anat7_mid,18)}${anat7_t(16,168,'sea: about 6 °C','fill="#fff"',13)}`);
+S('bay',`<rect width="360" height="170" rx="10" fill="#dff1fb"/><path d="M0 70L50 30L100 66L160 24L240 70L300 36L360 66V90H0Z" fill="#8aaebd"/><rect y="86" width="360" height="30" fill="#f1dca7"/>${anat7_g(20,58,1,'d','happy')}${anat7_g(150,62,1.1,'j','wow')}${anat7_sea(128,42)}<text x="262" y="72" font-family="Bangers,Impact,sans-serif" font-size="26" fill="#ef5f6b">SPLASH!</text><path d="M140 126l-14-18M236 126l16-20M146 134l-24-6M232 134l26-8" stroke="#fff" stroke-width="3" stroke-linecap="round"/>${anat7_t(12,20,'English Bay, January 1')}${anat7_t(348,160,'water about 6 °C','text-anchor="end" fill="#fff"')}`);
+{const L=[['molecule','a protein','#f4f6f9'],['organelle','mitochondrion','#e8f1fd'],['cell','muscle cell','#e3f6f4'],['tissue','muscle tissue','#fff6d9'],['organ','the heart','#fdecee'],['organ system','heart, vessels, blood','#f0ebff'],['organism','Jun','#ffe48a']];
+ const ico=[`<g fill="#7a5cd6"><circle cx="0" cy="3" r="6"/><circle cx="11" cy="-4" r="5"/><circle cx="-11" cy="-4" r="5"/></g>`,`<ellipse rx="19" ry="10" fill="#ef5f6b" stroke="${anat7_ink}"/><path d="M-14 0l5-6 5 11 5-11 5 11 5-6" fill="none" stroke="#fff" stroke-width="1.6"/>`,`<ellipse rx="22" ry="9" fill="#ff9d9d" stroke="${anat7_ink}" stroke-width="1.5"/><circle r="4" fill="#7a5cd6"/>`,[-8,0,8].map(y=>`<ellipse cy="${y}" rx="22" ry="4.5" fill="#ff9d9d" stroke="${anat7_ink}"/><circle cy="${y}" r="2" fill="#7a5cd6"/>`).join(''),`<path d="M0 14C-30-6-12-22 0-8C12-22 30-6 0 14z" fill="#ef5f6b" stroke="${anat7_ink}" stroke-width="1.5"/>`,`<path d="M0 6C-16-6-6-14 0-5C6-14 16-6 0 6z" fill="#ef5f6b"/><path d="M0 6V15M-6-4Q-22-10-20 12M6-4Q22-10 20 12" stroke="#d23c4a" stroke-width="2.5" fill="none"/>`,`<g transform="translate(-16 -16) scale(.4)">${toon('j','happy')}</g>`];
+ S('ladder',anat7_defs('ladder')+L.map(([n,ex,c],i)=>{const y=4+i*48,x=4+i*8;return anat7_box(x,y,300,36,c)+anat7_t(x+10,y+23,n,'',13)+anat7_t(x+120,y+23,ex,'fill="#5b6576"',11.5)+`<g transform="translate(${x+272} ${y+18})">${ico[i]}</g>`+(i<6?anat7_arrow('ladder',`M${x+54} ${y+36}v11`):'')}).join(''))}
+S('hotroom',`<rect width="360" height="150" rx="10" fill="#ffe4d6"/><rect x="12" y="12" width="336" height="112" rx="6" fill="#fff6d9" stroke="${anat7_ink}" stroke-width="2"/>${anat7_g(70,36,1,'d','wow')}<path d="M180 92h90l-8 16h-74z" fill="#9aa3b2" stroke="${anat7_ink}" stroke-width="2"/><ellipse cx="225" cy="90" rx="36" ry="11" fill="#8a4b2a" stroke="${anat7_ink}" stroke-width="2"/><path d="M205 74q-6-10 0-18M227 72q-6-10 0-18M249 74q-6-10 0-18" stroke="#ef5f6b" stroke-width="3" fill="none" stroke-linecap="round"/>${anat7_t(180,32,'room: over 100 °C',anat7_mid+' fill="#c9414c"',13)}${anat7_t(110,140,'body: stays near 37 °C',anat7_mid)}${anat7_t(268,140,'steak: cooks',anat7_mid)}`);
+{const N=[['Respiratory','O₂ in, CO₂ out',118,6],['Digestive','nutrients in',6,56],['Urinary','wastes out',230,56],['Muscular','heat, movement',6,150],['Nervous','fast signals',230,150],['Endocrine','hormones',118,200]];
+ S('team',anat7_defs('team')+`<rect width="360" height="250" rx="12" fill="#fbfcfe"/>`+N.map(([a,b,x,y])=>`<path d="M${x+62} ${y+22}L180 126" stroke="#9aa3b2" stroke-width="2.5"/>`).join('')+`<circle cx="180" cy="126" r="46" fill="#fdecee" stroke="#d23c4a" stroke-width="3"/>`+anat7_t(180,122,'BLOOD',anat7_mid,15)+anat7_t(180,140,'cardiovascular',anat7_mid+' fill="#5b6576"',11)+N.map(([a,b,x,y],i)=>anat7_box(x,y,124,44,['#e8f1fd','#fff6d9','#e3f6f4','#fdecee','#f0ebff','#ffe48a'][i])+anat7_t(x+62,y+18,a,anat7_mid)+anat7_t(x+62,y+34,b,anat7_mid+' fill="#5b6576"',11)).join(''))}
+S('hike',`<rect width="360" height="170" rx="10" fill="#fff1c9"/><circle cx="315" cy="36" r="22" fill="#ffc93c" stroke="${anat7_ink}" stroke-width="2"/><path d="M0 150L140 90L220 118L360 60V170H0Z" fill="#8cbf86"/><g fill="#2f7a54">${[[30,100],[62,86],[268,62],[300,52]].map(([x,y])=>`<path d="M${x} ${y}l-14 36h28z"/>`).join('')}</g>${anat7_g(110,44,1.1,'j','sad')}${anat7_g(210,52,.9,'d','happy')}<path d="M192 62q5 9 0 13q-5-4 0-13zM108 72q5 9 0 13q-5-4 0-13zM200 84q5 9 0 13q-5-4 0-13z" fill="#2f7de1"/>${anat7_t(12,22,'Air: 31 °C')}${anat7_t(12,40,'Jun: climbing, making heat','',11)}`);
+
+/* line graph with ticks */
+function anat7_graph(id,o){const H=+document.getElementById(id).viewBox.baseVal.height,X=v=>46+(v-o.x0)/(o.x1-o.x0)*298,Y=v=>H-34-(v-o.y0)/(o.y1-o.y0)*(H-58);
+ let s=`<rect width="360" height="${H}" rx="12" fill="#f4f6f9"/>`;
+ o.yt.forEach(v=>s+=`<path d="M46 ${Y(v)}H344" stroke="#d8dee8"/>`+anat7_t(40,Y(v)+4,v,'text-anchor="end" fill="#5b6576"',11));
+ o.xt.forEach(v=>s+=`<path d="M${X(v)} ${H-34}v5" stroke="#5b6576"/>`+anat7_t(X(v),H-18,v,anat7_mid+' fill="#5b6576"',11));
+ s+=`<path d="M46 20V${H-34}H344" fill="none" stroke="#5b6576" stroke-width="1.5"/>`+anat7_t(8,15,o.yl,'fill="#5b6576"',11)+anat7_t(344,H-4,o.xl,'text-anchor="end" fill="#5b6576"',11);
+ o.lines.forEach(([pts,c,dots])=>{s+=`<path d="${pts.map(([a,b],i)=>(i?'L':'M')+X(a).toFixed(1)+' '+Y(b).toFixed(1)).join('')}" fill="none" stroke="${c}" stroke-width="3" stroke-linejoin="round"/>`;if(dots)pts.forEach(([a,b])=>s+=`<circle cx="${X(a)}" cy="${Y(b)}" r="4" fill="${c}" stroke="${anat7_ink}"/>`)});
+ return {s,X,Y}}
+const anat7_meal=[[0,5],[30,7.5],[60,7],[90,5.8],[120,5]];
+{const g=anat7_graph('gluc',{x0:0,x1:120,y0:3,y1:9,xt:[0,30,60,90,120],yt:[4,5,6,7,8],xl:'minutes after lunch',yl:'glucose (mmol/L)',lines:[[anat7_meal,'#2f7de1',1]]});
+ S('gluc',g.s+anat7_t(g.X(30),g.Y(7.5)-10,'7.5',anat7_mid)+anat7_t(g.X(30)+8,g.Y(8.3),'insulin rises','fill="#0e7c75"')+anat7_t(g.X(120),g.Y(4),'back to 5.0','text-anchor="end"'))}
+{const g=anat7_graph('diab',{x0:0,x1:120,y0:2,y1:16,xt:[0,30,60,90,120],yt:[4,8,12,16],xl:'minutes after meal',yl:'glucose (mmol/L)',lines:[[anat7_meal,'#2f7de1',1],[[[0,8],[30,12],[60,14],[90,13],[120,12]],'#ef5f6b',1]]});
+ S('diab',g.s+anat7_t(g.X(60),g.Y(14)-10,'untreated diabetes',anat7_mid+' fill="#d23c4a"')+anat7_t(g.X(60),g.Y(4),'typical',anat7_mid+' fill="#2f7de1"'))}
+S('cut',`<rect width="360" height="160" rx="10" fill="#fff7e0"/><g transform="rotate(-8 90 80)"><rect x="40" y="24" width="100" height="112" fill="#fff" stroke="${anat7_ink}" stroke-width="2"/><path d="M54 46h72M54 60h72M54 74h72M54 88h50" stroke="#9aa3b2" stroke-width="3"/></g><path d="M250 96q-40-4-92-2q-14 3-12 14q2 9 16 9q50 2 90 8z" fill="#ffd9b8" stroke="${anat7_ink}" stroke-width="2"/><path d="M162 98l12 12" stroke="#d23c4a" stroke-width="3" stroke-linecap="round"/><circle cx="180" cy="128" r="5" fill="#d23c4a"/>${anat7_g(262,58,1.1,'j','wow')}<text x="160" y="50" font-family="Bangers,Impact,sans-serif" font-size="30" fill="#ef5f6b">SNICK!</text>${anat7_t(180,150,'a small tear in tiny blood vessels',anat7_mid+' fill="#5b6576"',11)}`);
+{let s=`<rect width="360" height="170" rx="12" fill="#f4f6f9"/><path d="M36 20V136H344" fill="none" stroke="#5b6576" stroke-width="1.5"/>`;let d='M36 136';[30,46,64,84,104].forEach((h,i)=>{const x=50+i*50;d+=`H${x}Q${x+18} ${136-2*h} ${x+36} 136`});
+ S('contr',s+`<path d="${d}" fill="#fdecee" stroke="#d23c4a" stroke-width="2.5"/><path d="M308 26V136" stroke="${anat7_ink}" stroke-width="2" stroke-dasharray="5 3"/>`+anat7_t(308,18,'birth',anat7_mid)+anat7_t(8,14,'strength','fill="#5b6576"',11)+anat7_t(344,156,'time →','text-anchor="end" fill="#5b6576"',11))}
+{const C=[['HEAT STROKE',['core very hot','control fails','more heat made'],'#fdecee'],['HYPOTHERMIA',['core very cold','body slows down','less heat is made'],'#e8f1fd'],['ACIDOSIS',['CO₂ builds up','breathing dulls','weaker breathing'],'#f0ebff']];
+ S('spirals',anat7_defs('spirals')+C.map(([n,l,c],i)=>{const y=4+i*96;let s=anat7_t(8,y+14,n,'',13);
+  l.forEach((t,k)=>{const [x,w,yy]=[[8,104,y+24],[128,104,y+24],[248,108,y+24]][k];s+=anat7_box(x,yy,w,38,c)+anat7_t(x+w/2,yy+23,t,anat7_mid,t.length>18?9.5:10.5)});
+  return s+anat7_arrow('spirals',`M113 ${y+43}h12`)+anat7_arrow('spirals',`M233 ${y+43}h12`)+anat7_arrow('spirals',`M302 ${y+63}Q180 ${y+98} 62 ${y+66}`)+anat7_t(180,y+74,'and worse',anat7_mid+' fill="#d23c4a"',11)}).join(''))}
+{const up=[],ok=[];for(let t=0;t<=30;t++){up.push([t,38+.5*(Math.pow(2,t/10)-1)]);ok.push([t,37+Math.pow(.5,t/10)])}
+ const g=anat7_graph('spiralG',{x0:0,x1:30,y0:36,y1:42,xt:[0,10,20,30],yt:[37,38,39,40,41],xl:'minutes',yl:'core temperature (°C)',lines:[[up,'#ef5f6b'],[ok,'#0e7c75']]});
+ S('spiralG',g.s+anat7_t(g.X(23),g.Y(41),'loop failed','text-anchor="end" fill="#d23c4a"')+anat7_t(g.X(30),g.Y(37)-12,'loop working','text-anchor="end" fill="#0e7c75"'))}
+S('cedar',`<rect width="360" height="150" rx="10" fill="#dff1fb"/><g stroke="#3f8fd6" stroke-width="2" stroke-linecap="round">${Array.from({length:24},(_,i)=>`<path d="M${14+i*15} ${8+(i%3)*9}l-5 12"/>`).join('')}</g><path d="M180 30L226 56H134Z" fill="#b98a55" stroke="${anat7_ink}" stroke-width="2"/><circle cx="180" cy="70" r="15" fill="#ffd9b8" stroke="${anat7_ink}" stroke-width="2"/><path d="M180 84L236 134H124Z" fill="#a8743f" stroke="${anat7_ink}" stroke-width="2"/><path d="M162 102h36M148 116h64M136 128h88M180 86v46M164 100l-18 32M196 100l18 32" stroke="#e8c99a" stroke-width="1.4"/>${anat7_t(64,80,'woven hat',anat7_mid)}${anat7_t(64,112,'cedar bark cape',anat7_mid)}<path d="M102 76L140 50M120 110h24" stroke="${anat7_ink}" stroke-width="1.5"/>${anat7_t(292,96,'rain runs off',anat7_mid)}`);
+S('sumFig',`<rect width="360" height="170" rx="12" fill="#f4f6f9"/>${anat7_t(92,20,'negative: comes back',anat7_mid+' fill="#0e7c75"')}${anat7_t(268,20,'positive: runs away',anat7_mid+' fill="#d23c4a"')}<g fill="none" stroke="#5b6576" stroke-width="1.5"><path d="M16 32V150H170M192 32V150H346"/></g><path d="M16 100H170" stroke="#5b6576" stroke-dasharray="4 3"/><path d="M16 40C50 40 60 100 90 100H170" fill="none" stroke="#0e7c75" stroke-width="3"/><path d="M192 138C260 134 310 110 340 36" fill="none" stroke="#d23c4a" stroke-width="3"/>${anat7_t(166,114,'set point','text-anchor="end" fill="#5b6576"',11)}${anat7_t(92,165,'time',anat7_mid+' fill="#5b6576"',11)}${anat7_t(268,165,'time',anat7_mid+' fill="#5b6576"',11)}`);
+S('boss',`<rect width="360" height="130" rx="10" fill="#3a1d2b"/><path d="M250 66c0-10 18-10 18 4s-34 24-36-4s52-44 56 6s-60 70-80 8" fill="none" stroke="#ef5f6b" stroke-width="10" stroke-linecap="round"/><circle cx="246" cy="48" r="8" fill="#ffe48a"/><circle cx="272" cy="48" r="8" fill="#ffe48a"/><circle cx="248" cy="50" r="3.5" fill="#1d2433"/><circle cx="270" cy="50" r="3.5" fill="#1d2433"/>${anat7_g(14,44,1,'j','wow')}${anat7_g(92,42,1.05,'d','point')}<text x="14" y="30" font-family="Bangers,Impact,sans-serif" font-size="22" fill="#ffe48a" letter-spacing="1">SPIRAL MONSTER</text>`);
+/* thermostat simulation */
+{const draw=()=>{const a=+s0.value,t=+st.value,h=+sh.value,loop=on.checked,f=x=>loop?37+(a-37)*Math.pow(.5,x/h):a,T=f(t),gap=T-37;
+  const pts=[];for(let x=0;x<=60;x++)pts.push([x,f(x)]);
+  const g=anat7_graph('tool',{x0:0,x1:60,y0:35,y1:39.5,xt:[0,10,20,30,40,50,60],yt:[35,36,37,38,39],xl:'minutes',yl:'core temperature (°C)',lines:[[pts,'#2f7de1']]});
+  S('tool',g.s+`<path d="M46 ${g.Y(37)}H344" stroke="#0e7c75" stroke-width="2" stroke-dasharray="6 4"/>`+anat7_t(344,g.Y(37)+(a>=37?16:-7),'set point 37','text-anchor="end" fill="#0e7c75"',11)+`<circle cx="${g.X(t)}" cy="${g.Y(T)}" r="6" fill="#ef5f6b" stroke="${anat7_ink}" stroke-width="1.5"/>`);
+  v0.textContent=a.toFixed(1);vt.textContent=t;vh.textContent=h;rT.textContent=T.toFixed(2)+' °C';rG.textContent=(gap>0.004?'+':gap<-0.004?'−':'')+Math.abs(gap).toFixed(2)+' °C';
+  rMsg.textContent=!loop?'Loop off: nothing pushes back, so the temperature stays where it started. A real body would drift with its surroundings.':gap>0.2?'Too warm: sweat glands work and skin vessels widen.':gap<-0.2?'Too cool: muscles shiver and skin vessels narrow.':'Close to the set point: the effectors ease off.'};
+ [s0,st,sh,on].forEach(e=>e.oninput=draw);draw()}
+</script>
+</body>
+</html>
