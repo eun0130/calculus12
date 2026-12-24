@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Chemistry 12, Chapter 8: Weak acids, salts and buffers</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=STIX+Two+Text:ital,wght@0,500;1,500&family=Bangers&display=swap">
+<link rel="stylesheet" href="book.css">
+<style>
+/* this chapter only (shared look: book.css) */
+.chem8eq{display:block;text-align:center;font-weight:800;font-size:15px;margin:6px 0;line-height:1.55}
+.board .chem8eq{color:#fff;font-size:15.5px}
+.board p{margin-top:6px}
+.tbl td,.tbl th{font-size:13.5px}
+.mapc em{white-space:nowrap;margin-left:auto;color:var(--dim);font-style:normal}
+.sm{font-size:14.5px}
+</style>
+</head>
+<body>
+<div id="book">
+
+<!-- 1 -->
+<section class="pg" data-t="Cover">
+ <div class="cm cover">
+  <span class="six">8</span>
+  <span class="ep">CHEMISTRY 12 · CHAPTER 8</span>
+  <h1>Weak acids,<br>salts and<br>buffers</h1>
+  <p style="color:#1d2433;font-weight:700">Your blood stays at pH 7.4</p>
+  <svg class="fig" viewBox="0 0 360 170" id="c8cover"></svg>
+ </div>
+ <div class="quote">You ran up the stairs, your muscles made acid, and your blood pH hardly moved. Who is guarding it?<small>You will answer this on page 17.</small></div>
+ <div class="cast">
+  <div><svg viewBox="0 0 80 80" data-who="j" data-mood="happy"></svg><span><b>Jun</b><br>Grade 12. Thinks every salt is neutral.</span></div>
+  <div><svg viewBox="0 0 80 80" data-who="d" data-mood="point"></svg><span><b>Professor Delta</b><br>A cat shaped like Δ, the sign for “change”.</span></div>
+ </div>
+ <div class="mapc">
+  <div><b>01</b><span>K<sub>a</sub> and K<sub>b</sub></span><em>p. 3</em></div>
+  <div><b>02</b>Salts that are acidic or basic<em>p. 8</em></div>
+  <div><b>03</b>Amphiprotic ions<em>p. 12</em></div>
+  <div><b>04</b>Buffers and acid rain<em>p. 15</em></div>
+  <div><b style="color:var(--teal)">✎</b>Together: from acid to buffer<em>p. 20</em></div>
+  <div><b style="color:var(--coral)">✦</b>Explore: lakes and rain<em>p. 21</em></div>
+  <div><b style="color:var(--blue)">⚙</b>Tech tool: the buffer lab<em>p. 22</em></div>
+  <div><b style="color:var(--violet)">✔</b>Review and boss battle<em>p. 23</em></div>
+ </div>
+ <div class="hint">Swipe left or tap Next to turn the page →</div>
+</section>
+
+<!-- 2 -->
+<section class="pg" data-t="Get ready">
+ <div class="cm">
+  <span class="nar">Chemistry room, after lunch</span>
+  <div class="say j" data-mood="proud"><div>I know pH now. Acid, log, done.</div></div>
+  <div class="say d" data-mood="think"><div>That worked for <b>strong</b> acids. Most acids are weak. Six warm-ups first. Tap to check.</div></div>
+ </div>
+ <div class="ready">
+  <div class="from">Chapter 7 · <a href="chem7.html">Acids and bases</a></div>
+  <h4>1 &nbsp;What is the difference between a strong and a weak acid?</h4>
+  <div class="part"><button class="reveal" data-a="A strong acid ionises completely (→). A weak acid ionises only partly (⇌).">Show answer</button></div>
+ </div>
+ <div class="ready">
+  <div class="from">Chapter 7 · <a href="chem7.html">Conjugate pairs</a></div>
+  <h4>2 &nbsp;What is the conjugate base of HF? The conjugate acid of NH₃?</h4>
+  <div class="part"><button class="reveal" data-a="F⁻ (one H⁺ less) and NH₄⁺ (one H⁺ more).">Show answer</button></div>
+ </div>
+ <div class="ready">
+  <div class="from">Chapter 7 · <a href="chem7.html">Water and Kw</a></div>
+  <h4>3 &nbsp;At 25 °C, [OH⁻] = 2.0 × 10⁻³ M. What is [H₃O⁺]?</h4>
+  <div class="part"><button class="reveal" data-a="1.0 × 10⁻¹⁴ ÷ 2.0 × 10⁻³ = 5.0 × 10⁻¹² M.">Show answer</button></div>
+ </div>
+ <div class="ready">
+  <div class="from">Chapter 5 · <a href="chem5.html">ICE tables</a></div>
+  <h4>4 &nbsp;What do the letters I, C and E stand for?</h4>
+  <div class="part"><button class="reveal" data-a="Initial, Change, Equilibrium: the concentrations at the start, how much they change, and where they end.">Show answer</button></div>
+ </div>
+ <div class="ready">
+  <div class="from">Chapter 4 · <a href="chem4.html">Le Châtelier</a></div>
+  <h4>5 &nbsp;You add more product to an equilibrium. Which way does it shift?</h4>
+  <div class="part"><button class="reveal" data-a="Toward the reactants, using up part of what you added.">Show answer</button></div>
+ </div>
+ <div class="ready">
+  <div class="from">Maths · <a href="w2.html">Log and ln</a></div>
+  <h4>6 &nbsp;Your calculator says log 2.0 = 0.30. What is −log(2.0 × 10⁻⁵)?</h4>
+  <div class="part"><button class="reveal" data-a="5 − 0.30 = 4.70.">Show answer</button></div>
+ </div>
+ <p class="sm">Need the basics again? <a href="chemf4.html">The mole</a> and <a href="chemf7.html">Solutions</a>.</p>
+</section>
+
+<!-- 3 -->
+<section class="pg" data-t="01 Ka and Kb" data-ep="1">
+ <div class="strip"><div class="n">01</div><div><small>Episode 1 <span class="stars" data-ep="1"></span></small><h1>K<sub>a</sub> and K<sub>b</sub></h1></div></div>
+ <div class="goal"><b>Learning<br>goal</b><div>Write K<sub>a</sub> and K<sub>b</sub>, and find the pH of a weak acid or base.</div></div>
+ <p class="lead">Vinegar, the citric acid in lemons and the ammonia in cleaner are all weak. To get their pH you need to know <b>how far</b> they ionise.</p>
+ <div class="cm">
+  <span class="nar">Jun's kitchen (a made-up experiment)</span>
+  <svg class="fig" viewBox="0 0 360 160" id="c8kitchen"></svg>
+  <div class="say j" data-mood="confused"><div>0.10 M vinegar acid. By chapter 7, pH = −log 0.10 = 1.00. But the meter says 2.87!</div></div>
+  <div class="say d" data-mood="point"><div>Your sum assumed that <b>every</b> molecule gave away H⁺. Acetic acid is weak. Most molecules stay whole.</div></div>
+  <div class="say j" data-mood="think"><div>So how do I know how many split?</div></div>
+  <div class="say d" data-mood="happy"><div>With an equilibrium constant. An old friend with a new name.</div></div>
+ </div>
+ <div class="think">
+  <div class="tag">Think first</div>
+  <div class="q"><b>1</b><div>The meter's pH 2.87 means [H₃O⁺] = 0.0013 M. Out of 0.10 M acid, is that about 1%, 10% or 100%? <button class="reveal" data-a="About 1%: 0.0013 ÷ 0.10 = 0.013.">Answer</button></div></div>
+  <div class="q"><b>2</b><div>A weaker acid ionises less. Should its equilibrium constant be bigger or smaller? <button class="reveal" data-a="Smaller. Fewer products at equilibrium means a smaller constant.">Answer</button></div></div>
+ </div>
+</section>
+
+<!-- 4 -->
+<section class="pg" data-t="01 The two constants" data-ep="1">
+ <div class="board"><h4>Ionisation constants</h4>
+  <span class="chem8eq">HA(aq) + H₂O(l) ⇌ H₃O⁺(aq) + A⁻(aq)</span>
+  <p><b>K<sub>a</sub> = [H₃O⁺][A⁻] ÷ [HA]</b></p>
+  <span class="chem8eq">B(aq) + H₂O(l) ⇌ BH⁺(aq) + OH⁻(aq)</span>
+  <p><b>K<sub>b</sub> = [BH⁺][OH⁻] ÷ [B]</b></p>
+  <p><small>Liquid water is left out. Bigger K = stronger acid or base. Both depend only on temperature (values here: 25 °C).</small></p>
+ </div>
+ <div class="cm">
+  <svg class="fig" viewBox="0 0 360 190" id="c8seesaw"></svg>
+  <div class="cap">A conjugate pair: the stronger the acid, the weaker its base</div>
+ </div>
+ <div class="proof"><h4>Why K<sub>a</sub> × K<sub>b</sub> = K<sub>w</sub></h4>
+  <ol><li>For HA: K<sub>a</sub> = [H₃O⁺][A⁻] ÷ [HA].</li>
+  <li>For its conjugate base, A⁻ + H₂O ⇌ HA + OH⁻: K<sub>b</sub> = [HA][OH⁻] ÷ [A⁻].</li>
+  <li>Multiply. [A⁻] and [HA] cancel, leaving [H₃O⁺][OH⁻] = K<sub>w</sub>.</li></ol>
+  <div class="qed">∎</div>
+ </div>
+ <p class="sm">So for any conjugate pair at 25 °C: <b>K<sub>b</sub> = 1.0 × 10⁻¹⁴ ÷ K<sub>a</sub></b>. Data tables list only K<sub>a</sub>, and now you can get K<sub>b</sub>. Example: NH₄⁺ has K<sub>a</sub> = 5.6 × 10⁻¹⁰, so K<sub>b</sub> of NH₃ = 1.8 × 10⁻⁵.</p>
+</section>
+
+<!-- 5 -->
+<section class="pg" data-t="01 The ICE method" data-ep="1">
+ <h2 class="sec"><span>From K<sub>a</sub> to pH: the ICE method</span></h2>
+ <p class="sm">Start with 0.10 M CH₃COOH (K<sub>a</sub> = 1.8 × 10⁻⁵). Let <b>x</b> be the amount that ionises.</p>
+ <div class="cm"><svg class="fig" viewBox="0 0 360 150" id="c8ice"></svg>
+  <div class="cap">CH₃COOH + H₂O ⇌ H₃O⁺ + CH₃COO⁻ (concentrations in M)</div></div>
+ <div class="box"><h4>The small-x shortcut</h4><div>
+  <p class="sm">x² ÷ (0.10 − x) = 1.8 × 10⁻⁵. If x is tiny next to 0.10, then 0.10 − x ≈ 0.10, so <b>x = √(K<sub>a</sub> × C)</b>, where C is the starting concentration.</p>
+  <p class="sm"><b>Always check:</b> x ÷ C must be <b>5% or less</b>. Here x = 1.3 × 10⁻³ M, which is 1.3%. Fine.</p>
+ </div></div>
+ <h2 class="sec">How we know: dilute it and watch</h2>
+ <div class="cm"><svg class="fig" viewBox="0 0 360 200" id="c8pct"></svg>
+  <p class="sm">Measured conductivity and pH show that a weak acid ionises a bigger <b>fraction</b> when diluted, exactly as K<sub>a</sub> predicts: more water pushes the equilibrium right.</p>
+  <div class="cap">Percent ionisation of acetic acid, from its K<sub>a</sub></div></div>
+ <div class="side tip"><b>Over 5%?</b><span>Solve the quadratic. For 0.010 M HF the shortcut gives x = 1.9 × 10⁻³ M (19%). The quadratic x² + 3.5 × 10⁻⁴x − 3.5 × 10⁻⁶ = 0 gives x = 1.7 × 10⁻³ M.</span></div>
+</section>
+
+<!-- 6 -->
+<section class="pg" data-t="01 Examples 1–3" data-ep="1">
+ <div class="ex"><h4><span>Example 1</span>pH of 0.10 M CH₃COOH (K<sub>a</sub> = 1.8 × 10⁻⁵)</h4>
+  <div class="sol"><b>Solution</b><br>K<sub>a</sub> = x² ÷ (0.10 − x) ≈ x² ÷ 0.10<span class="why">x = [H₃O⁺] = [CH₃COO⁻].</span>
+  <b>x = √(1.8 × 10⁻⁵ × 0.10)</b> = 1.3 × 10⁻³ M<span class="why">1.3% of 0.10, so the shortcut is fine.</span>
+  pH = −log(1.34 × 10⁻³) = 2.87<span class="why">The kitchen meter was right.</span>
+  <div class="ans">pH 2.87</div></div></div>
+ <div class="ex"><h4><span>Example 2</span>0.10 M HF has pH 2.24. Find K<sub>a</sub></h4>
+  <div class="sol"><b>Solution</b><br>[H₃O⁺] = 10<sup>−2.24</sup> = 5.75 × 10⁻³ M = [F⁻]<span class="why">One F⁻ for each H₃O⁺.</span>
+  [HF] = 0.10 − 0.00575 = 0.0943 M<span class="why">5.75% has ionised, so subtract it.</span>
+  K<sub>a</sub> = (5.75 × 10⁻³)² ÷ 0.0943 = 3.5 × 10⁻⁴
+  <div class="ans"><span>K<sub>a</sub> = 3.5 × 10⁻⁴</span></div></div></div>
+ <div class="ex"><h4><span>Example 3</span>pH of 0.20 M NH₃ (K<sub>b</sub> = 1.8 × 10⁻⁵)</h4>
+  <div class="sol"><b>Solution</b><br>NH₃ + H₂O ⇌ NH₄⁺ + OH⁻<span class="why">A base: x is [OH⁻] this time.</span>
+  <b>x = √(1.8 × 10⁻⁵ × 0.20)</b> = 1.9 × 10⁻³ M<span class="why">0.95% of 0.20: fine.</span>
+  pOH = 2.72<br>pH = 14.00 − 2.72 = 11.28<span class="why">Finish with 14.00 minus.</span>
+  <div class="ans">pH 11.28</div></div></div>
+</section>
+
+<!-- 7 -->
+<section class="pg" data-t="01 Practice and mistakes" data-ep="1">
+ <div class="prob"><h4>Problem set 1</h4>
+  <div class="parts">
+   <div class="part">(1) HF has K<sub>a</sub> = 3.5 × 10⁻⁴. Find K<sub>b</sub> of F⁻. <button class="reveal" data-a="1.0 × 10⁻¹⁴ ÷ 3.5 × 10⁻⁴ = 2.9 × 10⁻¹¹.">Answer</button></div>
+   <div class="part">(2) Find the pH of 0.050 M HCN (K<sub>a</sub> = 4.9 × 10⁻¹⁰). <button class="reveal" data-a="x = √(4.9 × 10⁻¹⁰ × 0.050) = 4.9 × 10⁻⁶ M, so pH = 5.31.">Answer</button></div>
+   <div class="part">(3) What percent of the HCN in (2) has ionised? <button class="reveal" data-a="4.9 × 10⁻⁶ ÷ 0.050 × 100 = 0.0099%.">Answer</button></div>
+   <div class="part">(4) A 0.10 M weak acid has pH 3.00. Find K<sub>a</sub>. <button class="reveal" data-a="x = 1.0 × 10⁻³. K<sub>a</sub> = (1.0 × 10⁻³)² ÷ (0.10 − 0.001) = 1.0 × 10⁻⁵.">Answer</button></div>
+   <div class="part">(5) Which is the stronger base, F⁻ or CN⁻? <button class="reveal" data-a="CN⁻: K<sub>b</sub> = 10⁻¹⁴ ÷ 4.9 × 10⁻¹⁰ = 2.0 × 10⁻⁵, far bigger than 2.9 × 10⁻¹¹ for F⁻.">Answer</button></div>
+  </div>
+ </div>
+ <div class="cm">
+  <span class="nar">Jun's homework</span>
+  <div class="say j" data-mood="happy"><div>NH₃ is a base, so I put K<sub>b</sub> in and x gives me the pH straight away.</div></div>
+  <div class="say d shout" data-mood="sad"><div><span class="sfx">Clang!</span> For a base, x is [OH⁻]. That gives pOH.</div></div>
+ </div>
+ <div class="warn"><h4>Common mistake: pOH read as pH</h4>
+  <p class="sm"><span class="no">0.20 M NH₃ has pH 2.72.</span><br>A base cannot have an acidic pH. Find pOH = 2.72, then <b>pH = 14.00 − 2.72 = 11.28</b>.</p>
+ </div>
+ <div class="further"><div class="tag">Think further</div>
+  <p>Acetic acid is diluted from 0.10 M to 0.010 M. Does the percent ionisation rise or fall? Does the pH rise or fall?</p>
+  <div class="part"><button class="reveal" data-a="Percent rises (1.3% to about 4.2%), yet pH also rises (2.87 to 3.37): a bigger share of much less acid still gives fewer H₃O⁺ per litre.">Show idea</button></div>
+ </div>
+</section>
+
+<!-- 8 -->
+<section class="pg" data-t="02 Salts: acidic or basic?" data-ep="2">
+ <div class="strip"><div class="n">02</div><div><small>Episode 2 <span class="stars" data-ep="2"></span></small><h1>Salts that are acidic or basic</h1></div></div>
+ <div class="goal"><b>Learning<br>goal</b><div>Predict whether a salt solution is acidic, basic or neutral, and find its pH.</div></div>
+ <p class="lead">A <b>salt</b> is an ionic compound left when an acid and a base react. Table salt is neutral. Washing soda, another salt, is strongly basic.</p>
+ <div class="cm">
+  <span class="nar">The school lab (made-up test)</span>
+  <svg class="fig" viewBox="0 0 360 160" id="c8salts"></svg>
+  <div class="say j" data-mood="wow"><div>Three white salts in water. Red, green, blue indicator! I thought salts were neutral.</div></div>
+  <div class="say d" data-mood="point"><div>Some are. But an ion can be a weak acid or a weak base. It reacts with water. We call that <b>hydrolysis</b>.</div></div>
+ </div>
+ <div class="think">
+  <div class="tag">Think first</div>
+  <div class="q"><b>1</b><div>Sodium acetate gives Na⁺ and CH₃COO⁻. Which ion is the conjugate base of a weak acid? <button class="reveal" data-a="CH₃COO⁻, from acetic acid. It can take a proton from water.">Answer</button></div></div>
+  <div class="q"><b>2</b><div>Cl⁻ comes from strong HCl. Will Cl⁻ take protons from water? <button class="reveal" data-a="No, it is an extremely weak base. It only watches.">Answer</button></div></div>
+ </div>
+</section>
+
+<!-- 9 -->
+<section class="pg" data-t="02 Sorting the ions" data-ep="2">
+ <div class="box"><h4>Which ions react with water?</h4><div>
+  <p class="sm"><b>Spectators (no effect):</b> Li⁺, Na⁺, K⁺, Ca²⁺, Sr²⁺, Ba²⁺ (the cations of strong bases); Cl⁻, Br⁻, I⁻, NO₃⁻, ClO₄⁻ (from strong acids).</p>
+  <p class="sm"><b>Basic:</b> conjugate bases of weak acids (F⁻, CH₃COO⁻, CN⁻, CO₃²⁻).<br><span class="chem8eq">F⁻ + H₂O ⇌ HF + OH⁻</span></p>
+  <p class="sm"><b>Acidic:</b> conjugate acids of weak bases (NH₄⁺) and small, highly charged metal ions with water around them (Al³⁺, Fe³⁺).<br><span class="chem8eq">NH₄⁺ + H₂O ⇌ H₃O⁺ + NH₃<br>Al(H₂O)₆³⁺ + H₂O ⇌ H₃O⁺ + Al(H₂O)₅(OH)²⁺</span></p>
+ </div></div>
+ <div class="cm"><svg class="fig" viewBox="0 0 360 250" id="c8flow"></svg>
+  <div class="cap">Split the salt into its two ions, then judge each one</div></div>
+ <p class="sm">If <b>both</b> ions react (like NH₄F), compare them: <b>K<sub>a</sub> of the cation</b> against <b>K<sub>b</sub> of the anion</b>. The bigger one wins.</p>
+</section>
+
+<!-- 10 -->
+<section class="pg" data-t="02 Examples 4–6" data-ep="2">
+ <div class="ex"><h4><span>Example 4</span>pH of 0.10 M NaCH₃COO</h4>
+  <div class="sol"><b>Solution</b><br>Na⁺ is a spectator. CH₃COO⁻ + H₂O ⇌ CH₃COOH + OH⁻<span class="why">Only the acetate ion reacts.</span>
+  K<sub>b</sub> = 1.0 × 10⁻¹⁴ ÷ 1.8 × 10⁻⁵ = 5.6 × 10⁻¹⁰<span class="why">From K<sub>a</sub> × K<sub>b</sub> = K<sub>w</sub>.</span>
+  <b>[OH⁻] = √(5.6 × 10⁻¹⁰ × 0.10)</b> = 7.5 × 10⁻⁶ M<br>pOH = 5.13, so pH = 8.87
+  <div class="ans">pH 8.87 (basic)</div></div></div>
+ <div class="ex"><h4><span>Example 5</span>pH of 0.20 M NH₄Cl</h4>
+  <div class="sol"><b>Solution</b><br>Cl⁻ is a spectator. NH₄⁺ is a weak acid, K<sub>a</sub> = 5.6 × 10⁻¹⁰.<span class="why">Only the ammonium ion reacts.</span>
+  <b>[H₃O⁺] = √(5.6 × 10⁻¹⁰ × 0.20)</b> = 1.1 × 10⁻⁵ M<br>pH = 4.98
+  <div class="ans">pH 4.98 (acidic)</div></div></div>
+ <div class="ex"><h4><span>Example 6</span>Is NH₄CN acidic or basic?</h4>
+  <div class="sol"><b>Solution</b><br>K<sub>a</sub> of NH₄⁺ = 5.6 × 10⁻¹⁰.<br>K<sub>b</sub> of CN⁻ = 1.0 × 10⁻¹⁴ ÷ 4.9 × 10⁻¹⁰ = 2.0 × 10⁻⁵.<span class="why">Both ions react, so compare.</span>
+  K<sub>b</sub> is much bigger.<span class="why">The base wins.</span>
+  <div class="ans">basic</div></div></div>
+</section>
+
+<!-- 11 -->
+<section class="pg" data-t="02 Practice and mistakes" data-ep="2">
+ <div class="prob"><h4>Problem set 2</h4>
+  <div class="parts">
+   <div class="part">(1) Acidic, basic or neutral: KNO₃? <button class="reveal" data-a="Neutral: K⁺ and NO₃⁻ are both spectators.">Answer</button></div>
+   <div class="part">(2) NaF? NH₄Br? <button class="reveal" data-a="NaF is basic (F⁻). NH₄Br is acidic (NH₄⁺).">Answer</button></div>
+   <div class="part">(3) Find the pH of 0.50 M NaF. <button class="reveal" data-a="K<sub>b</sub> = 2.9 × 10⁻¹¹. [OH⁻] = √(2.9 × 10⁻¹¹ × 0.50) = 3.8 × 10⁻⁶ M, pOH 5.42, pH 8.58.">Answer</button></div>
+   <div class="part">(4) Is AlCl₃ acidic? Why? <button class="reveal" data-a="Yes. The Al³⁺ ion pulls so hard on its water molecules that one gives up H⁺.">Answer</button></div>
+   <div class="part">(5) NH₄CH₃COO has K<sub>a</sub> (NH₄⁺) = 5.6 × 10⁻¹⁰ and K<sub>b</sub> (CH₃COO⁻) = 5.6 × 10⁻¹⁰. Result? <button class="reveal" data-a="About neutral: the two pushes are equal.">Answer</button></div>
+  </div>
+ </div>
+ <div class="cm">
+  <div class="say j" data-mood="proud"><div>A salt comes from neutralisation. So every salt solution is neutral!</div></div>
+  <div class="say d shout" data-mood="wow"><div><span class="sfx">Splash!</span> Ask each ion where it came from.</div></div>
+ </div>
+ <div class="warn"><h4>Common mistake: every salt is neutral</h4>
+  <p class="sm"><span class="no">NaCH₃COO is neutral because it is a salt.</span><br>Its acetate ion came from a <b>weak</b> acid, so it takes protons: pH 8.87 at 0.10 M.</p>
+ </div>
+ <div class="further"><div class="tag">Think further</div>
+  <p>Washing soda is Na₂CO₃. Estimate the pH of 0.10 M (K<sub>a</sub> of HCO₃⁻ = 5.6 × 10⁻¹¹).</p>
+  <div class="part"><button class="reveal" data-a="K<sub>b</sub> of CO₃²⁻ = 1.8 × 10⁻⁴. [OH⁻] = √(1.8 × 10⁻⁵) = 4.2 × 10⁻³ M (4.2%, fine). pOH 2.37, pH 11.63.">Show idea</button></div>
+ </div>
+</section>
+
+<!-- 12 -->
+<section class="pg" data-t="03 Amphiprotic ions" data-ep="3">
+ <div class="strip"><div class="n">03</div><div><small>Episode 3 <span class="stars" data-ep="3"></span></small><h1>Amphiprotic ions</h1></div></div>
+ <div class="goal"><b>Learning<br>goal</b><div>Spot an ion that can both give and take H⁺, and decide which job wins.</div></div>
+ <div class="cm">
+  <span class="nar">Baking day (made-up)</span>
+  <div class="say j" data-mood="happy"><div>Baking soda is NaHCO₃. It has an H, so it is an acid.</div></div>
+  <div class="say d" data-mood="point"><div>HCO₃⁻ has an H to give. It also has a minus charge that can <b>take</b> an H⁺. Two jobs, one ion.</div></div>
+  <svg class="fig" viewBox="0 0 360 170" id="c8amph"></svg>
+  <div class="say j" data-mood="confused"><div>Then in plain water, which one does it do?</div></div>
+  <div class="say d" data-mood="think"><div>Both, a little. But one is stronger.</div></div>
+ </div>
+ <div class="box"><h4>Amphiprotic</h4><div>
+  <p class="sm">An <b>amphiprotic</b> species can act as a proton donor <b>or</b> a proton acceptor. Water is one. So are HCO₃⁻, HSO₃⁻, H₂PO₄⁻ and HPO₄²⁻.</p>
+ </div></div>
+ <div class="think">
+  <div class="tag">Think first</div>
+  <div class="q"><b>1</b><div>Can CO₃²⁻ be amphiprotic? <button class="reveal" data-a="No. It has no H to give. It can only take.">Answer</button></div></div>
+ </div>
+</section>
+
+<!-- 13 -->
+<section class="pg" data-t="03 Which job wins?" data-ep="3">
+ <div class="board"><h4>The test</h4>
+  <p>❶ <b>K<sub>a</sub></b> of the ion: read it from the table.</p>
+  <p>❷ <b>K<sub>b</sub></b> of the ion = 1.0 × 10⁻¹⁴ ÷ K<sub>a</sub> of its <b>conjugate acid</b>.</p>
+  <p>❸ K<sub>a</sub> &gt; K<sub>b</sub>: acidic. K<sub>b</sub> &gt; K<sub>a</sub>: basic.</p>
+ </div>
+ <div class="cm"><svg class="fig" viewBox="0 0 360 230" id="c8bars"></svg>
+  <div class="cap">Longer bar wins. Each step on the scale is 10 times</div></div>
+ <div class="ex"><h4><span>Example 7</span>Is a solution of NaHCO₃ acidic or basic?</h4>
+  <div class="sol"><b>Solution</b><br>K<sub>a</sub> of HCO₃⁻ = 5.6 × 10⁻¹¹<br>K<sub>b</sub> = 1.0 × 10⁻¹⁴ ÷ 4.3 × 10⁻⁷ = 2.3 × 10⁻⁸<span class="why">4.3 × 10⁻⁷ is K<sub>a</sub> of H₂CO₃, the conjugate acid.</span>
+  K<sub>b</sub> is about 400 times K<sub>a</sub>.
+  <div class="ans">basic</div></div></div>
+ <div class="ex"><h4><span>Example 8</span>And NaH₂PO₄? (H₃PO₄: K<sub>a</sub> = 7.5 × 10⁻³; H₂PO₄⁻: 6.2 × 10⁻⁸)</h4>
+  <div class="sol"><b>Solution</b><br>K<sub>a</sub> of H₂PO₄⁻ = 6.2 × 10⁻⁸<br>K<sub>b</sub> = 1.0 × 10⁻¹⁴ ÷ 7.5 × 10⁻³ = 1.3 × 10⁻¹²
+  <span class="why">K<sub>a</sub> is far bigger.</span>
+  <div class="ans">acidic</div></div></div>
+</section>
+
+<!-- 14 -->
+<section class="pg" data-t="03 Practice and mistakes" data-ep="3">
+ <h2 class="sec">How we know: two tests, one ion</h2>
+ <p class="sm">Drop baking soda into vinegar: it fizzes, because HCO₃⁻ <b>takes</b> H⁺ and the H₂CO₃ breaks into CO₂ and water. Add strong base to a NaHCO₃ solution: no fizz, but HCO₃⁻ <b>gives</b> H⁺ to OH⁻.</p>
+ <span class="chem8eq">HCO₃⁻ + H₃O⁺ → H₂CO₃ + H₂O<br>H₂CO₃ → CO₂ + H₂O<br>HCO₃⁻ + OH⁻ → CO₃²⁻ + H₂O</span>
+ <div class="prob"><h4>Problem set 3</h4>
+  <div class="parts">
+   <div class="part">(1) Conjugate acid and conjugate base of HPO₄²⁻? <button class="reveal" data-a="Acid H₂PO₄⁻, base PO₄³⁻.">Answer</button></div>
+   <div class="part">(2) HPO₄²⁻: K<sub>a</sub> = 2.2 × 10⁻¹³. Using K<sub>a</sub>(H₂PO₄⁻) = 6.2 × 10⁻⁸, acidic or basic? <button class="reveal" data-a="K<sub>b</sub> = 10⁻¹⁴ ÷ 6.2 × 10⁻⁸ = 1.6 × 10⁻⁷, bigger than K<sub>a</sub>: basic.">Answer</button></div>
+   <div class="part">(3) HSO₃⁻: K<sub>a</sub> = 1.0 × 10⁻⁷, and K<sub>a</sub> of H₂SO₃ = 1.5 × 10⁻². Result? <button class="reveal" data-a="K<sub>b</sub> = 6.7 × 10⁻¹³, smaller than K<sub>a</sub>: acidic.">Answer</button></div>
+   <div class="part">(4) Is HSO₄⁻ amphiprotic in water? <button class="reveal" data-a="On paper yes: it could take H⁺ to form H₂SO₄. In water it acts only as an acid, because H₂SO₄ is a strong acid, so HSO₄⁻ is a negligible base.">Answer</button></div>
+  </div>
+ </div>
+ <div class="cm">
+  <div class="say j" data-mood="happy"><div>K<sub>b</sub> of HCO₃⁻ is 10⁻¹⁴ ÷ 5.6 × 10⁻¹¹. Easy!</div></div>
+  <div class="say d shout" data-mood="sad"><div><span class="sfx">Wrong pair!</span></div></div>
+ </div>
+ <div class="warn"><h4>Common mistake: wrong K<sub>a</sub> for K<sub>b</sub></h4>
+  <p class="sm"><span class="no">Divide K<sub>w</sub> by the ion's own K<sub>a</sub>.</span><br>That gives K<sub>b</sub> of CO₃²⁻. For K<sub>b</sub> of HCO₃⁻, use the acid it <b>turns into</b>: H₂CO₃.</p>
+ </div>
+ <div class="further"><div class="tag">Think further</div>
+  <p>Why is HCO₃⁻ so useful to a living body?</p>
+  <div class="part"><button class="reveal" data-a="It can soak up extra H₃O⁺, and its partner H₂CO₃ can deal with extra OH⁻. That is a buffer, the next episode.">Show idea</button></div>
+ </div>
+</section>
+
+<!-- 15 -->
+<section class="pg" data-t="04 Buffers" data-ep="4">
+ <div class="strip"><div class="n">04</div><div><small>Episode 4 <span class="stars" data-ep="4"></span></small><h1>Buffers and acid rain</h1></div></div>
+ <div class="goal"><b>Learning<br>goal</b><div>Explain how a buffer resists pH change, calculate its pH, and explain acid rain.</div></div>
+ <div class="cm">
+  <span class="nar">The stairs at school</span>
+  <svg class="fig" viewBox="0 0 360 150" id="c8run"></svg>
+  <div class="say j" data-mood="sad"><div>Five floors! My legs burn. Is my blood turning into acid?</div></div>
+  <div class="say d" data-mood="happy"><div>Acid is pouring in. But your blood pH stays close to 7.4, inside about 7.35 to 7.45. A <b>buffer</b> mops it up.</div></div>
+ </div>
+ <div class="board"><h4>Buffer solution</h4>
+  <p>A <b>buffer</b> holds a <b>weak acid and its conjugate base</b> (or a weak base and its conjugate acid), both in good amounts. It <b>resists</b> pH change when a little acid or base is added.</p>
+ </div>
+ <div class="think">
+  <div class="tag">Think first</div>
+  <div class="q"><b>1</b><div>In a CH₃COOH / CH₃COO⁻ buffer, which part will react with added H₃O⁺? <button class="reveal" data-a="CH₃COO⁻, the base.">Answer</button></div></div>
+  <div class="q"><b>2</b><div>Would HCl with NaCl make a buffer? <button class="reveal" data-a="No. Cl⁻ will not take protons back, so nothing mops up added acid.">Answer</button></div></div>
+ </div>
+</section>
+
+<!-- 16 -->
+<section class="pg" data-t="04 How a buffer works" data-ep="4">
+ <div class="cm"><svg class="fig" viewBox="0 0 360 220" id="c8buf"></svg>
+  <div class="cap">Acetic acid / acetate buffer: two bodyguards</div></div>
+ <span class="chem8eq">added acid: CH₃COO⁻ + H₃O⁺ → CH₃COOH + H₂O<br>added base: CH₃COOH + OH⁻ → CH₃COO⁻ + H₂O</span>
+ <p class="sm">A strong intruder is swapped for a weak one, so [H₃O⁺] barely moves.</p>
+ <div class="box"><h4>Buffer pH</h4><div>
+  <p class="sm">Rearrange K<sub>a</sub>:</p>
+  <span class="chem8eq">[H₃O⁺] = K<sub>a</sub> × [HA] ÷ [A⁻]</span>
+  <p class="sm">Equal amounts give pH = −log K<sub>a</sub>. Because it is a ratio, moles work as well as molarity. Ionisation of HA is tiny here: the A⁻ already present pushes it left (Le Châtelier), so use the starting amounts.</p>
+ </div></div>
+ <p class="sm"><b>Buffer capacity</b> is how much acid or base it can take. More HA and A⁻ means more capacity. Once one partner is used up, the pH jumps.</p>
+</section>
+
+<!-- 17 -->
+<section class="pg" data-t="04 Examples 9–11" data-ep="4">
+ <div class="ex"><h4><span>Example 9</span>1.00 L holds 0.100 mol CH₃COOH and 0.100 mol NaCH₃COO. pH?</h4>
+  <div class="sol"><b>Solution</b><br>[H₃O⁺] = 1.8 × 10⁻⁵ × 0.100 ÷ 0.100 = 1.8 × 10⁻⁵ M
+  <div class="ans">pH 4.74</div></div></div>
+ <div class="ex"><h4><span>Example 10</span>Add 0.010 mol HCl to that buffer. New pH?</h4>
+  <div class="sol"><b>Solution</b><br>acetate: 0.100 − 0.010 = 0.090 mol<br>acid: 0.100 + 0.010 = 0.110 mol<span class="why">Do the reaction first, in moles.</span>
+  [H₃O⁺] = 1.8 × 10⁻⁵ × 0.110 ÷ 0.090 = 2.2 × 10⁻⁵ M<br>pH = 4.66
+  <span class="why">The same HCl in 1.00 L of pure water: pH 7.00 falls to 2.00.</span>
+  <div class="ans">pH 4.74 → 4.66 only</div></div></div>
+ <div class="ex"><h4><span>Example 11</span>Blood at pH 7.40: what ratio [HCO₃⁻] ÷ [H₂CO₃]? (table K<sub>a</sub> = 4.3 × 10⁻⁷)</h4>
+  <div class="sol"><b>Solution</b><br>[H₃O⁺] = 10<sup>−7.40</sup> = 4.0 × 10⁻⁸ M<br>ratio = K<sub>a</sub> ÷ [H₃O⁺] = 4.3 × 10⁻⁷ ÷ 4.0 × 10⁻⁸ = 11<span class="why">This uses the 25 °C value. In real blood at 37 °C, counting dissolved CO₂ as the acid, the ratio is about 20 to 1.</span>
+  <div class="ans">far more HCO₃⁻ than acid</div></div></div>
+ <p class="sm">The cover question: HCO₃⁻ takes the H₃O⁺, and your lungs breathe out the extra CO₂: <b>H₂CO₃ ⇌ CO₂ + H₂O</b>. Kidneys restore HCO₃⁻ more slowly.</p>
+</section>
+
+<!-- 18 -->
+<section class="pg" data-t="04 Acid rain and oxides" data-ep="4">
+ <h2 class="sec">Oxides in water</h2>
+ <div class="cm"><svg class="fig" viewBox="0 0 360 190" id="c8oxide"></svg></div>
+ <p class="sm"><b>Metal oxides</b> make bases:</p>
+ <span class="chem8eq">Na₂O + H₂O → 2NaOH<br>CaO + H₂O → Ca(OH)₂</span>
+ <p class="sm"><b>Nonmetal oxides</b> make acids:</p>
+ <span class="chem8eq">CO₂ + H₂O ⇌ H₂CO₃<br>SO₂ + H₂O ⇌ H₂SO₃<br>SO₃ + H₂O → H₂SO₄<br>2NO₂ + H₂O → HNO₃ + HNO₂</span>
+ <h2 class="sec">Acid rain</h2>
+ <p class="sm">Clean rain is about pH 5.6 because of CO₂. Rain <b>below</b> that is called <b>acid rain</b>. Burning sulfur-rich fuel and smelting sulfide ores give SO₂; hot engines give nitrogen oxides. In air, some SO₂ is oxidised: <b>2SO₂ + O₂ → 2SO₃</b>.</p>
+ <div class="cm"><svg class="fig" viewBox="0 0 360 160" id="c8rain"></svg></div>
+ <p class="sm">A BC example: in the 1920s and 1930s, SO₂ from the smelter at Trail damaged farms and forests across the US border. An international tribunal ruled on it (the Trail Smelter case, final decision 1941).</p>
+</section>
+
+<!-- 19 -->
+<section class="pg" data-t="04 Practice and mistakes" data-ep="4">
+ <div class="prob"><h4>Problem set 4</h4>
+  <div class="parts">
+   <div class="part">(1) Which make a buffer: HF + NaF, HCl + NaCl, NH₃ + NH₄Cl? <button class="reveal" data-a="HF + NaF and NH₃ + NH₄Cl. HCl is strong.">Answer</button></div>
+   <div class="part">(2) pH of 0.20 M HF with 0.40 M NaF? <button class="reveal" data-a="[H₃O⁺] = 3.5 × 10⁻⁴ × 0.20 ÷ 0.40 = 1.75 × 10⁻⁴ M, pH 3.76.">Answer</button></div>
+   <div class="part">(3) Add 0.010 mol NaOH to the buffer of Example 9. New pH? <button class="reveal" data-a="Acid 0.090, acetate 0.110. [H₃O⁺] = 1.8 × 10⁻⁵ × 0.090 ÷ 0.110 = 1.47 × 10⁻⁵ M, pH 4.83.">Answer</button></div>
+   <div class="part">(4) Acid enters an NH₃ / NH₄⁺ buffer. Write the reaction. <button class="reveal" data-a="NH₃ + H₃O⁺ → NH₄⁺ + H₂O">Answer</button></div>
+   <div class="part">(5) Is SO₃ dissolved in water acidic or basic? CaO? <button class="reveal" data-a="SO₃ acidic (nonmetal oxide). CaO basic (metal oxide).">Answer</button></div>
+  </div>
+ </div>
+ <div class="cm">
+  <div class="say j" data-mood="proud"><div>A buffer keeps everything at pH 7. That is what buffer means!</div></div>
+  <div class="say d shout" data-mood="wow"><div><span class="sfx">Nope!</span> It keeps <b>its own</b> pH, near −log K<sub>a</sub>.</div></div>
+ </div>
+ <div class="warn"><h4>Common mistake: buffers are neutral and unbeatable</h4>
+  <p class="sm"><span class="no">Buffer = pH 7, for ever.</span><br>The acetate buffer sits at 4.74. And if you add more acid than there is acetate, the buffer is used up and the pH drops fast.</p>
+ </div>
+ <div class="further"><div class="tag">Think further</div>
+  <p>You dilute a buffer 10 times with water. What happens to its pH, and to its capacity?</p>
+  <div class="part"><button class="reveal" data-a="pH stays about the same (the ratio does not change). Capacity falls to about a tenth per litre.">Show idea</button></div>
+ </div>
+</section>
+
+<!-- 20 -->
+<section class="pg" data-t="Together">
+ <div class="strip"><div class="n">✎</div><div><small>Put it all together</small><h1>From acid to buffer</h1></div></div>
+ <div class="cm">
+  <div class="say d" data-mood="happy"><div>Start with 0.20 M HNO₂, K<sub>a</sub> = 4.6 × 10⁻⁴. Then we turn it into a buffer.</div></div>
+  <svg class="fig" viewBox="0 0 360 140" id="c8together"></svg>
+ </div>
+ <div class="together">
+  <div class="tag">Together</div>
+  <p>Tap a tile, then a box.</p>
+  <p style="margin-top:8px"><b>1</b> K<sub>a</sub> = x² ÷ <span class="blank" data-k="0.20"></span></p>
+  <p><b>2</b> x = [H₃O⁺] = <span class="blank" data-k="9.6 × 10⁻³ M"></span></p>
+  <p><b>3</b> Percent ionised: <span class="blank" data-k="4.8%"></span></p>
+  <p><b>4</b> pH = <span class="blank" data-k="2.02"></span></p>
+  <p><b>5</b> Add NaNO₂ to make [NO₂⁻] = 0.20 M. Now pH = <span class="blank" data-k="3.34"></span></p>
+  <div class="picks"><button>2.02</button><button>4.8%</button><button>0.70</button><button>3.34</button><button>0.20</button><button>9.6 × 10⁻³ M</button><button>4.6 × 10⁻⁴ M</button></div>
+  <p class="done">All correct. Adding the conjugate base pushed the ionisation back and raised the pH.</p>
+ </div>
+ <div class="side"><b>Order</b><span>Name the species → spectator, weak acid, weak base or both partners? → choose K<sub>a</sub> or K<sub>b</sub> → ICE or buffer ratio → log.</span></div>
+</section>
+
+<!-- 21 -->
+<section class="pg explore" data-t="Explore: lakes and rain">
+ <div class="strip"><div class="n">✦</div><div><small>Explore &amp; connect</small><h1>Lakes and rain</h1></div></div>
+ <p class="sm">Two lakes get the same acid rain. One sits on <b>limestone</b> (CaCO₃). The other sits on hard, granite-type rock, common in the Coast Mountains.</p>
+ <div class="cm"><svg class="fig" viewBox="0 0 360 160" id="c8lakes"></svg></div>
+ <p class="sm">Limestone slowly supplies a base that uses up the acid and also leaves a buffer partner, HCO₃⁻:</p>
+ <span class="chem8eq">CaCO₃ + H₃O⁺ → Ca²⁺ + HCO₃⁻ + H₂O</span>
+ <p class="sm">Granite gives very little of this, so such lakes have a small buffer capacity and their pH can fall more easily. That matters for fish: many, salmon included, lay eggs that are sensitive to acidic water.</p>
+ <p class="sm">The ocean is buffered by HCO₃⁻ too, yet added CO₂ still lowers its pH a little and uses up CO₃²⁻, which shell builders need. See <a href="chem4.html">chapter 4</a> and <a href="chem6.html">Solubility</a>.</p>
+ <div class="think"><div class="tag">Think</div>
+  <div class="q"><b>1</b><div>Why do some places spread crushed limestone in acidified lakes? <button class="reveal" data-a="It adds a base that uses up H₃O⁺ and builds up HCO₃⁻, restoring buffer capacity.">Answer</button></div></div>
+  <div class="q"><b>2</b><div>Does a buffered lake stay safe however much acid falls? <button class="reveal" data-a="No. A buffer has a limited capacity.">Answer</button></div></div>
+ </div>
+</section>
+
+<!-- 22 -->
+<section class="pg tool" data-t="Tech tool: the buffer lab">
+ <div class="strip"><div class="n">⚙</div><div><small>Tech tool</small><h1>The buffer lab</h1></div></div>
+ <p style="font-size:15px">1 L of acetic acid + sodium acetate (equal amounts), and 1 L of pure water. Add strong acid (HCl) or base (NaOH) to both.</p>
+ <svg class="fig" viewBox="0 0 360 240" id="c8tool"></svg>
+ <label>buffer: <span id="c8cv"></span> M of each</label><input type="range" id="c8c" min="0.02" max="0.50" step="0.01" value="0.10">
+ <label>added: <span id="c8av"></span></label><input type="range" id="c8a" min="-0.15" max="0.15" step="0.005" value="-0.01">
+ <div class="read">
+  <div>buffer pH<b id="c8pb"></b></div>
+  <div>water pH<b id="c8pw"></b></div>
+  <div>CH₃COOH (mol)<b id="c8ha"></b></div>
+  <div>CH₃COO⁻ (mol)<b id="c8a_"></b></div>
+  <div>buffer is<b id="c8s"></b></div>
+ </div>
+ <div class="think"><div class="tag">Try</div>
+  <div class="q"><b>1</b><div>Buffer 0.10 M, add 0.090 mol HCl, then 0.110 mol. What happens to the pH? <button class="reveal" data-a="About 3.48, then 1.99. Past 0.100 mol of acid the acetate is used up and extra HCl stays as H₃O⁺.">Answer</button></div></div>
+  <div class="q"><b>2</b><div>Keep adding 0.090 mol HCl but raise the buffer to 0.50 M. <button class="reveal" data-a="pH goes back up to about 4.59: a bigger capacity.">Answer</button></div></div>
+ </div>
+</section>
+
+<!-- 23 -->
+<section class="pg review" data-t="Review: summary and Basic">
+ <div class="strip"><div class="n">✔</div><div><small>Chapter 8 · Weak acids, salts and buffers</small><h1>Review</h1></div></div>
+ <div class="board"><h4>Delta's summary</h4>
+  <p>❶ K<sub>a</sub> = [H₃O⁺][A⁻] ÷ [HA]; weak acid: x ≈ √(K<sub>a</sub>C), check 5%.</p>
+  <p>❷ K<sub>a</sub> × K<sub>b</sub> = K<sub>w</sub> for a conjugate pair.</p>
+  <p>❸ Salts: judge each ion. Spectators do nothing.</p>
+  <p>❹ Amphiprotic: compare K<sub>a</sub> with K<sub>b</sub>.</p>
+  <p>❺ Buffer: [H₃O⁺] = K<sub>a</sub>[HA] ÷ [A⁻].</p>
+  <p>❻ Metal oxides → bases; nonmetal oxides → acids.</p>
+ </div>
+ <div class="sum"><h4>Three ideas to keep</h4><p class="sm"><span class="hl">weak means partly</span>, <span class="hl">ions can react with water</span>, <span class="hl">buffers resist, they do not freeze</span>.</p></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>01 &nbsp;The K<sub>a</sub> expression for HF is…</h4>
+  <div class="mc">
+   <button data-r="Products over the reactant, with liquid water left out.">[H₃O⁺][F⁻] ÷ [HF]</button>
+   <button data-w="Upside down. Products go on top: for K<sub>a</sub> = 3.5 × 10⁻⁴ this flip would give about 2900. Rule: products over reactants.">[HF] ÷ [H₃O⁺][F⁻]</button>
+   <button data-w="Put water in. Liquid water (about 55.5 M) is already part of the constant. Rule: leave out pure liquids.">[H₃O⁺][F⁻] ÷ [HF][H₂O]</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>02 &nbsp;K<sub>a</sub> of HCN is 4.9 × 10⁻¹⁰. Find K<sub>b</sub> of CN⁻.</h4>
+  <div class="part"><button class="reveal" data-a="K<sub>b</sub> = K<sub>w</sub> ÷ K<sub>a</sub> = 1.0 × 10⁻¹⁴ ÷ 4.9 × 10⁻¹⁰ = 2.0 × 10⁻⁵.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>03 &nbsp;A solution of NaNO₂ is…</h4>
+  <div class="mc">
+   <button data-w="Treated NO₂⁻ like NO₃⁻. But HNO₂ is weak, so NO₂⁻ takes H⁺: pH of 0.10 M is about 8.2, not 7. Rule: anions of weak acids are basic.">neutral</button>
+   <button data-r="NO₂⁻ is the base of weak HNO₂; Na⁺ is a spectator.">basic</button>
+   <button data-w="Thought the acid's name decides. NaNO₂ has no H to give: 0 protons donated. Rule: NO₂⁻ accepts H⁺, leaving OH⁻.">acidic</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>04 &nbsp;Write one equation where HCO₃⁻ is an acid and one where it is a base (with water).</h4>
+  <div class="part"><button class="reveal" data-a="Acid: HCO₃⁻ + H₂O ⇌ H₃O⁺ + CO₃²⁻. Base: HCO₃⁻ + H₂O ⇌ H₂CO₃ + OH⁻.">Show solution</button></div></div>
+</section>
+
+<!-- 24 -->
+<section class="pg review" data-t="Review: Standard 05–07">
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>05 &nbsp;pH of 0.10 M of a weak acid with K<sub>a</sub> = 1.0 × 10⁻⁵?</h4>
+  <div class="mc">
+   <button data-w="Treated it as strong: −log 0.10 = 1.00. Only 1% ionises. Rule: for a weak acid use K<sub>a</sub> first.">1.00</button>
+   <button data-w="Took −log of K<sub>a</sub>: 5.00. That ignores the concentration 0.10. Rule: x = √(K<sub>a</sub> × C), then −log x.">5.00</button>
+   <button data-r="x = √(1.0 × 10⁻⁵ × 0.10) = 1.0 × 10⁻³ M, so pH 3.00.">3.00</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>06 &nbsp;Find the pH of 0.40 M NH₄NO₃.</h4>
+  <div class="part"><button class="reveal" data-a="NO₃⁻ is a spectator. NH₄⁺: x = √(5.6 × 10⁻¹⁰ × 0.40) = 1.5 × 10⁻⁵ M, pH 4.82.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>07 &nbsp;Which mixture is a buffer?</h4>
+  <div class="mc">
+   <button data-r="Weak base NH₃ with its conjugate acid NH₄⁺: one takes H₃O⁺, one takes OH⁻.">0.10 M NH₃ + 0.10 M NH₄Cl</button>
+   <button data-w="A strong acid and its spectator. Add 0.01 mol base to 1 L of 0.1 M: the Cl⁻ does nothing to help. Rule: a buffer needs a weak pair.">0.10 M HCl + 0.10 M NaCl</button>
+   <button data-w="NaOH is strong and Cl⁻ cannot neutralise added base: 0 partners for OH⁻. Rule: a buffer needs a weak acid-base pair.">0.10 M NaOH + 0.10 M NaCl</button>
+  </div></div>
+</section>
+
+<!-- 25 -->
+<section class="pg review" data-t="Review: Standard 08–09">
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>08 &nbsp;A buffer is 0.30 M CH₃COOH and 0.20 M NaCH₃COO. Find its pH.</h4>
+  <div class="part"><button class="reveal" data-a="[H₃O⁺] = 1.8 × 10⁻⁵ × 0.30 ÷ 0.20 = 2.7 × 10⁻⁵ M, pH 4.57. More acid than base, so a little below 4.74.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>09 &nbsp;SO₃ gas is bubbled into water. The result is…</h4>
+  <div class="mc">
+   <button data-w="Mixed up the two oxide families. Metal oxides like CaO give OH⁻; S is a nonmetal. Rule: nonmetal oxides make acids.">basic</button>
+   <button data-w="Thought no H⁺ means no change, but SO₃ reacts: SO₃ + H₂O → H₂SO₄, 1 new acid per SO₃. Rule: nonmetal oxides make acids.">neutral</button>
+   <button data-r="SO₃ + H₂O → H₂SO₄, a strong acid.">acidic</button>
+  </div></div>
+ <h2 class="sec">Tip before the boss</h2>
+ <div class="cm">
+  <div class="say d" data-mood="point"><div>When strong stuff is added to weak stuff: <b>react first in moles</b>, then use equilibrium.</div></div>
+  <div class="say j" data-mood="happy"><div>Moles first. Got it.</div></div>
+ </div>
+</section>
+
+<!-- 26 -->
+<section class="pg review boss" data-t="Boss battle and chapter clear">
+ <div class="strip"><div class="n">☠</div><div><small>Challenge 10–13</small><h1>Boss battle!</h1></div></div>
+ <div class="cm">
+  <svg class="fig" viewBox="0 0 360 140" id="c8boss"></svg>
+  <div class="say d" data-mood="point"><div>The Acid Cloud pours protons on everything. Show it your buffers.</div></div>
+ </div>
+ <div class="hp">BOSS HP <i></i></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>10 &nbsp;A 0.010 M weak acid has pH 3.00. K<sub>a</sub> is…</h4>
+  <div class="mc">
+   <button data-w="Did not subtract the ionised part: 10⁻⁶ ÷ 0.010 = 1.0 × 10⁻⁴. But 10% ionised. Rule: [HA] = C − x when x exceeds 5% of C.">1.0 × 10⁻⁴</button>
+   <button data-r="(1.0 × 10⁻³)² ÷ (0.010 − 0.001) = 1.1 × 10⁻⁴.">1.1 × 10⁻⁴</button>
+   <button data-w="That is [H₃O⁺] itself, 1.0 × 10⁻³, not the constant. Rule: K<sub>a</sub> = [H₃O⁺][A⁻] ÷ [HA].">1.0 × 10⁻³</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>11 &nbsp;1.00 L holds 0.20 mol HF and 0.20 mol NaF. 0.050 mol NaOH is added. pH before and after?</h4>
+  <div class="part"><button class="reveal" data-a="Before: −log 3.5 × 10⁻⁴ = 3.46. After: HF 0.15, F⁻ 0.25. [H₃O⁺] = 3.5 × 10⁻⁴ × 0.15 ÷ 0.25 = 2.1 × 10⁻⁴ M, pH 3.68.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>12 &nbsp;Which solution is basic?</h4>
+  <div class="mc">
+   <button data-r="CN⁻ (K<sub>b</sub> 2.0 × 10⁻⁵) beats NH₄⁺ (K<sub>a</sub> 5.6 × 10⁻¹⁰).">NH₄CN</button>
+   <button data-w="NH₄⁺ is a weak acid (K<sub>a</sub> 5.6 × 10⁻¹⁰) and Cl⁻ a spectator, so pH is below 7. Rule: judge each ion.">NH₄Cl</button>
+   <button data-w="For H₂PO₄⁻, K<sub>a</sub> 6.2 × 10⁻⁸ beats K<sub>b</sub> 1.3 × 10⁻¹², so it is acidic. Rule: compare K<sub>a</sub> with K<sub>b</sub>.">NaH₂PO₄</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>13 &nbsp;50.0 mL of 0.20 M CH₃COOH is mixed with 50.0 mL of 0.10 M NaOH. Find the pH.</h4>
+  <div class="part"><button class="reveal" data-a="Acid 0.0100 mol, OH⁻ 0.0050 mol. After reaction: acid 0.0050, acetate 0.0050 mol: a buffer! [H₃O⁺] = K<sub>a</sub> = 1.8 × 10⁻⁵, pH 4.74.">Show solution</button></div></div>
+ <div class="cm clear">
+  <span class="sfx">Chapter clear!</span>
+  <div class="say j" data-mood="proud"><div>Weak splits partly, salts can bite, and a buffer is a team of two.</div></div>
+  <div class="say d" data-mood="point"><div>Next, <a href="chem9.html">chapter 9: titration</a>. Question 13 was a sneak peek.</div></div>
+ </div>
+</section>
+
+</div>
+
+<nav id="bar"><button id="prev">‹</button><button id="cbtn">Contents</button><span id="pno"></span><button class="nx" id="next">Next ›</button></nav>
+<div id="toc"><div><h3>Contents</h3><div id="tocl"></div></div></div>
+<script src="book.js"></script>
+<script src="toon.js"></script>
+<script>
+/* choice feedback: Jun happy when right */
+toonFeedback.right=['j','happy'];
+
+/* ---- pictures ---- */
+const chem8_I='#1d2433',chem8_T='#16a39a',chem8_C='#ef5f6b',chem8_B='#2f7de1',chem8_V='#7a5cd6';
+const chem8_t=(x,y,s,o={})=>label(x,y,s,{s:o.s,w:o.w||700,c:o.c,a:o.a,halo:o.halo});
+const chem8_r=(x,y,w,h,f,rx=8)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${f}" stroke="${chem8_I}" stroke-width="2"/>`;
+const chem8_bg=(h,f='#f4f6f9')=>`<rect width="360" height="${h}" rx="12" fill="${f}"/>`;
+const chem8_ar=(x1,y1,x2,y2,c)=>arrow(x1,y1,x2,y2,c,3);
+const chem8_dot=(x,y,r,f)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" stroke="${chem8_I}" stroke-width="1.5"/>`;
+/* open beaker with liquid */
+const chem8_bk=(x,y,w,h,f)=>`<path d="M${x+2} ${y+h*.25}H${x+w-2}V${y+h-8}q0 6-6 6H${x+8}q-6 0-6-6z" fill="${f}"/>`+stroke(`M${x-4} ${y}q4 0 4 6V${y+h-8}q0 8 8 8H${x+w-8}q8 0 8-8V${y}`,chem8_I,2.5);
+const chem8_sup=n=>String(n).replace(/./g,c=>({'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'})[c]);
+/* shield with a two-line name */
+const chem8_shield=(x,y,f,a,b)=>`<path d="M${x} ${y}h84v34q0 30-42 46q-42-16-42-46z" fill="${f}" stroke="${chem8_I}" stroke-width="2"/>`+chem8_t(x+42,y+26,a,{s:13,w:900})+chem8_t(x+42,y+46,b,{s:11});
+
+{let s=chem8_r(8,16,344,146,'#fff6d9',12);
+ s+=toonAt('d','point',14,80,1)+toonAt('j','wow',268,80,1);
+ s+=chem8_shield(94,58,'#bcd6fa','A⁻','takes H⁺')+chem8_shield(182,58,'#ffb3b9','HA','takes OH⁻');
+ s+=chem8_t(180,42,'THE pH BODYGUARDS',{s:15,w:900,c:chem8_V});S('c8cover',s)}
+{let s=chem8_bg(160,'#fdebd3')+`<path d="M0 128h360v32H0z" fill="#c98a3e"/>`;
+ s+=chem8_bk(70,56,70,72,'#f8e2a0')+chem8_t(105,44,'0.10 M CH₃COOH',{s:12});
+ s+=chem8_r(176,40,92,54,'#2b2b38')+chem8_r(184,48,76,30,'#c9f2d0',4)+chem8_t(222,69,'pH 2.87',{s:15,w:900})+stroke('M176 80q-30 4-46 22',chem8_I,2.5)+chem8_r(122,72,8,46,'#9aa3b2',3);
+ s+=toonAt('j','confused',272,56,.95)+toonAt('d','think',2,64,.85);S('c8kitchen',s)}
+{let s=chem8_bg(190)+`<path d="M180 118l-20 34h40z" fill="#9aa3b2" stroke="${chem8_I}" stroke-width="2"/>`+stroke('M40 84L320 152','#a8743f',7);
+ s+=chem8_r(30,38,94,42,'#ffb3b9')+chem8_t(77,56,'weaker acid',{s:13})+chem8_t(77,72,'smaller Ka',{s:12});
+ s+=chem8_r(236,94,100,42,'#bcd6fa')+chem8_t(286,112,'stronger base',{s:13})+chem8_t(286,128,'bigger Kb',{s:12});
+ s+=chem8_ar(77,34,77,12,chem8_C)+chem8_ar(286,150,286,176,chem8_B)+chem8_t(206,28,'Ka × Kb = 1.0 × 10⁻¹⁴',{s:13,c:chem8_V})+chem8_t(120,178,'if one goes up, the other goes down',{s:11});S('c8seesaw',s)}
+{let s=chem8_bg(150);
+ const rows=[['','CH₃COOH','H₃O⁺','CH₃COO⁻'],['I','0.10','≈ 0','0'],['C','−x','+x','+x'],['E','0.10 − x','x','x']];
+ rows.forEach((r,i)=>{const y=10+i*33;s+=`<rect x="10" y="${y}" width="340" height="30" rx="6" fill="${i===0?'#dcd6f5':i%2?'#fff':'#e6eaf3'}"/>`;[32,110,206,298].forEach((x,k)=>s+=chem8_t(x,y+20,r[k],{s:14,w:k===0||i===0?900:700}))});S('c8ice',s)}
+{const X=l=>60+(l+3)/3*270,Y=p=>160-p/14*135;let s=chem8_bg(200);
+ [0,2,4,6,8,10,12,14].forEach(v=>s+=stroke(`M60 ${Y(v)}H340`,'#d8dee8',1)+chem8_t(53,Y(v)+4,v,{a:'end',s:11,w:600}));
+ [[-3,'0.001'],[-2,'0.010'],[-1,'0.10'],[0,'1.0']].forEach(([v,l])=>s+=stroke(`M${X(v)} 160v5`,'#9aa3b2',1.5)+chem8_t(X(v),177,l,{s:11,w:600}));
+ const pc=c=>(-1.8e-5+Math.sqrt(3.24e-10+4*1.8e-5*c))/2/c*100;
+ let d='';for(let k=0;k<=60;k++){const l=-3+k/20;d+=(k?'L':'M')+X(l).toFixed(1)+' '+Y(pc(10**l)).toFixed(1)}
+ s+=stroke('M60 20V160H340','#5b6576',1.5)+stroke(d,chem8_C,3);
+ [[-3,'12.5%','start'],[-2,'4.2%','start'],[-1,'1.3%','middle'],[0,'0.42%','end']].forEach(([l,n,a])=>s+=chem8_dot(X(l),Y(pc(10**l)),4,chem8_C)+chem8_t(X(l)+(a==='start'?6:0),Y(pc(10**l))-8,n,{a,s:12,halo:true}));
+ s+=chem8_t(200,194,'concentration of acetic acid (M)',{s:11})+chem8_t(6,14,'% ionised',{a:'start',s:11});S('c8pct',s)}
+{let s=chem8_bg(160,'#e8f1fd');
+ [[24,'#ef8a92','NH₄Cl','acidic'],[140,'#8fd39a','NaCl','neutral'],[256,'#8ab4f0','NaCH₃COO','basic']].forEach(([x,f,n,w])=>s+=chem8_bk(x,46,80,80,f)+chem8_t(x+40,36,n,{s:13})+chem8_t(x+40,148,w,{s:13,w:900}));
+ s+=chem8_t(180,12,'universal indicator',{s:11});S('c8salts',s)}
+{let s=chem8_bg(250);const b=(x,y,w,h,f,a,c)=>chem8_r(x,y,w,h,f)+chem8_t(x+w/2,y+19,a,{s:13,w:900})+(c?chem8_t(x+w/2,y+36,c,{s:11}):'');
+ s+=b(130,10,100,30,'#fff6d9','salt')+chem8_ar(160,42,98,66,chem8_I)+chem8_ar(200,42,262,66,chem8_I);
+ s+=b(30,68,136,30,'#fdecee','its cation')+b(194,68,136,30,'#e8f1fd','its anion');
+ s+=chem8_ar(64,100,52,126,chem8_I)+chem8_ar(130,100,134,126,chem8_I)+chem8_ar(230,100,226,126,chem8_I)+chem8_ar(296,100,310,126,chem8_I);
+ s+=b(8,130,84,48,'#eef0f4','Na⁺, K⁺','does nothing')+b(96,130,82,48,'#ffb3b9','NH₄⁺, Al³⁺','acidic')+b(184,130,82,48,'#bcd6fa','F⁻, CN⁻','basic')+b(270,130,84,48,'#eef0f4','Cl⁻, NO₃⁻','does nothing');
+ s+=b(40,192,280,48,'#dcd6f5','acidic ion + basic ion?','compare Ka (cation) with Kb (anion)');S('c8flow',s)}
+{let s=chem8_bg(170)+chem8_r(128,62,104,46,'#fff6d9')+chem8_t(180,91,'HCO₃⁻',{s:17,w:900});
+ s+=chem8_r(6,62,88,46,'#bcd6fa')+chem8_t(50,91,'CO₃²⁻',{s:15})+chem8_r(266,62,88,46,'#ffb3b9')+chem8_t(310,91,'H₂CO₃',{s:15});
+ s+=chem8_ar(124,85,100,85,chem8_C)+chem8_ar(236,85,260,85,chem8_B);
+ s+=chem8_t(90,36,'gives H⁺',{s:13,c:'#c0303c'})+chem8_t(90,52,'(acts as acid)',{s:11})+chem8_t(270,36,'takes H⁺',{s:13,c:chem8_B})+chem8_t(270,52,'(acts as base)',{s:11});
+ s+=chem8_t(180,140,'one ion, two possible jobs',{s:13,c:chem8_V});S('c8amph',s)}
+{let s=chem8_bg(230);const X=v=>112+(Math.log10(v)+14)/12*220;
+ [-14,-11,-8,-5,-2].forEach(v=>s+=stroke(`M${X(10**v)} 22V196`,'#d8dee8',1)+chem8_t(X(10**v),212,'10'+chem8_sup(v),{s:11,w:600}));
+ [['HCO₃⁻',5.6e-11,2.3e-8,'5.6×10⁻¹¹','2.3×10⁻⁸'],['H₂PO₄⁻',6.2e-8,1.3e-12,'6.2×10⁻⁸','1.3×10⁻¹²']].forEach(([n,a,b,an,bn],i)=>{const y=26+i*86;
+  s+=chem8_t(8,y+30,n,{a:'start',s:14,w:900})+chem8_t(92,y+17,'Ka',{s:12,c:'#c0303c'})+chem8_t(92,y+45,'Kb',{s:12,c:chem8_B});
+  [[a,an,y+4,chem8_C],[b,bn,y+32,chem8_B]].forEach(([v,l,yy,c])=>{const w=X(v)-112;s+=`<rect x="112" y="${yy}" width="${w.toFixed(1)}" height="18" rx="4" fill="${c}"/>`+chem8_t(116+w,yy+13,l,{a:'start',s:11,halo:true})})});
+ s+=chem8_t(120,100,'Kb longer: basic',{a:'start',s:12,c:chem8_B})+chem8_t(120,186,'Ka longer: acidic',{a:'start',s:12,c:'#c0303c'});S('c8bars',s)}
+{let s=chem8_bg(150,'#e3f6f4');for(let i=0;i<7;i++)s+=chem8_r(90+i*26,116-i*14,28,24+i*14,'#cfd6e2',2);
+ s+=toonAt('j','sad',196,10,.8)+toonAt('d','happy',8,66,.9)+chem8_r(286,44,66,26,'#fff')+chem8_t(319,62,'pH 7.4',{s:13,w:900});
+ s+=chem8_t(92,30,'acid in!',{s:13,c:'#c0303c'})+chem8_ar(118,38,190,42,chem8_C);S('c8run',s)}
+{let s=chem8_bg(220)+chem8_r(108,70,144,104,'#fff6d9');
+ s+=chem8_t(180,94,'BUFFER',{s:14,w:900,c:chem8_V})+chem8_r(120,104,120,28,'#bcd6fa',6)+chem8_t(180,123,'CH₃COO⁻',{s:13})+chem8_r(120,138,120,28,'#ffb3b9',6)+chem8_t(180,157,'CH₃COOH',{s:13});
+ s+=chem8_t(46,54,'acid in',{s:13,c:'#c0303c'})+chem8_dot(46,92,22,'#ffb3b9')+chem8_t(46,97,'H₃O⁺',{s:12})+chem8_ar(72,96,114,114,chem8_C);
+ s+=chem8_t(314,54,'base in',{s:13,c:chem8_B})+chem8_dot(314,150,22,'#bcd6fa')+chem8_t(314,155,'OH⁻',{s:12})+chem8_ar(288,150,246,152,chem8_B);
+ s+=chem8_t(180,28,'acid meets the base partner',{s:12})+chem8_t(180,46,'base meets the acid partner',{s:12})+chem8_t(180,200,'pH hardly changes',{s:13,w:900,c:'#0e7c75'});S('c8buf',s)}
+{let s=chem8_bg(190);const b=(x,y,w,f,a,c)=>chem8_r(x,y,w,48,f)+chem8_t(x+w/2,y+20,a,{s:13,w:900})+chem8_t(x+w/2,y+38,c,{s:12});
+ s+=b(10,16,150,'#eef0f4','metal oxide','Na₂O, CaO, MgO')+b(200,16,150,'#fff6d9','nonmetal oxide','CO₂, SO₂, SO₃');
+ s+=chem8_ar(85,68,85,108,chem8_B)+chem8_ar(275,68,275,108,chem8_C)+chem8_t(122,93,'+ H₂O',{s:12})+chem8_t(238,93,'+ H₂O',{s:12});
+ s+=b(10,114,150,'#bcd6fa','base','OH⁻ goes up')+b(200,114,150,'#ffb3b9','acid','H₃O⁺ goes up')+chem8_t(180,182,'left and right of the periodic table',{s:11});S('c8oxide',s)}
+{let s=chem8_bg(160,'#dfe8f4')+`<path d="M0 132h360v28H0z" fill="#8fbf7a"/>`+chem8_r(30,84,70,48,'#b9bfca',3)+chem8_r(70,50,18,34,'#9aa3b2',2);
+ const cloud=(x,y,f)=>`<path d="M${x} ${y}q-18 0-14-14q4-12 18-8q6-16 24-10q14-8 22 6q20-4 18 14q-2 12-18 12z" fill="${f}" stroke="${chem8_I}" stroke-width="2"/>`;
+ s+=cloud(96,44,'#e3d9b8')+cloud(236,44,'#aab3c4');
+ for(let i=0;i<6;i++)s+=stroke(`M${234+i*11} 60l-5 16`,chem8_B,2.5);
+ s+=chem8_ar(172,30,206,30,chem8_I)+chem8_t(122,36,'SO₂',{s:13})+chem8_t(262,36,'H₂SO₄',{s:13})+chem8_t(65,148,'smelter',{s:12})+chem8_t(262,100,'acid rain',{s:13,c:chem8_B})+chem8_t(180,56,'wind',{s:11});S('c8rain',s)}
+{let s=chem8_bg(140)+chem8_bk(140,28,80,90,'#f8e2a0');
+ s+=chem8_t(180,18,'HNO₂ (0.20 M)',{s:13})+toonAt('j','think',30,48,.9)+toonAt('d','point',262,48,.9);
+ [[160,70],[196,66],[172,96],[202,100]].forEach(([x,y])=>s+=chem8_dot(x,y,10,'#c9c2ee'));s+=chem8_dot(188,84,7,chem8_C)+chem8_t(188,88,'+',{s:11,c:'#fff'});
+ s+=chem8_t(180,134,'mostly whole molecules',{s:11});S('c8together',s)}
+{let s=chem8_bg(160,'#dfe8f4');const lake=(x,bed,name,ph,c)=>`<path d="M${x} 56h160v50q-10 26-80 26t-80-26z" fill="${c}" stroke="${chem8_I}" stroke-width="2"/>`+`<path d="M${x} 106q10 26 80 26t80-26v34H${x}z" fill="${bed}" stroke="${chem8_I}" stroke-width="2"/>`+chem8_t(x+80,154,name,{s:12})+chem8_t(x+80,84,ph,{s:13,w:900});
+ for(let i=0;i<14;i++)s+=stroke(`M${22+i*24} 14l-5 16`,chem8_B,2.5);
+ s+=lake(12,'#efe6c8','limestone bed','pH holds','#8ac9e8')+lake(188,'#b7a6a6','granite-type bed','pH drops','#d9d98a')+chem8_t(180,46,'same acid rain',{s:12,halo:true});S('c8lakes',s)}
+{let s=chem8_bg(140,'#2b1d38');
+ s+=toonAt('d','point',14,56)+toonAt('j','wow',268,62,1)+`<path d="M124 104q-24 0-20-22q4-18 26-12q8-28 40-18q24-14 38 10q28-4 28 20q-2 22-24 22z" fill="${chem8_V}" stroke="#fff" stroke-width="2"/>`;
+ s+=chem8_dot(160,76,8,'#fff')+chem8_dot(200,76,8,'#fff')+chem8_dot(162,78,3,chem8_I)+chem8_dot(198,78,3,chem8_I)+stroke('M148 62l24 8M212 62l-24 8','#fff',3)+stroke('M164 94q16-10 32 0','#fff',3);
+ [140,170,200,226].forEach(x=>s+=chem8_dot(x,122,9,chem8_C)+chem8_t(x,126,'H⁺',{s:10,c:'#fff'}));
+ s+=chem8_t(180,24,'THE ACID CLOUD',{s:15,w:900,c:'#ffe48a'});S('c8boss',s)}
+
+/* ---- tech tool: 1 L acetate buffer and 1 L water, exact charge balance ---- */
+{const $=id=>document.getElementById(id),KA=1.8e-5,KW=1e-14;
+ /* c = mol of HA and of A− at the start, x = mol added (+ NaOH, − HCl); solve charge balance for pH by bisection */
+ const ph=(c,x)=>{const na=c+Math.max(x,0),cl=Math.max(-x,0),T=2*c;let lo=0,hi=14;
+  for(let k=0;k<50;k++){const m=(lo+hi)/2,h=10**-m,f=h+na-KW/h-T*KA/(KA+h)-cl;f>0?lo=m:hi=m}return lo};
+ const calc=()=>{const c=+$('c8c').value,x=+$('c8a').value,pb=ph(c,x),pw=ph(0,x),h=10**-pb,a=2*c*KA/(KA+h),ha=2*c-a;
+  $('c8cv').textContent=c.toFixed(2);
+  $('c8av').textContent=Math.abs(x)<1e-9?'nothing':Math.abs(x).toFixed(3)+' mol '+(x<0?'HCl':'NaOH');
+  $('c8pb').textContent=pb.toFixed(2);$('c8pw').textContent=pw.toFixed(2);$('c8ha').textContent=ha.toFixed(3);$('c8a_').textContent=a.toFixed(3);
+  $('c8s').textContent=Math.abs(x)>=c-1e-9?'used up':'working';
+  const X=v=>40+(v+.15)/.3*300,Y=p=>200-p/14*180;let s=chem8_bg(240);
+  [0,2,4,6,8,10,12,14].forEach(v=>s+=stroke(`M40 ${Y(v)}H340`,'#d8dee8',1)+chem8_t(33,Y(v)+4,v,{a:'end',s:11,w:600}));
+  [-.15,-.10,-.05,0,.05,.10,.15].forEach(v=>s+=stroke(`M${X(v)} 200v5`,'#9aa3b2',1.5)+chem8_t(X(v),216,Math.abs(v).toFixed(2),{s:10,w:600}));
+  const line=(cc,col,dash)=>{let d='';for(let k=0;k<=300;k++){const v=-.15+k*.001;d+=(k?'L':'M')+X(v).toFixed(1)+' '+Y(ph(cc,v)).toFixed(1)}return `<path d="${d}" fill="none" stroke="${col}" stroke-width="3" ${dash}/>`};
+  s+=stroke('M40 20V200H340','#5b6576',1.5)+line(0,'#9aa3b2','stroke-dasharray="6 4"')+line(c,chem8_C,'')+chem8_dot(X(x),Y(pw),5,'#9aa3b2')+chem8_dot(X(x),Y(pb),6,chem8_C);
+  s+=chem8_t(100,233,'← mol HCl added',{s:11})+chem8_t(280,233,'mol NaOH added →',{s:11})+chem8_t(8,13,'pH',{a:'start',s:11})+chem8_t(130,14,'red: buffer',{s:12,c:'#c0303c'})+chem8_t(250,14,'grey dashes: water',{s:12,c:'#5b6576'});
+  S('c8tool',s)};
+ $('c8c').oninput=calc;$('c8a').oninput=calc;calc()}
+</script>
+</body>
+</html>

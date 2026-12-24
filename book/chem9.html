@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Chemistry 12, Chapter 9: Titration</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=STIX+Two+Text:ital,wght@0,500;1,500&family=Bangers&display=swap">
+<link rel="stylesheet" href="book.css">
+<style>
+/* this chapter only (shared look: book.css) */
+.chem9eq{display:block;text-align:center;font-weight:800;font-size:15.5px;margin:6px 0;line-height:1.55}
+.board .chem9eq{color:#fff;font-size:16px}
+.board p{margin-top:6px}
+.tbl td{font-size:13.5px}
+.sm{font-size:14.5px}
+#c9col{font-size:15px}
+</style>
+</head>
+<body>
+<div id="book">
+
+<!-- 1 -->
+<section class="pg" data-t="Cover">
+<div class="cm cover">
+  <span class="six">9</span>
+  <span class="ep">CHEMISTRY 12 · CHAPTER 9</span>
+  <h1>Titration</h1>
+  <p style="color:#1d2433;font-weight:700">Finding an unknown concentration</p>
+  <svg class="fig" viewBox="0 0 360 170" id="c9cover"></svg>
+ </div>
+ <div class="quote">A bottle says “vinegar, 5% acetic acid”. How could you check that with glassware, one known solution and a colour change?<small>You will do it on page 20.</small></div>
+ <div class="cast">
+  <div><svg viewBox="0 0 80 80" data-who="j" data-mood="happy"></svg><span><b>Jun</b><br>Grade 12. Likes to open the tap all the way.</span></div>
+  <div><svg viewBox="0 0 80 80" data-who="d" data-mood="point"></svg><span><b>Professor Delta</b><br>A cat shaped like Δ. Counts every drop.</span></div>
+ </div>
+ <div class="mapc">
+  <div><b>01</b><span>Equivalence point</span><em style="margin-left:auto;color:var(--dim);font-style:normal">p. 3</em></div>
+  <div><b>02</b><span>Titration curves</span><em style="margin-left:auto;color:var(--dim);font-style:normal">p. 8</em></div>
+  <div><b>03</b><span>Indicators</span><em style="margin-left:auto;color:var(--dim);font-style:normal">p. 15</em></div>
+  <div><b style="color:var(--teal)">✎</b><span>Together: test a vinegar</span><em style="margin-left:auto;color:var(--dim);font-style:normal">p. 20</em></div>
+  <div><b style="color:var(--coral)">✦</b><span>Explore: lab work in BC</span><em style="margin-left:auto;color:var(--dim);font-style:normal">p. 21</em></div>
+  <div><b style="color:var(--blue)">⚙</b><span>Tech tool: virtual burette</span><em style="margin-left:auto;color:var(--dim);font-style:normal">p. 22</em></div>
+  <div><b style="color:var(--violet)">✔</b><span>Review and boss battle</span><em style="margin-left:auto;color:var(--dim);font-style:normal">p. 23</em></div>
+ </div>
+ <div class="hint">Swipe left or tap Next to turn the page →</div>
+</section>
+
+<!-- 2 -->
+<section class="pg" data-t="Get ready">
+<div class="cm">
+  <span class="nar">Chemistry lab, a long glass tube on a stand</span>
+  <div class="say j" data-mood="happy"><div>I know this one. Pour until the colour changes. Easy!</div></div>
+  <div class="say d" data-mood="think"><div>Pour one drop too many and your answer is wrong. Six warm-ups first.</div></div>
+ </div>
+ <div class="ready"><div class="from">Foundations · <a href="chemf4.html">The mole</a></div><h4>1 &nbsp;How many moles are in 20.0 g of NaOH (40.00 g/mol)?</h4><div class="part"><button class="reveal" data-a="20.0 ÷ 40.00 = 0.500 mol.">Show answer</button></div></div>
+ <div class="ready"><div class="from">Foundations · <a href="chemf7.html">Solutions</a></div><h4>2 &nbsp;How many moles of HCl are in 25.00 mL of 0.100 M HCl?</h4><div class="part"><button class="reveal" data-a="n = c × V = 0.100 mol/L × 0.02500 L = 0.00250 mol. Change mL to L first.">Show answer</button></div></div>
+ <div class="ready"><div class="from">Foundations · <a href="chemf6.html">Stoichiometry</a></div><h4>3 &nbsp;In H₂SO₄ + 2NaOH → Na₂SO₄ + 2H₂O, how many moles of NaOH react with 0.010 mol H₂SO₄?</h4><div class="part"><button class="reveal" data-a="0.020 mol: the ratio is 2 NaOH to 1 H₂SO₄.">Show answer</button></div></div>
+ <div class="ready"><div class="from">Chapter 7 · <a href="chem7.html">Strong and weak</a></div><h4>4 &nbsp;Is acetic acid, CH₃COOH, strong or weak? Is HCl?</h4><div class="part"><button class="reveal" data-a="Acetic acid is weak (only partly ionised). HCl is strong (completely ionised).">Show answer</button></div></div>
+ <div class="ready"><div class="from">Chapter 7 · <a href="chem7.html">pH and pOH</a></div><h4>5 &nbsp;At 25 °C, [OH⁻] = 1.0 × 10⁻³ M. What is the pH?</h4><div class="part"><button class="reveal" data-a="pOH = 3.00, so pH = 14.00 − 3.00 = 11.00.">Show answer</button></div></div>
+ <div class="ready"><div class="from">Maths · <a href="w2.html">Log and ln</a></div><h4>6 &nbsp;What is log 1? What is log (20 ÷ 5) to 2 decimals?</h4><div class="part"><button class="reveal" data-a="log 1 = 0 (because 10⁰ = 1). log 4 = 0.60.">Show answer</button></div></div>
+</section>
+
+<!-- 3 -->
+<section class="pg" data-t="01 Equivalence point" data-ep="1">
+<div class="strip"><div class="n">01</div><div><small>Episode 1 <span class="stars" data-ep="1"></span></small><h1>Equivalence point</h1></div></div>
+ <div class="goal"><b>Learning<br>goal</b><div>Use a titration to find the concentration of an unknown solution.</div></div>
+ <p class="lead">Food labs check the acid in juice, winemakers check the acid in wine, and water labs check lakes. All of them use the same trick.</p>
+ <div class="cm">
+  <span class="nar">A juice stand on Granville Island (made-up story)</span>
+  <svg class="fig" viewBox="0 0 360 150" id="c9stall"></svg>
+  <div class="say j" data-mood="think"><div>This lemonade tastes sharper than yesterday. How much acid is in it?</div></div>
+  <div class="say d" data-mood="happy"><div>Tasting gives a guess. Add a base of <b>known</b> strength until the acid is just used up, and you get a number.</div></div>
+  <div class="say j" data-mood="confused"><div>But I cannot see acid being used up.</div></div>
+  <div class="say d" data-mood="point"><div>So we measure the volume very carefully, and add a dye that changes colour.</div></div>
+ </div>
+ <div class="think"><div class="tag">Think first</div><div class="q"><b>1</b><div>25.00 mL of acid needs exactly 25.00 mL of 0.100 M NaOH (one H⁺ per molecule). How strong is the acid? <button class="reveal" data-a="0.100 M: the same number of moles in the same volume.">Answer</button></div></div><div class="q"><b>2</b><div>It needs only 12.50 mL instead. How strong now? <button class="reveal" data-a="0.0500 M: half as many moles of base were needed.">Answer</button></div></div></div>
+</section>
+
+<!-- 4 -->
+<section class="pg" data-t="01 Words and glassware" data-ep="1">
+<div class="board"><h4>Titration words</h4>
+  <p><b>Titration:</b> adding a solution of known concentration to another until the reaction is just complete.</p>
+  <p><b>Titrant</b> (standard solution): the one with known concentration, in the burette.<br><b>Analyte:</b> the one being tested, in the flask.</p>
+  <p><b>Equivalence point:</b> the moles added match the balanced equation exactly.</p>
+  <p><b>Endpoint:</b> the moment the indicator changes colour. A good indicator makes the two almost equal.</p>
+ </div>
+ <div class="cm"><svg class="fig" viewBox="0 0 360 270" id="c9setup"></svg><div class="cap">The set-up. The pipette delivers the analyte; the burette delivers the titrant</div></div>
+ <div class="side tip"><b>Read</b><span>Read the bottom of the curved surface (the meniscus) at eye level. A burette is read to 0.01 mL (estimated), so volumes look like 21.35 mL.</span></div>
+ <div class="side"><b>Rinse</b><span>Rinse the burette with titrant and the pipette with analyte. Leftover water would dilute them. Water in the <b>flask</b> is fine: it does not change the moles.</span></div>
+</section>
+
+<!-- 5 -->
+<section class="pg" data-t="01 Why it works" data-ep="1">
+<h2 class="sec">Why it works: counting by reacting</h2>
+ <p class="sm">Every OH⁻ that drips in removes one H₃O⁺:</p>
+ <span class="chem9eq">H₃O⁺(aq) + OH⁻(aq) → 2H₂O(l)</span>
+ <div class="cm"><svg class="fig" viewBox="0 0 360 170" id="c9count"></svg><div class="cap">Model: 6 acid particles. Other ions (spectators) are not drawn</div></div>
+ <p class="sm">So when we stop at the equivalence point, moles of OH⁻ added = moles of H⁺ the acid had to give. We know the first, so we know the second.</p>
+ <div class="cm"><svg class="fig" viewBox="0 0 360 190" id="c9flow"></svg><div class="cap">The road from burette reading to concentration</div></div>
+ <h2 class="sec">How we know the titrant is right</h2>
+ <p class="sm">Solid NaOH soaks up water and CO₂ from the air, so weighing it does not give an exact concentration. Chemists <b>standardise</b> it: they titrate a weighed <b>primary standard</b>, a pure, stable solid that does not soak up water. A common one is <b>KHP</b> (potassium hydrogen phthalate, KHC₈H₄O₄, 204.22 g/mol), with one H⁺ to give.</p>
+ <table class="tbl"><tr><th>trial</th><th>start (mL)</th><th>end (mL)</th><th>used (mL)</th></tr>
+  <tr><td>rough</td><td>0.50</td><td>22.40</td><td>21.90</td></tr>
+  <tr><td>1</td><td>1.20</td><td>22.54</td><td>21.34</td></tr>
+  <tr><td>2</td><td>22.54</td><td>43.90</td><td>21.36</td></tr></table>
+ <p class="sm">Made-up readings. The rough run is left out. Average of the two that agree: <b>21.35 mL</b>.</p>
+</section>
+
+<!-- 6 -->
+<section class="pg" data-t="01 Examples 1–3" data-ep="1">
+<div class="ex"><h4><span>Example 1</span>25.00 mL of HCl needs 21.35 mL of 0.1000 M NaOH. Find [HCl].</h4><div class="sol"><b>Solution</b><br>HCl + NaOH → NaCl + H₂O<span class="why">Ratio 1 : 1.</span>n(NaOH) = 0.1000 × 0.02135 = 0.002135 mol<span class="why">Moles = concentration × litres.</span>n(HCl) = 0.002135 mol<span class="why">Use the ratio.</span>[HCl] = 0.002135 ÷ 0.02500<span class="why">Divide by the volume of acid.</span><div class="ans"><span>[HCl] = 0.08540 M</span></div></div></div><div class="ex"><h4><span>Example 2</span>10.00 mL of H₂SO₄ needs 18.40 mL of 0.2000 M NaOH (complete neutralisation). Find [H₂SO₄].</h4><div class="sol"><b>Solution</b><br>H₂SO₄ + 2NaOH → Na₂SO₄ + 2H₂O<span class="why">Balance first: two H⁺ to remove.</span>n(NaOH) = 0.2000 × 0.01840 = 0.003680 mol<br>n(H₂SO₄) = 0.003680 ÷ 2 = 0.001840 mol<span class="why">1 acid for every 2 NaOH.</span>[H₂SO₄] = 0.001840 ÷ 0.01000<div class="ans"><span>[H₂SO₄] = 0.1840 M</span></div></div></div><div class="ex"><h4><span>Example 3</span>Standardising: 0.5106 g of KHP needs 24.15 mL of NaOH. Find [NaOH].</h4><div class="sol"><b>Solution</b><br>n(KHP) = 0.5106 ÷ 204.22 = 0.002500 mol<span class="why">Weigh, then change grams to moles.</span>n(NaOH) = 0.002500 mol<span class="why">KHP gives one H⁺: ratio 1 : 1.</span>[NaOH] = 0.002500 ÷ 0.02415<div class="ans"><span>[NaOH] = 0.1035 M</span></div></div></div>
+</section>
+
+<!-- 7 -->
+<section class="pg" data-t="01 Practice and mistakes" data-ep="1">
+<div class="prob"><h4>Problem set 1</h4><div class="parts"><div class="part">(1) 20.00 mL of NaOH needs 15.00 mL of 0.100 M HCl. Find [NaOH]. <button class="reveal" data-a="n(HCl) = 0.00150 mol = n(NaOH). 0.00150 ÷ 0.02000 = 0.0750 M.">Answer</button></div><div class="part">(2) What volume of 0.150 M NaOH neutralises 25.00 mL of 0.120 M HCl? <button class="reveal" data-a="n = 0.00300 mol. V = 0.00300 ÷ 0.150 = 0.0200 L = 20.0 mL.">Answer</button></div><div class="part">(3) 10.00 mL of Ba(OH)₂ needs 12.50 mL of 0.0400 M HCl. Find [Ba(OH)₂]. <button class="reveal" data-a="n(HCl) = 5.00 × 10⁻⁴ mol. Ratio 2 HCl : 1 Ba(OH)₂, so 2.50 × 10⁻⁴ mol. ÷ 0.01000 L = 0.0250 M.">Answer</button></div><div class="part">(4) What is the difference between equivalence point and endpoint? <button class="reveal" data-a="Equivalence: moles match the equation. Endpoint: the colour changes. We choose the dye so that they nearly agree.">Answer</button></div><div class="part">(5) Jun rinses the burette with water only, then fills it with NaOH. Will the measured [acid] be too high or too low? <button class="reveal" data-a="Too high. The NaOH is diluted, so more volume is needed, and Jun still multiplies by the label concentration.">Answer</button></div></div></div>
+ <div class="cm">
+  <span class="nar">Jun's lab report</span>
+  <div class="say j" data-mood="proud"><div>H₂SO₄ and NaOH: the moles are equal at the end. So 0.003680 mol of acid!</div></div>
+  <div class="say d shout" data-mood="sad"><div><span class="sfx">Clink!</span> Count the H⁺ first.</div></div>
+ </div>
+ <div class="warn"><h4>Common mistake: forgetting the mole ratio</h4><p class="sm"><span class="no">Moles of acid always equal moles of base.</span><br>The balanced equation decides. H₂SO₄ needs <b>2</b> NaOH, so acid moles are <b>half</b> the NaOH moles. Writing 1 : 1 doubles the answer: 0.3680 M instead of 0.1840 M.</p></div>
+ <div class="further"><div class="tag">Think further</div><p>25.00 mL of 0.100 M HCl and 25.00 mL of 0.100 M CH₃COOH are titrated with the same NaOH. Which needs more?</p><div class="part"><button class="reveal" data-a="The same: 25.00 mL of 0.100 M NaOH. OH⁻ keeps taking H⁺, and the weak acid keeps ionising until every molecule has given its proton. The difference is in the pH along the way (episode 2).">Show idea</button></div></div>
+</section>
+
+<!-- 8 -->
+<section class="pg" data-t="02 Titration curves" data-ep="2">
+<div class="strip"><div class="n">02</div><div><small>Episode 2 <span class="stars" data-ep="2"></span></small><h1>Titration curves</h1></div></div>
+ <div class="goal"><b>Learning<br>goal</b><div>Sketch and read the three curve shapes, and calculate pH at key points.</div></div>
+ <div class="cm">
+  <span class="nar">After school, a pH probe plugged into a laptop</span>
+  <svg class="fig" viewBox="0 0 360 150" id="c9probe"></svg>
+  <div class="say j" data-mood="happy"><div>I add base, pH goes up a little each time. It will be a straight line.</div></div>
+  <div class="say d" data-mood="think"><div>Draw your guess. Then we measure.</div></div>
+  <div class="say j" data-mood="wow"><div>It crawls, crawls, then <b>jumps</b>!</div></div>
+  <div class="say d" data-mood="point"><div>That graph of pH against volume added is a <b>titration curve</b>.</div></div>
+ </div>
+ <div class="think"><div class="tag">Think first</div><div class="q"><b>1</b><div>25.00 mL of 0.100 M HCl. What is its pH before any base is added? <button class="reveal" data-a="1.00, since HCl is strong and −log 0.100 = 1.00.">Answer</button></div></div><div class="q"><b>2</b><div>pH is a log scale. To go from pH 1 to pH 2, what fraction of the H₃O⁺ must be removed? <button class="reveal" data-a="90%. So most of the base is spent on the first pH unit; near the end, a single drop moves several units.">Answer</button></div></div></div>
+</section>
+
+<!-- 9 -->
+<section class="pg" data-t="02 Strong acid, strong base" data-ep="2">
+<h2 class="sec">Strong acid + strong base</h2>
+ <p class="sm">25.00 mL of 0.100 M HCl, with 0.100 M NaOH added. Every point is “what is left over ÷ total volume”.</p>
+ <div class="cm"><svg class="fig" viewBox="0 0 360 290" id="c9ss"></svg><div class="cap">Starts low, stays flat, jumps at 25.00 mL, equivalence at pH 7</div></div>
+ <table class="tbl"><tr><th>NaOH (mL)</th><th>0</th><th>10</th><th>20</th><th>24.9</th></tr><tr><th>pH</th><td>1.00</td><td>1.37</td><td>1.95</td><td>3.70</td></tr></table>
+ <table class="tbl"><tr><th>NaOH (mL)</th><th>25.0</th><th>25.1</th><th>30</th><th>50</th></tr><tr><th>pH</th><td>7.00</td><td>10.30</td><td>11.96</td><td>12.52</td></tr></table>
+ <div class="box"><h4>Three regions</h4><div><p class="sm"><b>Before equivalence:</b> acid left over.<br><b>At equivalence:</b> only NaCl and water. Na⁺ and Cl⁻ do not react with water, so pH = 7.00 at 25 °C.<br><b>After equivalence:</b> extra OH⁻.</p></div></div>
+ <p class="sm">Between 24.9 and 25.1 mL, only about 4 drops, the pH leaps from 3.70 to 10.30.</p>
+</section>
+
+<!-- 10 -->
+<section class="pg" data-t="02 Weak acid, strong base" data-ep="2">
+<h2 class="sec">Weak acid + strong base</h2>
+ <p class="sm">Same volumes, but now the acid is 0.100 M CH₃COOH (K<sub>a</sub> = 1.8 × 10⁻⁵).</p>
+ <span class="chem9eq">CH₃COOH + OH⁻ → CH₃COO⁻ + H₂O</span>
+ <div class="cm"><svg class="fig" viewBox="0 0 360 290" id="c9ws"></svg><div class="cap">Dashed grey: the HCl curve, for comparison</div></div>
+ <div class="board"><h4>Half-equivalence point</h4>
+  <p>Halfway to equivalence, half the acid has become CH₃COO⁻: <b>[HA] = [A⁻]</b>.</p>
+  <p>Then K<sub>a</sub> = [H₃O⁺][A⁻] ÷ [HA] = [H₃O⁺], so <b>pH = pK<sub>a</sub></b><br><small>pK<sub>a</sub> = −log K<sub>a</sub>. For acetic acid, 4.74.</small></p>
+ </div>
+ <p class="sm">Around this point the flask holds plenty of both CH₃COOH and CH₃COO⁻. That mixture is a <b>buffer</b> (<a href="chem8.html">chapter 8</a>): added base barely moves the pH, so the curve is flat there.</p>
+ <div class="side tip"><b>Lab</b><span>Read the pH at half the equivalence volume and you have K<sub>a</sub> of an unknown weak acid.</span></div>
+</section>
+
+<!-- 11 -->
+<section class="pg" data-t="02 Why not pH 7? Weak base" data-ep="2">
+<h2 class="sec">Why equivalence is not always 7</h2>
+ <p class="sm">At equivalence the flask holds the <b>salt</b>, and one of its ions may react with water. This is <b>hydrolysis</b> (<a href="chem8.html">chapter 8</a>).</p>
+ <span class="chem9eq">CH₃COO⁻ + H₂O ⇌ CH₃COOH + OH⁻</span>
+ <p class="sm">So a weak acid + strong base ends <b>basic</b> (pH 8.72 here).</p>
+ <h2 class="sec">Weak base + strong acid</h2>
+ <p class="sm">25.00 mL of 0.100 M NH₃, with 0.100 M HCl added. The curve falls.</p>
+ <span class="chem9eq">NH₃ + H₃O⁺ → NH₄⁺ + H₂O</span>
+ <div class="cm"><svg class="fig" viewBox="0 0 360 290" id="c9wb"></svg><div class="cap">At half-equivalence pH = pKa of NH₄⁺ = 9.25</div></div>
+ <span class="chem9eq">NH₄⁺ + H₂O ⇌ NH₃ + H₃O⁺</span>
+ <p class="sm">The salt’s ion NH₄⁺ gives a proton to water, so this equivalence point is <b>acidic</b> (pH 5.28).</p>
+ <table class="tbl"><tr><th>pair</th><th>pH at equivalence (25 °C)</th><th>reason</th></tr>
+  <tr><td>strong + strong</td><td>7</td><td>neutral salt</td></tr>
+  <tr><td>weak acid + strong base</td><td>above 7</td><td>A⁻ is a base</td></tr>
+  <tr><td>strong acid + weak base</td><td>below 7</td><td>BH⁺ is an acid</td></tr></table>
+</section>
+
+<!-- 12 -->
+<section class="pg" data-t="02 Examples 4–6" data-ep="2">
+<div class="ex"><h4><span>Example 4</span>25.00 mL of 0.100 M HCl + 20.00 mL of 0.100 M NaOH. Find the pH.</h4><div class="sol"><b>Solution</b><br>H⁺ at start: 0.100 × 0.02500 = 0.00250 mol<br>OH⁻ added: 0.100 × 0.02000 = 0.00200 mol<span class="why">Count moles first.</span>H⁺ left: 0.00050 mol in 45.00 mL<span class="why">The volumes add.</span>[H₃O⁺] = 0.00050 ÷ 0.04500 = 0.0111 M<div class="ans"><span>pH = 1.95</span></div></div></div><div class="ex"><h4><span>Example 5</span>Same flask after 30.00 mL of NaOH. Find the pH.</h4><div class="sol"><b>Solution</b><br>OH⁻ extra: 0.00300 − 0.00250 = 0.00050 mol in 55.00 mL<br>[OH⁻] = 0.00909 M<span class="why">Past equivalence, base is left over.</span>pOH = 2.04; pH = 14.00 − 2.04<div class="ans"><span>pH = 11.96</span></div></div></div><div class="ex"><h4><span>Example 6</span>25.00 mL of 0.100 M CH₃COOH at the equivalence point (25.00 mL of 0.100 M NaOH).</h4><div class="sol"><b>Solution</b><br>n(CH₃COO⁻) = 0.00250 mol in 50.00 mL: [A⁻] = 0.0500 M<span class="why">All the acid is now its conjugate base.</span>K<sub>b</sub> = K<sub>w</sub> ÷ K<sub>a</sub> = 1.0 × 10⁻¹⁴ ÷ 1.8 × 10⁻⁵ = 5.6 × 10⁻¹⁰<span class="why">The base reacts with water.</span>[OH⁻] ≈ √(K<sub>b</sub> × 0.0500) = 5.3 × 10⁻⁶ M<br>pOH = 5.28<div class="ans"><span>pH = 8.72</span></div></div></div>
+</section>
+
+<!-- 13 -->
+<section class="pg" data-t="02 Examples 7–8" data-ep="2">
+<div class="ex"><h4><span>Example 7</span>25.00 mL of 0.100 M NH₃ at the equivalence point (25.00 mL of 0.100 M HCl). K<sub>a</sub> of NH₄⁺ = 5.6 × 10⁻¹⁰.</h4><div class="sol"><b>Solution</b><br>[NH₄⁺] = 0.00250 ÷ 0.05000 = 0.0500 M<span class="why">The base is now its conjugate acid.</span>[H₃O⁺] ≈ √(K<sub>a</sub> × 0.0500) = √(2.8 × 10⁻¹¹) = 5.3 × 10⁻⁶ M<span class="why">Small K, so the loss from 0.0500 is tiny.</span><div class="ans"><span>pH = 5.28</span></div></div></div><div class="ex"><h4><span>Example 8</span>A weak acid is titrated with NaOH. Equivalence is at 18.60 mL. At 9.30 mL the pH is 3.74. Find K<sub>a</sub>.</h4><div class="sol"><b>Solution</b><br>9.30 is half of 18.60<span class="why">So this is the half-equivalence point.</span>pK<sub>a</sub> = pH = 3.74<br>K<sub>a</sub> = 10<sup>−3.74</sup><div class="ans"><span>K<sub>a</sub> = 1.8 × 10⁻⁴ (matches methanoic acid, the sting of ants)</span></div></div></div><h2 class="sec">The start point of a weak acid</h2>
+ <div class="see"><p class="sm">0.100 M CH₃COOH, no base yet: [H₃O⁺] ≈ √(1.8 × 10⁻⁵ × 0.100) = 1.3 × 10⁻³ M, so pH ≈ 2.9. HCl of the same concentration starts at 1.00. Between the start and equivalence, buffer points use K<sub>a</sub>: after 5.00 mL, [A⁻] : [HA] = 5 : 20, so pH = 4.74 + log 0.25 = 4.14.</p></div>
+</section>
+
+<!-- 14 -->
+<section class="pg" data-t="02 Practice and mistakes" data-ep="2">
+<div class="prob"><h4>Problem set 2 <small>(25 °C)</small></h4><div class="parts"><div class="part">(1) Which starts at a higher pH: 0.100 M HCl or 0.100 M CH₃COOH? <button class="reveal" data-a="CH₃COOH (about 2.9, against 1.00). It gives up only about 1% of its protons.">Answer</button></div><div class="part">(2) 25.00 mL of 0.100 M HCl after 10.00 mL of 0.100 M NaOH: pH? <button class="reveal" data-a="Left: 0.00150 mol H⁺ in 35.00 mL = 0.0429 M. pH = 1.37.">Answer</button></div><div class="part">(3) In the acetic acid titration, what is the pH after 10.00 mL of NaOH? <button class="reveal" data-a="[A⁻] : [HA] = 10 : 15. pH = 4.74 + log (10 ÷ 15) = 4.57 (using pKa = 4.745).">Answer</button></div><div class="part">(4) A weak acid shows pH 4.20 at half-equivalence. K<sub>a</sub>? <button class="reveal" data-a="10 to the −4.20 = 6.3 × 10⁻⁵.">Answer</button></div><div class="part">(5) A titration curve starts near pH 11 and falls, with equivalence near pH 5. Which pair is it? <button class="reveal" data-a="A weak base titrated with a strong acid, like NH₃ with HCl.">Answer</button></div></div></div>
+ <div class="cm">
+  <div class="say j" data-mood="happy"><div>Equivalence means neutral. So I stop every titration at pH 7!</div></div>
+  <div class="say d shout" data-mood="wow"><div><span class="sfx">Swoosh!</span> Equivalent is not the same as neutral.</div></div>
+ </div>
+ <div class="warn"><h4>Common mistake: equivalence is always pH 7</h4><p class="sm"><span class="no">Every equivalence point has pH 7.</span><br>Equivalence means <b>moles match</b>. pH 7 only for strong + strong (25 °C). Acetic acid with NaOH: stopping at pH 7 is about 0.14 mL early, and for a weaker acid the error is far bigger.</p></div>
+ <div class="further"><div class="tag">Think further</div><p>For HCN (K<sub>a</sub> = 4.9 × 10⁻¹⁰), 0.100 M, what would stopping at pH 7 do?</p><div class="part"><button class="reveal" data-a="pKa is 9.31, above 7. At pH 7 the ratio [A⁻] : [HA] is only about 0.005, so you would stop after 0.5% of the base. A huge error.">Show idea</button></div></div>
+</section>
+
+<!-- 15 -->
+<section class="pg" data-t="03 Indicators" data-ep="3">
+<div class="strip"><div class="n">03</div><div><small>Episode 3 <span class="stars" data-ep="3"></span></small><h1>Indicators</h1></div></div>
+ <div class="goal"><b>Learning<br>goal</b><div>Explain how an indicator changes colour and pick the right one for a titration.</div></div>
+ <div class="cm">
+  <span class="nar">Kitchen science: red cabbage juice</span>
+  <svg class="fig" viewBox="0 0 360 150" id="c9cabbage"></svg>
+  <div class="say j" data-mood="wow"><div>Purple juice turns pink in vinegar and green in soap water!</div></div>
+  <div class="say d" data-mood="happy"><div>Cabbage holds a natural dye that is itself a weak acid. Its two forms have different colours.</div></div>
+  <div class="say j" data-mood="think"><div>So any dye will tell me when to stop?</div></div>
+  <div class="say d" data-mood="point"><div>Only one that changes <b>inside the jump</b> of your curve.</div></div>
+ </div>
+ <div class="think"><div class="tag">Think first</div><div class="q"><b>1</b><div>An indicator HIn is a weak acid: HIn is one colour, In⁻ another. You add acid. Which form wins? <button class="reveal" data-a="HIn. The extra H₃O⁺ pushes the equilibrium toward HIn (Le Châtelier).">Answer</button></div></div><div class="q"><b>2</b><div>Why add only 2 or 3 drops? <button class="reveal" data-a="The indicator is an acid too: a lot of it would use up titrant and shift the answer.">Answer</button></div></div></div>
+</section>
+
+<!-- 16 -->
+<section class="pg" data-t="03 How a dye knows the pH" data-ep="3">
+<div class="board"><h4>Indicator equilibrium</h4>
+  <span class="chem9eq">HIn + H₂O ⇌ H₃O⁺ + In⁻</span>
+  <p>K<sub>a</sub> = [H₃O⁺][In⁻] ÷ [HIn]</p>
+  <p><b>Transition point:</b> [HIn] = [In⁻], so [H₃O⁺] = K<sub>a</sub> and <b>pH = pK<sub>a</sub></b> of the indicator.</p>
+ </div>
+ <div class="cm"><svg class="fig" viewBox="0 0 360 150" id="c9hin"></svg><div class="cap">Bromthymol blue: the mix of the two forms sets the colour</div></div>
+ <p class="sm">Your eye needs about ten times more of one form to see its colour alone. So the change is spread over roughly <b>pK<sub>a</sub> − 1 to pK<sub>a</sub> + 1</b>. The real ranges are a bit narrower for some dyes.</p>
+ <div class="cm"><svg class="fig" viewBox="0 0 360 300" id="c9chart"></svg><div class="cap">Approximate ranges at 25 °C. Your data booklet is the reference</div></div>
+</section>
+
+<!-- 17 -->
+<section class="pg" data-t="03 Choosing an indicator" data-ep="3">
+<div class="box"><h4>The choosing rule</h4><div><p class="sm">Pick an indicator whose colour change lies <b>on the steep part</b> of the curve, around the equivalence pH.</p></div></div>
+ <div class="cm"><svg class="fig" viewBox="0 0 360 230" id="c9pickA"></svg><div class="cap">HCl + NaOH: the jump is tall, so several indicators work</div></div>
+ <div class="cm"><svg class="fig" viewBox="0 0 360 230" id="c9pickB"></svg><div class="cap">CH₃COOH + NaOH: use phenolphthalein. Methyl orange changes far too early</div></div>
+ <table class="tbl"><tr><th>titration</th><th>equivalence pH</th><th>good choice</th></tr>
+  <tr><td>strong + strong</td><td>7.00</td><td>bromthymol blue (phenolphthalein, methyl red also fine)</td></tr>
+  <tr><td>weak acid + strong base</td><td>8.72</td><td>phenolphthalein</td></tr>
+  <tr><td>weak base + strong acid</td><td>5.28</td><td>methyl red</td></tr></table>
+ <p class="sm">How we know it works: run the same titration with a pH probe and with the dye. With the right dye, the colour flips at the same volume as the middle of the jump.</p>
+</section>
+
+<!-- 18 -->
+<section class="pg" data-t="03 Examples 9–11" data-ep="3">
+<div class="ex"><h4><span>Example 9</span>An indicator has K<sub>a</sub> = 1.0 × 10⁻⁷. HIn is yellow, In⁻ is blue. What colour is it at pH 9?</h4><div class="sol"><b>Solution</b><br>[In⁻] ÷ [HIn] = K<sub>a</sub> ÷ [H₃O⁺]<span class="why">Rearranged from the Ka expression.</span>= 1.0 × 10⁻⁷ ÷ 1.0 × 10⁻⁹ = 100<span class="why">100 times more In⁻.</span><div class="ans"><span>blue (it turns at pH 7)</span></div></div></div><div class="ex"><h4><span>Example 10</span>25.00 mL of 0.100 M CH₃COOH, NaOH titrant, methyl orange (3.2–4.4). Where does it change?</h4><div class="sol"><b>Solution</b><br>At pH 4.4: log([A⁻] : [HA]) = 4.4 − 4.74 = −0.34, ratio 0.46<span class="why">Buffer relation.</span>V ÷ (25.00 − V) = 0.46, so V = 7.9 mL<span class="why">The dye finishes changing here.</span><div class="ans"><span>it is fully yellow by about 8 mL, far short of 25 mL: useless</span></div></div></div><div class="ex"><h4><span>Example 11</span>A clear liquid turns methyl orange yellow and bromthymol blue yellow. What is its pH?</h4><div class="sol"><b>Solution</b><br>Methyl orange yellow: pH above 4.4<br>Bromthymol blue yellow: pH below 6.0<span class="why">Each dye gives one side.</span><div class="ans"><span>pH between 4.4 and 6.0</span></div></div></div>
+</section>
+
+<!-- 19 -->
+<section class="pg" data-t="03 Practice and mistakes" data-ep="3">
+<div class="prob"><h4>Problem set 3 <small>(use the chart on page 16)</small></h4><div class="parts"><div class="part">(1) Colour of bromthymol blue at pH 4? <button class="reveal" data-a="Yellow: far below its range 6.0–7.6.">Answer</button></div><div class="part">(2) Colour of phenolphthalein in pure water (pH 7)? <button class="reveal" data-a="Colourless: below 8.2.">Answer</button></div><div class="part">(3) An indicator has K<sub>a</sub> = 1.6 × 10⁻⁴. At what pH is its transition point? <button class="reveal" data-a="pKa = −log(1.6 × 10⁻⁴) = 3.80.">Answer</button></div><div class="part">(4) NH₃ titrated with HCl: phenolphthalein or methyl red? <button class="reveal" data-a="Methyl red (4.8–6.0 surrounds 5.28). Phenolphthalein would fade slowly from about 4 to 23 mL.">Answer</button></div><div class="part">(5) Methyl red is red in a sample. What can you say about the pH? <button class="reveal" data-a="About 4.8 or lower.">Answer</button></div></div></div>
+ <div class="cm">
+  <span class="nar">Exam practice</span>
+  <div class="say j" data-mood="proud"><div>Phenolphthalein is my favourite. I use it for everything.</div></div>
+  <div class="say d shout" data-mood="sad"><div><span class="sfx">Fizz!</span> Not for a weak base.</div></div>
+ </div>
+ <div class="warn"><h4>Common mistake: one indicator for every titration</h4><p class="sm"><span class="no">Any indicator shows the equivalence point.</span><br>An indicator shows <b>its own</b> pK<sub>a</sub> region. Choose it so that this region sits on the steep part of <b>your</b> curve.</p></div>
+ <div class="further"><div class="tag">Think further</div><p>Why is no indicator good for titrating acetic acid with ammonia (weak with weak)?</p><div class="part"><button class="reveal" data-a="There is no steep jump: the pH creeps through the equivalence point, so any dye fades over many millilitres. Use a different method, or a strong titrant.">Show idea</button></div></div>
+</section>
+
+<!-- 20 -->
+<section class="pg" data-t="Together">
+<div class="strip"><div class="n">✎</div><div><small>Put it all together</small><h1>Test a vinegar</h1></div></div>
+ <div class="cm">
+  <div class="say d" data-mood="happy"><div>10.00 mL of vinegar is diluted to 100.0 mL. 25.00 mL of that needs 20.85 mL of 0.1000 M NaOH. Is the label right?</div></div>
+  <svg class="fig" viewBox="0 0 360 140" id="c9vin"></svg><div class="cap">Dilute, pipette, titrate (made-up readings)</div>
+ </div>
+ <div class="together">
+  <div class="tag">Together</div>
+  <p>Tap a tile, then a box.</p>
+  <p style="margin-top:8px"><b>1</b> Indicator (weak acid + NaOH): <span class="blank" data-k="phenolphthalein"></span></p>
+  <p><b>2</b> n(NaOH) = <span class="blank" data-k="0.002085 mol"></span></p>
+  <p><b>3</b> [acid], diluted = <span class="blank" data-k="0.08340 M"></span></p>
+  <p><b>4</b> [acid], bottle = <span class="blank" data-k="0.8340 M"></span></p>
+  <p><b>5</b> × 60.05 g/mol = <span class="blank" data-k="50.08 g/L"></span></p>
+  <p><b>6</b> 1 L weighs about 1000 g, so <span class="blank" data-k="about 5.0%"></span></p>
+  <div class="picks"><button>0.8340 M</button><button>methyl orange</button><button>0.002085 mol</button><button>about 5.0%</button><button>0.08340 M</button><button>50.08 g/L</button><button>phenolphthalein</button></div>
+  <p class="done">All correct. The label says 5%: it checks out.</p>
+ </div>
+ <div class="side"><b>Order</b><span>Burette volume → moles of titrant → ratio → moles in flask → concentration → undo the dilution (× 10).</span></div>
+</section>
+
+<!-- 21 -->
+<section class="pg explore" data-t="Explore: lab work in BC">
+<div class="strip"><div class="n">✦</div><div><small>Explore &amp; connect</small><h1>Lab work in BC</h1></div></div>
+ <h2 class="sec">How much acid can a lake take?</h2>
+ <p class="sm">Water labs titrate lake and stream water with dilute strong acid down to about pH 4.5. The result is the water’s <b>alkalinity</b>: its ability to soak up acid, mostly from HCO₃⁻. Many streams on BC’s rainy, granite coast are <b>soft</b> and have little of it, so their pH can swing more.</p>
+ <div class="cm"><svg class="fig" viewBox="0 0 360 130" id="c9lake"></svg></div>
+ <div class="see"><p class="sm">Made-up sample: 100.0 mL of creek water needs 1.00 mL of 0.0200 M HCl. n(H⁺) = 2.00 × 10⁻⁵ mol, so 2.00 × 10⁻⁴ mol per litre. Labs often report this as if it were CaCO₃ (50.04 g per mole of H⁺): <b>10.0 mg/L</b>, low. Soft coastal lakes often test between about 1 and 15 mg/L.</p></div>
+ <h2 class="sec">Back titration: an antacid tablet</h2>
+ <p class="sm">Chalky CaCO₃ is only slightly soluble (<a href="chem6.html">chapter 6</a>) and dissolves slowly, so chemists add <b>too much</b> acid, then titrate what is left over.</p>
+ <span class="chem9eq">CaCO₃ + 2HCl → CaCl₂ + H₂O + CO₂</span>
+ <div class="cm"><svg class="fig" viewBox="0 0 360 120" id="c9back"></svg><div class="cap">Made-up tablet</div></div>
+ <p class="sm">Used by the tablet: 10.00 − 2.40 = 7.60 mmol HCl, so 3.80 mmol CaCO₃ = 3.80 × 100.09 = <b>380 mg</b>. (mmol means thousandths of a mole.)</p>
+ <div class="think"><div class="tag">Think</div><div class="q"><b>1</b><div>Why not titrate solid CaCO₃ directly? <button class="reveal" data-a="It dissolves and reacts slowly, so the colour change would creep back again and again.">Answer</button></div></div><div class="q"><b>2</b><div>In the creek test, why stop near pH 4.5 and not at 7? <button class="reveal" data-a="HCO₃⁻ + H₃O⁺ makes carbonic acid; the equivalence point of that reaction is acidic, around 4.5.">Answer</button></div></div></div>
+</section>
+
+<!-- 22 -->
+<section class="pg tool" data-t="Tech tool: virtual burette">
+<div class="strip"><div class="n">⚙</div><div><small>Tech tool</small><h1>Virtual burette</h1></div></div>
+ <p style="font-size:15px">Choose a flask (25.00 mL, 0.100 M) and an indicator. Drag to add 0.100 M titrant. 25 °C.</p>
+ <div class="picks"><button id="c9s0">HCl</button><button id="c9s1">CH₃COOH</button><button id="c9s2">NH₃</button></div>
+ <div class="picks"><button id="c9i0">methyl orange</button><button id="c9i1">methyl red</button><button id="c9i2">bromthymol blue</button><button id="c9i3">phenolphthalein</button></div>
+ <svg class="fig" viewBox="0 0 360 260" id="c9tool"></svg>
+ <label><span id="c9tn">NaOH</span> added: <span id="c9vv"></span> mL</label><input type="range" id="c9v" min="0" max="50" step="0.1" value="10">
+ <div class="read">
+  <div>pH<b id="c9ph"></b></div>
+  <div>flask colour<b id="c9col"></b></div>
+  <div>titrant added (mmol)<b id="c9n"></b></div>
+  <div>stage<b id="c9st"></b></div>
+ </div>
+ <div class="think"><div class="tag">Try</div><div class="q"><b>1</b><div>CH₃COOH: set 12.5 mL. What is the pH, and why is it special? <button class="reveal" data-a="About 4.75: the pKa of acetic acid (4.74, rounding aside). This is half-equivalence.">Answer</button></div></div><div class="q"><b>2</b><div>NH₃ with phenolphthalein: at which volumes is the pink fading? <button class="reveal" data-a="Roughly 4 to 23 mL: a slow fade, so it is a poor choice. Methyl red flips sharply at 25 mL.">Answer</button></div></div></div>
+</section>
+
+<!-- 23 -->
+<section class="pg review" data-t="Review: summary and Basic">
+<div class="strip"><div class="n">✔</div><div><small>Chapter 9 · Titration</small><h1>Review</h1></div></div>
+ <div class="board"><h4>Delta's summary</h4>
+  <p>❶ At equivalence the moles match the balanced equation.</p>
+  <p>❷ n = c × V (litres), then use the ratio.</p>
+  <p>❸ Weak acid: at half-equivalence pH = pK<sub>a</sub>.</p>
+  <p>❹ Equivalence pH: strong/strong 7, weak acid above 7, weak base below 7.</p>
+  <p>❺ Indicator: its range must sit on the steep part.</p>
+ </div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>01 &nbsp;The equivalence point is where…</h4><div class="mc"><button data-w="That is the endpoint. A wrong dye (methyl orange with acetic acid) changes at about 8 mL, not 25 mL. Rule: endpoint is what you see; equivalence is about moles.">the indicator changes colour</button><button data-r="Exactly: a mole statement, not a colour or a pH.">the moles added match the balanced equation</button><button data-w="Only for strong + strong: acetic acid with NaOH gives 8.72. Rule: equivalence means moles match.">the pH is 7</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>02 &nbsp;25.00 mL of NaOH needs 18.00 mL of 0.250 M HCl. Find [NaOH].</h4><div class="part"><button class="reveal" data-a="n(HCl) = 0.250 × 0.01800 = 0.00450 mol = n(NaOH). [NaOH] = 0.00450 ÷ 0.02500 = 0.180 M.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>03 &nbsp;0.1 M HNO₃ with 0.1 M KOH at 25 °C. The pH at equivalence is…</h4><div class="mc"><button data-w="That is the starting acid: −log 0.1 = 1. All of it has reacted by equivalence. Rule: strong + strong ends neutral.">1</button><button data-r="K⁺ and NO₃⁻ do not react with water.">7</button><button data-w="That is 0.1 M KOH alone (pOH 1). No base is left over at equivalence. Rule: strong + strong ends neutral.">13</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>04 &nbsp;Phenolphthalein in a solution of pH 11 is…</h4><div class="mc"><button data-w="That is below about 8.2, such as pH 7. Rule: phenolphthalein is pink in bases above its range.">colourless</button><button data-r="11 is above the range 8.2–10.0, so the In⁻ form dominates.">pink</button><button data-w="Yellow belongs to dyes such as methyl orange at pH above 4.4. Rule: phenolphthalein goes colourless to pink.">yellow</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>05 &nbsp;What is the half-equivalence point of a weak acid titration, and why is it useful?</h4><div class="part"><button class="reveal" data-a="Half the volume needed for equivalence. There [HA] = [A⁻], so pH = pKa: read the pH to get Ka.">Show solution</button></div></div>
+</section>
+
+<!-- 24 -->
+<section class="pg review" data-t="Review: Standard 06–09">
+<div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>06 &nbsp;HCN is titrated with NaOH. At equivalence the solution is…</h4><div class="mc"><button data-w="No acid is left: the flask holds NaCN, and CN⁻ takes protons, making OH⁻. Rule: weak acid + strong base ends basic.">acidic</button><button data-w="That needs both ions unreactive, as with NaCl. CN⁻ has Kb = 2.0 × 10⁻⁵. Rule: check what the salt ions do with water.">neutral</button><button data-r="CN⁻ + H₂O ⇌ HCN + OH⁻.">basic</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>07 &nbsp;What volume of 0.100 M NaOH completely neutralises 15.00 mL of 0.0500 M H₂SO₄?</h4><div class="part"><button class="reveal" data-a="n(acid) = 7.50 × 10⁻⁴ mol. NaOH needed = 2 × that = 1.50 × 10⁻³ mol. V = 0.0150 L = 15.0 mL.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>08 &nbsp;Best indicator for titrating NH₃ with HCl?</h4><div class="mc"><button data-w="It fades from about 4 mL to 23 mL, but equivalence is at pH 5.28. Rule: match the range to the equivalence pH.">phenolphthalein (8.2–10.0)</button><button data-r="Its range surrounds 5.28, on the steep part.">methyl red (4.8–6.0)</button><button data-w="At the start pH is 11.1, so it changes within the first millilitres. Rule: match the range to the equivalence pH.">alizarin yellow (10.1–12.0)</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>09 &nbsp;10.00 mL of 0.100 M NaOH is added to 20.00 mL of 0.100 M HCl. Find the pH.</h4><div class="part"><button class="reveal" data-a="H⁺ left: 2.00 − 1.00 = 1.00 mmol in 30.00 mL = 0.0333 M. pH = 1.48.">Show solution</button></div></div>
+</section>
+
+<!-- 25 -->
+<section class="pg review boss" data-t="Boss battle and chapter clear">
+<div class="strip"><div class="n">☠</div><div><small>Challenge 10–14</small><h1>Boss battle!</h1></div></div>
+ <div class="cm">
+  <svg class="fig" viewBox="0 0 360 140" id="c9boss"></svg>
+  <div class="say d" data-mood="point"><div>The Drip Dragon adds one drop too many. Stop it with exact moles.</div></div>
+ </div>
+ <div class="hp">BOSS HP <i></i></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>10 &nbsp;25.00 mL of 0.100 M CH₃COOH + 12.50 mL of 0.100 M NaOH. pH?</h4><div class="mc"><button data-w="That is the start, before any base (about 0.1 M weak acid). Half is now CH₃COO⁻. Rule: at half-equivalence pH = pKa.">2.87</button><button data-r="Half-equivalence: pH = pKa = −log(1.8 × 10⁻⁵).">4.74</button><button data-w="That assumes the flask is neutral, but only 1.25 of the 2.50 mmol of acid has reacted. Rule: at half-equivalence pH = pKa.">7.00</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>11 &nbsp;25.00 mL of 0.200 M weak acid HA is titrated with 0.200 M NaOH. The pH at half-equivalence is 4.20. Find the pH at equivalence.</h4><div class="part"><button class="reveal" data-a="Ka = 10 to the −4.20 = 6.3 × 10⁻⁵. At equivalence [A⁻] = 5.00 mmol ÷ 50.00 mL = 0.100 M. Kb = 1.0 × 10⁻¹⁴ ÷ 6.3 × 10⁻⁵ = 1.6 × 10⁻¹⁰. [OH⁻] = √(1.6 × 10⁻¹⁰ × 0.100) = 4.0 × 10⁻⁶ M. pOH 5.40, pH 8.60.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>12 &nbsp;1.021 g of KHP (204.22 g/mol) needs 25.00 mL of NaOH. [NaOH]?</h4><div class="mc"><button data-w="Divided grams by millilitres: 1.021 ÷ 25.00. Grams must become moles first: 1.021 g is only 0.005000 mol. Rule: go through moles.">0.04084 M</button><button data-w="Used a 1 : 2 ratio, halving 0.005000 mol. KHP gives only one H⁺. Rule: KHP to NaOH is 1 : 1.">0.1000 M</button><button data-r="0.005000 mol ÷ 0.02500 L.">0.2000 M</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>13 &nbsp;0.225 g of eggshell is dissolved in 25.00 mL of 0.200 M HCl. The leftover acid needs 8.00 mL of 0.100 M NaOH. What percent of the shell is CaCO₃ (100.09 g/mol)?</h4><div class="part"><button class="reveal" data-a="HCl added 5.00 mmol; left over 0.800 mmol; used 4.20 mmol. CaCO₃ = 2.10 mmol = 0.210 g. 0.210 ÷ 0.225 = 93.4%.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>14 &nbsp;Equal volumes of 0.1 M HCl and 0.1 M CH₃COOH are titrated with the same NaOH. What is the same?</h4><div class="mc"><button data-w="HCl starts at 1.0, acetic acid near 2.9. Rule: weak acids start higher.">the starting pH</button><button data-r="Same moles of acid protons, so the same moles of OH⁻.">the volume of NaOH at equivalence</button><button data-w="HCl gives 7.00, acetic acid 8.72. Rule: the salt ions decide the equivalence pH.">the pH at equivalence</button></div></div>
+ <div class="cm clear">
+  <span class="sfx">Chapter clear!</span>
+  <div class="say j" data-mood="proud"><div>Count the moles, watch the jump, pick the dye to match.</div></div>
+  <div class="say d" data-mood="point"><div>Next, chapter 10: instead of protons, we follow the <b>electrons</b>.</div></div>
+ </div>
+</section>
+
+</div>
+
+<nav id="bar"><button id="prev">‹</button><button id="cbtn">Contents</button><span id="pno"></span><button class="nx" id="next">Next ›</button></nav>
+<div id="toc"><div><h3>Contents</h3><div id="tocl"></div></div></div>
+<script src="book.js"></script>
+<script src="toon.js"></script>
+<script>
+/* choice feedback: Jun happy when right */
+toonFeedback.right=['j','happy'];
+
+/* ---- pictures ---- */
+const chem9_I='#1d2433',chem9_T='#16a39a',chem9_C='#ef5f6b',chem9_B='#2f7de1',chem9_V='#7a5cd6';
+const chem9_t=(x,y,s,o={})=>label(x,y,s,{s:o.s,w:o.w||700,c:o.c,a:o.a,halo:o.halo});
+const chem9_r=(x,y,w,h,f,rx=8)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${f}" stroke="${chem9_I}" stroke-width="2"/>`;
+const chem9_bg=(h,f='#f4f6f9')=>`<rect width="360" height="${h}" rx="12" fill="${f}"/>`;
+const chem9_dot=(x,y,r,f)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" stroke="${chem9_I}" stroke-width="1.5"/>`;
+/* beaker */
+const chem9_bk=(x,y,w,h,f)=>`<path d="M${x+2} ${y+h*.3}H${x+w-2}V${y+h-8}q0 6-6 6H${x+8}q-6 0-6-6z" fill="${f}"/>`+stroke(`M${x-4} ${y}q4 0 4 6V${y+h-8}q0 8 8 8H${x+w-8}q8 0 8-8V${y}`,chem9_I,2.5);
+/* conical flask, top-left of neck box at (x,y), 64 wide, 70 tall */
+const chem9_flask=(x,y,f)=>`<path d="M${x+14} ${y+44}H${x+50}L${x+62} ${y+64}q4 6-4 6H${x+6}q-8 0-4-6z" fill="${f}"/>`+stroke(`M${x+22} ${y}H${x+42}M${x+24} ${y}V${y+28}L${x+2} ${y+64}q-4 6 4 6H${x+58}q8 0 4-6L${x+40} ${y+28}V${y}`,chem9_I,2.5);
+/* burette from y to y+h, tip below */
+const chem9_bur=(x,y,h,f='#bcd6fa')=>`<rect x="${x-7}" y="${y+10}" width="14" height="${h-10}" fill="${f}"/>`+stroke(`M${x-7} ${y}V${y+h}L${x-2} ${y+h+8}V${y+h+22}M${x+7} ${y}V${y+h}L${x+2} ${y+h+8}V${y+h+22}`,chem9_I,2)+Array.from({length:Math.floor((h-20)/10)},(_,i)=>stroke(`M${x-7} ${y+14+i*10}h${i%5?4:7}`,chem9_I,1)).join('')+chem9_r(x-12,y+h+9,24,7,chem9_C,2);
+
+{let s=chem9_r(8,14,344,146,'#fff6d9',12);
+ s+=chem9_bur(180,24,70)+chem9_flask(148,90,'#f7a8c4')+chem9_dot(180,121,3.5,chem9_B);
+ s+=toonAt('j','wow',42,76,1)+toonAt('d','point',238,76,1)+chem9_t(84,48,'ONE MORE',{s:16,w:900,c:chem9_C})+chem9_t(84,68,'DROP?',{s:16,w:900,c:chem9_C})+chem9_t(278,58,'STOP!',{s:18,w:900,c:chem9_V});S('c9cover',s)}
+{let s=chem9_bg(150,'#e3f6f4')+`<path d="M16 34h190l-10-22H26z" fill="${chem9_C}" stroke="${chem9_I}" stroke-width="2"/>`+chem9_r(28,96,166,40,'#c98a3e',4)+stroke('M36 34V96M186 34V96',chem9_I,3)+chem9_t(111,122,'LEMONADE',{s:14,w:900,c:'#fff'});
+ [46,92,138].forEach(x=>s+=chem9_bk(x,62,28,34,'#ffe66b'));
+ s+=toonAt('j','think',224,56,1.05)+toonAt('d','happy',292,30,.8)+chem9_t(280,18,'sharper today?',{s:12});S('c9stall',s)}
+{let s=chem9_bg(270)+stroke('M70 14V240M40 244H150',chem9_I,5)+stroke('M70 66H128',chem9_I,4);
+ s+=chem9_bur(130,16,130)+chem9_flask(98,172,'#fde9f0');
+ s+=stroke('M142 70H176',chem9_V,1.5)+chem9_t(182,68,'burette',{a:'start',s:13,c:chem9_V})+chem9_t(182,83,'titrant: known M',{a:'start',s:11});
+ s+=stroke('M148 155H176',chem9_V,1.5)+chem9_t(182,159,'tap (stopcock)',{a:'start',s:12});
+ s+=stroke('M158 224H190',chem9_C,1.5)+chem9_t(196,222,'flask',{a:'start',s:13,c:'#c0303c'})+chem9_t(196,237,'analyte + indicator',{a:'start',s:11});
+ s+=chem9_r(92,244,76,10,'#fff',2)+chem9_t(130,266,'white tile: colour shows',{s:11});
+ /* pipette */
+ s+=stroke('M330 22V80M330 130V190L330 204',chem9_I,4)+`<ellipse cx="330" cy="105" rx="14" ry="27" fill="#bcd6fa" stroke="${chem9_I}" stroke-width="2"/>`+stroke('M324 42h12',chem9_I,2)+chem9_t(326,222,'pipette',{s:13})+chem9_t(326,237,'25.00 mL',{s:11});S('c9setup',s)}
+{let s=chem9_bg(170);
+ const panel=(x,n,title)=>{let q=chem9_bk(x,30,96,100,'#e8f1fd');for(let i=0;i<6;i++){const cx=x+22+(i%3)*26,cy=78+Math.floor(i/3)*28;
+   q+=i<n?chem9_dot(cx,cy,9,'#bcd6fa')+chem9_t(cx,cy+4,'w',{s:10}):chem9_dot(cx,cy,9,chem9_C)+chem9_t(cx,cy+4,'+',{s:12,c:'#fff'})}return q+chem9_t(x+48,20,title,{s:12})};
+ s+=panel(16,0,'start')+panel(132,3,'halfway')+panel(248,6,'equivalence');
+ s+=chem9_t(64,150,'6 H₃O⁺',{s:12,c:'#c0303c'})+chem9_t(180,150,'3 left',{s:12,c:'#c0303c'})+chem9_t(296,150,'none left over',{s:12})+chem9_t(180,165,'red + = H₃O⁺ · blue w = now water',{s:11});S('c9count',s)}
+{let s=chem9_bg(190);const b=(y,a,f)=>chem9_r(60,y,240,30,f)+chem9_t(180,y+20,a,{s:13});
+ s+=b(10,'burette volume (L) × its M','#e8f1fd')+arrow(180,40,180,56,chem9_V,3)+b(56,'moles of titrant','#fff')+arrow(180,86,180,102,chem9_V,3)+b(102,'× ratio → moles in the flask','#fff6d9')+arrow(180,132,180,148,chem9_V,3)+b(148,'÷ flask volume (L) = M','#e3f6f4');S('c9flow',s)}
+
+/* ---- exact pH for 25.00 mL of 0.100 M in the flask, V mL of 0.100 M titrant, 25 °C ---- */
+const chem9_KA=1.8e-5,chem9_KNH4=5.6e-10,chem9_KW=1e-14;
+function chem9_ph(sys,V){const tot=25+V,cf=2.5/tot,ct=0.1*V/tot;
+ /* f(h) = positive charge - negative charge, rising with h */
+ const f=h=>sys===0?h+ct-chem9_KW/h-cf:sys===1?h+ct-chem9_KW/h-cf*chem9_KA/(chem9_KA+h):h+cf*h/(h+chem9_KNH4)-chem9_KW/h-ct;
+ let lo=-15,hi=1;for(let i=0;i<60;i++){const m=(lo+hi)/2;if(f(10**m)>0)hi=m;else lo=m}
+ return -(lo+hi)/2}
+/* indicators: name, low, high, colour below, colour above, words */
+const chem9_IND=[['methyl orange',3.2,4.4,[226,72,61],[248,201,63],'red','orange','yellow'],
+ ['methyl red',4.8,6.0,[226,72,61],[248,201,63],'red','orange','yellow'],
+ ['bromthymol blue',6.0,7.6,[248,201,63],[59,142,208],'yellow','green','blue'],
+ ['phenolphthalein',8.2,10.0,[240,244,250],[226,77,150],'colourless','pale pink','pink']];
+const chem9_mix=(a,b,k)=>'rgb('+a.map((v,i)=>Math.round(v+(b[i]-v)*k)).join(',')+')';
+/* curve panel: H = svg height; returns svg with axes, plus X and Y */
+function chem9_axes(H,xl){const X=v=>44+v/50*300,Y=p=>H-40-p/14*(H-58);let s=chem9_bg(H);
+ [0,2,4,6,8,10,12,14].forEach(p=>s+=stroke(`M44 ${Y(p)}H344`,'#d8dee8',1)+chem9_t(38,Y(p)+4,p,{a:'end',s:11,w:600}));
+ [0,10,20,25,30,40,50].forEach(v=>s+=stroke(`M${X(v)} ${Y(0)}v5`,'#5b6576',1.5)+chem9_t(X(v),Y(0)+17,v,{s:11,w:600}));
+ s+=stroke(`M44 ${Y(14)}V${Y(0)}H344`,'#5b6576',1.5)+chem9_t(8,13,'pH',{a:'start',s:12})+chem9_t(194,H-6,xl,{s:11});
+ return {s,X,Y}}
+function chem9_line(a,sys,c,w=3,dash=''){let d='';const vs=[];for(let v=0;v<=50.001;v+=.25)vs.push(v);[24.9,24.95,24.98,25,25.02,25.05,25.1].forEach(v=>vs.push(v));vs.sort((p,q)=>p-q);
+ vs.forEach((v,i)=>d+=(i?'L':'M')+a.X(v).toFixed(1)+' '+a.Y(chem9_ph(sys,v)).toFixed(1));return stroke(d,c,w,dash?`stroke-dasharray="${dash}"`:'')}
+const chem9_mark=(a,v,p,txt,dx,dy,an='start')=>chem9_dot(a.X(v),a.Y(p),5,chem9_C)+chem9_t(a.X(v)+dx,a.Y(p)+dy,txt,{a:an,s:12,halo:true});
+{const a=chem9_axes(290,'volume of 0.100 M NaOH added (mL)');let s=a.s+stroke(`M${a.X(25)} ${a.Y(0)}V${a.Y(14)}`,'#9aa3b2',1.5,'stroke-dasharray="4 4"')+chem9_line(a,0,chem9_B);
+ s+=chem9_mark(a,0,1,'start 1.00',7,-6)+chem9_mark(a,25,7,'equivalence 7.00',-8,4,'end')+chem9_mark(a,50,12.52,'12.52',-4,-9,'end');S('c9ss',s)}
+{const a=chem9_axes(290,'volume of 0.100 M NaOH added (mL)');let s=a.s+stroke(`M${a.X(25)} ${a.Y(0)}V${a.Y(14)}`,'#9aa3b2',1.5,'stroke-dasharray="4 4"')+stroke(`M${a.X(12.5)} ${a.Y(0)}V${a.Y(4.74)}H44`,chem9_V,1.5,'stroke-dasharray="4 4"')+chem9_line(a,0,'#9aa3b2',2,'5 4')+chem9_line(a,1,chem9_C);
+ s+=chem9_mark(a,0,2.88,'2.9',7,-4)+chem9_mark(a,12.5,4.74,'half: 4.74',-2,-10,'middle')+chem9_mark(a,25,8.72,'equivalence 8.72',-8,0,'end')+chem9_t(a.X(14),a.Y(1.0),'HCl (strong)',{s:11,c:'#5b6576',halo:true});S('c9ws',s)}
+{const a=chem9_axes(290,'volume of 0.100 M HCl added (mL)');let s=a.s+stroke(`M${a.X(25)} ${a.Y(0)}V${a.Y(14)}`,'#9aa3b2',1.5,'stroke-dasharray="4 4"')+stroke(`M${a.X(12.5)} ${a.Y(0)}V${a.Y(9.25)}H44`,chem9_V,1.5,'stroke-dasharray="4 4"')+chem9_line(a,2,chem9_T);
+ s+=chem9_mark(a,0,11.12,'11.1',7,-6)+chem9_mark(a,12.5,9.25,'half: 9.25',4,-8)+chem9_mark(a,25,5.28,'equivalence 5.28',9,2)+chem9_mark(a,50,1.48,'1.48',-4,-9,'end');S('c9wb',s)}
+{let s=chem9_bg(150,'#f3eefe');const jar=(x,f,n)=>chem9_bk(x,40,50,70,f)+chem9_t(x+25,132,n,{s:12});
+ s+=jar(86,'#f07ab0','vinegar')+jar(154,'#8d6fd1','water')+jar(222,'#5cbf6a','soap')+toonAt('j','wow',4,56,1)+toonAt('d','happy',282,56,.95)+chem9_t(180,22,'one cabbage dye, three colours',{s:13,c:chem9_V});S('c9cabbage',s)}
+{let s=chem9_bg(150);const t=(x,f,a,b,c)=>chem9_bk(x,24,70,70,f)+chem9_t(x+35,114,a,{s:13})+chem9_t(x+35,130,b,{s:11})+chem9_t(x+35,144,c,{s:11});
+ s+=t(30,'#f8c93f','pH 5','mostly HIn','yellow')+t(145,'#7fbf6a','pH 7','half and half','green')+t(260,'#3b8ed0','pH 9','mostly In⁻','blue')+arrow(108,60,138,60,chem9_V,3)+arrow(223,60,253,60,chem9_V,3)+chem9_t(180,16,'adding base →',{s:12});S('c9hin',s)}
+{let s=chem9_bg(300);const X=p=>112+p/14*236;
+ [0,2,4,6,8,10,12,14].forEach(p=>s+=stroke(`M${X(p)} 24V268`,'#d8dee8',1)+chem9_t(X(p),284,p,{s:11,w:600}));
+ const rows=[['methyl violet',0,1.6,'#f8c93f','#4a75d6'],['methyl orange',3.2,4.4,'#e2483d','#f8c93f'],['bromcresol green',3.8,5.4,'#f8c93f','#3b8ed0'],['methyl red',4.8,6.0,'#e2483d','#f8c93f'],['bromthymol blue',6.0,7.6,'#f8c93f','#3b8ed0'],['phenol red',6.6,8.0,'#f8c93f','#e2483d'],['phenolphthalein',8.2,10.0,'#ffffff','#e24d96'],['alizarin yellow',10.1,12.0,'#f8c93f','#e2483d']];
+ rows.forEach(([n,lo,hi,c1,c2],i)=>{const y=30+i*30,m=(X(lo)+X(hi))/2;s+=chem9_t(6,y+14,n,{a:'start',s:11})+`<rect x="${X(lo)}" y="${y}" width="${m-X(lo)}" height="20" fill="${c1}"/><rect x="${m}" y="${y}" width="${X(hi)-m}" height="20" fill="${c2}"/><rect x="${X(lo)}" y="${y}" width="${X(hi)-X(lo)}" height="20" fill="none" stroke="${chem9_I}" stroke-width="1.5"/>`;
+  const right=hi<9;s+=chem9_t(right?X(hi)+5:X(lo)-5,y+14,lo.toFixed(1)+'–'+hi.toFixed(1),{a:right?'start':'end',s:11,w:600,halo:true})});
+ s+=chem9_t(8,16,'indicator',{a:'start',s:11})+chem9_t(230,297,'pH (left colour → right colour)',{s:11});S('c9chart',s)}
+function chem9_band(a,lo,hi,f,name){return `<rect x="44" y="${a.Y(hi)}" width="300" height="${a.Y(lo)-a.Y(hi)}" fill="${f}" opacity=".35"/>`+chem9_t(340,a.Y((lo+hi)/2)+4,name,{a:'end',s:11,halo:true})}
+{const a=chem9_axes(230,'NaOH added (mL)');S('c9pickA',a.s+chem9_band(a,8.2,10,'#e24d96','phenolphthalein')+chem9_band(a,6,7.6,'#3b8ed0','bromthymol blue')+chem9_band(a,4.8,6,'#f08a3c','methyl red')+chem9_line(a,0,chem9_I))}
+{const a=chem9_axes(230,'NaOH added (mL)');S('c9pickB',a.s+chem9_band(a,8.2,10,'#e24d96','phenolphthalein ✓')+chem9_band(a,3.2,4.4,'#e2483d','methyl orange ✗')+chem9_line(a,1,chem9_I)+chem9_mark(a,25,8.72,'8.72',-8,-4,'end'))}
+{let s=chem9_bg(140,'#fff6d9')+chem9_r(30,44,26,66,'#c98a3e',5)+chem9_r(36,32,14,12,'#fff',2)+chem9_t(43,128,'10.00 mL',{s:11});
+ s+=arrow(66,80,96,80,chem9_V,3)+chem9_r(114,34,40,76,'#fde9c0',6)+chem9_t(134,128,'to 100.0 mL',{s:11})+arrow(166,80,196,80,chem9_V,3);
+ s+=chem9_bur(234,10,50)+chem9_flask(202,62,'#f9c4dc')+chem9_t(300,70,'25.00 mL in',{s:11})+chem9_t(300,85,'the flask',{s:11})+chem9_t(300,108,'20.85 mL',{s:13,c:chem9_V});S('c9vin',s)}
+{let s=chem9_bg(130,'#cfe8fb')+`<path d="M0 72l40-52 28 38 30-30 44 44z" fill="#8d97a8" stroke="${chem9_I}" stroke-width="2"/><path d="M0 72h170q-30 20 0 58H0z" fill="#4f95d6"/>`;
+ [[14,70],[140,70],[156,72]].forEach(([x,y])=>s+=`<path d="M${x} ${y}l10-30 10 30z" fill="#2e8b57" stroke="${chem9_I}" stroke-width="1.5"/>`);
+ s+=chem9_bk(186,62,34,40,'#cfe4fb')+chem9_t(203,118,'sample',{s:11})+arrow(226,82,252,82,chem9_V,3)+chem9_bur(290,6,48)+chem9_flask(258,56,'#ffd9b0')+chem9_t(340,100,'pH 4.5',{s:11});S('c9lake',s)}
+{let s=chem9_bg(120);const b=(x,y,w,f,a)=>`<rect x="${x}" y="${y}" width="${w}" height="26" fill="${f}" stroke="${chem9_I}" stroke-width="1.5"/>`+chem9_t(x+w/2,y+18,a,{s:11});
+ s+=chem9_t(180,20,'HCl added: 0.200 M × 50.00 mL = 10.00 mmol',{s:12})+b(20,32,243,'#fdecee','used by tablet: ? mmol')+b(263,32,77,'#e8f1fd','left over')+arrow(301,62,301,80,chem9_B,3)+chem9_t(340,96,'24.0 mL of 0.100 M NaOH',{a:'end',s:12})+chem9_t(340,112,'so left over = 2.40 mmol',{a:'end',s:12,c:chem9_B});S('c9back',s)}
+{let s=chem9_bg(140,'#1f2b3f')+toonAt('j','wow',10,58,1)+toonAt('d','point',270,58,1);
+ s+=`<path d="M180 40q48 50 34 72q-8 22-34 22t-34-22q-14-22 34-72z" fill="${chem9_B}" stroke="#fff" stroke-width="2"/>`+chem9_dot(166,90,7,'#fff')+chem9_dot(194,90,7,'#fff')+chem9_dot(167,91,3,chem9_I)+chem9_dot(193,91,3,chem9_I)+stroke('M162 112q18 14 36 0','#fff',3)+stroke('M156 76l18 8M204 76l-18 8','#fff',3);
+ s+=chem9_t(180,24,'THE DRIP DRAGON',{s:15,w:900,c:'#ffe48a'});S('c9boss',s)}
+{let s=chem9_bg(150,'#eaf1ff')+chem9_r(150,40,100,70,'#fff',6)+chem9_t(200,30,'live graph',{s:11});
+ s+=stroke('M160 98q30-4 44-10q8-4 10-30q2-10 28-12',chem9_C,3)+chem9_flask(78,64,'#eef3ff')+stroke('M110 40V104',chem9_V,4)+stroke('M110 40q20-16 40 14',chem9_V,2)+chem9_t(98,30,'pH probe',{s:11})+toonAt('j','wow',4,62,.9)+toonAt('d','think',276,58,1);S('c9probe',s)}
+
+/* ---- tech tool ---- */
+{const $=id=>document.getElementById(id);let sys=1,ind=3;
+ const draw=()=>{const V=+$('c9v').value,p=chem9_ph(sys,V),[,lo,hi,c1,c2,w1,wm,w2]=chem9_IND[ind],k=Math.max(0,Math.min(1,(p-lo)/(hi-lo))),col=chem9_mix(c1,c2,k);
+  $('c9tn').textContent=sys===2?'HCl':'NaOH';$('c9vv').textContent=V.toFixed(1);$('c9ph').textContent=p.toFixed(2);
+  $('c9col').textContent=p<lo?w1:p>hi?w2:wm;$('c9n').textContent=(0.1*V).toFixed(2);
+  $('c9st').textContent=Math.abs(V-25)<.05?'equivalence':V>25?'past it':Math.abs(V-12.5)<.05?'halfway':V<.05?'start':'before';
+  const a=chem9_axes(260,'titrant added (mL)'),X=v=>44+v/50*230,Y=a.Y;let s=chem9_bg(260);
+  [0,2,4,6,8,10,12,14].forEach(q=>s+=stroke(`M44 ${Y(q)}H274`,'#d8dee8',1)+chem9_t(38,Y(q)+4,q,{a:'end',s:11,w:600}));
+  [0,12.5,25,37.5,50].forEach(v=>s+=stroke(`M${X(v)} ${Y(0)}v5`,'#5b6576',1.5)+chem9_t(X(v),Y(0)+17,v,{s:11,w:600}));
+  s+=`<rect x="44" y="${Y(hi)}" width="230" height="${Y(lo)-Y(hi)}" fill="rgb(${c2.join(',')})" opacity=".25"/>`+stroke(`M44 ${Y(14)}V${Y(0)}H274`,'#5b6576',1.5)+chem9_t(8,13,'pH',{a:'start',s:12})+chem9_t(160,254,'titrant added (mL)',{s:11});
+  s+=chem9_line({X,Y},sys,chem9_I,2.5)+chem9_dot(X(V),Y(p),6,chem9_C);
+  s+=chem9_bur(318,12,128,'#e8f1fd')+chem9_flask(286,164,col)+(V>0?chem9_dot(318,170,3,'#bcd6fa'):'')+chem9_t(160,14,['HCl','CH₃COOH','NH₃'][sys]+' + '+chem9_IND[ind][0],{s:12});
+  S('c9tool',s);[0,1,2].forEach(i=>$('c9s'+i).style.background=i===sys?'var(--sunsoft)':'#fff');[0,1,2,3].forEach(i=>$('c9i'+i).style.background=i===ind?'var(--sunsoft)':'#fff')};
+ [0,1,2].forEach(i=>$('c9s'+i).onclick=()=>{sys=i;draw()});[0,1,2,3].forEach(i=>$('c9i'+i).onclick=()=>{ind=i;draw()});$('c9v').oninput=draw;draw()}
+</script>
+</body>
+</html>
