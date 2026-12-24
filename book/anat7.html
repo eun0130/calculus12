@@ -7,63 +7,11 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=STIX+Two+Text:ital,wght@0,500;1,500&family=Bangers&display=swap">
 <link rel="stylesheet" href="book.css">
 <style>
-/* comic parts (mock-up; move to book.css when approved) */
-.pg{background:radial-gradient(#e9eef5 1px,transparent 1.2px) 0 0/12px 12px,#fff}
-.cm{border:2.5px solid #1d2433;border-radius:10px;background:#fff;padding:10px;box-shadow:3px 3px 0 #1d2433}
-.cm+.cm{margin-top:12px}
-.nar{display:inline-block;background:var(--sun);border:2px solid #1d2433;font-weight:800;font-size:13px;padding:2px 8px;border-radius:4px;transform:rotate(-1deg);margin-bottom:6px}
-.say{display:flex;gap:8px;align-items:flex-end;margin-top:8px}
-.say.j{flex-direction:row-reverse}
-.say>svg{flex:none;width:62px;height:62px}
-.say.big>svg{width:96px;height:96px}
-.say>div{position:relative;background:#fff;border:2px solid #1d2433;border-radius:18px;padding:7px 11px;font-size:15px;line-height:1.5;max-width:calc(100% - 70px)}
-.say.big>div{max-width:calc(100% - 104px)}
-.say.d>div{border-bottom-left-radius:4px;background:#eafaf8}
-.say.j>div{border-bottom-right-radius:4px;background:#fff7e0}
-.say>div b.who{display:block;font-size:11px;letter-spacing:.04em;color:var(--dim)}
-.say.shout>div{border-width:3px;font-weight:700}
-.sfx{font-family:Bangers,Impact,sans-serif;letter-spacing:1px;color:var(--coral);font-size:30px;line-height:1;-webkit-text-stroke:1px #1d2433;transform:rotate(-6deg);display:inline-block}
-.sfx.s{font-size:22px}
-.board{background:#21473f;color:#f3f7f1;border:6px solid #a8743f;border-radius:8px;padding:12px;box-shadow:3px 3px 0 #1d2433;font-size:15px}
-.board h4{font-family:Bangers,Impact,sans-serif;letter-spacing:1px;font-size:22px;color:#ffe48a;font-weight:400}
-.board .m{color:#fff}
-.board .eq{font-size:1.3em}
-.board .fr>span:first-child{border-color:#fff}
-.board .rt>span{border-color:#fff}
-.board small{color:#cfe3d8}
-.thought{border-style:dashed}
-.cover{background:linear-gradient(160deg,#16a39a,#37c6b6 60%,#ffe48a);color:#fff;text-align:left;position:relative}
-.cover h1{font-family:Bangers,Impact,sans-serif;letter-spacing:1.5px;font-size:46px;line-height:.95;font-weight:400;-webkit-text-stroke:1.2px #1d2433;color:#fff}
-.cover .ep{font-weight:900;font-size:15px;color:#1d2433;background:#fff;border:2px solid #1d2433;display:inline-block;padding:1px 8px;border-radius:4px}
-.cover .six{position:absolute;right:12px;top:4px;font-family:Bangers,Impact,sans-serif;font-size:84px;line-height:1;color:#ffe48a;-webkit-text-stroke:2px #1d2433}
-.cast{display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:13px}
-.cast>div{display:flex;gap:6px;align-items:center;background:var(--card);border-radius:10px;padding:6px}
-.cast svg{width:52px;height:52px;flex:none}
-.mc .fb svg{width:36px;height:36px;float:left;margin:0 6px 0 0}
-.ex{box-shadow:3px 3px 0 #1d2433;border:2.5px solid #1d2433}
-.ex h4 em{font-style:normal;font-size:11px;font-weight:800;color:#fff;background:var(--violet);border-radius:5px;padding:1px 6px;margin-left:4px;vertical-align:2px}
-.ex h4 em.on{background:var(--teal)}.ex h4 em.tr{background:var(--coral)}
-.prob{background:#fff;border:2.5px solid #1d2433;border-radius:10px;padding:10px;box-shadow:3px 3px 0 #1d2433}
-.warn{box-shadow:3px 3px 0 #1d2433}
-.together,.further{box-shadow:3px 3px 0 #1d2433;border:2.5px solid #1d2433}
-.further{border-radius:10px}
-/* wrong and right ideas */
-.no{color:#d23c4a;font-weight:700}.no::before{content:"✗ ";font-weight:900}
-.yes{color:var(--teal2);font-weight:700}.yes::before{content:"✓ ";font-weight:900}
-.together .done{display:none;margin-top:8px;color:var(--teal2);font-weight:700}
+/* this chapter only (shared look: book.css) */
 .together .blank,.picks button{font-family:Inter,sans-serif;font-size:14px}
-.mc .fb svg{width:36px;height:36px;float:left;margin:0 6px 0 0}
-.ex h4 em{white-space:nowrap;font-style:normal;font-size:11px;font-weight:800;color:#fff;background:var(--violet);border-radius:5px;padding:1px 6px;margin-left:4px;vertical-align:2px}
-.ex .sol>b{color:var(--coral);margin-right:6px}
 .ex ol,.prob ol,.board ol,.box ol{padding-left:20px}
-.ready{padding:8px 12px}.ready h4{font-size:15px;margin-bottom:2px}
-.review .prob{padding:8px 10px}.review .mc button{padding:5px 10px}
-.mc{grid-template-columns:minmax(0,1fr)}
-.tool label{font-size:14px;font-weight:700;display:block;margin-top:6px}
-.boss .strip{background:linear-gradient(90deg,#3a1d2b,#7a2335);color:#fff}
-.boss .strip h1{color:#ffe48a;font-family:Bangers,Impact,sans-serif;letter-spacing:1.5px;font-weight:400;font-size:30px}
-.boss .strip small{color:#ffc0c8}.boss .strip .n{color:#ffe48a;font-size:30px}
-.boss .prob{border-color:#7a2335;box-shadow:3px 3px 0 #7a2335}
+.review .mc{gap:6px;margin-top:8px}
+.tool .read b{font-size:18px}
 </style>
 </head>
 <body>
@@ -396,12 +344,12 @@
   <m>10 → 20 → 40 → 80 → 160</m>
   <span class="why">The added amount grows: 10, 20, 40, 80. A growing change is the mark of positive feedback. (A model, not real counts.)</span>
   <div class="ans">160 platelets</div></div></div>
- <div class="ex"><h4><span>Example 9</span>In a model spiral the gap above 37 °C doubles every 20 min. Start at 40 °C. Temperature after 40 min?</h4><div class="sol">
-  <b>Solution</b>Gap at start: <m>40 − 37 = 3</m> °C.
-  <span class="why">40 minutes is two doubling times.</span>
-  <m>3 → 6 → 12</m>, so the model says <m>37 + 12 = 49</m> °C.
-  <span class="why">No body survives that. Real spirals need urgent outside help long before, and the model stops being true.</span>
-  <div class="ans">49 °C on paper only</div></div></div>
+ <div class="ex"><h4><span>Example 9</span>A model fever on a hot day: the gap above 37 °C doubles every 30 min if nothing cools the person. Start at 38 °C. What does the model say after 1 hour?</h4><div class="sol">
+  <b>Solution</b>Gap at start: <m>38 − 37 = 1</m> °C.
+  <span class="why">1 hour is two doubling times.</span>
+  <m>1 → 2 → 4</m>, so the model says <m>37 + 4 = 41</m> °C.
+  <span class="why">The point: a spiral grows faster and faster, so cooling down early (shade, water, rest) matters. Real bodies are not this simple; this is only a model.</span>
+  <div class="ans">41 °C in the model: cool down early</div></div></div>
 </section>
 
 <section class="pg" data-t="03 Practice and mistakes" data-ep="3">
@@ -434,7 +382,7 @@
   <p><b>3</b> Effectors: <span class="blank" data-k="sweat glands"></span></p>
   <p><b>4</b> Temperature then <span class="blank" data-k="falls"></span>, so this is <span class="blank" data-k="negative"></span> feedback.</p>
   <div class="picks"><button>falls</button><button>pancreas</button><button>negative</button><button>rises</button><button>hypothalamus</button><button>positive</button><button>sweat glands</button></div>
-  <p class="done" id="tgOk">The response opposes the change. Loop complete!</p>
+  <p class="done">The response opposes the change. Loop complete!</p>
  </div>
  <h2 class="sec">A First Peoples link: whole-person balance</h2>
  <p style="font-size:15px">The <b>First Nations Health Authority</b> (FNHA) in BC shares a <i>First Nations Perspective on Health and Wellness</i>, drawn as circles. The person is at the centre. Around them are the mental, emotional, spiritual and physical parts of wellness, which the FNHA says must stay in balance. Next come values (respect, wisdom, responsibility, relationships), then land, family, community and Nations.</p>
@@ -539,19 +487,17 @@
 <script src="book.js"></script>
 <script src="toon.js"></script>
 <script>
-document.querySelectorAll('.say').forEach(s=>s.insertAdjacentHTML('afterbegin',`<svg viewBox="0 0 80 80" aria-hidden="true">${toon(s.classList.contains('j')?'j':'d',s.dataset.mood||'happy')}</svg>`));
-document.querySelectorAll('svg[data-who]').forEach(s=>s.innerHTML=toon(s.dataset.who,s.dataset.mood));
-document.querySelectorAll('.mc button').forEach(b=>b.addEventListener('click',()=>{const r='r' in b.dataset;b.parentNode.querySelector('.fb').insertAdjacentHTML('afterbegin',`<svg viewBox="0 0 80 80">${toon(r?'j':'d',r?'happy':'point')}</svg>`)}));
+/* choice feedback: Jun happy when right */
+toonFeedback.right=['j','happy'];
 document.querySelectorAll('[data-go]').forEach(e=>{const i=P.findIndex(p=>p.dataset.t.startsWith(e.dataset.go));e.textContent='p. '+(i+1)});
 
 /* pictures */
 const anat7_ink='#1d2433';
-const anat7_t=(x,y,t,o='',fs=12)=>`<text x="${x}" y="${y}" font-size="${fs}" font-weight="800" ${o}>${t}</text>`;
+const anat7_t=(x,y,t,o='',fs=12)=>label(x,y,t,{s:fs,x:o,c:'',a:''});
 const anat7_mid='text-anchor="middle"';
 const anat7_box=(x,y,w,h,fill,r=10)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${fill}" stroke="${anat7_ink}" stroke-width="2"/>`;
 const anat7_defs=id=>`<defs><marker id="${id}ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="${anat7_ink}"/></marker></defs>`;
 const anat7_arrow=(id,d,dash='')=>`<path d="${d}" fill="none" stroke="${anat7_ink}" stroke-width="2.2" marker-end="url(#${id}ar)" ${dash?'stroke-dasharray="4 3"':''}/>`;
-const anat7_g=(x,y,s,who,mood)=>`<g transform="translate(${x} ${y}) scale(${s})">${toon(who,mood)}</g>`;
 /* five-part feedback loop: parts = [stimulus, receptor, control, effector, response], each with up to 3 lines */
 function anat7_loop(id,parts,sign,note){
  const pos=[[110,4,140],[218,86,136],[206,190,148],[6,190,148],[6,86,136]],names=['STIMULUS','RECEPTOR','CONTROL CENTRE','EFFECTOR','RESPONSE'],cols=['#fdecee','#e8f1fd','#f0ebff','#e3f6f4','#fff6d9'];
@@ -573,15 +519,15 @@ anat7_loop('loopOxy',[['cervix is','stretched by','the baby'],['stretch','recept
 {const e=document.getElementById('loopOxy');e.insertAdjacentHTML('beforeend',anat7_t(180,268,'Birth ends the stretching, so the loop stops.',anat7_mid+' fill="#5b6576"',11))}
 
 const anat7_sea=(y,h)=>`<path d="M0 ${y}q22-8 45 0t45 0t45 0t45 0t45 0t45 0t45 0t45 0V${y+h}H0z" fill="#3f8fd6"/>`;
-S('cover',`<rect width="360" height="180" rx="10" fill="#dff1fb"/><path d="M0 96L60 40L100 80L150 30L230 100L290 50L360 100V120H0Z" fill="#7fa8b8"/><path d="M60 40l-14 14 14-4 10 8zM150 30l-16 17 17-5 12 9z" fill="#fff"/>${anat7_g(52,56,1.2,'j','wow')}${anat7_g(220,56,1.2,'d','happy')}${anat7_sea(132,48)}<g fill="#fff" stroke="${anat7_ink}" stroke-width="1.5">${anat7_box(148,58,30,86,'#fff',15)}<circle cx="163" cy="142" r="21" fill="#ef5f6b"/><rect x="157" y="88" width="12" height="44" fill="#ef5f6b" stroke="none"/></g>${anat7_t(163,48,'37 °C',anat7_mid,18)}${anat7_t(16,168,'sea: about 6 °C','fill="#fff"',13)}`);
-S('bay',`<rect width="360" height="170" rx="10" fill="#dff1fb"/><path d="M0 70L50 30L100 66L160 24L240 70L300 36L360 66V90H0Z" fill="#8aaebd"/><rect y="86" width="360" height="30" fill="#f1dca7"/>${anat7_g(20,58,1,'d','happy')}${anat7_g(150,62,1.1,'j','wow')}${anat7_sea(128,42)}<text x="262" y="72" font-family="Bangers,Impact,sans-serif" font-size="26" fill="#ef5f6b">SPLASH!</text><path d="M140 126l-14-18M236 126l16-20M146 134l-24-6M232 134l26-8" stroke="#fff" stroke-width="3" stroke-linecap="round"/>${anat7_t(12,20,'English Bay, January 1')}${anat7_t(348,160,'water about 6 °C','text-anchor="end" fill="#fff"')}`);
+S('cover',`<rect width="360" height="180" rx="10" fill="#dff1fb"/><path d="M0 96L60 40L100 80L150 30L230 100L290 50L360 100V120H0Z" fill="#7fa8b8"/><path d="M60 40l-14 14 14-4 10 8zM150 30l-16 17 17-5 12 9z" fill="#fff"/>${toonAt('j','wow',52,56,1.2)}${toonAt('d','happy',220,56,1.2)}${anat7_sea(132,48)}<g fill="#fff" stroke="${anat7_ink}" stroke-width="1.5">${anat7_box(148,58,30,86,'#fff',15)}<circle cx="163" cy="142" r="21" fill="#ef5f6b"/><rect x="157" y="88" width="12" height="44" fill="#ef5f6b" stroke="none"/></g>${anat7_t(163,48,'37 °C',anat7_mid,18)}${anat7_t(16,168,'sea: about 6 °C','fill="#fff"',13)}`);
+S('bay',`<rect width="360" height="170" rx="10" fill="#dff1fb"/><path d="M0 70L50 30L100 66L160 24L240 70L300 36L360 66V90H0Z" fill="#8aaebd"/><rect y="86" width="360" height="30" fill="#f1dca7"/>${toonAt('d','happy',20,58,1)}${toonAt('j','wow',150,62,1.1)}${anat7_sea(128,42)}<text x="262" y="72" font-family="Bangers,Impact,sans-serif" font-size="26" fill="#ef5f6b">SPLASH!</text><path d="M140 126l-14-18M236 126l16-20M146 134l-24-6M232 134l26-8" stroke="#fff" stroke-width="3" stroke-linecap="round"/>${anat7_t(12,20,'English Bay, January 1')}${anat7_t(348,160,'water about 6 °C','text-anchor="end" fill="#fff"')}`);
 {const L=[['molecule','a protein','#f4f6f9'],['organelle','mitochondrion','#e8f1fd'],['cell','muscle cell','#e3f6f4'],['tissue','muscle tissue','#fff6d9'],['organ','the heart','#fdecee'],['organ system','heart, vessels, blood','#f0ebff'],['organism','Jun','#ffe48a']];
  const ico=[`<g fill="#7a5cd6"><circle cx="0" cy="3" r="6"/><circle cx="11" cy="-4" r="5"/><circle cx="-11" cy="-4" r="5"/></g>`,`<ellipse rx="19" ry="10" fill="#ef5f6b" stroke="${anat7_ink}"/><path d="M-14 0l5-6 5 11 5-11 5 11 5-6" fill="none" stroke="#fff" stroke-width="1.6"/>`,`<ellipse rx="22" ry="9" fill="#ff9d9d" stroke="${anat7_ink}" stroke-width="1.5"/><circle r="4" fill="#7a5cd6"/>`,[-8,0,8].map(y=>`<ellipse cy="${y}" rx="22" ry="4.5" fill="#ff9d9d" stroke="${anat7_ink}"/><circle cy="${y}" r="2" fill="#7a5cd6"/>`).join(''),`<path d="M0 14C-30-6-12-22 0-8C12-22 30-6 0 14z" fill="#ef5f6b" stroke="${anat7_ink}" stroke-width="1.5"/>`,`<path d="M0 6C-16-6-6-14 0-5C6-14 16-6 0 6z" fill="#ef5f6b"/><path d="M0 6V15M-6-4Q-22-10-20 12M6-4Q22-10 20 12" stroke="#d23c4a" stroke-width="2.5" fill="none"/>`,`<g transform="translate(-16 -16) scale(.4)">${toon('j','happy')}</g>`];
  S('ladder',anat7_defs('ladder')+L.map(([n,ex,c],i)=>{const y=4+i*48,x=4+i*8;return anat7_box(x,y,300,36,c)+anat7_t(x+10,y+23,n,'',13)+anat7_t(x+120,y+23,ex,'fill="#5b6576"',11.5)+`<g transform="translate(${x+272} ${y+18})">${ico[i]}</g>`+(i<6?anat7_arrow('ladder',`M${x+54} ${y+36}v11`):'')}).join(''))}
-S('hotroom',`<rect width="360" height="150" rx="10" fill="#ffe4d6"/><rect x="12" y="12" width="336" height="112" rx="6" fill="#fff6d9" stroke="${anat7_ink}" stroke-width="2"/>${anat7_g(70,36,1,'d','wow')}<path d="M180 92h90l-8 16h-74z" fill="#9aa3b2" stroke="${anat7_ink}" stroke-width="2"/><ellipse cx="225" cy="90" rx="36" ry="11" fill="#8a4b2a" stroke="${anat7_ink}" stroke-width="2"/><path d="M205 74q-6-10 0-18M227 72q-6-10 0-18M249 74q-6-10 0-18" stroke="#ef5f6b" stroke-width="3" fill="none" stroke-linecap="round"/>${anat7_t(180,32,'room: over 100 °C',anat7_mid+' fill="#c9414c"',13)}${anat7_t(110,140,'body: stays near 37 °C',anat7_mid)}${anat7_t(268,140,'steak: cooks',anat7_mid)}`);
+S('hotroom',`<rect width="360" height="150" rx="10" fill="#ffe4d6"/><rect x="12" y="12" width="336" height="112" rx="6" fill="#fff6d9" stroke="${anat7_ink}" stroke-width="2"/>${toonAt('d','wow',70,36,1)}<path d="M180 92h90l-8 16h-74z" fill="#9aa3b2" stroke="${anat7_ink}" stroke-width="2"/><ellipse cx="225" cy="90" rx="36" ry="11" fill="#8a4b2a" stroke="${anat7_ink}" stroke-width="2"/><path d="M205 74q-6-10 0-18M227 72q-6-10 0-18M249 74q-6-10 0-18" stroke="#ef5f6b" stroke-width="3" fill="none" stroke-linecap="round"/>${anat7_t(180,32,'room: over 100 °C',anat7_mid+' fill="#c9414c"',13)}${anat7_t(110,140,'body: stays near 37 °C',anat7_mid)}${anat7_t(268,140,'steak: cooks',anat7_mid)}`);
 {const N=[['Respiratory','O₂ in, CO₂ out',118,6],['Digestive','nutrients in',6,56],['Urinary','wastes out',230,56],['Muscular','heat, movement',6,150],['Nervous','fast signals',230,150],['Endocrine','hormones',118,200]];
  S('team',anat7_defs('team')+`<rect width="360" height="250" rx="12" fill="#fbfcfe"/>`+N.map(([a,b,x,y])=>`<path d="M${x+62} ${y+22}L180 126" stroke="#9aa3b2" stroke-width="2.5"/>`).join('')+`<circle cx="180" cy="126" r="46" fill="#fdecee" stroke="#d23c4a" stroke-width="3"/>`+anat7_t(180,122,'BLOOD',anat7_mid,15)+anat7_t(180,140,'cardiovascular',anat7_mid+' fill="#5b6576"',11)+N.map(([a,b,x,y],i)=>anat7_box(x,y,124,44,['#e8f1fd','#fff6d9','#e3f6f4','#fdecee','#f0ebff','#ffe48a'][i])+anat7_t(x+62,y+18,a,anat7_mid)+anat7_t(x+62,y+34,b,anat7_mid+' fill="#5b6576"',11)).join(''))}
-S('hike',`<rect width="360" height="170" rx="10" fill="#fff1c9"/><circle cx="315" cy="36" r="22" fill="#ffc93c" stroke="${anat7_ink}" stroke-width="2"/><path d="M0 150L140 90L220 118L360 60V170H0Z" fill="#8cbf86"/><g fill="#2f7a54">${[[30,100],[62,86],[268,62],[300,52]].map(([x,y])=>`<path d="M${x} ${y}l-14 36h28z"/>`).join('')}</g>${anat7_g(110,44,1.1,'j','sad')}${anat7_g(210,52,.9,'d','happy')}<path d="M192 62q5 9 0 13q-5-4 0-13zM108 72q5 9 0 13q-5-4 0-13zM200 84q5 9 0 13q-5-4 0-13z" fill="#2f7de1"/>${anat7_t(12,22,'Air: 31 °C')}${anat7_t(12,40,'Jun: climbing, making heat','',11)}`);
+S('hike',`<rect width="360" height="170" rx="10" fill="#fff1c9"/><circle cx="315" cy="36" r="22" fill="#ffc93c" stroke="${anat7_ink}" stroke-width="2"/><path d="M0 150L140 90L220 118L360 60V170H0Z" fill="#8cbf86"/><g fill="#2f7a54">${[[30,100],[62,86],[268,62],[300,52]].map(([x,y])=>`<path d="M${x} ${y}l-14 36h28z"/>`).join('')}</g>${toonAt('j','sad',110,44,1.1)}${toonAt('d','happy',210,52,.9)}<path d="M192 62q5 9 0 13q-5-4 0-13zM108 72q5 9 0 13q-5-4 0-13zM200 84q5 9 0 13q-5-4 0-13z" fill="#2f7de1"/>${anat7_t(12,22,'Air: 31 °C')}${anat7_t(12,40,'Jun: climbing, making heat','',11)}`);
 
 /* line graph with ticks */
 function anat7_graph(id,o){const H=+document.getElementById(id).viewBox.baseVal.height,X=v=>46+(v-o.x0)/(o.x1-o.x0)*298,Y=v=>H-34-(v-o.y0)/(o.y1-o.y0)*(H-58);
@@ -596,7 +542,7 @@ const anat7_meal=[[0,5],[30,7.5],[60,7],[90,5.8],[120,5]];
  S('gluc',g.s+anat7_t(g.X(30),g.Y(7.5)-10,'7.5',anat7_mid)+anat7_t(g.X(30)+8,g.Y(8.3),'insulin rises','fill="#0e7c75"')+anat7_t(g.X(120),g.Y(4),'back to 5.0','text-anchor="end"'))}
 {const g=anat7_graph('diab',{x0:0,x1:120,y0:2,y1:16,xt:[0,30,60,90,120],yt:[4,8,12,16],xl:'minutes after meal',yl:'glucose (mmol/L)',lines:[[anat7_meal,'#2f7de1',1],[[[0,8],[30,12],[60,14],[90,13],[120,12]],'#ef5f6b',1]]});
  S('diab',g.s+anat7_t(g.X(60),g.Y(14)-10,'untreated diabetes',anat7_mid+' fill="#d23c4a"')+anat7_t(g.X(60),g.Y(4),'typical',anat7_mid+' fill="#2f7de1"'))}
-S('cut',`<rect width="360" height="160" rx="10" fill="#fff7e0"/><g transform="rotate(-8 90 80)"><rect x="40" y="24" width="100" height="112" fill="#fff" stroke="${anat7_ink}" stroke-width="2"/><path d="M54 46h72M54 60h72M54 74h72M54 88h50" stroke="#9aa3b2" stroke-width="3"/></g><path d="M250 96q-40-4-92-2q-14 3-12 14q2 9 16 9q50 2 90 8z" fill="#ffd9b8" stroke="${anat7_ink}" stroke-width="2"/><path d="M162 98l12 12" stroke="#d23c4a" stroke-width="3" stroke-linecap="round"/><circle cx="180" cy="128" r="5" fill="#d23c4a"/>${anat7_g(262,58,1.1,'j','wow')}<text x="160" y="50" font-family="Bangers,Impact,sans-serif" font-size="30" fill="#ef5f6b">SNICK!</text>${anat7_t(180,150,'a small tear in tiny blood vessels',anat7_mid+' fill="#5b6576"',11)}`);
+S('cut',`<rect width="360" height="160" rx="10" fill="#fff7e0"/><g transform="rotate(-8 90 80)"><rect x="40" y="24" width="100" height="112" fill="#fff" stroke="${anat7_ink}" stroke-width="2"/><path d="M54 46h72M54 60h72M54 74h72M54 88h50" stroke="#9aa3b2" stroke-width="3"/></g><path d="M250 96q-40-4-92-2q-14 3-12 14q2 9 16 9q50 2 90 8z" fill="#ffd9b8" stroke="${anat7_ink}" stroke-width="2"/><path d="M162 98l12 12" stroke="#d23c4a" stroke-width="3" stroke-linecap="round"/><circle cx="180" cy="128" r="5" fill="#d23c4a"/>${toonAt('j','wow',262,58,1.1)}<text x="160" y="50" font-family="Bangers,Impact,sans-serif" font-size="30" fill="#ef5f6b">SNICK!</text>${anat7_t(180,150,'a small tear in tiny blood vessels',anat7_mid+' fill="#5b6576"',11)}`);
 {let s=`<rect width="360" height="170" rx="12" fill="#f4f6f9"/><path d="M36 20V136H344" fill="none" stroke="#5b6576" stroke-width="1.5"/>`;let d='M36 136';[30,46,64,84,104].forEach((h,i)=>{const x=50+i*50;d+=`H${x}Q${x+18} ${136-2*h} ${x+36} 136`});
  S('contr',s+`<path d="${d}" fill="#fdecee" stroke="#d23c4a" stroke-width="2.5"/><path d="M308 26V136" stroke="${anat7_ink}" stroke-width="2" stroke-dasharray="5 3"/>`+anat7_t(308,18,'birth',anat7_mid)+anat7_t(8,14,'strength','fill="#5b6576"',11)+anat7_t(344,156,'time →','text-anchor="end" fill="#5b6576"',11))}
 {const C=[['HEAT STROKE',['core very hot','control fails','more heat made'],'#fdecee'],['HYPOTHERMIA',['core very cold','body slows down','less heat is made'],'#e8f1fd'],['ACIDOSIS',['CO₂ builds up','breathing dulls','weaker breathing'],'#f0ebff']];
@@ -608,7 +554,7 @@ S('cut',`<rect width="360" height="160" rx="10" fill="#fff7e0"/><g transform="ro
  S('spiralG',g.s+anat7_t(g.X(23),g.Y(41),'loop failed','text-anchor="end" fill="#d23c4a"')+anat7_t(g.X(30),g.Y(37)-12,'loop working','text-anchor="end" fill="#0e7c75"'))}
 S('cedar',`<rect width="360" height="150" rx="10" fill="#dff1fb"/><g stroke="#3f8fd6" stroke-width="2" stroke-linecap="round">${Array.from({length:24},(_,i)=>`<path d="M${14+i*15} ${8+(i%3)*9}l-5 12"/>`).join('')}</g><path d="M180 30L226 56H134Z" fill="#b98a55" stroke="${anat7_ink}" stroke-width="2"/><circle cx="180" cy="70" r="15" fill="#ffd9b8" stroke="${anat7_ink}" stroke-width="2"/><path d="M180 84L236 134H124Z" fill="#a8743f" stroke="${anat7_ink}" stroke-width="2"/><path d="M162 102h36M148 116h64M136 128h88M180 86v46M164 100l-18 32M196 100l18 32" stroke="#e8c99a" stroke-width="1.4"/>${anat7_t(64,80,'woven hat',anat7_mid)}${anat7_t(64,112,'cedar bark cape',anat7_mid)}<path d="M102 76L140 50M120 110h24" stroke="${anat7_ink}" stroke-width="1.5"/>${anat7_t(292,96,'rain runs off',anat7_mid)}`);
 S('sumFig',`<rect width="360" height="170" rx="12" fill="#f4f6f9"/>${anat7_t(92,20,'negative: comes back',anat7_mid+' fill="#0e7c75"')}${anat7_t(268,20,'positive: runs away',anat7_mid+' fill="#d23c4a"')}<g fill="none" stroke="#5b6576" stroke-width="1.5"><path d="M16 32V150H170M192 32V150H346"/></g><path d="M16 100H170" stroke="#5b6576" stroke-dasharray="4 3"/><path d="M16 40C50 40 60 100 90 100H170" fill="none" stroke="#0e7c75" stroke-width="3"/><path d="M192 138C260 134 310 110 340 36" fill="none" stroke="#d23c4a" stroke-width="3"/>${anat7_t(166,114,'set point','text-anchor="end" fill="#5b6576"',11)}${anat7_t(92,165,'time',anat7_mid+' fill="#5b6576"',11)}${anat7_t(268,165,'time',anat7_mid+' fill="#5b6576"',11)}`);
-S('boss',`<rect width="360" height="130" rx="10" fill="#3a1d2b"/><path d="M250 66c0-10 18-10 18 4s-34 24-36-4s52-44 56 6s-60 70-80 8" fill="none" stroke="#ef5f6b" stroke-width="10" stroke-linecap="round"/><circle cx="246" cy="48" r="8" fill="#ffe48a"/><circle cx="272" cy="48" r="8" fill="#ffe48a"/><circle cx="248" cy="50" r="3.5" fill="#1d2433"/><circle cx="270" cy="50" r="3.5" fill="#1d2433"/>${anat7_g(14,44,1,'j','wow')}${anat7_g(92,42,1.05,'d','point')}<text x="14" y="30" font-family="Bangers,Impact,sans-serif" font-size="22" fill="#ffe48a" letter-spacing="1">SPIRAL MONSTER</text>`);
+S('boss',`<rect width="360" height="130" rx="10" fill="#3a1d2b"/><path d="M250 66c0-10 18-10 18 4s-34 24-36-4s52-44 56 6s-60 70-80 8" fill="none" stroke="#ef5f6b" stroke-width="10" stroke-linecap="round"/><circle cx="246" cy="48" r="8" fill="#ffe48a"/><circle cx="272" cy="48" r="8" fill="#ffe48a"/><circle cx="248" cy="50" r="3.5" fill="#1d2433"/><circle cx="270" cy="50" r="3.5" fill="#1d2433"/>${toonAt('j','wow',14,44,1)}${toonAt('d','point',92,42,1.05)}<text x="14" y="30" font-family="Bangers,Impact,sans-serif" font-size="22" fill="#ffe48a" letter-spacing="1">SPIRAL MONSTER</text>`);
 /* thermostat simulation */
 {const draw=()=>{const a=+s0.value,t=+st.value,h=+sh.value,loop=on.checked,f=x=>loop?37+(a-37)*Math.pow(.5,x/h):a,T=f(t),gap=T-37;
   const pts=[];for(let x=0;x<=60;x++)pts.push([x,f(x)]);

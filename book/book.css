@@ -120,3 +120,77 @@ input[type=range]{width:100%;accent-color:var(--blue)}
 .hint{font-size:12px;color:var(--dim);text-align:center}
 .lim{font-size:.95em;line-height:1}.lim>span:first-child{border:0!important}.lim>span+span{font-size:.68em}
 .rt>sup{margin-right:-5px}
+/* comic: panels (.cm), speech rows (.say), captions, sound words, chalkboard, cover, cast; comic borders on the textbook parts */
+.pg{background:radial-gradient(#e9eef5 1px,transparent 1.2px) 0 0/12px 12px,#fff}
+.cm{border:2.5px solid #1d2433;border-radius:10px;background:#fff;padding:10px;box-shadow:3px 3px 0 #1d2433}
+.cm+.cm{margin-top:12px}
+.nar{display:inline-block;background:var(--sun);border:2px solid #1d2433;font-weight:800;font-size:13px;padding:2px 8px;border-radius:4px;transform:rotate(-1deg);margin-bottom:6px}
+.say{display:flex;gap:8px;align-items:flex-end;margin-top:8px}
+.say.j{flex-direction:row-reverse}
+.say>svg{flex:none;width:62px;height:62px}
+.say.big>svg{width:96px;height:96px}
+.say>div{position:relative;background:#fff;border:2px solid #1d2433;border-radius:18px;padding:7px 11px;font-size:15px;line-height:1.5;max-width:calc(100% - 70px)}
+.say.big>div{max-width:calc(100% - 104px)}
+.say.d>div{border-bottom-left-radius:4px;background:#eafaf8}
+.say.j>div{border-bottom-right-radius:4px;background:#fff7e0}
+.say>div b.who{display:block;font-size:11px;letter-spacing:.04em;color:var(--dim)}
+.say.shout>div{border-width:3px;font-weight:700}
+.sfx{font-family:Bangers,Impact,sans-serif;letter-spacing:1px;color:var(--coral);font-size:30px;line-height:1;-webkit-text-stroke:1px #1d2433;transform:rotate(-6deg);display:inline-block}
+.sfx.s{font-size:22px}
+.board{background:#21473f;color:#f3f7f1;border:6px solid #a8743f;border-radius:8px;padding:12px;box-shadow:3px 3px 0 #1d2433;font-size:15px}
+.board h4{font-family:Bangers,Impact,sans-serif;letter-spacing:1px;font-size:22px;color:#ffe48a;font-weight:400}
+.board .m{color:#fff}
+.board .eq{font-size:1.3em}
+.board .fr>span:first-child{border-color:#fff}
+.board .rt>span{border-color:#fff}
+.board small{color:#cfe3d8}
+.thought{border-style:dashed}
+.cover{background:linear-gradient(160deg,#16a39a,#37c6b6 60%,#ffe48a);color:#fff;text-align:left;position:relative}
+.cover h1{font-family:Bangers,Impact,sans-serif;letter-spacing:1.5px;font-size:46px;line-height:.95;font-weight:400;-webkit-text-stroke:1.2px #1d2433;color:#fff}
+.cover .ep{font-weight:900;font-size:15px;color:#1d2433;background:#fff;border:2px solid #1d2433;display:inline-block;padding:1px 8px;border-radius:4px}
+.cover .six{position:absolute;right:12px;top:4px;font-family:Bangers,Impact,sans-serif;font-size:84px;line-height:1;color:#ffe48a;-webkit-text-stroke:2px #1d2433}
+.cast{display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:13px}
+.cast>div{display:flex;gap:6px;align-items:center;background:var(--card);border-radius:10px;padding:6px}
+.cast svg{width:52px;height:52px;flex:none}
+.mc .fb svg{width:36px;height:36px;float:left;margin:0 6px 0 0}
+.ex{box-shadow:3px 3px 0 #1d2433;border:2.5px solid #1d2433}
+.ex h4 em{font-style:normal;font-size:11px;font-weight:800;color:#fff;background:var(--violet);border-radius:5px;padding:1px 6px;margin-left:4px;vertical-align:2px}
+.ex h4 em.on{background:var(--teal)}.ex h4 em.tr{background:var(--coral)}
+.prob{background:#fff;border:2.5px solid #1d2433;border-radius:10px;padding:10px;box-shadow:3px 3px 0 #1d2433}
+.warn{box-shadow:3px 3px 0 #1d2433}
+.together,.further{box-shadow:3px 3px 0 #1d2433;border:2.5px solid #1d2433}
+.further{border-radius:10px}
+/* wrong and right ideas: <span class="no"> red with a cross, <span class="yes"> green with a tick; .together .done = the line shown when a fill-in is complete */
+.no{color:#d23c4a;font-weight:700}.no::before{content:"✗ ";font-weight:900}
+.yes{color:var(--teal2);font-weight:700}.yes::before{content:"✓ ";font-weight:900}
+.together .done{display:none;margin-top:8px;color:var(--teal2);font-weight:700}
+/* exact statements and the proof */
+.thm{border:2.5px solid #1d2433;border-radius:10px;background:#f7f4ff;box-shadow:3px 3px 0 #1d2433;overflow:hidden}
+.thm h4{background:var(--violet);color:#fff;padding:6px 12px;font-size:15.5px}
+.thm>div{padding:10px 12px;font-size:15px}
+.proof{border:2.5px dashed var(--violet);border-radius:10px;padding:10px 12px;background:#fff;font-size:14.5px}
+.proof h4{color:var(--violet);font-size:15.5px}
+.proof ol{padding-left:20px;display:grid;gap:5px;margin-top:6px}
+.proof .qed{text-align:right;font-weight:800;color:var(--violet)}
+/* little star counter, nothing is stored */
+.stars{display:inline-block;margin-left:8px;font-size:12px;font-weight:800;color:#8a5a00;background:#fff3c4;border:1.5px solid #e79b00;border-radius:99px;padding:0 8px;vertical-align:3px}
+.tblx td,.tblx th{font-family:"STIX Two Text",serif;font-size:15px}
+.tblx .hot{background:#fff07a;font-weight:700}
+.tblx .dec{color:#b9a0a3;text-decoration:none}
+/* boss battle and chapter clear */
+.boss .strip{background:linear-gradient(90deg,#3a1d2b,#7a2335);color:#fff}
+.boss .strip h1{color:#ffe48a;font-family:Bangers,Impact,sans-serif;letter-spacing:1.5px;font-weight:400;font-size:30px}
+.boss .strip small{color:#ffc0c8}.boss .strip .n{color:#ffe48a;font-size:30px}
+.boss .prob{border-color:#7a2335;box-shadow:3px 3px 0 #7a2335}
+.hp{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:800;color:#7a2335}
+.hp i{flex:1;height:10px;border:2px solid #1d2433;border-radius:6px;background:linear-gradient(90deg,#ef5f6b var(--hp,100%),#fff 0)}
+.clear{text-align:center;background:linear-gradient(160deg,#ffe48a,#fff 70%)}
+.clear .sfx{font-size:40px}
+.tool .read b{font-size:17px}
+.ex h4 em{white-space:nowrap}
+.ex .sol>b{color:var(--coral);margin-right:6px}
+.mc .fb .m{white-space:normal}
+.mc{grid-template-columns:minmax(0,1fr)}
+.ready{padding:8px 12px}.ready h4{font-size:15px;margin-bottom:2px}
+.review .prob{padding:8px 10px}.review .mc{gap:5px;margin-top:6px}.review .mc button{padding:5px 10px}
+.tool label{font-size:14px;font-weight:700;display:block;margin-top:6px}

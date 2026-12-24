@@ -1,4 +1,63 @@
-/* Textbook engine: maths, page turning, answers, fill-in, picture helpers. Each chapter adds its own pictures after this file. */
+/* Textbook engine for book/<id>.html: maths, page turning, answers, fill-in, stars, picture helpers.
+   Load order in a chapter: book.css in <head>; at the end of <body>: book.js, toon.js, then the chapter's own <script>
+   (only its own pictures and simulations). Fonts: Inter, STIX Two Text, Bangers (see any chapter's <head>).
+
+ PAGE
+   <div id="book"> <section class="pg" ...> ... </section> ... </div>
+   then the bar:  <nav id="bar"><button id="prev">‹</button><button id="cbtn">Contents</button><span id="pno"></span>
+                  <button class="nx" id="next">Next ›</button></nav><div id="toc"><div><h3>Contents</h3><div id="tocl"></div></div></div>
+   section attrs: data-t="title in Contents" (required) · data-day="d26 d27" lesson days, so lesson.html#d26 opens here
+                  · data-ep="1" episode number, for the star counter
+   section class: pg | pg explore | pg tool | pg review | pg review boss (colours the .strip header)
+   links: #p5 = page 5; <a href="#p5"> turns to page 5 inside the book
+
+ MATHS  <m>\frac{a}{b}</m>, <m>x^2</m>, <m>\sqrt{x}</m>, <m>\t{plain text}</m> ...; inside data-a / data-r / data-w write #maths#
+        <span class="m eq">..</span> centred line · <div class="al"><span>left</span><span>= right</span></div> aligned steps
+
+ COMIC  <div class="cm">panel</div> (.cm.thought dashed, .cm.cover chapter cover, .cm.clear chapter-clear panel)
+        <span class="nar">caption</span> · <span class="sfx">BOOM!</span> (.sfx.s small)
+        <div class="say j|d [big] [shout]" data-mood="wow"><div><b class="who">JUN</b>words</div></div>  face is added by toon.js
+        <svg viewBox="0 0 80 80" data-who="j" data-mood="proud"></svg> a character anywhere
+        cover: <div class="cm cover"><span class="six">6</span><span class="ep">CHAPTER 6</span><h1>Title</h1>..</div>
+        <div class="cast"><div><svg data-who..></svg><span>..</span></div>..</div> · <div class="mapc"><div><b>01</b>title<em>p. 3</em></div></div>
+        <div class="board"><h4>Rule</h4>..</div> chalkboard · <div class="thm"><h4>Theorem</h4><div>..</div></div>
+        <div class="proof"><h4>Proof</h4><ol>..</ol><div class="qed">∎</div></div>
+        <span class="no">wrong idea</span> red ✗ · <span class="yes">right idea</span> green ✓
+
+ TEXTBOOK  <div class="strip"><div class="n">01</div><div><small>Episode 1 <span class="stars" data-ep="1"></span></small><h1>..</h1></div></div>
+        .goal (<b>Learning<br>goal</b><div>..</div>) · p.lead · .think (with .tag) · .side (.side.tip) · .box (h4 + div) · .see
+        .ready (.from, h4, .part) warm-up · .warn (h4) · .further (.tag) · .sum (h4) · .hl highlight · .tbl table (.tbl.tblx maths table)
+        a.les lesson link: <a class="les" href="../lesson.html#d26"><b>Lesson</b>..</a>
+        example: <div class="ex"><h4><span>Example 1</span>task <em class="on">on-ramp</em></h4><div class="sol"><b>Solution</b>..
+                 <span class="why">reason</span>..<div class="ans">answer</div></div></div>   (em, em.on, em.tr = level badges)
+        problem: <div class="prob"><div class="goalmini">..</div><h4><span class="lvl" style="background:..">Standard</span>task</h4>
+                 <div class="parts"><div class="part">(a) .. <button class="reveal" data-a="answer #maths#">Show answer</button></div></div></div>
+        choice:  <div class="mc"><button data-r="why right">..</button><button data-w="why wrong. Rule: ..">..</button></div>
+                 (exactly one data-r; every data-w ends with a "Rule:" sentence; the feedback shows a face)
+        fill-in: <div class="together"><div class="tag">Together</div> .. <span class="blank" data-k="18x + 6"></span> ..
+                 <div class="picks"><button>18x + 6</button>..</div><p class="done">shown when every blank here is full</p></div>
+        boss:    on the "pg review boss" page: <div class="hp" [data-hits="5"]>BOSS HP <i></i></div>
+                 each answer opened or choice got right on that page takes 1/data-hits off (default: 1/number of questions there)
+        stars:   <span class="stars" data-ep="1"></span> shows "★ got / all" for that episode; <span class="startotal">0</span> all stars
+        sim:     <section class="pg tool">: <svg class="fig" id=..>, <label>name <span id=..></span></label><input type="range" ..>,
+                 <div class="read"><div>name<b id=..>value</b></div>..</div>; the chapter script redraws on input
+        picture: <svg class="fig" viewBox="0 0 360 H" id="name"></svg> + <div class="cap">caption</div>; fill it with S('name', svg)
+
+ HELPERS (all return SVG text unless noted)
+   S(id, svg)                          put svg into <svg id>
+   label(x, y, text, o)                text; o = {s:12 size, w:800 weight, c:INK fill ('' = none), a:'middle' anchor ('' = start),
+                                       halo:false white outline, x:'' extra attributes}; a string o = extra attributes only
+   stroke(d, c=INK, w=2, x='')         path outline, round ends
+   arrow(x1, y1, x2, y2, c=INK, w=2.5) line with an open arrow head at (x2, y2)
+   bg(h, c='#f4f6f9', r=12)            rounded background, 360 wide
+   AR                                  <defs> with marker id "ar": use marker-end="url(#ar)"
+   plot(id, fn, x0, x1, y0, y1)        graph of fn in <svg id>: returns {X, Y, svg}; X(x), Y(y) map to pixels
+   plotTicks(p, H, xs, ys)             tick marks on a plot p; xs, ys = [[value, 'label'], ..]
+   plotDot(p, x, y, c)  plotSeg(p, x1, y1, x2, y2, c, w, dash)   point and segment in plot units
+   gear(cx, cy, n, p, col, rot=0)      gear with n teeth of pitch p; gearRadius(n, p); gearMesh(n1, rot1, n2) = rotation of the next gear
+   go(n)  cur()  P                     turn to page n (0-based); current page; all pages
+   toon(who, mood)  toonAt(who, mood, x, y, k)  toonFeedback   see toon.js
+*/
 /* maths: same short form as the lesson engine (#…# there, <m> here) */
 const UP=new Set('sin cos tan sec csc cot ln log lim arcsin arccos arctan max min'.split(' '));
 /* a prime never starts a new line */
@@ -50,10 +109,43 @@ document.querySelectorAll('.mc').forEach(g=>{const fb=document.createElement('di
 /* together: tap a tile, then a box */
 {let pick=null;const tiles=[...document.querySelectorAll('.picks button')],blanks=[...document.querySelectorAll('.blank')];
  tiles.forEach(t=>t.onclick=()=>{if(t.classList.contains('used'))return;tiles.forEach(x=>x.style.outline='');pick=t;t.style.outline='2px solid var(--teal)'});
- blanks.forEach(b=>b.onclick=()=>{if(!pick||b.classList.contains('ok'))return;if(pick.textContent===b.dataset.k){b.textContent=pick.textContent;b.classList.add('ok');pick.classList.add('used');pick.style.outline='';pick=null;if(blanks.every(x=>x.classList.contains('ok')))tgOk.style.display='block'}else{b.animate([{transform:'translateX(-4px)'},{transform:'translateX(4px)'},{transform:'none'}],{duration:220})}})}
-/* pictures: S(id, svg) fills an <svg id>; gear() draws a gear; plot() draws a graph (returns X, Y, svg) */
+ blanks.forEach(b=>b.onclick=()=>{if(!pick||b.classList.contains('ok'))return;if(pick.textContent===b.dataset.k){b.textContent=pick.textContent;b.classList.add('ok');pick.classList.add('used');pick.style.outline='';pick=null}else{b.animate([{transform:'translateX(-4px)'},{transform:'translateX(4px)'},{transform:'none'}],{duration:220})}})}
+/* each Together box shows its own .done line when all its blanks are full */
+document.querySelectorAll('.together').forEach(t=>t.addEventListener('click',()=>{const d=t.querySelector('.done');if(d&&[...t.querySelectorAll('.blank')].every(x=>x.classList.contains('ok')))d.style.display='block'}));
+/* links #pN inside the book turn to page N */
+document.querySelectorAll('a[href^="#p"]').forEach(a=>a.onclick=e=>{e.preventDefault();go(+a.getAttribute('href').slice(2)-1)});
+/* stars: one for each answer opened or choice got right, per episode (data-ep); boss HP; nothing is stored */
+{const ep=e=>(e.closest('.pg')||{dataset:{}}).dataset.ep,tot={},got={},boss=document.querySelector('.boss'),hp=document.querySelector('.hp');let all=0,hit=0;
+ const max=+(hp&&hp.dataset.hits)||(boss?boss.querySelectorAll('.reveal,.mc').length:0)||1;
+ const show=()=>{document.querySelectorAll('.stars').forEach(s=>s.textContent=`★ ${got[s.dataset.ep]||0} / ${tot[s.dataset.ep]||0}`);document.querySelectorAll('.startotal').forEach(s=>s.textContent=all);if(hp)hp.querySelector('i').style.setProperty('--hp',(100-100/max*hit)+'%')};
+ const win=el=>{if(el.dataset.won)return;el.dataset.won=1;const e=ep(el);if(e)got[e]=(got[e]||0)+1;all++;if(boss&&boss.contains(el))hit=Math.min(max,hit+1);show()};
+ document.querySelectorAll('.reveal').forEach(b=>{const e=ep(b);if(e)tot[e]=(tot[e]||0)+1;b.addEventListener('click',()=>win(b))});
+ document.querySelectorAll('.mc').forEach(g=>{const e=ep(g);if(e)tot[e]=(tot[e]||0)+1;g.querySelectorAll('[data-r]').forEach(b=>b.addEventListener('click',()=>win(g)))});
+ show()}
+
+/* picture helpers (see the list at the top) */
+const INK='#1d2433';
 const S=(id,h)=>{document.getElementById(id).innerHTML=h};
-function gear(cx,cy,r,teeth,col,rot=0){const n=teeth*2,p=[];for(let k=0;k<n;k++){const a0=(k/n)*2*Math.PI+rot,a1=((k+1)/n)*2*Math.PI+rot,R=k%2?r:r+r*0.16;p.push(`${(cx+R*Math.cos(a0)).toFixed(1)},${(cy+R*Math.sin(a0)).toFixed(1)}`,`${(cx+R*Math.cos(a1)).toFixed(1)},${(cy+R*Math.sin(a1)).toFixed(1)}`)}
- return `<polygon points="${p.join(' ')}" fill="${col}" stroke="#1d2433" stroke-width="1.5" stroke-linejoin="round"/><circle cx="${cx}" cy="${cy}" r="${r*.3}" fill="#fff" stroke="#1d2433" stroke-width="1.5"/>`}
+function label(x,y,t,o={}){if(typeof o==='string')o={x:o,c:'',a:''};const c=o.c??INK,a=o.a??'middle';
+ return `<text x="${x}" y="${y}" font-size="${o.s??12}" font-weight="${o.w??800}"${c?` fill="${c}"`:''}${a?` text-anchor="${a}"`:''}${o.halo?' stroke="#fff" stroke-width="3" paint-order="stroke"':''}${o.x?' '+o.x:''}>${t}</text>`}
+const stroke=(d,c=INK,w=2,x='')=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" ${x}/>`;
+const arrow=(x1,y1,x2,y2,c=INK,w=2.5)=>{const a=Math.atan2(y2-y1,x2-x1),p=d=>`${(x2-9*Math.cos(a+d)).toFixed(1)} ${(y2-9*Math.sin(a+d)).toFixed(1)}`;return stroke(`M${x1} ${y1}L${x2} ${y2}M${p(.5)}L${x2} ${y2}L${p(-.5)}`,c,w)};
+const bg=(h,c='#f4f6f9',r=12)=>`<rect width="360" height="${h}" rx="${r}" fill="${c}"/>`;
+const AR=`<defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1d2433"/></marker></defs>`;
 function plot(id,fn,x0,x1,y0,y1,extra=''){const W=360,H=+document.getElementById(id).viewBox.baseVal.height,X=x=>20+(x-x0)/(x1-x0)*(W-40),Y=y=>H-16-(y-y0)/(y1-y0)*(H-32);let d='';for(let k=0;k<=240;k++){const x=x0+(x1-x0)*k/240;d+=(k?'L':'M')+X(x).toFixed(1)+' '+Y(fn(x)).toFixed(1)}
  return {X,Y,svg:`<rect width="360" height="${H}" rx="14" fill="#f4f6f9"/><path d="M20 ${Y(0)}H340M${X(0)} 10V${H-10}" stroke="#9aa3b2" stroke-width="1.2"/><path d="${d}" fill="none" stroke="#2f7de1" stroke-width="3"/>`}}
+/* tick marks and labels on a plot(): xs, ys are [value, label] */
+function plotTicks(p,H,xs,ys){const y0=Math.min(Math.max(p.Y(0),10),H-12),x0=Math.min(Math.max(p.X(0),20),340);let s='<g font-size="11" font-weight="700" fill="#5b6576">';
+ xs.forEach(([v,l])=>{s+=`<path d="M${p.X(v)} ${y0-4}v8" stroke="#5b6576" stroke-width="1.5"/><text x="${p.X(v)}" y="${y0+15}" text-anchor="middle">${l}</text>`});
+ ys.forEach(([v,l])=>{s+=`<path d="M${x0-4} ${p.Y(v)}h8" stroke="#5b6576" stroke-width="1.5"/><text x="${x0-7}" y="${p.Y(v)+4}" text-anchor="end">${l}</text>`});return s+'</g>'}
+const plotDot=(p,x,y,c='#ef5f6b')=>`<circle cx="${p.X(x)}" cy="${p.Y(y)}" r="5" fill="${c}" stroke="#1d2433" stroke-width="1.2"/>`;
+const plotSeg=(p,x1,y1,x2,y2,c='#ef5f6b',w=2.5,d='')=>`<path d="M${p.X(x1)} ${p.Y(y1)}L${p.X(x2)} ${p.Y(y2)}" stroke="${c}" stroke-width="${w}" ${d?`stroke-dasharray="${d}"`:''}/>`;
+/* a gear with n teeth of pitch p (arc length per tooth); teeth of every gear have the same size, so they mesh */
+function gear(cx,cy,n,p,col,rot=0){const r=n*p/(2*Math.PI),h=p*.5,T=2*Math.PI/n,P=[];
+ for(let k=0;k<n;k++){const c=rot+k*T,pt=(R,a)=>`${(cx+R*Math.cos(a)).toFixed(1)},${(cy+R*Math.sin(a)).toFixed(1)}`;P.push(pt(r-h/2,c-.27*T),pt(r+h/2,c-.15*T),pt(r+h/2,c+.15*T),pt(r-h/2,c+.27*T))}
+ return `<polygon points="${P.join(' ')}" fill="${col}" stroke="#1d2433" stroke-width="1.5" stroke-linejoin="round"/><circle cx="${cx}" cy="${cy}" r="${Math.max(2.5,r*.28).toFixed(1)}" fill="#fff" stroke="#1d2433" stroke-width="1.5"/>`}
+const gearRadius=(n,p)=>n*p/(2*Math.PI);
+/* rotation for gear 2 (n2 teeth) to the right of gear 1 (n1 teeth, rotation r1): a gap faces each tooth */
+const gearMesh=(n1,r1,n2)=>{const T1=2*Math.PI/n1,T2=2*Math.PI/n2;let f=((-r1)/T1)%1;if(f<0)f+=1;return Math.PI-(f+.5)*T2};
+/* the site-wide Contents bar */
+{const s=document.createElement('script');s.src=new URL('../menu.js',document.currentScript.src);document.body.append(s)}

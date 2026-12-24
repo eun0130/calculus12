@@ -7,70 +7,8 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=STIX+Two+Text:ital,wght@0,500;1,500&family=Bangers&display=swap">
 <link rel="stylesheet" href="book.css">
 <style>
-/* comic parts (mock-up; move to book.css when approved) */
-.pg{background:radial-gradient(#e9eef5 1px,transparent 1.2px) 0 0/12px 12px,#fff}
-.cm{border:2.5px solid #1d2433;border-radius:10px;background:#fff;padding:10px;box-shadow:3px 3px 0 #1d2433}
-.cm+.cm{margin-top:12px}
-.nar{display:inline-block;background:var(--sun);border:2px solid #1d2433;font-weight:800;font-size:13px;padding:2px 8px;border-radius:4px;transform:rotate(-1deg);margin-bottom:6px}
-.say{display:flex;gap:8px;align-items:flex-end;margin-top:8px}
-.say.j{flex-direction:row-reverse}
-.say>svg{flex:none;width:62px;height:62px}
-.say.big>svg{width:96px;height:96px}
-.say>div{position:relative;background:#fff;border:2px solid #1d2433;border-radius:18px;padding:7px 11px;font-size:15px;line-height:1.5;max-width:calc(100% - 70px)}
-.say.big>div{max-width:calc(100% - 104px)}
-.say.d>div{border-bottom-left-radius:4px;background:#eafaf8}
-.say.j>div{border-bottom-right-radius:4px;background:#fff7e0}
-.say>div b.who{display:block;font-size:11px;letter-spacing:.04em;color:var(--dim)}
-.say.shout>div{border-width:3px;font-weight:700}
-.sfx{font-family:Bangers,Impact,sans-serif;letter-spacing:1px;color:var(--coral);font-size:30px;line-height:1;-webkit-text-stroke:1px #1d2433;transform:rotate(-6deg);display:inline-block}
-.sfx.s{font-size:22px}
-.board{background:#21473f;color:#f3f7f1;border:6px solid #a8743f;border-radius:8px;padding:12px;box-shadow:3px 3px 0 #1d2433;font-size:15px}
-.board h4{font-family:Bangers,Impact,sans-serif;letter-spacing:1px;font-size:22px;color:#ffe48a;font-weight:400}
-.board .m{color:#fff}
-.board .eq{font-size:1.3em}
-.board .fr>span:first-child{border-color:#fff}
-.board .rt>span{border-color:#fff}
-.board small{color:#cfe3d8}
-.thought{border-style:dashed}
-.cover{background:linear-gradient(160deg,#16a39a,#37c6b6 60%,#ffe48a);color:#fff;text-align:left;position:relative}
-.cover h1{font-family:Bangers,Impact,sans-serif;letter-spacing:1.5px;font-size:46px;line-height:.95;font-weight:400;-webkit-text-stroke:1.2px #1d2433;color:#fff}
-.cover .ep{font-weight:900;font-size:15px;color:#1d2433;background:#fff;border:2px solid #1d2433;display:inline-block;padding:1px 8px;border-radius:4px}
-.cover .six{position:absolute;right:12px;top:4px;font-family:Bangers,Impact,sans-serif;font-size:84px;line-height:1;color:#ffe48a;-webkit-text-stroke:2px #1d2433}
-.cast{display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:13px}
-.cast>div{display:flex;gap:6px;align-items:center;background:var(--card);border-radius:10px;padding:6px}
-.cast svg{width:52px;height:52px;flex:none}
-.mc .fb svg{width:36px;height:36px;float:left;margin:0 6px 0 0}
-.ex{box-shadow:3px 3px 0 #1d2433;border:2.5px solid #1d2433}
-.ex h4 em{font-style:normal;font-size:11px;font-weight:800;color:#fff;background:var(--violet);border-radius:5px;padding:1px 6px;margin-left:4px;vertical-align:2px}
-.ex h4 em.on{background:var(--teal)}.ex h4 em.tr{background:var(--coral)}
-.prob{background:#fff;border:2.5px solid #1d2433;border-radius:10px;padding:10px;box-shadow:3px 3px 0 #1d2433}
-.warn{box-shadow:3px 3px 0 #1d2433}
-.together,.further{box-shadow:3px 3px 0 #1d2433;border:2.5px solid #1d2433}
-.further{border-radius:10px}
-/* science: exact law, mistake lines, review */
-.sci8no{color:#d23c4a;font-weight:700}.sci8no::before{content:"✗ ";font-weight:900}
-.sci8yes{color:var(--teal2);font-weight:700}.sci8yes::before{content:"✓ ";font-weight:900}
+/* this chapter only (shared look: book.css) */
 .ex h4 .m,.ex h4 .m span{color:inherit;margin:0;font-size:inherit}
-.tblx td,.tblx th{font-family:"STIX Two Text",serif;font-size:15px}
-.tblx .hot{background:#fff07a;font-weight:700}
-.tblx .dec{color:#b9a0a3;text-decoration:none}
-/* boss battle and chapter clear */
-.boss .strip{background:linear-gradient(90deg,#3a1d2b,#7a2335);color:#fff}
-.boss .strip h1{color:#ffe48a;font-family:Bangers,Impact,sans-serif;letter-spacing:1.5px;font-weight:400;font-size:30px}
-.boss .strip small{color:#ffc0c8}.boss .strip .n{color:#ffe48a;font-size:30px}
-.boss .prob{border-color:#7a2335;box-shadow:3px 3px 0 #7a2335}
-.hp{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:800;color:#7a2335}
-.hp i{flex:1;height:10px;border:2px solid #1d2433;border-radius:6px;background:linear-gradient(90deg,#ef5f6b var(--hp,100%),#fff 0)}
-.clear{text-align:center;background:linear-gradient(160deg,#ffe48a,#fff 70%)}
-.clear .sfx{font-size:40px}
-.tool .read b{font-size:17px}
-.ex h4 em{white-space:nowrap}
-.ex .sol>b{color:var(--coral);margin-right:6px}
-.mc .fb .m{white-space:normal}
-.mc{grid-template-columns:minmax(0,1fr)}
-.ready{padding:8px 12px}.ready h4{font-size:15px;margin-bottom:2px}
-.review .prob{padding:8px 10px}.review .mc{gap:5px;margin-top:6px}.review .mc button{padding:5px 10px}
-.tool label{font-size:14px;font-weight:700;display:block;margin-top:6px}
 </style>
 </head>
 <body>
@@ -138,7 +76,7 @@
 
 <section class="pg" data-t="01 Mistake and think further">
 <div class="cm"><span class="nar">At the park</span><div class="say j" data-mood="happy"><div><b class="who">JUN</b>I am 50 kg at 6 m/s. So <m>E_k = \frac{1}{2} × 50 × 6 = 150</m> J.</div></div><div class="say d shout" data-mood="sad"><div><b class="who">PROF. DELTA</b><span class="sfx s">Wipeout!</span> The little ² is not decoration.</div></div><div class="say j" data-mood="wow"><div><b class="who">JUN</b>6 squared is 36. So it is 900 J. Six times more!</div></div></div>
-<div class="warn"><h4>Common mistake: forgetting to square the speed</h4><p class="sci8no"><m>E_k = \frac{1}{2}mv = 150</m> J</p><p class="sci8yes"><m>E_k = \frac{1}{2}mv^2 = 900</m> J</p><p style="font-size:14.5px">Check the units: kg × (m/s)² gives joules. Without the square it does not. <b>Rule:</b> square the speed first.</p></div>
+<div class="warn"><h4>Common mistake: forgetting to square the speed</h4><p class="no"><m>E_k = \frac{1}{2}mv = 150</m> J</p><p class="yes"><m>E_k = \frac{1}{2}mv^2 = 900</m> J</p><p style="font-size:14.5px">Check the units: kg × (m/s)² gives joules. Without the square it does not. <b>Rule:</b> square the speed first.</p></div>
 <div class="further"><div class="tag">Think further</div><p>A 1500 kg car brakes to a stop. Compare its <m>E_k</m> at 30 km/h (8.33 m/s) and 60 km/h (16.7 m/s). Why do school zones have low limits?</p><svg class="fig" viewBox="0 0 360 130" id="sci8_brake"></svg><div class="part"><button class="reveal" data-a="30 km/h: #\frac{1}{2} × 1500 × 8.33^2 ≈ 5.2 × 10^4# J. 60 km/h: #≈ 2.1 × 10^5# J. That is 4 times. With the same braking force, the car needs about 4 times the distance to stop.">Show idea</button></div></div>
 </section>
 
@@ -192,8 +130,8 @@
 
 <section class="pg" data-t="02 Mistake and Together">
 <div class="cm"><span class="nar">Rolling to a stop</span><div class="say j" data-mood="sad"><div><b class="who">JUN</b>I stopped. PE zero, KE zero. My 980 J vanished!</div></div><div class="say d" data-mood="point"><div><b class="who">PROF. DELTA</b>Touch your wheels.</div></div><div class="say j" data-mood="wow"><div><b class="who">JUN</b>Warm! The energy moved there.</div></div></div>
-<div class="warn"><h4>Common mistake: “the energy is used up”</h4><p class="sci8no">At rest, the energy is gone.</p><p class="sci8yes">At rest, it is now thermal energy in the wheels, ramp and air.</p><p style="font-size:14.5px">Start 980 J = end 980 J. <b>Rule:</b> always ask “where did it go?”</p></div>
-<div class="together"><div class="tag">Together</div><div class="say j" data-mood="think"><div><b class="who">JUN</b>Let me fill the pockets for a 40 kg skater starting 3.0 m up, no friction.</div></div><p style="margin-top:8px">Tap a tile, then tap a box.</p><p><b>1</b> Top: <m>E_p = 40 × 9.8 × 3.0 =</m> <span class="blank" data-k="1176 J"></span></p><p><b>2</b> At 1.0 m: <m>E_p =</m> <span class="blank" data-k="392 J"></span></p><p><b>3</b> At 1.0 m: <m>E_k = 1176 − 392 =</m> <span class="blank" data-k="784 J"></span></p><p><b>4</b> Total at 1.0 m: <span class="blank" data-k="1176 J"></span></p><div class="picks"><button>784 J</button><button>1176 J</button><button>120 J</button><button>392 J</button><button>1568 J</button><button>1176 J</button></div><p id="tgOk" style="display:none;color:var(--teal2);font-weight:700">Same total at the top and at 1.0 m. Speed there: 6.3 m/s.</p></div>
+<div class="warn"><h4>Common mistake: “the energy is used up”</h4><p class="no">At rest, the energy is gone.</p><p class="yes">At rest, it is now thermal energy in the wheels, ramp and air.</p><p style="font-size:14.5px">Start 980 J = end 980 J. <b>Rule:</b> always ask “where did it go?”</p></div>
+<div class="together"><div class="tag">Together</div><div class="say j" data-mood="think"><div><b class="who">JUN</b>Let me fill the pockets for a 40 kg skater starting 3.0 m up, no friction.</div></div><p style="margin-top:8px">Tap a tile, then tap a box.</p><p><b>1</b> Top: <m>E_p = 40 × 9.8 × 3.0 =</m> <span class="blank" data-k="1176 J"></span></p><p><b>2</b> At 1.0 m: <m>E_p =</m> <span class="blank" data-k="392 J"></span></p><p><b>3</b> At 1.0 m: <m>E_k = 1176 − 392 =</m> <span class="blank" data-k="784 J"></span></p><p><b>4</b> Total at 1.0 m: <span class="blank" data-k="1176 J"></span></p><div class="picks"><button>784 J</button><button>1176 J</button><button>120 J</button><button>392 J</button><button>1568 J</button><button>1176 J</button></div><p class="done">Same total at the top and at 1.0 m. Speed there: 6.3 m/s.</p></div>
 <div class="further"><div class="tag">Think further</div><p>A ball is dropped from 2.0 m and bounces back to only 1.5 m. What fraction of its energy left the “height” pocket, and where did it go?</p><svg class="fig" viewBox="0 0 360 140" id="sci8_bounce"></svg><div class="part"><button class="reveal" data-a="Height energy is proportional to #h#: #\frac{1.5}{2.0} = 0.75#. So 25% changed to thermal energy and sound, in the ball, floor and air.">Show idea</button></div></div>
 </section>
 
@@ -239,7 +177,7 @@
 
 <section class="pg" data-t="03 Mistake and think further">
 <div class="cm"><span class="nar">Jun at the kettle</span><div class="say j" data-mood="happy"><div><b class="who">JUN</b>Mug from 10 to 70: <m>Q = 0.25 × 4180 × 70 = 73150</m> J.</div></div><div class="say d shout" data-mood="sad"><div><b class="who">PROF. DELTA</b><span class="sfx s">Too hot!</span> You paid for 0 to 10 °C too. The water was already at 10 °C.</div></div></div>
-<div class="warn"><h4>Common mistake: using the final temperature</h4><p class="sci8no"><m>Q = mcT_{final}</m></p><p class="sci8yes"><m>Q = mc(T_{final} − T_{start})</m></p><p style="font-size:14.5px">Right: <m>0.25 × 4180 × 60 = 62700</m> J. <b>Rule:</b> subtract first.</p></div>
+<div class="warn"><h4>Common mistake: using the final temperature</h4><p class="no"><m>Q = mcT_{final}</m></p><p class="yes"><m>Q = mc(T_{final} − T_{start})</m></p><p style="font-size:14.5px">Right: <m>0.25 × 4180 × 60 = 62700</m> J. <b>Rule:</b> subtract first.</p></div>
 <svg class="fig" viewBox="0 0 360 150" id="sci8_thermo"></svg><div class="cap">Only the gap between the two readings counts.</div>
 <div class="further"><div class="tag">Think further</div><p>Pour 0.20 kg of water at 90 °C into 0.10 kg of water at 10 °C in a perfect thermos. What is the final temperature?</p><div class="part"><button class="reveal" data-a="Isolated: heat lost = heat gained. #0.20 · c · (90 − T) = 0.10 · c · (T − 10)#. Cancel #c#: #18 − 0.20T = 0.10T − 1#, so #19 = 0.30T# and #T = 63# °C. Closer to the hot one, because there is more of it.">Show idea</button></div></div>
 </section>
@@ -290,7 +228,7 @@
 
 <section class="pg review boss" data-t="Boss battle and chapter clear">
 <div class="strip"><div class="n">☠</div><div><small>Challenge 11–14</small><h1>Boss battle!</h1></div></div>
-<div class="cm"><svg class="fig" viewBox="0 0 360 140" id="sci8_boss"></svg><div class="hp">BOSS HP <i id="sci8_hp"></i></div><div class="say d" data-mood="point"><div><b class="who">PROF. DELTA</b>Frostbyte, the Energy Thief! Each boss problem you open takes a quarter of its HP.</div></div></div>
+<div class="cm"><svg class="fig" viewBox="0 0 360 140" id="sci8_boss"></svg><div class="hp">BOSS HP <i></i></div><div class="say d" data-mood="point"><div><b class="who">PROF. DELTA</b>Frostbyte, the Energy Thief! Each boss problem you open takes a quarter of its HP.</div></div></div>
 <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>11 &nbsp;2000 J heats 0.10 kg of copper. How much warmer does it get?</h4><div class="mc"><button data-w="Forgot the mass: #2000 ÷ 385 = 5.2#. That is for 1 kg. With 0.10 kg: #\frac{2000}{0.10 × 385} = 52#. Rule: #ΔT = \frac{Q}{mc}#.">5.2 °C</button><button data-r="#ΔT = \frac{2000}{0.10 × 385} = \frac{2000}{38.5} = 52# °C.">52 °C</button><button data-w="Multiplied by the mass: #2000 × 0.10 ÷ 385 = 0.52#. Less metal must warm more, not less: #2000 ÷ 38.5 = 52#. Rule: divide by both #m# and #c#.">0.52 °C</button></div></div>
 <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>12 &nbsp;A 65 kg jumper drops 40 m and leaves at 25 m/s. How much energy became thermal, and what percent?</h4><div class="part"><button class="reveal" data-a="#E_p = 65 × 9.8 × 40 = 25480# J. #E_k = \frac{1}{2} × 65 × 25^2 = 20312.5# J. Thermal #= 5167.5# J, about 5.2 kJ, which is 20%.">Show solution</button></div></div>
 <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>13 &nbsp;Water falls 100 m. If all its <m>E_p</m> warms it, about how much hotter is it at the bottom?</h4><div class="mc"><button data-w="That is #gh = 980#, the joules for each kg. Each kg needs 4180 J per °C, so #980 ÷ 4180 = 0.23#. Rule: divide by #c#.">980 °C</button><button data-w="Slipped a place: #980 ÷ 418 = 2.3#. Water has #c = 4180#, so #980 ÷ 4180 = 0.23#. Rule: check the value of #c#.">2.3 °C</button><button data-r="#mgh = mcΔT#, so #ΔT = \frac{gh}{c} = \frac{980}{4180} = 0.23# °C. Mass cancels.">0.23 °C</button></div></div>
@@ -304,20 +242,14 @@
 <script src="book.js"></script>
 <script src="toon.js"></script>
 <script>
-/* cast: a face on every speech row, and on every choice feedback */
-document.querySelectorAll('svg[data-who]').forEach(s=>s.innerHTML=toon(s.dataset.who,s.dataset.mood));
-document.querySelectorAll('.say').forEach(s=>s.insertAdjacentHTML('afterbegin',`<svg viewBox="0 0 80 80" aria-hidden="true">${toon(s.classList.contains('j')?'j':'d',s.dataset.mood)}</svg>`));
-document.querySelectorAll('.mc button').forEach(b=>b.addEventListener('click',()=>b.parentElement.querySelector('.fb').insertAdjacentHTML('afterbegin',`<svg viewBox="0 0 80 80">${toon('d','r' in b.dataset?'happy':'sad')}</svg>`)));
+/* choice feedback: Delta happy when right, sad when wrong */
+toonFeedback.right=['d','happy'];toonFeedback.wrong=['d','sad'];
 
 /* picture helpers */
 const sci8_ink='#1d2433';
-const sci8_t=(x,y,s,a='')=>`<text x="${x}" y="${y}" font-size="12" font-weight="800" text-anchor="middle" ${a}>${s}</text>`;
-const sci8_bg=(h,c='#f4f6f9')=>`<rect width="360" height="${h}" rx="12" fill="${c}"/>`;
-const sci8_who=(w,m,x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s/80})">${toon(w,m)}</g>`;
-const sci8_line=(d,c=sci8_ink,w=2,extra='')=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" ${extra}/>`;
-const sci8_arrow=(x1,y1,x2,y2,c=sci8_ink)=>{const a=Math.atan2(y2-y1,x2-x1),p=d=>`${(x2-9*Math.cos(a+d)).toFixed(1)} ${(y2-9*Math.sin(a+d)).toFixed(1)}`;return sci8_line(`M${x1} ${y1}L${x2} ${y2}M${p(.5)}L${x2} ${y2}L${p(-.5)}`,c,2.5)};
+const sci8_t=(x,y,s,a='')=>label(x,y,s,{c:'',x:a});
 /* a person on a board, feet at (x,y), tilted by a degrees */
-const sci8_skater=(x,y,a=0)=>`<g transform="translate(${x} ${y}) rotate(${a})"><rect x="-17" y="-8" width="34" height="5" rx="2.5" fill="${sci8_ink}"/><circle cx="-11" cy="-1.5" r="3" fill="#ef5f6b"/><circle cx="11" cy="-1.5" r="3" fill="#ef5f6b"/>${sci8_line('M-7 -8L-3 -19L0 -23L5 -17L8 -8M0 -23V-35M-11 -28L0 -32L11 -27','#2f7de1',4)}<circle cy="-42" r="7" fill="#ffd9b8" stroke="${sci8_ink}" stroke-width="1.5"/><path d="M-8 -43q0-9 8-9t8 9z" fill="#ffc93c" stroke="${sci8_ink}" stroke-width="1.5"/></g>`;
+const sci8_skater=(x,y,a=0)=>`<g transform="translate(${x} ${y}) rotate(${a})"><rect x="-17" y="-8" width="34" height="5" rx="2.5" fill="${sci8_ink}"/><circle cx="-11" cy="-1.5" r="3" fill="#ef5f6b"/><circle cx="11" cy="-1.5" r="3" fill="#ef5f6b"/>${stroke('M-7 -8L-3 -19L0 -23L5 -17L8 -8M0 -23V-35M-11 -28L0 -32L11 -27','#2f7de1',4)}<circle cy="-42" r="7" fill="#ffd9b8" stroke="${sci8_ink}" stroke-width="1.5"/><path d="M-8 -43q0-9 8-9t8 9z" fill="#ffc93c" stroke="${sci8_ink}" stroke-width="1.5"/></g>`;
 /* stacked look-alike bars: groups of [PE,KE,thermal] */
 const sci8_col=['#2f7de1','#ef5f6b','#ffc93c'];
 function sci8_bar(x,base,v,scale,c,label,w=26){const h=v*scale;return `<rect x="${x}" y="${base-h}" width="${w}" height="${h}" fill="${c}" stroke="${sci8_ink}" stroke-width="${h?1.5:0}"/>`+sci8_t(x+w/2,base-h-4,label,'style="font-size:11px"')}
@@ -327,70 +259,68 @@ const sci8_px=x=>180+x*140, sci8_py=(x,base,H)=>base-H*x*x;
 const sci8_ramp=(base,H,fill='#c9a27a')=>{let d=`M${sci8_px(-1)} ${base-H}`;for(let k=-20;k<=20;k++)d+=`L${sci8_px(k/20)} ${sci8_py(k/20,base,H).toFixed(1)}`;return `<path d="${d}V${base+14}H${sci8_px(-1)}Z" fill="${fill}" stroke="${sci8_ink}" stroke-width="2.5" stroke-linejoin="round"/>`};
 const sci8_tilt=(x,H)=>Math.atan(2*H*-x/140)*180/Math.PI;
 
-S('sci8_cover',sci8_bg(200,'#dff4ff')+`<circle cx="315" cy="34" r="18" fill="#ffc93c" stroke="${sci8_ink}" stroke-width="2"/>`+sci8_ramp(170,110)+sci8_skater(sci8_px(-.75),sci8_py(-.75,170,110),sci8_tilt(-.75,110))+sci8_who('d','wow',150,70,66)+`<text x="208" y="50" font-family="Bangers,Impact" font-size="30" fill="#ef5f6b" stroke="${sci8_ink}" stroke-width="1">WHOOSH!</text>`);
+S('sci8_cover',bg(200,'#dff4ff')+`<circle cx="315" cy="34" r="18" fill="#ffc93c" stroke="${sci8_ink}" stroke-width="2"/>`+sci8_ramp(170,110)+sci8_skater(sci8_px(-.75),sci8_py(-.75,170,110),sci8_tilt(-.75,110))+toonAt('d','wow',150,70,0.825)+`<text x="208" y="50" font-family="Bangers,Impact" font-size="30" fill="#ef5f6b" stroke="${sci8_ink}" stroke-width="1">WHOOSH!</text>`);
 
-S('sci8_pipe',sci8_bg(180,'#fff7e0')+sci8_ramp(150,100)+[-1,0,.8].map(x=>sci8_skater(sci8_px(x*.93),sci8_py(x*.93,150,100),sci8_tilt(x*.93,100))).join('')+
- sci8_t(58,16,'high: stored')+sci8_t(180,88,'low: fast!','fill="#c9414c"')+sci8_arrow(146,100,214,100,'#c9414c')+sci8_t(300,22,'high again'));
+S('sci8_pipe',bg(180,'#fff7e0')+sci8_ramp(150,100)+[-1,0,.8].map(x=>sci8_skater(sci8_px(x*.93),sci8_py(x*.93,150,100),sci8_tilt(x*.93,100))).join('')+
+ sci8_t(58,16,'high: stored')+sci8_t(180,88,'low: fast!','fill="#c9414c"')+arrow(146,100,214,100,'#c9414c')+sci8_t(300,22,'high again'));
 
-S('sci8_height',sci8_bg(190)+sci8_line('M10 160H350',sci8_ink,2,'stroke-dasharray="6 4"')+sci8_ramp(160,110)+sci8_skater(sci8_px(-.93),sci8_py(-.93,160,110),sci8_tilt(-.93,110))+sci8_skater(sci8_px(0),160)+
- sci8_arrow(318,160,318,53,'#0e7c75')+sci8_arrow(318,53,318,158,'#0e7c75')+sci8_t(324,110,'h = 2.0 m','style="text-anchor:start;font-size:11px"  transform="rotate(-90 334 110)"')+
+S('sci8_height',bg(190)+stroke('M10 160H350',sci8_ink,2,'stroke-dasharray="6 4"')+sci8_ramp(160,110)+sci8_skater(sci8_px(-.93),sci8_py(-.93,160,110),sci8_tilt(-.93,110))+sci8_skater(sci8_px(0),160)+
+ arrow(318,160,318,53,'#0e7c75')+arrow(318,53,318,158,'#0e7c75')+sci8_t(324,110,'h = 2.0 m','style="text-anchor:start;font-size:11px"  transform="rotate(-90 334 110)"')+
  sci8_t(100,30,'top: 980 J of PE','fill="#2f7de1"')+sci8_t(180,104,'bottom: h = 0')+sci8_t(180,186,'reference level','fill="#5b6576"'));
 
 {const X=h=>50+h*135,Y=v=>165-v*3.4;
-S('sci8_v2',sci8_bg(200)+sci8_line(`M50 16V165H345`,'#9aa3b2',1.5)+[0,.5,1,1.5,2].map(h=>sci8_line(`M${X(h)} 165v5`,'#9aa3b2',1.5)+sci8_t(X(h),182,h)).join('')+[0,10,20,30,40].map(v=>sci8_line(`M45 ${Y(v)}h5`,'#9aa3b2',1.5)+sci8_t(40,Y(v)+4,v,'style="text-anchor:end"')).join('')+
- sci8_line(`M${X(0)} ${Y(0)}L${X(2.1)} ${Y(41.16)}`,'#2f7de1',3)+[[.5,9.8],[1,19.6],[2,39.2]].map(([h,v])=>`<circle cx="${X(h)}" cy="${Y(v)}" r="5" fill="#ef5f6b" stroke="${sci8_ink}" stroke-width="1.5"/>`).join('')+sci8_t(56,14,'v² (m²/s²)','style="text-anchor:start"')+sci8_t(310,196,'h (m)'))}
+S('sci8_v2',bg(200)+stroke(`M50 16V165H345`,'#9aa3b2',1.5)+[0,.5,1,1.5,2].map(h=>stroke(`M${X(h)} 165v5`,'#9aa3b2',1.5)+sci8_t(X(h),182,h)).join('')+[0,10,20,30,40].map(v=>stroke(`M45 ${Y(v)}h5`,'#9aa3b2',1.5)+sci8_t(40,Y(v)+4,v,'style="text-anchor:end"')).join('')+
+ stroke(`M${X(0)} ${Y(0)}L${X(2.1)} ${Y(41.16)}`,'#2f7de1',3)+[[.5,9.8],[1,19.6],[2,39.2]].map(([h,v])=>`<circle cx="${X(h)}" cy="${Y(v)}" r="5" fill="#ef5f6b" stroke="${sci8_ink}" stroke-width="1.5"/>`).join('')+sci8_t(56,14,'v² (m²/s²)','style="text-anchor:start"')+sci8_t(310,196,'h (m)'))}
 
-S('sci8_brake',sci8_bg(130)+[['30 km/h',52,28],['60 km/h',208,86]].map(([n,v,y])=>sci8_t(12,y+5,n,'style="text-anchor:start"')+`<rect x="76" y="${y-12}" width="${v}" height="26" fill="#ef5f6b" stroke="${sci8_ink}" stroke-width="1.5"/>`+sci8_t(84+v,y+6,v===52?'52 kJ':'208 kJ','style="text-anchor:start"')).join('')+sci8_t(180,121,'kinetic energy of a 1500 kg car'));
+S('sci8_brake',bg(130)+[['30 km/h',52,28],['60 km/h',208,86]].map(([n,v,y])=>sci8_t(12,y+5,n,'style="text-anchor:start"')+`<rect x="76" y="${y-12}" width="${v}" height="26" fill="#ef5f6b" stroke="${sci8_ink}" stroke-width="1.5"/>`+sci8_t(84+v,y+6,v===52?'52 kJ':'208 kJ','style="text-anchor:start"')).join('')+sci8_t(180,121,'kinetic energy of a 1500 kg car'));
 
-S('sci8_jump',sci8_bg(200,'#dff0ff')+`<path d="M20 36Q70 60 130 130Q170 172 230 156L240 152V200H20Z" fill="#fff" stroke="${sci8_ink}" stroke-width="2.5"/><path d="M262 200L360 150V200Z" fill="#fff" stroke="${sci8_ink}" stroke-width="2"/>`+
- sci8_skater(38,45,28)+sci8_skater(292,120,8)+sci8_line('M236 152Q262 136 283 122','#5b6576',2,'stroke-dasharray="4 4"')+sci8_line('M20 36H190M190 152H236',sci8_ink,1.5,'stroke-dasharray="4 4"')+sci8_arrow(180,152,180,38,'#0e7c75')+sci8_arrow(180,38,180,150,'#0e7c75')+sci8_t(186,90,'30 m','style="text-anchor:start"')+sci8_t(104,26,'start: at rest')+sci8_t(214,180,'take-off'));
+S('sci8_jump',bg(200,'#dff0ff')+`<path d="M20 36Q70 60 130 130Q170 172 230 156L240 152V200H20Z" fill="#fff" stroke="${sci8_ink}" stroke-width="2.5"/><path d="M262 200L360 150V200Z" fill="#fff" stroke="${sci8_ink}" stroke-width="2"/>`+
+ sci8_skater(38,45,28)+sci8_skater(292,120,8)+stroke('M236 152Q262 136 283 122','#5b6576',2,'stroke-dasharray="4 4"')+stroke('M20 36H190M190 152H236',sci8_ink,1.5,'stroke-dasharray="4 4"')+arrow(180,152,180,38,'#0e7c75')+arrow(180,38,180,150,'#0e7c75')+sci8_t(186,90,'30 m','style="text-anchor:start"')+sci8_t(104,26,'start: at rest')+sci8_t(214,180,'take-off'));
 
-S('sci8_flow',sci8_bg(190)+[[10,14,'PE (height)','#e2eeff'],[126,14,'KE (speed)','#fdecee'],[126,126,'thermal','#fff2c4'],[248,14,'PE again','#e2eeff']].map(([x,y,n,c])=>`<rect x="${x}" y="${y}" width="102" height="44" rx="10" fill="${c}" stroke="${sci8_ink}" stroke-width="2"/>`+sci8_t(x+51,y+27,n)).join('')+
- sci8_arrow(112,36,126,36)+sci8_arrow(228,36,248,36)+sci8_arrow(177,58,177,124,'#c48a00')+sci8_t(185,86,'friction and','style="text-anchor:start;font-size:11.5px"')+sci8_t(185,101,'air resistance','style="text-anchor:start;font-size:11.5px"')+sci8_t(61,80,'in-run top','fill="#5b6576"')+sci8_t(299,80,'if she climbs','fill="#5b6576"'));
+S('sci8_flow',bg(190)+[[10,14,'PE (height)','#e2eeff'],[126,14,'KE (speed)','#fdecee'],[126,126,'thermal','#fff2c4'],[248,14,'PE again','#e2eeff']].map(([x,y,n,c])=>`<rect x="${x}" y="${y}" width="102" height="44" rx="10" fill="${c}" stroke="${sci8_ink}" stroke-width="2"/>`+sci8_t(x+51,y+27,n)).join('')+
+ arrow(112,36,126,36)+arrow(228,36,248,36)+arrow(177,58,177,124,'#c48a00')+sci8_t(185,86,'friction and','style="text-anchor:start;font-size:11.5px"')+sci8_t(185,101,'air resistance','style="text-anchor:start;font-size:11.5px"')+sci8_t(61,80,'in-run top','fill="#5b6576"')+sci8_t(299,80,'if she climbs','fill="#5b6576"'));
 
 {const k=8,base=180,g=[['start',[17.6,0,0]],['half way',[8.8,7.5,1.3]],['take-off',[0,15.0,2.6]]];
-S('sci8_bars',sci8_bg(230)+sci8_line(`M14 ${base-17.6*k}H346`,sci8_ink,1.5,'stroke-dasharray="6 4"')+sci8_t(346,13,'total 17.6 kJ','style="text-anchor:end"')+sci8_line(`M14 ${base}H346`,sci8_ink,2)+
+S('sci8_bars',bg(230)+stroke(`M14 ${base-17.6*k}H346`,sci8_ink,1.5,'stroke-dasharray="6 4"')+sci8_t(346,13,'total 17.6 kJ','style="text-anchor:end"')+stroke(`M14 ${base}H346`,sci8_ink,2)+
  g.map(([n,v],i)=>v.map((x,j)=>sci8_bar(22+i*112+j*32,base,x,k,sci8_col[j],x||'0')).join('')+sci8_t(67+i*112,base+16,n)).join('')+sci8_key(220))}
 
-S('sci8_joule',sci8_bg(210,'#fff7e0')+`<path d="M118 80V180H242V80" fill="#cfeaff" stroke="${sci8_ink}" stroke-width="3"/>`+sci8_line('M180 34V160',sci8_ink,4)+[105,135].map(y=>`<rect x="140" y="${y}" width="80" height="14" rx="3" fill="#9aa3b2" stroke="${sci8_ink}" stroke-width="2"/>`).join('')+
- `<rect x="166" y="34" width="28" height="18" fill="#c9a27a" stroke="${sci8_ink}" stroke-width="2"/>`+[[52,166],[308,194]].map(([x,e])=>sci8_line(`M${e} 40H${x}V104`,sci8_ink,2)+`<circle cx="${x}" cy="40" r="9" fill="#fff" stroke="${sci8_ink}" stroke-width="2"/><rect x="${x-22}" y="104" width="44" height="38" rx="5" fill="#2f7de1" stroke="${sci8_ink}" stroke-width="2"/>`+sci8_t(x,128,'10 kg','fill="#fff"')+sci8_arrow(x,148,x,182,'#c9414c')).join('')+
- `<rect x="256" y="66" width="8" height="70" rx="4" fill="#fff" stroke="${sci8_ink}" stroke-width="2"/><circle cx="260" cy="138" r="8" fill="#ef5f6b" stroke="${sci8_ink}" stroke-width="2"/>`+sci8_line('M260 136V86','#ef5f6b',4)+sci8_line('M242 130H252',sci8_ink,2)+sci8_t(180,200,'water and paddles')+sci8_t(180,22,'weights fall, paddles turn'));
+S('sci8_joule',bg(210,'#fff7e0')+`<path d="M118 80V180H242V80" fill="#cfeaff" stroke="${sci8_ink}" stroke-width="3"/>`+stroke('M180 34V160',sci8_ink,4)+[105,135].map(y=>`<rect x="140" y="${y}" width="80" height="14" rx="3" fill="#9aa3b2" stroke="${sci8_ink}" stroke-width="2"/>`).join('')+
+ `<rect x="166" y="34" width="28" height="18" fill="#c9a27a" stroke="${sci8_ink}" stroke-width="2"/>`+[[52,166],[308,194]].map(([x,e])=>stroke(`M${e} 40H${x}V104`,sci8_ink,2)+`<circle cx="${x}" cy="40" r="9" fill="#fff" stroke="${sci8_ink}" stroke-width="2"/><rect x="${x-22}" y="104" width="44" height="38" rx="5" fill="#2f7de1" stroke="${sci8_ink}" stroke-width="2"/>`+sci8_t(x,128,'10 kg','fill="#fff"')+arrow(x,148,x,182,'#c9414c')).join('')+
+ `<rect x="256" y="66" width="8" height="70" rx="4" fill="#fff" stroke="${sci8_ink}" stroke-width="2"/><circle cx="260" cy="138" r="8" fill="#ef5f6b" stroke="${sci8_ink}" stroke-width="2"/>`+stroke('M260 136V86','#ef5f6b',4)+stroke('M242 130H252',sci8_ink,2)+sci8_t(180,200,'water and paddles')+sci8_t(180,22,'weights fall, paddles turn'));
 
-S('sci8_bounce',sci8_bg(140)+sci8_line('M16 120H344')+sci8_line('M60 30V118',sci8_ink,1.5,'stroke-dasharray="4 4"')+sci8_line('M60 30Q100 40 120 118Q150 52 200 52','#2f7de1',3)+[[60,28],[120,112],[200,52]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="9" fill="#ef5f6b" stroke="${sci8_ink}" stroke-width="2"/>`).join('')+sci8_t(78,22,'2.0 m','style="text-anchor:start"')+sci8_t(218,56,'1.5 m','style="text-anchor:start"')+sci8_t(120,136,'bonk: heat and sound'));
+S('sci8_bounce',bg(140)+stroke('M16 120H344')+stroke('M60 30V118',sci8_ink,1.5,'stroke-dasharray="4 4"')+stroke('M60 30Q100 40 120 118Q150 52 200 52','#2f7de1',3)+[[60,28],[120,112],[200,52]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="9" fill="#ef5f6b" stroke="${sci8_ink}" stroke-width="2"/>`).join('')+sci8_t(78,22,'2.0 m','style="text-anchor:start"')+sci8_t(218,56,'1.5 m','style="text-anchor:start"')+sci8_t(120,136,'bonk: heat and sound'));
 
-const sci8_mug=(x,y,lid)=>`<path d="M${x} ${y}h52v46q0 10-10 10h-32q-10 0-10-10z" fill="#fff" stroke="${sci8_ink}" stroke-width="2.5"/>`+sci8_line(`M${x+52} ${y+10}q20 0 16 16q-3 12-16 12`,sci8_ink,3)+`<rect x="${x+4}" y="${y+4}" width="44" height="10" fill="#8a5a3a"/>`+(lid?`<rect x="${x-4}" y="${y-8}" width="60" height="10" rx="4" fill="#2f7de1" stroke="${sci8_ink}" stroke-width="2"/>`:sci8_line(`M${x+15} ${y-6}q-8-10 0-18t0-16M${x+37} ${y-6}q-8-10 0-18t0-16`,'#9aa3b2',3));
-S('sci8_cocoa',sci8_bg(180,'#fff0e2')+sci8_who('j','happy',14,70,100)+sci8_mug(160,100,false)+`<rect x="262" y="44" width="12" height="96" rx="6" fill="#fff" stroke="${sci8_ink}" stroke-width="2"/><circle cx="268" cy="146" r="12" fill="#ef5f6b" stroke="${sci8_ink}" stroke-width="2"/>`+sci8_line('M268 142V60','#ef5f6b',6)+sci8_t(282,66,'70 °C: after','style="text-anchor:start"')+sci8_t(282,128,'10 °C: tap','style="text-anchor:start"')+sci8_t(186,174,'0.25 kg of water'));
+const sci8_mug=(x,y,lid)=>`<path d="M${x} ${y}h52v46q0 10-10 10h-32q-10 0-10-10z" fill="#fff" stroke="${sci8_ink}" stroke-width="2.5"/>`+stroke(`M${x+52} ${y+10}q20 0 16 16q-3 12-16 12`,sci8_ink,3)+`<rect x="${x+4}" y="${y+4}" width="44" height="10" fill="#8a5a3a"/>`+(lid?`<rect x="${x-4}" y="${y-8}" width="60" height="10" rx="4" fill="#2f7de1" stroke="${sci8_ink}" stroke-width="2"/>`:stroke(`M${x+15} ${y-6}q-8-10 0-18t0-16M${x+37} ${y-6}q-8-10 0-18t0-16`,'#9aa3b2',3));
+S('sci8_cocoa',bg(180,'#fff0e2')+toonAt('j','happy',14,70,1.25)+sci8_mug(160,100,false)+`<rect x="262" y="44" width="12" height="96" rx="6" fill="#fff" stroke="${sci8_ink}" stroke-width="2"/><circle cx="268" cy="146" r="12" fill="#ef5f6b" stroke="${sci8_ink}" stroke-width="2"/>`+stroke('M268 142V60','#ef5f6b',6)+sci8_t(282,66,'70 °C: after','style="text-anchor:start"')+sci8_t(282,128,'10 °C: tap','style="text-anchor:start"')+sci8_t(186,174,'0.25 kg of water'));
 
-S('sci8_systems',sci8_bg(190)+[['open',34],['closed',154],['isolated',274]].map(([n,x],i)=>{const cx=x+26;return sci8_t(cx,180,n,'style="font-size:14px"')+
+S('sci8_systems',bg(190)+[['open',34],['closed',154],['isolated',274]].map(([n,x],i)=>{const cx=x+26;return sci8_t(cx,180,n,'style="font-size:14px"')+
  (i===0?sci8_mug(x,90,false):i===1?`<path d="M${x+14} 68h24v14l10 12v52h-44v-52l10-12z" fill="#cfeaff" stroke="${sci8_ink}" stroke-width="2.5"/><rect x="${x+12}" y="58" width="28" height="11" fill="#2f7de1" stroke="${sci8_ink}" stroke-width="2"/>`:`<rect x="${x+6}" y="72" width="40" height="76" rx="10" fill="#9aa3b2" stroke="${sci8_ink}" stroke-width="5"/><rect x="${x+12}" y="56" width="28" height="18" rx="4" fill="#ef5f6b" stroke="${sci8_ink}" stroke-width="2"/>`)+
- (i<2?sci8_arrow(cx+30,120,cx+52,96,'#c9414c')+sci8_t(cx+40,88,'heat','fill="#c9414c"'):'')}).join('')+sci8_t(60,28,'steam out','fill="#5b6576"')+sci8_t(180,28,'sealed')+sci8_t(300,28,'sealed, wrapped'));
+ (i<2?arrow(cx+30,120,cx+52,96,'#c9414c')+sci8_t(cx+40,88,'heat','fill="#c9414c"'):'')}).join('')+sci8_t(60,28,'steam out','fill="#5b6576"')+sci8_t(180,28,'sealed')+sci8_t(300,28,'sealed, wrapped'));
 
-S('sci8_heater',sci8_bg(170)+[[60,'0.10 kg','4180 J',10],[180,'0.20 kg','4180 J',5],[300,'0.10 kg','8360 J',20]].map(([x,m,q,d])=>`<rect x="${x-34}" y="${d===5?46:70}" width="68" height="${d===5?66:42}" fill="#cfeaff" stroke="${sci8_ink}" stroke-width="2.5"/>`+sci8_line(`M${x-18} 36V98h8l5-8 7 8 6-8 8 8V36`,'#ef5f6b',2.5)+sci8_t(x,130,m)+sci8_t(x,146,q+' in')+sci8_t(x,163,'rise '+d+' °C','fill="#c9414c"')).join('')+sci8_t(180,22,'same water, three tests'));
+S('sci8_heater',bg(170)+[[60,'0.10 kg','4180 J',10],[180,'0.20 kg','4180 J',5],[300,'0.10 kg','8360 J',20]].map(([x,m,q,d])=>`<rect x="${x-34}" y="${d===5?46:70}" width="68" height="${d===5?66:42}" fill="#cfeaff" stroke="${sci8_ink}" stroke-width="2.5"/>`+stroke(`M${x-18} 36V98h8l5-8 7 8 6-8 8 8V36`,'#ef5f6b',2.5)+sci8_t(x,130,m)+sci8_t(x,146,q+' in')+sci8_t(x,163,'rise '+d+' °C','fill="#c9414c"')).join('')+sci8_t(180,22,'same water, three tests'));
 
-S('sci8_thermo',sci8_bg(150)+[[90,'start 10 °C',20],[230,'final 70 °C',80]].map(([x,n,h])=>`<rect x="${x}" y="20" width="14" height="96" rx="7" fill="#fff" stroke="${sci8_ink}" stroke-width="2"/><circle cx="${x+7}" cy="122" r="12" fill="#ef5f6b" stroke="${sci8_ink}" stroke-width="2"/>`+sci8_line(`M${x+7} 118V${114-h}`,'#ef5f6b',7)+sci8_t(x+7,147,n)).join('')+sci8_line('M104 94H230M104 34H230',sci8_ink,1.5,'stroke-dasharray="4 4"')+sci8_arrow(167,92,167,36,'#0e7c75')+sci8_t(159,68,'ΔT = 60 °C','style="text-anchor:end"'));
+S('sci8_thermo',bg(150)+[[90,'start 10 °C',20],[230,'final 70 °C',80]].map(([x,n,h])=>`<rect x="${x}" y="20" width="14" height="96" rx="7" fill="#fff" stroke="${sci8_ink}" stroke-width="2"/><circle cx="${x+7}" cy="122" r="12" fill="#ef5f6b" stroke="${sci8_ink}" stroke-width="2"/>`+stroke(`M${x+7} 118V${114-h}`,'#ef5f6b',7)+sci8_t(x+7,147,n)).join('')+stroke('M104 94H230M104 34H230',sci8_ink,1.5,'stroke-dasharray="4 4"')+arrow(167,92,167,36,'#0e7c75')+sci8_t(159,68,'ΔT = 60 °C','style="text-anchor:end"'));
 
-S('sci8_dam',sci8_bg(200,'#dff0ff')+`<path d="M0 44H130V160H0Z" fill="#7cc4ff"/><path d="M0 160H130V172H250V186H360V200H0Z" fill="#c9a27a" stroke="${sci8_ink}" stroke-width="2"/><path d="M130 34H156L206 172H130Z" fill="#cfd6e2" stroke="${sci8_ink}" stroke-width="2.5"/><path d="M250 172H360V186H250Z" fill="#7cc4ff"/>`+
- sci8_line('M126 70L212 156H252','#2f7de1',9)+`<circle cx="222" cy="156" r="15" fill="#ffc93c" stroke="${sci8_ink}" stroke-width="2.5"/>`+sci8_line('M222 143V169M209 156H235M213 147L231 165M231 147L213 165')+`<rect x="208" y="104" width="30" height="24" rx="4" fill="#ef5f6b" stroke="${sci8_ink}" stroke-width="2"/>`+sci8_line('M223 141V128',sci8_ink,4)+sci8_line('M238 114L290 60M290 90V38M276 44H304M290 60L340 50',sci8_ink,2)+
- sci8_arrow(60,46,60,170,'#0e7c75')+sci8_t(68,110,'50 m','style="text-anchor:start"')+sci8_t(62,30,'reservoir: PE')+sci8_t(222,197,'turbine: KE')+sci8_t(244,120,'generator','style="text-anchor:start"')+sci8_t(304,28,'power lines'));
+S('sci8_dam',bg(200,'#dff0ff')+`<path d="M0 44H130V160H0Z" fill="#7cc4ff"/><path d="M0 160H130V172H250V186H360V200H0Z" fill="#c9a27a" stroke="${sci8_ink}" stroke-width="2"/><path d="M130 34H156L206 172H130Z" fill="#cfd6e2" stroke="${sci8_ink}" stroke-width="2.5"/><path d="M250 172H360V186H250Z" fill="#7cc4ff"/>`+
+ stroke('M126 70L212 156H252','#2f7de1',9)+`<circle cx="222" cy="156" r="15" fill="#ffc93c" stroke="${sci8_ink}" stroke-width="2.5"/>`+stroke('M222 143V169M209 156H235M213 147L231 165M231 147L213 165')+`<rect x="208" y="104" width="30" height="24" rx="4" fill="#ef5f6b" stroke="${sci8_ink}" stroke-width="2"/>`+stroke('M223 141V128',sci8_ink,4)+stroke('M238 114L290 60M290 90V38M276 44H304M290 60L340 50',sci8_ink,2)+
+ arrow(60,46,60,170,'#0e7c75')+sci8_t(68,110,'50 m','style="text-anchor:start"')+sci8_t(62,30,'reservoir: PE')+sci8_t(222,197,'turbine: KE')+sci8_t(244,120,'generator','style="text-anchor:start"')+sci8_t(304,28,'power lines'));
 
-S('sci8_co2',sci8_bg(180)+[['coal',820],['natural gas',490],['solar',48],['hydro',24],['wind',11]].map(([n,v],i)=>{const y=14+i*32,w=v*.28;return sci8_t(88,y+16,n,'style="text-anchor:end"')+`<rect x="96" y="${y+2}" width="${w}" height="20" fill="${i<2?'#ef5f6b':'#16a39a'}" stroke="${sci8_ink}" stroke-width="1.2"/>`+sci8_t(102+w,y+17,v,'style="text-anchor:start"')}).join(''));
+S('sci8_co2',bg(180)+[['coal',820],['natural gas',490],['solar',48],['hydro',24],['wind',11]].map(([n,v],i)=>{const y=14+i*32,w=v*.28;return sci8_t(88,y+16,n,'style="text-anchor:end"')+`<rect x="96" y="${y+2}" width="${w}" height="20" fill="${i<2?'#ef5f6b':'#16a39a'}" stroke="${sci8_ink}" stroke-width="1.2"/>`+sci8_t(102+w,y+17,v,'style="text-anchor:start"')}).join(''));
 
-S('sci8_rev',sci8_bg(110,'#ece6ff')+[[20,'height','mgh','#e2eeff'],[132,'motion','½mv²','#fdecee'],[244,'heat','mcΔT','#fff2c4']].map(([x,n,f,c])=>`<rect x="${x}" y="24" width="96" height="62" rx="12" fill="${c}" stroke="${sci8_ink}" stroke-width="2"/>`+sci8_t(x+48,48,n)+sci8_t(x+48,72,f,'style="font-size:17px"')).join('')+sci8_t(180,104,'all in joules'));
+S('sci8_rev',bg(110,'#ece6ff')+[[20,'height','mgh','#e2eeff'],[132,'motion','½mv²','#fdecee'],[244,'heat','mcΔT','#fff2c4']].map(([x,n,f,c])=>`<rect x="${x}" y="24" width="96" height="62" rx="12" fill="${c}" stroke="${sci8_ink}" stroke-width="2"/>`+sci8_t(x+48,48,n)+sci8_t(x+48,72,f,'style="font-size:17px"')).join('')+sci8_t(180,104,'all in joules'));
 
-S('sci8_boss',sci8_bg(140,'#2b1d33')+`<path d="M180 14l16 28 34-14-12 34 34 12-34 16 14 34-36-12-16 24-16-24-36 12 14-34-34-16 34-12-12-34 34 14z" fill="#9fd3ff" stroke="${sci8_ink}" stroke-width="3" stroke-linejoin="round"/>`+sci8_line('M160 62l16 8M200 62l-16 8',sci8_ink,4)+sci8_line('M162 98l8-8 10 8 10-8 8 8',sci8_ink,3)+sci8_who('j','point',20,50,80)+sci8_who('d','point',262,50,80));
+S('sci8_boss',bg(140,'#2b1d33')+`<path d="M180 14l16 28 34-14-12 34 34 12-34 16 14 34-36-12-16 24-16-24-36 12 14-34-34-16 34-12-12-34 34 14z" fill="#9fd3ff" stroke="${sci8_ink}" stroke-width="3" stroke-linejoin="round"/>`+stroke('M160 62l16 8M200 62l-16 8',sci8_ink,4)+stroke('M162 98l8-8 10 8 10-8 8 8',sci8_ink,3)+toonAt('j','point',20,50,1.0)+toonAt('d','point',262,50,1.0));
 
-S('sci8_clear',sci8_bg(110,'#fff6d9')+sci8_who('j','happy',90,14,84)+sci8_who('d','happy',186,14,84)+[[36,30],[60,80],[310,34],[330,82],[180,20]].map(([x,y])=>`<text x="${x}" y="${y}" font-size="22" fill="#e79b00" text-anchor="middle">★</text>`).join(''));
+S('sci8_clear',bg(110,'#fff6d9')+toonAt('j','happy',90,14,1.05)+toonAt('d','happy',186,14,1.05)+[[36,30],[60,80],[310,34],[330,82],[180,20]].map(([x,y])=>`<text x="${x}" y="${y}" font-size="22" fill="#e79b00" text-anchor="middle">★</text>`).join(''));
 
-/* boss HP: a quarter off for each boss problem opened */
-{const boss=[...document.querySelectorAll('.boss .prob')];boss.forEach(p=>p.addEventListener('click',e=>{if(!e.target.closest('button'))return;p.dataset.hit=1;sci8_hp.style.setProperty('--hp',(100-25*boss.filter(q=>q.dataset.hit).length)+'%')}))}
 
 /* skater simulator: 50 kg, 2.0 m half-pipe, total 980 J; rough ramp turns up to 196 J into thermal energy */
 function sci8_sim(){
  const rough=sci8_rough.checked;let x=sci8_pos.value/100;const stopped=rough&&x>=.9;if(stopped)x=.9;
  const pe=980*x*x,th=rough?98*(x+1):0,ke=Math.max(0,980-pe-th),h=2*x*x,v=Math.sqrt(2*ke/50);
- S('sci8_sim',sci8_bg(160,'#fff7e0')+sci8_line('M14 46H346','#5b6576',1.5,'stroke-dasharray="5 4"')+sci8_t(180,40,'start height 2.0 m','fill="#5b6576"')+sci8_ramp(136,90,rough?'#b08a66':'#c9a27a')+sci8_skater(sci8_px(x),sci8_py(x,136,90),sci8_tilt(x,90))+(stopped?sci8_t(180,66,'stops here: no KE left','fill="#c9414c"'):''));
+ S('sci8_sim',bg(160,'#fff7e0')+stroke('M14 46H346','#5b6576',1.5,'stroke-dasharray="5 4"')+sci8_t(180,40,'start height 2.0 m','fill="#5b6576"')+sci8_ramp(136,90,rough?'#b08a66':'#c9a27a')+sci8_skater(sci8_px(x),sci8_py(x,136,90),sci8_tilt(x,90))+(stopped?sci8_t(180,66,'stops here: no KE left','fill="#c9414c"'):''));
  const base=132,k=.1;
- S('sci8_simbars',sci8_bg(170)+sci8_line(`M14 ${base-98}H346`,sci8_ink,1.5,'stroke-dasharray="6 4"')+[['PE',pe,sci8_col[0]],['KE',ke,sci8_col[1]],['thermal',th,sci8_col[2]],['total',980,'#16a39a']].map(([n,val,c],i)=>sci8_bar(34+i*80,base,val,k,c,Math.round(val)+' J',52)+sci8_t(60+i*80,base+18,n)).join(''));
+ S('sci8_simbars',bg(170)+stroke(`M14 ${base-98}H346`,sci8_ink,1.5,'stroke-dasharray="6 4"')+[['PE',pe,sci8_col[0]],['KE',ke,sci8_col[1]],['thermal',th,sci8_col[2]],['total',980,'#16a39a']].map(([n,val,c],i)=>sci8_bar(34+i*80,base,val,k,c,Math.round(val)+' J',52)+sci8_t(60+i*80,base+18,n)).join(''));
  sci8_h.textContent=h.toFixed(2)+' m';sci8_v.textContent=v.toFixed(1)+' m/s'}
 sci8_pos.oninput=sci8_rough.onchange=sci8_sim;sci8_sim();
 </script>

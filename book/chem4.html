@@ -7,81 +7,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=STIX+Two+Text:ital,wght@0,500;1,500&family=Bangers&display=swap">
 <link rel="stylesheet" href="book.css">
 <style>
-/* comic parts (mock-up; copied from w6.html) */
-.pg{background:radial-gradient(#e9eef5 1px,transparent 1.2px) 0 0/12px 12px,#fff}
-.cm{border:2.5px solid #1d2433;border-radius:10px;background:#fff;padding:10px;box-shadow:3px 3px 0 #1d2433}
-.cm+.cm{margin-top:12px}
-.nar{display:inline-block;background:var(--sun);border:2px solid #1d2433;font-weight:800;font-size:13px;padding:2px 8px;border-radius:4px;transform:rotate(-1deg);margin-bottom:6px}
-.say{display:flex;gap:8px;align-items:flex-end;margin-top:8px}
-.say.j{flex-direction:row-reverse}
-.say>svg{flex:none;width:62px;height:62px}
-.say.big>svg{width:96px;height:96px}
-.say>div{position:relative;background:#fff;border:2px solid #1d2433;border-radius:18px;padding:7px 11px;font-size:15px;line-height:1.5;max-width:calc(100% - 70px)}
-.say.big>div{max-width:calc(100% - 104px)}
-.say.d>div{border-bottom-left-radius:4px;background:#eafaf8}
-.say.j>div{border-bottom-right-radius:4px;background:#fff7e0}
-.say>div b.who{display:block;font-size:11px;letter-spacing:.04em;color:var(--dim)}
-.say.shout>div{border-width:3px;font-weight:700}
-.sfx{font-family:Bangers,Impact,sans-serif;letter-spacing:1px;color:var(--coral);font-size:30px;line-height:1;-webkit-text-stroke:1px #1d2433;transform:rotate(-6deg);display:inline-block}
-.sfx.s{font-size:22px}
-.board{background:#21473f;color:#f3f7f1;border:6px solid #a8743f;border-radius:8px;padding:12px;box-shadow:3px 3px 0 #1d2433;font-size:15px}
-.board h4{font-family:Bangers,Impact,sans-serif;letter-spacing:1px;font-size:22px;color:#ffe48a;font-weight:400}
-.board .m{color:#fff}
-.board .eq{font-size:1.3em}
-.board .fr>span:first-child{border-color:#fff}
-.board .rt>span{border-color:#fff}
-.board small{color:#cfe3d8}
-.thought{border-style:dashed}
-.cover{background:linear-gradient(160deg,#16a39a,#37c6b6 60%,#ffe48a);color:#fff;text-align:left;position:relative}
-.cover h1{font-family:Bangers,Impact,sans-serif;letter-spacing:1.5px;font-size:46px;line-height:.95;font-weight:400;-webkit-text-stroke:1.2px #1d2433;color:#fff}
-.cover .ep{font-weight:900;font-size:15px;color:#1d2433;background:#fff;border:2px solid #1d2433;display:inline-block;padding:1px 8px;border-radius:4px}
-.cover .six{position:absolute;right:12px;top:4px;font-family:Bangers,Impact,sans-serif;font-size:84px;line-height:1;color:#ffe48a;-webkit-text-stroke:2px #1d2433}
-.cast{display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:13px}
-.cast>div{display:flex;gap:6px;align-items:center;background:var(--card);border-radius:10px;padding:6px}
-.cast svg{width:52px;height:52px;flex:none}
-.mc .fb svg{width:36px;height:36px;float:left;margin:0 6px 0 0}
-.ex{box-shadow:3px 3px 0 #1d2433;border:2.5px solid #1d2433}
-.ex h4 em{font-style:normal;font-size:11px;font-weight:800;color:#fff;background:var(--violet);border-radius:5px;padding:1px 6px;margin-left:4px;vertical-align:2px}
-.ex h4 em.on{background:var(--teal)}.ex h4 em.tr{background:var(--coral)}
-.prob{background:#fff;border:2.5px solid #1d2433;border-radius:10px;padding:10px;box-shadow:3px 3px 0 #1d2433}
-.warn{box-shadow:3px 3px 0 #1d2433}
-.together,.further{box-shadow:3px 3px 0 #1d2433;border:2.5px solid #1d2433}
-.further{border-radius:10px}
-/* wrong and right formulas: red with a cross, green with a tick */
-.w6no{color:#d23c4a;font-weight:700}.w6no::before{content:"✗ ";font-weight:900}
-.w6yes{color:var(--teal2);font-weight:700}.w6yes::before{content:"✓ ";font-weight:900}
-.w6ok{display:none;margin-top:8px;color:var(--teal2);font-weight:700}
-/* exact statements and the proof */
-.thm{border:2.5px solid #1d2433;border-radius:10px;background:#f7f4ff;box-shadow:3px 3px 0 #1d2433;overflow:hidden}
-.thm h4{background:var(--violet);color:#fff;padding:6px 12px;font-size:15.5px}
-.thm>div{padding:10px 12px;font-size:15px}
-.proof{border:2.5px dashed var(--violet);border-radius:10px;padding:10px 12px;background:#fff;font-size:14.5px}
-.proof h4{color:var(--violet);font-size:15.5px}
-.proof ol{padding-left:20px;display:grid;gap:5px;margin-top:6px}
-.proof .qed{text-align:right;font-weight:800;color:var(--violet)}
-/* little star counter, nothing is stored */
-.w6stars{display:inline-block;margin-left:8px;font-size:12px;font-weight:800;color:#8a5a00;background:#fff3c4;border:1.5px solid #e79b00;border-radius:99px;padding:0 8px;vertical-align:3px}
-.tblx td,.tblx th{font-family:"STIX Two Text",serif;font-size:15px}
-.tblx .hot{background:#fff07a;font-weight:700}
-.tblx .dec{color:#b9a0a3;text-decoration:none}
-/* boss battle and chapter clear */
-.boss .strip{background:linear-gradient(90deg,#3a1d2b,#7a2335);color:#fff}
-.boss .strip h1{color:#ffe48a;font-family:Bangers,Impact,sans-serif;letter-spacing:1.5px;font-weight:400;font-size:30px}
-.boss .strip small{color:#ffc0c8}.boss .strip .n{color:#ffe48a;font-size:30px}
-.boss .prob{border-color:#7a2335;box-shadow:3px 3px 0 #7a2335}
-.hp{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:800;color:#7a2335}
-.hp i{flex:1;height:10px;border:2px solid #1d2433;border-radius:6px;background:linear-gradient(90deg,#ef5f6b var(--hp,100%),#fff 0)}
-.clear{text-align:center;background:linear-gradient(160deg,#ffe48a,#fff 70%)}
-.clear .sfx{font-size:40px}
-.tool .read b{font-size:17px}
-.ex h4 em{white-space:nowrap}
-.ex .sol>b{color:var(--coral);margin-right:6px}
-.mc .fb .m{white-space:normal}
-.mc{grid-template-columns:minmax(0,1fr)}
-.ready{padding:8px 12px}.ready h4{font-size:15px;margin-bottom:2px}
-.review .prob{padding:8px 10px}.review .mc{gap:5px;margin-top:6px}.review .mc button{padding:5px 10px}
-.tool label{font-size:14px;font-weight:700;display:block;margin-top:6px}
-.cover .six{color:#ffe48a}
+/* this chapter only (shared look: book.css) */
 .chem4eq{display:block;text-align:center;font-weight:800;font-size:16px;margin:6px 0;line-height:1.5}
 .board .chem4eq{color:#fff;font-size:17px}
 .board p{margin-top:6px}
@@ -355,7 +281,7 @@
   <p><b>3</b> [CO] goes <span class="blank" data-k="up"></span></p>
   <p><b>4</b> The new [H₂] ends <span class="blank" data-k="above"></span> its value before the addition</p>
   <div class="picks"><button>up</button><button>below</button><button>right</button><button>above</button><button>left</button><button>down</button></div>
-  <p class="w6ok">Right shift, CO₂ down, CO up, and H₂ still above its old value: only part of the stress is undone.</p>
+  <p class="done">Right shift, CO₂ down, CO up, and H₂ still above its old value: only part of the stress is undone.</p>
  </div>
  <div class="warn"><h4>Common mistake: “it undoes everything”</h4>
   <div class="say j" data-mood="happy"><div>I added H₂, the system used it up, so H₂ is back to 2.00 M.</div></div>
@@ -706,39 +632,34 @@
 
 <nav id="bar"><button id="prev">‹</button><button id="cbtn">Contents</button><span id="pno"></span><button class="nx" id="next">Next ›</button></nav>
 <div id="toc"><div><h3>Contents</h3><div id="tocl"></div></div></div>
-<span id="tgOk" hidden></span>
 <script src="book.js"></script>
 <script src="toon.js"></script>
 <script>
-document.querySelectorAll('.say').forEach(s=>{const who=s.classList.contains('j')?'j':'d';s.insertAdjacentHTML('afterbegin',`<svg viewBox="0 0 80 80" aria-hidden="true">${toon(who,s.dataset.mood||'happy')}</svg>`)});
-document.querySelectorAll('svg[data-who]').forEach(s=>s.innerHTML=toon(s.dataset.who,s.dataset.mood));
-document.querySelectorAll('.mc').forEach(g=>g.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{const fb=g.querySelector('.fb'),r='r' in b.dataset;fb.insertAdjacentHTML('afterbegin',`<svg viewBox="0 0 80 80">${toon(r?'j':'d',r?'happy':'point')}</svg>`)})));
-document.querySelectorAll('.together').forEach(t=>t.addEventListener('click',()=>{const bl=[...t.querySelectorAll('.blank')];if(bl.every(x=>x.classList.contains('ok')))t.querySelector('.w6ok').style.display='block'}));
+/* choice feedback: Jun happy when right */
+toonFeedback.right=['j','happy'];
 
 /* ---- pictures ---- */
 const chem4_I='#1d2433',chem4_T='#16a39a',chem4_C='#ef5f6b',chem4_B='#2f7de1',chem4_V='#7a5cd6';
-const chem4_t=(x,y,s,o={})=>`<text x="${x}" y="${y}" font-size="${o.s||12}" font-weight="${o.w||700}" fill="${o.c||chem4_I}" text-anchor="${o.a||'middle'}">${s}</text>`;
+const chem4_t=(x,y,s,o={})=>label(x,y,s,{s:o.s,w:o.w||700,c:o.c,a:o.a});
 const chem4_r=(x,y,w,h,f,rx=8)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${f}" stroke="${chem4_I}" stroke-width="2"/>`;
-const chem4_l=(d,c=chem4_I,w=2,x='')=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" ${x}/>`;
-const chem4_ar=(x1,y1,x2,y2,c=chem4_I)=>{const a=Math.atan2(y2-y1,x2-x1),p=d=>`${(x2-9*Math.cos(a+d)).toFixed(1)} ${(y2-9*Math.sin(a+d)).toFixed(1)}`;return chem4_l(`M${x1} ${y1}L${x2} ${y2}M${p(.5)}L${x2} ${y2}L${p(-.5)}`,c,3)};
+const chem4_ar=(x1,y1,x2,y2,c)=>arrow(x1,y1,x2,y2,c,3);
 const chem4_dot=(x,y,r,f)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" stroke="${chem4_I}" stroke-width="1.5"/>`;
 const chem4_man=(x,y,c)=>chem4_dot(x,y,5,'#ffd9b8')+`<path d="M${x-6} ${y+19}q0-13 6-13t6 13z" fill="${c}" stroke="${chem4_I}" stroke-width="1.5"/>`;
-const chem4_cat=(x,y,mood,k=1,who='d')=>`<g transform="translate(${x} ${y}) scale(${k})">${toon(who,mood)}</g>`;
 /* graph with ticks: returns maps and frame */
 function chem4_ax(H,x1,y1,xs,ys,xl,yl){const X=v=>48+v/x1*292,Y=v=>H-36-v/y1*(H-60);
  let s=`<rect width="360" height="${H}" rx="12" fill="#f4f6f9"/>`;
- ys.forEach(v=>s+=chem4_l(`M48 ${Y(v)}H340`,'#d8dee8',1)+chem4_t(43,Y(v)+4,v,{a:'end',s:11,w:600}));
- xs.forEach(v=>s+=chem4_l(`M${X(v)} ${H-36}v5`,'#9aa3b2',1.5)+chem4_t(X(v),H-20,v,{s:11,w:600}));
- s+=chem4_l(`M48 20V${H-36}H340`,'#5b6576',1.5)+chem4_t(194,H-5,xl,{s:11})+chem4_t(8,14,yl,{a:'start',s:11});
- return {X,Y,s,line:(f,a,b,c,x='')=>{let d='';for(let k=0;k<=80;k++){const t=a+(b-a)*k/80;d+=(k?'L':'M')+X(t).toFixed(1)+' '+Y(f(t)).toFixed(1)}return chem4_l(d,c,3,x)}}}
+ ys.forEach(v=>s+=stroke(`M48 ${Y(v)}H340`,'#d8dee8',1)+chem4_t(43,Y(v)+4,v,{a:'end',s:11,w:600}));
+ xs.forEach(v=>s+=stroke(`M${X(v)} ${H-36}v5`,'#9aa3b2',1.5)+chem4_t(X(v),H-20,v,{s:11,w:600}));
+ s+=stroke(`M48 20V${H-36}H340`,'#5b6576',1.5)+chem4_t(194,H-5,xl,{s:11})+chem4_t(8,14,yl,{a:'start',s:11});
+ return {X,Y,s,line:(f,a,b,c,x='')=>{let d='';for(let k=0;k<=80;k++){const t=a+(b-a)*k/80;d+=(k?'L':'M')+X(t).toFixed(1)+' '+Y(f(t)).toFixed(1)}return stroke(d,c,3,x)}}}
 {let s=chem4_r(8,20,344,140,'#eafaf8',12);
- s+=chem4_cat(16,76,'wow',1)+chem4_cat(264,76,'think',1,'j');
+ s+=toonAt('d','wow',16,76,1)+toonAt('j','think',264,76,1);
  s+=`<path d="M160 50h40v26l24 60q4 14-10 14h-68q-14 0-10-14l24-60z" fill="#fff" stroke="${chem4_I}" stroke-width="2.5"/><path d="M146 114h68l9 22q4 10-7 10h-72q-11 0-7-10z" fill="#d9925a"/>`;
  [[165,126],[188,134],[200,122],[176,102],[181,80]].forEach(([x,y],i)=>s+=chem4_dot(x,y,5,i%2?'#fff':'#a55a2a'));
- s+=chem4_ar(120,60,240,60,chem4_T)+chem4_ar(240,78,206,78,chem4_C)+chem4_l('M154 78H122',chem4_C,3)+chem4_t(180,42,'⇌ both ways!',{s:15,w:900});S('c4cover',s)}
+ s+=chem4_ar(120,60,240,60,chem4_T)+chem4_ar(240,78,206,78,chem4_C)+stroke('M154 78H122',chem4_C,3)+chem4_t(180,42,'⇌ both ways!',{s:15,w:900});S('c4cover',s)}
 {let s=`<rect width="360" height="190" rx="12" fill="#f4f6f9"/>`+chem4_r(10,55,100,12,'#9aa3b2',3)+chem4_r(250,155,100,12,'#9aa3b2',3);
- s+=chem4_l('M108 62L256 158',chem4_I,10)+chem4_l('M108 62L256 158','#9be7dd',5);
- s+=chem4_l('M80 68L228 164',chem4_I,10)+chem4_l('M80 68L228 164','#fbb',5);
+ s+=stroke('M108 62L256 158',chem4_I,10)+stroke('M108 62L256 158','#9be7dd',5);
+ s+=stroke('M80 68L228 164',chem4_I,10)+stroke('M80 68L228 164','#fbb',5);
  [[30,36],[60,36],[90,36]].forEach(([x,y])=>s+=chem4_man(x,y,chem4_B));
  [[272,136],[292,136],[312,136],[332,136]].forEach(([x,y])=>s+=chem4_man(x,y,'#ffc93c'));
  s+=chem4_man(160,76,chem4_T)+chem4_man(204,104,chem4_T)+chem4_man(122,82,chem4_C)+chem4_man(178,118,chem4_C);
@@ -746,14 +667,14 @@ function chem4_ax(H,x1,y1,xs,ys,xl,yl){const X=v=>48+v/x1*292,Y=v=>H-36-v/y1*(H-
 {const g=chem4_ax(210,10,0.14,[0,2,4,6,8,10],[0,0.04,0.08,0.12],'time (s)','concentration (M)');
  S('c4conc',g.s+g.line(t=>.04+.06*Math.exp(-t/1.5),0,10,chem4_V)+g.line(t=>.12*(1-Math.exp(-t/1.5)),0,10,'#b5651d')+chem4_dot(g.X(0),g.Y(.1),4,chem4_V)+chem4_t(g.X(.5),g.Y(.1),'0.100',{a:'start',c:chem4_V})+chem4_t(g.X(10),g.Y(.12)-8,'NO₂ 0.120',{a:'end',c:'#8a4a12'})+chem4_t(g.X(10),g.Y(.04)-8,'N₂O₄ 0.040',{a:'end',c:chem4_V}))}
 {const g=chem4_ax(190,10,1,[0,2,4,6,8,10],[],'time (s)','reaction rate');
- S('c4rate',g.s+g.line(t=>.4+.55*Math.exp(-t/1.3),0,10,chem4_T)+g.line(t=>.4*(1-Math.exp(-t/1.3)),0,10,chem4_C)+chem4_t(g.X(1.5),g.Y(.82),'forward',{a:'start',c:'#0e7c75'})+chem4_t(g.X(1.8),g.Y(.13),'reverse',{a:'start',c:'#c0303c'})+chem4_l(`M${g.X(6)} ${g.Y(.95)}V${g.Y(0)}`,'#9aa3b2',1.5,'stroke-dasharray="4 4"')+chem4_t(g.X(8),g.Y(.6),'equilibrium'))}
+ S('c4rate',g.s+g.line(t=>.4+.55*Math.exp(-t/1.3),0,10,chem4_T)+g.line(t=>.4*(1-Math.exp(-t/1.3)),0,10,chem4_C)+chem4_t(g.X(1.5),g.Y(.82),'forward',{a:'start',c:'#0e7c75'})+chem4_t(g.X(1.8),g.Y(.13),'reverse',{a:'start',c:'#c0303c'})+stroke(`M${g.X(6)} ${g.Y(.95)}V${g.Y(0)}`,'#9aa3b2',1.5,'stroke-dasharray="4 4"')+chem4_t(g.X(8),g.Y(.6),'equilibrium'))}
 {const tube=(x,c,a,b)=>chem4_r(x,38,48,104,c,20)+chem4_t(x+24,30,a)+chem4_t(x+24,160,b,{s:11});
  S('c4both',tube(20,'#fff','start A','N₂O₄ 0.100 M')+chem4_ar(76,90,110,90)+tube(118,'#d9a070','end A','same brown')+tube(194,'#d9a070','end B','same brown')+chem4_ar(286,90,250,90)+tube(292,'#8a4a22','start B','NO₂ 0.200 M')+chem4_t(180,176,'both ends: 0.040 M N₂O₄, 0.120 M NO₂',{s:11}))}
-{const Y=e=>180-e*1.4;let s=`<rect width="360" height="220" rx="12" fill="#f4f6f9"/>`+chem4_l('M44 16V196H344','#5b6576',1.5);
- [0,20,40,60,80].forEach(v=>s+=chem4_t(39,Y(v)+4,v,{a:'end',s:11,w:600})+chem4_l(`M44 ${Y(v)}h-4`,'#5b6576',1.5));
+{const Y=e=>180-e*1.4;let s=`<rect width="360" height="220" rx="12" fill="#f4f6f9"/>`+stroke('M44 16V196H344','#5b6576',1.5);
+ [0,20,40,60,80].forEach(v=>s+=chem4_t(39,Y(v)+4,v,{a:'end',s:11,w:600})+stroke(`M44 ${Y(v)}h-4`,'#5b6576',1.5));
  s+=chem4_t(8,12,'PE (kJ)',{a:'start',s:11})+chem4_t(195,212,'reaction progress →',{s:11});
- s+=chem4_l(`M48 ${Y(0)}H100C140 ${Y(0)} 150 ${Y(80)} 185 ${Y(80)}S230 ${Y(30)} 275 ${Y(30)}H340`,chem4_V,3.5);
- s+=chem4_l(`M100 ${Y(80)}H258M100 ${Y(0)}H334`,'#9aa3b2',1.2,'stroke-dasharray="4 4"');
+ s+=stroke(`M48 ${Y(0)}H100C140 ${Y(0)} 150 ${Y(80)} 185 ${Y(80)}S230 ${Y(30)} 275 ${Y(30)}H340`,chem4_V,3.5);
+ s+=stroke(`M100 ${Y(80)}H258M100 ${Y(0)}H334`,'#9aa3b2',1.2,'stroke-dasharray="4 4"');
  s+=chem4_ar(115,Y(0),115,Y(80),chem4_T)+chem4_t(108,104,'Eₐ fwd',{a:'end',c:'#0e7c75'})+chem4_t(108,120,'80',{a:'end',c:'#0e7c75'});
  s+=chem4_ar(250,Y(30),250,Y(80),chem4_C)+chem4_t(257,92,'Eₐ rev 50',{a:'start',c:'#c0303c'});
  s+=chem4_ar(318,Y(0),318,Y(30),chem4_I)+chem4_t(310,164,'ΔH = +30',{a:'end'})+chem4_t(72,174,'reactants',{s:11})+chem4_t(312,130,'products',{s:11});S('c4pe',s)}
@@ -763,8 +684,8 @@ function chem4_ax(H,x1,y1,xs,ys,xl,yl){const X=v=>48+v/x1*292,Y=v=>H-36-v/y1*(H-
  s+=chem4_ar(110,62,218,62,chem4_T)+chem4_ar(218,80,150,80,chem4_C)+chem4_t(118,52,'on',{c:'#0e7c75'})+chem4_t(120,96,'off',{c:'#c0303c'})+chem4_t(70,30,'CROWD!',{s:18,w:900,c:chem4_C})+chem4_t(180,170,'platform ⇌ train',{s:13});S('c4train',s)}
 {const g=chem4_ax(220,10,3.5,[0,2,4,6,8,10],[0,1,2,3],'time (s)','concentration (M)');
  const f=(a,b,c)=>t=>t<3?a:c+(b-c)*Math.exp(-(t-3)/1.1);
- let s=g.s+chem4_l(`M${g.X(3)} 20V${g.Y(0)}`,chem4_C,1.5,'stroke-dasharray="4 4"')+chem4_t(g.X(3)+4,24,'H₂ added',{a:'start',c:'#c0303c'});
- s+=chem4_l(`M${g.X(0)} ${g.Y(2)}H${g.X(3)}V${g.Y(3)}`,chem4_B,3)+g.line(f(2,3,2.67),3.001,10,chem4_B);
+ let s=g.s+stroke(`M${g.X(3)} 20V${g.Y(0)}`,chem4_C,1.5,'stroke-dasharray="4 4"')+chem4_t(g.X(3)+4,24,'H₂ added',{a:'start',c:'#c0303c'});
+ s+=stroke(`M${g.X(0)} ${g.Y(2)}H${g.X(3)}V${g.Y(3)}`,chem4_B,3)+g.line(f(2,3,2.67),3.001,10,chem4_B);
  s+=g.line(f(1,1,.89),0,10,chem4_V)+g.line(f(.5,.5,.72),0,10,'#e0763a');
  s+=chem4_t(340,g.Y(2.67)-8,'H₂ 2.67',{a:'end',c:chem4_B})+chem4_t(340,g.Y(.89)-7,'N₂ 0.89',{a:'end',c:chem4_V})+chem4_t(340,g.Y(.72)+15,'NH₃ 0.72',{a:'end',c:'#a4501c'})+chem4_t(g.X(.2),g.Y(2)-7,'2.00',{a:'start',c:chem4_B})+chem4_t(g.X(.2),g.Y(1)-7,'1.00',{a:'start',c:chem4_V})+chem4_t(g.X(.2),g.Y(.5)+15,'0.50',{a:'start',c:'#a4501c'});S('c4add',s)}
 {const tube=(x,c,a)=>`<path d="M${x} 20V96a22 22 0 0 0 44 0V20" fill="#fff" stroke="${chem4_I}" stroke-width="2"/><path d="M${x+3} 48V96a19 19 0 0 0 38 0V48z" fill="${c}"/>`+chem4_t(x+22,136,a);
@@ -772,17 +693,17 @@ function chem4_ax(H,x1,y1,xs,ys,xl,yl){const X=v=>48+v/x1*292,Y=v=>H-36-v/y1*(H-
 {const tube=(x,c,a)=>chem4_r(x,52,44,92,c,20),water=(x,c)=>chem4_r(x,100,124,56,c,10);
  let s=tube(68,'#7a3b18')+tube(248,'#f3e6d8')+water(28,'rgba(239,95,107,.35)')+water(208,'rgba(47,125,225,.3)');
  s+=chem4_t(90,40,'HOT water')+chem4_t(270,40,'ICE water')+chem4_t(90,174,'dark brown: more NO₂',{s:11})+chem4_t(270,174,'pale: more N₂O₄',{s:11});
- [[38,90],[48,78],[138,88]].forEach(([x,y])=>s+=chem4_l(`M${x} ${y}q6-8 0-14`,chem4_C,2.5));
+ [[38,90],[48,78],[138,88]].forEach(([x,y])=>s+=stroke(`M${x} ${y}q6-8 0-14`,chem4_C,2.5));
  [[218,112],[310,118],[226,136]].forEach(([x,y])=>s+=chem4_r(x,y,14,14,'#fff',3));S('c4flask',s)}
-{let s=`<rect width="360" height="170" rx="12" fill="#f4f6f9"/>`+chem4_l('M40 90H320','#a8743f',6)+chem4_l('M180 76v28',chem4_I,2,'stroke-dasharray="3 3"');
- s+=chem4_cat(14,44,'point',.9)+chem4_cat(274,44,'think',.9,'j');
+{let s=`<rect width="360" height="170" rx="12" fill="#f4f6f9"/>`+stroke('M40 90H320','#a8743f',6)+stroke('M180 76v28',chem4_I,2,'stroke-dasharray="3 3"');
+ s+=toonAt('d','point',14,44,.9)+toonAt('j','think',274,44,.9);
  s+=chem4_t(62,30,'ENTHALPY',{w:900,c:chem4_V})+chem4_t(62,136,'wants lower energy',{s:11})+chem4_t(62,154,'here: N₂O₄',{s:13,c:chem4_V});
  s+=chem4_t(298,30,'ENTROPY',{w:900,c:'#0e7c75'})+chem4_t(298,136,'wants more spread',{s:11})+chem4_t(298,154,'here: 2NO₂',{s:13,c:'#0e7c75'});
  s+=chem4_ar(160,66,110,66,chem4_V)+chem4_ar(200,66,250,66,chem4_T)+chem4_t(180,122,'N₂O₄ ⇌ 2NO₂');S('c4tug',s)}
-{const syr=(x,w,c,a,n)=>{let s=chem4_r(x,50,w,44,c,4)+chem4_l(`M${x+w} 72h24M${x+w+24} 56v32`,chem4_I,4)+chem4_l(`M${x} 72h-8`,chem4_I,4);return s+chem4_t(x+w/2,40,a)+chem4_t(x+w/2,116,n,{s:11})};
+{const syr=(x,w,c,a,n)=>{let s=chem4_r(x,50,w,44,c,4)+stroke(`M${x+w} 72h24M${x+w+24} 56v32`,chem4_I,4)+stroke(`M${x} 72h-8`,chem4_I,4);return s+chem4_t(x+w/2,40,a)+chem4_t(x+w/2,116,n,{s:11})};
  S('c4syr',syr(14,74,'#e2b894','1. start','balanced')+syr(142,42,'#8a4a22','2. squeezed','darkest')+syr(248,42,'#b8784a','3. after shift','a bit paler')+chem4_t(180,146,'step 3 is still darker than step 1')+chem4_t(180,164,'2NO₂ → N₂O₄ lowers the number of molecules',{s:11}))}
-{let s=`<rect width="360" height="190" rx="12" fill="#f4f6f9"/>`+chem4_l('M30 14V168H344','#5b6576',1.5)+chem4_t(8,12,'PE',{a:'start',s:11})+chem4_t(190,184,'reaction progress →',{s:11});
- s+=chem4_l('M36 140H90C135 140 145 30 180 30S230 100 280 100H340',chem4_V,3.5)+chem4_l('M90 140C135 140 145 70 180 70S230 100 280 100',chem4_T,3.5,'stroke-dasharray="7 5"');
+{let s=`<rect width="360" height="190" rx="12" fill="#f4f6f9"/>`+stroke('M30 14V168H344','#5b6576',1.5)+chem4_t(8,12,'PE',{a:'start',s:11})+chem4_t(190,184,'reaction progress →',{s:11});
+ s+=stroke('M36 140H90C135 140 145 30 180 30S230 100 280 100H340',chem4_V,3.5)+stroke('M90 140C135 140 145 70 180 70S230 100 280 100',chem4_T,3.5,'stroke-dasharray="7 5"');
  s+=chem4_t(228,34,'no catalyst',{a:'start',c:chem4_V})+chem4_t(228,66,'with catalyst',{a:'start',c:'#0e7c75'})+chem4_ar(180,34,180,66,chem4_C)+chem4_t(65,158,'reactants',{s:11})+chem4_t(312,118,'products',{s:11});S('c4cat',s)}
 {const g=chem4_ax(170,10,1,[0,2,4,6,8,10],[],'time (s)','amount of product');
  S('c4catg',g.s+g.line(t=>.75*(1-Math.exp(-t/.8)),0,10,chem4_T)+g.line(t=>.75*(1-Math.exp(-t/2.6)),0,10,chem4_V)+chem4_t(g.X(1.6),g.Y(.82),'with catalyst',{a:'start',c:'#0e7c75'})+chem4_t(g.X(3),g.Y(.35),'without',{a:'start',c:chem4_V})+chem4_t(g.X(10),g.Y(.82),'same final level',{a:'end'}))}
@@ -790,39 +711,39 @@ function chem4_ax(H,x1,y1,xs,ys,xl,yl){const X=v=>48+v/x1*292,Y=v=>H-36-v/y1*(H-
  let s=box(10,12,130,'N₂ from air','H₂ from natural gas','#e8f1fd')+chem4_ar(142,36,196,36)+box(200,12,150,'Compressor','about 200 atm','#f0ebff');
  s+=chem4_ar(275,62,275,98)+box(200,102,150,'Reactor','Fe, 400–500 °C','#fdecee')+chem4_ar(275,152,275,188)+box(200,192,150,'Cooler','NH₃ turns liquid','#e3f6f4');
  s+=chem4_ar(198,216,144,216)+box(20,192,120,'Liquid NH₃','to fertilizer','#fff6d9');
- s+=chem4_l('M240 242v10H168V36','#e0763a',3,'stroke-dasharray="7 5"')+chem4_t(160,110,'recycle',{a:'end',c:'#a4501c'})+chem4_t(160,126,'N₂ + H₂',{a:'end',c:'#a4501c'});S('c4haber',s)}
+ s+=stroke('M240 242v10H168V36','#e0763a',3,'stroke-dasharray="7 5"')+chem4_t(160,110,'recycle',{a:'end',c:'#a4501c'})+chem4_t(160,126,'N₂ + H₂',{a:'end',c:'#a4501c'});S('c4haber',s)}
 {const X=p=>48+(p-100)/200*270+10,H=220,Y=v=>H-36-v/50*(H-60);let s=`<rect width="360" height="${H}" rx="12" fill="#f4f6f9"/>`;
- [0,10,20,30,40,50].forEach(v=>s+=chem4_l(`M48 ${Y(v)}H340`,'#d8dee8',1)+chem4_t(43,Y(v)+4,v,{a:'end',s:11,w:600}));
+ [0,10,20,30,40,50].forEach(v=>s+=stroke(`M48 ${Y(v)}H340`,'#d8dee8',1)+chem4_t(43,Y(v)+4,v,{a:'end',s:11,w:600}));
  [100,200,300].forEach(p=>s+=chem4_t(X(p),H-20,p,{s:11,w:600}));
- s+=chem4_l(`M48 20V${H-36}H340`,'#5b6576',1.5)+chem4_t(194,H-5,'pressure (atm)',{s:11})+chem4_t(8,14,'% NH₃',{a:'start',s:11});
- [[[25,36,46],chem4_B,'400 °C'],[[11,18,26],chem4_C,'500 °C']].forEach(([v,c,n])=>{s+=chem4_l(v.map((y,i)=>(i?'L':'M')+X(100+100*i)+' '+Y(y)).join(''),c,3);v.forEach((y,i)=>s+=chem4_dot(X(100+100*i),Y(y),4,c)+chem4_t(X(100+100*i)+(i?-4:8),Y(y)-9,y,{c}));s+=chem4_t(X(250),Y(v[1]+(v[2]-v[1])/2)+22,n,{c})});S('c4yield',s)}
+ s+=stroke(`M48 20V${H-36}H340`,'#5b6576',1.5)+chem4_t(194,H-5,'pressure (atm)',{s:11})+chem4_t(8,14,'% NH₃',{a:'start',s:11});
+ [[[25,36,46],chem4_B,'400 °C'],[[11,18,26],chem4_C,'500 °C']].forEach(([v,c,n])=>{s+=stroke(v.map((y,i)=>(i?'L':'M')+X(100+100*i)+' '+Y(y)).join(''),c,3);v.forEach((y,i)=>s+=chem4_dot(X(100+100*i),Y(y),4,c)+chem4_t(X(100+100*i)+(i?-4:8),Y(y)-9,y,{c}));s+=chem4_t(X(250),Y(v[1]+(v[2]-v[1])/2)+22,n,{c})});S('c4yield',s)}
 {const cell=(x,y)=>`<ellipse cx="${x}" cy="${y}" rx="30" ry="20" fill="#e4505c" stroke="${chem4_I}" stroke-width="2"/><ellipse cx="${x}" cy="${y}" rx="11" ry="7" fill="#b93642"/>`,o2=(x,y)=>chem4_dot(x,y,5,chem4_B)+chem4_dot(x+8,y,5,chem4_B);
  let s=chem4_r(6,30,110,100,'#fdecee',30)+chem4_r(244,30,110,100,'#fff6d9',20)+chem4_t(61,20,'LUNGS')+chem4_t(299,20,'MUSCLE');
  [[18,50],[40,70],[20,100],[60,48],[88,64],[70,112],[94,98],[42,116]].forEach(([x,y])=>s+=o2(x,y));s+=o2(276,66)+cell(68,88)+cell(292,106);
  s+=chem4_ar(124,62,236,62,chem4_C)+chem4_t(180,52,'loaded with O₂',{s:11})+chem4_ar(236,108,124,108,chem4_V)+chem4_t(180,126,'empty, back again',{s:11})+chem4_t(61,150,'shift right',{c:'#c0303c'})+chem4_t(299,150,'shift left',{c:chem4_V});S('c4blood',s)}
 {let s=`<rect width="360" height="180" rx="12" fill="#cfe8fb"/><path d="M0 180L90 62l34 36L214 24l70 92 26-28 50 60v32z" fill="#8d97a8" stroke="${chem4_I}" stroke-width="2"/><path d="M188 46l26-22 24 32-14-6-10 10-10-12z" fill="#fff" stroke="${chem4_I}" stroke-width="1.5"/>`;
- s+=chem4_cat(114,66,'sad',.6,'j')+chem4_t(214,16,'3000 m: 70 kPa')+chem4_t(214,150,'O₂: 15 kPa',{s:14,c:'#fff'})+chem4_t(78,170,'sea level: O₂ 21 kPa',{c:'#fff'});
+ s+=toonAt('j','sad',114,66,.6)+chem4_t(214,16,'3000 m: 70 kPa')+chem4_t(214,150,'O₂: 15 kPa',{s:14,c:'#fff'})+chem4_t(78,170,'sea level: O₂ 21 kPa',{c:'#fff'});
  [[30,30],[60,52],[140,26],[320,36],[336,70]].forEach(([x,y])=>s+=chem4_dot(x,y,4,'#fff')+chem4_dot(x+7,y,4,'#fff'));S('c4mount',s)}
 {const step=(y,a,f)=>chem4_r(50,y,260,34,f)+chem4_t(180,y+22,a,{s:13});
  let s=step(8,'CO₂(g) in the air','#fff')+chem4_ar(180,44,180,62)+step(64,'CO₂(aq) dissolved in the sea','#e8f1fd')+chem4_ar(180,100,180,118)+step(120,'H⁺(aq) + HCO₃⁻(aq)','#e3f6f4')+chem4_ar(180,156,180,174)+step(176,'2H⁺(aq) + CO₃²⁻(aq)','#f0ebff');
  s+=chem4_t(194,58,'⇌ dissolve',{a:'start',s:11})+chem4_t(194,114,'⇌ + H₂O',{a:'start',s:11})+chem4_t(194,170,'⇌ splits again',{a:'start',s:11})+chem4_t(180,232,'extra H⁺ pushes the last step back up:')+chem4_t(180,246,'less CO₃²⁻ for shells',{c:'#c0303c'});S('c4sea',s)}
 {let s=`<rect width="360" height="150" rx="12" fill="#cfe8fb"/><path d="M0 78h250v72H0z" fill="#e8d3a2"/><path d="M250 58h110v92H250z" fill="#4f95d6"/>`;
  for(let y=132;y>60;y-=19)s+=chem4_dot(240+(y%2)*8,y,13,'#8d97a8')+chem4_dot(262-(y%3)*3,y+8,10,'#a9b1bf');
- [[30,110],[80,126],[130,104],[180,128]].forEach(([x,y])=>s+=`<path d="M${x} ${y}q14-18 28 0q-14 8-28 0z" fill="#fff" stroke="${chem4_I}" stroke-width="1.5"/>`+chem4_l(`M${x+14} ${y-8}v10M${x+7} ${y-5}l4 7M${x+21} ${y-5}l-4 7`,'#9aa3b2',1));
+ [[30,110],[80,126],[130,104],[180,128]].forEach(([x,y])=>s+=`<path d="M${x} ${y}q14-18 28 0q-14 8-28 0z" fill="#fff" stroke="${chem4_I}" stroke-width="1.5"/>`+stroke(`M${x+14} ${y-8}v10M${x+7} ${y-5}l4 7M${x+21} ${y-5}l-4 7`,'#9aa3b2',1));
  s+=chem4_t(100,50,'flat clam terrace',{s:13})+chem4_t(286,40,'rock wall + sea',{s:13})+chem4_ar(280,46,258,66)+chem4_t(120,146,'clams and crushed shell',{s:11});S('c4clam',s)}
-{let s=`<rect width="360" height="140" rx="12" fill="#2b1d38"/>`+chem4_l('M70 74q-40-10-46-44M290 74q40-10 46-44',chem4_V,10);
- s+=chem4_cat(20,56,'point')+`<path d="M120 126q-6-92 60-92t60 92l-20-12-20 12-20-12-20 12-20-12z" fill="${chem4_V}" stroke="#fff" stroke-width="2"/>`+chem4_dot(160,70,10,'#fff')+chem4_dot(200,70,10,'#fff')+chem4_dot(162,72,4,chem4_I)+chem4_dot(198,72,4,chem4_I)+chem4_l('M158 92q22 14 44 0','#fff',3)+chem4_t(180,24,'THE SHIFTER',{s:16,w:900,c:'#ffe48a'})+chem4_t(300,70,'⇌',{s:36,c:'#ffe48a'})+chem4_cat(266,62,'wow',1,'j');S('c4boss',s)}
+{let s=`<rect width="360" height="140" rx="12" fill="#2b1d38"/>`+stroke('M70 74q-40-10-46-44M290 74q40-10 46-44',chem4_V,10);
+ s+=toonAt('d','point',20,56)+`<path d="M120 126q-6-92 60-92t60 92l-20-12-20 12-20-12-20 12-20-12z" fill="${chem4_V}" stroke="#fff" stroke-width="2"/>`+chem4_dot(160,70,10,'#fff')+chem4_dot(200,70,10,'#fff')+chem4_dot(162,72,4,chem4_I)+chem4_dot(198,72,4,chem4_I)+stroke('M158 92q22 14 44 0','#fff',3)+chem4_t(180,24,'THE SHIFTER',{s:16,w:900,c:'#ffe48a'})+chem4_t(300,70,'⇌',{s:36,c:'#ffe48a'})+toonAt('j','wow',266,62,1);S('c4boss',s)}
 {const g=chem4_ax(180,10,0.8,[0,5,10],[0,0.2,0.4,0.6],'time (s)','concentration (M)');
  const e=t=>Math.exp(-(t-5));
- S('c4q11',g.s+g.line(()=>.2,0,5,chem4_T)+g.line(t=>.3-.1*e(t),5,10,chem4_T)+g.line(()=>.4,0,5,chem4_C)+chem4_l(`M${g.X(5)} ${g.Y(.4)}V${g.Y(.7)}`,chem4_C,3)+g.line(t=>.6+.1*e(t),5,10,chem4_C)+chem4_t(g.X(1),g.Y(.4)-7,'B 0.40',{c:'#c0303c'})+chem4_t(g.X(1),g.Y(.2)-7,'A 0.20',{c:'#0e7c75'})+chem4_t(g.X(5)+6,g.Y(.7)+2,'0.70',{a:'start',c:'#c0303c'})+chem4_t(340,g.Y(.6)-7,'B 0.60',{a:'end',c:'#c0303c'})+chem4_t(340,g.Y(.3)+16,'A 0.30',{a:'end',c:'#0e7c75'}))}
+ S('c4q11',g.s+g.line(()=>.2,0,5,chem4_T)+g.line(t=>.3-.1*e(t),5,10,chem4_T)+g.line(()=>.4,0,5,chem4_C)+stroke(`M${g.X(5)} ${g.Y(.4)}V${g.Y(.7)}`,chem4_C,3)+g.line(t=>.6+.1*e(t),5,10,chem4_C)+chem4_t(g.X(1),g.Y(.4)-7,'B 0.40',{c:'#c0303c'})+chem4_t(g.X(1),g.Y(.2)-7,'A 0.20',{c:'#0e7c75'})+chem4_t(g.X(5)+6,g.Y(.7)+2,'0.70',{a:'start',c:'#c0303c'})+chem4_t(340,g.Y(.6)-7,'B 0.60',{a:'end',c:'#c0303c'})+chem4_t(340,g.Y(.3)+16,'A 0.30',{a:'end',c:'#0e7c75'}))}
 
 /* ---- tech tool: N2O4 <=> 2NO2, K from van 't Hoff, K = 0.36 at 100 °C ---- */
 {const $=id=>document.getElementById(id);let raf=0,from,to;
  const K=T=>.36*Math.exp(57200/8.314*(1/373.15-1/(T+273.15)));
  const draw=(n,y)=>{const Y=v=>190-v/0.35*160;let s=`<rect width="360" height="230" rx="12" fill="#f4f6f9"/>`;
-  [0,0.1,0.2,0.3].forEach(v=>s+=chem4_l(`M46 ${Y(v)}H250`,'#d8dee8',1)+chem4_t(40,Y(v)+4,v,{a:'end',s:11}));
+  [0,0.1,0.2,0.3].forEach(v=>s+=stroke(`M46 ${Y(v)}H250`,'#d8dee8',1)+chem4_t(40,Y(v)+4,v,{a:'end',s:11}));
   [[70,n,'#cbbdf2','N₂O₄'],[166,y,'#c9793f','NO₂']].forEach(([x,v,c,name])=>s+=chem4_r(x,Y(v),60,v/0.35*160,c,3)+chem4_t(x+30,Y(v)-6,v.toFixed(3),{s:13}).replace('<text ','<text paint-order="stroke" stroke="#f4f6f9" stroke-width="4" ')+chem4_t(x+30,210,name,{s:13}));
-  [[100,.04,chem4_V],[196,.12,'#8a4a12']].forEach(([x,v,c])=>s+=chem4_l(`M${x-36} ${Y(v)}h72`,c,2,'stroke-dasharray="4 3"'));
+  [[100,.04,chem4_V],[196,.12,'#8a4a12']].forEach(([x,v,c])=>s+=stroke(`M${x-36} ${Y(v)}h72`,c,2,'stroke-dasharray="4 3"'));
   s+=chem4_t(8,16,'M',{a:'start'})+chem4_t(150,224,'dashed line = starting equilibrium',{s:11,w:600});
   s+=chem4_r(278,70,56,100,'#fff',18)+`<rect x="280" y="72" width="52" height="96" rx="16" fill="#8a4a22" opacity="${Math.min(1,y/.28).toFixed(2)}"/>`+chem4_t(306,60,'flask')+chem4_t(306,190,'colour',{s:11});
   S('c4tool',s)};

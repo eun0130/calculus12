@@ -204,3 +204,7 @@ const SUBJ=[
   ['Pick your path','Each subject leads to different university programs.',['Physics 12: engineering, physics','Chemistry 12: health, chemistry, engineering','Anatomy & Physiology 12: nursing, kinesiology, medicine','Geology 12: earth science, environment, mining']]],
   ms:['Milestone 3: your Grade 12 science chosen',['Know what each subject leads to','Start its Foundations stage']]}]}
 ];
+/* chapter files that exist: ../book/<id>.html */
+const OPEN=['physf5','phys7','chem4','anat7','geol9','sci8'];
+/* a subject's stages with each chapter's file id and label (the id rule above) */
+const chapters=s=>{let u=0;return s.st.map(t=>({...t,list:t.ch.map((c,i)=>{const p=t.k==='g'?'':t.k[0],n=p==='u'?++u:i+1;return {c,id:s.id+p+n,label:p.toUpperCase()+n}})}))};

@@ -6,82 +6,6 @@
 <title>Chapter 6: The chain rule</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=STIX+Two+Text:ital,wght@0,500;1,500&family=Bangers&display=swap">
 <link rel="stylesheet" href="book.css">
-<style>
-/* comic parts (mock-up; move to book.css when approved) */
-.pg{background:radial-gradient(#e9eef5 1px,transparent 1.2px) 0 0/12px 12px,#fff}
-.cm{border:2.5px solid #1d2433;border-radius:10px;background:#fff;padding:10px;box-shadow:3px 3px 0 #1d2433}
-.cm+.cm{margin-top:12px}
-.nar{display:inline-block;background:var(--sun);border:2px solid #1d2433;font-weight:800;font-size:13px;padding:2px 8px;border-radius:4px;transform:rotate(-1deg);margin-bottom:6px}
-.say{display:flex;gap:8px;align-items:flex-end;margin-top:8px}
-.say.j{flex-direction:row-reverse}
-.say>svg{flex:none;width:62px;height:62px}
-.say.big>svg{width:96px;height:96px}
-.say>div{position:relative;background:#fff;border:2px solid #1d2433;border-radius:18px;padding:7px 11px;font-size:15px;line-height:1.5;max-width:calc(100% - 70px)}
-.say.big>div{max-width:calc(100% - 104px)}
-.say.d>div{border-bottom-left-radius:4px;background:#eafaf8}
-.say.j>div{border-bottom-right-radius:4px;background:#fff7e0}
-.say>div b.who{display:block;font-size:11px;letter-spacing:.04em;color:var(--dim)}
-.say.shout>div{border-width:3px;font-weight:700}
-.sfx{font-family:Bangers,Impact,sans-serif;letter-spacing:1px;color:var(--coral);font-size:30px;line-height:1;-webkit-text-stroke:1px #1d2433;transform:rotate(-6deg);display:inline-block}
-.sfx.s{font-size:22px}
-.board{background:#21473f;color:#f3f7f1;border:6px solid #a8743f;border-radius:8px;padding:12px;box-shadow:3px 3px 0 #1d2433;font-size:15px}
-.board h4{font-family:Bangers,Impact,sans-serif;letter-spacing:1px;font-size:22px;color:#ffe48a;font-weight:400}
-.board .m{color:#fff}
-.board .eq{font-size:1.3em}
-.board .fr>span:first-child{border-color:#fff}
-.board .rt>span{border-color:#fff}
-.board small{color:#cfe3d8}
-.thought{border-style:dashed}
-.cover{background:linear-gradient(160deg,#16a39a,#37c6b6 60%,#ffe48a);color:#fff;text-align:left;position:relative}
-.cover h1{font-family:Bangers,Impact,sans-serif;letter-spacing:1.5px;font-size:46px;line-height:.95;font-weight:400;-webkit-text-stroke:1.2px #1d2433;color:#fff}
-.cover .ep{font-weight:900;font-size:15px;color:#1d2433;background:#fff;border:2px solid #1d2433;display:inline-block;padding:1px 8px;border-radius:4px}
-.cover .six{position:absolute;right:12px;top:4px;font-family:Bangers,Impact,sans-serif;font-size:84px;line-height:1;color:#ffe48a;-webkit-text-stroke:2px #1d2433}
-.cast{display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:13px}
-.cast>div{display:flex;gap:6px;align-items:center;background:var(--card);border-radius:10px;padding:6px}
-.cast svg{width:52px;height:52px;flex:none}
-.mc .fb svg{width:36px;height:36px;float:left;margin:0 6px 0 0}
-.ex{box-shadow:3px 3px 0 #1d2433;border:2.5px solid #1d2433}
-.ex h4 em{font-style:normal;font-size:11px;font-weight:800;color:#fff;background:var(--violet);border-radius:5px;padding:1px 6px;margin-left:4px;vertical-align:2px}
-.ex h4 em.on{background:var(--teal)}.ex h4 em.tr{background:var(--coral)}
-.prob{background:#fff;border:2.5px solid #1d2433;border-radius:10px;padding:10px;box-shadow:3px 3px 0 #1d2433}
-.warn{box-shadow:3px 3px 0 #1d2433}
-.together,.further{box-shadow:3px 3px 0 #1d2433;border:2.5px solid #1d2433}
-.further{border-radius:10px}
-/* wrong and right formulas: red with a cross, green with a tick */
-.w6no{color:#d23c4a;font-weight:700}.w6no::before{content:"✗ ";font-weight:900}
-.w6yes{color:var(--teal2);font-weight:700}.w6yes::before{content:"✓ ";font-weight:900}
-.w6ok{display:none;margin-top:8px;color:var(--teal2);font-weight:700}
-/* exact statements and the proof */
-.thm{border:2.5px solid #1d2433;border-radius:10px;background:#f7f4ff;box-shadow:3px 3px 0 #1d2433;overflow:hidden}
-.thm h4{background:var(--violet);color:#fff;padding:6px 12px;font-size:15.5px}
-.thm>div{padding:10px 12px;font-size:15px}
-.proof{border:2.5px dashed var(--violet);border-radius:10px;padding:10px 12px;background:#fff;font-size:14.5px}
-.proof h4{color:var(--violet);font-size:15.5px}
-.proof ol{padding-left:20px;display:grid;gap:5px;margin-top:6px}
-.proof .qed{text-align:right;font-weight:800;color:var(--violet)}
-/* little star counter, nothing is stored */
-.w6stars{display:inline-block;margin-left:8px;font-size:12px;font-weight:800;color:#8a5a00;background:#fff3c4;border:1.5px solid #e79b00;border-radius:99px;padding:0 8px;vertical-align:3px}
-.tblx td,.tblx th{font-family:"STIX Two Text",serif;font-size:15px}
-.tblx .hot{background:#fff07a;font-weight:700}
-.tblx .dec{color:#b9a0a3;text-decoration:none}
-/* boss battle and chapter clear */
-.boss .strip{background:linear-gradient(90deg,#3a1d2b,#7a2335);color:#fff}
-.boss .strip h1{color:#ffe48a;font-family:Bangers,Impact,sans-serif;letter-spacing:1.5px;font-weight:400;font-size:30px}
-.boss .strip small{color:#ffc0c8}.boss .strip .n{color:#ffe48a;font-size:30px}
-.boss .prob{border-color:#7a2335;box-shadow:3px 3px 0 #7a2335}
-.hp{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:800;color:#7a2335}
-.hp i{flex:1;height:10px;border:2px solid #1d2433;border-radius:6px;background:linear-gradient(90deg,#ef5f6b var(--hp,100%),#fff 0)}
-.clear{text-align:center;background:linear-gradient(160deg,#ffe48a,#fff 70%)}
-.clear .sfx{font-size:40px}
-.tool .read b{font-size:17px}
-.ex h4 em{white-space:nowrap}
-.ex .sol>b{color:var(--coral);margin-right:6px}
-.mc .fb .m{white-space:normal}
-.mc{grid-template-columns:minmax(0,1fr)}
-.ready{padding:8px 12px}.ready h4{font-size:15px;margin-bottom:2px}
-.review .prob{padding:8px 10px}.review .mc{gap:5px;margin-top:6px}.review .mc button{padding:5px 10px}
-.tool label{font-size:14px;font-weight:700;display:block;margin-top:6px}
-</style>
 </head>
 <body>
 <div id="book">
@@ -165,7 +89,7 @@
 
 <!-- 3 episode 1: gears -->
 <section class="pg" data-t="01 Gears: why we multiply" data-day="d26" data-ep="1">
- <div class="strip"><div class="n">01</div><div><small>Episode 1 ★ weak spot <span class="w6stars" data-ep="1"></span></small><h1>Gears: why we multiply</h1></div></div>
+ <div class="strip"><div class="n">01</div><div><small>Episode 1 ★ weak spot <span class="stars" data-ep="1"></span></small><h1>Gears: why we multiply</h1></div></div>
  <a class="les" href="../lesson.html#d26"><b>Lesson</b>Day 26: practise with steps, drills and a test ›</a>
  <div class="goal"><b>Learning<br>goal</b><div>Explain why the rate of a chain is the rates multiplied, and check it with numbers.</div></div>
  <p class="lead">Often one change causes a second change, and that causes a third. Bikes, money, balloons, even AI training: to get the last rate from the first, we multiply.</p>
@@ -298,7 +222,7 @@
 <!-- 8 practice -->
 <section class="pg" data-t="01 Practice" data-ep="1">
  <div class="prob"><div class="goalmini">You can multiply rates in a chain.</div>
-  <h4>Problem 1 &nbsp;Warm up <span class="w6stars" data-ep="1"></span></h4>
+  <h4>Problem 1 &nbsp;Warm up <span class="stars" data-ep="1"></span></h4>
   <div class="parts">
    <div class="part">(1) A→B is ×5, B→C is ×3. Turns of C per turn of A? <button class="reveal" data-a="#5 × 3 = 15#, not 8.">Answer</button></div>
    <div class="part">(2) 1 dollar = 4 Moons, 1 Moon = 25 Stars. Stars for 3 dollars? <button class="reveal" data-a="#3 × 4 × 25 = 300# Stars.">Answer</button></div>
@@ -329,7 +253,7 @@
   <p style="margin-top:8px"><b>1</b> Expand: <m>y = 9x^2 + 6x + 1</m>, so <m>y′ =</m> <span class="blank" data-k="18x + 6"></span></p>
   <p><b>2</b> Chain: outside <m>u^2</m> gives <m>2u</m>, inside slope <span class="blank" data-k="3"></span>, so <m>y′ = 2(3x + 1) ·</m> <span class="blank" data-k="3"></span> <m>=</m> <span class="blank" data-k="18x + 6"></span></p>
   <div class="picks"><button>18x + 6</button><button>3</button><button>18x + 6</button><button>3</button><button>6x + 2</button><button>1</button></div>
-  <p class="w6ok">Both ways give 18x + 6. The chain rule agrees.</p>
+  <p class="done">Both ways give 18x + 6. The chain rule agrees.</p>
  </div>
  <div class="cm">
   <span class="nar">Next day, on the quiz</span>
@@ -337,8 +261,8 @@
   <div class="say d shout" data-mood="sad"><div><span class="sfx">Beep!</span> You added the gears.</div></div>
  </div>
  <div class="warn"><h4>Common mistake: adding the rates</h4>
-  <p class="w6no"><m>\frac{dy}{dx} = \frac{dy}{du} + \frac{du}{dx}</m></p>
-  <p class="w6yes"><m>\frac{dy}{dx} = \frac{dy}{du} · \frac{du}{dx}</m></p>
+  <p class="no"><m>\frac{dy}{dx} = \frac{dy}{du} + \frac{du}{dx}</m></p>
+  <p class="yes"><m>\frac{dy}{dx} = \frac{dy}{du} · \frac{du}{dx}</m></p>
   <p style="font-size:14.5px">Adding gives 11, but the table step gives 24.09, and <m>8 × 3 = 24</m>. <b>Rule:</b> rates in a chain multiply.</p>
  </div>
  <div class="further"><div class="tag">Think further</div>
@@ -350,7 +274,7 @@
 
 <!-- 9 episode 2: inside and outside -->
 <section class="pg" data-t="02 Inside and outside" data-day="d27" data-ep="2">
- <div class="strip"><div class="n">02</div><div><small>Episode 2 ★ weak spot <span class="w6stars" data-ep="2"></span></small><h1>Inside and outside</h1></div></div>
+ <div class="strip"><div class="n">02</div><div><small>Episode 2 ★ weak spot <span class="stars" data-ep="2"></span></small><h1>Inside and outside</h1></div></div>
  <a class="les" href="../lesson.html#d27"><b>Lesson</b>Day 27: spot the outside and inside ›</a>
  <div class="goal"><b>Learning<br>goal</b><div>Split a function into an inside and an outside, then differentiate it with the chain rule.</div></div>
  <p class="lead">Every chain-rule question starts here. If you split it right, the rest is the power rule you already know.</p>
@@ -483,7 +407,7 @@
 <!-- 14 practice -->
 <section class="pg" data-t="02 Practice" data-ep="2">
  <div class="prob"><div class="goalmini">You can name the inside and the outside.</div>
-  <h4>Problem 4 &nbsp;Name the layers <span class="w6stars" data-ep="2"></span></h4>
+  <h4>Problem 4 &nbsp;Name the layers <span class="stars" data-ep="2"></span></h4>
   <div class="parts">
    <div class="part">(1) <m>(x^3 − 2)^4</m> <button class="reveal" data-a="inside #x^3 − 2#, outside #u^4#">Answer</button></div>
    <div class="part">(2) <m>\sqrt{5x − 1}</m> <button class="reveal" data-a="inside #5x − 1#, outside #\sqrt{u}#">Answer</button></div>
@@ -509,15 +433,15 @@
   <p><b>2</b> Inside slope: <span class="blank" data-k="2x"></span></p>
   <p><b>3</b> Multiply: <m>y′ =</m> <span class="blank" data-k="8x(x² + 5)³"></span></p>
   <div class="picks"><button>4(2x)³</button><button>8x(x² + 5)³</button><button>2x</button><button>4(x² + 5)³</button><button>x² + 5</button></div>
-  <p class="w6ok">Outside slope times inside slope: 8x(x² + 5)³.</p>
+  <p class="done">Outside slope times inside slope: 8x(x² + 5)³.</p>
  </div>
  <div class="cm">
   <div class="say j" data-mood="happy"><div><m>\frac{d}{dx}(x^2 + 5)^4 = 4(2x)^3</m>. I differentiated the inside, inside!</div></div>
   <div class="say d big" data-mood="facepalm"><div>The inside stays <b>whole</b> in the outside slope. Its slope goes <b>outside</b>, as a factor.</div></div>
  </div>
  <div class="warn"><h4>Common mistake: changing the inside</h4>
-  <p class="w6no"><m>4(2x)^3</m></p>
-  <p class="w6yes"><m>4(x^2 + 5)^3 · 2x</m></p>
+  <p class="no"><m>4(2x)^3</m></p>
+  <p class="yes"><m>4(x^2 + 5)^3 · 2x</m></p>
   <p style="font-size:14.5px">At <m>x = 1</m>: the wrong one gives <m>4 · 8 = 32</m>. The right one gives <m>4 · 216 · 2 = 1728</m>, and a tiny step agrees. <b>Rule:</b> keep the inside whole, then multiply by <m>u′</m>.</p>
  </div>
  <div class="further"><div class="tag">Think further</div>
@@ -528,7 +452,7 @@
 
 <!-- 15 episode 3: powers and roots -->
 <section class="pg" data-t="03 Powers and roots" data-day="d28" data-ep="3">
- <div class="strip"><div class="n">03</div><div><small>Episode 3 ★ weak spot <span class="w6stars" data-ep="3"></span></small><h1>Powers and roots</h1></div></div>
+ <div class="strip"><div class="n">03</div><div><small>Episode 3 ★ weak spot <span class="stars" data-ep="3"></span></small><h1>Powers and roots</h1></div></div>
  <a class="les" href="../lesson.html#d28"><b>Lesson</b>Day 28: practise powers and roots ›</a>
  <div class="goal"><b>Learning<br>goal</b><div>Differentiate any power, root or “one over” of a function, and use it for tangent lines.</div></div>
  <p class="lead">Roots and fractions show up in every physics formula and every exam. They are powers wearing a mask.</p>
@@ -666,7 +590,7 @@
 <!-- 21 practice -->
 <section class="pg" data-t="03 Practice" data-ep="3">
  <div class="prob"><div class="goalmini">You can differentiate powers and roots of functions.</div>
-  <h4>Problem 6 &nbsp;Differentiate <span class="w6stars" data-ep="3"></span></h4>
+  <h4>Problem 6 &nbsp;Differentiate <span class="stars" data-ep="3"></span></h4>
   <div class="parts">
    <div class="part">(1) <m>(3x − 1)^{−2}</m> <button class="reveal" data-a="#−2(3x − 1)^{−3} · 3 = −6(3x − 1)^{−3}#">Answer</button></div>
    <div class="part">(2) <m>\sqrt{4x + 1}</m> <button class="reveal" data-a="#\frac{4}{2\sqrt{4x + 1}} = \frac{2}{\sqrt{4x + 1}}#">Answer</button></div>
@@ -693,15 +617,15 @@
   <p><b>3</b> Inside slope <m>2x =</m> <span class="blank" data-k="6"></span></p>
   <p><b>4</b> Multiply: slope <m>=</m> <span class="blank" data-k="3/5"></span></p>
   <div class="picks"><button>9</button><button>6</button><button>3/5</button><button>25</button><button>1/5</button><button>1/10</button></div>
-  <p class="w6ok">1/10 × 6 = 3/5. Same as x/√(x² + 16) = 3/5.</p>
+  <p class="done">1/10 × 6 = 3/5. Same as x/√(x² + 16) = 3/5.</p>
  </div>
  <div class="cm">
   <div class="say j" data-mood="happy"><div><m>\frac{d}{dx}\sqrt{x^2 + 1} = \frac{1}{2\sqrt{x}}</m>. Root rule, done.</div></div>
   <div class="say d shout" data-mood="sad"><div><span class="sfx">Beep!</span> You swapped the inside for <m>x</m>, and lost <m>u′</m>.</div></div>
  </div>
  <div class="warn"><h4>Common mistake: the inside goes missing</h4>
-  <p class="w6no"><m>\frac{1}{2\sqrt{x}}</m></p>
-  <p class="w6yes"><m>\frac{2x}{2\sqrt{x^2 + 1}} = \frac{x}{\sqrt{x^2 + 1}}</m></p>
+  <p class="no"><m>\frac{1}{2\sqrt{x}}</m></p>
+  <p class="yes"><m>\frac{2x}{2\sqrt{x^2 + 1}} = \frac{x}{\sqrt{x^2 + 1}}</m></p>
   <p style="font-size:14.5px">At <m>x = 1</m>: wrong gives 0.5, right gives <m>\frac{1}{\sqrt{2}} ≈ 0.71</m>, and a tiny step gives 0.71. <b>Rule:</b> keep <m>u</m> whole under the root, then times <m>u′</m>.</p>
  </div>
  <div class="further"><div class="tag">Think further</div>
@@ -712,7 +636,7 @@
 
 <!-- 22 episode 4: product, quotient and chain -->
 <section class="pg" data-t="04 Product, quotient and chain" data-day="d29" data-ep="4">
- <div class="strip"><div class="n">04</div><div><small>Episode 4 ★ weak spot <span class="w6stars" data-ep="4"></span></small><h1>Product, quotient and chain</h1></div></div>
+ <div class="strip"><div class="n">04</div><div><small>Episode 4 ★ weak spot <span class="stars" data-ep="4"></span></small><h1>Product, quotient and chain</h1></div></div>
  <a class="les" href="../lesson.html#d29"><b>Lesson</b>Day 29: chain with product and quotient ›</a>
  <div class="goal"><b>Learning<br>goal</b><div>Choose the right rule first, then use the chain rule inside the product or quotient rule.</div></div>
  <p class="lead">Real formulas mix everything: a power times a root, a fraction to a power. One question sorts them all.</p>
@@ -837,7 +761,7 @@
 <!-- 28 practice -->
 <section class="pg" data-t="04 Practice" data-ep="4">
  <div class="prob"><div class="goalmini">You pick the first rule and use it.</div>
-  <h4>Problem 8 &nbsp;Pick, then go <span class="w6stars" data-ep="4"></span></h4>
+  <h4>Problem 8 &nbsp;Pick, then go <span class="stars" data-ep="4"></span></h4>
   <div class="parts">
    <div class="part">(1) First rule for <m>x^3(2x + 1)^4</m>? <button class="reveal" data-a="Product (times is last).">Answer</button></div>
    <div class="part">(2) First rule for <m>\sqrt{\frac{x}{x + 2}}</m>? <button class="reveal" data-a="Chain (the root is last). The quotient rule is for the inside.">Answer</button></div>
@@ -862,11 +786,11 @@
   <p style="margin-top:8px"><b>1</b> <m>y′ = 1 ·</m> <span class="blank" data-k="(x + 1)²"></span> <m>+ x ·</m> <span class="blank" data-k="2(x + 1)"></span></p>
   <p><b>2</b> Take out <m>(x + 1)</m>: <m>y′ = (x + 1)(</m><span class="blank" data-k="3x + 1"></span><m>)</m></p>
   <div class="picks"><button>2(x + 1)</button><button>2x + 1</button><button>(x + 1)²</button><button>3x + 1</button><button>2x</button></div>
-  <p class="w6ok">(x + 1) + 2x = 3x + 1. So y′ = (x + 1)(3x + 1).</p>
+  <p class="done">(x + 1) + 2x = 3x + 1. So y′ = (x + 1)(3x + 1).</p>
  </div>
  <div class="warn"><h4>Common mistake: chain first when times is last</h4>
-  <p class="w6no"><m>(x(2x − 1)^3)′ = 3(2x − 1)^2 · 2</m></p>
-  <p class="w6yes"><m>(2x − 1)^3 + x · 6(2x − 1)^2</m></p>
+  <p class="no"><m>(x(2x − 1)^3)′ = 3(2x − 1)^2 · 2</m></p>
+  <p class="yes"><m>(2x − 1)^3 + x · 6(2x − 1)^2</m></p>
   <p style="font-size:14.5px">At <m>x = 1</m>: wrong gives 6, right gives <m>1 + 6 = 7</m>, and a tiny step gives 7. <b>Rule:</b> find the last operation; use its rule first.</p>
  </div>
  <div class="further"><div class="tag">Think further</div>
@@ -1053,7 +977,7 @@
  <div class="strip"><div class="n">☠</div><div><small>Challenge 21–25</small><h1>Boss battle!</h1></div></div>
  <div class="cm">
   <svg class="fig" viewBox="0 0 360 150" id="bossArt"></svg>
-  <div class="hp">BOSS HP <i id="w6hp"></i></div>
+  <div class="hp">BOSS HP <i></i></div>
   <div class="say d" data-mood="point"><div>Bracketron! Each problem you crack takes off one fifth of its HP.</div></div>
  </div>
  <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>21 &nbsp;The quick proof divides by <m>Δu</m>. When is that a problem, and what fixes it?</h4>
@@ -1085,7 +1009,7 @@
  <div class="cm clear">
   <span class="sfx">Chapter clear!</span>
   <svg class="fig" viewBox="0 0 360 122" id="clearArt"></svg>
-  <p style="font-weight:700">Stars this chapter: <span id="w6total">0</span></p>
+  <p style="font-weight:700">Stars this chapter: <span class="startotal">0</span></p>
   <div class="say j" data-mood="proud"><div>Brackets are just layers. Last step first, outside slope, times inside slope!</div></div>
   <div class="say d" data-mood="laugh"><div>Next, Chapter 7: the slopes of <m>e^x</m>, <m>ln x</m> and <m>log x</m>. Your chain rule comes too.</div></div>
  </div>
@@ -1095,100 +1019,34 @@
 
 <nav id="bar"><button id="prev">‹</button><button id="cbtn">Contents</button><span id="pno"></span><button class="nx" id="next">Next ›</button></nav>
 <div id="toc"><div><h3>Contents</h3><div id="tocl"></div></div></div>
-<span id="tgOk" hidden></span>
 <script src="book.js"></script>
+<script src="toon.js"></script>
 <script>
-/* the two characters. who: j = Jun, d = Professor Delta.
-   mood: happy, think, confused, wow, point, sad, proud, laugh, facepalm, cheer */
-function w6_face(mood,cx,cy,ink){
- const arc=`<path d="M${cx-10} ${cy-2}q4-5 8 0M${cx+2} ${cy-2}q4-5 8 0" stroke="${ink}" stroke-width="2.5" fill="none" stroke-linecap="round"/>`;
- const eyes={happy:arc,proud:arc,cheer:arc,
-  wow:`<circle cx="${cx-6}" cy="${cy-2}" r="4.5" fill="#fff" stroke="${ink}" stroke-width="2"/><circle cx="${cx+6}" cy="${cy-2}" r="4.5" fill="#fff" stroke="${ink}" stroke-width="2"/><circle cx="${cx-6}" cy="${cy-2}" r="2" fill="${ink}"/><circle cx="${cx+6}" cy="${cy-2}" r="2" fill="${ink}"/>`,
-  sad:`<path d="M${cx-10} ${cy-4}l7 2M${cx+10} ${cy-4}l-7 2" stroke="${ink}" stroke-width="2.5" stroke-linecap="round"/><circle cx="${cx-6}" cy="${cy}" r="2" fill="${ink}"/><circle cx="${cx+6}" cy="${cy}" r="2" fill="${ink}"/>`,
-  laugh:`<path d="M${cx-10} ${cy-5}l6 3-6 3M${cx+10} ${cy-5}l-6 3 6 3" stroke="${ink}" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`,
-  facepalm:''}[mood]??`<circle cx="${cx-6}" cy="${cy-2}" r="2.6" fill="${ink}"/><circle cx="${cx+6}" cy="${cy-2}" r="2.6" fill="${ink}"/>`;
- const open=`<path d="M${cx-8} ${cy+6}h16q0 10-8 10q-8 0-8-10z" fill="${ink}"/><path d="M${cx-4} ${cy+13}q4-4 8 0" fill="#ef5f6b"/>`;
- const mouth={happy:`<path d="M${cx-7} ${cy+7}q7 8 14 0" stroke="${ink}" stroke-width="2.5" fill="#fff" stroke-linecap="round"/>`,wow:`<ellipse cx="${cx}" cy="${cy+9}" rx="4" ry="5" fill="${ink}"/>`,
-  confused:`<path d="M${cx-6} ${cy+9}q3-3 6 0t6 0" stroke="${ink}" stroke-width="2.3" fill="none" stroke-linecap="round"/>`,sad:`<path d="M${cx-6} ${cy+11}q6-6 12 0" stroke="${ink}" stroke-width="2.5" fill="none" stroke-linecap="round"/>`,
-  think:`<path d="M${cx-4} ${cy+9}h8" stroke="${ink}" stroke-width="2.5" stroke-linecap="round"/>`,point:`<path d="M${cx-6} ${cy+7}q6 6 12 0" stroke="${ink}" stroke-width="2.5" fill="none" stroke-linecap="round"/>`,
-  proud:`<path d="M${cx-9} ${cy+6}q9 9 18-2" stroke="${ink}" stroke-width="2.6" fill="none" stroke-linecap="round"/>`,laugh:open,cheer:open,
-  facepalm:`<path d="M${cx-5} ${cy+11}q2.5-3 5 0t5 0" stroke="${ink}" stroke-width="2.3" fill="none" stroke-linecap="round"/>`}[mood]||'';
- return eyes+mouth}
-function w6_char(who,mood){
- const ink='#1d2433',J=who==='j';
- const extra={confused:`<text x="64" y="20" font-size="18" font-weight="900" fill="#ef5f6b">?</text>`,wow:`<path d="M66 8l2 9M74 14l-6 5M60 6l3 9" stroke="#ef5f6b" stroke-width="2.5" stroke-linecap="round"/>`,
-  think:`<circle cx="68" cy="14" r="3" fill="#cfd6e2"/><circle cx="74" cy="6" r="4.5" fill="#cfd6e2"/>`,sad:`<path d="M66 30q3 6 0 9q-3-3 0-9z" fill="#7cc4ff"/>`,
-  proud:`<path d="M70 4l2 5 5 1-4 3 1 5-4-3-4 3 1-5-4-3 5-1z" fill="#ffc93c" stroke="${ink}" stroke-width="1"/>`,
-  laugh:`<text x="56" y="16" font-family="Bangers,Impact,sans-serif" font-size="14" fill="#ef5f6b">HA!</text>`,
-  facepalm:`<path d="M8 26q3 6 0 9q-3-3 0-9z" fill="#7cc4ff"/>`,
-  cheer:`<path d="M4 10l3 3M76 10l-3 3M40 0v4" stroke="#ffc93c" stroke-width="2.5" stroke-linecap="round"/>`}[mood]||'';
- if(J){
-  const arm=mood==='point'||mood==='happy'?`<path d="M62 78l8-16" stroke="#ffd9b8" stroke-width="6" stroke-linecap="round"/>`:
-   mood==='proud'?`<path d="M62 74l12-22" stroke="#ffd9b8" stroke-width="6" stroke-linecap="round"/><path d="M72 46l4 0 0 7" stroke="#ffd9b8" stroke-width="5" stroke-linecap="round" fill="none"/>`:
-   mood==='cheer'?`<path d="M18 72L6 40M62 72l12-32" stroke="#ffd9b8" stroke-width="6" stroke-linecap="round"/>`:'';
-  const palm=mood==='facepalm'?`<path d="M64 80L50 44" stroke="#ffd9b8" stroke-width="7" stroke-linecap="round"/><ellipse cx="41" cy="35" rx="15" ry="8" fill="#ffd9b8" stroke="${ink}" stroke-width="1.6"/><path d="M30 31v7M35 30v9M40 30v9M45 30v9" stroke="#e8b996" stroke-width="1.4"/>`:'';
-  return `<path d="M14 80q0-22 26-22t26 22z" fill="#2f7de1" stroke="${ink}" stroke-width="2"/><circle cx="40" cy="36" r="21" fill="#ffd9b8" stroke="${ink}" stroke-width="2"/><path d="M19 32q2-20 21-20q19 0 21 20l-6-7-4 6-5-8-5 8-5-8-4 7z" fill="#2b2b38" stroke="${ink}" stroke-width="1.5" stroke-linejoin="round"/><circle cx="26" cy="44" r="3" fill="#ffb3a1" opacity=".7"/><circle cx="54" cy="44" r="3" fill="#ffb3a1" opacity=".7"/>${w6_face(mood,40,38,ink)}${arm}${palm}${extra}`}
- const paw=mood==='point'?`<path d="M70 60l8-14" stroke="${ink}" stroke-width="3" stroke-linecap="round"/><circle cx="78" cy="45" r="2.5" fill="#fff" stroke="${ink}"/>`:
-  mood==='cheer'?`<path d="M14 64L4 42M66 64l10-22" stroke="#16a39a" stroke-width="6" stroke-linecap="round"/><path d="M14 64L4 42M66 64l10-22" stroke="${ink}" stroke-width="1.2" fill="none"/>`:
-  mood==='facepalm'?`<path d="M66 72L50 48" stroke="#16a39a" stroke-width="7" stroke-linecap="round"/><ellipse cx="40" cy="45" rx="16" ry="8" fill="#16a39a" stroke="${ink}" stroke-width="1.8"/><path d="M31 41v7M37 40v9M43 40v9M49 41v7" stroke="#0e7c75" stroke-width="1.4"/>`:'';
- return `<path d="M40 8L74 74H6Z" fill="#16a39a" stroke="${ink}" stroke-width="2.5" stroke-linejoin="round"/><path d="M24 30l-6-14 13 8M56 30l6-14-13 8" fill="#16a39a" stroke="${ink}" stroke-width="2" stroke-linejoin="round"/><path d="M27 62q13 8 26 0" stroke="#0e7c75" stroke-width="2" fill="none"/>
- <circle cx="33" cy="45" r="7" fill="#fff" stroke="${ink}" stroke-width="2"/><circle cx="47" cy="45" r="7" fill="#fff" stroke="${ink}" stroke-width="2"/>${w6_face(mood,40,47,ink).replace(/r="2.6"/g,'r="2.2"')}<path d="M22 52l-12-2M22 56l-12 2M58 52l12-2M58 56l12 2" stroke="${ink}" stroke-width="1.4"/>${paw}${extra}`}
-document.querySelectorAll('.say').forEach(s=>{const who=s.classList.contains('j')?'j':'d';s.insertAdjacentHTML('afterbegin',`<svg viewBox="0 0 80 80" aria-hidden="true">${w6_char(who,s.dataset.mood||'happy')}</svg>`)});
-document.querySelectorAll('svg[data-who]').forEach(s=>s.innerHTML=w6_char(s.dataset.who,s.dataset.mood));
-/* a choice shows Jun's or Delta's face with the reason */
-document.querySelectorAll('.mc').forEach(g=>g.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{const fb=g.querySelector('.fb'),r='r' in b.dataset;fb.insertAdjacentHTML('afterbegin',`<svg viewBox="0 0 80 80">${w6_char(r?'j':'d',r?'proud':'point')}</svg>`)})));
-/* each Together box shows its own message when its blanks are full */
-document.querySelectorAll('.together').forEach(t=>t.addEventListener('click',()=>{const bl=[...t.querySelectorAll('.blank')];if(bl.every(x=>x.classList.contains('ok')))t.querySelector('.w6ok').style.display='block'}));
-/* stars: one for each answer opened or choice got right, per episode; boss HP; nothing is stored */
-{const ep=p=>p.closest('.pg').dataset.ep,tot={},got={};let all=0;const boss=document.querySelector('.boss');let hit=0;
- const show=()=>{document.querySelectorAll('.w6stars').forEach(s=>s.textContent=`★ ${got[s.dataset.ep]||0} / ${tot[s.dataset.ep]}`);w6total.textContent=all;w6hp.style.setProperty('--hp',(100-20*hit)+'%')};
- const win=el=>{if(el.dataset.w6)return;el.dataset.w6=1;const e=ep(el);if(e)got[e]=(got[e]||0)+1;all++;if(boss.contains(el))hit=Math.min(5,hit+1);show()};
- document.querySelectorAll('.reveal').forEach(b=>{const e=ep(b);if(e)tot[e]=(tot[e]||0)+1;b.addEventListener('click',()=>win(b))});
- document.querySelectorAll('.mc').forEach(g=>{const e=ep(g);if(e)tot[e]=(tot[e]||0)+1;g.querySelectorAll('[data-r]').forEach(b=>b.addEventListener('click',()=>win(g)))});
- show()}
-
-/* picture helpers */
-/* a gear with n teeth of pitch p (arc length per tooth); teeth of every gear have the same size, so they mesh */
-function w6_gear(cx,cy,n,p,col,rot=0){const r=n*p/(2*Math.PI),h=p*.5,T=2*Math.PI/n,P=[];
- for(let k=0;k<n;k++){const c=rot+k*T,pt=(R,a)=>`${(cx+R*Math.cos(a)).toFixed(1)},${(cy+R*Math.sin(a)).toFixed(1)}`;P.push(pt(r-h/2,c-.27*T),pt(r+h/2,c-.15*T),pt(r+h/2,c+.15*T),pt(r-h/2,c+.27*T))}
- return `<polygon points="${P.join(' ')}" fill="${col}" stroke="#1d2433" stroke-width="1.5" stroke-linejoin="round"/><circle cx="${cx}" cy="${cy}" r="${Math.max(2.5,r*.28).toFixed(1)}" fill="#fff" stroke="#1d2433" stroke-width="1.5"/>`}
-/* rotation for gear 2 (n2 teeth) to the right of gear 1 (n1 teeth, rotation r1): a gap faces each tooth */
-const w6_mesh=(n1,r1,n2)=>{const T1=2*Math.PI/n1,T2=2*Math.PI/n2;let f=((-r1)/T1)%1;if(f<0)f+=1;return Math.PI-(f+.5)*T2};
-const w6_rad=(n,p)=>n*p/(2*Math.PI);
-/* tick marks and labels on a plot(): xs, ys are [value, label] */
-function w6_ax(p,H,xs,ys){const y0=Math.min(Math.max(p.Y(0),10),H-12),x0=Math.min(Math.max(p.X(0),20),340);let s='<g font-size="11" font-weight="700" fill="#5b6576">';
- xs.forEach(([v,l])=>{s+=`<path d="M${p.X(v)} ${y0-4}v8" stroke="#5b6576" stroke-width="1.5"/><text x="${p.X(v)}" y="${y0+15}" text-anchor="middle">${l}</text>`});
- ys.forEach(([v,l])=>{s+=`<path d="M${x0-4} ${p.Y(v)}h8" stroke="#5b6576" stroke-width="1.5"/><text x="${x0-7}" y="${p.Y(v)+4}" text-anchor="end">${l}</text>`});return s+'</g>'}
-const w6_dot=(p,x,y,c='#ef5f6b')=>`<circle cx="${p.X(x)}" cy="${p.Y(y)}" r="5" fill="${c}" stroke="#1d2433" stroke-width="1.2"/>`;
-const w6_seg=(p,x1,y1,x2,y2,c='#ef5f6b',w=2.5,d='')=>`<path d="M${p.X(x1)} ${p.Y(y1)}L${p.X(x2)} ${p.Y(y2)}" stroke="${c}" stroke-width="${w}" ${d?`stroke-dasharray="${d}"`:''}/>`;
-const w6_t=(x,y,t,o='')=>`<text x="${x}" y="${y}" font-size="12" font-weight="800" ${o}>${t}</text>`;
-const AR=`<defs><marker id="w6ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1d2433"/></marker></defs>`;
-
 /* pictures */
-{const p=11,a=0,b=w6_mesh(30,a,10),c=w6_mesh(10,b,5),xa=62,xb=xa+w6_rad(30,p)+w6_rad(10,p),xc=xb+w6_rad(10,p)+w6_rad(5,p);
- S('coverArt',`${w6_gear(xa,118,30,p,'#ffc93c',a)}${w6_gear(xb,118,10,p,'#ef5f6b',b)}${w6_gear(xc,118,5,p,'#ffffff',c)}<g font-size="12" font-weight="900" text-anchor="middle" fill="#1d2433"><text x="${xa}" y="190">30 teeth</text><text x="${xb}" y="152">10</text><text x="${xc+4}" y="100">5</text></g><g transform="translate(232 62) scale(1.45)">${w6_char('d','point')}</g><g fill="#1d2433" font-family="Bangers,Impact,sans-serif" font-size="22"><text x="196" y="40">×3 ×2 = ×6!</text></g>`)}
-{const p=12.5,a=0,b=w6_mesh(30,a,10),c=w6_mesh(10,b,5),xa=66,xb=xa+w6_rad(30,p)+w6_rad(10,p),xc=xb+w6_rad(10,p)+w6_rad(5,p);
- S('thinkGears',`<rect width="360" height="170" rx="10" fill="#fff"/>${w6_gear(xa,80,30,p,'#ef5f6b',a)}${w6_gear(xb,80,10,p,'#2f7de1',b)}${w6_gear(xc,80,5,p,'#ffc93c',c)}<g font-weight="900" font-size="15" text-anchor="middle"><text x="${xa}" y="85">A</text><text x="${xb}" y="122" fill="#2f7de1">B</text><text x="${xc}" y="58" fill="#c48a00">C</text></g><g font-size="12" font-weight="700" fill="#5b6576" text-anchor="middle"><text x="${xa}" y="160">30 teeth</text><text x="${xb}" y="138">10 teeth</text><text x="${xc+2}" y="42">5 teeth</text></g>
+{const p=11,a=0,b=gearMesh(30,a,10),c=gearMesh(10,b,5),xa=62,xb=xa+gearRadius(30,p)+gearRadius(10,p),xc=xb+gearRadius(10,p)+gearRadius(5,p);
+ S('coverArt',`${gear(xa,118,30,p,'#ffc93c',a)}${gear(xb,118,10,p,'#ef5f6b',b)}${gear(xc,118,5,p,'#ffffff',c)}<g font-size="12" font-weight="900" text-anchor="middle" fill="#1d2433"><text x="${xa}" y="190">30 teeth</text><text x="${xb}" y="152">10</text><text x="${xc+4}" y="100">5</text></g>${toonAt('d','point',232,62,1.45)}<g fill="#1d2433" font-family="Bangers,Impact,sans-serif" font-size="22"><text x="196" y="40">×3 ×2 = ×6!</text></g>`)}
+{const p=12.5,a=0,b=gearMesh(30,a,10),c=gearMesh(10,b,5),xa=66,xb=xa+gearRadius(30,p)+gearRadius(10,p),xc=xb+gearRadius(10,p)+gearRadius(5,p);
+ S('thinkGears',`<rect width="360" height="170" rx="10" fill="#fff"/>${gear(xa,80,30,p,'#ef5f6b',a)}${gear(xb,80,10,p,'#2f7de1',b)}${gear(xc,80,5,p,'#ffc93c',c)}<g font-weight="900" font-size="15" text-anchor="middle"><text x="${xa}" y="85">A</text><text x="${xb}" y="122" fill="#2f7de1">B</text><text x="${xc}" y="58" fill="#c48a00">C</text></g><g font-size="12" font-weight="700" fill="#5b6576" text-anchor="middle"><text x="${xa}" y="160">30 teeth</text><text x="${xb}" y="138">10 teeth</text><text x="${xc+2}" y="42">5 teeth</text></g>
  <g font-size="13" font-weight="800"><text x="208" y="52" fill="#1d2433">A → B: 30 ÷ 10 = ×3</text><text x="208" y="78" fill="#1d2433">B → C: 10 ÷ 5 = ×2</text><text x="208" y="112" font-size="20" fill="#0e7c75">C per A = ?</text></g>`)}
 S('money',`<rect width="360" height="170" rx="10" fill="#e8f1fd"/><path d="M300 22l26-6-8 8 14 2-14 4 8 8-26-6z" fill="#9aa3b2"/><rect x="96" y="8" width="168" height="56" rx="6" fill="#1d2433"/><text x="180" y="24" fill="#ffe48a" font-size="11" font-weight="900" text-anchor="middle" letter-spacing="2">EXCHANGE</text><g font-size="12.5" font-weight="700" fill="#fff" text-anchor="middle"><text x="180" y="41">1 dollar → 4 Moons</text><text x="180" y="57">1 Moon → 25 Stars</text></g>
  <rect x="14" y="92" width="58" height="32" rx="4" fill="#7fd18b" stroke="#1d2433" stroke-width="2"/><text x="43" y="114" text-anchor="middle" font-weight="900" font-size="15">$1</text>
- <g stroke="#1d2433" stroke-width="2" marker-end="url(#w6ar)">${AR}<line x1="76" y1="108" x2="112" y2="108"/><line x1="200" y1="108" x2="238" y2="108"/></g><text x="94" y="98" text-anchor="middle" font-weight="900" fill="#ef5f6b">×4</text><text x="214" y="80" text-anchor="middle" font-weight="900" fill="#ef5f6b">×25 each</text>
+ <g stroke="#1d2433" stroke-width="2" marker-end="url(#ar)">${AR}<line x1="76" y1="108" x2="112" y2="108"/><line x1="200" y1="108" x2="238" y2="108"/></g><text x="94" y="98" text-anchor="middle" font-weight="900" fill="#ef5f6b">×4</text><text x="214" y="80" text-anchor="middle" font-weight="900" fill="#ef5f6b">×25 each</text>
  ${[0,1,2,3].map(k=>`<g transform="translate(${128+k*19} 108)"><circle r="9" fill="#ffc93c" stroke="#1d2433" stroke-width="1.6"/><path d="M2-6a6 6 0 1 0 0 12a8 8 0 0 1 0-12z" fill="#fff6d9"/></g>`).join('')}
  <rect x="244" y="88" width="104" height="40" rx="8" fill="#fff" stroke="#1d2433" stroke-width="2"/><text x="296" y="114" text-anchor="middle" font-weight="900" font-size="16" fill="#c48a00">100 ★</text>
  <text x="180" y="156" text-anchor="middle" font-size="12" font-weight="700" fill="#5b6576">4 × 25 = 100 Stars for 1 dollar (not 4 + 25)</text>`);
-S('deltas',`${AR}<g font-size="14" font-weight="700" text-anchor="middle"><rect x="6" y="20" width="92" height="46" rx="12" fill="#f4f6f9" stroke="#1d2433" stroke-width="2"/><rect x="134" y="20" width="92" height="46" rx="12" fill="#e8f1fd" stroke="#1d2433" stroke-width="2"/><rect x="262" y="20" width="92" height="46" rx="12" fill="#fdecee" stroke="#1d2433" stroke-width="2"/><text x="52" y="49">x moves Δx</text><text x="180" y="49" fill="#2f7de1">u moves Δu</text><text x="308" y="49" fill="#ef5f6b">y moves Δy</text></g><g stroke="#1d2433" stroke-width="2" marker-end="url(#w6ar)"><line x1="100" y1="43" x2="130" y2="43"/><line x1="228" y1="43" x2="258" y2="43"/></g><g font-size="12" fill="#5b6576" text-anchor="middle" font-weight="700"><text x="115" y="86">du/dx</text><text x="243" y="86">dy/du</text></g>`);
+S('deltas',`${AR}<g font-size="14" font-weight="700" text-anchor="middle"><rect x="6" y="20" width="92" height="46" rx="12" fill="#f4f6f9" stroke="#1d2433" stroke-width="2"/><rect x="134" y="20" width="92" height="46" rx="12" fill="#e8f1fd" stroke="#1d2433" stroke-width="2"/><rect x="262" y="20" width="92" height="46" rx="12" fill="#fdecee" stroke="#1d2433" stroke-width="2"/><text x="52" y="49">x moves Δx</text><text x="180" y="49" fill="#2f7de1">u moves Δu</text><text x="308" y="49" fill="#ef5f6b">y moves Δy</text></g><g stroke="#1d2433" stroke-width="2" marker-end="url(#ar)"><line x1="100" y1="43" x2="130" y2="43"/><line x1="228" y1="43" x2="258" y2="43"/></g><g font-size="12" fill="#5b6576" text-anchor="middle" font-weight="700"><text x="115" y="86">du/dx</text><text x="243" y="86">dy/du</text></g>`);
 S('zoom',`<rect width="360" height="180" rx="10" fill="#f4f6f9"/><path d="M18 160Q70 150 100 100T170 22" fill="none" stroke="#2f7de1" stroke-width="3"/><circle cx="100" cy="100" r="5" fill="#ef5f6b" stroke="#1d2433"/><circle cx="100" cy="100" r="20" fill="none" stroke="#1d2433" stroke-width="2"/><path d="M116 88L196 46M116 112L196 150" stroke="#1d2433" stroke-dasharray="3 3"/>
  <circle cx="262" cy="98" r="76" fill="#fff" stroke="#1d2433" stroke-width="2.5"/><path d="M196 140Q262 99 328 54" fill="none" stroke="#2f7de1" stroke-width="3"/><path d="M196 138L328 58" stroke="#ef5f6b" stroke-width="2" stroke-dasharray="5 3"/>
  <path d="M240 112H290V82" fill="none" stroke="#1d2433" stroke-width="2"/><circle cx="240" cy="112" r="4" fill="#ef5f6b"/><text x="265" y="128" font-size="13" font-weight="800" text-anchor="middle">Δx</text><text x="296" y="100" font-size="13" font-weight="800">Δu</text>
  <text x="14" y="20" font-size="12" font-weight="800">u = g(x)</text><text x="100" y="134" font-size="11.5" font-weight="700" text-anchor="middle" fill="#5b6576">zoom in</text><text x="100" y="160" font-size="11.5" font-weight="800" text-anchor="middle" fill="#0e7c75">Δu ≈ g′(a) · Δx</text><text x="232" y="44" font-size="11" font-weight="700" fill="#ef5f6b">tangent</text>`);
 {const g=x=>x<1?1-.8*(1-x)**2:x>2?1+.8*(x-2)**2:1,p=plot('flat',g,-.2,3.2,-.3,2.3);
- S('flat',p.svg+w6_seg(p,1,1,2,1,'#ffc93c',7)+w6_seg(p,1.3,1,1.3,-.3,'#5b6576',1.5,'3 3')+w6_seg(p,1.7,1,1.7,-.3,'#5b6576',1.5,'3 3')+w6_dot(p,1.3,1)+w6_dot(p,1.7,1)+w6_ax(p,160,[[1,'1'],[2,'2'],[3,'3']],[[1,'1'],[2,'2']])+
- w6_t(p.X(1.5),p.Y(1)-34,'flat stretch','text-anchor="middle" fill="#c48a00"')+w6_t(p.X(1.5),p.Y(1)-18,'Δu = 0','text-anchor="middle" fill="#ef5f6b"')+`<path d="M${p.X(1.3)} ${p.Y(0)-14}H${p.X(1.7)}" stroke="#1d2433" stroke-width="2"/>`+w6_t(p.X(1.5),p.Y(0)-18,'Δx','text-anchor="middle"')+w6_t(p.X(2.45),p.Y(2.05),'u = g(x)','fill="#2f7de1"'))}
+ S('flat',p.svg+plotSeg(p,1,1,2,1,'#ffc93c',7)+plotSeg(p,1.3,1,1.3,-.3,'#5b6576',1.5,'3 3')+plotSeg(p,1.7,1,1.7,-.3,'#5b6576',1.5,'3 3')+plotDot(p,1.3,1)+plotDot(p,1.7,1)+plotTicks(p,160,[[1,'1'],[2,'2'],[3,'3']],[[1,'1'],[2,'2']])+
+ label(p.X(1.5),p.Y(1)-34,'flat stretch','text-anchor="middle" fill="#c48a00"')+label(p.X(1.5),p.Y(1)-18,'Δu = 0','text-anchor="middle" fill="#ef5f6b"')+`<path d="M${p.X(1.3)} ${p.Y(0)-14}H${p.X(1.7)}" stroke="#1d2433" stroke-width="2"/>`+label(p.X(1.5),p.Y(0)-18,'Δx','text-anchor="middle"')+label(p.X(2.45),p.Y(2.05),'u = g(x)','fill="#2f7de1"'))}
 S('chain3',`${AR}<g font-size="13" font-weight="800" text-anchor="middle">${[['x = 2','#f4f6f9'],['u = 3','#e8f1fd'],['v = 10','#fff6d9'],['y = 100','#fdecee']].map(([t,c],k)=>`<rect x="${4+k*92}" y="38" width="76" height="36" rx="10" fill="${c}" stroke="#1d2433" stroke-width="2"/><text x="${42+k*92}" y="61">${t}</text>`).join('')}</g>
- <g stroke="#1d2433" stroke-width="2" marker-end="url(#w6ar)">${[0,1,2].map(k=>`<line x1="${81+k*92}" y1="56" x2="${95+k*92}" y2="56"/>`).join('')}</g><g font-size="11.5" font-weight="800" fill="#ef5f6b" text-anchor="middle"><text x="88" y="28">× 2</text><text x="180" y="28">× 2u = 6</text><text x="272" y="28">× 2v = 20</text></g><text x="180" y="98" font-size="13" font-weight="800" text-anchor="middle" fill="#0e7c75">2 × 6 × 20 = 240</text>`);
-{const p=4,R1=w6_rad(48,p),R2=w6_rad(16,p),x1=96,x2=252,y=84;
+ <g stroke="#1d2433" stroke-width="2" marker-end="url(#ar)">${[0,1,2].map(k=>`<line x1="${81+k*92}" y1="56" x2="${95+k*92}" y2="56"/>`).join('')}</g><g font-size="11.5" font-weight="800" fill="#ef5f6b" text-anchor="middle"><text x="88" y="28">× 2</text><text x="180" y="28">× 2u = 6</text><text x="272" y="28">× 2v = 20</text></g><text x="180" y="98" font-size="13" font-weight="800" text-anchor="middle" fill="#0e7c75">2 × 6 × 20 = 240</text>`);
+{const p=4,R1=gearRadius(48,p),R2=gearRadius(16,p),x1=96,x2=252,y=84;
  S('bike',`<rect width="360" height="150" rx="10" fill="#fff6d9"/><circle cx="${x2}" cy="${y}" r="60" fill="none" stroke="#1d2433" stroke-width="6"/><circle cx="${x2}" cy="${y}" r="60" fill="none" stroke="#9aa3b2" stroke-width="1.5" stroke-dasharray="2 6"/>${[0,1,2,3,4,5].map(k=>`<path d="M${x2} ${y}l${(57*Math.cos(k*Math.PI/3)).toFixed(1)} ${(57*Math.sin(k*Math.PI/3)).toFixed(1)}" stroke="#9aa3b2" stroke-width="1.2"/>`).join('')}
- <path d="M${x1} ${y-R1}L${x2} ${y-R2}M${x1} ${y+R1}L${x2} ${y+R2}" stroke="#5b6576" stroke-width="3" stroke-dasharray="3 2"/>${w6_gear(x1,y,48,p,'#ffc93c')}${w6_gear(x2,y,16,p,'#ef5f6b')}
+ <path d="M${x1} ${y-R1}L${x2} ${y-R2}M${x1} ${y+R1}L${x2} ${y+R2}" stroke="#5b6576" stroke-width="3" stroke-dasharray="3 2"/>${gear(x1,y,48,p,'#ffc93c')}${gear(x2,y,16,p,'#ef5f6b')}
  <path d="M${x1} ${y}l22 34" stroke="#1d2433" stroke-width="5" stroke-linecap="round"/><rect x="${x1+12}" y="${y+32}" width="22" height="7" rx="2" fill="#1d2433"/>
  <g font-size="12" font-weight="800" text-anchor="middle"><text x="${x1}" y="${y-R1-10}">front: 48 teeth</text><text x="${x2}" y="${y+R2+16}" fill="#c9414c">back: 16</text><text x="${x2}" y="16">wheel: 2 m per turn</text><text x="${x1+40}" y="${y+56}" fill="#5b6576">pedal</text></g>`)}
 S('onion',`<rect width="360" height="150" rx="10" fill="#fff7e0"/><g transform="translate(95 78)"><ellipse rx="62" ry="58" fill="#f4c9a8" stroke="#1d2433" stroke-width="2.5"/><ellipse rx="40" ry="38" fill="#9fd3ff" stroke="#1d2433" stroke-width="2"/><path d="M0-58q4-16 10-20M0-58q-4-14-12-16" stroke="#3c8d3c" stroke-width="3" fill="none"/><text y="5" text-anchor="middle" font-family="STIX Two Text,serif" font-size="17" font-style="italic">3x + 1</text><text y="-44" text-anchor="middle" font-size="12" font-weight="800">( … )⁵</text></g><g font-size="13" font-weight="800"><text x="188" y="52" fill="#ef5f6b">outside: ( )⁵</text><text x="188" y="70" fill="#5b6576">last step</text><text x="188" y="108" fill="#2f7de1">inside: 3x + 1</text><text x="188" y="126" fill="#5b6576">first step</text></g><path d="M184 48l-36 4M184 104l-44-12" stroke="#1d2433" stroke-width="1.6"/>`);
@@ -1201,15 +1059,15 @@ S('maps',`<defs><marker id="ar1" viewBox="0 0 10 10" refX="8" refY="5" markerWid
 <path d="M55 134 Q180 210 300 134" fill="none" stroke="#16a39a" stroke-width="2.5" marker-end="url(#ar2)"/><text x="180" y="168" font-size="14" font-weight="800" fill="#0e7c75" text-anchor="middle">f(g(x))</text>`);
 S('coverIn',`<rect width="360" height="120" rx="10" fill="#f4f6f9"/><g font-family="STIX Two Text,serif" font-size="40"><text x="22" y="72">(</text><text x="38" y="72" font-style="italic">x² + 5</text><text x="150" y="72">)</text><text x="164" y="48" font-size="24">4</text></g>
  <g transform="rotate(-4 95 58)"><rect x="40" y="30" width="110" height="56" rx="3" fill="#ffe48a" stroke="#1d2433" stroke-width="2"/><path d="M130 86l20-20v20z" fill="#e8c95a" stroke="#1d2433" stroke-width="1.5"/><text x="92" y="68" text-anchor="middle" font-family="STIX Two Text,serif" font-style="italic" font-size="30">u</text></g>
- ${AR}<path d="M196 60h34" stroke="#1d2433" stroke-width="2" marker-end="url(#w6ar)"/><g font-size="14" font-weight="800"><text x="238" y="50">outside: u⁴</text><text x="238" y="72" fill="#ef5f6b">slope 4u³</text><text x="238" y="94" fill="#2f7de1">then × u′ = 2x</text></g><text x="95" y="108" font-size="11.5" font-weight="700" text-anchor="middle" fill="#5b6576">sticky note on the inside</text>`);
+ ${AR}<path d="M196 60h34" stroke="#1d2433" stroke-width="2" marker-end="url(#ar)"/><g font-size="14" font-weight="800"><text x="238" y="50">outside: u⁴</text><text x="238" y="72" fill="#ef5f6b">slope 4u³</text><text x="238" y="94" fill="#2f7de1">then × u′ = 2x</text></g><text x="95" y="108" font-size="11.5" font-weight="700" text-anchor="middle" fill="#5b6576">sticky note on the inside</text>`);
 {const p=plot('hGraph',Math.sqrt,0,9,0,3.6);
- S('hGraph',p.svg+w6_seg(p,0,1,8,3)+w6_seg(p,0,1,8,1,'#5b6576',1.5,'4 3')+w6_seg(p,8,1,8,3,'#5b6576',1.5,'4 3')+w6_dot(p,4,2)+w6_ax(p,170,[[4,'4'],[8,'8']],[[1,'1'],[2,'2'],[3,'3']])+
- w6_t(p.X(4)-6,p.Y(2)-12,'(4, 2)','text-anchor="end"')+w6_t(p.X(4),p.Y(1)+16,'run 8','text-anchor="middle" fill="#5b6576"')+w6_t(p.X(8)+5,p.Y(2)+4,'rise 2','fill="#5b6576"')+w6_t(p.X(6.3),p.Y(3.3),'h(x) = √x','fill="#2f7de1"')+w6_t(p.X(0.4),p.Y(3.3),'tangent','fill="#ef5f6b"'))}
+ S('hGraph',p.svg+plotSeg(p,0,1,8,3)+plotSeg(p,0,1,8,1,'#5b6576',1.5,'4 3')+plotSeg(p,8,1,8,3,'#5b6576',1.5,'4 3')+plotDot(p,4,2)+plotTicks(p,170,[[4,'4'],[8,'8']],[[1,'1'],[2,'2'],[3,'3']])+
+ label(p.X(4)-6,p.Y(2)-12,'(4, 2)','text-anchor="end"')+label(p.X(4),p.Y(1)+16,'run 8','text-anchor="middle" fill="#5b6576"')+label(p.X(8)+5,p.Y(2)+4,'rise 2','fill="#5b6576"')+label(p.X(6.3),p.Y(3.3),'h(x) = √x','fill="#2f7de1"')+label(p.X(0.4),p.Y(3.3),'tangent','fill="#ef5f6b"'))}
 S('masks',`<rect width="360" height="150" rx="10" fill="#f0ebff"/>${[['√u','u','1/2'],['1/u³','u','−3'],['∛u','u','1/3']].map(([a,b,c],k)=>{const x=62+k*118;return `<g transform="translate(${x} 0)"><rect x="-50" y="14" width="100" height="120" rx="12" fill="#fff" stroke="#1d2433" stroke-width="2"/><text y="54" text-anchor="middle" font-family="STIX Two Text,serif" font-size="26" font-style="italic">${a}</text><path d="M-30 64q15-10 30 0q15-10 30 0q-4 12-14 12q-8 0-16-6q-8 6-16 6q-10 0-14-12z" fill="#7a5cd6" stroke="#1d2433" stroke-width="1.5"/><circle cx="-14" cy="68" r="3.4" fill="#fff"/><circle cx="14" cy="68" r="3.4" fill="#fff"/><text y="96" text-anchor="middle" font-size="12" font-weight="800" fill="#5b6576">is really</text><text y="124" text-anchor="middle" font-family="STIX Two Text,serif" font-size="24" font-style="italic">${b}<tspan font-size="15" dy="-10" font-style="normal">${c}</tspan></text></g>`}).join('')}`);
-{const p=plot('rootPlot',x=>Math.sqrt(x*x+9),-6,6,0,8),t=x=>5+.8*(x-4);S('rootPlot',p.svg+w6_seg(p,1,t(1),6,t(6))+w6_dot(p,4,5)+w6_ax(p,180,[[-4,'−4'],[4,'4']],[[3,'3'],[5,'5']])+w6_t(p.X(4)-8,p.Y(5)-10,'(4, 5)','text-anchor="end"')+w6_t(p.X(4.2),p.Y(7.6),'slope 0.8','fill="#ef5f6b"')+w6_t(p.X(-5.8),p.Y(7.3),'y = √(x² + 9)','fill="#2f7de1"'))}
-{const p=plot('horiz',x=>(x*x-4)**2,-2.8,2.8,-2,19);S('horiz',p.svg+w6_seg(p,-.7,16,.7,16,'#ef5f6b',3)+w6_seg(p,-2.6,0,-1.4,0,'#ef5f6b',3)+w6_seg(p,1.4,0,2.6,0,'#ef5f6b',3)+w6_dot(p,0,16)+w6_dot(p,2,0)+w6_dot(p,-2,0)+
- w6_t(p.X(0)+10,p.Y(16)-8,'(0, 16)')+w6_t(p.X(2),p.Y(0)+18,'(2, 0)','text-anchor="middle"')+w6_t(p.X(-2),p.Y(0)+18,'(−2, 0)','text-anchor="middle"')+w6_t(p.X(1.2),p.Y(10),'flat = slope 0','fill="#ef5f6b"'))}
-{const p=plot('tanLine',x=>(2*x-1)**3,-.1,1.6,-6,11);S('tanLine',p.svg+w6_seg(p,.3,-3.2,1.6,4.6)+w6_dot(p,1,1)+w6_t(p.X(1)+8,p.Y(1)+18,'(1, 1)')+w6_t(p.X(1.1),p.Y(4.6),'y = 6x − 5','fill="#ef5f6b" text-anchor="end"')+w6_t(p.X(1.25),p.Y(9.5),'y = (2x − 1)³','fill="#2f7de1" text-anchor="end"'))}
+{const p=plot('rootPlot',x=>Math.sqrt(x*x+9),-6,6,0,8),t=x=>5+.8*(x-4);S('rootPlot',p.svg+plotSeg(p,1,t(1),6,t(6))+plotDot(p,4,5)+plotTicks(p,180,[[-4,'−4'],[4,'4']],[[3,'3'],[5,'5']])+label(p.X(4)-8,p.Y(5)-10,'(4, 5)','text-anchor="end"')+label(p.X(4.2),p.Y(7.6),'slope 0.8','fill="#ef5f6b"')+label(p.X(-5.8),p.Y(7.3),'y = √(x² + 9)','fill="#2f7de1"'))}
+{const p=plot('horiz',x=>(x*x-4)**2,-2.8,2.8,-2,19);S('horiz',p.svg+plotSeg(p,-.7,16,.7,16,'#ef5f6b',3)+plotSeg(p,-2.6,0,-1.4,0,'#ef5f6b',3)+plotSeg(p,1.4,0,2.6,0,'#ef5f6b',3)+plotDot(p,0,16)+plotDot(p,2,0)+plotDot(p,-2,0)+
+ label(p.X(0)+10,p.Y(16)-8,'(0, 16)','')+label(p.X(2),p.Y(0)+18,'(2, 0)','text-anchor="middle"')+label(p.X(-2),p.Y(0)+18,'(−2, 0)','text-anchor="middle"')+label(p.X(1.2),p.Y(10),'flat = slope 0','fill="#ef5f6b"'))}
+{const p=plot('tanLine',x=>(2*x-1)**3,-.1,1.6,-6,11);S('tanLine',p.svg+plotSeg(p,.3,-3.2,1.6,4.6)+plotDot(p,1,1)+label(p.X(1)+8,p.Y(1)+18,'(1, 1)','')+label(p.X(1.1),p.Y(4.6),'y = 6x − 5','fill="#ef5f6b" text-anchor="end"')+label(p.X(1.25),p.Y(9.5),'y = (2x − 1)³','fill="#2f7de1" text-anchor="end"'))}
 S('nest',`<rect width="360" height="120" rx="10" fill="#fff7e0"/>${[['y = √v','#f4c9a8',8,6,220,108],['v = 1 + w','#ffe0b8',30,26,176,80],['w = √x','#9fd3ff',52,46,132,52],['x','#fff',74,64,88,22]].map(([t,c,x,y,w,h])=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="12" fill="${c}" stroke="#1d2433" stroke-width="2"/><text x="${x+8}" y="${y+16}" font-size="12" font-weight="800">${t}</text>`).join('')}
  <g font-size="12.5" font-weight="800"><text x="240" y="28">x = 4</text><text x="240" y="50" fill="#2f7de1">w = √4 = 2</text><text x="240" y="72" fill="#c48a00">v = 1 + 2 = 3</text><text x="240" y="94" fill="#c9414c">y = √3 ≈ 1.73</text></g><text x="240" y="112" font-size="11" font-weight="700" fill="#5b6576">inside first</text>`);
 S('tree',`<rect width="360" height="170" rx="10" fill="#f4f6f9"/>${AR}<g stroke="#1d2433" stroke-width="2"><path d="M180 50L92 92M180 50L262 92M262 118L262 136"/></g>
@@ -1218,20 +1076,20 @@ S('tree',`<rect width="360" height="170" rx="10" fill="#f4f6f9"/>${AR}<g stroke=
  <rect x="204" y="92" width="116" height="28" rx="8" fill="#fdecee" stroke="#1d2433" stroke-width="2"/><text x="262" y="111" text-anchor="middle" font-size="13" font-weight="800">( )⁵ chain rule</text>
  <rect x="214" y="136" width="96" height="26" rx="8" fill="#e8f1fd" stroke="#1d2433" stroke-width="2"/><text x="262" y="154" text-anchor="middle" font-family="STIX Two Text,serif" font-size="15" font-style="italic">3x + 1</text>
  <g font-size="11.5" font-weight="800" fill="#5b6576"><text x="256" y="30">← done last</text><text x="14" y="152">x = 1: 1 × 4⁵ = 1024</text><text x="322" y="154" text-anchor="end"></text></g>`);
-{const f=x=>(x+1)**2*(x-2)**3,p=plot('factGraph',f,-1.6,2.6,-10.5,4.5);S('factGraph',p.svg+w6_seg(p,-1.4,0,-.6,0,'#ef5f6b',3)+w6_seg(p,-.2,f(.2),.6,f(.2),'#ef5f6b',3)+w6_seg(p,1.6,0,2.4,0,'#ef5f6b',3)+w6_dot(p,-1,0)+w6_dot(p,.2,f(.2))+w6_dot(p,2,0)+w6_ax(p,180,[[1,'1']],[])+
- w6_t(p.X(-1),p.Y(0)-10,'x = −1','text-anchor="middle"')+w6_t(p.X(.2)+10,p.Y(f(.2))+16,'(1/5, −8.4)')+w6_t(p.X(2),p.Y(0)-10,'x = 2','text-anchor="middle"'))}
-{const f=x=>x/(x*x+1),p=plot('quotGraph',f,-4,4,-.8,.8);S('quotGraph',p.svg+w6_seg(p,.5,.5,1.5,.5,'#ef5f6b',3)+w6_seg(p,-1.5,-.5,-.5,-.5,'#ef5f6b',3)+w6_dot(p,1,.5)+w6_dot(p,-1,-.5)+w6_t(p.X(1)+6,p.Y(.5)-10,'(1, ½)')+w6_t(p.X(-1)-6,p.Y(-.5)+18,'(−1, −½)','text-anchor="end"'))}
-S('balloon',`<rect width="360" height="180" rx="10" fill="#fdecee"/><g transform="translate(110 84)"><ellipse rx="58" ry="64" fill="#ef5f6b" stroke="#1d2433" stroke-width="2.5"/><ellipse rx="40" ry="44" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="4 4"/><path d="M0 0L58 0" stroke="#fff" stroke-width="2.5"/><text x="8" y="-7" fill="#fff" font-weight="800" font-size="13">r = 10</text><ellipse cx="-24" cy="-32" rx="10" ry="16" fill="#fff" opacity=".35"/><path d="M-6 63L6 63L0 72Z" fill="#c9414c"/><path d="M0 72q10 20-6 34" stroke="#5b6576" fill="none" stroke-width="2"/></g><g transform="translate(252 86) scale(1.05)">${w6_char('j','wow')}</g><text x="200" y="40" font-family="Bangers,Impact,sans-serif" font-size="24" fill="#ef5f6b">PUFF! PUFF!</text><text x="196" y="66" font-size="12" font-weight="800" fill="#1d2433">+0.5 cm each second</text>`);
-S('sumMap',`<rect width="360" height="120" rx="10" fill="#f4f6f9"/>${AR}${[['26','gears','×','#ffe48a'],['27','layers','( )','#e8f1fd'],['28','powers','uⁿ','#f0ebff'],['29','last step','fg','#fdecee']].map(([d,t,s,c],k)=>`<g transform="translate(${10+k*88} 18)"><rect width="74" height="80" rx="12" fill="${c}" stroke="#1d2433" stroke-width="2"/><text x="37" y="22" text-anchor="middle" font-size="12" font-weight="900" fill="#5b6576">Day ${d}</text><text x="37" y="50" text-anchor="middle" font-family="STIX Two Text,serif" font-size="22" font-style="italic">${s}</text><text x="37" y="70" text-anchor="middle" font-size="11.5" font-weight="800">${t}</text></g>`).join('')}<g stroke="#1d2433" stroke-width="2" marker-end="url(#w6ar)">${[0,1,2].map(k=>`<line x1="${85+k*88}" y1="58" x2="${97+k*88}" y2="58"/>`).join('')}</g>`);
-{const p=plot('revGraph',x=>1+2*x,-.5,3,-.5,7.5);S('revGraph',p.svg+w6_dot(p,0,1)+w6_dot(p,2,5)+w6_seg(p,2,5,2,0,'#5b6576',1.5,'4 3')+w6_seg(p,2,5,0,5,'#5b6576',1.5,'4 3')+w6_ax(p,160,[[1,'1'],[2,'2']],[[1,'1'],[3,'3'],[5,'5']])+w6_t(p.X(2)+8,p.Y(5)+4,'(2, 5)')+w6_t(p.X(0)+8,p.Y(1)+16,'(0, 1)')+w6_t(p.X(2.3),p.Y(7),'u = h(x)','fill="#2f7de1"'))}
+{const f=x=>(x+1)**2*(x-2)**3,p=plot('factGraph',f,-1.6,2.6,-10.5,4.5);S('factGraph',p.svg+plotSeg(p,-1.4,0,-.6,0,'#ef5f6b',3)+plotSeg(p,-.2,f(.2),.6,f(.2),'#ef5f6b',3)+plotSeg(p,1.6,0,2.4,0,'#ef5f6b',3)+plotDot(p,-1,0)+plotDot(p,.2,f(.2))+plotDot(p,2,0)+plotTicks(p,180,[[1,'1']],[])+
+ label(p.X(-1),p.Y(0)-10,'x = −1','text-anchor="middle"')+label(p.X(.2)+10,p.Y(f(.2))+16,'(1/5, −8.4)','')+label(p.X(2),p.Y(0)-10,'x = 2','text-anchor="middle"'))}
+{const f=x=>x/(x*x+1),p=plot('quotGraph',f,-4,4,-.8,.8);S('quotGraph',p.svg+plotSeg(p,.5,.5,1.5,.5,'#ef5f6b',3)+plotSeg(p,-1.5,-.5,-.5,-.5,'#ef5f6b',3)+plotDot(p,1,.5)+plotDot(p,-1,-.5)+label(p.X(1)+6,p.Y(.5)-10,'(1, ½)','')+label(p.X(-1)-6,p.Y(-.5)+18,'(−1, −½)','text-anchor="end"'))}
+S('balloon',`<rect width="360" height="180" rx="10" fill="#fdecee"/><g transform="translate(110 84)"><ellipse rx="58" ry="64" fill="#ef5f6b" stroke="#1d2433" stroke-width="2.5"/><ellipse rx="40" ry="44" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="4 4"/><path d="M0 0L58 0" stroke="#fff" stroke-width="2.5"/><text x="8" y="-7" fill="#fff" font-weight="800" font-size="13">r = 10</text><ellipse cx="-24" cy="-32" rx="10" ry="16" fill="#fff" opacity=".35"/><path d="M-6 63L6 63L0 72Z" fill="#c9414c"/><path d="M0 72q10 20-6 34" stroke="#5b6576" fill="none" stroke-width="2"/></g>${toonAt('j','wow',252,86,1.05)}<text x="200" y="40" font-family="Bangers,Impact,sans-serif" font-size="24" fill="#ef5f6b">PUFF! PUFF!</text><text x="196" y="66" font-size="12" font-weight="800" fill="#1d2433">+0.5 cm each second</text>`);
+S('sumMap',`<rect width="360" height="120" rx="10" fill="#f4f6f9"/>${AR}${[['26','gears','×','#ffe48a'],['27','layers','( )','#e8f1fd'],['28','powers','uⁿ','#f0ebff'],['29','last step','fg','#fdecee']].map(([d,t,s,c],k)=>`<g transform="translate(${10+k*88} 18)"><rect width="74" height="80" rx="12" fill="${c}" stroke="#1d2433" stroke-width="2"/><text x="37" y="22" text-anchor="middle" font-size="12" font-weight="900" fill="#5b6576">Day ${d}</text><text x="37" y="50" text-anchor="middle" font-family="STIX Two Text,serif" font-size="22" font-style="italic">${s}</text><text x="37" y="70" text-anchor="middle" font-size="11.5" font-weight="800">${t}</text></g>`).join('')}<g stroke="#1d2433" stroke-width="2" marker-end="url(#ar)">${[0,1,2].map(k=>`<line x1="${85+k*88}" y1="58" x2="${97+k*88}" y2="58"/>`).join('')}</g>`);
+{const p=plot('revGraph',x=>1+2*x,-.5,3,-.5,7.5);S('revGraph',p.svg+plotDot(p,0,1)+plotDot(p,2,5)+plotSeg(p,2,5,2,0,'#5b6576',1.5,'4 3')+plotSeg(p,2,5,0,5,'#5b6576',1.5,'4 3')+plotTicks(p,160,[[1,'1'],[2,'2']],[[1,'1'],[3,'3'],[5,'5']])+label(p.X(2)+8,p.Y(5)+4,'(2, 5)','')+label(p.X(0)+8,p.Y(1)+16,'(0, 1)','')+label(p.X(2.3),p.Y(7),'u = h(x)','fill="#2f7de1"'))}
 S('bossArt',`<rect width="360" height="150" rx="10" fill="#3a1d2b"/><g fill="#ffe48a">${[[30,20],[330,30],[300,130],[60,120],[180,12]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="1.8"/>`).join('')}</g>
  <g transform="translate(246 80)"><path d="M-40-60q-34 60 0 120" fill="none" stroke="#ef5f6b" stroke-width="16" stroke-linecap="round"/><path d="M40-60q34 60 0 120" fill="none" stroke="#ef5f6b" stroke-width="16" stroke-linecap="round"/><path d="M-40-60q-34 60 0 120M40-60q34 60 0 120" fill="none" stroke="#1d2433" stroke-width="2"/><ellipse rx="34" ry="46" fill="#7a2335" stroke="#1d2433" stroke-width="2"/><circle cx="-12" cy="-12" r="8" fill="#ffe48a"/><circle cx="12" cy="-12" r="8" fill="#ffe48a"/><circle cx="-10" cy="-10" r="3.5" fill="#1d2433"/><circle cx="14" cy="-10" r="3.5" fill="#1d2433"/><path d="M-18 12h36l-6 8-6-8-6 8-6-8-6 8z" fill="#fff" stroke="#1d2433" stroke-width="1.5"/><text x="50" y="-48" font-family="STIX Two Text,serif" font-style="italic" font-size="34" fill="#ffe48a">n</text></g>
- <g transform="translate(14 64) scale(.95)">${w6_char('j','wow')}</g><g transform="translate(84 62) scale(1)">${w6_char('d','point')}</g><text x="16" y="34" font-family="Bangers,Impact,sans-serif" font-size="24" fill="#ffe48a" letter-spacing="1">BRACKETRON</text>`);
-S('clearArt',`<g transform="translate(84 14) scale(1.3)">${w6_char('j','cheer')}</g><g transform="translate(176 14) scale(1.3)">${w6_char('d','cheer')}</g><g fill="#ffc93c" stroke="#1d2433" stroke-width="1.2">${[[40,30,1],[320,40,1.2],[300,110,.8],[30,110,.9],[180,14,.7]].map(([x,y,s])=>`<path transform="translate(${x} ${y}) scale(${s})" d="M0-12l3.5 7.5 8 1-6 5.5 1.5 8-7-4-7 4 1.5-8-6-5.5 8-1z"/>`).join('')}</g>`);
+ ${toonAt('j','wow',14,64,.95)}${toonAt('d','point',84,62,1)}<text x="16" y="34" font-family="Bangers,Impact,sans-serif" font-size="24" fill="#ffe48a" letter-spacing="1">BRACKETRON</text>`);
+S('clearArt',`${toonAt('j','cheer',84,14,1.3)}${toonAt('d','cheer',176,14,1.3)}<g fill="#ffc93c" stroke="#1d2433" stroke-width="1.2">${[[40,30,1],[320,40,1.2],[300,110,.8],[30,110,.9],[180,14,.7]].map(([x,y,s])=>`<path transform="translate(${x} ${y}) scale(${s})" d="M0-12l3.5 7.5 8 1-6 5.5 1.5 8-7-4-7 4 1.5-8-6-5.5 8-1z"/>`).join('')}</g>`);
 /* tech tool: zoom in on y = √(x² + 9) */
 {const f=x=>Math.sqrt(x*x+9),n=v=>(Math.round(v*1e4)/1e4).toString().replace('-','−');
  const draw=()=>{const a=+w6a.value,z=+w6z.value,w=4/z,ya=f(a),m=a/ya,p=plot('tool',f,a-w,a+w,ya-w*.75,ya+w*.75);
-  S('tool',p.svg+`<path d="M${p.X(a-w)} ${p.Y(ya-m*w)}L${p.X(a+w)} ${p.Y(ya+m*w)}" stroke="#ef5f6b" stroke-width="2" stroke-dasharray="6 4"/>`+w6_dot(p,a,ya)+w6_t(12,22,`window: x from ${n(a-w)} to ${n(a+w)}`,'fill="#5b6576"'));
+  S('tool',p.svg+`<path d="M${p.X(a-w)} ${p.Y(ya-m*w)}L${p.X(a+w)} ${p.Y(ya+m*w)}" stroke="#ef5f6b" stroke-width="2" stroke-dasharray="6 4"/>`+plotDot(p,a,ya)+label(12,22,`window: x from ${n(a-w)} to ${n(a+w)}`,'fill="#5b6576"'));
   const c=m,t=(f(a+.01)-f(a-.01))/.02;w6av.textContent=n(a);w6zv.textContent=z;w6y.textContent=n(ya);w6c.textContent=n(c);w6t.textContent=n(t);w6g.textContent=n(Math.abs(c-t))};
  w6a.oninput=draw;w6z.oninput=draw;draw()}
 </script>

@@ -7,80 +7,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=STIX+Two+Text:ital,wght@0,500;1,500&family=Bangers&display=swap">
 <link rel="stylesheet" href="book.css">
 <style>
-/* comic parts (mock-up; move to book.css when approved) */
-.pg{background:radial-gradient(#e9eef5 1px,transparent 1.2px) 0 0/12px 12px,#fff}
-.cm{border:2.5px solid #1d2433;border-radius:10px;background:#fff;padding:10px;box-shadow:3px 3px 0 #1d2433}
-.cm+.cm{margin-top:12px}
-.nar{display:inline-block;background:var(--sun);border:2px solid #1d2433;font-weight:800;font-size:13px;padding:2px 8px;border-radius:4px;transform:rotate(-1deg);margin-bottom:6px}
-.say{display:flex;gap:8px;align-items:flex-end;margin-top:8px}
-.say.j{flex-direction:row-reverse}
-.say>svg{flex:none;width:62px;height:62px}
-.say.big>svg{width:96px;height:96px}
-.say>div{position:relative;background:#fff;border:2px solid #1d2433;border-radius:18px;padding:7px 11px;font-size:15px;line-height:1.5;max-width:calc(100% - 70px)}
-.say.big>div{max-width:calc(100% - 104px)}
-.say.d>div{border-bottom-left-radius:4px;background:#eafaf8}
-.say.j>div{border-bottom-right-radius:4px;background:#fff7e0}
-.say>div b.who{display:block;font-size:11px;letter-spacing:.04em;color:var(--dim)}
-.say.shout>div{border-width:3px;font-weight:700}
-.sfx{font-family:Bangers,Impact,sans-serif;letter-spacing:1px;color:var(--coral);font-size:30px;line-height:1;-webkit-text-stroke:1px #1d2433;transform:rotate(-6deg);display:inline-block}
-.sfx.s{font-size:22px}
-.board{background:#21473f;color:#f3f7f1;border:6px solid #a8743f;border-radius:8px;padding:12px;box-shadow:3px 3px 0 #1d2433;font-size:15px}
-.board h4{font-family:Bangers,Impact,sans-serif;letter-spacing:1px;font-size:22px;color:#ffe48a;font-weight:400}
-.board .m{color:#fff}
-.board .eq{font-size:1.3em}
-.board .fr>span:first-child{border-color:#fff}
-.board .rt>span{border-color:#fff}
-.board small{color:#cfe3d8}
-.thought{border-style:dashed}
-.cover{background:linear-gradient(160deg,#16a39a,#37c6b6 60%,#ffe48a);color:#fff;text-align:left;position:relative}
-.cover h1{font-family:Bangers,Impact,sans-serif;letter-spacing:1.5px;font-size:46px;line-height:.95;font-weight:400;-webkit-text-stroke:1.2px #1d2433;color:#fff}
-.cover .ep{font-weight:900;font-size:15px;color:#1d2433;background:#fff;border:2px solid #1d2433;display:inline-block;padding:1px 8px;border-radius:4px}
-.cover .six{position:absolute;right:12px;top:4px;font-family:Bangers,Impact,sans-serif;font-size:84px;line-height:1;color:#ffe48a;-webkit-text-stroke:2px #1d2433}
-.cast{display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:13px}
-.cast>div{display:flex;gap:6px;align-items:center;background:var(--card);border-radius:10px;padding:6px}
-.cast svg{width:52px;height:52px;flex:none}
-.mc .fb svg{width:36px;height:36px;float:left;margin:0 6px 0 0}
-.ex{box-shadow:3px 3px 0 #1d2433;border:2.5px solid #1d2433}
-.ex h4 em{font-style:normal;font-size:11px;font-weight:800;color:#fff;background:var(--violet);border-radius:5px;padding:1px 6px;margin-left:4px;vertical-align:2px}
-.ex h4 em.on{background:var(--teal)}.ex h4 em.tr{background:var(--coral)}
-.prob{background:#fff;border:2.5px solid #1d2433;border-radius:10px;padding:10px;box-shadow:3px 3px 0 #1d2433}
-.warn{box-shadow:3px 3px 0 #1d2433}
-.together,.further{box-shadow:3px 3px 0 #1d2433;border:2.5px solid #1d2433}
-.further{border-radius:10px}
-/* wrong and right formulas: red with a cross, green with a tick */
-.geol9no{color:#d23c4a;font-weight:700}.geol9no::before{content:"✗ ";font-weight:900}
-.geol9yes{color:var(--teal2);font-weight:700}.geol9yes::before{content:"✓ ";font-weight:900}
-.geol9ok{display:none;margin-top:8px;color:var(--teal2);font-weight:700}
-/* exact statements and the proof */
-.thm{border:2.5px solid #1d2433;border-radius:10px;background:#f7f4ff;box-shadow:3px 3px 0 #1d2433;overflow:hidden}
-.thm h4{background:var(--violet);color:#fff;padding:6px 12px;font-size:15.5px}
-.thm>div{padding:10px 12px;font-size:15px}
-.proof{border:2.5px dashed var(--violet);border-radius:10px;padding:10px 12px;background:#fff;font-size:14.5px}
-.proof h4{color:var(--violet);font-size:15.5px}
-.proof ol{padding-left:20px;display:grid;gap:5px;margin-top:6px}
-.proof .qed{text-align:right;font-weight:800;color:var(--violet)}
-/* little star counter, nothing is stored */
-.geol9stars{display:inline-block;margin-left:8px;font-size:12px;font-weight:800;color:#8a5a00;background:#fff3c4;border:1.5px solid #e79b00;border-radius:99px;padding:0 8px;vertical-align:3px}
-.tblx td,.tblx th{font-family:"STIX Two Text",serif;font-size:15px}
-.tblx .hot{background:#fff07a;font-weight:700}
-.tblx .dec{color:#b9a0a3;text-decoration:none}
-/* boss battle and chapter clear */
-.boss .strip{background:linear-gradient(90deg,#3a1d2b,#7a2335);color:#fff}
-.boss .strip h1{color:#ffe48a;font-family:Bangers,Impact,sans-serif;letter-spacing:1.5px;font-weight:400;font-size:30px}
-.boss .strip small{color:#ffc0c8}.boss .strip .n{color:#ffe48a;font-size:30px}
-.boss .prob{border-color:#7a2335;box-shadow:3px 3px 0 #7a2335}
-.hp{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:800;color:#7a2335}
-.hp i{flex:1;height:10px;border:2px solid #1d2433;border-radius:6px;background:linear-gradient(90deg,#ef5f6b var(--hp,100%),#fff 0)}
-.clear{text-align:center;background:linear-gradient(160deg,#ffe48a,#fff 70%)}
-.clear .sfx{font-size:40px}
-.tool .read b{font-size:17px}
-.ex h4 em{white-space:nowrap}
-.ex .sol>b{color:var(--coral);margin-right:6px}
-.mc .fb .m{white-space:normal}
-.mc{grid-template-columns:minmax(0,1fr)}
-.ready{padding:8px 12px}.ready h4{font-size:15px;margin-bottom:2px}
-.review .prob{padding:8px 10px}.review .mc{gap:5px;margin-top:6px}.review .mc button{padding:5px 10px}
-.tool label{font-size:14px;font-weight:700;display:block;margin-top:6px}
+/* this chapter only (shared look: book.css) */
 .cover{background:linear-gradient(160deg,#8a6a3d,#c79b5f 60%,#ffe48a)}
 .toc9>div{justify-content:flex-start}.toc9 em{margin-left:auto;color:var(--dim);font-style:normal;white-space:nowrap}
 .tblx td,.tblx th{font-family:Inter,sans-serif;font-size:13px}
@@ -233,8 +160,8 @@
   <div class="say j" data-mood="happy"><div>Easy. The epicentre is where the rock breaks, deep down.</div></div>
   <div class="say d shout" data-mood="sad"><div><span class="sfx">Bonk!</span> That is the <b>focus</b>.</div></div></div>
  <div class="warn"><h4>Common mistake: focus vs epicentre</h4>
-  <p class="geol9no">The epicentre is where the slip starts.</p>
-  <p class="geol9yes">The focus is where the slip starts. The epicentre is on the surface above it.</p>
+  <p class="no">The epicentre is where the slip starts.</p>
+  <p class="yes">The focus is where the slip starts. The epicentre is on the surface above it.</p>
   <p style="font-size:14.5px"><b>Rule:</b> “epi” means <b>upon</b>. The epicentre sits upon the focus.</p></div>
  <div class="further"><div class="tag">Think further</div>
   <p>The Moon has “moonquakes”. If S waves travelled through every part of a planet, what could you say about its inside?</p>
@@ -348,13 +275,13 @@
   <p><b>3</b> S time: 252 ÷ 3.5 = <span class="blank" data-k="72 s"></span></p>
   <p><b>4</b> Check the lag: 72 − 42 = <span class="blank" data-k="30 s"></span></p>
   <div class="picks"><button>72 s</button><button>30 s</button><button>252 km</button><button>180 km</button><button>42 s</button></div>
-  <p class="geol9ok" id="tgOk">The check gives 30 s again. The distance is right.</p></div>
+  <p class="done">The check gives 30 s again. The distance is right.</p></div>
  <div class="cm"><span class="nar">The lab report</span>
   <div class="say j" data-mood="happy"><div>Lag 10 s, P speed 6 km/s. So d = 6 × 10 = 60 km!</div></div>
   <div class="say d shout" data-mood="wow"><div><span class="sfx">Wrong race!</span> The lag is not P's travel time.</div></div></div>
  <div class="warn"><h4>Common mistake: lag × wave speed</h4>
-  <p class="geol9no">d = 6 × Δt = 60 km</p>
-  <p class="geol9yes">d ≈ 8.4 × Δt = 84 km</p>
+  <p class="no">d = 6 × Δt = 60 km</p>
+  <p class="yes">d ≈ 8.4 × Δt = 84 km</p>
   <p style="font-size:14.5px">Test 60 km: P takes 10 s, S takes 17.1 s, so the lag is only 7.1 s, not 10. <b>Rule:</b> the lag belongs to <b>both</b> waves, so use 8.4.</p></div>
  <div class="further"><div class="tag">Think further</div>
   <p>Why would a warning system be unable to warn people right at the epicentre?</p>
@@ -454,8 +381,8 @@
  <div class="cm"><div class="say j" data-mood="happy"><div>M8 is one bigger than M7, so about one more unit of energy.</div></div>
   <div class="say d shout" data-mood="sad"><div><span class="sfx">Meow-no!</span> It is <b>times</b> 32, not plus 1.</div></div></div>
  <div class="warn"><h4>Common mistake: the scale is not a ruler</h4>
-  <p class="geol9no">M8 has 8/7 the energy of M7.</p>
-  <p class="geol9yes">M8 has about 32 times the energy of M7.</p>
+  <p class="no">M8 has 8/7 the energy of M7.</p>
+  <p class="yes">M8 has about 32 times the energy of M7.</p>
   <p style="font-size:14.5px">Tiny check: from M5 the ladder goes 1, 32, 1000. <b>Rule:</b> each step <b>multiplies</b>.</p></div>
  <div class="further"><div class="tag">Think further</div>
   <p>Your family lives in a house on soft delta soil. Name two things you can do before the Big One.</p>
@@ -568,32 +495,29 @@
 <script src="book.js"></script>
 <script src="toon.js"></script>
 <script>
-document.querySelectorAll('.say').forEach(s=>{const who=s.classList.contains('j')?'j':'d';s.insertAdjacentHTML('afterbegin',`<svg viewBox="0 0 80 80" aria-hidden="true">${toon(who,s.dataset.mood||'happy')}</svg>`)});
-document.querySelectorAll('svg[data-who]').forEach(s=>s.innerHTML=toon(s.dataset.who,s.dataset.mood));
-document.querySelectorAll('.mc').forEach(g=>g.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{const fb=g.querySelector('.fb'),r='r' in b.dataset;fb.insertAdjacentHTML('afterbegin',`<svg viewBox="0 0 80 80">${toon(r?'j':'d',r?'happy':'point')}</svg>`)})));
+/* choice feedback: Jun happy when right */
+toonFeedback.right=['j','happy'];
 
 const geol9_I='#1d2433';
-const geol9_t=(x,y,s,o={})=>`<text x="${x}" y="${y}" font-size="${o.s||12}" font-weight="${o.w||700}" text-anchor="${o.a||'middle'}" fill="${o.c||geol9_I}"${o.halo?' stroke="#fff" stroke-width="3" paint-order="stroke"':''}>${s}</text>`;
+const geol9_t=(x,y,s,o={})=>label(x,y,s,{s:o.s,w:o.w||700,c:o.c,a:o.a,halo:o.halo});
 const geol9_l=(x1,y1,x2,y2,c=geol9_I,w=2,x='')=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}" ${x}/>`;
 const geol9_arrow=(x1,y1,x2,y2,c=geol9_I,w=2.5)=>{const a=Math.atan2(y2-y1,x2-x1),p=k=>`${(x2-9*Math.cos(a+k)).toFixed(1)},${(y2-9*Math.sin(a+k)).toFixed(1)}`;return geol9_l(x1,y1,x2,y2,c,w)+`<polygon points="${x2},${y2} ${p(.45)} ${p(-.45)}" fill="${c}"/>`};
-const geol9_bg=(h,c='#f4f6f9')=>`<rect width="360" height="${h}" rx="12" fill="${c}"/>`;
-const geol9_toon=(who,mood,x,y,k)=>`<g transform="translate(${x} ${y}) scale(${k})">${toon(who,mood)}</g>`;
 /* seismogram path: quiet, P at xp, S at xs */
 function geol9_trace(x0,x1,y,xp,xs,ap,as){let d=`M${x0} ${y}`;for(let x=x0+2;x<=x1;x+=2){let a=1;if(x>=xs)a=as*Math.exp(-(x-xs)/70)+2;else if(x>=xp)a=ap*Math.exp(-(x-xp)/60)+1.5;d+=`L${x} ${(y+a*((x/2)%2?1:-1)*(.65+.35*Math.abs(Math.sin(x*.37)))).toFixed(1)}`}return `<path d="${d}" fill="none" stroke="${geol9_I}" stroke-width="1.3" stroke-linejoin="round"/>`}
 
 /* cover: seismogram and shaking city */
 S('cover',`<rect y="120" width="360" height="80" fill="#6d5330"/><g stroke="${geol9_I}" stroke-width="2"><g transform="rotate(-4 60 120)" fill="#7cc4ff"><rect x="35" y="50" width="46" height="70"/></g><rect x="92" y="70" width="42" height="50" fill="#ef5f6b"/><g transform="rotate(5 165 120)" fill="#fff"><rect x="146" y="34" width="38" height="86"/></g></g>
-<path d="M0 148l60 6 20-14 24 30 26-22 30 12h200" fill="none" stroke="#ffe48a" stroke-width="3"/><rect x="200" y="30" width="148" height="70" rx="8" fill="#fff" stroke="${geol9_I}" stroke-width="2.5"/>${geol9_trace(206,342,65,232,276,9,30)}${geol9_t(224,94,'P',{c:'#2f7de1',halo:1})}${geol9_t(270,94,'S',{c:'#ef5f6b',halo:1})}${geol9_toon('j','wow',8,122,.95)}${geol9_toon('d','point',270,118,1)}`);
+<path d="M0 148l60 6 20-14 24 30 26-22 30 12h200" fill="none" stroke="#ffe48a" stroke-width="3"/><rect x="200" y="30" width="148" height="70" rx="8" fill="#fff" stroke="${geol9_I}" stroke-width="2.5"/>${geol9_trace(206,342,65,232,276,9,30)}${geol9_t(224,94,'P',{c:'#2f7de1',halo:1})}${geol9_t(270,94,'S',{c:'#ef5f6b',halo:1})}${toonAt('j','wow',8,122,.95)}${toonAt('d','point',270,118,1)}`);
 
-S('drill',`${geol9_bg(170,'#fff6d9')}<rect y="140" width="360" height="30" fill="#d9c39a"/><g stroke="${geol9_I}" stroke-width="2.5"><rect x="70" y="62" width="200" height="14" fill="#a8743f"/><path d="M84 76v64M256 76v64"/></g>${geol9_toon('j','confused',118,72,.9)}${geol9_toon('d','point',184,72,.9)}
+S('drill',`${bg(170,'#fff6d9')}<rect y="140" width="360" height="30" fill="#d9c39a"/><g stroke="${geol9_I}" stroke-width="2.5"><rect x="70" y="62" width="200" height="14" fill="#a8743f"/><path d="M84 76v64M256 76v64"/></g>${toonAt('j','confused',118,72,.9)}${toonAt('d','point',184,72,.9)}
 <rect x="12" y="14" width="110" height="34" rx="6" fill="#fff" stroke="${geol9_I}" stroke-width="2"/>${geol9_t(67,36,'DROP · COVER',{s:11,w:900})}<rect x="238" y="14" width="110" height="34" rx="6" fill="#fff" stroke="${geol9_I}" stroke-width="2"/>${geol9_t(293,36,'HOLD ON',{s:12,w:900})}<path d="M20 100l8-8-8-8 8-8M340 100l-8-8 8-8-8-8" fill="none" stroke="#ef5f6b" stroke-width="3"/>`);
 
-S('focus',`${geol9_bg(220,'#e8f1fd')}<rect y="60" width="360" height="160" fill="#c79b5f"/><path d="M0 60h360" stroke="${geol9_I}" stroke-width="3"/><path d="M122 60L238 215" stroke="#7a2335" stroke-width="4" stroke-dasharray="9 5"/>
+S('focus',`${bg(220,'#e8f1fd')}<rect y="60" width="360" height="160" fill="#c79b5f"/><path d="M0 60h360" stroke="${geol9_I}" stroke-width="3"/><path d="M122 60L238 215" stroke="#7a2335" stroke-width="4" stroke-dasharray="9 5"/>
 <g fill="none" stroke="#fff" stroke-width="2"><circle cx="180" cy="138" r="22"/><circle cx="180" cy="138" r="40"/><circle cx="180" cy="138" r="58"/></g>${geol9_l(180,138,180,60,geol9_I,2,'stroke-dasharray="4 4"')}<circle cx="180" cy="138" r="8" fill="#ef5f6b" stroke="${geol9_I}" stroke-width="2"/><circle cx="180" cy="60" r="6" fill="#ffc93c" stroke="${geol9_I}" stroke-width="2"/>
 ${geol9_t(180,42,'epicentre (on the surface)',{s:13,w:800})}${geol9_t(197,142,'focus',{a:'start',s:14,w:900,halo:1})}${geol9_t(175,100,'12 km',{a:'end',halo:1})}${geol9_t(245,205,'fault',{a:'start',s:13,c:'#7a2335',halo:1})}${geol9_t(62,205,'seismic waves',{s:13,halo:1})}${geol9_arrow(96,100,56,92)}${geol9_arrow(264,100,304,92)}`);
 
 /* wave types */
-{let h=geol9_bg(270);
+{let h=bg(270);
  const panel=(y,title,c)=>geol9_t(10,y,title,{a:'start',w:900,c,s:13});
  h+=panel(20,'P wave: squeeze and stretch','#2f7de1');
  for(let i=0;i<52;i++){const x=14+i*6.4+Math.sin(i/52*6*Math.PI)*8;h+=geol9_l(x.toFixed(1),32,x.toFixed(1),68,'#2f7de1',2)}
@@ -610,7 +534,7 @@ ${geol9_t(180,42,'epicentre (on the surface)',{s:13,w:800})}${geol9_t(197,142,'f
 {const cx=180,cy=170,R=132,Rc=72;
  const pt=(deg,r=R)=>[+(cx+r*Math.sin(deg*Math.PI/180)).toFixed(1),+(cy-r*Math.cos(deg*Math.PI/180)).toFixed(1)];
  const arc=(a,b,r,c)=>{const p=pt(a,r),q=pt(b,r);return `<path d="M${p}A${r} ${r} 0 0 1 ${q}" fill="none" stroke="${c}" stroke-width="9"/>`};
- let h=geol9_bg(340)+`<circle cx="${cx}" cy="${cy}" r="${R}" fill="#f3c98b" stroke="${geol9_I}" stroke-width="2.5"/><circle cx="${cx}" cy="${cy}" r="${Rc}" fill="#ffa24c" stroke="${geol9_I}" stroke-width="2"/><circle cx="${cx}" cy="${cy}" r="30" fill="#ffe48a" stroke="${geol9_I}" stroke-width="2"/>`;
+ let h=bg(340)+`<circle cx="${cx}" cy="${cy}" r="${R}" fill="#f3c98b" stroke="${geol9_I}" stroke-width="2.5"/><circle cx="${cx}" cy="${cy}" r="${Rc}" fill="#ffa24c" stroke="${geol9_I}" stroke-width="2"/><circle cx="${cx}" cy="${cy}" r="30" fill="#ffe48a" stroke="${geol9_I}" stroke-width="2"/>`;
  for(const s of [1,-1]){
   for(const [a,bend] of [[45,122],[75,108],[100,92]]){const q=pt(s*a);h+=`<path d="M${pt(0)}Q${pt(s*a/2,bend-14)} ${q}" fill="none" stroke="#2f7de1" stroke-width="2"/><circle cx="${q[0]}" cy="${q[1]}" r="3" fill="#2f7de1"/>`}
   h+=`<path d="M${pt(0)}L${pt(s*140,Rc)}Q${pt(s*152,100)} ${pt(s*150)}" fill="none" stroke="#2f7de1" stroke-width="2" stroke-dasharray="5 3"/>`}
@@ -622,11 +546,11 @@ ${geol9_t(180,42,'epicentre (on the surface)',{s:13,w:800})}${geol9_t(197,142,'f
  h+=geol9_t(180,330,'blue = P wave paths (dashed: through the core)',{s:11,c:'#2f7de1'});
  S('earth',h)}
 
-S('seis0',`${geol9_bg(150)}<rect x="10" y="14" width="340" height="100" rx="8" fill="#fff" stroke="${geol9_I}" stroke-width="2"/>${geol9_trace(18,342,64,96,172,14,44)}
+S('seis0',`${bg(150)}<rect x="10" y="14" width="340" height="100" rx="8" fill="#fff" stroke="${geol9_I}" stroke-width="2"/>${geol9_trace(18,342,64,96,172,14,44)}
 ${geol9_l(96,20,96,108,'#2f7de1',2,'stroke-dasharray="4 3"')}${geol9_l(172,20,172,108,'#ef5f6b',2,'stroke-dasharray="4 3"')}${geol9_t(96,130,'P arrives',{c:'#2f7de1',w:900})}${geol9_t(188,130,'S arrives',{a:'start',c:'#ef5f6b',w:900})}${geol9_arrow(134,142,96,142)}${geol9_arrow(134,142,172,142)}${geol9_t(134,139,'Δt')}`);
 
 /* travel-time graph */
-{const X=d=>44+d, Y=t=>196-t*2;let h=geol9_bg(230);
+{const X=d=>44+d, Y=t=>196-t*2;let h=bg(230);
  for(let d=0;d<=300;d+=50)h+=geol9_l(X(d),196,X(d),16,'#d8dee8',1)+geol9_t(X(d),210,d,{s:11});
  for(let t=0;t<=90;t+=15)h+=geol9_l(44,Y(t),344,Y(t),'#d8dee8',1)+geol9_t(36,Y(t)+4,t,{s:11,a:'end'});
  h+=geol9_l(44,196,344,196)+geol9_l(44,196,44,16)+geol9_t(194,225,'distance (km)',{s:11})+geol9_t(8,12,'time (s)',{s:11,a:'start'});
@@ -637,7 +561,7 @@ ${geol9_l(96,20,96,108,'#2f7de1',2,'stroke-dasharray="4 3"')}${geol9_l(172,20,17
 
 /* simulation */
 function geol9_sim(){const d=+geol9d.value,tp=d/6,ts=d/3.5,k=2.4,X=t=>40+t*k;
- let h=geol9_bg(200)+geol9_t(20,22,'quake',{a:'start',s:11});
+ let h=bg(200)+geol9_t(20,22,'quake',{a:'start',s:11});
  const sx=40+d/420*300;
  h+=geol9_l(40,50,340,50,'#8a6a3d',5)+`<circle cx="40" cy="50" r="8" fill="#ef5f6b" stroke="${geol9_I}" stroke-width="2"/><path d="M${sx-9} 46l9-20 9 20z" fill="#16a39a" stroke="${geol9_I}" stroke-width="2"/>`+geol9_t(Math.max(112,Math.min(305,sx)),18,'station, '+d+' km',{s:11,w:900});
  h+=geol9_t(20,88,'seismogram (0 to 120 s)',{a:'start',s:11})+`<rect x="10" y="94" width="340" height="80" rx="8" fill="#fff" stroke="${geol9_I}" stroke-width="2"/>`+geol9_trace(40,344,134,Math.round(X(tp)/2)*2,Math.round(X(ts)/2)*2,10,30);
@@ -647,12 +571,12 @@ function geol9_sim(){const d=+geol9d.value,tp=d/6,ts=d/3.5,k=2.4,X=t=>40+t*k;
 geol9d.oninput=geol9_sim;geol9_sim();
 
 /* one circle, two circles */
-S('one2',`${geol9_bg(130)}<circle cx="80" cy="64" r="46" fill="none" stroke="#2f7de1" stroke-width="3"/><path d="M74 70l6-13 6 13z" fill="#16a39a" stroke="${geol9_I}" stroke-width="1.5"/>${geol9_t(80,124,'1 station: a ring',{s:11})}
+S('one2',`${bg(130)}<circle cx="80" cy="64" r="46" fill="none" stroke="#2f7de1" stroke-width="3"/><path d="M74 70l6-13 6 13z" fill="#16a39a" stroke="${geol9_I}" stroke-width="1.5"/>${geol9_t(80,124,'1 station: a ring',{s:11})}
 <g fill="none" stroke-width="3"><circle cx="232" cy="60" r="46" stroke="#2f7de1"/><circle cx="292" cy="60" r="40" stroke="#ef5f6b"/></g>${(()=>{const x=232+(46*46-40*40+3600)/120,y=Math.sqrt(46*46-(x-232)**2);return [60-y,60+y].map(v=>`<circle cx="${x.toFixed(1)}" cy="${v.toFixed(1)}" r="6" fill="#ffc93c" stroke="${geol9_I}" stroke-width="2"/>`).join('')})()}${geol9_t(262,124,'2 stations: 2 points',{s:11})}`);
 
 /* triangulation: E at (120,110) km; map scale 0.8 px per km, y north */
 {const k=.8,X=x=>40+x*k,Y=y=>260-y*k,E=[120,110],st=[['A',36,110,84,'#2f7de1'],['B',120,236,126,'#ef5f6b'],['C',254.4,9.2,168,'#7a5cd6']];
- let h=`<defs><clipPath id="geol9_cp"><rect width="360" height="310" rx="12"/></clipPath></defs>`+geol9_bg(310,'#eef6ee')+`<g clip-path="url(#geol9_cp)">`;
+ let h=`<defs><clipPath id="geol9_cp"><rect width="360" height="310" rx="12"/></clipPath></defs>`+bg(310,'#eef6ee')+`<g clip-path="url(#geol9_cp)">`;
  for(const [n,x,y,r,c] of st)h+=`<circle cx="${X(x)}" cy="${Y(y)}" r="${r*k}" fill="none" stroke="${c}" stroke-width="2.5"/>`;
  h+=`</g>`;
  for(const [n,x,y,r,c] of st){h+=geol9_l(X(x),Y(y),X(E[0]),Y(E[1]),c,1.5,'stroke-dasharray="4 4"')+`<path d="M${X(x)-9} ${Y(y)+7}l9-17 9 17z" fill="${c}" stroke="${geol9_I}" stroke-width="1.5"/>`;
@@ -662,35 +586,35 @@ S('one2',`${geol9_bg(130)}<circle cx="80" cy="64" r="46" fill="none" stroke="#2f
  h+=geol9_l(268,30,308,30,geol9_I,3)+geol9_t(288,46,'50 km',{s:11})+geol9_t(334,34,'N ↑',{s:13,w:900});
  S('tri',h)}
 
-S('train',`${geol9_bg(160,'#e8f1fd')}<path d="M0 96l60-50 40 34 46-52 60 70z" fill="#9db7d8"/><rect y="124" width="360" height="36" fill="#c7b186"/><g stroke="${geol9_I}" stroke-width="2.5"><path d="M50 124v-22M180 124v-22M310 124v-22"/><path d="M0 102h360" stroke-width="7" stroke="#9aa3b2"/><rect x="60" y="62" width="170" height="36" rx="14" fill="#fff"/><path d="M62 88h166" stroke="#2f7de1" stroke-width="5"/></g>${[78,112,146,180].map(x=>`<rect x="${x}" y="68" width="24" height="14" rx="3" fill="#7cc4ff" stroke="${geol9_I}" stroke-width="1.5"/>`).join('')}${geol9_toon('j','think',274,34,.8)}${geol9_t(180,148,'Richmond: flat, soft delta land',{s:12,w:900})}`);
+S('train',`${bg(160,'#e8f1fd')}<path d="M0 96l60-50 40 34 46-52 60 70z" fill="#9db7d8"/><rect y="124" width="360" height="36" fill="#c7b186"/><g stroke="${geol9_I}" stroke-width="2.5"><path d="M50 124v-22M180 124v-22M310 124v-22"/><path d="M0 102h360" stroke-width="7" stroke="#9aa3b2"/><rect x="60" y="62" width="170" height="36" rx="14" fill="#fff"/><path d="M62 88h166" stroke="#2f7de1" stroke-width="5"/></g>${[78,112,146,180].map(x=>`<rect x="${x}" y="68" width="24" height="14" rx="3" fill="#7cc4ff" stroke="${geol9_I}" stroke-width="1.5"/>`).join('')}${toonAt('j','think',274,34,.8)}${geol9_t(180,148,'Richmond: flat, soft delta land',{s:12,w:900})}`);
 
-S('subd',`${geol9_bg(230,'#e8f1fd')}<path d="M0 90H150V70H0Z" fill="#7cc4ff"/><path d="M0 90H150L360 200V230H330L140 118H0Z" fill="#6d5330" stroke="${geol9_I}" stroke-width="2"/>
+S('subd',`${bg(230,'#e8f1fd')}<path d="M0 90H150V70H0Z" fill="#7cc4ff"/><path d="M0 90H150L360 200V230H330L140 118H0Z" fill="#6d5330" stroke="${geol9_I}" stroke-width="2"/>
 <path d="M150 90L200 66l30-28 26 26 40-10 64 12V200Z" fill="#c79b5f" stroke="${geol9_I}" stroke-width="2"/><path d="M160 95L240 137" stroke="#ef5f6b" stroke-width="7"/>
 ${geol9_arrow(20,104,90,104,'#fff')}${geol9_t(12,134,'Juan de Fuca plate',{a:'start',w:900})}${geol9_t(352,122,'North American',{a:'end',w:900})}${geol9_t(352,137,'plate',{a:'end',w:900})}${geol9_t(20,62,'Pacific Ocean',{a:'start',c:'#2f7de1'})}${geol9_t(246,28,'Vancouver Is.',{s:11})}
 <g fill="#ffc93c" stroke="${geol9_I}" stroke-width="2"><circle cx="262" cy="84" r="7"/><circle cx="290" cy="178" r="7"/><circle cx="196" cy="114" r="7"/></g>
 ${geol9_t(274,88,'① upper plate',{a:'start',s:11,halo:1})}${geol9_t(278,196,'② sinking plate',{a:'end',s:11,halo:1})}${geol9_l(196,121,150,160)}${geol9_t(105,174,'③ megathrust (stuck)',{s:12,w:900,c:'#c02d3c'})}`);
 
 /* magnitude ladder */
-{let h=geol9_bg(250);const rows=[['M5','×1',6],['M6','×32',50],['M7','×1000',100],['M8','×32 000',160],['M9','×1 000 000',220]];
+{let h=bg(250);const rows=[['M5','×1',6],['M6','×32',50],['M7','×1000',100],['M8','×32 000',160],['M9','×1 000 000',220]];
  rows.forEach(([m,e,w],i)=>{const y=206-i*46;h+=geol9_t(12,y+22,m,{a:'start',s:16,w:900})+`<rect x="52" y="${y+4}" width="${w}" height="28" rx="6" fill="hsl(${40-i*10} 85% ${62-i*4}%)" stroke="${geol9_I}" stroke-width="2"/>`+geol9_t(60+w,y+23,e,{a:'start',w:900,s:13});
   if(i<4)h+=geol9_t(346,y+2,'×32 ↑',{a:'end',s:11,c:'#c02d3c',w:900})});
  h+=geol9_t(180,14,'bar lengths are not to scale',{s:10,c:'#5b6576'});S('ladder',h)}
 
-S('liq',`${geol9_bg(190)}${[0,1].map(i=>{const x=i*182+4;let g=`<rect x="${x}" y="72" width="170" height="92" fill="${i?'#9fc9e8':'#e5d3a8'}" stroke="${geol9_I}" stroke-width="2"/>`;
+S('liq',`${bg(190)}${[0,1].map(i=>{const x=i*182+4;let g=`<rect x="${x}" y="72" width="170" height="92" fill="${i?'#9fc9e8':'#e5d3a8'}" stroke="${geol9_I}" stroke-width="2"/>`;
  for(let r=0;r<4;r++)for(let c=0;c<8;c++){const jx=i?((r*7+c*5)%5-2)*2.4:0,jy=i?((r*3+c*7)%5-2)*2:0;g+=`<circle cx="${x+15+c*20+(r%2)*6+jx}" cy="${84+r*22+jy}" r="${i?7:10}" fill="#c79b5f" stroke="${geol9_I}" stroke-width="1.5"/>`}
  g+=`<rect x="${x+58}" y="${i?52:28}" width="50" height="44" fill="#fff" stroke="${geol9_I}" stroke-width="2.5" ${i?`transform="rotate(14 ${x+83} 74)"`:''}/>`;
  return g+geol9_t(x+85,182,i?'shaking: grains float, soup':'before: grains touch',{s:11,w:900})}).join('')}`);
 
-S('tofino',`${geol9_bg(180,'#e8f1fd')}<path d="M0 120q20-10 40 0t40 0 40 0 30 0v60H0z" fill="#2f7de1"/><path d="M140 180V124L250 96l40-40h70v124z" fill="#8fbf7f" stroke="${geol9_I}" stroke-width="2"/>
+S('tofino',`${bg(180,'#e8f1fd')}<path d="M0 120q20-10 40 0t40 0 40 0 30 0v60H0z" fill="#2f7de1"/><path d="M140 180V124L250 96l40-40h70v124z" fill="#8fbf7f" stroke="${geol9_I}" stroke-width="2"/>
 <path d="M6 116q34-52 62-18q-20-6-20 20z" fill="#fff" stroke="${geol9_I}" stroke-width="2"/><g stroke="${geol9_I}" stroke-width="2.5"><path d="M196 110V84"/><rect x="164" y="28" width="66" height="58" rx="6" fill="#2f7de1"/></g>
-<path d="M172 70q10-24 24-14q-10 0-8 14z" fill="#fff"/><path d="M200 70l12-20 12 20z" fill="#fff"/>${geol9_t(197,44,'TSUNAMI',{s:11,w:900,c:'#fff'})}${geol9_t(197,81,'HAZARD ZONE',{s:8,w:900,c:'#fff'})}${geol9_arrow(246,110,306,52,'#1d2433',4)}${geol9_t(322,44,'high ground',{s:11,w:900})}${geol9_t(70,150,'Tofino surf',{c:'#fff',w:900})}${geol9_toon('j','wow',250,108,.8)}`);
+<path d="M172 70q10-24 24-14q-10 0-8 14z" fill="#fff"/><path d="M200 70l12-20 12 20z" fill="#fff"/>${geol9_t(197,44,'TSUNAMI',{s:11,w:900,c:'#fff'})}${geol9_t(197,81,'HAZARD ZONE',{s:8,w:900,c:'#fff'})}${geol9_arrow(246,110,306,52,'#1d2433',4)}${geol9_t(322,44,'high ground',{s:11,w:900})}${geol9_t(70,150,'Tofino surf',{c:'#fff',w:900})}${toonAt('j','wow',250,108,.8)}`);
 
-S('clues',`${geol9_bg(200,'#fff6d9')}<rect y="118" width="360" height="30" fill="#8a6a3d"/><rect y="134" width="360" height="8" fill="#ffe48a"/>
+S('clues',`${bg(200,'#fff6d9')}<rect y="118" width="360" height="30" fill="#8a6a3d"/><rect y="134" width="360" height="8" fill="#ffe48a"/>
 ${[30,62,94].map(x=>`<path d="M${x} 118V40M${x} 66l-14-14M${x} 82l13-15" stroke="#9a9a9a" stroke-width="6" fill="none" stroke-linecap="round"/>`).join('')}
 ${geol9_t(64,166,'ghost forest',{w:900})}${geol9_t(64,182,'last ring 1699',{s:11})}${geol9_t(180,166,'sand layer',{w:900})}${geol9_t(180,182,'left by a tsunami',{s:11})}${geol9_l(178,153,178,142)}
 <rect x="246" y="26" width="96" height="78" rx="6" fill="#fff" stroke="${geol9_I}" stroke-width="2"/><path d="M262 40v50M280 40v38M298 40v50M316 40v30" stroke="${geol9_I}" stroke-width="3" stroke-dasharray="7 4"/>${geol9_t(296,166,'Japan',{w:900})}${geol9_t(296,182,'written records',{s:11})}`);
 
-S('clear',`${geol9_toon('j','happy',100,10,1.2)}${geol9_toon('d','happy',170,10,1.2)}<g fill="#ffc93c" stroke="${geol9_I}" stroke-width="2">${[[40,40],[70,80],[290,35],[320,80]].map(([x,y])=>`<path d="M${x} ${y-14}l4 9 10 1-8 7 3 10-9-6-9 6 3-10-8-7 10-1z"/>`).join('')}</g>`);
+S('clear',`${toonAt('j','happy',100,10,1.2)}${toonAt('d','happy',170,10,1.2)}<g fill="#ffc93c" stroke="${geol9_I}" stroke-width="2">${[[40,40],[70,80],[290,35],[320,80]].map(([x,y])=>`<path d="M${x} ${y-14}l4 9 10 1-8 7 3 10-9-6-9 6 3-10-8-7 10-1z"/>`).join('')}</g>`);
 </script>
 </body>
 </html>
