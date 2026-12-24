@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Physics U17: Modern physics</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=STIX+Two+Text:ital,wght@0,500;1,500&family=Bangers&display=swap">
+<link rel="stylesheet" href="book.css">
+<style>
+/* this chapter only (shared look: book.css) */
+.say>div{min-width:0}
+.ex h4 .m,.ex h4 .m span{color:inherit;font-weight:inherit;margin:0}
+.parts .part>span{flex:1 1 100%}
+.physu17p{font-size:15px}
+.cm.cover .six{font-size:64px}
+.cm.cover .ep{font-size:12px}
+.mapc em{margin-left:auto;color:var(--dim);font-style:normal;white-space:nowrap}
+.physu17go{display:block;margin-top:6px;font-size:13px;font-weight:700;color:var(--teal2)}
+</style>
+</head>
+<body>
+<div id="book">
+
+<!-- 1 -->
+<section class="pg" data-t="Cover">
+<div class="cm cover"><span class="six">U17</span><span class="ep">PHYSICS · UNIVERSITY YEAR 3</span><h1>Modern<br>physics</h1>
+<p style="color:#1d2433;font-weight:700">Light in lumps, electrons that wave. The last physics chapter!</p><svg class="fig" viewBox="0 0 360 190" id="physu17_cover"></svg></div>
+<div class="quote">A small UV lamp can burn your skin. A huge red heat lamp never gives you a sunburn. Why?<small>You will answer this on page 4.</small></div>
+<div class="cast"><div><svg viewBox="0 0 80 80" data-who="j" data-mood="happy"></svg><span><b>Jun</b><br>Has finished almost all of physics. Almost.</span></div>
+<div><svg viewBox="0 0 80 80" data-who="d" data-mood="point"></svg><span><b>Professor Delta</b><br>A cat shaped like Δ. ΔE means a jump in energy.</span></div></div>
+<div class="mapc"><div><b>01</b>Photoelectric effect<em>p. 3</em></div><div><b>02</b>Atoms and spectra<em>p. 8</em></div><div><b>03</b>Quantum ideas<em>p. 13</em></div><div><b>⚙</b>Quantum lab<em>p. 21</em></div><div><b>✔</b>Review and boss battle<em>p. 22</em></div><div><b>★</b>Your whole physics path<em>p. 25</em></div></div>
+<div class="hint">Swipe left or tap Next to turn the page →</div>
+</section>
+
+<!-- 2 -->
+<section class="pg" data-t="Get ready">
+<h2 class="sec">Get ready</h2><p class="physu17p">Six quick checks from earlier chapters. Tap, then compare.</p>
+<div class="ready"><div class="from">Physics F7 · Waves</div><h4>1 &nbsp;Light has wavelength 540 nm and travels at <m>3.00 × 10^8</m> m/s. Frequency?</h4><div class="part"><button class="reveal" data-a="#f = \frac{c}{λ} = \frac{3.00 × 10^8}{5.40 × 10^{−7}} = 5.56 × 10^{14}# Hz.">Show answer</button></div><a class="physu17go" href="physf7.html">Rusty? Physics F7 ›</a></div>
+<div class="ready"><div class="from">Physics 10 · Electric potential</div><h4>2 &nbsp;An electron is pushed through 3.0 V. How much kinetic energy does it gain? (<m>e = 1.60 × 10^{−19}</m> C)</h4><div class="part"><button class="reveal" data-a="3.0 electron volts (eV), which is #3.0 × 1.60 × 10^{−19} = 4.8 × 10^{−19}# J.">Show answer</button></div><a class="physu17go" href="phys10.html">Rusty? Physics chapter 10 ›</a></div>
+<div class="ready"><div class="from">Physics 4 · Momentum</div><h4>3 &nbsp;Write kinetic energy using momentum <m>p = mv</m>.</h4><div class="part"><button class="reveal" data-a="#KE = \frac{1}{2}mv^2 = \frac{p^2}{2m}#.">Show answer</button></div><a class="physu17go" href="phys4.html">Rusty? Physics chapter 4 ›</a></div>
+<div class="ready"><div class="from">Physics U14 · Standing waves</div><h4>4 &nbsp;A 0.65 m string fixed at both ends vibrates with 3 loops. Wavelength?</h4><div class="part"><button class="reveal" data-a="Each loop is half a wave: #L = \frac{3λ}{2}#, so λ = 0.43 m.">Show answer</button></div><a class="physu17go" href="physu14.html#p12">Rusty? U14, page 12 ›</a></div>
+<div class="ready"><div class="from">Maths U12 · Differential equations</div><h4>5 &nbsp;Solve <m>\frac{dy}{dx} = −2y</m> with <m>y(0) = 5</m>.</h4><div class="part"><button class="reveal" data-a="Separate and use ln: #y = 5e^{−2x}#.">Show answer</button></div><a class="physu17go" href="u12.html#p3">Rusty? Maths U12, page 3 ›</a></div>
+<div class="ready"><div class="from">Physics U6 · Angular momentum</div><h4>6 &nbsp;A mass <m>m</m> moves at speed <m>v</m> on a circle of radius <m>r</m>. Its angular momentum?</h4><div class="part"><button class="reveal" data-a="#L = mvr#.">Show answer</button></div><a class="physu17go" href="physu6.html">Rusty? Physics U6 ›</a></div>
+</section>
+
+<!-- 3 -->
+<section class="pg" data-t="01 The sunburn puzzle" data-ep="01">
+<div class="strip"><div class="n">01</div><div><small>Episode 1 <span class="stars" data-ep="01"></span></small><h1>Photoelectric effect</h1></div></div>
+<div class="goal"><b>Learning<br>goal</b><div>Treat light as packets of energy, and find the fastest electron that light can knock out of a metal.</div></div>
+<p class="lead">Solar cells, camera sensors and automatic doors all start here: light in, electrons out.</p>
+<div class="cm"><span class="nar">Kitsilano Beach, July</span><svg class="fig" viewBox="0 0 360 170" id="physu17_beach"></svg><div class="say j" data-mood="sad"><div><b class="who">JUN</b>I got burned on a cloudy day! But the red lamp in the food court never burns anyone.</div></div><div class="say d" data-mood="point"><div><b class="who">PROF. DELTA</b>The red lamp gives far more power. So power is not the whole story.</div></div></div>
+<div class="think"><div class="tag">Think first</div><p class="physu17p">A clean zinc plate holds extra electrons. You shine (A) a very bright red lamp, then (B) a weak UV lamp. Which one lets the charge escape?</p><button class="reveal" data-a="Only the UV lamp. The red lamp can stay on all day and nothing leaves. Hertz and others saw this from 1887.">Show answer</button></div>
+</section>
+
+<!-- 4 -->
+<section class="pg" data-t="01 Light in packets" data-ep="01">
+<h2 class="sec">Einstein's idea, 1905</h2>
+<p class="physu17p">Light carries energy in packets called <b>photons</b>. One electron takes <b>one</b> whole photon, or none. A photon's energy depends only on the frequency.</p>
+<div class="board"><h4>Photon and photoelectric law</h4><div class="law"><span class="m eq">E = hf = \frac{hc}{λ}</span><span class="m eq">KE_{max} = hf − φ</span><small>Planck's constant <m>h = 6.63 × 10^{−34}</m> J·s. The <b>work function</b> φ is the least energy that frees an electron from that metal. Handy: <m>hc = 1240</m> eV·nm.</small></div></div>
+<svg class="fig" viewBox="0 0 360 190" id="physu17_packets"></svg><div class="cap">Sodium, φ = 2.28 eV (typical value). A red photon is too small; a violet one has some left over.</div>
+<div class="see"><b>See</b><div class="physu17p">Red, 650 nm: <m>1240/650 = 1.91</m> eV. UV, 300 nm: <m>1240/300 = 4.13</m> eV. Damaging a molecule in your skin takes a few eV in one hit. Red photons are too small, however many arrive. That is the sunburn answer.</div></div>
+</section>
+
+<!-- 5 -->
+<section class="pg" data-t="01 How we know" data-ep="01">
+<h2 class="sec">How we know: stop the electrons</h2>
+<svg class="fig" viewBox="0 0 360 180" id="physu17_circuit"></svg><div class="cap">Light frees electrons. A reverse voltage pushes them back.</div>
+<p class="physu17p">Raise the reverse voltage until even the fastest electron turns back. That is the <b>stopping voltage</b> <m>V_s</m>. Energy balance:</p>
+<div class="al"><span><m>eV_s</m></span><span><m>= KE_{max} = hf − φ</m></span><span><m>V_s</m></span><span><m>= \frac{h}{e} f − \frac{φ}{e}</m></span></div>
+<p class="physu17p">So <m>V_s</m> against <m>f</m> is a straight line with slope <m>h/e</m>, the same for every metal.</p>
+<svg class="fig" viewBox="0 0 360 200" id="physu17_vsf"></svg><div class="cap">Sodium. Lab points are made-up readings that follow the law.</div>
+<p class="physu17p">Slope: <m>\frac{1.86 − 0.20}{(10.0 − 6.0) × 10^{14}} = 4.15 × 10^{−15}</m> V·s. Times <m>e</m>: <m>h ≈ 6.6 × 10^{−34}</m> J·s. Millikan measured this line (1914–1916). He doubted Einstein's light packets, yet his careful data confirmed the formula and gave <m>h</m> to within about 0.5%.</p>
+</section>
+
+<!-- 6 -->
+<section class="pg" data-t="01 Examples 1–3" data-ep="01">
+<div class="ex"><h4><span>Example 1</span>Energy of one photon from a green laser pointer, 532 nm. <em class="on">on-ramp</em></h4><div class="sol"><b>Solution</b><div class="al"><span><m>E</m></span><span><m>= \frac{1240}{532} = 2.33</m> eV</span><span></span><span><m>= 2.33 × 1.60 × 10^{−19} = 3.73 × 10^{−19}</m> J</span></div><span class="why">eV·nm divided by nm leaves eV.</span><div class="ans">2.33 eV</div></div></div>
+<div class="ex"><h4><span>Example 2</span>That pointer gives 1.0 mW of light. How many photons per second? <em>standard</em></h4><div class="sol"><b>Solution</b><div class="al"><span>rate</span><span><m>= \frac{1.0 × 10^{−3}}{3.73 × 10^{−19}} = 2.7 × 10^{15}</m> per s</span></div><span class="why">Power is energy per second; divide by the energy of one packet. So many that light looks smooth.</span><div class="ans"><m>2.7 × 10^{15}</m> photons each second</div></div></div>
+<div class="ex"><h4><span>Example 3</span>400 nm light hits sodium (φ = 2.28 eV). Find <m>V_s</m> and the fastest electron speed (<m>m_e = 9.11 × 10^{−31}</m> kg). <em class="tr">exam</em></h4><div class="sol"><b>Solution</b><div class="al"><span><m>hf</m></span><span><m>= 1240/400 = 3.10</m> eV</span><span><m>KE_{max}</m></span><span><m>= 3.10 − 2.28 = 0.82</m> eV</span><span><m>V_s</m></span><span><m>= 0.82</m> V</span><span><m>KE</m> in J</span><span><m>0.82 × 1.60 × 10^{−19} = 1.31 × 10^{−19}</m></span><span><m>v</m></span><span><m>= \sqrt{\frac{2 × 1.31 × 10^{−19}}{9.11 × 10^{−31}}} = 5.4 × 10^5</m> m/s</span></div><span class="why">Under 1% of c, so no relativity is needed.</span><div class="ans">0.82 V and <m>5.4 × 10^5</m> m/s</div></div></div>
+</section>
+
+<!-- 7 -->
+<section class="pg" data-t="01 Practice and mistakes" data-ep="01">
+<div class="prob"><h4>1 &nbsp;Same colour, above threshold, twice as bright. What happens?</h4><div class="mc"><button data-w="Brighter means more photons, not bigger ones: at 400 nm each still has 3.10 eV, so KE stays 3.10 − 2.28 = 0.82 eV. Rule: colour sets KE.">electrons come out twice as fast</button><button data-r="Twice the photons, twice the electrons, same top energy.">twice as many electrons, same top speed</button><button data-w="Twice the photons at 3.10 eV each still pair one-to-one with electrons: the rate goes from, say, 100 to 200 per second. Rule: brightness sets the number.">nothing changes at all</button></div></div>
+<div class="prob"><h4>2 &nbsp;Zinc has φ = 4.3 eV. You shine 400 nm light on it.</h4><div class="mc"><button data-w="You did 4.3 − 3.10 = 1.2 eV. That is the shortfall: the photon has 3.10 eV, less than 4.3. Rule: KE = hf − φ, and if negative, nothing leaves.">electrons leave with 1.2 eV</button><button data-r="1240/400 = 3.10 eV is below 4.3 eV.">no electrons leave</button><button data-w="Two photons of 3.10 eV total 6.2 eV, but an electron takes one photon at a time in ordinary light. Rule: one photon, one electron.">they leave after a long wait</button></div></div>
+<div class="prob"><h4>3 &nbsp;Longest wavelength that works on zinc?</h4><div class="part"><button class="reveal" data-a="#λ_0 = \frac{1240}{4.3} = 288# nm, ultraviolet.">Show solution</button></div></div>
+<div class="prob"><h4>4 &nbsp;With 350 nm light, <m>V_s = 1.20</m> V. Find φ.</h4><div class="part"><button class="reveal" data-a="#hf = \frac{1240}{350} = 3.54# eV, so φ = 3.54 − 1.20 = 2.34 eV.">Show solution</button></div></div>
+<div class="cm"><div class="say j" data-mood="proud"><div><b class="who">JUN</b>Turn up the lamp and the electrons fly faster. More power, more speed!</div></div><div class="say d" data-mood="facepalm"><div><b class="who">PROF. DELTA</b>More photons. Each one is exactly as big as before.</div></div></div>
+<div class="warn"><h4>Common mistake: brighter = faster</h4><p class="physu17p"><span class="no">brighter light gives each electron more energy</span><br><span class="yes">brighter gives more electrons; higher frequency gives more energy</span></p></div>
+<div class="further"><div class="tag">Think further</div><p class="physu17p">If light were a smooth wave, a dim lamp (made up: 0.001 W/m²) on one atom (about <m>10^{−20}</m> m²) would need hours to deliver 2 eV. Real electrons come out almost at once. Why does the photon idea fix this?</p><button class="reveal" data-a="The first photon to arrive brings its whole 2 eV or more in one go. No saving up. (Wave estimate: #\frac{2 × 1.6 × 10^{−19}}{10^{−23}} = 3.2 × 10^4# s, about 9 hours.)">Show idea</button></div>
+</section>
+
+<!-- 8 -->
+<section class="pg" data-t="02 Coloured lines" data-ep="02">
+<div class="strip"><div class="n">02</div><div><small>Episode 2 <span class="stars" data-ep="02"></span></small><h1>Atoms and spectra</h1></div></div>
+<div class="goal"><b>Learning<br>goal</b><div>Use hydrogen's energy levels to predict the colours it gives out and takes in.</div></div>
+<p class="lead">Astronomers learn what stars are made of from these lines, without going there.</p>
+<div class="cm"><span class="nar">A clear night near Prince George: northern lights</span><svg class="fig" viewBox="0 0 360 150" id="physu17_aurora"></svg><div class="say j" data-mood="wow"><div><b class="who">JUN</b>Green! Red! Who chose the colours?</div></div><div class="say d" data-mood="point"><div><b class="who">PROF. DELTA</b>Oxygen atoms high up did. Each kind of atom has its own set. We start with the simplest, hydrogen.</div></div></div>
+<svg class="fig" viewBox="0 0 360 100" id="physu17_spec"></svg><div class="cap">Hydrogen's visible lines. Not a rainbow: four sharp colours.</div>
+<div class="think"><div class="tag">Think first</div><p class="physu17p">A hot solid glows with all colours. Why would a thin gas give only a few?</p><button class="reveal" data-a="An atom on its own can only hold certain energies. A photon carries the difference of two of them, so only certain colours appear.">Show answer</button></div>
+</section>
+
+<!-- 9 -->
+<section class="pg" data-t="02 Energy levels" data-ep="02">
+<h2 class="sec">Allowed energies</h2>
+<div class="board"><h4>Hydrogen (Bohr, 1913)</h4><div class="law"><span class="m eq">E_n = −\frac{13.6}{n^2}</span><small>in eV, for <m>n = 1, 2, 3, …</m></small><span class="m eq">hf = E_{high} − E_{low}</span><small>A jump down sends out one photon. A jump up swallows one photon of exactly that energy.</small></div></div>
+<svg class="fig" viewBox="0 0 360 250" id="physu17_levels"></svg><div class="cap">Energy levels, to scale. The red arrow is the 656 nm line.</div>
+<p class="physu17p">Why negative? Zero means the electron is just free and at rest. A bound electron has less than that, so you must pay 13.6 eV to pull it off from <m>n = 1</m> (the <b>ground state</b>).</p>
+</section>
+
+<!-- 10 -->
+<section class="pg" data-t="02 Why −13.6/n²" data-ep="02">
+<h2 class="sec">Why it is true: Bohr's three lines</h2>
+<svg class="fig" viewBox="0 0 360 180" id="physu17_orbit"></svg><div class="cap">Bohr's model: a circle, held by the electric pull.</div>
+<p class="physu17p"><b>1.</b> The electric force is the centripetal force (<a href="phys9.html">chapter 9</a>): <m>\frac{ke^2}{r^2} = \frac{mv^2}{r}</m>.</p>
+<p class="physu17p"><b>2.</b> Bohr's new rule: angular momentum comes in steps, <m>mvr = nħ</m>, with <m>ħ = h/2π</m>. Page 14 shows why.</p>
+<p class="physu17p"><b>3.</b> Solve the two together:</p>
+<div class="al"><span><m>r_n</m></span><span><m>= \frac{n^2 ħ^2}{mke^2} = n^2 × 0.0529</m> nm</span><span><m>v_n</m></span><span><m>= \frac{ke^2}{nħ} = \frac{2.19 × 10^6}{n}</m> m/s</span></div>
+<p class="physu17p">Energy is kinetic plus electric potential (<m>U = −ke^2/r</m>). From line 1, <m>KE = \frac{ke^2}{2r}</m>, so:</p>
+<div class="al"><span><m>E</m></span><span><m>= \frac{ke^2}{2r} − \frac{ke^2}{r} = −\frac{ke^2}{2r}</m></span><span><m>E_1</m></span><span><m>= −2.18 × 10^{−18}</m> J <m>= −13.6</m> eV</span></div>
+<div class="side tip"><b>Note</b><span>Real electrons do not run on little tracks. The full theory (page 15) keeps these energies and drops the track.</span></div>
+</section>
+
+<!-- 11 -->
+<section class="pg" data-t="02 Examples 4–6" data-ep="02">
+<div class="ex"><h4><span>Example 4</span>Find the wavelength for the jump <m>n = 3</m> to <m>n = 2</m>. <em class="on">on-ramp</em></h4><div class="sol"><b>Solution</b><div class="al"><span><m>E_3 − E_2</m></span><span><m>= −1.51 − (−3.40) = 1.89</m> eV</span><span><m>λ</m></span><span><m>= \frac{1240}{1.89} = 656</m> nm</span></div><span class="why">The red hydrogen line, seen in many glowing gas clouds in space.</span><div class="ans">656 nm, red</div></div></div>
+<div class="ex"><h4><span>Example 5</span>Longest wavelength that can ionise hydrogen from its ground state? <em>standard</em></h4><div class="sol"><b>Solution</b><div class="al"><span>needed</span><span><m>= 0 − (−13.6) = 13.6</m> eV</span><span><m>λ</m></span><span><m>= \frac{1240}{13.6} = 91.2</m> nm</span></div><span class="why">Shorter wavelengths work too; the extra becomes the electron's kinetic energy.</span><div class="ans">91.2 nm, far UV</div></div></div>
+<div class="ex"><h4><span>Example 6</span>Radius and speed in the <m>n = 3</m> orbit of Bohr's model. <em class="tr">exam</em></h4><div class="sol"><b>Solution</b><div class="al"><span><m>r_3</m></span><span><m>= 9 × 0.0529 = 0.476</m> nm</span><span><m>v_3</m></span><span><m>= \frac{2.19 × 10^6}{3} = 7.30 × 10^5</m> m/s</span></div><span class="why">Radius grows as n², speed falls as 1/n.</span><div class="ans">0.476 nm, <m>7.30 × 10^5</m> m/s</div></div></div>
+</section>
+
+<!-- 12 -->
+<section class="pg" data-t="02 Practice, Together, mistake" data-ep="02">
+<div class="prob"><h4>1 &nbsp;Which jump sends out the highest frequency?</h4><div class="mc"><button data-r="10.2 eV, the biggest energy step.">2 → 1</button><button data-w="3 → 2 gives 3.40 − 1.51 = 1.89 eV, much less than 10.2 eV for 2 → 1. Rule: compare energy differences, not level numbers.">3 → 2</button><button data-w="6 → 5 gives 0.544 − 0.378 = 0.17 eV, a small infrared step. Rule: high levels are crowded together.">6 → 5</button></div></div>
+<div class="prob"><h4>2 &nbsp;An 11.0 eV photon meets hydrogen in its ground state.</h4><div class="mc"><button data-w="That would use 10.2 eV and keep 0.8 eV of photon. A photon cannot be split: 11.0 is not 10.2. Rule: a jump needs exactly the difference.">goes to n = 2, 0.8 eV left over</button><button data-r="No level is 11.0 eV above the ground (10.2 and 12.1 are).">it passes through</button><button data-w="Ionising needs 13.6 eV and 11.0 is 2.6 eV short. Rule: below 13.6 eV only exact steps are taken in.">the atom is ionised</button></div></div>
+<div class="prob"><h4>3 &nbsp;Wavelength of the jump 4 → 1?</h4><div class="part"><button class="reveal" data-a="#ΔE = 13.6 − 0.85 = 12.75# eV, #λ = \frac{1240}{12.75} = 97.3# nm (UV).">Show solution</button></div></div>
+<div class="prob"><h4>4 &nbsp;Hydrogen in the ground state takes in a 12.09 eV photon. Which level does it reach?</h4><div class="part"><button class="reveal" data-a="#−13.6 + 12.09 = −1.51# eV, which is n = 3.">Show solution</button></div></div>
+<div class="together"><div class="tag">Together</div><p class="physu17p">Fill in the 4 → 2 line.</p>
+<p><b>1</b> <m>E_4 =</m> <span class="blank" data-k="−0.85 eV"></span></p><p><b>2</b> <m>E_2 =</m> <span class="blank" data-k="−3.40 eV"></span></p><p><b>3</b> Photon <m>=</m> <span class="blank" data-k="2.55 eV"></span></p><p><b>4</b> <m>λ =</m> <span class="blank" data-k="486 nm"></span></p>
+<div class="picks"><button>2.55 eV</button><button>−3.40 eV</button><button>486 nm</button><button>4.25 eV</button><button>−0.85 eV</button><button>292 nm</button></div><p class="done">The blue-green hydrogen line.</p></div>
+<div class="cm"><div class="say j" data-mood="happy"><div><b class="who">JUN</b>The 3 → 2 photon has 1.51 eV, because it starts at level 3.</div></div><div class="say d" data-mood="confused"><div><b class="who">PROF. DELTA</b>A photon pays the difference between two floors, not the floor number.</div></div></div>
+<div class="warn"><h4>Common mistake: using one level as the photon</h4><p class="physu17p"><span class="no"><m>hf = |E_3|</m></span><br><span class="yes"><m>hf = E_3 − E_2 = 1.89</m> eV</span></p></div>
+<div class="further"><div class="tag">Think further</div><p class="physu17p">Cool hydrogen sits between you and a white lamp. What do you see in the spectrum?</p><button class="reveal" data-a="Dark lines: atoms take out exactly their own energies. In cool gas almost all atoms start at n = 1, so the dark lines are UV. The Sun's atmosphere is hot enough to show the visible ones.">Show idea</button></div>
+</section>
+
+<!-- 13 -->
+<section class="pg" data-t="03 Electrons are waves too" data-ep="03">
+<div class="strip"><div class="n">03</div><div><small>Episode 3 <span class="stars" data-ep="03"></span></small><h1>Quantum ideas</h1></div></div>
+<div class="goal"><b>Learning<br>goal</b><div>Give matter a wavelength, trap a wave in a box, and use the decay law.</div></div>
+<p class="lead">Electron microscopes, the chips in your phone and medical scans rest on these ideas.</p>
+<div class="cm"><span class="nar">SkyTrain platform</span><div class="say j" data-mood="think"><div><b class="who">JUN</b>Light is a wave that arrives in lumps. So is a lump... also a wave?</div></div><div class="say d" data-mood="proud"><div><b class="who">PROF. DELTA</b>Louis de Broglie asked exactly that in 1924.</div></div></div>
+<div class="board"><h4>de Broglie wavelength</h4><div class="law"><span class="m eq">λ = \frac{h}{p} = \frac{h}{mv}</span><small>Every moving thing has one (this form for speeds well below c).</small></div></div>
+<div class="see"><b>See</b><div class="physu17p">Jun, 60 kg walking at 1.5 m/s: <m>λ = \frac{6.63 × 10^{−34}}{90} = 7.4 × 10^{−36}</m> m. Far too small to ever notice.</div></div>
+<h2 class="sec">How we know: Davisson and Germer, 1927</h2>
+<svg class="fig" viewBox="0 0 360 180" id="physu17_davis"></svg><div class="cap">Electrons at 54 V bounce off nickel and pile up at 50°, like light from a grating.</div>
+<p class="physu17p">From the voltage: <m>p = \sqrt{2m_e eV} = 3.97 × 10^{−24}</m> kg·m/s, so <m>λ = 0.167</m> nm. From the grating rule (<a href="physu15.html#p18">U15</a>) with atom row spacing 0.215 nm: <m>0.215 sin 50° = 0.165</m> nm. They match.</p>
+</section>
+
+<!-- 14 -->
+<section class="pg" data-t="03 Waves that fit" data-ep="03">
+<h2 class="sec">Why Bohr's rule works</h2>
+<svg class="fig" viewBox="0 0 360 180" id="physu17_ring"></svg><div class="cap">Left: the wave joins up with itself. Right: it does not, and cancels.</div>
+<p class="physu17p">A wave on a circle must join up after one lap: <m>2πr = nλ</m>. Put in <m>λ = \frac{h}{mv}</m>:</p>
+<div class="al"><span><m>2πr</m></span><span><m>= \frac{nh}{mv}</m></span><span><m>mvr</m></span><span><m>= \frac{nh}{2π} = nħ</m></span></div>
+<p class="physu17p">That is Bohr's rule. Energy levels come from <b>fitting a wave</b>, just like the notes of a guitar string (<a href="physu14.html#p10">U14</a>).</p>
+<h2 class="sec">The simplest trap: a particle in a box</h2>
+<p class="physu17p">A particle moves along a line between two walls a distance <m>L</m> apart and cannot get out. Its wave must be zero at both walls, so <m>L = \frac{nλ}{2}</m>.</p>
+<svg class="fig" viewBox="0 0 360 230" id="physu17_box"></svg><div class="cap">The first three waves (blue) and the chance of finding it (red).</div>
+<div class="side tip"><b>Quick</b><span><m>p = \frac{h}{λ} = \frac{nh}{2L}</m>, so <m>E_n = \frac{p^2}{2m} = \frac{n^2 h^2}{8mL^2}</m>. Next page gets the same from the real equation.</span></div>
+</section>
+
+<!-- 15 -->
+<section class="pg" data-t="03 Schrödinger's equation" data-ep="03">
+<h2 class="sec">The wave equation for matter</h2>
+<div class="board"><h4>Schrödinger (1926), one dimension, steady state</h4><div class="law"><span class="m eq">−\frac{ħ^2}{2m} \frac{d^2ψ}{dx^2} + Uψ = Eψ</span><small><m>ψ</m> is the wave function. <m>ψ^2 dx</m> is the chance of finding the particle in the small piece <m>dx</m> (for our real <m>ψ</m>). <m>U</m> is potential energy.</small></div></div>
+<p class="physu17p">Inside the box <m>U = 0</m>:</p>
+<div class="al"><span><m>ψ''</m></span><span><m>= −k^2 ψ</m>, where <m>k^2 = \frac{2mE}{ħ^2}</m></span><span><m>ψ</m></span><span><m>= A sin kx + B cos kx</m></span></div>
+<p class="physu17p">This is the spring equation from <a href="u12.html#p19">Maths U12</a>, with <m>x</m> in place of time. Now use the walls:</p>
+<div class="al"><span><m>ψ(0) = 0</m></span><span>so <m>B = 0</m></span><span><m>ψ(L) = 0</m></span><span>so <m>kL = nπ</m></span><span><m>E_n</m></span><span><m>= \frac{ħ^2 k^2}{2m} = \frac{n^2 h^2}{8mL^2}</m></span></div>
+<p class="physu17p">The particle is somewhere, so the total chance is 1 (<a href="w10.html#p3">integrals</a>):</p>
+<div class="al"><span><m>∫_0^L A^2 sin^2 \frac{nπx}{L} dx</m></span><span><m>= \frac{A^2 L}{2} = 1</m></span><span><m>ψ_n</m></span><span><m>= \sqrt{\frac{2}{L}} sin \frac{nπx}{L}</m></span></div>
+<div class="side tip"><b>Big idea</b><span><m>n = 0</m> would make <m>ψ = 0</m> everywhere: no particle. A trapped particle can never be at rest.</span></div>
+</section>
+
+<!-- 16 -->
+<section class="pg" data-t="03 Examples 7–9" data-ep="03">
+<div class="ex"><h4><span>Example 7</span>An electron in a box 1.00 nm wide. Find <m>E_1</m>. <em class="on">on-ramp</em></h4><div class="sol"><b>Solution</b><div class="al"><span><m>E_1</m></span><span><m>= \frac{(6.63 × 10^{−34})^2}{8 × 9.11 × 10^{−31} × (1.00 × 10^{−9})^2}</m></span><span></span><span><m>= 6.03 × 10^{−20}</m> J <m>= 0.377</m> eV</span></div><span class="why">A smaller box means a shorter wave, more momentum, more energy.</span><div class="ans">0.377 eV</div></div></div>
+<div class="ex"><h4><span>Example 8</span>Same box: the electron drops from <m>n = 2</m> to <m>n = 1</m>. What light comes out? <em>standard</em></h4><div class="sol"><b>Solution</b><div class="al"><span><m>E_2</m></span><span><m>= 4 × 0.377 = 1.51</m> eV</span><span><m>ΔE</m></span><span><m>= 1.51 − 0.377 = 1.13</m> eV</span><span><m>λ</m></span><span><m>= \frac{1240}{1.13} = 1100</m> nm</span></div><span class="why">Tiny boxes like this (quantum dots) are tuned by size to make chosen colours.</span><div class="ans">about 1.1 μm, infrared</div></div></div>
+<div class="ex"><h4><span>Example 9</span>In the ground state, find the chance of being in the left quarter. <em class="tr">exam</em></h4><div class="sol"><b>Solution</b><div class="al"><span><m>P</m></span><span><m>= \frac{2}{L} ∫_0^{L/4} sin^2 \frac{πx}{L} dx</m></span><span></span><span><m>= \frac{1}{L} ∫_0^{L/4} (1 − cos \frac{2πx}{L}) dx</m></span><span></span><span><m>= \frac{1}{4} − \frac{sin(π/2)}{2π}</m></span><span></span><span><m>= 0.250 − 0.159 = 0.091</m></span></div><span class="why">Half-angle rule. The particle favours the middle, unlike a ball bouncing steadily (0.25).</span><div class="ans">9.1%</div></div></div>
+</section>
+
+<!-- 17 -->
+<section class="pg" data-t="03 Practice and mistakes" data-ep="03">
+<div class="prob"><h4>1 &nbsp;Wavelength of an electron at <m>1.0 × 10^6</m> m/s?</h4><div class="part"><button class="reveal" data-a="#λ = \frac{6.63 × 10^{−34}}{9.11 × 10^{−31} × 1.0 × 10^6} = 7.3 × 10^{−10}# m = 0.73 nm.">Show solution</button></div></div>
+<div class="prob"><h4>2 &nbsp;The box is made half as wide. The energies…</h4><div class="mc"><button data-w="E goes as 1/L², not 1/L. 0.377 eV in 1.00 nm becomes 0.377 × 4 = 1.51 eV in 0.50 nm, not 0.75. Rule: halve L, four times E.">double</button><button data-r="E ∝ 1/L², so 2² = 4 times.">become 4 times bigger</button><button data-w="A narrower box forces a shorter wave, so momentum and energy rise: 0.377 goes to 1.51 eV, not 0.094. Rule: tighter trap, higher energy.">become 4 times smaller</button></div></div>
+<div class="prob"><h4>3 &nbsp;In state <m>n = 2</m>, the chance near the centre <m>x = L/2</m> is…</h4><div class="mc"><button data-r="sin(2π × ½) = sin π = 0, so ψ² = 0 there.">zero</button><button data-w="That is true for n = 1, where sin(π/2) = 1. For n = 2, sin π = 0. Rule: put n and x into sin(nπx/L) first.">the biggest</button><button data-w="ψ² varies: at x = L/4 it is 2/L but at L/2 it is 0. Rule: the chance is not spread evenly.">the same as everywhere else</button></div></div>
+<div class="prob"><h4>4 &nbsp;In a 1.00 nm box, <m>E_1 = 0.377</m> eV. Find <m>E_3</m>.</h4><div class="part"><button class="reveal" data-a="#E_3 = 9 × 0.377 = 3.39# eV.">Show solution</button></div></div>
+<div class="cm"><div class="say j" data-mood="happy"><div><b class="who">JUN</b>So the electron wiggles up and down along that sine curve!</div></div><div class="say d" data-mood="facepalm"><div><b class="who">PROF. DELTA</b>No. The curve is not a path. It tells you where you are likely to find it.</div></div></div>
+<div class="warn"><h4>Common mistake: ψ is a track</h4><p class="physu17p"><span class="no">the particle moves along the sine shape</span><br><span class="yes"><m>ψ^2</m> gives chances; the particle moves only along the line</span></p></div>
+<div class="further"><div class="tag">Think further</div><p class="physu17p">A wave squeezed into a small space must have a spread of momentum. Heisenberg: <m>Δx Δp ≥ ħ/2</m>. What is the least <m>Δp</m> if <m>Δx = 0.10</m> nm?</p><button class="reveal" data-a="#Δp ≥ \frac{1.055 × 10^{−34}}{2 × 10^{−10}} = 5.3 × 10^{−25}# kg·m/s. This is a limit of nature, not of our tools.">Show idea</button></div>
+</section>
+
+<!-- 18 -->
+<section class="pg" data-t="03 Nuclear decay" data-ep="03">
+<h2 class="sec">Nuclei that change by chance</h2>
+<p class="physu17p">Some nuclei are unstable. One day each one breaks, but nobody can say which day.</p>
+<table class="tbl"><tr><th>decay</th><th>sends out</th><th>nucleus changes</th><th>stopped by</th></tr><tr><td>alpha α</td><td>helium-4 nucleus</td><td>2 fewer protons, 2 fewer neutrons</td><td>paper</td></tr><tr><td>beta β⁻</td><td>electron + antineutrino</td><td>a neutron becomes a proton</td><td>thin metal</td></tr><tr><td>gamma γ</td><td>high-energy photon</td><td>same nucleus, less energy</td><td>thick lead (mostly)</td></tr></table>
+<div class="board"><h4>Decay law</h4><div class="law"><small>Each nucleus has the same chance <m>λ</m> per second to decay, so:</small><span class="m eq">\frac{dN}{dt} = −λN</span><span class="m eq">N = N_0 e^{−λt}</span><span class="m eq">T_{1/2} = \frac{ln 2}{λ}</span><small>Here <m>λ</m> is the decay constant, not a wavelength. Activity <m>A = λN</m> (decays per second, becquerel Bq).</small></div></div>
+<p class="physu17p">Solve it by separating variables (<a href="u12.html#p3">Maths U12</a>); the <m>e^{x}</m> and <m>ln</m> rules are in <a href="w7.html#p3">chapter 7</a>. Half left means <m>e^{−λT} = \frac{1}{2}</m>, so <m>λT = ln 2</m>.</p>
+<h2 class="sec">How we know: Jun rolls dice</h2>
+<svg class="fig" viewBox="0 0 360 200" id="physu17_dice"></svg><div class="cap">Made-up run: 120 dice, remove every six, roll the rest again. Dots stay close to the curve 120 × (5/6)ⁿ.</div>
+<p class="physu17p">No die knows its turn, yet the crowd follows a smooth exponential. Real counting of radioactive samples shows the same shape (Rutherford and Soddy, 1902).</p>
+</section>
+
+<!-- 19 -->
+<section class="pg" data-t="03 Decay examples" data-ep="03">
+<div class="ex"><h4><span>Example 10</span>Fluorine-18 has <m>T_{1/2} = 110</m> min. A dose has 800 MBq (made up). What is left after 220 min? <em class="on">on-ramp</em></h4><div class="sol"><b>Solution</b><div class="al"><span>half-lives</span><span><m>= 220/110 = 2</m></span><span><m>A</m></span><span><m>= 800 × (\frac{1}{2})^2 = 200</m> MBq</span></div><span class="why">Each half-life halves what is left.</span><div class="ans">200 MBq</div></div></div>
+<div class="ex"><h4><span>Example 11</span>How many F-18 nuclei give 800 MBq? <em>standard</em></h4><div class="sol"><b>Solution</b><div class="al"><span><m>λ</m></span><span><m>= \frac{0.693}{110 × 60} = 1.05 × 10^{−4}</m> per s</span><span><m>N</m></span><span><m>= \frac{A}{λ} = \frac{8.0 × 10^8}{1.05 × 10^{−4}} = 7.6 × 10^{12}</m></span></div><span class="why">Seconds, because Bq means per second.</span><div class="ans"><m>7.6 × 10^{12}</m> nuclei</div></div></div>
+<div class="ex"><h4><span>Example 12</span>Old charcoal keeps 60% of its carbon-14 (made-up sample; <m>T_{1/2} = 5730</m> years). Age? <em class="tr">exam</em></h4><div class="sol"><b>Solution</b><div class="al"><span><m>0.60</m></span><span><m>= e^{−λt}</m></span><span><m>t</m></span><span><m>= \frac{ln(1/0.60)}{λ} = 5730 × \frac{ln(1/0.60)}{ln 2}</m></span><span></span><span><m>= 5730 × 0.737 = 4220</m> years</span></div><span class="why">Real labs also correct for how carbon-14 in the air has changed over time.</span><div class="ans">about <m>4.2 × 10^3</m> years</div></div></div>
+<div class="prob"><h4>1 &nbsp;What fraction is left after 3 half-lives?</h4><div class="mc"><button data-w="You subtracted halves: 1/2 each time gives 0 after two, but 800 goes 400, 200, 100. Rule: multiply by 1/2 each half-life.">none</button><button data-r="½ × ½ × ½ = ⅛.">1/8</button><button data-w="You did 1 ÷ (2 × 3) = 1/6. From 800: 400, 200, 100, and 100/800 = 1/8. Rule: the fraction is (1/2)ⁿ.">1/6</button></div></div>
+<div class="prob"><h4>2 &nbsp;A nucleus has survived 2 half-lives. Chance it decays in the next half-life?</h4><div class="mc"><button data-w="A nucleus does not age. It is 1/2 in every half-life, not 7/8. Rule: the past does not change the chance.">7/8</button><button data-r="Same as for a fresh nucleus.">1/2</button><button data-w="1/8 is the fraction of a big sample left after 3 half-lives (100 of 800), not the chance for a survivor. Rule: a survivor still has 1/2.">1/8</button></div></div>
+<div class="warn"><h4>Common mistake: two half-lives = all gone</h4><p class="physu17p"><span class="no">half, then the other half, then nothing</span><br><span class="yes">half, then half of what remains: 800, 400, 200</span></p></div>
+</section>
+
+<!-- 20 -->
+<section class="pg explore" data-t="Explore and connect">
+<div class="strip"><div class="n">✦</div><div><small>Explore and connect</small><h1>Quantum physics in BC</h1></div></div>
+<h2 class="sec">TRIUMF: making isotopes in Vancouver</h2>
+<svg class="fig" viewBox="0 0 360 170" id="physu17_pet"></svg><div class="cap">From proton beam to scanner: the clock is running.</div>
+<p class="physu17p">A <a href="https://proceedings.jacow.org/IPAC2017/papers/thpva130.pdf">2017 TRIUMF study</a> describes its TR13 cyclotron: it sends 13 MeV protons into liquid targets to make isotopes such as fluorine-18 for medical use. F-18 is used in PET scans at nearby hospitals.</p>
+<div class="ex"><h4><span>Example 13</span>A made-up delivery takes 90 min. How much F-18 activity survives? <em>standard</em></h4><div class="sol"><b>Solution</b><div class="al"><span>fraction</span><span><m>= (\frac{1}{2})^{90/110} = 0.567</m></span></div><span class="why">That is why it is made close to where it is used.</span><div class="ans">about 57%</div></div></div>
+<h2 class="sec">Three chapters in one scan</h2>
+<p class="physu17p">F-18 gives out a positron. It meets an electron and both turn into two photons. Each takes one electron's rest energy, <m>m_e c^2 = 511</m> keV (<a href="phys3.html#p16">relativity</a>), with <m>λ = \frac{1240}{511 000} = 0.0024</m> nm. The scanner catches the pair and finds the line they came from.</p>
+<h2 class="sec">Carbon clocks and coast history</h2>
+<p class="physu17p">Radiocarbon dating of charcoal and shell helps date old sites on the coast. Archaeologists often do this work together with First Nations. One example: on Triquet Island, in Heiltsuk territory, charcoal from an old hearth was dated to about 14 000 years ago. The Heiltsuk Nation sees the result as affirming its oral history of that area (<a href="https://www.uvic.ca/news/topics/2017+heiltsuk-alishagauvreau-ancient-village+ring">UVic, 2017</a>). Lab dates sit alongside what Nations already know; they do not replace it.</p>
+</section>
+
+<!-- 21 -->
+<section class="pg tool" data-t="Tech tool: quantum lab">
+<div class="strip"><div class="n">⚙</div><div><small>Tech tool</small><h1>Quantum lab</h1></div></div>
+<h2 class="sec">A · Photoelectric bench</h2>
+<svg class="fig" viewBox="0 0 360 210" id="physu17_sim1"></svg>
+<label>wavelength = <span id="physu17_lv">400</span> nm</label><input type="range" id="physu17_l" min="200" max="700" step="5" value="400">
+<label>work function φ = <span id="physu17_pv">2.3</span> eV</label><input type="range" id="physu17_w" min="2.0" max="5.0" step="0.1" value="2.3">
+<label>photons arriving (relative) = <span id="physu17_iv">5</span></label><input type="range" id="physu17_i" min="1" max="10" step="1" value="5">
+<div class="read"><div>photon (eV)<b id="physu17_r1"></b></div><div><span>fastest electron (eV)</span><b id="physu17_r2"></b></div><div>stopping voltage (V)<b id="physu17_r3"></b></div><div>electrons (relative)<b id="physu17_r4"></b></div></div>
+<h2 class="sec">B · Electron in a box</h2>
+<svg class="fig" viewBox="0 0 360 180" id="physu17_sim2"></svg>
+<label>state n = <span id="physu17_nv">1</span></label><input type="range" id="physu17_n" min="1" max="5" step="1" value="1">
+<label>box width L = <span id="physu17_Lv">1.0</span> nm</label><input type="range" id="physu17_L" min="0.3" max="2.0" step="0.1" value="1.0">
+<div class="read"><div>energy (eV)<b id="physu17_r5"></b></div><div>wavelength (nm)<b id="physu17_r6"></b></div></div>
+<div class="think"><div class="tag">Try it</div><p class="physu17p">Set φ = 4.3. What is the longest wavelength that still frees electrons on this slider?</p><button class="reveal" data-a="285 nm. The exact threshold is #1240/4.3 = 288# nm, and the slider moves in steps of 5.">Show answer</button></div>
+</section>
+
+<!-- 22 -->
+<section class="pg review" data-t="Review: summary">
+<div class="strip"><div class="n">✔</div><div><small>Chapter U17 · Modern physics</small><h1>Review</h1></div></div>
+<div class="board"><h4>Delta's summary</h4><div class="law"><small>❶ Light comes in photons.</small><span class="m eq">E = hf = \frac{hc}{λ}</span><span class="m eq">eV_s = hf − φ</span><small>❷ Atoms have levels.</small><span class="m eq">E_n = −\frac{13.6}{n^2}</span><small>in eV (hydrogen)</small><span class="m eq">hf = ΔE</span><small>❸ Matter waves and trapped waves.</small><span class="m eq">λ = \frac{h}{p}</span><span class="m eq">E_n = \frac{n^2 h^2}{8mL^2}</span><small>❹ Decay is chance.</small><span class="m eq">N = N_0 e^{−λt}</span><span class="m eq">T_{1/2} = \frac{ln 2}{λ}</span></div></div>
+<div class="sum"><h4>Traps to dodge</h4><p class="physu17p"><span class="hl">brightness changes the number, not the energy</span></p><p class="physu17p"><span class="hl">a photon pays a difference of levels</span></p><p class="physu17p"><span class="hl">ψ² is a chance, not a path</span></p></div>
+<svg class="fig" viewBox="0 0 360 150" id="physu17_ideas"></svg><div class="cap">One constant, h, links them all.</div>
+</section>
+
+<!-- 23 -->
+<section class="pg review" data-t="Review: 1–7">
+<div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>1 &nbsp;Which photon has the most energy?</h4><div class="mc"><button data-w="Red 650 nm gives 1240/650 = 1.91 eV, below blue's 2.76. Rule: shorter wavelength, more energy.">red, 650 nm</button><button data-r="1240/300 = 4.13 eV.">UV, 300 nm</button><button data-w="Blue 450 nm gives 2.76 eV, below UV's 4.13. Rule: E = 1240/λ.">blue, 450 nm</button></div></div>
+<div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>2 &nbsp;Photon energy at 620 nm, in eV and J?</h4><div class="part"><button class="reveal" data-a="#1240/620 = 2.00# eV = #3.20 × 10^{−19}# J.">Show solution</button></div></div>
+<div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>3 &nbsp;Energy of hydrogen's <m>n = 5</m> level?</h4><div class="mc"><button data-w="You divided by n: 13.6/5 = 2.72. Check n = 2: 13.6/4 = 3.40. Rule: divide by n².">−2.72 eV</button><button data-r="−13.6/25 = −0.544 eV.">−0.544 eV</button><button data-w="Bound electrons have negative energy: zero means just free. Rule: E_n = −13.6/n².">+0.544 eV</button></div></div>
+<div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>4 &nbsp;A sample's activity is 400 Bq, half-life 8.0 days. Activity after 24 days?</h4><div class="part"><button class="reveal" data-a="3 half-lives: #400 × \frac{1}{8} = 50# Bq.">Show solution</button></div></div>
+<div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>5 &nbsp;An electron and a proton move at the same speed. Which wavelength is longer?</h4><div class="mc"><button data-r="Less mass means less momentum, so longer λ = h/p.">the electron's</button><button data-w="The proton is about 1836 times heavier, so its λ is 1836 times shorter. Rule: λ = h/(mv).">the proton's</button><button data-w="Same speed is not same momentum: p = mv differs by 1836 times. Rule: λ depends on momentum.">they are equal</button></div></div>
+<div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>6 &nbsp;Light of 250 nm on copper (φ = 4.7 eV, typical). Stopping voltage?</h4><div class="part"><button class="reveal" data-a="#hf = 1240/250 = 4.96# eV, V_s = 4.96 − 4.7 = 0.26 V (about 0.3 V).">Show solution</button></div></div>
+<div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>7 &nbsp;Hydrogen atoms are excited to <m>n = 3</m>. How many different lines can they give?</h4><div class="mc"><button data-w="Only 3 → 2 and 2 → 1 counts two, but the direct 3 → 1 jump also happens. Rule: count every pair of levels.">2</button><button data-r="3→2, 3→1, 2→1.">3</button><button data-w="1 counts only 3 → 1. There are also 3 → 2 and 2 → 1. Rule: atoms may step down in stages.">1</button></div></div>
+</section>
+
+<!-- 24 -->
+<section class="pg review boss" data-t="Review: 8–14 boss battle">
+<div class="strip"><div class="n">☠</div><div><small>Problems 8–14</small><h1>Boss battle!</h1></div></div><div class="cm"><svg class="fig" viewBox="0 0 360 130" id="physu17_boss"></svg><div class="hp">BOSS HP <i></i></div></div>
+<div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>8 &nbsp;Voltage needed to give electrons λ = 0.10 nm?</h4><div class="part"><button class="reveal" data-a="#p = h/λ = 6.63 × 10^{−24}#, #V = \frac{p^2}{2m_e e} = \frac{4.40 × 10^{−47}}{2.92 × 10^{−49}} = 151# V, about 150 V.">Show solution</button></div></div>
+<div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>9 &nbsp;Box state <m>n = 3</m>: how many places inside (walls not counted) is the particle never found?</h4><div class="mc"><button data-w="3 is the number of humps. Zeros of sin(3πx/L) inside are at L/3 and 2L/3 only. Rule: n − 1 inner zeros.">3</button><button data-r="x = L/3 and 2L/3.">2</button><button data-w="4 counts the two walls as well: 0, L/3, 2L/3, L. The question excludes walls. Rule: n − 1.">4</button></div></div>
+<div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>10 &nbsp;F-18 activity is 600 MBq. How long until 100 MBq? (<m>T_{1/2} = 110</m> min)</h4><div class="part"><button class="reveal" data-a="#t = 110 × \frac{ln 6}{ln 2} = 110 × 2.585 = 284# min.">Show solution</button></div></div>
+<div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>11 &nbsp;The helium ion He⁺ works like hydrogen, with <m>E_n = −54.4/n^2</m> eV. Which jump gives the same photon as hydrogen's 2 → 1?</h4><div class="mc"><button data-r="54.4(1/4 − 1/16) = 10.2 eV.">4 → 2</button><button data-w="He⁺ 2 → 1 gives 54.4 × 3/4 = 40.8 eV, four times 10.2. Rule: double both level numbers to match.">2 → 1</button><button data-w="He⁺ 3 → 2 gives 54.4 × (1/4 − 1/9) = 7.56 eV, not 10.2. Rule: compute the difference.">3 → 2</button></div></div>
+<div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>12 &nbsp;Show that <m>N = N_0 e^{−λt}</m> solves <m>\frac{dN}{dt} = −λN</m>.</h4><div class="part"><button class="reveal" data-a="Differentiate with the chain rule: #\frac{dN}{dt} = N_0 e^{−λt} × (−λ) = −λN#. At t = 0, N = N₀.">Show solution</button></div></div>
+<div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>13 &nbsp;Ground state: the chance of being in the middle half, <m>L/4</m> to <m>3L/4</m>?</h4><div class="mc"><button data-w="That is the steady bouncing-ball value. Each outer quarter holds only 0.091 (Example 9), so the middle holds 1 − 0.182 = 0.82. Rule: integrate ψ².">0.50</button><button data-r="1 − 2 × 0.091 = 0.82.">0.82</button><button data-w="0.91 takes away only one outer quarter: 1 − 0.091. There are two. Rule: 1 − 2 × 0.091.">0.91</button></div></div>
+<div class="prob"><h4><span class="lvl" style="background:var(--violet)">Boss</span>14 &nbsp;A hydrogen atom drops 3 → 1. The photon hits sodium (φ = 2.28 eV). (a) Photon energy and wavelength? (b) Fastest electron energy?</h4><div class="part"><button class="reveal" data-a="(a) #13.6 (1 − 1/9) = 12.09# eV, λ = 1240/12.09 = 103 nm. (b) 12.09 − 2.28 = 9.81 eV.">Show solution</button></div></div>
+<div class="cm clear"><span class="sfx">Chapter clear!</span><div class="say j" data-mood="cheer"><div><b class="who">JUN</b>Lumps, levels, waves and chance. I beat the quantum boss!</div></div></div>
+</section>
+
+<!-- 25 -->
+<section class="pg" data-t="Your whole physics path">
+<span class="sfx">THE SUMMIT!</span>
+<div class="cm"><svg class="fig" viewBox="0 0 360 400" id="physu17_path"></svg><div class="say j" data-mood="wow"><div><b class="who">JUN</b>We started by measuring things with a ruler. Now we are trapping electrons!</div></div><div class="say d" data-mood="cheer"><div><b class="who">PROF. DELTA</b>Thirty-eight chapters. Every one still works. Newton is still how you build a bridge.</div></div></div>
+<p class="physu17p">Each new idea kept the old one as a special case: slow speeds give Newton back from relativity, and large sizes hide the quantum waves (Jun's <m>10^{−36}</m> m).</p>
+<div class="see"><b>See</b><div class="physu17p">Walk it again: <a href="physf1.html">Foundations</a> · <a href="phys1.html">Physics 12</a> · <a href="physu1.html">University Year 1</a> · <a href="physu9.html">Year 2</a> · <a href="physu14.html">Year 3</a>.</div></div>
+<div class="cm"><div class="say j" data-mood="think"><div><b class="who">JUN</b>Is physics finished?</div></div><div class="say d" data-mood="happy"><div><b class="who">PROF. DELTA</b>Not at all. Dark matter, and joining gravity with quantum theory, are still open. Maybe your turn.</div></div></div>
+</section>
+
+<!-- 26 -->
+<section class="pg" data-t="Milestone check">
+<h2 class="sec">Milestone check</h2>
+<div class="cm"><div class="say d" data-mood="point"><div><b class="who">PROF. DELTA</b>Milestone 5: ready for upper-year physics. Three skills. No peeking back.</div></div></div>
+<div class="prob"><h4>I can analyse waves and optics.</h4><div class="part">(a) Sound of 440 Hz at 343 m/s: wavelength? <button class="reveal" data-a="#λ = 343/440 = 0.780# m.">Check</button></div><div class="part">(b) Lens <m>f = 10</m> cm, object at 30 cm: image? <button class="reveal" data-a="#d_i# = 15 cm, m = −0.50 (real, upside down).">Check</button></div><a class="physu17go" href="physu14.html">Not yet? U14 Waves ›</a><a class="physu17go" href="physu15.html#p11">Not yet? U15, page 11 ›</a></div>
+<div class="prob"><h4>I can use the laws of thermodynamics.</h4><div class="part">(a) An engine takes in 500 J and throws out 300 J each cycle. Work and efficiency? <button class="reveal" data-a="First law over a cycle: W = 500 − 300 = 200 J, efficiency 200/500 = 40%.">Check</button></div><div class="part">(b) 300 J flows from 400 K to 300 K. Total entropy change? <button class="reveal" data-a="#ΔS = \frac{300}{300} − \frac{300}{400} = +0.25# J/K, above zero, as the second law requires.">Check</button></div><a class="physu17go" href="physu16.html#p8">Not yet? U16, page 8: first law ›</a><a class="physu17go" href="physu16.html#p16">Not yet? U16, page 16: second law ›</a></div>
+<div class="prob"><h4>I can explain the key ideas of quantum physics.</h4><div class="part">(a) Why does dim UV free electrons but bright red not? <button class="reveal" data-a="Light arrives as photons of energy hf; one electron takes one. Red photons are each smaller than φ.">Check</button></div><div class="part">(b) Why are atomic energies separate steps? <button class="reveal" data-a="The electron is a wave that must fit the space it is held in. Only some wavelengths fit, so only some energies.">Check</button></div><a class="physu17go" href="#p4">Not yet? Page 4 ›</a><a class="physu17go" href="#p14">Not yet? Page 14 ›</a></div>
+<div class="cm clear"><span class="sfx">Physics path complete!</span><svg class="fig" viewBox="0 0 360 150" id="physu17_end"></svg><div class="say j" data-mood="proud"><div><b class="who">JUN</b>From metres to quantum. Ferry home, Delta?</div></div><div class="say d" data-mood="cheer"><div><b class="who">PROF. DELTA</b>Well done. Truly.</div></div></div>
+</section>
+</div>
+
+<nav id="bar"><button id="prev">‹</button><button id="cbtn">Contents</button><span id="pno"></span><button class="nx" id="next">Next ›</button></nav>
+<div id="toc"><div><h3>Contents</h3><div id="tocl"></div></div></div>
+<script src="book.js"></script>
+<script src="toon.js"></script>
+<script>
+toonFeedback.right=['j','happy'];
+const physu17_K='#1d2433',physu17_B='#2f7de1',physu17_R='#d23c4a',physu17_G='#0e7c75',physu17_V='#7a5cd6',physu17_Y='#ffc93c',physu17_D='#8b93a3';
+const physu17_S=(i,h)=>S('physu17_'+i,h);
+const physu17_r=(x,y,w,h,f,o='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}" ${o}/>`;
+const physu17_box=(x,y,w,h,f)=>physu17_r(x,y,w,h,f,`rx="6" stroke="${physu17_K}" stroke-width="2"`);
+const physu17_t=(x,y,t,c=physu17_K,a='middle',s=12)=>label(x,y,t,{c,a,s});
+const physu17_l=(x1,y1,x2,y2,c=physu17_K,w=2,dash='')=>stroke(`M${x1} ${y1}L${x2} ${y2}`,c,w,dash?`stroke-dasharray="${dash}"`:'');
+const physu17_c=(x,y,r,f=physu17_Y,s=physu17_K)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" stroke="${s}" stroke-width="1.5"/>`;
+const physu17_path=(fn,x0,x1,n,X,Y)=>{let d='';for(let k=0;k<=n;k++){const x=x0+(x1-x0)*k/n;d+=(k?'L':'M')+X(x).toFixed(1)+' '+Y(fn(x)).toFixed(1)}return d};
+/* a wavy photon from (x1,y) to x2 */
+const physu17_photon=(x1,y,x2,c,wl)=>{let d='';for(let x=x1;x<=x2-8;x+=1.5)d+=(x>x1?'L':'M')+x+' '+(y+6*Math.sin((x-x1)/wl*2*Math.PI)).toFixed(1);return stroke(d,c,2.5)+arrow(x2-10,y,x2,y,c,2.5)};
+const physu17_big=(x,y,t,c,s=24)=>`<text x="${x}" y="${y}" text-anchor="middle" font-family="Bangers,Impact,sans-serif" font-size="${s}" fill="${c}">${t}</text>`;
+
+/* cover: atom, photon, cast */
+physu17_S('cover',physu17_r(0,0,360,190,'#efeaff','rx="12"')+[0,60,120].map(a=>`<ellipse cx="180" cy="100" rx="78" ry="26" fill="none" stroke="${physu17_V}" stroke-width="2.5" transform="rotate(${a} 180 100)"/>`).join('')+physu17_c(180,100,12,physu17_R)+physu17_c(258,100,6,physu17_B)+physu17_c(141,32,6,physu17_B)+physu17_photon(12,40,100,physu17_V,16)+toonAt('j','wow',8,96,1.1)+toonAt('d','cheer',266,96,1.1)+physu17_big(296,36,'ZAP!',physu17_R));
+
+physu17_S('beach',physu17_r(0,0,360,170,'#dfe9f5','rx="12"')+`<path d="M0 120q30-10 60 0t60 0t60 0t60 0t60 0t60 0V170H0Z" fill="#7cc4ff"/><path d="M0 142H360V170H0Z" fill="#f2dca6"/>`+[[70,34],[100,28],[132,36]].map(([x,y])=>`<ellipse cx="${x}" cy="${y}" rx="30" ry="15" fill="#fff"/>`).join('')+physu17_photon(150,40,212,physu17_V,9)+toonAt('j','sad',212,62,1.1)+physu17_t(100,66,'UV gets through cloud',physu17_V)+physu17_box(296,30,48,22,'#ef5f6b')+physu17_t(320,68,'red lamp',physu17_R)+[308,320,332].map(x=>physu17_l(x,56,x,59,physu17_R,2)).join(''));
+
+/* red photon fails, violet photon frees an electron */
+physu17_S('packets',physu17_r(0,0,360,190,'#f4f6f9','rx="12"')+physu17_r(220,10,130,170,'#cfd6e2',`rx="6" stroke="${physu17_K}" stroke-width="2"`)+physu17_t(285,30,'sodium')+physu17_photon(14,62,218,physu17_R,26)+physu17_t(110,42,'red 650 nm: 1.91 eV',physu17_R)+physu17_c(245,62,8,physu17_B)+physu17_t(285,86,'stays (< 2.28)')+physu17_photon(14,132,218,physu17_V,12)+physu17_t(110,112,'violet 400 nm: 3.10 eV',physu17_V)+physu17_c(196,162,8,physu17_B)+arrow(186,164,130,176,physu17_B,2.5)+physu17_t(78,180,'out with 0.82 eV',physu17_B)+physu17_t(285,152,'3.10 − 2.28'));
+
+/* photoelectric circuit */
+physu17_S('circuit',physu17_r(0,0,360,180,'#f4f6f9','rx="12"')+physu17_r(60,30,240,70,'#fff',`rx="34" stroke="${physu17_K}" stroke-width="2"`)+physu17_r(84,42,12,46,physu17_D)+physu17_r(264,42,12,46,physu17_D)+physu17_t(90,22,'metal plate')+physu17_t(270,22,'collector')+physu17_photon(6,70,83,physu17_V,11)+[[130,52],[180,70],[222,56]].map(([x,y])=>physu17_c(x,y,5,physu17_B)+arrow(x+7,y,x+24,y,physu17_B,2)).join('')+stroke('M90 88V144H150M210 144H270V88',physu17_K,2)+physu17_box(150,128,60,32,'#ffe48a')+physu17_t(180,149,'− +')+physu17_t(180,176,'adjustable reverse voltage')+physu17_c(270,120,13,'#fff')+physu17_t(270,125,'A')+physu17_t(322,125,'current'));
+
+/* stopping voltage graph */
+{const X=f=>50+(f-4)*44,Y=v=>160-v*65;let g=physu17_r(0,0,360,200,'#f4f6f9','rx="12"');
+for(const f of [4,6,8,10])g+=physu17_l(X(f),160,X(f),165)+physu17_t(X(f),178,f);
+for(const v of [0,0.5,1,1.5,2])g+=physu17_l(45,Y(v),50,Y(v))+physu17_t(36,Y(v)+4,v.toFixed(1))+physu17_l(50,Y(v),330,Y(v),'#dde3ec',1);
+g+=physu17_l(50,20,50,160)+physu17_l(50,160,335,160)+physu17_l(X(5.51),Y(0),X(10),Y(1.86),physu17_B,3)+[[6,.20],[7.5,.82],[10,1.86]].map(([f,v])=>physu17_c(X(f),Y(v),5,physu17_R)).join('')+physu17_t(56,14,'stopping voltage (V)',physu17_K,'start')+physu17_t(200,196,'frequency (× 10¹⁴ Hz)')+physu17_t(X(6)+14,154,'threshold 5.5',physu17_G,'start')+physu17_t(186,70,'slope = h/e',physu17_B);
+physu17_S('vsf',g)}
+
+{let g=physu17_r(0,0,360,150,'#141b33','rx="12"');
+for(let x=14;x<=346;x+=7){const y=92+14*Math.sin(x/38),h=44+18*Math.sin(x/23+1);g+=physu17_l(x,y.toFixed(1),x,(y-h).toFixed(1),'#3ee08a',5).replace('/>',' opacity=".5"/>')+physu17_l(x,(y-h).toFixed(1),x,(y-h-20).toFixed(1),'#ff6b7a',5).replace('/>',' opacity=".35"/>')}
+g+=`<path d="M0 126L60 96L130 126L210 90L290 128L360 106V150H0Z" fill="#05070f"/>`+[[20,16],[140,12],[205,10],[345,18]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="1.6" fill="#fff"/>`).join('');physu17_S('aurora',g)}
+
+/* hydrogen visible lines */
+{const X=w=>30+(w-400)*1.0;let g=physu17_r(20,14,320,46,'#10131f','rx="6"');
+for(const [w,c,n] of [[410,'#8a4bff','6→2'],[434,'#5a5cff','5→2'],[486,'#2fd0e8','4→2'],[656,'#ff4050','3→2']])g+=physu17_r(X(w)-2,14,4,46,c);
+g+=physu17_t(X(410)-4,76,'410')+physu17_t(X(434)+8,90,'434')+physu17_t(X(486),76,'486')+physu17_t(X(656),76,'656')+physu17_t(195,90,'wavelength (nm)',physu17_D)+physu17_t(X(656),90,'(3→2)',physu17_R);physu17_S('spec',g)}
+
+/* energy levels to scale */
+{const Y=E=>30-E*14.5;let g=physu17_r(0,0,360,250,'#f4f6f9','rx="12"');
+for(const [n,E] of [[1,-13.6],[2,-3.4],[3,-1.51],[4,-.85]])g+=physu17_l(70,Y(E),250,Y(E),physu17_K,2.5)+physu17_t(56,Y(E)+4+(n===4?-3:n===3?4:0),'n = '+n,physu17_K,'end')+physu17_t(262,Y(E)+4+(n===4?-3:n===3?5:0),(n===1?'−13.6':'−'+(-E).toFixed(2))+' eV',physu17_K,'start');
+g+=physu17_l(70,Y(0),250,Y(0),physu17_D,1.5,'5 4')+physu17_t(262,Y(0)-3,'0 (free)',physu17_D,'start')+arrow(130,Y(-1.51),130,Y(-3.4)-1,physu17_R,3)+physu17_t(122,62,'656 nm',physu17_R,'end')+arrow(200,Y(-3.4),200,Y(-13.6)-1,physu17_V,3)+physu17_t(192,150,'10.2 eV, UV',physu17_V,'end');physu17_S('levels',g)}
+
+physu17_S('orbit',physu17_r(0,0,360,180,'#f4f6f9','rx="12"')+[30,75].map(r=>`<circle cx="120" cy="90" r="${r}" fill="none" stroke="${physu17_D}" stroke-width="1.5" stroke-dasharray="5 4"/>`).join('')+physu17_c(120,90,11,physu17_R)+physu17_t(120,94,'+','#fff')+physu17_c(195,90,9,physu17_B)+physu17_t(195,94,'−','#fff')+arrow(184,90,142,90,physu17_R,3)+arrow(195,79,195,34,physu17_G,3)+physu17_t(202,40,'v',physu17_G,'start',14)+physu17_t(163,108,'pull',physu17_R)+physu17_t(286,70,'electric pull')+physu17_t(286,88,'= centripetal')+physu17_t(286,120,'r₁ = 0.053 nm'));
+
+physu17_S('davis',physu17_r(0,0,360,180,'#f4f6f9','rx="12"')+[0,1,2,3,4,5,6,7].map(i=>physu17_c(75+i*30,145,11,physu17_D)).join('')+physu17_t(180,174,'nickel crystal surface')+arrow(180,20,180,128,physu17_B,3)+physu17_t(174,30,'54 V electrons',physu17_B,'end')+arrow(180,132,272,55,physu17_R,3)+stroke('M180 90A42 42 0 0 1 212 105',physu17_K,1.5)+physu17_t(206,80,'50°')+physu17_t(280,44,'detector',physu17_R)+physu17_box(268,48,26,14,'#ffc93c'));
+
+/* waves round a ring */
+{const ring=(cx,n,c)=>{let d='';for(let k=0;k<=240;k++){const a=k/240*2*Math.PI,r=52+11*Math.sin(n*a);d+=(k?'L':'M')+(cx+r*Math.cos(a)).toFixed(1)+' '+(82+r*Math.sin(a)).toFixed(1)}return `<circle cx="${cx}" cy="82" r="52" fill="none" stroke="${physu17_D}" stroke-width="1" stroke-dasharray="4 4"/>`+stroke(d,c,2.5)};
+physu17_S('ring',physu17_r(0,0,360,180,'#f4f6f9','rx="12"')+ring(92,5,physu17_B)+ring(268,4.5,physu17_R)+physu17_t(92,170,'5 waves fit: allowed',physu17_G)+physu17_t(268,170,'4½ waves: not allowed',physu17_R))}
+
+/* box waves */
+{let g=physu17_r(0,0,360,230,'#f4f6f9','rx="12"');const X=x=>40+x*120;
+g+=physu17_t(100,18,'wave ψ',physu17_B)+physu17_t(280,18,'chance ψ²',physu17_R);
+for(const n of [1,2,3]){const y=50+(n-1)*68;
+g+=physu17_l(40,y-28,40,y+28,physu17_K,4)+physu17_l(160,y-28,160,y+28,physu17_K,4)+physu17_l(40,y,160,y,physu17_D,1,'4 4')+stroke(physu17_path(x=>Math.sin(n*Math.PI*x),0,1,80,X,v=>y-24*v),physu17_B,2.5)+physu17_t(20,y+4,'n='+n);
+g+=physu17_l(220,y-28,220,y+28,physu17_K,4)+physu17_l(340,y-28,340,y+28,physu17_K,4)+physu17_l(220,y+22,340,y+22,physu17_D,1)+stroke(physu17_path(x=>Math.sin(n*Math.PI*x)**2,0,1,80,x=>220+x*120,v=>y+22-42*v),physu17_R,2.5)}
+physu17_S('box',g)}
+
+/* dice decay */
+{const X=n=>50+n*23,Y=N=>165-N*1.15;let g=physu17_r(0,0,360,200,'#f4f6f9','rx="12"');
+for(const n of [0,3,6,9,12])g+=physu17_l(X(n),165,X(n),170)+physu17_t(X(n),183,n);
+for(const N of [0,30,60,90,120])g+=physu17_l(45,Y(N),50,Y(N))+physu17_t(38,Y(N)+4,N,physu17_K,'end')+physu17_l(50,Y(N),330,Y(N),'#dde3ec',1);
+g+=physu17_l(50,20,50,165)+physu17_l(50,165,335,165)+stroke(physu17_path(n=>120*(5/6)**n,0,12,80,X,Y),physu17_B,2.5)+[[0,120],[1,99],[2,85],[3,68],[4,56],[6,42],[9,21],[12,14]].map(([n,N])=>physu17_c(X(n),Y(N),4.5,physu17_R)).join('')+physu17_l(50,Y(60),X(3.8),Y(60),physu17_G,1.5,'5 4')+physu17_l(X(3.8),Y(60),X(3.8),165,physu17_G,1.5,'5 4')+physu17_t(X(3.8)+6,Y(60)-6,'half left at 3.8 rolls',physu17_G,'start')+physu17_t(56,14,'dice left',physu17_K,'start')+physu17_t(200,197,'number of rolls');physu17_S('dice',g)}
+
+/* TR13 to PET */
+physu17_S('pet',physu17_r(0,0,360,170,'#eaf6ff','rx="12"')+physu17_c(52,70,36,'#cfd6e2')+physu17_c(52,70,7,physu17_V)+physu17_t(52,126,'TR13 cyclotron')+physu17_t(52,142,'13 MeV protons')+arrow(92,70,126,70,physu17_R,3)+physu17_box(130,50,44,44,'#7cc4ff')+physu17_t(152,126,'target:')+physu17_t(152,142,'makes F-18')+arrow(178,70,238,70,physu17_B,3)+physu17_t(208,60,'110 min',physu17_B)+physu17_t(208,90,'half-life',physu17_B)+physu17_c(296,70,44,'#fff')+physu17_c(296,70,24,'#eaf6ff')+physu17_c(296,70,5,physu17_Y)+arrow(296,70,256,38,physu17_V,2.5)+arrow(296,70,336,102,physu17_V,2.5)+physu17_t(296,134,'PET scanner')+physu17_t(296,150,'two 511 keV photons',physu17_V));
+
+/* summary map */
+physu17_S('ideas',physu17_r(0,0,360,150,'#f4f6f9','rx="12"')+physu17_c(180,75,30,'#ffe48a')+`<text x="180" y="86" text-anchor="middle" font-family="STIX Two Text,serif" font-style="italic" font-size="34" fill="${physu17_K}">h</text>`+[[62,30,'photons: E = hf'],[298,30,'levels: hf = ΔE'],[62,120,'waves: λ = h/p'],[298,120,'box: E ∝ h²n²']].map(([x,y,t])=>physu17_l(x<180?118:242,y,x<180?155:205,y<75?58:92,physu17_D,2)+physu17_box(x-58,y-15,116,30,'#fff')+physu17_t(x,y+4,t)).join(''));
+
+physu17_S('boss',physu17_r(0,0,360,130,'#2b1d3a','rx="12"')+[0,60,120].map(a=>`<ellipse cx="220" cy="65" rx="64" ry="22" fill="none" stroke="${physu17_V}" stroke-width="3" transform="rotate(${a} 220 65)"/>`).join('')+physu17_c(220,65,24,physu17_R)+physu17_c(212,60,5,'#fff')+physu17_c(228,60,5,'#fff')+stroke('M208 76l6-5 6 5 6-5 6 5','#fff',2.5)+toonAt('j','point',30,30,1.1)+physu17_big(322,30,'QUANTUM',"#ffe48a",18)+physu17_big(322,50,'BEAST',"#ffe48a",18));
+
+/* the whole path: a mountain trail */
+{let g=physu17_r(0,0,360,400,'#eaf6ff','rx="12"')+`<path d="M0 400L0 320L180 40L360 320V400Z" fill="#b9d8c4"/><path d="M135 110L180 40L225 110L200 100L180 118L160 100Z" fill="#fff"/>`+stroke('M60 372L300 312L80 242L270 170L150 112L180 48','#8a5a2b',4,'stroke-dasharray="9 7"');
+for(const [x,y,a,b,c] of [[92,364,'Foundations','F1–F8',physu17_G],[268,312,'Physics 12','chapters 1–13',physu17_B],[92,242,'University 1','U1–U8',physu17_V],[266,170,'University 2','U9–U13',physu17_R],[108,108,'University 3','U14–U17','#b7791f']])g+=physu17_box(x-60,y-22,120,40,'#fff')+physu17_t(x,y-6,a,c,'middle',13)+physu17_t(x,y+11,b);
+g+=stroke('M180 48V14',physu17_K,3)+`<path d="M180 14h34l-8 9 8 9h-34Z" fill="${physu17_R}" stroke="${physu17_K}"/>`+toonAt('j','cheer',196,36,.8)+toonAt('d','cheer',112,28,.8);physu17_S('path',g)}
+
+physu17_S('end',physu17_r(0,0,360,150,'#1d2433','rx="12"')+[[40,30,'#ffc93c'],[110,18,'#7cc4ff'],[250,22,'#3ee08a'],[320,36,'#ef5f6b']].map(([x,y,c])=>[...Array(8)].map((_,i)=>{const a=i*Math.PI/4;return physu17_l((x+6*Math.cos(a)).toFixed(1),(y+6*Math.sin(a)).toFixed(1),(x+17*Math.cos(a)).toFixed(1),(y+17*Math.sin(a)).toFixed(1),c,2.5)}).join('')).join('')+toonAt('j','cheer',90,54,1.15)+toonAt('d','cheer',180,54,1.15)+physu17_big(180,44,'SUMMIT!','#ffe48a',26));
+
+/* Tech tool A: photoelectric bench */
+{const L=document.getElementById('physu17_l'),W=document.getElementById('physu17_w'),I=document.getElementById('physu17_i'),$=i=>document.getElementById('physu17_'+i);
+const draw=()=>{const l=+L.value,w=+W.value,i=+I.value,E=1240/l,K=E-w,on=K>0;
+$('lv').textContent=l;$('pv').textContent=w.toFixed(1);$('iv').textContent=i;$('r1').textContent=E.toFixed(2);$('r2').textContent=on?K.toFixed(2):'none';$('r3').textContent=on?K.toFixed(2):'0';$('r4').textContent=on?i:0;
+const col=l<380?physu17_V:l<450?'#6a4bff':l<495?physu17_B:l<570?'#2f9e44':l<620?'#e8871e':physu17_R;
+const wave=y=>{let d='';for(let x=12;x<=218;x+=1.5)d+=(x>12?'L':'M')+x+' '+(y+3*Math.sin((x-12)/(6+(l-200)/30)*2*Math.PI)).toFixed(1);return stroke(d,col,1.8)+arrow(216,y,227,y,col,2)};
+let g=physu17_r(0,0,360,210,'#f4f6f9','rx="12"')+physu17_r(230,10,120,190,'#cfd6e2',`rx="6" stroke="${physu17_K}" stroke-width="2"`)+physu17_t(290,28,'metal')+physu17_t(14,14,'light in →',col,'start')+(on?physu17_t(14,122,'← electrons out',physu17_B,'start'):'');
+for(let k=0;k<i;k++)g+=wave(24+k*8.5);
+if(on){const len=Math.min(190,30+K*40);for(let k=0;k<i;k++){const y=130+k*7.5;g+=arrow(226,y,226-len,y,physu17_B,1.6)+physu17_c(226,y,3,physu17_B)}}
+g+=physu17_t(290,105,on?'electrons out':'nothing leaves',on?physu17_G:physu17_R,'middle',13);$('sim1').innerHTML=g};
+[L,W,I].forEach(e=>e.addEventListener('input',draw));draw()}
+/* Tech tool B: box */
+{const N=document.getElementById('physu17_n'),Lw=document.getElementById('physu17_L'),$=i=>document.getElementById('physu17_'+i);
+const draw=()=>{const n=+N.value,L=+Lw.value,E=0.3766*n*n/(L*L),w=300*L/2,x0=180-w/2,X=x=>x0+x*w;
+$('nv').textContent=n;$('Lv').textContent=L.toFixed(1);$('r5').textContent=E<10?E.toFixed(2):E.toFixed(1);$('r6').textContent=(2*L/n).toFixed(2);
+$('sim2').innerHTML=physu17_r(0,0,360,180,'#f4f6f9','rx="12"')+physu17_l(x0,14,x0,166,physu17_K,4)+physu17_l(x0+w,14,x0+w,166,physu17_K,4)+physu17_l(x0,55,x0+w,55,physu17_D,1,'4 4')+stroke(physu17_path(x=>Math.sin(n*Math.PI*x),0,1,160,X,v=>55-32*v),physu17_B,2.5)+physu17_l(x0,160,x0+w,160,physu17_D,1)+stroke(physu17_path(x=>Math.sin(n*Math.PI*x)**2,0,1,160,X,v=>160-52*v),physu17_R,2.5)+physu17_t(8,20,'ψ',physu17_B,'start',14)+physu17_t(8,126,'ψ²',physu17_R,'start',14)};
+[N,Lw].forEach(e=>e.addEventListener('input',draw));draw()}
+</script>
+</body>
+</html>
