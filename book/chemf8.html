@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Chemistry F8: Organic chemistry basics</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=STIX+Two+Text:ital,wght@0,500;1,500&family=Bangers&display=swap">
+<link rel="stylesheet" href="book.css">
+<style>
+/* this chapter only (shared look: book.css) */
+.parts .part>span{flex:1 1 100%}
+.chemf8go{display:block;margin-top:6px;font-size:13px;font-weight:700;color:var(--teal2)}
+.mapc em{margin-left:auto;color:var(--dim);font-style:normal;white-space:nowrap}
+.board p{margin-top:6px}
+.txt{font-size:15px}
+.sum h4 a{color:inherit}
+</style>
+</head>
+<body>
+<div id="book">
+
+<!-- 1 -->
+<section class="pg" data-t="Cover">
+ <div class="cm cover">
+  <span class="six">F8</span>
+  <span class="ep">CHEMISTRY · FOUNDATIONS F8</span>
+  <h1>Organic chemistry basics</h1>
+  <p style="color:#1d2433;font-weight:700">Fuels, plastics and the molecules of life</p>
+  <svg class="fig" viewBox="0 0 360 180" id="chemf8_cover"></svg>
+ </div>
+ <div class="quote">Camp fuel, vinegar, hand sanitizer and you: all built on chains of one element.<small>That element is carbon.</small></div>
+ <div class="cast">
+  <div><svg viewBox="0 0 80 80" data-who="j" data-mood="happy"></svg><span><b>Jun</b><br>Thinks “organic” only means vegetables.</span></div>
+  <div><svg viewBox="0 0 80 80" data-who="d" data-mood="point"></svg><span><b>Professor Delta</b><br>A cat shaped like Δ, the sign for “change”.</span></div>
+ </div>
+ <div class="mapc">
+  <div><b>?</b>Do you remember?<em>p. 2</em></div>
+  <div><b>01</b>Carbon chains<em>p. 4</em></div>
+  <div><b>02</b>Functional groups<em>p. 9</em></div>
+  <div><b>03</b>Naming simple organics<em>p. 14</em></div>
+  <div><b style="color:var(--coral)">✦</b>Explore: carbon around BC<em>p. 20</em></div>
+  <div><b style="color:var(--blue)">⚙</b>Tech tool: the molecule builder<em>p. 21</em></div>
+  <div><b style="color:var(--violet)">✔</b>Review and boss battle<em>p. 22</em></div>
+ </div>
+ <div class="hint">Swipe left or tap Next to turn the page →</div>
+</section>
+
+<!-- 2 -->
+<section class="pg" data-t="Do you remember?">
+ <div class="cm"><span class="nar">Before we start</span>
+  <div class="say d" data-mood="happy"><div>Five quick ones. A wrong answer only tells you where to read carefully.</div></div></div>
+ <div class="prob"><h4>1 &nbsp;How many covalent bonds does a carbon atom usually make?</h4>
+  <div class="mc">
+   <button data-w="2 counts carbon's electron shells. Carbon has 4 outer electrons and needs 4 more: 4 shared pairs, as in <b>CH₄</b>. Rule: carbon makes 4 bonds.">2</button>
+   <button data-r="4 outer electrons, 4 shared pairs: 4 bonds, as in <b>CH₄</b>.">4</button>
+   <button data-w="6 is carbon's total number of electrons. Only the 4 outer ones bond: <b>CH₄</b> has 4 bonds, not 6. Rule: only outer electrons bond.">6</button>
+  </div><a class="chemf8go" href="#p5">Missed it? Read page 5 ›</a></div>
+ <div class="prob"><h4>2 &nbsp;Burning a fuel made only of C and H, with plenty of oxygen, gives…</h4>
+  <div class="mc">
+   <button data-w="That would leave the H atoms with nowhere to go. In <b>CH₄ + 2O₂ → CO₂ + 2H₂O</b> the 4 H end up in 2 water molecules. Rule: C goes to CO₂, H goes to H₂O.">only carbon dioxide</button>
+   <button data-r="C goes to <b>CO₂</b> and H goes to <b>H₂O</b>.">carbon dioxide and water</button>
+   <button data-w="Plain <b>C</b> and <b>H₂</b> would mean no oxygen was used. With enough O₂, 1 CH₄ gives 1 CO₂ and 2 H₂O. Rule: burning joins atoms to oxygen.">carbon and hydrogen gas</button>
+  </div><a class="chemf8go" href="#p6">Missed it? Read page 6 ›</a></div>
+ <div class="prob"><h4>3 &nbsp;A double bond between two atoms is…</h4>
+  <div class="mc">
+   <button data-w="That is a single bond: 1 pair, 2 electrons. A double bond has 2 pairs, 4 electrons. Rule: each line in a drawing is one shared pair.">1 shared pair</button>
+   <button data-r="Two shared pairs, drawn as two lines, such as <b>C=C</b>.">2 shared pairs</button>
+   <button data-w="Giving away 2 electrons makes ions, not a covalent bond. In <b>O=C=O</b> each double line is 2 shared pairs. Rule: covalent bonds share electrons.">2 electrons given away</button>
+  </div><a class="chemf8go" href="#p11">Missed it? Read page 11 ›</a></div>
+ <div class="prob"><h4>4 &nbsp;How many H atoms are in <b>CH₃CH₂OH</b>?</h4>
+  <div class="mc">
+   <button data-w="5 leaves out the H of the OH group: 3 + 2 = 5, then add 1 more: 6. Rule: count every H in every part.">5</button>
+   <button data-r="3 + 2 + 1 = 6.">6</button>
+   <button data-w="3 counts only the first group. There are 3 + 2 + 1 = 6. Rule: add the small numbers from every group.">3</button>
+  </div><a class="chemf8go" href="#p7">Missed it? Read page 7 ›</a></div>
+ <div class="prob"><h4>5 &nbsp;In a name such as “dioxide”, what does “di” mean?</h4>
+  <div class="mc">
+   <button data-w="One is “mono”, as in carbon monoxide CO. <b>CO₂</b> has 2 O atoms: dioxide. Rule: mono = 1, di = 2, tri = 3.">one</button>
+   <button data-r="Di = 2, as in <b>CO₂</b>.">two</button>
+   <button data-w="Three is “tri”, as in sulfur trioxide SO₃ with 3 O atoms. Rule: mono = 1, di = 2, tri = 3.">three</button>
+  </div><a class="chemf8go" href="#p16">Missed it? Read page 16 ›</a></div>
+</section>
+
+<!-- 3 -->
+<section class="pg" data-t="Get ready">
+ <div class="cm"><span class="nar">Warm-up</span>
+  <div class="say j" data-mood="think"><div>Organic chemistry. So we study carrots?</div></div>
+  <div class="say d" data-mood="laugh"><div>In chemistry, <b>organic</b> means compounds built on carbon (a few simple ones, like CO₂, are left out). First, six checks.</div></div></div>
+ <div class="ready"><div class="from"><a href="chemf1.html">Foundations 1: Matter</a></div>
+  <h4>1 &nbsp;Is boiling a liquid a physical or a chemical change?</h4>
+  <div class="part"><button class="reveal" data-a="Physical: the particles move apart, but no new substance forms.">Show answer</button></div></div>
+ <div class="ready"><div class="from"><a href="chemf2.html">Foundations 2: Atoms</a></div>
+  <h4>2 &nbsp;Carbon is element 6. How many outer-shell electrons?</h4>
+  <div class="part"><button class="reveal" data-a="4. The shells hold 2 and then 4.">Show answer</button></div></div>
+ <div class="ready"><div class="from"><a href="chemf3.html">Foundations 3: Bonding and naming</a></div>
+  <h4>3 &nbsp;What holds two non-metal atoms together in a molecule?</h4>
+  <div class="part"><button class="reveal" data-a="A covalent bond: a shared pair of electrons.">Show answer</button></div></div>
+ <div class="ready"><div class="from"><a href="chemf4.html">Foundations 4: The mole</a></div>
+  <h4>4 &nbsp;Molar mass of <b>CH₄</b>?</h4>
+  <div class="part"><button class="reveal" data-a="#12.01 + 4 × 1.008 = 16.04# g/mol.">Show answer</button></div></div>
+ <div class="ready"><div class="from"><a href="chemf5.html">Foundations 5: Chemical reactions</a></div>
+  <h4>5 &nbsp;Balance <b>CH₄ + O₂ → CO₂ + H₂O</b>.</h4>
+  <div class="part"><button class="reveal" data-a="<b>CH₄ + 2O₂ → CO₂ + 2H₂O</b>: 4 O on each side.">Show answer</button></div></div>
+ <div class="ready"><div class="from"><a href="chemf6.html">Foundations 6: Stoichiometry</a></div>
+  <h4>6 &nbsp;In that equation, how many moles of water come from 3 mol of methane?</h4>
+  <div class="part"><button class="reveal" data-a="6 mol: the ratio is 1 to 2.">Show answer</button></div></div>
+</section>
+
+<!-- 4 -->
+<section class="pg" data-t="01 Winter camping" data-ep="1">
+ <div class="strip"><div class="n">01</div><div><small>Episode 1 <span class="stars" data-ep="1"></span></small><h1>Carbon chains</h1></div></div>
+ <div class="goal"><b>Learning<br>goal</b><div>Draw and count chains of carbon atoms, and see why longer chains behave differently.</div></div>
+ <div class="cm"><span class="nar">Story (made up): a −5 °C morning near Whistler</span>
+  <svg class="fig" viewBox="0 0 360 170" id="chemf8_camp"></svg>
+  <div class="say j" data-mood="sad"><div>My butane stove only sputters. The tank still has fuel!</div></div>
+  <div class="say d" data-mood="point"><div>Butane boils at about −0.5 °C. Colder than that, it stays liquid. Propane boils at −42 °C.</div></div>
+  <div class="say j" data-mood="confused"><div>One has 4 carbons, one has 3. That matters so much?</div></div></div>
+ <div class="think"><div class="tag">Think first</div>
+  <div class="q"><b>1</b><div>A stove burns gas. What must the liquid fuel do first? <button class="reveal" data-a="Boil: turn into gas. Below its boiling point it makes very little gas pressure.">Answer</button></div></div>
+  <div class="q"><b>2</b><div>Which needs more energy to pull apart, two short chains or two long ones? Guess. <button class="reveal" data-a="Long ones. They touch along more of their length, so they attract each other more.">Answer</button></div></div></div>
+</section>
+
+<!-- 5 -->
+<section class="pg" data-t="01 Four bonds" data-ep="1">
+ <p class="txt">Carbon has 4 outer electrons, so it makes <b>4 bonds</b>. It bonds strongly to other carbon atoms, so it can form long chains, branches and rings. That is why there are millions of carbon compounds.</p>
+ <div class="board"><h4>Definitions</h4>
+  <p>A <b>hydrocarbon</b> is a compound of carbon and hydrogen only.</p>
+  <p>An <b>alkane</b> is a hydrocarbon with only single bonds. Open-chain alkanes fit <b>C<sub>n</sub>H<sub>2n+2</sub></b>.</p></div>
+ <div class="cm"><svg class="fig" viewBox="0 0 360 330" id="chemf8_first"></svg><div class="cap">Every C has 4 lines, every H has 1</div></div>
+ <div class="box"><h4>Why 2n + 2?</h4><div class="txt">Each of the <i>n</i> carbons holds 2 H (above and below). The two ends of the chain hold 1 extra H each.</div></div>
+ <div class="side tip"><b>Flat?</b><span>Drawings are flat maps. The real chain zigzags in 3D, and single bonds can rotate.</span></div>
+</section>
+
+<!-- 6 -->
+<section class="pg" data-t="01 Isomers: how we know" data-ep="1">
+ <h2 class="sec">How we know what is inside</h2>
+ <p class="txt">Burn a hydrocarbon and catch what comes off. Water droplets show it held <b>H</b>. Limewater turning cloudy shows <b>CO₂</b>, so it held <b>C</b>.</p>
+ <div class="cm"><svg class="fig" viewBox="0 0 360 140" id="chemf8_burn"></svg><div class="cap"><b>C₃H₈ + 5O₂ → 3CO₂ + 4H₂O</b></div></div>
+ <p class="txt">Weighing the CO₂ and water tells how much C and H there was. But chemists found <b>two different gases</b> that are both <b>C₄H₁₀</b>. The atoms are joined in a different order.</p>
+ <div class="cm"><svg class="fig" viewBox="0 0 360 180" id="chemf8_iso"></svg><div class="cap">Same formula, different shape, different boiling point</div></div>
+ <div class="board"><h4>Isomers</h4><p><b>Isomers</b> are compounds with the same molecular formula but atoms joined differently.</p></div>
+ <p class="txt">The branched one is more ball-shaped, touches its neighbours less, and boils lower.</p>
+</section>
+
+<!-- 7 -->
+<section class="pg" data-t="01 Longer chains and examples" data-ep="1">
+ <div class="cm"><svg class="fig" viewBox="0 0 360 230" id="chemf8_graph"></svg><div class="cap">Straight-chain alkanes: longer chain, higher boiling point</div></div>
+ <div class="box"><h4>Three ways to write butane</h4><div class="txt">Molecular: <b>C₄H₁₀</b><br>Condensed: <b>CH₃CH₂CH₂CH₃</b><br>Line drawing: a zigzag, where each end and corner is a C</div></div>
+ <div class="cm"><svg class="fig" viewBox="0 0 360 80" id="chemf8_zig"></svg></div>
+ <div class="ex"><h4><span>Example 1</span>Formula of the alkane with 7 carbons.</h4><div class="sol"><b>Solution</b><br>
+  H = <m>2 × 7 + 2 = 16</m><span class="why">Use 2n + 2 with n = 7.</span>
+  <div class="ans"><b>C₇H₁₆</b></div></div></div>
+ <div class="ex"><h4><span>Example 2</span>Write the condensed formula of pentane.</h4><div class="sol"><b>Solution</b><br>
+  5 carbons in a row<span class="why">“pent” means 5.</span> Ends get CH₃, the middle ones CH₂.<span class="why">Each carbon must reach 4 bonds.</span>
+  <div class="ans"><b>CH₃CH₂CH₂CH₂CH₃</b> (C₅H₁₂)</div></div></div>
+ <div class="ex"><h4><span>Example 3</span>Are CH₃CH(CH₃)CH₂CH₃ and CH₃CH₂CH₂CH₂CH₃ isomers?</h4><div class="sol"><b>Solution</b><br>
+  First: C = 1 + 1 + 1 + 1 + 1 = 5, H = 3 + 1 + 3 + 2 + 3 = 12<span class="why">The bracket is a branch.</span>
+  Second: C₅H₁₂<span class="why">Same formula, but one is branched.</span>
+  <div class="ans">Yes, they are isomers.</div></div></div>
+</section>
+
+<!-- 8 -->
+<section class="pg" data-t="01 Practice" data-ep="1">
+ <div class="prob"><div class="goalmini">You can count and draw chains.</div><h4>Problem set 1</h4>
+  <div class="parts">
+   <div class="part">(1) H atoms in the alkane with 10 carbons? <button class="reveal" data-a="#2 × 10 + 2 = 22#: <b>C₁₀H₂₂</b>.">Answer</button></div>
+   <div class="part">(2) An alkane has 14 H. How many C? <button class="reveal" data-a="#2n + 2 = 14#, so #n = 6#.">Answer</button></div>
+   <div class="part">(3) Which boils higher, hexane or ethane? <button class="reveal" data-a="Hexane (69 °C against −89 °C): the longer chain.">Answer</button></div>
+   <div class="part">(4) Molar mass of propane, C₃H₈? <button class="reveal" data-a="#3 × 12.01 + 8 × 1.008 = 44.09# g/mol.">Answer</button></div>
+   <div class="part">(5) How many different isomers have the formula C₅H₁₂? <button class="reveal" data-a="3: a straight chain of 5, a chain of 4 with one branch, and a chain of 3 with two branches.">Answer</button></div>
+  </div></div>
+ <div class="cm"><span class="nar">Jun's “new” isomer</span>
+  <div class="say j" data-mood="proud"><div>I bent the end of butane downwards. A third isomer!</div></div>
+  <div class="say d" data-mood="facepalm"><div>Bending changes the picture, not the order of joining. It is still 4 carbons in a row.</div></div></div>
+ <div class="warn"><h4>Common mistake: a bent chain is not a branch</h4>
+  <svg class="fig" viewBox="0 0 360 100" id="chemf8_bent"></svg>
+  <p class="yes">Trace the carbons without lifting your finger. Both paths go through all 4.</p></div>
+ <div class="further"><div class="tag">Think further</div><p>Candle wax is mostly long alkanes, about 20 carbons or more. Why is it solid while propane is a gas?</p>
+  <div class="part"><button class="reveal" data-a="Long chains touch along a great length, so the attractions between molecules add up. More energy is needed to separate them.">Show idea</button></div></div>
+</section>
+
+<!-- 9 -->
+<section class="pg" data-t="02 Kitchen shelf" data-ep="2">
+ <div class="strip"><div class="n">02</div><div><small>Episode 2 <span class="stars" data-ep="2"></span></small><h1>Functional groups</h1></div></div>
+ <div class="goal"><b>Learning<br>goal</b><div>Spot the group that decides how an organic molecule behaves.</div></div>
+ <div class="cm"><span class="nar">Story (made up): packing lunch for the ferry</span>
+  <svg class="fig" viewBox="0 0 360 170" id="chemf8_shelf"></svg>
+  <div class="say j" data-mood="confused"><div>Ethane is a gas that does very little. Vinegar has 2 carbons too, and it is sour!</div></div>
+  <div class="say d" data-mood="happy"><div>Look at what hangs on the chain. That small part runs the show.</div></div></div>
+ <div class="think"><div class="tag">Think first</div>
+  <div class="q"><b>1</b><div>Hand sanitizer contains <b>C₂H₅OH</b>. What is different from ethane, <b>C₂H₆</b>? <button class="reveal" data-a="One H has been swapped for an OH group.">Answer</button></div></div>
+  <div class="q"><b>2</b><div>Ethane barely dissolves in water. Would adding OH help? <button class="reveal" data-a="Yes. OH is polar, like water, so ethanol mixes with water completely.">Answer</button></div></div></div>
+</section>
+
+<!-- 10 -->
+<section class="pg" data-t="02 The groups" data-ep="2">
+ <div class="board"><h4>Definition</h4><p>A <b>functional group</b> is a particular atom or group of atoms in a molecule that gives it its typical reactions.</p>
+  <p><b>R</b> means “the rest of the chain”.</p></div>
+ <div class="cm"><svg class="fig" viewBox="0 0 360 440" id="chemf8_groups"></svg></div>
+ <table class="tbl"><tr><th>family</th><th>group</th><th>example</th></tr>
+  <tr><td>alkene</td><td><b>C=C</b></td><td>ethene</td></tr>
+  <tr><td>alkyne</td><td><b>C≡C</b></td><td>ethyne</td></tr>
+  <tr><td>alcohol</td><td><b>−OH</b></td><td>ethanol</td></tr>
+  <tr><td>aldehyde</td><td><b>−CHO</b></td><td>ethanal</td></tr>
+  <tr><td>ketone</td><td><b>C−CO−C</b></td><td>propanone</td></tr>
+  <tr><td>carboxylic acid</td><td><b>−COOH</b></td><td>ethanoic acid</td></tr>
+  <tr><td>ester</td><td><b>−COO−</b></td><td>ethyl ethanoate</td></tr>
+  <tr><td>amine</td><td><b>−NH₂</b></td><td>methanamine</td></tr>
+  <tr><td>haloalkane</td><td><b>−F, −Cl, −Br, −I</b></td><td>chloroethane</td></tr></table>
+ <div class="side tip"><b>CHO or COH?</b><span><b>CHO</b> is an aldehyde: C=O with an H, at the end of a chain. A ketone has C=O between two carbons.</span></div>
+</section>
+
+<!-- 11 -->
+<section class="pg" data-t="02 How we know" data-ep="2">
+ <h2 class="sec">How we know: simple tests</h2>
+ <p class="txt">Molecules are too small to see, but each group reacts in its own way.</p>
+ <div class="cm"><svg class="fig" viewBox="0 0 360 190" id="chemf8_tests"></svg><div class="cap">Blue litmus and bromine water</div></div>
+ <p class="txt"><b>Acid test.</b> Vinegar turns blue litmus red: the H of <b>−COOH</b> can leave as H⁺. Ethanol has an OH too, but it does not turn litmus red.</p>
+ <p class="txt"><b>Double bond test.</b> Orange-brown bromine water loses its colour with an alkene. A C=C is two shared pairs. One of them opens and a Br joins each carbon:</p>
+ <div class="board"><h4>Addition</h4><p style="text-align:center"><b>C₂H₄ + Br₂ → C₂H₄Br₂</b></p></div>
+ <p class="txt">A hydrocarbon with only single bonds is <b>saturated</b> (full of H). One with a double or triple bond is <b>unsaturated</b>.</p>
+ <div class="box"><h4>Same atoms, other group</h4><div class="txt">Ethanol <b>CH₃CH₂OH</b> boils at 78 °C. Its isomer <b>CH₃OCH₃</b> (an “ether”) boils at −24 °C. Only ethanol has an O−H, which lets molecules cling to each other by hydrogen bonds.</div></div>
+ <div class="side tip"><b>Safety</b><span>Bromine water is harmful: teachers only, with good air flow.</span></div>
+</section>
+
+<!-- 12 -->
+<section class="pg" data-t="02 Examples" data-ep="2">
+ <div class="ex"><h4><span>Example 1</span>Which family is <b>CH₃CH₂COOH</b>?</h4><div class="sol"><b>Solution</b><br>
+  It ends in COOH<span class="why">A C=O and an OH on the same carbon.</span>
+  <div class="ans">carboxylic acid</div></div></div>
+ <div class="ex"><h4><span>Example 2</span>Which family is <b>CH₃COCH₃</b>?</h4><div class="sol"><b>Solution</b><br>
+  The middle carbon has =O and two carbon neighbours<span class="why">It has no room for an H or OH: 2 + 1 + 1 = 4 bonds.</span>
+  <div class="ans">ketone (propanone, also called acetone)</div></div></div>
+ <div class="ex"><h4><span>Example 3</span>Acid plus alcohol: what forms from ethanoic acid and ethanol?</h4><div class="sol"><b>Solution</b><br>
+  CH₃COOH + C₂H₅OH ⇌ CH₃COOC₂H₅ + H₂O<span class="why">The pieces join and one water comes out. ⇌ means it can run both ways. Warm with an acid catalyst.</span>
+  <div class="ans">an ester, ethyl ethanoate, and water</div></div></div>
+ <div class="cm"><svg class="fig" viewBox="0 0 360 250" id="chemf8_ester"></svg><div class="cap">The acid gives the OH, the alcohol gives the H</div></div>
+ <div class="side"><b>Smells</b><span>Many esters smell fruity. Ethyl butanoate smells like pineapple.</span></div>
+</section>
+
+<!-- 13 -->
+<section class="pg" data-t="02 Practice" data-ep="2">
+ <div class="prob"><h4>Problem set 2</h4>
+  <div class="parts">
+   <div class="part">(1) Family of CH₃CH₂CH₂OH? <button class="reveal" data-a="Alcohol: it has an −OH group.">Answer</button></div>
+   <div class="part">(2) Family of CH₃CH₂CHO? <button class="reveal" data-a="Aldehyde: C=O with an H at the end of the chain.">Answer</button></div>
+   <div class="part">(3) Family of CH₃NH₂? <button class="reveal" data-a="Amine: it has −NH₂.">Answer</button></div>
+   <div class="part">(4) Is CH₂=CHCH₃ saturated? <button class="reveal" data-a="No. It has a C=C, so it is unsaturated (an alkene).">Answer</button></div>
+   <div class="part">(5) Balance the burning of ethanol: C₂H₅OH + O₂ → CO₂ + H₂O <button class="reveal" data-a="<b>C₂H₅OH + 3O₂ → 2CO₂ + 3H₂O</b>. O: #1 + 6 = 7# and #4 + 3 = 7#.">Answer</button></div>
+  </div></div>
+ <div class="cm"><span class="nar">Jun sorts the shelf</span>
+  <div class="say j" data-mood="proud"><div>Vinegar, CH₃COOH, has an OH. So it is an alcohol.</div></div>
+  <div class="say d shout" data-mood="wow"><div><span class="sfx s">Stop!</span> Look next door. That carbon also has a =O.</div></div></div>
+ <div class="warn"><h4>Common mistake: COOH is not “just OH”</h4>
+  <p class="no">CH₃COOH is an alcohol.</p>
+  <p class="yes">=O and −OH on one carbon make a carboxylic acid.</p></div>
+ <div class="further"><div class="tag">Think further</div><p>An <b>amino acid</b>, a building block of protein, is named for two groups. Which two?</p>
+  <div class="part"><button class="reveal" data-a="An amine group −NH₂ and a carboxylic acid group −COOH. Glycine is <b>NH₂CH₂COOH</b>.">Show idea</button></div></div>
+</section>
+
+<!-- 14 -->
+<section class="pg" data-t="03 A name is a map" data-ep="3">
+ <div class="strip"><div class="n">03</div><div><small>Episode 3 <span class="stars" data-ep="3"></span></small><h1>Naming simple organics</h1></div></div>
+ <div class="goal"><b>Learning<br>goal</b><div>Turn a structure into its name, and a name back into a structure.</div></div>
+ <div class="cm"><span class="nar">Story (made up): reading a first-aid kit label</span>
+  <svg class="fig" viewBox="0 0 360 160" id="chemf8_label"></svg>
+  <div class="say j" data-mood="confused"><div>“Propan-2-ol”. Is that a robot's name?</div></div>
+  <div class="say d" data-mood="point"><div>It is a drawing written in letters. 3 carbons, single bonds, OH on carbon 2.</div></div></div>
+ <div class="think"><div class="tag">Think first</div>
+  <div class="q"><b>1</b><div>Why not just write C₃H₈O on the label? <button class="reveal" data-a="Three different compounds share C₃H₈O: propan-1-ol, propan-2-ol and an ether. A name must say which one.">Answer</button></div></div></div>
+ <div class="side"><b>IUPAC</b><span>The International Union of Pure and Applied Chemistry sets the naming rules, so a name means the same everywhere.</span></div>
+</section>
+
+<!-- 15 -->
+<section class="pg" data-t="03 Parts of a name" data-ep="3">
+ <div class="cm"><svg class="fig" viewBox="0 0 360 150" id="chemf8_parts"></svg><div class="cap">Read a name in pieces</div></div>
+ <table class="tbl"><tr><th>carbons</th><th>root</th><th>carbons</th><th>root</th></tr>
+  <tr><td>1</td><td>meth-</td><td>6</td><td>hex-</td></tr>
+  <tr><td>2</td><td>eth-</td><td>7</td><td>hept-</td></tr>
+  <tr><td>3</td><td>prop-</td><td>8</td><td>oct-</td></tr>
+  <tr><td>4</td><td>but-</td><td>9</td><td>non-</td></tr>
+  <tr><td>5</td><td>pent-</td><td>10</td><td>dec-</td></tr></table>
+ <div class="board"><h4>Endings</h4>
+  <p><b>-ane</b> single bonds only · <b>-ene</b> C=C · <b>-yne</b> C≡C</p>
+  <p><b>-ol</b> alcohol · <b>-al</b> aldehyde · <b>-one</b> ketone</p>
+  <p><b>-oic acid</b> carboxylic acid · <b>-amine</b> amine</p>
+  <p><b>alkyl …-oate</b> ester</p></div>
+ <div class="side tip"><b>Branches</b><span>A side chain gets the ending <b>-yl</b>: CH₃ is methyl, C₂H₅ is ethyl. Halogens are fluoro, chloro, bromo, iodo.</span></div>
+</section>
+
+<!-- 16 -->
+<section class="pg" data-t="03 Numbers and branches" data-ep="3">
+ <div class="board"><h4>Recipe</h4>
+  <p>1. Find the <b>longest chain</b> that holds the main group. It gives the root.</p>
+  <p>2. <b>Number</b> it from the end that gives the main group (then C=C, then branches) the <b>lowest numbers</b>.</p>
+  <p>3. Name branches, with their numbers, in <b>alphabetical order</b>. Use di, tri for repeats.</p>
+  <p>4. Write it: numbers and words joined by hyphens, numbers separated by commas.</p></div>
+ <div class="cm"><svg class="fig" viewBox="0 0 360 180" id="chemf8_number"></svg><div class="cap">Number from the end nearest the branch</div></div>
+ <p class="txt"><b>Why lowest numbers?</b> The same molecule can be read from either end. One agreed rule gives one name only.</p>
+ <div class="box"><h4>Esters have two words</h4><div class="txt">First the alcohol part as <b>-yl</b>, then the acid part as <b>-oate</b>: ethanol + ethanoic acid gives <b>ethyl ethanoate</b>.</div></div>
+</section>
+
+<!-- 17 -->
+<section class="pg" data-t="03 Examples" data-ep="3">
+ <div class="ex"><h4><span>Example 1</span>Name CH₃CH₂CH=CH₂.</h4><div class="sol"><b>Solution</b><br>
+  4 carbons: but-<span class="why">Longest chain.</span>
+  C=C: -ene, counted from the right it starts at carbon 1<span class="why">Lowest number for the double bond.</span>
+  <div class="ans">but-1-ene</div></div></div>
+ <div class="ex"><h4><span>Example 2</span>Name this molecule.</h4><div class="sol">
+  <svg class="fig" viewBox="0 0 360 110" id="chemf8_ex2"></svg><b>Solution</b><br>
+  longest chain 5: pentane<span class="why">The drawn row has 5 C.</span>
+  branches: CH₃ on carbons 2 and 3<span class="why">From the left: 2,3. From the right: 3,4. Take 2,3.</span>
+  <div class="ans">2,3-dimethylpentane</div></div></div>
+ <div class="ex"><h4><span>Example 3</span>Draw 2-chloropropan-1-ol.</h4><div class="sol"><b>Solution</b><br>
+  3 carbons in a row<span class="why">“propan”.</span> OH on carbon 1, Cl on carbon 2<span class="why">Numbers are addresses.</span> fill with H<span class="why">Until each C has 4 bonds.</span>
+  <svg class="fig" viewBox="0 0 360 110" id="chemf8_ex3"></svg>
+  <div class="ans"><b>CH₂(OH)CHClCH₃</b></div></div></div>
+</section>
+
+<!-- 18 -->
+<section class="pg" data-t="03 Practice" data-ep="3">
+ <div class="prob"><h4>Problem set 3</h4>
+  <div class="parts">
+   <div class="part">(1) Name CH₃CH₂CH₂CH₂CH₂CH₃. <button class="reveal" data-a="hexane.">Answer</button></div>
+   <div class="part">(2) Name CH₃CH(OH)CH₂CH₃. <button class="reveal" data-a="butan-2-ol.">Answer</button></div>
+   <div class="part">(3) Name CH₃CH₂CH₂COOH. <button class="reveal" data-a="butanoic acid. The COOH carbon counts as one of the 4, and is carbon 1.">Answer</button></div>
+   <div class="part">(4) Write the condensed formula of pent-2-yne. <button class="reveal" data-a="<b>CH₃C≡CCH₂CH₃</b>.">Answer</button></div>
+   <div class="part">(5) Name CH₃CH₂CH₂COOCH₃. <button class="reveal" data-a="methyl butanoate: the alcohol part is methyl, the acid part has 4 carbons.">Answer</button></div>
+  </div></div>
+ <div class="cm"><span class="nar">Jun's molecule</span>
+  <svg class="fig" viewBox="0 0 360 140" id="chemf8_trap"></svg>
+  <div class="say j" data-mood="proud"><div>Longest row: 4. Branch of 2 carbons. It is 2-ethylbutane!</div></div>
+  <div class="say d" data-mood="facepalm"><div>Chains may turn corners. From the right end, turn down the branch: 5 carbons.</div></div></div>
+ <div class="warn"><h4>Common mistake: not the longest chain</h4>
+  <p class="no">2-ethylbutane</p>
+  <p class="yes">3-methylpentane (both are C₆H₁₄)</p></div>
+ <div class="further"><div class="tag">Think further</div><p>Why is there no “2-methylpropan-4-ol”?</p>
+  <div class="part"><button class="reveal" data-a="Propane has only 3 chain carbons, so there is no carbon 4. A name that gives an impossible address is wrong.">Show idea</button></div></div>
+</section>
+
+<!-- 19 -->
+<section class="pg" data-t="Together">
+ <h2 class="sec">Do one together</h2>
+ <div class="cm"><span class="nar">The mystery molecule</span>
+  <svg class="fig" viewBox="0 0 360 120" id="chemf8_myst"></svg>
+  <div class="say j" data-mood="think"><div>A chain, a branch and an OH. Where do I start?</div></div>
+  <div class="say d" data-mood="point"><div>The recipe: chain, numbers, branches, name.</div></div></div>
+ <div class="together"><div class="tag">Together</div>
+  <p>Tap a tile, then a box.</p>
+  <p style="margin-top:8px"><b>1</b> Longest chain with the OH: <span class="blank" data-k="4 carbons"></span></p>
+  <p><b>2</b> OH is on carbon: <span class="blank" data-k="2"></span></p>
+  <p><b>3</b> Branch: <span class="blank" data-k="3-methyl"></span></p>
+  <p><b>4</b> Name: <span class="blank" data-k="3-methylbutan-2-ol"></span></p>
+  <div class="picks"><button>3 carbons</button><button>3-methylbutan-2-ol</button><button>2</button><button>2-methylbutan-3-ol</button><button>3-methyl</button><button>3</button><button>4 carbons</button></div>
+  <p class="done">Solved. The OH gets the low number first, and then the branch follows that numbering.</p></div>
+ <div class="side tip"><b>Check</b><span>3-methylbutan-2-ol is C₅H₁₂O: 4 chain carbons plus 1 branch carbon.</span></div>
+</section>
+
+<!-- 20 -->
+<section class="pg explore" data-t="Explore: carbon around BC">
+ <div class="strip"><div class="n">✦</div><div><small>Explore &amp; connect</small><h1>Carbon around BC</h1></div></div>
+ <div class="cm"><span class="nar">On the water</span>
+  <svg class="fig" viewBox="0 0 360 150" id="chemf8_ferry"></svg>
+  <p class="txt">Some BC Ferries ships can run on <b>natural gas</b>, which is mostly methane, <b>CH₄</b>. It is stored as a liquid, below about −162 °C. At Kitimat, a large plant chills natural gas the same way for export.</p></div>
+ <div class="cm"><span class="nar">A camp canister (made-up mass: 220 g of propane)</span>
+  <p class="txt"><b>C₃H₈ + 5O₂ → 3CO₂ + 4H₂O</b></p>
+  <p class="txt">propane: <m>220 ÷ 44.09 = 4.99</m> mol<br>CO₂: <m>3 × 4.99 = 14.97</m> mol<br>mass: <m>14.97 × 44.01 = 659</m> g</p>
+  <p class="txt">About three times the mass of the fuel. The extra comes from oxygen in the air. CO₂ is a greenhouse gas.</p></div>
+ <div class="cm"><span class="nar">Plastics</span>
+  <svg class="fig" viewBox="0 0 360 120" id="chemf8_poly"></svg>
+  <p class="txt">Open the double bond of many <b>ethene</b> molecules and they link into one very long chain: <b>polyethylene</b>, used for bags and bottles. Small units joined like this make a <b>polymer</b>.</p></div>
+ <div class="further"><div class="tag">Try it</div><p>Is polyethylene saturated or unsaturated?</p>
+  <div class="part"><button class="reveal" data-a="Saturated: the double bonds were used to join the units, leaving single bonds.">Show idea</button></div></div>
+</section>
+
+<!-- 21 -->
+<section class="pg tool" data-t="Tech tool: the molecule builder">
+ <div class="strip"><div class="n">⚙</div><div><small>Tech tool</small><h1>The molecule builder</h1></div></div>
+ <div class="cm"><svg class="fig" viewBox="0 0 360 180" id="chemf8_sim"></svg>
+  <label>Family: <b id="chemf8_vf"></b><input type="range" id="chemf8_f" min="0" max="4" value="0"></label>
+  <label>Carbons: <b id="chemf8_vn"></b><input type="range" id="chemf8_n" min="1" max="8" value="3"></label>
+  <label>Position of group: <b id="chemf8_vp"></b><input type="range" id="chemf8_p" min="1" max="4" value="1"></label>
+  <div class="read"><div>Name<b id="chemf8_r1"></b></div><div>Formula<b id="chemf8_r2"></b></div><div>Molar mass<b id="chemf8_r3"></b></div></div>
+  <p style="font-size:14px;font-weight:700" id="chemf8_msg"></p></div>
+ <div class="think"><div class="tag">Try these</div>
+  <div class="q"><b>1</b><div>Build alcohol, 3 carbons, position 2. What is it? <button class="reveal" data-a="propan-2-ol, C₃H₈O.">Answer</button></div></div>
+  <div class="q"><b>2</b><div>Switch from alkane to alkene with 4 carbons. What happens to H? <button class="reveal" data-a="2 fewer H: from C₄H₁₀ to C₄H₈.">Answer</button></div></div>
+  <div class="q"><b>3</b><div>Add one carbon to any chain. What is added to the formula? <button class="reveal" data-a="One CH₂, about 14.03 g/mol.">Answer</button></div></div></div>
+</section>
+
+<!-- 22 -->
+<section class="pg review" data-t="Review: summary">
+ <div class="strip"><div class="n">✔</div><div><small>Chapter review</small><h1>The whole chapter</h1></div></div>
+ <div class="board"><h4>Chains</h4>
+  <p>Carbon makes 4 bonds. Alkane <b>C<sub>n</sub>H<sub>2n+2</sub></b>, alkene (one C=C) <b>C<sub>n</sub>H<sub>2n</sub></b>, alkyne (one C≡C) <b>C<sub>n</sub>H<sub>2n−2</sub></b>.</p>
+  <p>Isomers: same formula, atoms joined differently.</p></div>
+ <div class="sum"><h4>Groups</h4><p class="txt"><span class="hl">−OH alcohol</span> · <span class="hl">−COOH acid</span> · −CHO aldehyde · C−CO−C ketone · −COO− ester · −NH₂ amine</p></div>
+ <div class="sum"><h4>Names</h4><p class="txt">Branches, then root (longest chain), then ending. Lowest numbers. <span class="hl">meth, eth, prop, but, pent, hex, hept, oct</span></p></div>
+ <div class="sum"><h4>Reactions met</h4><p class="txt">Burning gives CO₂ + H₂O. Alkenes add Br₂. Acid + alcohol ⇌ ester + water.</p></div>
+ <svg class="fig" viewBox="0 0 360 120" id="chemf8_map"></svg>
+</section>
+
+<!-- 23 -->
+<section class="pg review" data-t="Review: 1–6">
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>1 &nbsp;Which is a hydrocarbon?</h4>
+  <div class="mc">
+   <button data-w="C₂H₅OH also holds 1 O, so it is not C and H only. Count: 2 C, 6 H, 1 O. Rule: a hydrocarbon contains only C and H.">C₂H₅OH</button>
+   <button data-r="Only C and H: 4 and 10.">C₄H₁₀</button>
+   <button data-w="CO₂ has 1 C and 2 O but 0 H. Rule: a hydrocarbon needs both C and H, and nothing else.">CO₂</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>2 &nbsp;Write the formula of the alkane with 9 carbons, and name it.</h4>
+  <div class="part"><button class="reveal" data-a="#2 × 9 + 2 = 20#: <b>C₉H₂₀</b>, nonane.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>3 &nbsp;The group <b>−COOH</b> belongs to a…</h4>
+  <div class="mc">
+   <button data-w="An alcohol has −OH with no =O on that carbon, as in CH₃CH₂OH (1 O). −COOH has 2 O. Rule: =O plus OH on one carbon is an acid.">alcohol</button>
+   <button data-r="=O and −OH on the same carbon: carboxylic acid.">carboxylic acid</button>
+   <button data-w="A ketone has C=O between two carbons and no OH, as in CH₃COCH₃ (1 O). Rule: a ketone carbon bonds to two carbons.">ketone</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>4 &nbsp;Name CH₃CH₂CH₂OH.</h4>
+  <div class="part"><button class="reveal" data-a="3 carbons, OH on carbon 1: <b>propan-1-ol</b>.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>5 &nbsp;Which pair are isomers?</h4>
+  <div class="mc">
+   <button data-w="Propane is C₃H₈ and butane is C₄H₁₀: they differ by CH₂. Rule: isomers must have the same molecular formula.">propane and butane</button>
+   <button data-w="Ethene is C₂H₄, ethane C₂H₆: 2 H apart. Rule: isomers must have the same molecular formula.">ethene and ethane</button>
+   <button data-r="Both are C₄H₁₀, joined differently.">butane and 2-methylpropane</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>6 &nbsp;Draw or write 2-methylbutane, and give its molecular formula.</h4>
+  <div class="part"><button class="reveal" data-a="<b>CH₃CH(CH₃)CH₂CH₃</b>: 5 C and #3 + 1 + 3 + 2 + 3 = 12# H, so <b>C₅H₁₂</b>.">Show solution</button></div></div>
+</section>
+
+<!-- 24 -->
+<section class="pg review boss" data-t="Review: 7–14 boss battle">
+ <div class="strip"><div class="n">☠</div><div><small>Problems 7–14</small><h1>Boss battle!</h1></div></div>
+ <div class="hp">BOSS HP <i></i></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>7 &nbsp;Which turns bromine water colourless quickly, without strong light?</h4>
+  <div class="mc">
+   <button data-w="Ethane C₂H₆ has only single bonds, so Br₂ has nothing to add to: the colour stays. Rule: addition needs a C=C or C≡C.">ethane</button>
+   <button data-r="Ethene has a C=C: <b>C₂H₄ + Br₂ → C₂H₄Br₂</b>.">ethene</button>
+   <button data-w="Propane C₃H₈ is saturated: 2 × 3 + 2 = 8 H, already full. The colour stays. Rule: saturated chains do not add Br₂.">propane</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>8 &nbsp;Balance the burning of butane, C₄H₁₀.</h4>
+  <div class="part"><button class="reveal" data-a="<b>2C₄H₁₀ + 13O₂ → 8CO₂ + 10H₂O</b>. O: 26 on the left, #16 + 10 = 26# on the right.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>9 &nbsp;Name CH₃CH₂CH(CH₃)CH₂CH₂CH₃.</h4>
+  <div class="mc">
+   <button data-w="4-methylhexane counts from the far end: position 4. From the other end it is 3, and 3 is lower. Rule: give branches the lowest number.">4-methylhexane</button>
+   <button data-r="Longest chain 6, methyl on carbon 3.">3-methylhexane</button>
+   <button data-w="Heptane means 7 carbons in one row. The row has 6; the 7th is a branch. Rule: the root counts only the longest chain.">heptane</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>10 &nbsp;Name the ester made from methanol and propanoic acid, and write its formula.</h4>
+  <div class="part"><button class="reveal" data-a="<b>methyl propanoate</b>, <b>CH₃CH₂COOCH₃</b> (C₄H₈O₂). Water also forms.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>11 &nbsp;Which compound is an isomer of ethanol?</h4>
+  <div class="mc">
+   <button data-r="Both are C₂H₆O.">CH₃OCH₃</button>
+   <button data-w="CH₃CHO is C₂H₄O: 2 H fewer than ethanol C₂H₆O. Rule: isomers have the same molecular formula.">CH₃CHO</button>
+   <button data-w="CH₃COOH is C₂H₄O₂: 1 more O and 2 fewer H than C₂H₆O. Rule: isomers have the same molecular formula.">CH₃COOH</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>12 &nbsp;Find the mass percent of carbon in methane, CH₄.</h4>
+  <div class="part"><button class="reveal" data-a="#\frac{12.01}{16.04} × 100 = 74.9#%.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>13 &nbsp;Correct name for CH₃CH=CHCH₃?</h4>
+  <div class="mc">
+   <button data-w="The C=C starts at carbon 2, not 3: counting either way gives 2. but-3-ene would be but-1-ene seen from the wrong end. Rule: lowest number.">but-3-ene</button>
+   <button data-r="4 carbons, double bond between 2 and 3.">but-2-ene</button>
+   <button data-w="Butane C₄H₁₀ has single bonds only. This is C₄H₈ with a C=C, so the ending is -ene. Rule: -ene marks a double bond.">butane</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>14 &nbsp;Fermentation: <b>C₆H₁₂O₆ → 2C₂H₅OH + 2CO₂</b>. What mass of ethanol from 90.0 g of glucose?</h4>
+  <div class="part"><button class="reveal" data-a="glucose: #90.0 ÷ 180.16 = 0.4996# mol. Ethanol: #2 × 0.4996 = 0.999# mol. Mass: #0.999 × 46.07 = 46.0# g.">Show solution</button></div></div>
+ <div class="cm clear"><span class="sfx">Chapter clear!</span>
+  <div class="say j" data-mood="cheer"><div>I can read molecule names. Foundations complete!</div></div></div>
+</section>
+
+<!-- 25 -->
+<section class="pg" data-t="Where you will use this">
+ <h2 class="sec">Where you will use this</h2>
+ <div class="cm"><svg class="fig" viewBox="0 0 360 150" id="chemf8_next"></svg></div>
+ <div class="sum"><h4><a href="chem4.html">Grade 12: Dynamic equilibrium</a></h4><p class="txt">Making an ester runs both ways. Le Châtelier tells how to get more of it.</p></div>
+ <div class="sum"><h4>Grade 12: Reaction rates; Collision theory; Mechanisms and catalysts</h4><p class="txt">Burning, adding to C=C and making esters are reactions whose speed you will study.</p></div>
+ <div class="sum"><h4>Grade 12: Acids and bases; Weak acids, salts and buffers; Titration</h4><p class="txt">Ethanoic acid is the classic weak acid. Amines are weak bases.</p></div>
+ <div class="sum"><h4>Grade 12: Oxidation and reduction</h4><p class="txt">Burning, and turning ethanol into ethanoic acid, are oxidations.</p></div>
+ <div class="cm"><div class="say d" data-mood="happy"><div>You finished all eight Foundations chapters.</div></div>
+  <div class="say j" data-mood="proud"><div>Grade 12, here I come. After lunch. With vinegar chips.</div></div></div>
+ <p class="txt">Look back: <a href="chemf1.html">Matter</a> · <a href="chemf2.html">Atoms</a> · <a href="chemf3.html">Bonding</a> · <a href="chemf4.html">The mole</a> · <a href="chemf5.html">Reactions</a> · <a href="chemf6.html">Stoichiometry</a> · <a href="chemf7.html">Solutions</a></p>
+ <p><a class="chemf8go" href="#p1">Back to the cover ›</a><a class="chemf8go" href="../science/index.html#chem">Back to the chemistry chapter list ›</a></p>
+</section>
+</div>
+
+<nav id="bar"><button id="prev">‹</button><button id="cbtn">Contents</button><span id="pno"></span><button class="nx" id="next">Next ›</button></nav>
+<div id="toc"><div><h3>Contents</h3><div id="tocl"></div></div></div>
+<script src="book.js"></script>
+<script src="toon.js"></script>
+<script>
+toonFeedback.right=['j','happy'];
+const chemf8_K='#1d2433',chemf8_R='#d23c4a',chemf8_B='#2f7de1',chemf8_T='#0e7c75',chemf8_D='#5b6576';
+const chemf8_t=(x,y,t,c=chemf8_K,s=12,a='middle')=>label(x,y,t,{c,a,s});
+const chemf8_r=(x,y,w,h,f,o='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}" ${o}/>`;
+const chemf8_b=(x,y,w,h,f)=>chemf8_r(x,y,w,h,f,`rx="6" stroke="${chemf8_K}" stroke-width="2"`);
+const chemf8_bg=(h,c='#f4f6f9')=>chemf8_r(0,0,360,h,c,'rx="10"');
+const chemf8_c=(x,y,r,f)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" stroke="${chemf8_K}" stroke-width="1.6"/>`;
+
+/* structural formula: atoms in a row from x (step dx); bonds[i] = order between atom i and i+1 (default 1);
+   subs[i] = [[text, order, dir u|d|l|r], ...]; H is added until each atom has its usual number of bonds */
+function chemf8_st(x,y,atoms,bonds=[],subs={},dx=44){
+ const n=atoms.length,V={C:4,O:2,N:3},h=31,P={u:[0,-h],d:[0,h],l:[-h,0],r:[h,0]};let s='';
+ const line=(x1,y1,x2,y2,k)=>{const L=Math.hypot(x2-x1,y2-y1),ux=(x2-x1)/L,uy=(y2-y1)/L;
+  return (k===1?[0]:k===2?[-3,3]:[-4.5,0,4.5]).map(o=>stroke(`M${(x1+ux*9-uy*o).toFixed(1)} ${(y1+uy*9+ux*o).toFixed(1)}L${(x2-ux*9-uy*o).toFixed(1)} ${(y2-uy*9+ux*o).toFixed(1)}`,chemf8_K,1.8)).join('')};
+ atoms.forEach((a,i)=>{const cx=x+i*dx,L=i>0?(bonds[i-1]||1):0,R=i<n-1?(bonds[i]||1):0,mine=subs[i]||[];
+  const open=['u','d'].concat(i===0?['l']:[],i===n-1?['r']:[]),used=new Set(mine.map(m=>m[2]).filter(Boolean));
+  const list=mine.map(([t,k,d])=>{if(!d){d=open.find(q=>!used.has(q));used.add(d)}return [t,k||1,d]});
+  let free=V[a]-L-R-list.reduce((m,q)=>m+q[1],0);
+  const flat=L===3||R===3||list.some(q=>q[1]===2),order=(flat?['l','r','u','d']:['u','d','l','r']).filter(q=>open.includes(q)&&!used.has(q));
+  for(const d of order){if(free<1)break;list.push(['H',1,d]);free--}
+  if(R)s+=line(cx,y,cx+dx,y,R);
+  list.forEach(([t,k,d])=>{if(d==='l'&&t==='OH')t='HO';const ex=cx+P[d][0],ey=y+P[d][1];s+=line(cx,y,ex,ey,k)+chemf8_t(d==='l'?ex+6:d==='r'?ex-6:ex,ey+5,t,t==='H'?chemf8_D:chemf8_R,14,d==='l'?'end':d==='r'?'start':'middle')});
+  s+=chemf8_t(cx,y+5,a,a==='C'?chemf8_K:chemf8_R,15)});
+ return s}
+const chemf8_C=n=>Array(n).fill('C');
+/* zigzag line drawing with n carbons */
+const chemf8_zz=(x,y,n,step=28,c=chemf8_K)=>stroke('M'+Array.from({length:n},(_,i)=>`${x+i*step} ${y+(i%2?-16:0)}`).join('L'),c,3.5);
+
+S('chemf8_cover',`${chemf8_bg(180,'#eaf6ff')}${chemf8_st(136,80,chemf8_C(3))}${chemf8_t(180,24,'propane, C₃H₈',chemf8_T,16)}${chemf8_t(180,160,'3 carbons in a chain',chemf8_D,12)}${toonAt('j','wow',4,100,.9)}${toonAt('d','point',284,100,.9)}`);
+
+S('chemf8_camp',`${chemf8_bg(170,'#eaf6ff')}<path d="M0 100L80 30L130 80L200 20L290 96L360 60V170H0Z" fill="#cfe0f7"/><path d="M58 49L80 30L97 47Z M178 41L200 20L226 42Z" fill="#fff"/>${chemf8_r(0,124,360,46,'#fff')}<path d="M40 130L90 70L140 130Z" fill="#ff9d5c" stroke="${chemf8_K}" stroke-width="2.5"/><path d="M90 92L76 130H104Z" fill="#7a4a2a"/>${chemf8_b(186,108,40,34,'#2f7de1')}${chemf8_r(200,94,12,14,chemf8_D)}${stroke('M184 92h44',chemf8_K,3)}${stroke('M206 86q-5-7 0-12',chemf8_B,3)}${chemf8_t(206,156,'butane stove',chemf8_K,11)}${chemf8_b(276,20,70,30,'#fff')}${chemf8_t(311,41,'−5 °C',chemf8_B,15)}${toonAt('j','sad',256,80,1)}`);
+
+S('chemf8_first',`${chemf8_bg(330)}${chemf8_st(180,50,chemf8_C(1))}${chemf8_t(20,54,'methane',chemf8_K,13,'start')}${chemf8_t(340,54,'CH₄',chemf8_T,15,'end')}${chemf8_st(158,160,chemf8_C(2))}${chemf8_t(20,164,'ethane',chemf8_K,13,'start')}${chemf8_t(340,164,'C₂H₆',chemf8_T,15,'end')}${chemf8_st(136,270,chemf8_C(3))}${chemf8_t(20,274,'propane',chemf8_K,13,'start')}${chemf8_t(340,274,'C₃H₈',chemf8_T,15,'end')}`);
+
+S('chemf8_burn',`${chemf8_bg(140)}${chemf8_b(12,48,80,44,'#fff6d9')}${chemf8_t(52,68,'fuel + O₂',chemf8_K,12)}${chemf8_t(52,84,'burn',chemf8_R,12)}${arrow(96,60,150,36)}${arrow(96,80,150,106)}${chemf8_b(154,14,194,44,'#e8f1fd')}${chemf8_t(251,33,'water droplets on cold glass',chemf8_K,11)}${chemf8_t(251,50,'→ fuel had H',chemf8_B,12)}${chemf8_b(154,84,194,44,'#e3f6f4')}${chemf8_t(251,103,'limewater turns cloudy',chemf8_K,11)}${chemf8_t(251,120,'→ CO₂, so fuel had C',chemf8_T,12)}`);
+
+S('chemf8_iso',`${chemf8_bg(180)}${chemf8_zz(30,72,4,36)}${chemf8_t(84,116,'butane')}${chemf8_t(84,134,'CH₃CH₂CH₂CH₃',chemf8_D,11)}${chemf8_t(84,158,'boils −0.5 °C',chemf8_R,13)}${stroke('M230 76L266 56L302 76M266 56V22',chemf8_K,3.5)}${chemf8_t(266,116,'2-methylpropane')}${chemf8_t(266,134,'CH₃CH(CH₃)CH₃',chemf8_D,11)}${chemf8_t(266,158,'boils −12 °C',chemf8_B,13)}${stroke('M180 20V160','#9aa3b2',1.5,'stroke-dasharray="4 4"')}`);
+
+{const bp=[-162,-89,-42,-0.5,36,69,98,126],X=n=>62+(n-1)*40,Y=t=>204-(t+175)*.52;
+ S('chemf8_graph',`${chemf8_bg(230)}${[-150,-100,-50,0,50,100,150].map(v=>stroke(`M48 ${Y(v)}H346`,v===0?'#9aa3b2':'#dfe4ec',1)+chemf8_t(42,Y(v)+4,String(v).replace('-','−'),chemf8_K,10,'end')).join('')}${stroke('M48 32V204',chemf8_K,2)}${stroke('M48 204H346',chemf8_K,2)}${bp.map((t,i)=>stroke(`M${X(i+1)} 204v5`)+chemf8_t(X(i+1),219,i+1,chemf8_K,10)).join('')}${stroke('M'+bp.map((t,i)=>`${X(i+1)} ${Y(t)}`).join('L'),chemf8_B,3)}${bp.map((t,i)=>chemf8_c(X(i+1),Y(t),4,i===2||i===3?chemf8_R:'#fff')).join('')}${chemf8_t(X(3)+4,Y(-42)+18,'propane −42',chemf8_R,10,'start')}${chemf8_t(X(4)-4,Y(-0.5)-9,'butane −0.5',chemf8_R,10,'end')}${chemf8_t(8,16,'boiling point (°C)',chemf8_K,11,'start')}${chemf8_t(346,196,'carbons',chemf8_D,11,'end')}`)}
+
+S('chemf8_zig',`${chemf8_bg(80)}${chemf8_zz(124,50,4,38)}${[0,1,2,3].map(i=>chemf8_t(124+i*38,i%2?22:68,'C'+(i+1),chemf8_T,11)).join('')}${chemf8_t(20,44,'butane',chemf8_K,13,'start')}`);
+
+S('chemf8_bent',`${chemf8_bg(100)}${stroke('M22 54H148',chemf8_K,3)}${[22,64,106,148].map((x,i)=>chemf8_c(x,54,11,'#fff6d9')+chemf8_t(x,58,i+1)).join('')}${chemf8_t(180,58,'=',chemf8_R,20)}${stroke('M216 30H300V74',chemf8_K,3)}${[[216,30],[258,30],[300,30],[300,74]].map(([x,y],i)=>chemf8_c(x,y,11,'#fff6d9')+chemf8_t(x,y+4,i+1)).join('')}${chemf8_t(85,88,'butane',chemf8_D,11)}${chemf8_t(240,80,'still butane',chemf8_D,11)}`);
+
+S('chemf8_shelf',`${chemf8_bg(170,'#eaf6ff')}${chemf8_r(14,126,332,8,'#b98a5a')}${[[30,'vinegar','CH₃COOH','#f7e3b0'],[142,'sanitizer','C₂H₅OH','#cdeaf7'],[254,'camp gas','C₃H₈','#ffd0c2']].map(([x,n,f,c])=>chemf8_r(x+28,24,20,18,chemf8_D)+chemf8_b(x,40,76,86,c)+chemf8_b(x+6,62,64,42,'#fff')+chemf8_t(x+38,80,n,chemf8_K,11)+chemf8_t(x+38,97,f,chemf8_T,11)).join('')}${chemf8_t(180,155,'same element, very different behaviour',chemf8_D,11)}`);
+
+{const g=(y,name,svg)=>chemf8_b(6,y,348,104,'#fff')+chemf8_t(16,y+18,name,chemf8_T,13,'start')+svg;
+ S('chemf8_groups',`${chemf8_bg(440)}
+ ${g(6,'alcohol',chemf8_st(172,64,chemf8_C(2),[],{1:[['OH',1,'r']]})+chemf8_t(300,69,'ethanol',chemf8_D,11))}
+ ${g(114,'carboxylic acid',chemf8_st(166,178,chemf8_C(2),[],{1:[['O',2,'u'],['OH',1,'r']]})+chemf8_t(300,160,'ethanoic acid',chemf8_D,11))}
+ ${g(222,'ketone',chemf8_st(136,286,chemf8_C(3),[],{1:[['O',2,'u']]})+chemf8_t(300,291,'propanone',chemf8_D,11))}
+ ${g(330,'alkene',chemf8_st(158,382,chemf8_C(2),[2])+chemf8_t(300,387,'ethene',chemf8_D,11))}`)}
+
+S('chemf8_tests',`${chemf8_bg(190)}${[[48,'vinegar','#e5525f'],[120,'ethanol','#4a78d8']].map(([x,n,c])=>chemf8_b(x-24,40,48,100,'#fff')+chemf8_r(x-22,90,44,48,'#eaf6ff')+chemf8_r(x-6,22,12,54,'#4a78d8')+chemf8_r(x-6,76,12,46,c)+chemf8_t(x,158,n,chemf8_K,12)).join('')}${chemf8_t(48,176,'turns red',chemf8_R,11)}${chemf8_t(120,176,'stays blue',chemf8_B,11)}${stroke('M180 20V175','#9aa3b2',1.5,'stroke-dasharray="4 4"')}${[[240,'ethane','#d98a2b'],[312,'ethene','#f4fbff']].map(([x,n,c])=>chemf8_b(x-24,40,48,100,'#fff')+chemf8_r(x-22,80,44,58,c)+chemf8_t(x,158,n,chemf8_K,12)).join('')}${chemf8_t(240,176,'stays orange',chemf8_K,11)}${chemf8_t(312,176,'colourless',chemf8_D,11)}${chemf8_t(276,30,'+ bromine water',chemf8_D,11)}`);
+
+/* ethanoic acid + ethanol -> ethyl ethanoate + water */
+S('chemf8_ester',`${chemf8_bg(250)}${chemf8_st(46,56,chemf8_C(2),[],{1:[['O',2,'u'],['OH',1,'r']]},40)}${chemf8_t(174,61,'+',chemf8_K,18)}${chemf8_st(222,56,['O','C','C'],[],{0:[['H',1,'l']]},40)}<rect x="104" y="44" width="42" height="24" rx="8" fill="none" stroke="${chemf8_B}" stroke-width="2.5" stroke-dasharray="4 3"/><rect x="182" y="44" width="21" height="24" rx="8" fill="none" stroke="${chemf8_B}" stroke-width="2.5" stroke-dasharray="4 3"/>${chemf8_t(66,110,'ethanoic acid',chemf8_D,11)}${chemf8_t(262,110,'ethanol',chemf8_D,11)}${arrow(180,100,180,128,chemf8_T,3)}${chemf8_t(214,122,'− H₂O',chemf8_B,13,'start')}${chemf8_st(92,184,['C','C','O','C','C'],[],{1:[['O',2,'u']]})}${chemf8_t(180,238,'ethyl ethanoate',chemf8_T,13)}`);
+
+S('chemf8_label',`${chemf8_bg(160)}${chemf8_b(30,30,110,110,'#d23c4a')}${chemf8_r(73,52,24,66,'#fff')}${chemf8_r(52,73,66,24,'#fff')}${chemf8_b(176,20,160,120,'#fff')}${chemf8_t(256,46,'first-aid wipes',chemf8_D,11)}${chemf8_t(256,82,'propan-2-ol',chemf8_K,19)}${chemf8_t(256,106,'70% by volume',chemf8_D,11)}${chemf8_t(256,128,'(made-up label)',chemf8_D,10)}`);
+
+S('chemf8_parts',`${chemf8_bg(150)}${[[14,86,'2-methyl','branch at C2','#fdecee'],[104,70,'but','4 carbons','#fff6d9'],[178,70,'an','single bonds','#e8f1fd'],[252,94,'-1-ol','OH on C1','#e3f6f4']].map(([x,w,a,b,f])=>chemf8_b(x,28,w,42,f)+chemf8_t(x+w/2,55,a,chemf8_K,15)+stroke(`M${x+w/2} 72v18`)+chemf8_t(x+w/2,106,b,chemf8_D,10.5)).join('')}${chemf8_t(180,135,'2-methylbutan-1-ol',chemf8_T,15)}`);
+
+/* 2-methylpentane numbered both ways */
+S('chemf8_number',`${chemf8_bg(180)}${stroke('M70 90H290M128 90V44',chemf8_K,3)}${[70,128,182,236,290].map((x,i)=>chemf8_c(x,90,13,'#fff6d9')+chemf8_t(x,95,'C')+chemf8_t(x,122,i+1,chemf8_T,14)+chemf8_t(x,143,5-i,chemf8_R,14)).join('')}${chemf8_c(128,44,13,'#fff6d9')}${chemf8_t(128,49,'C')}${chemf8_t(20,122,'✓',chemf8_T,16)}${chemf8_t(20,143,'✗',chemf8_R,16)}${chemf8_t(230,30,'2-methylpentane',chemf8_T,14)}${chemf8_t(230,48,'(not 4-methyl)',chemf8_R,11)}${chemf8_t(180,170,'H atoms left out to keep it clear',chemf8_D,10)}`);
+
+S('chemf8_ex2',`${chemf8_bg(110)}${chemf8_st(92,55,chemf8_C(5),[],{1:[['CH₃',1,'u']],2:[['CH₃',1,'d']]})}`);
+S('chemf8_ex3',`${chemf8_bg(110)}${chemf8_st(136,55,chemf8_C(3),[],{0:[['OH',1,'l']],1:[['Cl',1,'d']]})}`);
+
+/* 3-methylpentane drawn so that it looks like 2-ethylbutane */
+S('chemf8_trap',`${chemf8_bg(140)}${stroke('M96 40H258M150 40V76V112',chemf8_K,3)}${stroke('M258 40H150V112','#f4a21f',9,'opacity=".45"')}${[[96,40,'CH₃'],[150,40,'CH'],[204,40,'CH₂'],[258,40,'CH₃'],[150,76,'CH₂'],[150,112,'CH₃']].map(([x,y,t])=>chemf8_r(x-17,y-10,34,20,'#fff','rx="5"')+chemf8_t(x,y+5,t,chemf8_K,13)).join('')}${chemf8_t(260,90,'longest path:',chemf8_D,11)}${chemf8_t(260,106,'5 carbons',chemf8_D,11)}`);
+
+S('chemf8_myst',`${chemf8_bg(120)}${chemf8_st(114,60,chemf8_C(4),[],{1:[['OH',1,'d']],2:[['CH₃',1,'u']]})}`);
+
+S('chemf8_ferry',`${chemf8_bg(150,'#eaf6ff')}<path d="M0 66L60 28L112 60L168 24L232 70L300 30L360 62V104H0Z" fill="#bfe0cf"/>${chemf8_r(0,102,360,48,'#8cc4ea')}<path d="M62 100h236l-24 30H86z" fill="#fff" stroke="${chemf8_K}" stroke-width="2.5"/>${chemf8_b(100,76,160,24,'#fff')}${chemf8_b(134,56,92,20,'#fff')}${[112,138,164,190,216,242].map(x=>chemf8_r(x-6,82,12,10,chemf8_B)).join('')}${chemf8_b(134,106,92,17,'#e3f6f4')}${chemf8_t(180,119,'CH₄ (liquid)',chemf8_T,11)}${chemf8_t(180,143,'fuel tank of a gas-powered ferry (sketch)',chemf8_K,10)}`);
+
+S('chemf8_poly',`${chemf8_bg(120)}${[20,66].map(x=>chemf8_t(x,44,'CH₂',chemf8_K,11)+chemf8_t(x,84,'CH₂',chemf8_K,11)+stroke(`M${x-3} 50v20M${x+3} 50v20`,chemf8_R,2)).join('')}${chemf8_t(43,110,'ethene units',chemf8_D,11)}${arrow(92,62,126,62,chemf8_T,3)}${stroke('M138 62H348',chemf8_K,2)}${[0,1,2,3,4,5].map(i=>chemf8_r(150+i*33,51,29,22,i%4<2?'#fff6d9':'#e3f6f4',`rx="5" stroke="${chemf8_K}"`)+chemf8_t(164.5+i*33,66,'CH₂',chemf8_K,11)).join('')}${chemf8_t(246,110,'part of a polyethylene chain',chemf8_D,11)}`);
+
+S('chemf8_map',`${chemf8_bg(120)}${[[6,'chain','but','#fff6d9'],[128,'group','−ol','#e3f6f4'],[250,'name','butan-1-ol','#e8f1fd']].map(([x,a,b,f],i)=>chemf8_b(x,36,104,56,f)+chemf8_t(x+52,57,a,chemf8_D,11)+chemf8_t(x+52,80,b,chemf8_K,15)).join('')}${chemf8_t(119,70,'+',chemf8_R,18)}${arrow(234,64,248,64)}${chemf8_t(180,22,'how a name is built',chemf8_T,13)}`);
+
+S('chemf8_next',`${chemf8_bg(150)}${chemf8_b(14,48,100,52,'#fff6d9')}${chemf8_t(64,79,'acid + alcohol',chemf8_K,11)}${arrow(124,66,194,66,chemf8_T,3)}${arrow(194,84,124,84,chemf8_R,3)}${chemf8_b(204,48,142,52,'#e3f6f4')}${chemf8_t(275,79,'ester + water',chemf8_K,12)}${chemf8_t(159,52,'forward',chemf8_T,10)}${chemf8_t(159,103,'reverse',chemf8_R,10)}${chemf8_t(180,130,'next stop: equilibrium',chemf8_D,12)}${chemf8_t(180,26,'CH₃COOH + C₂H₅OH ⇌ CH₃COOC₂H₅ + H₂O',chemf8_K,11)}`);
+
+/* the molecule builder */
+{const F=['alkane','alkene','alkyne','alcohol','carboxylic acid'],ROOT=['meth','eth','prop','but','pent','hex','hept','oct'],sub=k=>k>1?String(k).replace(/\d/g,d=>'₀₁₂₃₄₅₆₇₈₉'[d]):'';
+ window.chemf8_sim=()=>{const f=+chemf8_f.value,n=+chemf8_n.value,small=(f===1||f===2)&&n<2;
+  const max=f===1||f===2?Math.max(1,Math.floor(n/2)):f===3?Math.ceil(n/2):1;
+  chemf8_p.max=max;chemf8_p.disabled=max===1;if(+chemf8_p.value>max)chemf8_p.value=max;
+  const p=+chemf8_p.value,H=[2*n+2,2*n,2*n-2,2*n+2,2*n][f],O=[0,0,0,1,2][f],r=ROOT[n-1];
+  const name=small?'none':f===0?r+'ane':f===1||f===2?(n<4?r:r+'-'+p+'-')+(f===1?'ene':'yne'):f===3?(n<3?r+'anol':r+'an-'+p+'-ol'):r+'anoic acid';
+  const formula=small?'none':'C'+sub(n)+'H'+sub(H)+(O?'O'+sub(O):''),M=(12.01*n+1.008*H+16*O).toFixed(2);
+  const dx=n>1?Math.min(44,264/(n-1)):44,x=180-(n-1)*dx/2,bonds=[],subs={};
+  if((f===1||f===2)&&!small)bonds[p-1]=f+1;
+  if(f===3)subs[p-1]=[['OH',1,n===1?'r':p===1?'l':'d']];
+  if(f===4)subs[0]=[['O',2,'u'],['OH',1,'l']];
+  S('chemf8_sim',chemf8_bg(180)+(small?chemf8_t(180,88,'A multiple bond needs 2 carbons.',chemf8_R,14):chemf8_st(x,86,chemf8_C(n),bonds,subs,dx))+chemf8_t(180,164,name,chemf8_T,16)+chemf8_t(180,24,F[f],chemf8_D,12));
+  chemf8_vf.textContent=F[f];chemf8_vn.textContent=n;chemf8_vp.textContent=max===1?'fixed':p;
+  chemf8_r1.textContent=name;chemf8_r2.textContent=formula;chemf8_r3.textContent=small?'none':M+' g/mol';
+  chemf8_msg.textContent=small?'Move the carbon slider to 2 or more.':f===4?'The COOH carbon is always carbon 1.':max===1?'Only one place is possible here, so no choice.':'Numbers count from the nearer end, so only low numbers appear.'};
+ [chemf8_f,chemf8_n,chemf8_p].forEach(e=>e.oninput=chemf8_sim);chemf8_sim()}
+</script>
+</body>
+</html>
