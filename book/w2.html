@@ -1,0 +1,1144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Chapter 2: Log and ln</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=STIX+Two+Text:ital,wght@0,500;1,500&family=Bangers&display=swap">
+<link rel="stylesheet" href="book.css">
+</head>
+<body>
+<div id="book">
+
+<!-- 1 cover -->
+<section class="pg" data-t="Cover">
+ <div class="cm cover">
+  <span class="six">2</span>
+  <span class="ep">CHAPTER 2</span>
+  <h1>Log and ln</h1>
+  <p style="color:#1d2433;font-weight:700">Doubling, the hidden power, and a number called e</p>
+  <svg class="fig" viewBox="0 0 360 200" id="coverArt"></svg>
+ </div>
+ <div class="quote">Fold a sheet of paper in half 42 times. Is the pile as tall as your desk, a mountain, or the way to the Moon?<small>You will answer this on page 8.</small></div>
+ <div class="cast">
+  <div><svg viewBox="0 0 80 80" data-who="j" data-mood="happy"></svg><span><b>Jun</b><br>Grade 12. Fine with powers, gets lost at the word “log”.</span></div>
+  <div><svg viewBox="0 0 80 80" data-who="d" data-mood="proud"></svg><span><b>Professor Delta</b><br>A cat shaped like Δ, the sign for “change”.</span></div>
+ </div>
+ <div class="mapc">
+  <div><b>01</b>Exponential growth<em style="margin-left:auto;color:var(--dim);font-style:normal">p. 3</em></div>
+  <div><b>02</b>What a log asks ★<em style="margin-left:auto;color:var(--dim);font-style:normal">p. 9</em></div>
+  <div><b>03</b>The number e and ln ★<em style="margin-left:auto;color:var(--dim);font-style:normal">p. 16</em></div>
+  <div><b>04</b>Log laws and equations ★<em style="margin-left:auto;color:var(--dim);font-style:normal">p. 22</em></div>
+  <div><b style="color:var(--coral)">✦</b>Explore: loud, sour, shaky<em style="margin-left:auto;color:var(--dim);font-style:normal">p. 30</em></div>
+  <div><b style="color:var(--blue)">⚙</b>Tech tool: the mirror<em style="margin-left:auto;color:var(--dim);font-style:normal">p. 31</em></div>
+  <div><b style="color:var(--violet)">✔</b>Review and boss battle<em style="margin-left:auto;color:var(--dim);font-style:normal">p. 32</em></div>
+ </div>
+ <div class="hint">Swipe left or tap Next to turn the page →</div>
+</section>
+
+<!-- 2 get ready -->
+<section class="pg" data-t="Get ready">
+ <div class="cm">
+  <span class="nar">Monday, at lunch</span>
+  <div class="say j" data-mood="confused"><div>My homework says <m>log_2 8</m>. Is “log” a number? A tree trunk?</div></div>
+  <div class="say d" data-mood="laugh"><div>A log is a <b>question about powers</b>. So first we check your powers. Eight quick ones.</div></div>
+ </div>
+ <div class="ready">
+  <div class="from">Chapter 1 · <a href="../lesson.html#d1">Functions</a></div>
+  <h4>1 &nbsp;What is <m>2^5</m>?</h4>
+  <div class="part"><button class="reveal" data-a="#2 · 2 · 2 · 2 · 2 = 32#. A power is repeated multiplying, not #2 · 5#.">Show answer</button></div>
+ </div>
+ <div class="ready">
+  <div class="from">Chapter 1 · <a href="../lesson.html#d4">Negative and fraction powers</a></div>
+  <h4>2 &nbsp;What are <m>7^0</m> and <m>2^{−3}</m>?</h4>
+  <div class="part"><button class="reveal" data-a="#7^0 = 1#. #2^{−3} = \frac{1}{2^3} = \frac{1}{8}#. A minus in the power means “one over”.">Show answer</button></div>
+ </div>
+ <div class="ready">
+  <div class="from">Chapter 1 · <a href="../lesson.html#d4">Negative and fraction powers</a></div>
+  <h4>3 &nbsp;What is <m>9^{1/2}</m>?</h4>
+  <div class="part"><button class="reveal" data-a="#9^{1/2} = \sqrt{9} = 3#. A half power is a square root.">Show answer</button></div>
+ </div>
+ <div class="ready">
+  <div class="from">Chapter 1 · <a href="../lesson.html#d4">Negative and fraction powers</a></div>
+  <h4>4 &nbsp;Write <m>2^3 · 2^4</m> as one power of 2.</h4>
+  <div class="part"><button class="reveal" data-a="#2^7#. Three 2s and four 2s make seven 2s. Same base: add the powers.">Show answer</button></div>
+ </div>
+ <div class="ready">
+  <div class="from">Chapter 1 · <a href="../lesson.html#d4">Negative and fraction powers</a></div>
+  <h4>5 &nbsp;Write <m>(10^2)^3</m> as one power of 10.</h4>
+  <div class="part"><button class="reveal" data-a="#10^6#. Three groups of two 10s: multiply the powers.">Show answer</button></div>
+ </div>
+ <div class="ready">
+  <div class="from">Chapter 1 · <a href="../lesson.html#d3">Factoring</a></div>
+  <h4>6 &nbsp;Factor <m>x^2 − 2x − 8</m>.</h4>
+  <div class="part"><button class="reveal" data-a="#(x − 4)(x + 2)#, since #−4 · 2 = −8# and #−4 + 2 = −2#.">Show answer</button></div>
+ </div>
+ <div class="ready">
+  <div class="from">Chapter 1 · <a href="../lesson.html#d2">f(g(x))</a></div>
+  <h4>7 &nbsp;<m>f(x) = 2^x</m>, <m>g(x) = x + 1</m>. Find <m>f(g(2))</m>.</h4>
+  <div class="part"><button class="reveal" data-a="#g(2) = 3#, then #f(3) = 2^3 = 8#.">Show answer</button></div>
+ </div>
+ <div class="ready">
+  <div class="from">Chapter 1 · <a href="../lesson.html#d3">Fractions</a></div>
+  <h4>8 &nbsp;What is 5% of 200?</h4>
+  <div class="part"><button class="reveal" data-a="#0.05 · 200 = 10#. “Percent” means “out of 100”, so 5% = 0.05.">Show answer</button></div>
+ </div>
+ <div class="cm"><div class="say j" data-mood="proud"><div>Powers are fine! So where is the hard part?</div></div>
+ <div class="say d" data-mood="point"><div>Running them <b>backwards</b>. First, watch powers grow. Turn the page.</div></div></div>
+</section>
+
+<!-- 3 episode 1 -->
+<section class="pg" data-t="01 Exponential growth" data-day="d6" data-ep="1">
+ <div class="strip"><div class="n">01</div><div><small>Episode 1 <span class="stars" data-ep="1"></span></small><h1>Exponential growth</h1></div></div>
+ <a class="les" href="../lesson.html#d6"><b>Lesson</b>Day 6: exponential growth ›</a>
+ <div class="goal"><b>Learning<br>goal</b><div>Tell multiplying from adding, turn a percent into a factor, and solve growth and half-life problems.</div></div>
+ <p class="lead">Money in a bank, a virus, a video that goes viral, medicine leaving your body: all of them grow or shrink by multiplying, again and again.</p>
+ <div class="cm">
+  <span class="nar">Jun has an idea for allowance</span>
+  <svg class="fig" viewBox="0 0 360 170" id="allow"></svg>
+  <div class="say j" data-mood="happy"><div>Plan A: 10 dollars a day. Plan B: 1 cent on day 1, then <b>double</b> it every day. I take A!</div></div>
+  <div class="say d shout" data-mood="wow"><div><span class="sfx">Wait!</span> Count 30 days before you choose.</div></div>
+ </div>
+ <div class="think">
+  <div class="tag">Think first</div>
+  <div class="q"><b>1</b><div>How much does Plan A pay over 30 days? <button class="reveal" data-a="#30 · 10 = 300# dollars. It adds the same 10 each day.">Answer</button></div></div>
+  <div class="q"><b>2</b><div>Under Plan B, how much is paid on day 30 alone? <button class="reveal" data-a="#2^{29}# cents, about 537 million cents, which is about 5.4 million dollars. Doubling wins by a mile.">Answer</button></div></div>
+ </div>
+ <div class="side"><b>New word</b><span><b>Exponential</b> growth: the amount is multiplied by the same number at every step. That number sits under a power, and the step count is the <b>exponent</b>.</span></div>
+</section>
+
+<!-- 4 definition -->
+<section class="pg" data-t="01 Start, factor, percent" data-ep="1">
+ <svg class="fig" viewBox="0 0 360 190" id="addmul"></svg>
+ <div class="cap">Blue <m>y = 2x</m> adds 2 each step. Red <m>y = 2^x</m> doubles each step.</div>
+ <div class="box"><h4>Definition: exponential function</h4><div>
+  <span class="m eq">y = a · b^x</span>
+  <span style="font-size:14.5px"><m>a</m> = the <b>start value</b> (the amount when <m>x = 0</m>). <m>b</m> = the <b>factor</b> (what we multiply by each step). <m>x</m> = number of steps. We need <m>a ≠ 0</m>, <m>b > 0</m> and <m>b ≠ 1</m>. <m>b > 1</m> is <b>growth</b>, <m>0 &lt; b &lt; 1</m> is <b>decay</b> (shrinking).</span>
+ </div></div>
+ <h2 class="sec">Why a percent becomes a factor</h2>
+ <p style="font-size:15px">Growing 5% means: keep all you had (100%) <b>and</b> add 5%. So you have 105% of the old amount, which is 1.05 times it.</p>
+ <svg class="fig" viewBox="0 0 360 130" id="percent"></svg>
+ <div class="see"><b>See</b><div>
+  <div class="row">grows 5%<small><m>× 1.05</m></small></div>
+  <div class="row">grows 30%<small><m>× 1.30</m></small></div>
+  <div class="row">loses 15%<small><m>1 − 0.15 = 0.85</m>, so <m>× 0.85</m></small></div>
+  <div class="row">doubles<small><m>× 2</m></small></div>
+  <div class="row">half each time<small><m>× 0.5</m></small></div>
+ </div></div>
+ <div class="side tip"><b>Why ×?</b><span>Year 2 takes 5% of the <b>new</b> amount, so it multiplies again. That is why <m>n</m> years give <m>b^n</m>.</span></div>
+</section>
+
+<!-- 5 graphs and half-life -->
+<section class="pg" data-t="01 Graphs and half-life" data-ep="1">
+ <svg class="fig" viewBox="0 0 360 190" id="three"></svg>
+ <div class="cap">Every curve <m>y = b^x</m> goes through <m>(0, 1)</m>, because <m>b^0 = 1</m>.</div>
+ <div class="box"><h4>The horizontal asymptote</h4><div style="font-size:15px">A <b>horizontal asymptote</b> is a flat line the curve gets closer and closer to but never reaches. For <m>y = b^x</m> it is the line <m>y = 0</m>.</div></div>
+ <p style="font-size:15px"><b>Why never 0?</b> The base is positive, and halving a positive number gives a smaller positive number: <m>1, \frac{1}{2}, \frac{1}{4}, \frac{1}{8}, …</m>. It shrinks forever and is never 0.</p>
+ <h2 class="sec">Half-life</h2>
+ <p style="font-size:15px">A <b>half-life</b> is the time it takes for an amount to become half. Here the factor is 0.5, and the exponent counts half-lives: <m>y = a · (0.5)^{t/h}</m>, with <m>h</m> = the half-life.</p>
+ <svg class="fig" viewBox="0 0 360 160" id="halves"></svg>
+ <div class="cap">80 mg of medicine with a half-life of 3 hours.</div>
+ <div class="see"><b>See</b><div style="font-size:14.5px">After 9 hours: <m>9 ÷ 3 = 3</m> half-lives, so <m>80 · 0.5^3 = 80 · \frac{1}{8} = 10</m> mg.</div></div>
+</section>
+
+<!-- 6 examples -->
+<section class="pg" data-t="01 Examples 1–4" data-ep="1">
+ <div class="ex"><h4><span>Example 1</span>100 bacteria double every hour. How many after 3 hours? <em class="on">on-ramp</em></h4><div class="sol">
+  <b>Solution</b>Start <m>a = 100</m>, factor <m>b = 2</m>, so <m>y = 100 · 2^x</m>.
+  <div class="al"><span><m>y</m></span><span><m>= 100 · 2^3 = 100 · 8 = 800</m></span></div>
+  <span class="why">Power first, then times. Check: 100, 200, 400, 800.</span>
+  <div class="ans">800 bacteria</div>
+ </div></div>
+ <div class="ex"><h4><span>Example 2</span>500 dollars grows 4% a year. Value after 2 years? <em>standard</em></h4><div class="sol">
+  <b>Solution</b>Factor <m>b = 1 + 0.04 = 1.04</m>.
+  <div class="al"><span><m>y</m></span><span><m>= 500 · 1.04^2 = 500 · 1.0816 = 540.80</m></span></div>
+  <span class="why">Year 1: 520. Year 2: <m>520 · 1.04 = 540.80</m>. The second year earns more, because it earns on 520.</span>
+  <div class="ans">540.80 dollars</div>
+ </div></div>
+ <div class="ex"><h4><span>Example 3</span>A table gives <m>x = 0, 1, 2</m> and <m>y = 3, 6, 12</m>. Find the equation <em>standard</em></h4><div class="sol">
+  <b>Solution</b><m>a = 3</m>, the value at <m>x = 0</m>. Factor <m>b = 6 ÷ 3 = 2</m>.
+  <span class="why">Test the next step: <m>12 ÷ 6 = 2</m> too. A steady factor means exponential.</span>
+  <div class="ans"><m>y = 3 · 2^x</m></div>
+ </div></div>
+ <div class="ex"><h4><span>Example 4</span>The graph passes <m>(1, 6)</m> and <m>(3, 54)</m>. Find <m>y = a b^x</m> <em>Detailed</em></h4><div class="sol">
+  <b>Solution</b>Two points give two facts.
+  <div class="al"><span><m>a b</m></span><span><m>= 6</m></span><span><m>a b^3</m></span><span><m>= 54</m></span><span><m>b^2</m></span><span><m>= 54 ÷ 6 = 9</m>, so <m>b = 3</m></span><span><m>a</m></span><span><m>= 6 ÷ 3 = 2</m></span></div>
+  <span class="why">Dividing the two facts removes <m>a</m>. The base is positive, so we take <m>+3</m>. Check: <m>2 · 3^3 = 54</m>. ✓</span>
+  <div class="ans"><m>y = 2 · 3^x</m></div>
+ </div></div>
+</section>
+
+<!-- 7 detailed: moving and compound -->
+<section class="pg" data-t="01 Detailed: moving and compound" data-ep="1">
+ <h2 class="sec">Moving the curve</h2>
+ <svg class="fig" viewBox="0 0 360 200" id="shift"></svg>
+ <table class="tbl"><tr><th>change</th><th>what happens</th><th>asymptote</th></tr>
+  <tr><td><m>2^x + 2</m></td><td>up 2</td><td><m>y = 2</m></td></tr>
+  <tr><td><m>2^{x − 2}</m></td><td>right 2</td><td><m>y = 0</m></td></tr>
+  <tr><td><m>−2^x</m></td><td>flips upside down</td><td><m>y = 0</m></td></tr>
+  <tr><td><m>2^{−x}</m></td><td>flips left-right (decay)</td><td><m>y = 0</m></td></tr></table>
+ <div class="side"><b>Note</b><span>Only adding a number <b>outside</b> the power moves the asymptote.</span></div>
+ <h2 class="sec">Compound interest</h2>
+ <p style="font-size:15px"><b>Compound</b> means interest earns interest. With yearly rate <m>r</m>, paid <m>n</m> times a year for <m>t</m> years:</p>
+ <div class="board"><h4>Formula</h4><span class="m eq">A = P (1 + \frac{r}{n})^{n t}</span><small><m>P</m> = money you start with, <m>A</m> = money after <m>t</m> years.</small></div>
+ <table class="tbl tblx"><tr><th>times a year</th><th>each time</th><th>1000 dollars, 6%, 2 years</th></tr>
+  <tr><td>1</td><td>6%</td><td>1123.60</td></tr>
+  <tr><td>2</td><td>3%</td><td>1125.51</td></tr>
+  <tr><td>4</td><td>1.5%</td><td>1126.49</td></tr>
+  <tr><td>12</td><td>0.5%</td><td>1127.16</td></tr></table>
+ <div class="prob"><div class="goalmini">You can move curves and use compound interest.</div>
+  <h4>Problem 1 &nbsp;Curves and interest</h4>
+  <div class="parts">
+   <div class="part"><span>(1) Asymptote of <m>y = 3^x − 4</m></span> <button class="reveal" data-a="#y = −4#. The curve moved down 4, and its asymptote moved with it.">Answer</button></div>
+   <div class="part"><span>(2) Range (all heights) of <m>y = 5 − 2^x</m></span> <button class="reveal" data-a="#y &lt; 5#, because #2^x# is always above 0.">Answer</button></div>
+   <div class="part"><span>(3) Write <m>3 · 2^{x + 2}</m> as <m>a · 2^x</m></span> <button class="reveal" data-a="#3 · 2^2 · 2^x = 12 · 2^x#">Answer</button></div>
+   <div class="part"><span>(4) 100 dollars at 10% a year, paid twice a year, for 1 year</span> <button class="reveal" data-a="#100 · 1.05^2 = 110.25# dollars.">Answer</button></div>
+  </div>
+ </div>
+ <div class="cm"><div class="say j" data-mood="think"><div>More pieces give more money, but the gains get tiny. Does it stop somewhere?</div></div>
+ <div class="say d" data-mood="proud"><div>Great question. It stops near a number called <b>e</b>. Episode 3!</div></div></div>
+</section>
+
+<!-- 8 practice, mistake, together -->
+<section class="pg" data-t="01 Practice and mistakes" data-ep="1">
+ <div class="prob"><div class="goalmini">You can read a, b and x.</div>
+  <h4>Problem 2 &nbsp;Mixed practice <span class="stars" data-ep="1"></span></h4>
+  <div class="parts">
+   <div class="part">(1) <m>y = 3 · 2^x</m> at <m>x = 4</m> <button class="reveal" data-a="#3 · 2^4 = 3 · 16 = 48#. Power first.">Answer</button></div>
+   <div class="part">(2) A town of 2000 grows 10% a year. After 2 years? <button class="reveal" data-a="#2000 · 1.1^2 = 2000 · 1.21 = 2420#">Answer</button></div>
+   <div class="part">(3) A car worth 20000 dollars loses 15% a year. After 2 years? <button class="reveal" data-a="#20000 · 0.85^2 = 20000 · 0.7225 = 14450# dollars">Answer</button></div>
+   <div class="part">(4) A plant is 5 cm and doubles each week. After 3 weeks? <button class="reveal" data-a="#5 · 2^3 = 40# cm">Answer</button></div>
+   <div class="part"><span>(5) Which grows faster for huge <m>x</m>: <m>x^3</m> or <m>2^x</m>?</span> <button class="reveal" data-a="#2^x#. At #x = 9#: 729 vs 512 (power still ahead). At #x = 10#: 1000 vs 1024. After that the exponential never loses.">Answer</button></div>
+  </div>
+ </div>
+ <div class="together">
+  <div class="tag">Together</div>
+  <p>A phone worth 800 dollars loses 25% a year. Value after 2 years? Tap a tile, then a box.</p>
+  <p style="margin-top:8px"><b>1</b> Factor: <m>1 − 0.25 =</m> <span class="blank" data-k="0.75"></span></p>
+  <p><b>2</b> Two years: <m>800 ·</m> <span class="blank" data-k="0.75²"></span></p>
+  <p><b>3</b> Value: <span class="blank" data-k="450"></span> dollars</p>
+  <div class="picks"><button>400</button><button>450</button><button>0.75</button><button>0.25</button><button>0.75²</button></div>
+  <p class="done">800 × 0.5625 = 450 dollars. Losing 25% twice is not losing 50%.</p>
+ </div>
+ <div class="cm"><div class="say j" data-mood="happy"><div>A 5% rise? That is <m>× 0.05</m>. Easy!</div></div>
+ <div class="say d shout" data-mood="sad"><div><span class="sfx">Beep!</span> That keeps only the 5%.</div></div></div>
+ <div class="warn"><h4>Common mistake: forgetting the 100%</h4>
+  <p class="no"><m>× 0.05</m></p>
+  <p class="yes"><m>× 1.05</m></p>
+  <p style="font-size:14.5px">On 100 dollars: the wrong one leaves 5 dollars. The right one gives 105. <b>Rule:</b> a rise keeps all of it, plus the percent.</p>
+ </div>
+ <div class="further"><div class="tag">Think further</div>
+  <p>The cover question. Paper is about 0.1 mm thick. Each fold doubles the layers. How thick is it after 42 folds? (The Moon is about 384 000 km away.)</p>
+  <div class="part"><button class="reveal" data-a="#0.1 · 2^{42}# mm. #2^{42}# is about 4.4 trillion, so about 440 000 km. Farther than the Moon! Real paper cannot be folded that often.">Show idea</button></div>
+ </div>
+</section>
+
+<!-- 9 episode 2 -->
+<section class="pg" data-t="02 What a log asks" data-day="d7" data-ep="2">
+ <div class="strip"><div class="n">02</div><div><small>Episode 2 ★ weak spot <span class="stars" data-ep="2"></span></small><h1>What a log asks</h1></div></div>
+ <a class="les" href="../lesson.html#d7"><b>Lesson</b>Day 7: what a log asks ›</a>
+ <div class="goal"><b>Learning<br>goal</b><div>Say what <m>log_2 8</m> asks and answer it, and switch between log form and power form.</div></div>
+ <p class="lead">A power goes forward: 2 and 3 give 8. A log goes back: from 8 to 3. Scientists use it for earthquakes, sound and acid.</p>
+ <div class="cm">
+  <span class="nar">The video that doubled</span>
+  <svg class="fig" viewBox="0 0 360 160" id="views"></svg>
+  <div class="say j" data-mood="wow"><div>My cat video had 1 view. It doubles each day. When will it have 8 views?</div></div>
+  <div class="say d" data-mood="point"><div>So you know the <b>result</b> (8) and the <b>base</b> (2). You want the <b>power</b>. That is exactly a log.</div></div>
+  <div class="say j big" data-mood="think"><div><m>2^? = 8</m>… Three days!</div></div>
+ </div>
+ <div class="think">
+  <div class="tag">Think first</div>
+  <div class="q"><b>1</b><div>Same video: when will it have 64 views? <button class="reveal" data-a="#2^6 = 64#, so 6 days.">Answer</button></div></div>
+  <div class="q"><b>2</b><div>“10 to which power makes 1000?” <button class="reveal" data-a="#10^3 = 1000#, so 3. It counts the zeros!">Answer</button></div></div>
+ </div>
+</section>
+
+<!-- 10 definition -->
+<section class="pg" data-t="02 Definition and two forms" data-ep="2">
+ <div class="box"><h4>Definition: logarithm</h4><div>
+  Let the base <m>b</m> be positive and not 1, and let <m>a</m> be positive. Then <m>log_b a</m> is the power <m>c</m> with <m>b^c = a</m>.
+  <span class="m eq">log_b a = c &nbsp; ↔ &nbsp; b^c = a</span>
+  <span style="font-size:14px;color:var(--dim)">Read: “log base b of a”. A <b>logarithm</b> (log) is a power. <m>↔</m> means: these say the same thing.</span>
+ </div></div>
+ <svg class="fig" viewBox="0 0 360 170" id="loop"></svg>
+ <div class="cap">Memory trick, the loop: start at the base, go to the answer, end at the number. “2 to the 3 is 8.”</div>
+ <table class="tbl tblx"><tr><th>log form</th><th>power form</th></tr>
+  <tr><td><m>log_2 8 = 3</m></td><td><m>2^3 = 8</m></td></tr>
+  <tr><td><m>log_{10} 100 = 2</m></td><td><m>10^2 = 100</m></td></tr>
+  <tr><td><m>log_3 9 = 2</m></td><td><m>3^2 = 9</m></td></tr>
+  <tr><td><m>log_5 125 = 3</m></td><td><m>5^3 = 125</m></td></tr></table>
+ <div class="side tip"><b>Tip</b><span>The <b>base stays the base</b>. The answer of a log is the <b>power</b>. A log with no base, <m>log 100</m>, means base 10.</span></div>
+ <div class="cm"><div class="say j" data-mood="wow"><div>So a log is a power in disguise!</div></div>
+ <div class="say d" data-mood="proud"><div>Say it out loud: “log means <b>which power</b>?” Three times. Now you own it.</div></div></div>
+</section>
+
+<!-- 11 why special logs -->
+<section class="pg" data-t="02 Why: special logs" data-ep="2">
+ <h2 class="sec">Why <m>log_b 1 = 0</m> and <m>log_b b = 1</m></h2>
+ <p style="font-size:15px">Walk down the powers of 3. Each step left <b>divides by 3</b>.</p>
+ <svg class="fig" viewBox="0 0 360 120" id="ladder"></svg>
+ <p style="font-size:15px">Below <m>3^1 = 3</m> comes <m>3 ÷ 3 = 1</m>, so <m>3^0 = 1</m> and <m>log_3 1 = 0</m>. Also <m>3^1 = 3</m>, so <m>log_3 3 = 1</m>. One more step gives <m>\frac{1}{3} = 3^{−1}</m>, so <m>log_3 \frac{1}{3} = −1</m>.</p>
+ <table class="tbl tblx"><tr><th>log</th><th>asks</th><th>answer</th></tr>
+  <tr><td><m>log_5 1</m></td><td><m>5^? = 1</m></td><td>0</td></tr>
+  <tr><td><m>log_5 5</m></td><td><m>5^? = 5</m></td><td>1</td></tr>
+  <tr><td><m>log_2 \frac{1}{8}</m></td><td><m>2^? = \frac{1}{8}</m></td><td><m>−3</m></td></tr>
+  <tr><td><m>log_9 3</m></td><td><m>9^? = 3</m></td><td><m>\frac{1}{2}</m></td></tr></table>
+ <h2 class="sec">Why no log of 0 or a negative</h2>
+ <p style="font-size:15px">A positive base to any power is always positive. So nothing gives 0 or <m>−8</m>. That is why <m>a</m> must be positive.</p>
+ <svg class="fig" viewBox="0 0 360 190" id="mirror"></svg>
+ <div class="cap">Red <m>y = 2^x</m> and blue <m>y = log_2 x</m> are mirror images in the dashed line <m>y = x</m>. The point <m>(3, 8)</m> turns into <m>(8, 3)</m>.</div>
+ <div class="side"><b>New word</b><span><b>Inverse</b> functions undo each other. <m>2^x</m> and <m>log_2 x</m> are inverses: <m>log_2 (2^x) = x</m> and <m>2^{log_2 x} = x</m> (for <m>x > 0</m>).</span></div>
+</section>
+
+<!-- 12 examples 5-8 -->
+<section class="pg" data-t="02 Examples 5–8" data-ep="2">
+ <div class="ex"><h4><span>Example 5</span>Find <m>log_3 81</m> <em class="on">on-ramp</em></h4><div class="sol">
+  <b>Solution</b>Ask: 3 to which power gives 81? Climb: <m>3, 9, 27, 81</m>.
+  <span class="why">That is four 3s.</span>
+  <div class="ans">4</div>
+ </div></div>
+ <div class="ex"><h4><span>Example 6</span>Solve <m>log_5 x = 3</m> <em>standard</em></h4><div class="sol">
+  <b>Solution</b>Switch to power form: <m>5^3 = x</m>.
+  <div class="al"><span><m>x</m></span><span><m>= 5 · 5 · 5 = 125</m></span></div>
+  <span class="why">Check: <m>5^3 = 125</m>, so <m>log_5 125 = 3</m>. ✓</span>
+  <div class="ans"><m>x = 125</m></div>
+ </div></div>
+ <div class="ex"><h4><span>Example 7</span>Find <m>log_2 \frac{1}{8}</m> <em class="tr">trap</em></h4><div class="sol">
+  <b>Solution</b><m>2^3 = 8</m>, so <m>2^{−3} = \frac{1}{8}</m>.
+  <span class="why">A fraction below 1 needs a <b>negative</b> power. The number inside is still positive, so the log exists.</span>
+  <div class="ans"><m>−3</m></div>
+ </div></div>
+ <div class="ex"><h4><span>Example 8</span>Solve <m>log_x 36 = 2</m> <em>standard</em></h4><div class="sol">
+  <b>Solution</b>Power form: <m>x^2 = 36</m>.
+  <span class="why"><m>x = ±6</m>, but a base must be positive, so <m>−6</m> goes.</span>
+  <div class="ans"><m>x = 6</m></div>
+ </div></div>
+ <div class="side"><b>Recall</b><span>A half power is a square root: <m>9^{1/2} = 3</m>, so <m>log_9 3 = \frac{1}{2}</m>.</span></div>
+ <div class="see"><b>See</b><div>
+  <div class="row"><m>log_4 64</m><small><m>4^3 = 64</m>, so 3</small></div>
+  <div class="row"><m>log_{10} 0.001</m><small><m>10^{−3} = 0.001</m>, so <m>−3</m></small></div>
+  <div class="row"><m>log_{1/2} 8</m><small><m>(\frac{1}{2})^{−3} = 8</m>, so <m>−3</m></small></div>
+ </div></div>
+</section>
+
+<!-- 13 mistakes -->
+<section class="pg" data-t="02 Mistakes and memory" data-ep="2">
+ <div class="cm"><span class="nar">On the pop quiz</span>
+  <div class="say j" data-mood="happy"><div><m>log_2 8 = 8 ÷ 2 = 4</m>. Done in a second!</div></div>
+  <div class="say d shout" data-mood="sad"><div><span class="sfx">Nope!</span> <m>2^4 = 16</m>, not 8.</div></div>
+ </div>
+ <div class="warn"><h4>Common mistake 1: dividing instead of asking</h4>
+  <p class="no"><m>log_2 8 = 8 ÷ 2 = 4</m></p>
+  <p class="yes"><m>2^3 = 8</m>, so <m>log_2 8 = 3</m></p>
+  <p style="font-size:14.5px"><b>Rule:</b> a log asks for a power. Check by raising the base.</p>
+ </div>
+ <div class="warn"><h4>Common mistake 2: swapping base and number</h4>
+  <p class="no"><m>log_2 x = 5</m> gives <m>x = 5^2 = 25</m></p>
+  <p class="yes"><m>x = 2^5 = 32</m></p>
+  <p style="font-size:14.5px">The small number <m>b</m> is the base. <b>Rule:</b> base stays the base.</p>
+ </div>
+ <h2 class="sec">Memory tricks</h2>
+ <svg class="fig" viewBox="0 0 360 130" id="tricks"></svg>
+ <div class="together">
+  <div class="tag">Together</div>
+  <p>Turn each log into a power. Tap a tile, then a box.</p>
+  <p style="margin-top:8px"><b>1</b> <m>log_2 32 = 5</m> means <span class="blank" data-k="2⁵ = 32"></span></p>
+  <p><b>2</b> <m>log_3 9 = 2</m> means <span class="blank" data-k="3² = 9"></span></p>
+  <p><b>3</b> <m>log_4 2 = \frac{1}{2}</m> means <span class="blank" data-k="√4 = 2"></span></p>
+  <div class="picks"><button>5² = 32</button><button>2⁵ = 32</button><button>√4 = 2</button><button>2³ = 9</button><button>3² = 9</button></div>
+  <p class="done">Base first, then the power, then the number.</p>
+ </div>
+</section>
+
+<!-- 14 detailed -->
+<section class="pg" data-t="02 Detailed: log scales, domain" data-ep="2">
+ <div class="ex"><h4><span>Example 9</span>An earthquake scale: one step up makes the wave 10 times bigger. Compare magnitude 7 and magnitude 5 <em>standard</em></h4><div class="sol">
+  <b>Solution</b><m>7 − 5 = 2</m> steps, so <m>10^2 = 100</m> times.
+  <span class="why">The scale number is a log: it is the <b>power</b> of 10.</span>
+  <div class="ans">100 times bigger</div>
+ </div></div>
+ <svg class="fig" viewBox="0 0 360 100" id="quake"></svg>
+ <div class="ex"><h4><span>Example 10</span>Estimate <m>log_2 1000</m> <em>Detailed</em></h4><div class="sol">
+  <b>Solution</b><m>2^9 = 512</m> and <m>2^{10} = 1024</m>. So the answer is between 9 and 10, very close to 10.
+  <div class="al"><span><m>log_2 1000</m></span><span><m>≈ 9.97</m></span></div>
+  <span class="why">A log need not be a whole number. So 1 bacterium doubling hourly reaches about 1000 after about 10 hours.</span>
+ </div></div>
+ <div class="ex"><h4><span>Example 11</span>Where does <m>y = log_2 (x − 3)</m> exist? <em>Detailed</em></h4><div class="sol">
+  <b>Solution</b>The inside must be positive.
+  <div class="al"><span><m>x − 3</m></span><span><m>> 0</m></span><span><m>x</m></span><span><m>> 3</m></span></div>
+  <span class="why">The <b>domain</b> is the set of allowed <m>x</m>. The curve moved right 3, and so did its wall <m>x = 3</m> (a vertical asymptote).</span>
+  <div class="ans"><m>x > 3</m></div>
+ </div></div>
+ <svg class="fig" viewBox="0 0 360 170" id="domain"></svg>
+ <div class="see"><b>See</b><div>
+  <div class="row"><m>log_2 (5 − x)</m><small><m>5 − x > 0</m>, so <m>x &lt; 5</m></small></div>
+  <div class="row"><m>log_2 (x^2)</m><small><m>x^2 > 0</m> unless <m>x = 0</m>, so <m>x ≠ 0</m></small></div>
+  <div class="row"><m>log_2 (log_3 81)</m><small>inside first: <m>log_3 81 = 4</m>, then <m>log_2 4 = 2</m></small></div>
+ </div></div>
+</section>
+
+<!-- 15 practice -->
+<section class="pg" data-t="02 Practice" data-ep="2">
+ <div class="prob"><div class="goalmini">You can answer a log question.</div>
+  <h4>Problem 3 &nbsp;Ask “which power?” <span class="stars" data-ep="2"></span></h4>
+  <div class="parts">
+   <div class="part">(1) <m>log_2 32</m> <button class="reveal" data-a="#2^5 = 32#, so 5.">Answer</button></div>
+   <div class="part">(2) <m>log_5 1</m> <button class="reveal" data-a="#5^0 = 1#, so 0.">Answer</button></div>
+   <div class="part">(3) <m>log_3 \frac{1}{9}</m> <button class="reveal" data-a="#3^{−2} = \frac{1}{9}#, so −2.">Answer</button></div>
+   <div class="part">(4) <m>log 10000</m> <button class="reveal" data-a="No base means base 10: #10^4 = 10000#, so 4.">Answer</button></div>
+   <div class="part">(5) <m>log_{16} 4</m> <button class="reveal" data-a="#16^{1/2} = 4#, so #\frac{1}{2}#.">Answer</button></div>
+  </div>
+ </div>
+ <div class="prob"><div class="goalmini">You can switch forms and solve.</div>
+  <h4>Problem 4 &nbsp;Solve</h4>
+  <div class="parts">
+   <div class="part">(1) <m>log_2 x = −2</m> <button class="reveal" data-a="#x = 2^{−2} = \frac{1}{4}#">Answer</button></div>
+   <div class="part">(2) <m>log_3 x = 4</m> <button class="reveal" data-a="#x = 3^4 = 81#">Answer</button></div>
+   <div class="part">(3) <m>log_x 25 = 2</m> <button class="reveal" data-a="#x^2 = 25#, base positive: #x = 5#.">Answer</button></div>
+   <div class="part">(4) Write <m>4^3 = 64</m> as a log <button class="reveal" data-a="#log_4 64 = 3#">Answer</button></div>
+   <div class="part">(5) A medicine of 80 mg halves every 3 hours. How many halvings until 5 mg? <button class="reveal" data-a="#80 ÷ 5 = 16 = 2^4#, so 4 halvings (12 hours).">Answer</button></div>
+  </div>
+ </div>
+ <div class="further"><div class="tag">Think further</div>
+  <p>Without a calculator: between which two whole numbers is <m>log_3 20</m>? Why can it not be a whole number?</p>
+  <div class="part"><button class="reveal" data-a="#3^2 = 9# and #3^3 = 27#, so between 2 and 3 (about 2.73). No whole power of 3 equals 20.">Show idea</button></div>
+ </div>
+</section>
+
+<!-- 16 episode 3 -->
+<section class="pg" data-t="03 The number e and ln" data-day="d8" data-ep="3">
+ <div class="strip"><div class="n">03</div><div><small>Episode 3 ★ weak spot <span class="stars" data-ep="3"></span></small><h1>The number e and ln</h1></div></div>
+ <a class="les" href="../lesson.html#d8"><b>Lesson</b>Day 8: the number e and ln ›</a>
+ <div class="goal"><b>Learning<br>goal</b><div>Say where <m>e</m> comes from, what <m>ln</m> asks, and use both to solve growth problems.</div></div>
+ <p class="lead">One special base shows up whenever something grows <b>all the time</b>, not once a year: money, germs, cooling coffee, electric charge.</p>
+ <div class="cm">
+  <span class="nar">Jun's lucky bank (very kind: 100% a year)</span>
+  <svg class="fig" viewBox="0 0 360 150" id="bank"></svg>
+  <div class="say j" data-mood="happy"><div>1 dollar at 100%: after a year, 2 dollars. But what if they pay 50% <b>twice</b>?</div></div>
+  <div class="say d" data-mood="point"><div><m>(1 + \frac{1}{2})^2 = 2.25</m>. Interest earned interest!</div></div>
+  <div class="say j big" data-mood="wow"><div>So cut the year into a million pieces and get rich forever?</div></div>
+  <div class="say d" data-mood="laugh"><div>Try it. <span class="sfx s">Slowing…</span></div></div>
+ </div>
+ <div class="think">
+  <div class="tag">Think first</div>
+  <div class="q"><b>1</b><div>Paid 4 times at 25%: what is <m>(1 + \frac{1}{4})^4</m>? <button class="reveal" data-a="#1.25^4 ≈ 2.44#">Answer</button></div></div>
+  <div class="q"><b>2</b><div>Guess: with millions of pieces, is it 3? more? less? <button class="reveal" data-a="Less than 3. It levels off near 2.718.">Answer</button></div></div>
+ </div>
+</section>
+
+<!-- 17 definition -->
+<section class="pg" data-t="03 e and ln: exact meaning" data-ep="3">
+ <svg class="fig" viewBox="0 0 360 180" id="eLim"></svg>
+ <div class="cap">The values <m>(1 + \frac{1}{n})^n</m> climb, but stay under the green line <m>y = e</m>.</div>
+ <table class="tbl tblx"><tr><th><i>n</i></th><th>1</th><th>2</th><th>4</th><th>12</th><th>365</th></tr>
+  <tr><td>value</td><td>2</td><td>2.25</td><td>2.44</td><td>2.61</td><td>2.715</td></tr></table>
+ <div class="box"><h4>Definition: the number e</h4><div>
+  <m>e</m> is the value that <m>(1 + \frac{1}{n})^n</m> gets closer and closer to as <m>n</m> grows.
+  <span class="m eq">e ≈ 2.71828</span>
+  <span style="font-size:14px;color:var(--dim)">“Gets closer and closer” is a <b>limit</b>. You will learn limits in Chapter 3.</span>
+ </div></div>
+ <div class="box"><h4>Definition: natural log</h4><div>
+  <b>ln</b> (the <b>natural logarithm</b>) is the log with base <m>e</m>. For <m>x > 0</m>:
+  <span class="m eq">ln x = y &nbsp; ↔ &nbsp; e^y = x</span>
+  <span style="font-size:14px;color:var(--dim)">So <m>ln x = log_e x</m>: “<m>e</m> to which power gives <m>x</m>?”</span>
+ </div></div>
+ <table class="tbl tblx"><tr><th>ln</th><th>asks</th><th>answer</th></tr>
+  <tr><td><m>ln 1</m></td><td><m>e^? = 1</m></td><td>0</td></tr>
+  <tr><td><m>ln e</m></td><td><m>e^? = e</m></td><td>1</td></tr>
+  <tr><td><m>ln(e^5)</m></td><td><m>e^? = e^5</m></td><td>5</td></tr>
+  <tr><td><m>ln \frac{1}{e}</m></td><td><m>e^? = e^{−1}</m></td><td><m>−1</m></td></tr></table>
+ <h2 class="sec">Why ln and <m>e^x</m> undo each other</h2>
+ <p style="font-size:15px"><m>ln x</m> is <b>defined</b> as the power that makes <m>x</m> from <m>e</m>. So raising <m>e</m> to it must give <m>x</m> back. And the power that makes <m>e^x</m> is <m>x</m>.</p>
+ <div class="board"><h4>Undo rules</h4>
+  <span class="m eq">e^{ln x} = x &nbsp; (x > 0)</span>
+  <span class="m eq">ln(e^x) = x &nbsp; (\t{any} x)</span>
+ </div>
+ <svg class="fig" viewBox="0 0 360 110" id="undo"></svg>
+ <div class="side tip"><b>Trick</b><span>Say “<b>l</b>n: <b>l</b>og, <b>n</b>atural”. Behind every ln hides an <m>e</m>. When you see ln, whisper “base e”.</span></div>
+</section>
+
+<!-- 18 examples -->
+<section class="pg" data-t="03 Examples 12–15" data-ep="3">
+ <div class="ex"><h4><span>Example 12</span>Simplify <m>ln(e^5) + e^{ln 3}</m> <em class="on">on-ramp</em></h4><div class="sol">
+  <b>Solution</b><m>ln(e^5) = 5</m> and <m>e^{ln 3} = 3</m>.
+  <div class="al"><span><m>5 + 3</m></span><span><m>= 8</m></span></div>
+  <span class="why">Each piece cancels by itself. The plus stays.</span>
+  <div class="ans">8</div>
+ </div></div>
+ <div class="ex"><h4><span>Example 13</span>Solve <m>e^x = 5</m> <em>standard</em></h4><div class="sol">
+  <b>Solution</b>The unknown is in the power. Take <m>ln</m> of both sides.
+  <div class="al"><span><m>ln(e^x)</m></span><span><m>= ln 5</m></span><span><m>x</m></span><span><m>= ln 5 ≈ 1.609</m></span></div>
+  <span class="why">Check: <m>e^{1.609} ≈ 5.00</m>. ✓</span>
+  <div class="ans"><m>x = ln 5</m></div>
+ </div></div>
+ <div class="ex"><h4><span>Example 14</span>Solve <m>e^{2x} = 7</m> <em class="tr">trap</em></h4><div class="sol">
+  <b>Solution</b>ln first, divide later.
+  <div class="al"><span><m>2x</m></span><span><m>= ln 7</m></span><span><m>x</m></span><span><m>= \frac{ln 7}{2} ≈ 0.973</m></span></div>
+  <span class="why">The 2 lives inside the power, so you cannot divide 7 by 2 first.</span>
+  <div class="ans"><m>x = \frac{ln 7}{2}</m></div>
+ </div></div>
+ <div class="ex"><h4><span>Example 15</span>Solve <m>ln(x − 2) = 1</m> <em>Detailed</em></h4><div class="sol">
+  <b>Solution</b>The unknown is inside ln. Raise <m>e</m> to both sides.
+  <div class="al"><span><m>x − 2</m></span><span><m>= e^1</m></span><span><m>x</m></span><span><m>= e + 2 ≈ 4.718</m></span></div>
+  <span class="why">Domain check: <m>x − 2 ≈ 2.718 > 0</m>. ✓</span>
+  <div class="ans"><m>x = e + 2</m></div>
+ </div></div>
+ <div class="see"><b>See</b><div style="font-size:14.5px">Unknown <b>in the power</b>? Use <m>ln</m>. Unknown <b>inside ln</b>? Use <m>e</m>. They are a key and a lock.</div></div>
+</section>
+
+<!-- 19 continuous growth -->
+<section class="pg" data-t="03 Growth all the time" data-ep="3">
+ <div class="box"><h4>Continuous growth</h4><div>
+  <span class="m eq">A = P e^{r t}</span>
+  <span style="font-size:14.5px"><m>P</m> start amount, <m>r</m> rate per year as a <b>decimal</b> (5% is 0.05), <m>t</m> years. <b>Continuous</b> means the growth happens every instant.</span>
+ </div></div>
+ <p style="font-size:15px"><b>Why <m>e</m>?</b> Paid <m>n</m> times, money is <m>P(1 + \frac{r}{n})^{n t}</m>. As <m>n</m> gets huge this goes to <m>P e^{r t}</m>. Check with <m>P = 500, r = 0.06, t = 5</m>: monthly 674.43, daily 674.91, continuous 674.93.</p>
+ <h2 class="sec">Doubling time</h2>
+ <p style="font-size:15px">Double means <m>P e^{r t} = 2P</m>. The <m>P</m> cancels: <m>e^{r t} = 2</m>, so <m>r t = ln 2 ≈ 0.693</m>.</p>
+ <div class="board"><h4>Rule of 70</h4><span class="m eq">t = \frac{ln 2}{r} ≈ \frac{70}{\t{rate in %}}</span><small>7% takes about <m>70 ÷ 7 = 10</m> years (exact: 9.90).</small></div>
+ <svg class="fig" viewBox="0 0 360 180" id="dbl"></svg>
+ <div class="ex"><h4><span>Example 16</span>500 dollars at 6%, continuous, 5 years <em>standard</em></h4><div class="sol">
+  <b>Solution</b><div class="al"><span><m>A</m></span><span><m>= 500 e^{0.06 · 5} = 500 e^{0.3}</m></span><span></span><span><m>≈ 674.93</m></span></div>
+  <span class="why">Multiply <m>r</m> and <m>t</m> first: that whole product is the power.</span>
+  <div class="ans">674.93 dollars</div>
+ </div></div>
+ <div class="ex"><h4><span>Example 17</span>5% continuous: when does money triple? <em>Detailed</em></h4><div class="sol">
+  <b>Solution</b><div class="al"><span><m>e^{0.05 t}</m></span><span><m>= 3</m></span><span><m>0.05 t</m></span><span><m>= ln 3</m></span><span><m>t</m></span><span><m>= \frac{ln 3}{0.05} ≈ 21.97</m></span></div>
+  <span class="why">Triple means <m>A = 3P</m>, so <m>P</m> cancels again.</span>
+  <div class="ans">about 22 years</div>
+ </div></div>
+</section>
+
+<!-- 20 mistakes -->
+<section class="pg" data-t="03 Mistakes and Together" data-ep="3">
+ <div class="cm"><div class="say j" data-mood="happy"><div><m>e^x = 5</m>, so <m>x = \frac{5}{e}</m>.</div></div>
+ <div class="say d shout" data-mood="sad"><div><span class="sfx">Beep!</span> <m>x</m> is a power, not a factor.</div></div></div>
+ <div class="warn"><h4>Common mistake 1: dividing by e</h4>
+  <p class="no"><m>x = 5 ÷ e ≈ 1.84</m></p>
+  <p class="yes"><m>x = ln 5 ≈ 1.609</m></p>
+  <p style="font-size:14.5px">Check: <m>e^{1.84} ≈ 6.3</m>, not 5. <b>Rule:</b> to free a power, take ln.</p>
+ </div>
+ <div class="warn"><h4>Common mistake 2: ln 1 and ln e mixed up</h4>
+  <p class="no"><m>ln 1 = 1</m></p>
+  <p class="yes"><m>ln 1 = 0</m> and <m>ln e = 1</m></p>
+  <p style="font-size:14.5px">Trick: <b>one</b> gives <b>nothing</b>, <b>e</b> gives <b>one</b>. <b>Rule:</b> <m>e^0 = 1</m> and <m>e^1 = e</m>.</p>
+ </div>
+ <div class="warn"><h4>Common mistake 3: percent as a whole number</h4>
+  <p class="no"><m>500 e^{6 · 5}</m></p>
+  <p class="yes"><m>500 e^{0.06 · 5}</m></p>
+  <p style="font-size:14.5px">The wrong one is about <m>5 · 10^{15}</m> dollars. <b>Rule:</b> 6% means <m>r = 0.06</m>.</p>
+ </div>
+ <div class="together">
+  <div class="tag">Together</div>
+  <p>Solve <m>e^{3x} = 10</m>. Tap a tile, then a box.</p>
+  <p style="margin-top:8px"><b>1</b> Take ln: <span class="blank" data-k="3x = ln 10"></span></p>
+  <p><b>2</b> Divide by 3: <span class="blank" data-k="x = (ln 10)/3"></span></p>
+  <p><b>3</b> Calculator: <m>x ≈</m> <span class="blank" data-k="0.768"></span></p>
+  <div class="picks"><button>x = ln (10/3)</button><button>3x = ln 10</button><button>0.768</button><button>x = (ln 10)/3</button><button>1.204</button></div>
+  <p class="done">ln 10 ≈ 2.303, and 2.303 ÷ 3 ≈ 0.768.</p>
+ </div>
+ <svg class="fig" viewBox="0 0 360 100" id="two"></svg>
+</section>
+
+<!-- 21 practice -->
+<section class="pg" data-t="03 Cooling and practice" data-ep="3">
+ <div class="ex"><h4><span>Example 18</span>Coffee at <m>T = 20 + 70 e^{−0.1 t}</m> °C. When is it 40 °C? <em>Detailed</em></h4><div class="sol">
+  <svg class="fig" viewBox="0 0 360 160" id="coffee"></svg>
+  <b>Solution</b><div class="al"><span><m>70 e^{−0.1 t}</m></span><span><m>= 20</m></span><span><m>e^{−0.1 t}</m></span><span><m>= \frac{2}{7}</m></span><span><m>−0.1 t</m></span><span><m>= ln \frac{2}{7}</m></span><span><m>t</m></span><span><m>= 10 ln 3.5 ≈ 12.5</m></span></div>
+  <span class="why">Get the power alone first. Only then take ln.</span>
+  <div class="ans">about 12.5 minutes</div>
+ </div></div>
+ <div class="side"><b>Note</b><span>Any base can use <m>e</m>: <m>a^x = e^{x ln a}</m>, because <m>a = e^{ln a}</m>. Check: <m>2^3 = e^{3 ln 2} = e^{2.079} = 8</m>.</span></div>
+ <div class="prob"><div class="goalmini">You can use the undo rules.</div>
+  <h4>Problem 5 &nbsp;Simplify <span class="stars" data-ep="3"></span></h4>
+  <div class="parts">
+   <div class="part">(1) <m>ln(e^3) + ln 1</m> <button class="reveal" data-a="#3 + 0 = 3#">Answer</button></div>
+   <div class="part">(2) <m>e^{ln 7} − ln e</m> <button class="reveal" data-a="#7 − 1 = 6#">Answer</button></div>
+   <div class="part">(3) <m>ln \frac{1}{e^2}</m> <button class="reveal" data-a="#\frac{1}{e^2} = e^{−2}#, so −2.">Answer</button></div>
+   <div class="part">(4) <m>ln \sqrt{e}</m> <button class="reveal" data-a="#\sqrt{e} = e^{1/2}#, so #\frac{1}{2}#.">Answer</button></div>
+  </div>
+ </div>
+ <div class="prob"><div class="goalmini">You can solve with ln and e.</div>
+  <h4>Problem 6 &nbsp;Solve (3 decimals)</h4>
+  <div class="parts">
+   <div class="part">(1) <m>e^x = 20</m> <button class="reveal" data-a="#x = ln 20 ≈ 2.996#">Answer</button></div>
+   <div class="part">(2) <m>e^{2x} = 9</m> <button class="reveal" data-a="#2x = ln 9#, #x = \frac{ln 9}{2} = ln 3 ≈ 1.099#">Answer</button></div>
+   <div class="part">(3) <m>ln x = 2</m> <button class="reveal" data-a="#x = e^2 ≈ 7.389#">Answer</button></div>
+   <div class="part">(4) 200 bacteria grow continuously at 3% an hour. After 10 hours? <button class="reveal" data-a="#200 e^{0.3} ≈ 270#">Answer</button></div>
+   <div class="part">(5) 4% continuous: doubling time? <button class="reveal" data-a="#t = \frac{ln 2}{0.04} ≈ 17.3# years. Rule of 70: #70 ÷ 4 = 17.5#.">Answer</button></div>
+   <div class="part">(6) An amount shrinks as <m>A = P e^{−r t}</m> and halves in 10 years. Find <m>r</m>. <button class="reveal" data-a="#e^{−10 r} = \frac{1}{2}#, #−10 r = ln 0.5 ≈ −0.693#, #r ≈ 0.0693#, about 6.9% a year.">Answer</button></div>
+  </div>
+ </div>
+ <div class="further"><div class="tag">Think further</div>
+  <p>Find the inverse of <m>f(x) = e^x + 2</m>. (Swap <m>x</m> and <m>y</m>, then solve for <m>y</m>.)</p>
+  <div class="part"><button class="reveal" data-a="#x = e^y + 2#, #e^y = x − 2#, #y = ln(x − 2)#, for #x > 2#.">Show idea</button></div>
+ </div>
+</section>
+
+<!-- 22 episode 4 -->
+<section class="pg" data-t="04 Log laws and equations" data-day="d9" data-ep="4">
+ <div class="strip"><div class="n">04</div><div><small>Episode 4 ★ weak spot <span class="stars" data-ep="4"></span></small><h1>Log laws and equations</h1></div></div>
+ <a class="les" href="../lesson.html#d9"><b>Lesson</b>Day 9: log laws and equations ›</a>
+ <div class="goal"><b>Learning<br>goal</b><div>Use the three log laws, spot the false ones, and solve log and exponential equations with a check.</div></div>
+ <p class="lead">Before calculators, people multiplied huge numbers by <b>adding</b> logs. Today the same laws solve every equation with a power.</p>
+ <div class="cm">
+  <span class="nar">Jun's strange discovery</span>
+  <svg class="fig" viewBox="0 0 360 130" id="blocks"></svg>
+  <div class="say j" data-mood="think"><div><m>log_2 8 = 3</m> and <m>log_2 4 = 2</m>. And <m>8 · 4 = 32</m>, with <m>log_2 32 = 5</m>. Is that <m>3 + 2</m>?</div></div>
+  <div class="say d big" data-mood="wow"><div><span class="sfx">Yes!</span> Multiplying numbers <b>adds</b> their logs.</div></div>
+ </div>
+ <div class="think">
+  <div class="tag">Think first</div>
+  <div class="q"><b>1</b><div><m>log_{10} 100 + log_{10} 1000</m>? And which number has that log? <button class="reveal" data-a="#2 + 3 = 5#, and #10^5 = 100000 = 100 · 1000#.">Answer</button></div></div>
+  <div class="q"><b>2</b><div>Guess <m>log_2 32 − log_2 4</m>. <button class="reveal" data-a="#5 − 2 = 3#, which is #log_2 8 = log_2 (32 ÷ 4)#.">Answer</button></div></div>
+ </div>
+</section>
+
+<!-- 23 product and quotient -->
+<section class="pg" data-t="04 Product and quotient laws" data-ep="4">
+ <div class="box"><h4>Product and quotient laws</h4><div>
+  For <m>x > 0</m>, <m>y > 0</m>:
+  <span class="m eq">log_b (x y) = log_b x + log_b y</span>
+  <span class="m eq">log_b \frac{x}{y} = log_b x − log_b y</span>
+ </div></div>
+ <div class="proof"><h4>Why (product)</h4>
+  <ol>
+   <li>Let <m>x = b^u</m> and <m>y = b^v</m>. So <m>u = log_b x</m> and <m>v = log_b y</m>.</li>
+   <li>Then <m>x y = b^u · b^v = b^{u + v}</m>.</li>
+   <li>So the power that makes <m>x y</m> is <m>u + v</m>.</li>
+  </ol>
+  <p style="margin-top:6px">For the quotient, <m>b^u ÷ b^v = b^{u − v}</m>. Same idea.</p>
+  <div class="qed">∎</div>
+ </div>
+ <svg class="fig" viewBox="0 0 360 150" id="slide"></svg>
+ <div class="cap">Numbers on top, their <m>log_2</m> below. Multiplying numbers = stepping along the logs.</div>
+ <div class="see"><b>See</b><div>
+  <div class="row"><m>log_6 4 + log_6 9</m><small><m>log_6 36 = 2</m></small></div>
+  <div class="row"><m>log_2 48 − log_2 3</m><small><m>log_2 16 = 4</m></small></div>
+  <div class="row"><m>ln 6 − ln 2</m><small><m>ln 3</m></small></div>
+ </div></div>
+ <div class="side tip"><b>Trick</b><span>“<b>Times</b> turns to <b>plus</b>. <b>Divide</b> turns to <b>minus</b>.” The law drops one step down: × becomes +, ÷ becomes −.</span></div>
+</section>
+
+<!-- 24 power law and change of base -->
+<section class="pg" data-t="04 Power law, change of base" data-ep="4">
+ <div class="box"><h4>Power law</h4><div>
+  For <m>x > 0</m> and any number <m>n</m>:
+  <span class="m eq">log_b x^n = n log_b x</span>
+ </div></div>
+ <p style="font-size:15px"><b>Why.</b> <m>x^3 = x · x · x</m>. By the product law its log is <m>log x + log x + log x = 3 log x</m>. In general, if <m>x = b^u</m>, then <m>x^n = b^{n u}</m>, so the power is <m>n u</m>.</p>
+ <svg class="fig" viewBox="0 0 360 120" id="drop"></svg>
+ <div class="cap">The exponent comes <b>down in front</b>.</div>
+ <div class="see"><b>See</b><div style="font-size:14.5px"><m>log_2 (8^3) = 3 log_2 8 = 3 · 3 = 9</m>. Check: <m>8^3 = 512 = 2^9</m>. ✓</div></div>
+ <h2 class="sec">Change of base</h2>
+ <p style="font-size:15px">Calculators have only <m>log</m> and <m>ln</m>. To find <m>log_2 10</m>, let <m>y = log_2 10</m>, so <m>2^y = 10</m>. Take ln: <m>y ln 2 = ln 10</m>.</p>
+ <div class="board"><h4>Rule</h4><span class="m eq">log_b a = \frac{ln a}{ln b}</span><small>Also <m>= \frac{log a}{log b}</m>. The number goes <b>on top</b>, the base <b>on the bottom</b> (the base sits low).</small></div>
+ <div class="see"><b>See</b><div>
+  <div class="row"><m>log_2 10</m><small><m>= 2.303 ÷ 0.693 ≈ 3.32</m></small></div>
+  <div class="row"><m>log_4 8</m><small><m>= ln 8 ÷ ln 4 = 1.5</m>, since <m>4^{1.5} = 8</m></small></div>
+ </div></div>
+ <div class="box"><h4>Expand and condense</h4><div>
+  <b>Expand</b>: one log into many. <b>Condense</b>: many logs into one.
+  <table class="tbl tblx"><tr><th>condensed</th><th>expanded</th></tr>
+   <tr><td><m>ln(3x)</m></td><td><m>ln 3 + ln x</m></td></tr>
+   <tr><td><m>ln \frac{x}{5}</m></td><td><m>ln x − ln 5</m></td></tr>
+   <tr><td><m>ln x^2</m></td><td><m>2 ln x</m> <small>(x > 0)</small></td></tr></table>
+ </div></div>
+</section>
+
+<!-- 25 false laws -->
+<section class="pg" data-t="04 Laws that do not exist" data-ep="4">
+ <div class="cm"><span class="nar">The most famous fake</span>
+  <div class="say j" data-mood="proud"><div>Log of a sum! <m>ln(a + b) = ln a + ln b</m>.</div></div>
+  <div class="say d shout" data-mood="sad"><div><span class="sfx">FAKE!</span></div></div>
+ </div>
+ <svg class="fig" viewBox="0 0 360 150" id="fake"></svg>
+ <div class="warn"><h4>Common mistake 1: splitting a sum</h4>
+  <p class="no"><m>ln(6 + x) = ln 6 + ln x</m></p>
+  <p class="yes">No law. Leave <m>ln(6 + x)</m> as it is.</p>
+  <p style="font-size:14.5px">At <m>x = 6</m>: <m>ln 12 ≈ 2.48</m>, but <m>ln 6 + ln 6 ≈ 3.58</m>. <b>Rule:</b> a sum inside does nothing.</p>
+ </div>
+ <div class="warn"><h4>Common mistake 2: dividing two logs</h4>
+  <p class="no"><m>\frac{ln 8}{ln 2} = ln 4</m></p>
+  <p class="yes"><m>ln 8 − ln 2 = ln 4</m> and <m>\frac{ln 8}{ln 2} = 3</m></p>
+  <p style="font-size:14.5px"><b>Rule:</b> <b>minus</b> goes with <b>divide inside</b>, never a fraction of two logs.</p>
+ </div>
+ <div class="warn"><h4>Common mistake 3: squaring the log</h4>
+  <p class="no"><m>ln(x^2) = (ln x)^2</m></p>
+  <p class="yes"><m>ln(x^2) = 2 ln x</m></p>
+  <p style="font-size:14.5px">At <m>x = 3</m>: <m>ln 9 ≈ 2.197</m>, but <m>(ln 3)^2 ≈ 1.207</m>. <b>Rule:</b> the power becomes a factor in front.</p>
+ </div>
+ <div class="board"><h4>Memory card</h4>
+  <small>× inside → + outside &nbsp;·&nbsp; ÷ inside → − outside<br>power inside → number in front<br>+ or − inside → <b>do nothing</b></small>
+ </div>
+</section>
+
+<!-- 26 examples 19-22 -->
+<section class="pg" data-t="04 Examples 19–22" data-ep="4">
+ <div class="ex"><h4><span>Example 19</span>Find <m>2 log_5 10 − log_5 4</m> <em class="on">on-ramp</em></h4><div class="sol">
+  <b>Solution</b><div class="al"><span><m>2 log_5 10</m></span><span><m>= log_5 100</m></span><span></span><span><m>log_5 100 − log_5 4 = log_5 25 = 2</m></span></div>
+  <span class="why">Power law backwards first (the 2 goes up), then quotient law.</span>
+  <div class="ans">2</div>
+ </div></div>
+ <div class="ex"><h4><span>Example 20</span>Expand <m>ln(2 x^3)</m> <em>standard</em></h4><div class="sol">
+  <b>Solution</b><div class="al"><span><m>ln(2 x^3)</m></span><span><m>= ln 2 + ln x^3</m></span><span></span><span><m>= ln 2 + 3 ln x</m></span></div>
+  <span class="why">The 3 belongs to <m>x</m> only, not to the 2. Needs <m>x > 0</m>.</span>
+  <div class="ans"><m>ln 2 + 3 ln x</m></div>
+ </div></div>
+ <div class="ex"><h4><span>Example 21</span>Write <m>2 ln 3 + ln 5 − ln 15</m> as one log <em>standard</em></h4><div class="sol">
+  <b>Solution</b><div class="al"><span><m>2 ln 3</m></span><span><m>= ln 9</m></span><span></span><span><m>ln \frac{9 · 5}{15} = ln 3</m></span></div>
+  <span class="why">Plus goes on top, minus goes on the bottom.</span>
+  <div class="ans"><m>ln 3</m></div>
+ </div></div>
+ <div class="ex"><h4><span>Example 22</span>Expand <m>log_2 \frac{8 x^2}{\sqrt{y}}</m> <em>Detailed</em></h4><div class="sol">
+  <b>Solution</b><div class="al"><span></span><span><m>log_2 8 + log_2 x^2 − log_2 y^{1/2}</m></span><span></span><span><m>= 3 + 2 log_2 x − \frac{1}{2} log_2 y</m></span></div>
+  <span class="why">A root is a half power. Check <m>x = 2, y = 4</m>: <m>\frac{32}{2} = 16 = 2^4</m>, and <m>3 + 2 − 1 = 4</m>. ✓</span>
+  <div class="ans"><m>3 + 2 log_2 x − \frac{1}{2} log_2 y</m></div>
+ </div></div>
+ <svg class="fig" viewBox="0 0 360 120" id="recipe"></svg>
+</section>
+
+<!-- 27 equations -->
+<section class="pg" data-t="04 Solving equations" data-ep="4">
+ <div class="board"><h4>Two recipes</h4>
+  <small><b>Power equation</b> (<m>x</m> in the exponent): get the power alone, take ln, bring <m>x</m> down, divide.<br><b>Log equation</b> (<m>x</m> inside log): condense to one log, switch to power form, <b>check</b> every answer.</small>
+ </div>
+ <div class="ex"><h4><span>Example 23</span>Solve <m>5^x = 40</m> <em>standard</em></h4><div class="sol">
+  <b>Solution</b><div class="al"><span><m>x ln 5</m></span><span><m>= ln 40</m></span><span><m>x</m></span><span><m>= \frac{ln 40}{ln 5} ≈ 2.292</m></span></div>
+  <span class="why">Check: <m>5^2 = 25</m> and <m>5^3 = 125</m>, so between 2 and 3. ✓</span>
+  <div class="ans"><m>x ≈ 2.292</m></div>
+ </div></div>
+ <div class="ex"><h4><span>Example 24</span>Solve <m>2 · 3^x = 50</m> <em class="tr">trap</em></h4><div class="sol">
+  <b>Solution</b><div class="al"><span><m>3^x</m></span><span><m>= 25</m></span><span><m>x</m></span><span><m>= \frac{ln 25}{ln 3} ≈ 2.930</m></span></div>
+  <span class="why">Divide by 2 <b>first</b>. You cannot write <m>x ln 6</m>, since <m>2 · 3^x</m> is not <m>6^x</m>.</span>
+  <div class="ans"><m>x ≈ 2.930</m></div>
+ </div></div>
+ <div class="ex"><h4><span>Example 25</span>Solve <m>log_2 x + log_2 (x − 2) = 3</m> <em>standard</em></h4><div class="sol">
+  <b>Solution</b><div class="al"><span><m>log_2 (x(x − 2))</m></span><span><m>= 3</m></span><span><m>x(x − 2)</m></span><span><m>= 2^3 = 8</m></span><span><m>x^2 − 2x − 8</m></span><span><m>= 0</m></span><span><m>(x − 4)(x + 2)</m></span><span><m>= 0</m></span></div>
+  <span class="why"><m>x = 4</m> or <m>x = −2</m>. Test <m>−2</m>: <m>log_2 (−2)</m> does not exist. It is a <b>false answer</b>.</span>
+  <div class="ans"><m>x = 4</m></div>
+ </div></div>
+ <svg class="fig" viewBox="0 0 360 190" id="extra"></svg>
+ <div class="cap">The grey curve <m>log_2 (x(x − 2))</m> meets <m>y = 3</m> twice. The red one (the real equation) only once, at <m>x = 4</m>.</div>
+</section>
+
+<!-- 28 detailed -->
+<section class="pg" data-t="04 Detailed: harder equations" data-ep="4">
+ <div class="ex"><h4><span>Example 26</span>Solve <m>e^{2x} − 5 e^x + 6 = 0</m> <em>Detailed</em></h4><div class="sol">
+  <b>Solution</b>Name <m>u = e^x</m>. Then <m>e^{2x} = u^2</m>.
+  <div class="al"><span><m>u^2 − 5u + 6</m></span><span><m>= 0</m></span><span><m>(u − 2)(u − 3)</m></span><span><m>= 0</m></span><span><m>e^x</m></span><span><m>= 2</m> or <m>3</m></span></div>
+  <span class="why">A quadratic in disguise. Both <m>u</m> are positive, so both work.</span>
+  <div class="ans"><m>x = ln 2</m> or <m>ln 3</m></div>
+ </div></div>
+ <svg class="fig" viewBox="0 0 360 180" id="quad"></svg>
+ <div class="ex"><h4><span>Example 27</span>Solve <m>log_5 x + log_5 (x + 4) = 1</m> <em class="tr">trap</em></h4><div class="sol">
+  <b>Solution</b><div class="al"><span><m>x(x + 4)</m></span><span><m>= 5^1</m></span><span><m>x^2 + 4x − 5</m></span><span><m>= 0</m></span><span><m>(x + 5)(x − 1)</m></span><span><m>= 0</m></span></div>
+  <span class="why"><m>x = −5</m> makes <m>log_5 (−5)</m>: rejected. <m>x = 1</m>: <m>log_5 1 + log_5 5 = 0 + 1 = 1</m>. ✓</span>
+  <div class="ans"><m>x = 1</m></div>
+ </div></div>
+ <div class="ex"><h4><span>Example 28</span>Solve <m>2^{x + 1} = 3^x</m> <em>Detailed</em></h4><div class="sol">
+  <b>Solution</b><div class="al"><span><m>(x + 1) ln 2</m></span><span><m>= x ln 3</m></span><span><m>ln 2</m></span><span><m>= x(ln 3 − ln 2)</m></span><span><m>x</m></span><span><m>= \frac{ln 2}{ln 3 − ln 2} ≈ 1.710</m></span></div>
+  <span class="why">Bring both exponents down, open the bracket, collect <m>x</m> on one side.</span>
+  <div class="ans"><m>x ≈ 1.710</m></div>
+ </div></div>
+ <div class="side"><b>Conditions</b><span><m>ln(x^2) = 2 ln x</m> holds only when <m>x > 0</m>. For <m>x = −2</m>: <m>ln 4</m> exists but <m>2 ln(−2)</m> does not. For any <m>x ≠ 0</m> write <m>2 ln |x|</m>.</span></div>
+</section>
+
+<!-- 29 practice -->
+<section class="pg" data-t="04 Practice" data-ep="4">
+ <div class="prob"><div class="goalmini">You can use the laws.</div>
+  <h4>Problem 7 &nbsp;Laws <span class="stars" data-ep="4"></span></h4>
+  <div class="parts">
+   <div class="part">(1) Expand <m>log_2 (8x)</m> <button class="reveal" data-a="#3 + log_2 x#">Answer</button></div>
+   <div class="part">(2) Write <m>3 ln 2 + ln 5</m> as one log <button class="reveal" data-a="#ln 8 + ln 5 = ln 40#">Answer</button></div>
+   <div class="part">(3) <m>log_3 54 − log_3 2</m> <button class="reveal" data-a="#log_3 27 = 3#">Answer</button></div>
+   <div class="part">(4) <m>log_2 \sqrt{8}</m> <button class="reveal" data-a="#\frac{1}{2} log_2 8 = \frac{3}{2}#">Answer</button></div>
+   <div class="part">(5) <m>log_3 20</m> with a calculator <button class="reveal" data-a="#\frac{ln 20}{ln 3} ≈ 2.727#">Answer</button></div>
+  </div>
+ </div>
+ <div class="prob"><div class="goalmini">You can solve and check.</div>
+  <h4>Problem 8 &nbsp;Solve</h4>
+  <div class="parts">
+   <div class="part">(1) <m>2^x = 12</m> <button class="reveal" data-a="#x = \frac{ln 12}{ln 2} ≈ 3.585#">Answer</button></div>
+   <div class="part">(2) <m>3^x = 7</m> <button class="reveal" data-a="#x = \frac{ln 7}{ln 3} ≈ 1.771#">Answer</button></div>
+   <div class="part">(3) <m>ln x + ln(x + 1) = ln 6</m> <button class="reveal" data-a="#x(x + 1) = 6#, #x = 2# (#−3# is rejected).">Answer</button></div>
+   <div class="part">(4) <m>log_3 x + log_3 (x − 2) = 1</m> <button class="reveal" data-a="#x^2 − 2x − 3 = 0#, #x = 3# (#−1# is rejected).">Answer</button></div>
+   <div class="part">(5) Money grows 5% once a year. Years to double? <button class="reveal" data-a="#1.05^t = 2#, #t = \frac{ln 2}{ln 1.05} ≈ 14.2# years.">Answer</button></div>
+  </div>
+ </div>
+ <div class="together">
+  <div class="tag">Together</div>
+  <p>Solve <m>ln x + ln 3 = ln 12</m>. Tap a tile, then a box.</p>
+  <p style="margin-top:8px"><b>1</b> Condense the left: <span class="blank" data-k="ln(3x)"></span></p>
+  <p><b>2</b> Equal logs, equal insides: <span class="blank" data-k="3x = 12"></span></p>
+  <p><b>3</b> Answer: <span class="blank" data-k="x = 4"></span></p>
+  <div class="picks"><button>ln(x + 3)</button><button>3x = 12</button><button>x = 4</button><button>x = 9</button><button>ln(3x)</button></div>
+  <p class="done">Check: ln 4 + ln 3 = ln 12. ✓</p>
+ </div>
+ <div class="further"><div class="tag">Think further</div>
+  <p>Show that <m>log_2 3 · log_3 8 = 3</m> without a calculator.</p>
+  <div class="part"><button class="reveal" data-a="#\frac{ln 3}{ln 2} · \frac{ln 8}{ln 3} = \frac{ln 8}{ln 2} = log_2 8 = 3#. The #ln 3# cancels.">Show idea</button></div>
+ </div>
+</section>
+
+<!-- 30 explore -->
+<section class="pg explore" data-t="Explore: loud, sour, shaky">
+ <div class="strip"><div class="n">✦</div><div><small>Explore &amp; connect · Science</small><h1>Loud, sour and shaky</h1></div></div>
+ <div class="cm">
+  <span class="nar">Concert night</span>
+  <svg class="fig" viewBox="0 0 360 150" id="scales"></svg>
+  <div class="say j" data-mood="wow"><div>One speaker is loud. Two speakers: is it twice as loud on the meter?</div></div>
+  <div class="say d" data-mood="point"><div>The meter shows <b>decibels</b>, a log: <m>L = 10 log \frac{I}{I_0}</m>, where <m>I</m> is the sound power and <m>I_0</m> the quietest sound.</div></div>
+ </div>
+ <div class="board"><h4>Two speakers</h4>
+  <small>Power doubles: <m>10 log \frac{2I}{I_0} = 10 log 2 + 10 log \frac{I}{I_0}</m>.<br>The product law! <m>10 log 2 ≈ 10 · 0.301 = 3</m>. Only <b>3 decibels</b> more.</small>
+ </div>
+ <table class="tbl tblx"><tr><th>scale</th><th>one step up means</th></tr>
+  <tr><td>sound (dB)</td><td>+10 dB = 10× power</td></tr>
+  <tr><td>earthquake</td><td>+1 = 10× wave size</td></tr>
+  <tr><td>acid (pH)</td><td>−1 = 10× more acid</td></tr></table>
+ <div class="further"><div class="tag">Explore</div><p>Lemon juice has pH 2 and coffee has pH 5. <m>pH = −log H</m>, with <m>H</m> the amount of acid. How many times more acid is lemon juice?</p>
+  <div class="part"><button class="reveal" data-a="#H = 10^{−pH}#, so #10^{−2} ÷ 10^{−5} = 10^3 = 1000# times.">Show idea</button></div>
+  <p style="margin-top:8px">A band plays at 90 dB and a talk is at 60 dB. How many times the power?</p>
+  <div class="part"><button class="reveal" data-a="30 dB is three steps of 10, so #10^3 = 1000# times.">Show idea</button></div></div>
+</section>
+
+<!-- 31 tech tool -->
+<section class="pg tool" data-t="Tech tool: the mirror">
+ <div class="strip"><div class="n">⚙</div><div><small>Tech tool</small><h1><m>b^x</m> and <m>log_b x</m></h1></div></div>
+ <p style="font-size:15px">Move the two sliders. Red is <m>y = b^x</m>, blue is <m>y = log_b x</m>. The dot on blue is the dot on red with its numbers swapped.</p>
+ <svg class="fig" viewBox="0 0 360 352" id="tool"></svg>
+ <label>base <m>b</m> = <span id="w2bv">2</span></label><input type="range" id="w2b" min="1.5" max="4" step="0.1" value="2">
+ <label>power <m>k</m> = <span id="w2kv">3</span></label><input type="range" id="w2k" min="-1" max="3" step="0.25" value="3">
+ <div class="read">
+  <div>red height <m>b^k</m><b id="w2y">8</b></div>
+  <div>blue reads it back <m>log_b (b^k)</m><b id="w2l">3</b></div>
+  <div>by change of base <m>\frac{ln y}{ln b}</m><b id="w2c">3</b></div>
+  <div>point pair<b id="w2p">(3, 8)</b></div>
+ </div>
+ <div class="cm"><div class="say j" data-mood="wow"><div>Whatever base I pick, the log hands back my power <m>k</m>!</div></div>
+ <div class="say d" data-mood="proud"><div>That is what <b>inverse</b> means. Try <m>b = 2.7</m>: that is almost <m>ln</m>.</div></div></div>
+</section>
+
+<!-- 32 review summary -->
+<section class="pg review" data-t="Review: summary" data-day="d10">
+ <div class="strip"><div class="n">✔</div><div><small>Chapter 2 · Log and ln</small><h1>Review</h1></div></div>
+ <a class="les" href="../lesson.html#d10"><b>Lesson</b>Day 10: weekly test ›</a>
+ <div class="board"><h4>Delta's summary</h4>
+  <small>❶ Growth: <m>y = a b^x</m>. A rise of <m>p</m>% is <m>b = 1 + \frac{p}{100}</m>, a fall is <m>1 − \frac{p}{100}</m>.<br>❷ Log: <m>log_b a = c</m> means <m>b^c = a</m>, with <m>a > 0</m>.<br>❸ <m>e ≈ 2.718</m>, and <m>ln x</m> asks “e to which power?”. Continuous growth <m>A = P e^{r t}</m>.<br>❹ Laws: times → plus, divide → minus, power → front.</small>
+ </div>
+ <div class="sum"><h4>Formulas to keep</h4>
+  <p style="font-size:14.5px"><span class="hl"><m>b^0 = 1</m>, <m>log_b 1 = 0</m>, <m>log_b b = 1</m></span></p>
+  <p style="font-size:14.5px"><span class="hl"><m>e^{ln x} = x</m>, <m>ln(e^x) = x</m></span></p>
+  <p style="font-size:14.5px"><span class="hl"><m>ln(x y) = ln x + ln y</m></span></p>
+  <p style="font-size:14.5px"><span class="hl"><m>ln \frac{x}{y} = ln x − ln y</m>, <m>ln x^n = n ln x</m></span></p>
+  <p style="font-size:14.5px"><span class="hl"><m>log_b a = \frac{ln a}{ln b}</m></span></p>
+ </div>
+ <svg class="fig" viewBox="0 0 360 150" id="sumMap"></svg>
+ <div class="cm"><div class="say d" data-mood="point"><div>Next: 10 Basic, 10 Standard, then the <b>Boss</b>. Write your answer on paper first, then tap.</div></div></div>
+</section>
+
+<!-- 33 review basic -->
+<section class="pg review" data-t="Review: Basic 01–10">
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>01 &nbsp;A price rises 8% a year. What is the yearly factor?</h4>
+  <div class="mc">
+   <button data-w="Only the rise: #0.08 · 100 = 8# dollars left from 100. You dropped the 100% you already had. Rule: a rise is 100% plus the percent.">0.08</button>
+   <button data-r="Keep 100% and add 8%: #1.08#. On 100 dollars that gives 108.">1.08</button>
+   <button data-w="You used the percent as a whole number: after 1 year 100 becomes 800, not 108. Check: #100 · 8 = 800#. Rule: 8% means 0.08, so the factor is 1.08.">8</button>
+  </div>
+ </div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>02 &nbsp;A drug has half-life 4 hours. 20 mg now. How much after 12 hours?</h4>
+  <div class="part"><button class="reveal" data-a="#12 ÷ 4 = 3# half-lives: #20 · (0.5)^3 = 2.5# mg.">Show solution</button></div>
+ </div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>03 &nbsp;What is <m>log_2 32</m>?</h4>
+  <div class="mc">
+   <button data-w="You divided: #32 ÷ 2 = 16#. Check: #2^{16} = 65536#, not 32. Rule: a log asks for the power, so count the 2s.">16</button>
+   <button data-r="#2^5 = 32#, so the power is 5.">5</button>
+   <button data-w="You counted one 2 too many: #2^6 = 64#. Check: #2^5 = 32#. Rule: count the 2s from #2^1 = 2#: 2, 4, 8, 16, 32 is five.">6</button>
+  </div>
+ </div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>04 &nbsp;Write <m>10^3 = 1000</m> as a log.</h4>
+  <div class="part"><button class="reveal" data-a="#log_{10} 1000 = 3#. The base stays the base, and the log answers with the power.">Show solution</button></div>
+ </div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>05 &nbsp;Solve <m>log_2 x = 5</m>.</h4>
+  <div class="mc">
+   <button data-w="You multiplied: #2 · 5 = 10#. Check: #log_2 10 ≈ 3.32#, not 5. Rule: #log_2 x = 5# means #x = 2^5 = 32#.">10</button>
+   <button data-w="You swapped base and power: #5^2 = 25#. Check: #log_2 25 ≈ 4.64#, not 5. Rule: the base of the log stays the base.">25</button>
+   <button data-r="Power form: #x = 2^5 = 32#.">32</button>
+  </div>
+ </div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>06 &nbsp;Find <m>log_5 \frac{1}{5}</m>.</h4>
+  <div class="part"><button class="reveal" data-a="#5^{−1} = \frac{1}{5}#, so the answer is −1.">Show solution</button></div>
+ </div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>07 &nbsp;What is <m>ln(e^4) − ln 1</m>?</h4>
+  <div class="mc">
+   <button data-w="You used #ln e = 1# for #ln(e^4)#: #1 − 0 = 1#. But #ln(e^4) = 4#, since the power on e is 4. Check: #e^4 ≈ 54.6#, and #ln 54.6 ≈ 4#. Rule: ln undoes #e^x#.">1</button>
+   <button data-r="#ln(e^4) = 4# and #ln 1 = 0#, so 4.">4</button>
+   <button data-w="You said #ln 1 = 1#: #4 − 1 = 3#. Check: #e^0 = 1#, so #ln 1 = 0#. Rule: the log of 1 is 0 in every base.">3</button>
+  </div>
+ </div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>08 &nbsp;Solve <m>e^x = 12</m>.</h4>
+  <div class="part"><button class="reveal" data-a="#x = ln 12 ≈ 2.485#.">Show solution</button></div>
+ </div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>09 &nbsp;Which equals <m>ln 6 + ln 5</m>?</h4>
+  <div class="mc">
+   <button data-w="You added inside: #ln 11 ≈ 2.40#, but #ln 6 + ln 5 ≈ 3.40#. Rule: a sum of logs multiplies the insides, never adds them.">ln 11</button>
+   <button data-r="Product law: #ln(6 · 5) = ln 30 ≈ 3.40#.">ln 30</button>
+   <button data-w="You wrote a power: #ln 6^5 = 5 ln 6 ≈ 8.96#, not #3.40#. Rule: plus outside means times inside, not a power.">ln 6⁵</button>
+  </div>
+ </div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>10 &nbsp;Expand <m>ln \frac{x^2}{3}</m>.</h4>
+  <div class="part"><button class="reveal" data-a="#ln x^2 − ln 3 = 2 ln x − ln 3#, for #x > 0#.">Show solution</button></div>
+ </div>
+</section>
+
+<!-- 34 standard 11-15 -->
+<section class="pg review" data-t="Review: Standard 11–15">
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>11 &nbsp;The curve <m>y = a · b^x</m> passes <m>(0, 4)</m> and <m>(2, 36)</m>. Find <m>y</m> at <m>x = 3</m>.</h4>
+  <div class="mc">
+   <button data-w="You treated it as a line: 4, 20, 36, 52. But exponential growth multiplies: #b^2 = 36 ÷ 4 = 9#, #b = 3#, so #4 · 27 = 108#. Rule: find the factor, not the difference.">52</button>
+   <button data-r="#a = 4#, #b^2 = 9#, #b = 3#: #4 · 3^3 = 108#.">108</button>
+   <button data-w="You used #b = 9# for one step: #36 · 9 = 324#. But 9 is the factor over two steps, so #b = 3#. Check: #36 · 3 = 108#. Rule: two steps give #b^2#.">324</button>
+  </div>
+ </div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>12 &nbsp;2000 dollars at 6% a year, compounded monthly, 5 years. Value?</h4>
+  <div class="part"><button class="reveal" data-a="#2000 (1 + \frac{0.06}{12})^{60} = 2000 · 1.005^{60} ≈ 2697.70# dollars.">Show solution</button></div>
+ </div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>13 &nbsp;Evaluate <m>log_6 4 + log_6 9</m>.</h4>
+  <div class="mc">
+   <button data-w="You added inside: #log_6 13 ≈ 1.43#. But a sum of logs multiplies inside: #log_6 36 = 2#. Rule: plus outside means times inside.">log₆ 13</button>
+   <button data-r="#log_6 (4 · 9) = log_6 36 = 2#, since #6^2 = 36#.">2</button>
+   <button data-w="You gave 36, the number inside, not its log. Check: #6^{36}# is huge, but #6^2 = 36#. Rule: after combining, still ask which power of 6 gives 36.">36</button>
+  </div>
+ </div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>14 &nbsp;Solve <m>e^{2x} = 9</m>. Give 3 decimals.</h4>
+  <div class="part"><button class="reveal" data-a="#2x = ln 9#, #x = \frac{ln 9}{2} ≈ 1.099#.">Show solution</button></div>
+ </div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>15 &nbsp;Solve <m>3^x = 7</m>.</h4>
+  <div class="mc">
+   <button data-w="You subtracted inside: #ln(7 − 3) = ln 4 ≈ 1.39#. Check: #3^{1.39} ≈ 4.6#, not 7. Rule: take ln of both sides: #x ln 3 = ln 7#.">ln 4</button>
+   <button data-w="You divided inside: #ln \frac{7}{3} ≈ 0.85#. Check: #3^{0.85} ≈ 2.5#, not 7. Rule: the answer is #\frac{ln 7}{ln 3}#, a quotient of two logs.">ln(7/3)</button>
+   <button data-r="#x ln 3 = ln 7#, so #x = \frac{ln 7}{ln 3} ≈ 1.771#.">ln 7 / ln 3</button>
+  </div>
+ </div>
+ <div class="cm"><div class="say j" data-mood="think"><div>Half way through Standard. Deep breath…</div></div></div>
+</section>
+
+<!-- 35 standard 16-20 -->
+<section class="pg review" data-t="Review: Standard 16–20">
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>16 &nbsp;The graph shows <m>y = log_b x</m>. Find the base <m>b</m>.</h4>
+  <svg class="fig" viewBox="0 0 360 170" id="revGraph"></svg>
+  <div class="part"><button class="reveal" data-a="The point #(9, 2)# means #log_b 9 = 2#, so #b^2 = 9# and #b = 3#.">Show solution</button></div>
+ </div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>17 &nbsp;What is the domain of <m>y = ln(4 − 2x)</m>?</h4>
+  <div class="mc">
+   <button data-w="You kept the sign when dividing by −2. Check #x = 3#: #4 − 6 = −2#, and ln of a negative does not exist. Rule: dividing by a negative flips the inequality.">x > 2</button>
+   <button data-r="#4 − 2x > 0#, so #2x &lt; 4#, #x &lt; 2#.">x &lt; 2</button>
+   <button data-w="You allowed the edge: at #x = 2#, #4 − 4 = 0#, and ln 0 does not exist. Rule: the inside must be strictly above 0, so use &lt; not ≤.">x ≤ 2</button>
+  </div>
+ </div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>18 &nbsp;Write <m>2 log 5 + log 4</m> as one log and give its value.</h4>
+  <div class="part"><button class="reveal" data-a="#log 25 + log 4 = log 100 = 2#.">Show solution</button></div>
+ </div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>19 &nbsp;A culture grows continuously at 5% an hour. How long to triple?</h4>
+  <div class="mc">
+   <button data-w="You divided 3 by the rate: #3 ÷ 0.05 = 60#. Check: #e^{0.05 · 60} = e^3 ≈ 20#, not 3. Rule: take ln first: #t = \frac{ln 3}{0.05}#.">60 h</button>
+   <button data-w="That is the doubling time: #\frac{ln 2}{0.05} ≈ 13.9#. Check: #e^{0.05 · 13.9} ≈ 2#, not 3. Rule: put the target 3 inside ln.">13.9 h</button>
+   <button data-r="#e^{0.05 t} = 3#, #t = \frac{ln 3}{0.05} ≈ 22.0# hours.">22.0 h</button>
+  </div>
+ </div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>20 &nbsp;Solve <m>log_2 x + log_2 (x − 3) = 2</m>.</h4>
+  <div class="part"><button class="reveal" data-a="#x(x − 3) = 4#, #x^2 − 3x − 4 = 0#, #(x − 4)(x + 1) = 0#. #x = −1# gives log of a negative, so #x = 4#. Check: #2 + 0 = 2#.">Show solution</button></div>
+ </div>
+</section>
+
+<!-- 36 boss -->
+<section class="pg review boss" data-t="Boss battle and chapter clear">
+ <div class="strip"><div class="n">☠</div><div><small>Challenge · Boss battle</small><h1>The Log Ogre</h1></div></div>
+ <div class="cm">
+  <span class="nar">A shadow swinging a log (the wooden kind)</span>
+  <svg class="fig" viewBox="0 0 360 150" id="ogre"></svg>
+  <div class="hp" data-hits="5">BOSS HP <i></i></div>
+  <div class="say d" data-mood="point"><div>Five hits. Each correct answer takes one bar. Go!</div></div>
+ </div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>21 &nbsp;Solve <m>e^{2x} − 3 e^x − 4 = 0</m>.</h4>
+  <div class="mc">
+   <button data-w="You kept #u = −1#: #e^x = −1# never happens, since #e^x > 0#. Only #u = 4# works. Rule: an exponential is always positive.">ln 4 or ln(−1)</button>
+   <button data-r="#u = e^x#: #(u − 4)(u + 1) = 0#. Only #u = 4# is positive, so #x = ln 4#.">ln 4</button>
+   <button data-w="You solved for #u# and stopped: #u = 4# is #e^x#, not #x#. Check: #e^4 ≈ 54.6#, not 4. Rule: return from #u# to #x# with ln.">4</button>
+  </div>
+ </div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>22 &nbsp;Solve <m>ln x + ln(x − 3) = ln 10</m>.</h4>
+  <div class="part"><button class="reveal" data-a="#x(x − 3) = 10#, #x^2 − 3x − 10 = 0#, #(x − 5)(x + 2) = 0#. #x = −2# is rejected, so #x = 5#.">Show solution</button></div>
+ </div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>23 &nbsp;If <m>log_2 3 = p</m>, write <m>log_2 24</m> with <m>p</m>.</h4>
+  <div class="mc">
+   <button data-w="You multiplied: #8p#. But #24 = 8 · 3#, and a product adds logs: #log_2 8 + log_2 3 = 3 + p#. Check: #p ≈ 1.585#, so #3 + p ≈ 4.585#. Rule: times becomes plus.">8p</button>
+   <button data-r="#log_2 (8 · 3) = log_2 8 + log_2 3 = 3 + p#.">3 + p</button>
+   <button data-w="You multiplied the two logs: #log_2 8 · log_2 3 = 3p ≈ 4.75#. But #log_2 24 ≈ 4.585 = 3 + p#. Check: #3p = log_2 27#, not #log_2 24#. Rule: a product inside adds the logs, it never multiplies them.">3p</button>
+  </div>
+ </div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>24 &nbsp;A 100 mg dose of caffeine halves every 5 hours. When is 30 mg left?</h4>
+  <div class="part"><button class="reveal" data-a="#(0.5)^{t/5} = 0.3#, #\frac{t}{5} ln 0.5 = ln 0.3#, #t = 5 · \frac{ln 0.3}{ln 0.5} ≈ 8.7# hours.">Show solution</button></div>
+ </div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>25 &nbsp;Which is largest: <m>ln 10</m>, <m>log_2 10</m> or <m>log_{10} 10</m>?</h4>
+  <div class="mc">
+   <button data-w="You picked the famous base e, but e ≈ 2.72 is bigger than 2. #ln 10 ≈ 2.30# while #log_2 10 ≈ 3.32#. Check: #2^3 = 8# is still under 10, but #e^3 ≈ 20# is past it. Rule: for a number above 1 (bases above 1), a smaller base needs a bigger power.">ln 10</button>
+   <button data-r="#log_2 10 ≈ 3.32#, #ln 10 ≈ 2.30#, #log_{10} 10 = 1#. The smallest base needs the biggest power.">log₂ 10</button>
+   <button data-w="#log_{10} 10 = 1#, the smallest of the three. The base 10 needs only one copy. Rule: #log_b b = 1#, and a bigger base gives a smaller log.">log₁₀ 10</button>
+  </div>
+ </div>
+ <div class="cm clear">
+  <svg class="fig" viewBox="0 0 360 150" id="clear"></svg>
+  <span class="sfx">Chapter clear!</span>
+  <div class="say j" data-mood="cheer"><div>A log is just a power asking to be named. I can do this!</div></div>
+  <div class="say d" data-mood="cheer"><div>Stars so far: <b class="startotal">0</b>. Next week: limits.</div></div>
+ </div>
+</section>
+
+</div>
+<nav id="bar"><button id="prev">‹</button><button id="cbtn">Contents</button><span id="pno"></span><button class="nx" id="next">Next ›</button></nav>
+<div id="toc"><div><h3>Contents</h3><div id="tocl"></div></div></div>
+<script src="book.js"></script>
+<script src="toon.js"></script>
+<script>
+/* chapter 2 pictures */
+const w2_C={red:'#ef5f6b',blue:'#2f7de1',teal:'#16a39a',sun:'#ffc93c',dim:'#9aa3b2',violet:'#7a5cd6',green:'#2e9e5b'};
+const w2_H=id=>+document.getElementById(id).viewBox.baseVal.height;
+/* axes of plot() without its curve */
+function w2_axes(id,x0,x1,y0,y1,xs,ys){const p=plot(id,()=>0,x0,x1,y0,y1);p.svg=p.svg.replace(/<path d="[^"]*" fill="none" stroke="#2f7de1"[^>]*>/,'');
+ p.svg+=plotTicks(p,w2_H(id),(xs||[]).map(v=>[v,String(v).replace('-','−')]),(ys||[]).map(v=>[v,String(v).replace('-','−')]));p.y0=y0;p.y1=y1;return p}
+/* a curve that stops where it leaves the picture */
+function w2_curve(p,f,a,b,col,w=3,dash=''){let d='',on=false;for(let k=0;k<=400;k++){const x=a+(b-a)*k/400,y=f(x);if(!isFinite(y)||y<p.y0||y>p.y1){on=false;continue}d+=(on?'L':'M')+p.X(x).toFixed(1)+' '+p.Y(y).toFixed(1);on=true}
+ return stroke(d,col,w,dash?`stroke-dasharray="${dash}"`:'')}
+const w2_box=(x,y,w,h,fill,t,o={})=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" fill="${fill}" stroke="#1d2433" stroke-width="1.6"/>`+(t?label(x+w/2,y+h/2+4,t,o):'');
+
+/* cover: doubling steps up to a rocket */
+{let s=bg(200,'#eaf4ff');[1,2,4,8,16,32].forEach((v,i)=>{const h=v*4.6+10,x=20+i*44;s+=w2_box(x,182-h,36,h,['#ffd9b8','#ffc93c','#ffb3a1','#9be7dd','#37c6b6','#7a5cd6'][i])+label(x+18,196,v,{s:12})});
+ s+=`<circle cx="70" cy="42" r="20" fill="#dfe4ee" stroke="#1d2433" stroke-width="2"/><circle cx="63" cy="36" r="4" fill="#c2c9d8"/><circle cx="78" cy="49" r="3" fill="#c2c9d8"/>`+label(70,76,'Moon?',{s:11});
+ s+=arrow(190,84,226,40,w2_C.red,3)+label(262,20,'×2 ×2 ×2',{s:17,c:w2_C.red});S('coverArt',s+toonAt('j','wow',104,30,.9))}
+
+/* allowance */
+{let s=bg(170)+label(90,20,'Plan A: +10 a day',{c:w2_C.blue})+label(270,20,'Plan B: ×2 a day',{c:w2_C.red});
+ for(let i=0;i<5;i++){s+=w2_box(24+i*28,140-(i+1)*14,22,(i+1)*14,'#cfe2fb')+label(35+i*28,156,(i+1)*10,{s:10})}
+ [1,2,4,8,16].forEach((v,i)=>{const h=v*5+6;s+=w2_box(204+i*28,140-h,22,h,'#fcd5d9')+label(215+i*28,156,v+'¢',{s:10})});S('allow',s)}
+
+/* adding vs multiplying */
+{const p=w2_axes('addmul',0,6,0,66,[1,2,3,4,5,6],[16,32,48,64]);S('addmul',p.svg+w2_curve(p,x=>2*x,0,6,w2_C.blue)+w2_curve(p,x=>2**x,0,6,w2_C.red)+[1,2,3,4,5,6].map(x=>plotDot(p,x,2**x)+plotDot(p,x,2*x,w2_C.blue)).join('')+label(p.X(4.6),p.Y(46),'y = 2ˣ',{c:w2_C.red})+label(p.X(5.6),p.Y(16),'y = 2x',{c:w2_C.blue}))}
+
+/* percent bar */
+{let s=bg(130)+label(160,20,'start: 100%',{s:12})+w2_box(30,28,260,26,'#cfe2fb','100%');
+ s+=label(167,76,'after +5%: 105%, so × 1.05',{s:12})+w2_box(30,84,260,26,'#cfe2fb','100%')+w2_box(292,84,40,26,'#ffc93c','+5%',{s:11});S('percent',s)}
+
+/* three bases */
+{const p=w2_axes('three',-3,3,0,8,[-2,-1,1,2],[2,4,6,8]);S('three',p.svg+w2_curve(p,x=>2**x,-3,3,w2_C.red)+w2_curve(p,x=>3**x,-3,3,w2_C.violet)+w2_curve(p,x=>.5**x,-3,3,w2_C.blue)+plotDot(p,0,1,'#ffc93c')+label(p.X(.6),p.Y(1)+2,'(0, 1)',{a:'',halo:true})+label(p.X(2.5),p.Y(4),'2ˣ',{c:w2_C.red,s:14})+label(p.X(1.4),p.Y(6.8),'3ˣ',{c:w2_C.violet,s:14})+label(p.X(-2.6),p.Y(4),'0.5ˣ',{c:w2_C.blue,s:14}))}
+
+/* half-life pills */
+{let s=bg(160);[80,40,20,10].forEach((v,i)=>{const x=34+i*86,h=v*1.2;s+=w2_box(x,122-h,46,h,'#fcd5d9')+label(x+23,114-h,v+' mg')+label(x+23,140,i*3+' h',{s:11});if(i<3)s+=arrow(x+50,100,x+80,100,w2_C.teal)+label(x+65,92,'½',{c:w2_C.teal,s:14})});S('halves',s)}
+
+/* shifted curves */
+{const p=w2_axes('shift',-4,4,-6,8,[-2,2],[-4,-2,2,4,6]);S('shift',p.svg+w2_curve(p,x=>2**x,-4,4,w2_C.dim,3,'5 4')+w2_curve(p,x=>2**x+2,-4,4,w2_C.red)+w2_curve(p,x=>2**(x-2),-4,4,w2_C.blue)+w2_curve(p,x=>-(2**x),-4,4,w2_C.violet)+plotSeg(p,-4,2,4,2,w2_C.green,1.8,'4 4')+label(p.X(-2.4),p.Y(2)+16,'y = 2',{c:w2_C.green,halo:true})+label(p.X(-1),p.Y(4),'2ˣ + 2',{c:w2_C.red})+label(p.X(3.4),p.Y(1.1),'2ˣ⁻²',{c:w2_C.blue,halo:true})+label(p.X(3),p.Y(-4),'−2ˣ',{c:w2_C.violet})+label(p.X(3.05),p.Y(5),'2ˣ',{c:'#5b6576',halo:true}))}
+
+/* views doubling */
+{let s=bg(160);[1,2,4,8].forEach((v,i)=>{const x=20+i*88;s+=w2_box(x,30,66,88,'#fff')+label(x+33,136,'day '+i,{s:11});for(let k=0;k<v;k++){s+=`<circle cx="${x+17+(k%3)*16}" cy="${48+Math.floor(k/3)*20}" r="6" fill="#ffc93c" stroke="#1d2433" stroke-width="1.2"/>`}if(i<3)s+=arrow(x+68,74,x+86,74,w2_C.red)});s+=label(180,18,'views: 1, 2, 4, 8',{s:13});S('views',s)}
+
+/* the loop */
+{let s=bg(170)+label(108,98,'log',{s:34})+label(150,108,'2',{s:24})+label(194,98,'8',{s:34})+label(228,97,'=',{s:30})+label(262,98,'3',{s:34});
+ s+=`<circle cx="150" cy="100" r="14" fill="none" stroke="#ef5f6b" stroke-width="2.5"/><circle cx="262" cy="86" r="19" fill="none" stroke="#2f7de1" stroke-width="2.5"/><circle cx="194" cy="86" r="19" fill="none" stroke="#16a39a" stroke-width="2.5"/>`;
+ s+=stroke('M150 115Q205 160 256 108',w2_C.red,2.5)+arrow(251,115,258,106,w2_C.red)+stroke('M258 66Q228 28 198 64',w2_C.blue,2.5)+arrow(203,58,197,66,w2_C.blue);
+ s+=label(110,142,'① base',{c:w2_C.red})+label(228,30,'② power',{c:w2_C.blue})+label(160,56,'③ number',{c:w2_C.teal})+label(310,148,'2³ = 8',{s:16});S('loop',s)}
+
+/* ladder of powers of 3 */
+{let s=bg(120);[['3⁻¹','⅓'],['3⁰','1'],['3¹','3'],['3²','9'],['3³','27']].forEach(([p,v],i)=>{const x=10+i*70;s+=w2_box(x,40,60,48,i===1?'#fff6d9':'#fff')+label(x+30,62,v,{s:18})+label(x+30,80,p,{s:12,c:w2_C.violet});if(i<4){s+=arrow(x+78,28,x+48,28,w2_C.red,2)+label(x+65,18,'÷3',{s:11,c:w2_C.red})}});s+=label(180,108,'step left: divide by 3',{s:11,c:'#5b6576'});S('ladder',s)}
+
+/* mirror */
+{const p=w2_axes('mirror',-2,10,-2,9,[2,4,8],[2,4,8]);S('mirror',p.svg+w2_curve(p,x=>x,-2,9,w2_C.dim,2,'5 4')+w2_curve(p,x=>2**x,-2,10,w2_C.red)+w2_curve(p,x=>Math.log2(x),.05,10,w2_C.blue)+plotDot(p,3,8)+plotDot(p,8,3,w2_C.blue)+label(p.X(3)+10,p.Y(8)+4,'(3, 8)',{a:'',halo:true})+label(p.X(8),p.Y(3)-10,'(8, 3)',{halo:true})+label(p.X(1.2),p.Y(6),'2ˣ',{c:w2_C.red,s:14})+label(p.X(5.8),p.Y(3.6),'log₂ x',{c:w2_C.blue,s:13}))}
+
+/* memory tricks */
+{let s=bg(130)+w2_box(10,14,108,100,'#e3f6f4')+w2_box(126,14,108,100,'#fff6d9')+w2_box(242,14,108,100,'#f0ebff');
+ s+=label(64,38,'LOG =',{s:15})+label(64,62,'“which',{s:14,c:w2_C.teal})+label(64,82,'power?”',{s:14,c:w2_C.teal});
+ s+=label(180,38,'BASE',{s:15})+label(180,62,'stays the',{s:13})+label(180,82,'base ⚓',{s:13,c:'#b07800'});
+ s+=label(296,38,'INSIDE',{s:15})+label(296,62,'must be',{s:13})+label(296,82,'above 0',{s:15,c:w2_C.violet});S('tricks',s)}
+
+/* quake scale */
+{let s=bg(100);[5,6,7].forEach((v,i)=>{const x=40+i*110;s+=label(x+20,90,'magnitude '+v,{s:11});let d=`M${x-22} 50`;const a=[5,14,30][i];for(let k=0;k<8;k++)d+=`L${x-22+k*11+6} ${50+(k%2?a:-a)}`;s+=stroke(d,[w2_C.teal,'#b07800',w2_C.red][i],2.5);s+=label(x+20,16,['×1','×10','×100'][i],{s:13})});S('quake',s)}
+
+/* domain */
+{const p=w2_axes('domain',-1,10,-4,4,[3,4,7],[-2,2]);S('domain',p.svg+w2_curve(p,x=>Math.log2(x),.02,10,w2_C.dim,2.5,'5 4')+w2_curve(p,x=>Math.log2(x-3),3.02,10,w2_C.red)+plotSeg(p,3,-4,3,4,w2_C.green,2,'5 4')+label(p.X(3)+6,p.Y(3.4),'wall x = 3',{a:'',c:w2_C.green,halo:true})+plotDot(p,4,0)+plotDot(p,7,2)+label(p.X(7),p.Y(2)-10,'(7, 2)',{halo:true})+label(p.X(8.8),p.Y(1.6),'log₂(x − 3)',{c:w2_C.red,halo:true})+label(p.X(1.4),p.Y(1.8),'log₂ x',{c:'#5b6576'}))}
+
+/* bank slices */
+{let s=bg(150);[['once','2.00',2],['twice','2.25',2.25],['4 times','2.44',2.44],['monthly','2.61',2.61]].forEach(([n,t,v],i)=>{const x=24+i*86,h=v*34;s+=w2_box(x,120-h,50,h,['#cfe2fb','#9be7dd','#ffc93c','#fcd5d9'][i])+label(x+25,112-h,t)+label(x+25,138,n,{s:11})});S('bank',s)}
+
+/* e limit */
+{const p=w2_axes('eLim',0,13,0,3.3,[2,4,6,8,10,12],[1,2,3]);S('eLim',p.svg+plotSeg(p,0,Math.E,13,Math.E,w2_C.green,2.5,'6 4')+w2_curve(p,x=>(1+1/x)**x,.3,13,w2_C.red)+[1,2,4,12].map(n=>plotDot(p,n,(1+1/n)**n)).join('')+label(p.X(9.5),p.Y(Math.E)-7,'e ≈ 2.718',{c:w2_C.green})+label(p.X(5),p.Y(1.8),'(1 + 1/n)ⁿ',{c:w2_C.red}))}
+
+/* undo circle */
+{let s=bg(110)+w2_box(20,36,70,38,'#cfe2fb','x',{s:18})+w2_box(270,36,70,38,'#fcd5d9','eˣ',{s:18});
+ s+=stroke('M92 42Q180 4 266 40',w2_C.red,2.5)+arrow(258,36,268,42,w2_C.red)+label(180,18,'raise e to it',{c:w2_C.red});
+ s+=stroke('M268 70Q180 108 94 72',w2_C.blue,2.5)+arrow(102,76,92,70,w2_C.blue)+label(180,104,'take ln',{c:w2_C.blue});S('undo',s)}
+
+/* doubling time */
+{const p=w2_axes('dbl',0,25,0,4,[5,10,15,20,25],[1,2,3,4]);let s=p.svg+plotSeg(p,0,2,25,2,w2_C.green,2,'5 4');[[.04,w2_C.blue,'4%'],[.07,w2_C.red,'7%']].forEach(([r,c,n])=>{const t=Math.log(2)/r;s+=w2_curve(p,x=>Math.exp(r*x),0,25,c)+plotDot(p,t,2,c)+plotSeg(p,t,0,t,2,c,1.5,'3 3')+label(p.X(n==='4%'?23:14),p.Y(n==='4%'?2.95:3.3),n,{c,s:13})});
+ S('dbl',s+label(p.X(10),p.Y(2)-24,'9.9 years',{c:w2_C.red,halo:true})+label(p.X(19.5),p.Y(1.55),'17.3 years',{c:w2_C.blue,halo:true}))}
+
+/* coffee cooling */
+{const p=w2_axes('coffee',0,30,0,100,[10,20,30],[20,40,90]);const f=t=>20+70*Math.exp(-.1*t),t=10*Math.log(3.5);S('coffee',p.svg+plotSeg(p,0,20,30,20,w2_C.green,2,'5 4')+w2_curve(p,f,0,30,w2_C.red)+plotDot(p,0,90)+plotDot(p,t,40)+label(p.X(t)+8,p.Y(40)-8,'(12.5, 40)',{a:'',halo:true})+label(p.X(5),p.Y(20)-7,'room 20°C',{c:w2_C.green}))}
+
+/* two keys */
+{let s=bg(100)+w2_box(14,20,156,62,'#e8f1fd')+w2_box(190,20,156,62,'#fdecee');
+ s+=label(92,42,'x in the power',{s:12})+label(92,68,'use ln 🔑',{s:16,c:w2_C.blue})+label(268,42,'x inside ln',{s:12})+label(268,68,'use e 🔑',{s:16,c:w2_C.red});S('two',s)}
+
+/* blocks: 3 twos + 2 twos */
+{let s=bg(130);const row=(x,n,c,t)=>{for(let i=0;i<n;i++)s+=w2_box(x+i*30,36,26,30,c,'2');s+=label(x+n*15-2,88,t,{s:13})};row(20,3,'#fcd5d9','8 → 3');row(150,2,'#cfe2fb','4 → 2');
+ s+=label(128,57,'×',{s:20})+label(232,57,'=',{s:20});for(let i=0;i<5;i++)s+=w2_box(248+(i%3)*30,20+Math.floor(i/3)*34,26,30,i<3?'#fcd5d9':'#cfe2fb','2');s+=label(290,108,'32 → 5',{s:13})+label(180,122,'3 + 2 = 5',{s:14,c:w2_C.violet});S('blocks',s)}
+
+/* two scales: numbers and their log base 2 */
+{let s=bg(150)+stroke('M20 62H340',w2_C.blue,3)+stroke('M20 100H340',w2_C.red,3);
+ [1,2,4,8,16,32].forEach((v,i)=>{const x=30+i*60;s+=stroke(`M${x} 54V70M${x} 92V108`,INK,2)+label(x,48,v,{s:14,c:w2_C.blue})+label(x,126,i,{s:14,c:w2_C.red})});
+ s+=arrow(210,30,330,30,w2_C.violet)+label(270,20,'× 4',{s:13,c:w2_C.violet})+arrow(210,140,330,140,w2_C.violet)+label(270,135,'+ 2',{s:13,c:w2_C.violet})+label(100,26,'8 × 4 = 32',{s:13})+label(100,144,'3 + 2 = 5',{s:13});S('slide',s)}
+
+/* power comes down */
+{let s=bg(120)+label(90,68,'log x³',{s:30})+arrow(150,58,206,58,w2_C.red,3)+label(280,68,'3 log x',{s:30});
+ s+=stroke('M128 40Q170 0 232 42',w2_C.violet,2.5)+arrow(224,36,233,44,w2_C.violet)+label(180,100,'the small 3 jumps to the front',{s:12,c:'#5b6576'});S('drop',s)}
+
+/* fake law picture */
+{const p=w2_axes('fake',0,8,0,4.4,[1,2,4,6],[1,2,3,4]);S('fake',p.svg+w2_curve(p,x=>Math.log(6+x),0,8,w2_C.blue)+w2_curve(p,x=>Math.log(6)+Math.log(x),.05,8,w2_C.red)+plotDot(p,6,Math.log(12),w2_C.blue)+plotDot(p,6,Math.log(36))+label(p.X(1.6),p.Y(2.65),'ln(6 + x)',{c:w2_C.blue})+label(p.X(4),p.Y(3.75),'ln 6 + ln x',{c:w2_C.red})+label(p.X(6),p.Y(.6),'not the same!',{s:12}))}
+
+/* recipe */
+{let s=bg(120);[['× inside','+ outside','#e3f6f4'],['÷ inside','− outside','#fff6d9'],['xⁿ inside','n in front','#f0ebff']].forEach(([a,b,c],i)=>{const x=10+i*116;s+=w2_box(x,20,108,80,c)+label(x+54,44,a,{s:14})+arrow(x+54,52,x+54,68,w2_C.red,2)+label(x+54,90,b,{s:14,c:w2_C.violet})});S('recipe',s)}
+
+/* false answer */
+{const p=w2_axes('extra',-5,7,-3,6,[-2,2,4,6],[-2,3,5]);const L=Math.log2;S('extra',p.svg+w2_curve(p,x=>L(x*(x-2)),-5,7,w2_C.dim,2.5,'5 4')+w2_curve(p,x=>L(x)+L(x-2),2.01,7,w2_C.red)+plotSeg(p,-5,3,7,3,w2_C.green,2,'6 4')+plotDot(p,4,3)+plotDot(p,-2,3,'#fff')+label(p.X(-2),p.Y(3)-10,'x = −2: fake',{halo:true})+label(p.X(4),p.Y(3)-10,'x = 4: real',{c:w2_C.red,halo:true}))}
+
+/* quadratic in e^x */
+{const p=w2_axes('quad',-1,1.6,-1,3,[1],[1,2]);const f=x=>Math.exp(2*x)-5*Math.exp(x)+6;S('quad',p.svg+w2_curve(p,f,-1,1.6,w2_C.red)+plotDot(p,Math.log(2),0)+plotDot(p,Math.log(3),0)+label(p.X(Math.log(2))-6,p.Y(0)+22,'ln 2',{halo:true})+label(p.X(Math.log(3))+10,p.Y(0)-8,'ln 3',{halo:true})+label(p.X(.65),p.Y(2.6),'y = e²ˣ − 5eˣ + 6',{c:w2_C.red}))}
+
+/* explore scales */
+{let s=bg(150);for(let i=0;i<2;i++){const x=40+i*70;s+=w2_box(x,50,46,72,'#5b6576')+`<circle cx="${x+23}" cy="70" r="9" fill="#cfd6e2"/><circle cx="${x+23}" cy="100" r="15" fill="#cfd6e2" stroke="#1d2433" stroke-width="2"/>`;s+=stroke(`M${x+52} 66q8 20 0 40`,w2_C.red,2.5)}
+ s+=w2_box(214,40,130,70,'#fff')+label(279,62,'decibels',{s:12})+label(279,92,'90 → 93 dB',{s:17,c:w2_C.red})+label(110,138,'2 speakers: twice the power',{s:12});S('scales',s)}
+
+/* tech tool */
+{const b=document.getElementById('w2b'),k=document.getElementById('w2k');const draw=()=>{const B=+b.value,K=+k.value,Y=B**K,p=w2_axes('tool',-3,9,-3,9,[-2,2,4,6,8],[-2,2,4,6,8]);
+  let s=p.svg+w2_curve(p,x=>x,-3,9,w2_C.dim,2,'5 4')+w2_curve(p,x=>B**x,-3,9,w2_C.red)+w2_curve(p,x=>Math.log(x)/Math.log(B),.001,9,w2_C.blue);
+  const inside=Y<=9;if(inside)s+=plotSeg(p,K,Y,Y,K,'#7a5cd6',1.5,'3 3')+plotDot(p,K,Y)+plotDot(p,Y,K,w2_C.blue);else s+=label(p.X(3),p.Y(-2),'dot is above the picture',{halo:true});
+  S('tool',s);const f=v=>String(+v.toFixed(2)).replace('-','−');
+  const set=(id,t)=>document.getElementById(id).textContent=t;set('w2bv',f(B));set('w2kv',f(K));set('w2y',f(Y));set('w2l',f(K));set('w2c',f(Math.log(Y)/Math.log(B)));set('w2p',`(${f(K)}, ${f(Y)})`)};
+ b.oninput=k.oninput=draw;draw()}
+
+/* review map */
+{let s=bg(150)+w2_box(12,54,96,42,'#cfe2fb','power bᶜ = a',{s:12})+w2_box(132,54,96,42,'#e3f6f4','log_b a = c',{s:12})+w2_box(252,54,96,42,'#fff6d9','ln: base e',{s:12});
+ s=s.replace('log_b a = c','log<tspan dy="3" font-size="9">b</tspan><tspan dy="-3"> a = c</tspan>')+arrow(108,66,130,66,w2_C.red)+arrow(132,86,110,86,w2_C.blue)+arrow(228,75,250,75,w2_C.teal);
+ s+=label(60,30,'growth a·bˣ',{s:12})+arrow(60,36,60,52)+label(180,128,'laws: × → +,  ÷ → −',{s:12})+arrow(180,116,180,98)+label(300,30,'continuous Peʳᵗ',{s:11})+arrow(300,52,300,36);S('sumMap',s)}
+
+/* review graph */
+{const p=w2_axes('revGraph',0,12,-2,3,[1,3,9],[1,2]);S('revGraph',p.svg+w2_curve(p,x=>Math.log(x)/Math.log(3),.12,12,w2_C.blue)+plotDot(p,1,0)+plotDot(p,9,2)+label(p.X(9),p.Y(2)-10,'(9, 2)',{halo:true})+label(p.X(1)+8,p.Y(0)+28,'(1, 0)',{a:''}))}
+
+/* boss */
+{let s=bg(150,'#2b2b45');s+=`<path d="M110 148q0-70 70-70t70 70z" fill="#7a5cd6" stroke="#1d2433" stroke-width="3"/><circle cx="180" cy="66" r="38" fill="#9a80e0" stroke="#1d2433" stroke-width="3"/><path d="M148 44l-16-28 34 18M212 44l16-28-34 18" fill="#ffc93c" stroke="#1d2433" stroke-width="2.5"/><circle cx="166" cy="60" r="8" fill="#fff"/><circle cx="194" cy="60" r="8" fill="#fff"/><circle cx="167" cy="62" r="3.5"/><circle cx="193" cy="62" r="3.5"/><path d="M156 46l18 7M204 46l-18 7" stroke="#1d2433" stroke-width="4" stroke-linecap="round"/><path d="M162 84q18-10 36 0l-6 10-6-8-6 8-6-8-6 8z" fill="#fff" stroke="#1d2433" stroke-width="2"/><rect x="262" y="40" width="30" height="100" rx="12" fill="#a8743f" stroke="#1d2433" stroke-width="3" transform="rotate(18 277 90)"/>`;
+ s+=label(60,60,'log?!',{s:24,c:'#ffc93c'})+label(310,30,'ln?!',{s:22,c:'#ef5f6b'});S('ogre',s)}
+
+/* chapter clear */
+{let s=bg(150,'#fff6d9')+toonAt('j','cheer',80,50,1.2)+toonAt('d','cheer',190,50,1.2);[[30,30,'★'],[330,40,'★'],[180,30,'★'],[50,110,'log'],[320,110,'ln']].forEach(([x,y,t])=>s+=label(x,y,t,{s:22,c:'#e79b00'}));S('clear',s)}
+</script>
+</body>
+</html>
