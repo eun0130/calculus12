@@ -1,0 +1,962 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Chapter 10: Integrals</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=STIX+Two+Text:ital,wght@0,500;1,500&family=Bangers&display=swap">
+<link rel="stylesheet" href="book.css">
+</head>
+<body>
+<div id="book">
+
+<!-- 1 -->
+<section class="pg" data-t="Cover">
+ <div class="cm cover">
+  <span class="six" style="font-size:72px">10</span>
+  <span class="ep">CHAPTER 10</span>
+  <h1>Integrals</h1>
+  <p style="color:#1d2433;font-weight:700">Thin slices that add up to a whole</p>
+  <svg class="fig" viewBox="0 0 360 200" id="coverArt"></svg>
+ </div>
+ <div class="quote">A broken car shows its speed but not its distance. Can you still find how far it went?<small>You will answer this on page 25.</small></div>
+ <div class="cast">
+  <div><svg viewBox="0 0 80 80" data-who="j" data-mood="happy"></svg><span><b>Jun</b><br>Grade 12. Can differentiate. Now wants to go back.</span></div>
+  <div><svg viewBox="0 0 80 80" data-who="d" data-mood="proud"></svg><span><b>Professor Delta</b><br>A cat shaped like Δ, the sign for “change”.</span></div>
+ </div>
+ <div class="mapc">
+  <div><b>01</b>Antiderivatives ★<em style="margin-left:auto;color:var(--dim);font-style:normal;white-space:nowrap">p. 3</em></div>
+  <div><b>02</b>Riemann sums<em style="margin-left:auto;color:var(--dim);font-style:normal;white-space:nowrap">p. 11</em></div>
+  <div><b>03</b>Trapezoids and definite integrals<em style="margin-left:auto;color:var(--dim);font-style:normal;white-space:nowrap">p. 17</em></div>
+  <div><b>04</b>The fundamental theorem<em style="margin-left:auto;color:var(--dim);font-style:normal;white-space:nowrap">p. 24</em></div>
+  <div><b style="color:var(--coral)">✦</b>Explore: the water tank<em style="margin-left:auto;color:var(--dim);font-style:normal;white-space:nowrap">p. 30</em></div>
+  <div><b style="color:var(--blue)">⚙</b>Tech tool: slice it<em style="margin-left:auto;color:var(--dim);font-style:normal;white-space:nowrap">p. 31</em></div>
+  <div><b style="color:var(--violet)">✔</b>Review and boss battle<em style="margin-left:auto;color:var(--dim);font-style:normal;white-space:nowrap">p. 32</em></div>
+ </div>
+ <div class="hint">Swipe left or tap Next to turn the page →</div>
+</section>
+
+<!-- 2 -->
+<section class="pg" data-t="Get ready">
+ <div class="cm">
+  <span class="nar">Road trip, evening</span>
+  <div class="say j" data-mood="confused"><div>The distance counter is broken! I only have the speed dial. How far have we driven?</div></div>
+  <div class="say d" data-mood="happy"><div>You need to run a derivative <b>backwards</b>. First, eight quick warm-ups. Tap to check.</div></div>
+ </div>
+ <div class="ready"><div class="from">Chapter 5 · <a href="../lesson.html#d21">Power rule</a></div><h4>1 &nbsp;Find <m>\frac{d}{dx} x^5</m>.</h4><div class="part"><button class="reveal" data-a="#5x^4#: the 5 comes down, the power drops by one.">Show answer</button></div></div>
+ <div class="ready"><div class="from">Chapter 1 · <a href="../lesson.html#d4">Negative and fraction powers</a></div><h4>2 &nbsp;Write <m>\sqrt{x}</m> and <m>\frac{1}{x^2}</m> as powers.</h4><div class="part"><button class="reveal" data-a="#x^{1/2}# and #x^{−2}#.">Show answer</button></div></div>
+ <div class="ready"><div class="from">Chapter 7 · <a href="../lesson.html#d32">ln x</a></div><h4>3 &nbsp;Find <m>\frac{d}{dx} ln x</m>.</h4><div class="part"><button class="reveal" data-a="#\frac{1}{x}#, for #x > 0#.">Show answer</button></div></div>
+ <div class="ready"><div class="from">Chapter 7 · <a href="../lesson.html#d31">e to the x</a></div><h4>4 &nbsp;Find <m>\frac{d}{dx} e^x</m>.</h4><div class="part"><button class="reveal" data-a="#e^x#. It is its own derivative.">Show answer</button></div></div>
+ <div class="ready"><div class="from">Chapter 5 · <a href="../lesson.html#d23">Sums of derivatives</a></div><h4>5 &nbsp;Find <m>\frac{d}{dx}(\frac{x^3}{3} + 7)</m>.</h4><div class="part"><button class="reveal" data-a="#x^2#. The 3 cancels and the constant 7 vanishes.">Show answer</button></div></div>
+ <div class="ready"><div class="from">Chapter 1 · <a href="../lesson.html#d1">Function values</a></div><h4>6 &nbsp;<m>f(x) = x^2</m>. Find <m>f(0.5)</m> and <m>f(1.5)</m>.</h4><div class="part"><button class="reveal" data-a="#0.25# and #2.25#. On a graph, these are heights.">Show answer</button></div></div>
+ <div class="ready"><div class="from">Chapter 4 · <a href="../lesson.html#d18">Average rate</a></div><h4>7 &nbsp;A car drives 60 km each hour for 3 hours. How far?</h4><div class="part"><button class="reveal" data-a="#60 × 3 = 180# km. Rate times time. It is also the area of a 60 by 3 rectangle.">Show answer</button></div></div>
+ <div class="ready"><div class="from">Chapter 3 · <a href="../lesson.html#d11">Circles</a></div><h4>8 &nbsp;Area of a triangle (base 4, height 3) and of a circle of radius 2?</h4><div class="part"><button class="reveal" data-a="Triangle: #\frac{1}{2} · 4 · 3 = 6#. Circle: #π · 2^2 = 4π#.">Show answer</button></div></div>
+ <div class="cm"><div class="say j" data-mood="proud"><div>All eight! So going backwards can't be hard.</div></div>
+ <div class="say d" data-mood="point"><div>It is a puzzle: <i>which function had this derivative?</i> Turn the page.</div></div></div>
+</section>
+
+<!-- 3 -->
+<section class="pg" data-t="01 Antiderivatives" data-day="d46" data-ep="1">
+ <div class="strip"><div class="n">01</div><div><small>Episode 1 ★ weak spot <span class="stars" data-ep="1"></span></small><h1>Antiderivatives</h1></div></div>
+ <a class="les" href="../lesson.html#d46"><b>Lesson</b>Day 46: practise undoing derivatives ›</a>
+ <div class="goal"><b>Learning<br>goal</b><div>Find a function when you know its derivative. Add <m>+C</m>. Know why <m>1/x</m> gives <m>ln |x|</m>.</div></div>
+ <p class="lead">Science often measures a rate: speed, water flow, growth. We want the amount. That means undoing a derivative. It is used in physics, engineering and money.</p>
+ <div class="cm">
+  <span class="nar">The detective desk</span>
+  <svg class="fig" viewBox="0 0 360 150" id="backArrows"></svg>
+  <div class="say d" data-mood="point"><div>A derivative takes <m>x^3</m> to <m>3x^2</m>. Today you are a detective. You see <m>3x^2</m>. Who did it?</div></div>
+  <div class="say j" data-mood="think"><div>Someone whose slope is <m>3x^2</m>… that is <m>x^3</m>!</div></div>
+ </div>
+ <div class="think">
+  <div class="tag">Think first</div>
+  <div class="q"><b>1</b><div>Which function has derivative <m>2x</m>? <button class="reveal" data-a="#x^2#. Check: #(x^2)′ = 2x#.">Answer</button></div></div>
+  <div class="q"><b>2</b><div>Is there a second one? <button class="reveal" data-a="Yes: #x^2 + 1#, #x^2 − 5#, and many more. A constant has slope 0.">Answer</button></div></div>
+  <div class="q"><b>3</b><div>The speed is a steady 80 km/h. How far after <m>t</m> hours? <button class="reveal" data-a="#80t# km more than at the start. The derivative of #80t# is 80.">Answer</button></div></div>
+ </div>
+</section>
+
+<!-- 4 -->
+<section class="pg" data-t="01 Definition" data-ep="1">
+ <div class="box"><h4>Definition: antiderivative</h4><div>
+  A function <m>F</m> is an <b>antiderivative</b> of <m>f</m> on an interval if <m>F′(x) = f(x)</m> for every <m>x</m> there. An <b>interval</b> is an unbroken stretch of the number line.
+  <span class="m eq">∫ f(x) dx = F(x) + C</span>
+  <span style="font-size:14px;color:var(--dim)">The left side is the <b>indefinite integral</b>. It means “all antiderivatives of <m>f</m>”. <m>∫</m> is the integral sign, <m>dx</m> says the variable is <m>x</m>, and <m>C</m> is any constant number.</span>
+ </div></div>
+ <h2 class="sec">Read the table backwards</h2>
+ <table class="tbl tblx"><tr><th>start <i>F</i></th><th>derivative <i>f</i></th></tr>
+  <tr><td><m>x^2</m></td><td><m>2x</m></td></tr><tr><td><m>x^3</m></td><td><m>3x^2</m></td></tr><tr><td><m>x^4</m></td><td><m>4x^3</m></td></tr><tr><td><m>ln x</m></td><td><m>\frac{1}{x}</m></td></tr><tr><td><m>e^x</m></td><td><m>e^x</m></td></tr></table>
+ <p style="font-size:15px">Left to right is differentiating. Right to left is <b>antidifferentiating</b>. For example, <m>∫ e^x dx = e^x + C</m>.</p>
+ <div class="see"><b>See</b><div style="font-size:14.5px">Number check for <m>F = \frac{x^3}{3}</m>, <m>f = x^2</m> at <m>x = 2</m>: <m>F(2.001) − F(2) = 0.004002</m>. Divide by 0.001: <m>4.002</m>. And <m>f(2) = 4</m>. ✓</div></div>
+ <div class="side tip"><b>Tip</b><span>You can always check an integral. Differentiate your answer. You must land on what you started with.</span></div>
+</section>
+
+<!-- 5 -->
+<section class="pg" data-t="01 Power rule backwards" data-ep="1">
+ <div class="cm">
+  <span class="nar">Rewind button</span>
+  <svg class="fig" viewBox="0 0 360 140" id="rewind"></svg>
+  <div class="say j" data-mood="think"><div>Forwards: the power comes down, then drops by 1. Backwards: raise by 1… then?</div></div>
+  <div class="say d big" data-mood="happy"><div>Then <b>divide by the new power</b>, to cancel what would come down.</div></div>
+ </div>
+ <div class="board"><h4>Power rule, backwards</h4>
+  <span class="m eq">∫ x^n dx = \frac{x^{n + 1}}{n + 1} + C</span>
+  <small>For every number <m>n</m> except <m>−1</m>. A number in front stays in front. Sums are done term by term.</small>
+ </div>
+ <h2 class="sec">Why it is true</h2>
+ <p style="font-size:15px">To prove an antiderivative, differentiate it. The new power <m>n + 1</m> comes down and cancels the division:</p>
+ <span class="m eq">(\frac{x^{n + 1}}{n + 1})′ = \frac{(n + 1)x^n}{n + 1} = x^n</span>
+ <p style="font-size:15px">For <m>∫ 5f</m> or <m>∫ (f + g)</m>: derivatives keep constants in front and split sums, so antiderivatives do too.</p>
+ <div class="see"><b>See</b><div style="font-size:14.5px"><m>n = 3</m> at <m>x = 2</m>: <m>\frac{x^4}{4}</m> has slope <m>x^3 = 8</m> ✓. Forget to divide: <m>x^4</m> has slope <m>4x^3 = 32</m>, four times too big.</div></div>
+ <div class="side"><b>Careful</b><span>There is no “product rule backwards” like this. <m>∫ x · x dx</m> is <m>\frac{x^3}{3}</m>, not <m>\frac{x^2}{2} · \frac{x^2}{2}</m>. Multiply out first.</span></div>
+</section>
+
+<!-- 6 -->
+<section class="pg" data-t="01 Why +C" data-ep="1">
+ <svg class="fig" viewBox="0 0 360 190" id="family"></svg>
+ <div class="cap">Three curves <m>y = x^2 + C</m>. At <m>x = 1</m> all three have slope 2 (parallel red lines).</div>
+ <div class="cm">
+  <div class="say j" data-mood="confused"><div>Why write <m>+C</m>? <m>x^2</m> already works.</div></div>
+  <div class="say d" data-mood="point"><div>So does <m>x^2 + 3</m>. A derivative cannot see how high a curve sits. <m>+C</m> stands for every height.</div></div>
+ </div>
+ <div class="thm"><h4>Theorem: all antiderivatives</h4><div>
+  If <m>F′ = f</m> on an interval, then <b>every</b> antiderivative of <m>f</m> there is <m>F(x) + C</m>.
+  <span style="font-size:14px;color:var(--dim)">Reason: if <m>G′ = f</m> too, then <m>(G − F)′ = 0</m> everywhere. A function with slope 0 everywhere on an interval is flat: it is a constant.</span>
+ </div></div>
+ <h2 class="sec">One clue picks one curve</h2>
+ <p style="font-size:15px">If you know one point, you can find <m>C</m>. A clue like <m>F(0) = 5</m> is called an <b>initial value</b>.</p>
+ <div class="see"><b>See</b><div><div class="row"><m>F′ = 2x, F(1) = 4</m><small><m>F = x^2 + C</m>, so <m>1 + C = 4</m>, <m>C = 3</m>: <m>F = x^2 + 3</m></small></div></div></div>
+</section>
+
+<!-- 7 -->
+<section class="pg" data-t="01 The exception 1/x" data-ep="1">
+ <div class="cm">
+  <span class="nar">Trouble!</span>
+  <div class="say j" data-mood="happy"><div><m>\frac{1}{x} = x^{−1}</m>. Raise the power: <m>x^0</m>. Divide by the new power: <m>\frac{x^0}{0}</m>.</div></div>
+  <div class="say d shout" data-mood="facepalm"><div><span class="sfx">KABOOM!</span> You divided by zero. The power rule stops at <m>n = −1</m>.</div></div>
+  <div class="say j" data-mood="think"><div>So who has slope <m>1/x</m>?… Chapter 7: <m>ln x</m>!</div></div>
+ </div>
+ <div class="board"><h4>The special case</h4>
+  <span class="m eq">∫ \frac{1}{x} dx = ln |x| + C</span>
+  <small>for <m>x ≠ 0</m>. <m>|x|</m> means the size of <m>x</m> without its sign.</small>
+ </div>
+ <svg class="fig" viewBox="0 0 360 180" id="lnAbs"></svg>
+ <div class="cap"><m>y = ln |x|</m>. Right of 0 the slope is positive, left of 0 it is negative, like <m>1/x</m>.</div>
+ <h2 class="sec">Why the bars</h2>
+ <p style="font-size:15px">For <m>x > 0</m>, <m>|x| = x</m> and <m>(ln x)′ = \frac{1}{x}</m>. For <m>x &lt; 0</m>, <m>|x| = −x</m>. By the chain rule, <m>(ln(−x))′ = \frac{−1}{−x} = \frac{1}{x}</m>. Both sides work. Without the bars, <m>ln x</m> does not exist for negative <m>x</m>.</p>
+ <div class="side tip"><b>Note</b><span>The graph has two separate pieces, so each piece may have its own <m>C</m>. We write one <m>C</m> and work on one side of 0 at a time.</span></div>
+</section>
+
+<!-- 8 -->
+<section class="pg" data-t="01 Examples 1–7" data-ep="1">
+ <div class="ex"><h4><span>Example 1</span>Find <m>∫ x^5 dx</m> <em class="on">on-ramp</em></h4><div class="sol">
+  <b>Solution</b>New power: <m>5 + 1 = 6</m>. Divide by 6.
+  <span class="why">Check: <m>(\frac{x^6}{6})′ = \frac{6x^5}{6} = x^5</m>.</span>
+  <div class="ans"><m>\frac{x^6}{6} + C</m></div>
+ </div></div>
+ <div class="ex"><h4><span>Example 2</span><m>∫ (6x^2 − 4x + 5) dx</m> <em>standard</em></h4><div class="sol">
+  <b>Solution</b>One term at a time.
+  <div class="al"><span><m>6x^2</m>:</span><span><m>6 · \frac{x^3}{3} = 2x^3</m></span><span><m>−4x</m>:</span><span><m>−4 · \frac{x^2}{2} = −2x^2</m></span><span><m>5</m>:</span><span><m>5x</m></span></div>
+  <span class="why">A plain 5 is <m>5x^0</m>, so it becomes <m>5x</m>. One <m>C</m> at the end is enough.</span>
+  <div class="ans"><m>2x^3 − 2x^2 + 5x + C</m></div>
+ </div></div>
+ <div class="ex"><h4><span>Example 3</span><m>∫ \sqrt{x} dx</m> <em class="tr">trap</em></h4><div class="sol">
+  <b>Solution</b>Rewrite first: <m>\sqrt{x} = x^{1/2}</m>, for <m>x ≥ 0</m>.
+  <span class="why">New power <m>\frac{3}{2}</m>. Dividing by <m>\frac{3}{2}</m> means multiplying by <m>\frac{2}{3}</m>.</span>
+  <span class="why">Check: <m>\frac{2}{3} · \frac{3}{2} x^{1/2} = \sqrt{x}</m>.</span>
+  <div class="ans"><m>\frac{2}{3}x^{3/2} + C</m></div>
+ </div></div>
+ <div class="side"><b>Recall</b><span>Raise means <b>add</b> 1: <m>−3 + 1 = −2</m>. A negative power moves <i>towards</i> 0.</span></div>
+ <div class="ex"><h4><span>Example 4</span><m>∫ \frac{1}{x^3} dx</m> <em class="tr">trap</em></h4><div class="sol">
+  <b>Solution</b><m>x^{−3}</m>. New power <m>−2</m>, divide by <m>−2</m>.
+  <span class="why">Check: <m>(−\frac{1}{2}x^{−2})′ = (−\frac{1}{2})(−2)x^{−3} = x^{−3}</m>.</span>
+  <div class="ans"><m>−\frac{1}{2x^2} + C</m></div>
+ </div></div>
+ <div class="ex"><h4><span>Example 5</span><m>∫ \frac{x^2 + 3}{x} dx</m> <em>hidden ln</em></h4><div class="sol">
+  <b>Solution</b>Split the fraction before you integrate: <m>\frac{x^2 + 3}{x} = x + \frac{3}{x}</m>.
+  <span class="why">The first term uses the power rule. The second is the special case.</span>
+  <div class="ans"><m>\frac{x^2}{2} + 3 ln |x| + C</m></div>
+ </div></div>
+ <div class="ex"><h4><span>Example 6</span><m>∫ (2x + 1)^2 dx</m> <em>Detailed</em></h4><div class="sol">
+  <b>Solution</b>Open the bracket: <m>4x^2 + 4x + 1</m>.
+  <span class="why">Don't write <m>\frac{(2x + 1)^3}{3}</m>: its slope is <m>(2x + 1)^2 · 2</m>, twice too big. (Chapter 11 has a shortcut.)</span>
+  <div class="ans"><m>\frac{4}{3}x^3 + 2x^2 + x + C</m></div>
+ </div></div>
+ <div class="ex"><h4><span>Example 7</span>Speed <m>v = 2t + 3</m> m/s, position <m>s(0) = 5</m> m. Find <m>s(4)</m>. <em>Detailed</em></h4><div class="sol">
+  <b>Solution</b>Speed is <m>s′</m>, so <m>s = t^2 + 3t + C</m>. At <m>t = 0</m>: <m>C = 5</m>.
+  <div class="al"><span><m>s(4)</m></span><span><m>= 16 + 12 + 5 = 33</m></span></div>
+  <span class="why"><m>C</m> is the starting place. The car went <m>33 − 5 = 28</m> m.</span>
+  <div class="ans"><m>33</m> m</div>
+ </div></div>
+</section>
+
+<!-- 10 -->
+<section class="pg" data-t="01 Practice" data-ep="1">
+ <div class="prob"><div class="goalmini">You can reverse the power rule.</div>
+  <h4>Problem 1 &nbsp;Warm up</h4>
+  <div class="parts">
+   <div class="part">(1) <m>∫ x^3 dx</m> <button class="reveal" data-a="#\frac{x^4}{4} + C#">Answer</button></div>
+   <div class="part">(2) <m>∫ 7 dx</m> <button class="reveal" data-a="#7x + C#">Answer</button></div>
+   <div class="part">(3) <m>∫ 8x^3 dx</m> <button class="reveal" data-a="#8 · \frac{x^4}{4} = 2x^4#, plus #C#.">Answer</button></div>
+   <div class="part">(4) <m>∫ x^{−2} dx</m> <button class="reveal" data-a="#\frac{x^{−1}}{−1} = −\frac{1}{x}#, plus #C#.">Answer</button></div>
+   <div class="part">(5) <m>∫ (x − 4) dx</m> <button class="reveal" data-a="#\frac{x^2}{2} − 4x + C#">Answer</button></div>
+  </div>
+ </div>
+ <div class="prob"><div class="goalmini">You can rewrite first, and use a clue for C.</div>
+  <h4>Problem 2 &nbsp;Step it up</h4>
+  <div class="parts">
+   <div class="part">(1) <m>∫ \frac{4}{\sqrt{x}} dx</m> <button class="reveal" data-a="#4x^{−1/2}# gives #4 · 2x^{1/2} = 8\sqrt{x}#, plus #C#.">Answer</button></div>
+   <div class="part">(2) <m>∫ (\frac{2}{x} + 3x^2) dx</m> <button class="reveal" data-a="#2 ln |x| + x^3 + C#">Answer</button></div>
+   <div class="part">(3) <m>∫ x(x + 2) dx</m> <button class="reveal" data-a="Multiply out: #x^2 + 2x#. So #\frac{x^3}{3} + x^2 + C#.">Answer</button></div>
+   <div class="part">(4) <m>f′(x) = 4x</m>, <m>f(2) = 3</m>. Find <m>f</m>. <button class="reveal" data-a="#f = 2x^2 + C#, #8 + C = 3#, #C = −5#. So #f = 2x^2 − 5#.">Answer</button></div>
+   <div class="part">(5) <m>∫ (e^x − \frac{1}{x}) dx</m> <button class="reveal" data-a="#e^x − ln |x| + C#">Answer</button></div>
+  </div>
+ </div>
+ <div class="cm"><div class="say d" data-mood="proud"><div>Ten done. Next: a team-up and the two classic traps.</div></div></div>
+</section>
+
+<!-- 11 -->
+<section class="pg" data-t="01 Together and mistakes" data-ep="1">
+ <div class="together">
+  <div class="tag">Together</div>
+  <p>Find <m>F</m> with <m>F′ = 3x^2 + \frac{2}{x}</m> and <m>F(1) = 5</m>. Tap a tile, then a box.</p>
+  <p style="margin-top:8px"><b>1</b> <m>3x^2</m> comes from <span class="blank" data-k="x³"></span></p>
+  <p><b>2</b> <m>\frac{2}{x}</m> comes from <span class="blank" data-k="2 ln |x|"></span></p>
+  <p><b>3</b> At <m>x = 1</m>: <m>1 + 0 + C = 5</m>, so <m>C =</m> <span class="blank" data-k="4"></span></p>
+  <div class="picks"><button>6x</button><button>2 ln |x|</button><button>4</button><button>x³</button><button>5</button></div>
+  <p class="done">F = x³ + 2 ln |x| + 4. Check: its slope is 3x² + 2/x, and F(1) = 5.</p>
+ </div>
+ <div class="warn"><h4>Common mistake 1: differentiating instead</h4>
+  <p class="no"><m>∫ x^3 dx = 3x^2</m></p>
+  <p class="yes"><m>∫ x^3 dx = \frac{x^4}{4} + C</m></p>
+  <p style="font-size:14.5px">The slope of <m>3x^2</m> is <m>6x</m>, not <m>x^3</m>. <b>Rule:</b> raise the power, then divide.</p>
+ </div>
+ <div class="warn"><h4>Common mistake 2: power rule on 1/x</h4>
+  <p class="no"><m>∫ \frac{1}{x} dx = \frac{x^0}{0}</m> &nbsp;or&nbsp; <m>−\frac{1}{x^2}</m></p>
+  <p class="yes"><m>∫ \frac{1}{x} dx = ln |x| + C</m></p>
+  <p style="font-size:14.5px"><m>−\frac{1}{x^2}</m> is the <i>derivative</i> of <m>1/x</m>. <b>Rule:</b> <m>n = −1</m> gives <m>ln</m>.</p>
+ </div>
+ <div class="further"><div class="tag">Think further</div>
+  <p>Jun says <m>ln x</m> and <m>ln(5x)</m> can't both be antiderivatives of <m>1/x</m>. Is he right?</p>
+  <div class="part"><button class="reveal" data-a="Both work. #ln(5x) = ln 5 + ln x#, and #ln 5# is just a constant. They differ by C.">Show idea</button></div>
+ </div>
+</section>
+
+<!-- 12 -->
+<section class="pg" data-t="02 Riemann sums" data-day="d47" data-ep="2">
+ <div class="strip"><div class="n">02</div><div><small>Episode 2 <span class="stars" data-ep="2"></span></small><h1>Riemann sums</h1></div></div>
+ <a class="les" href="../lesson.html#d47"><b>Lesson</b>Day 47: rectangles under a curve ›</a>
+ <div class="goal"><b>Learning<br>goal</b><div>Estimate the area under a curve with left, right and midpoint rectangles. Read sigma sums.</div></div>
+ <p class="lead">A speed graph, a water-flow graph, a chance curve: in each one, the <b>area</b> under the curve is the amount we want. But curves have no area formula like rectangles do.</p>
+ <div class="cm">
+  <span class="nar">Kitchen floor</span>
+  <svg class="fig" viewBox="0 0 360 160" id="tiles"></svg>
+  <div class="say j" data-mood="confused"><div>How do I find the area of this curvy rug?</div></div>
+  <div class="say d" data-mood="point"><div>Cover it with thin planks. Each plank is a rectangle. Add them!</div></div>
+ </div>
+ <div class="think">
+  <div class="tag">Think first</div>
+  <div class="q"><b>1</b><div>A plank is 1 wide and 4 long. Its area? <button class="reveal" data-a="#1 × 4 = 4#.">Answer</button></div></div>
+  <div class="q"><b>2</b><div>Will thinner planks fit the curve better or worse? <button class="reveal" data-a="Better. There is less wasted space at the top of each one.">Answer</button></div></div>
+ </div>
+ <div class="side"><b>New word</b><span><b>Area under a curve</b>: the region between the graph and the <m>x</m>-axis, from <m>x = a</m> to <m>x = b</m>.</span></div>
+</section>
+
+<!-- 13 -->
+<section class="pg" data-t="02 Definition and sigma" data-ep="2">
+ <div class="box"><h4>Definition: Riemann sum</h4><div>
+  Cut <m>[a, b]</m> (all <m>x</m> from <m>a</m> to <m>b</m>) into <m>n</m> strips of equal width <m>Δx = \frac{b − a}{n}</m>. In strip number <m>i</m>, pick a <b>sample point</b> <m>x_i</m>: the left edge, right edge or middle. The sum of the rectangle areas is
+  <span class="m eq">S = f(x_1)Δx + f(x_2)Δx + … + f(x_n)Δx</span>
+ </div></div>
+ <svg class="fig" viewBox="0 0 360 200" id="leftR"></svg>
+ <div class="cap">Left sum for <m>y = x^2</m> on <m>[0, 3]</m>, <m>n = 3</m>: heights <m>0, 1, 4</m>. Area <m>(0 + 1 + 4) · 1 = 5</m>.</div>
+ <svg class="fig" viewBox="0 0 360 200" id="rightR"></svg>
+ <div class="cap">Right sum: heights <m>1, 4, 9</m>. Area <m>14</m>. The true area is <m>9</m>.</div>
+ <div class="board"><h4>Sigma, the “add up” sign</h4>
+  <span class="m eq">∑_{i=1}^{n} f(x_i) Δx</span>
+  <small>“Add <m>f(x_i)Δx</m> for <m>i = 1, 2, …</m> up to <m>n</m>.” The letter <m>i</m> is just a counter.</small>
+ </div>
+ <div class="see"><b>See</b><div><div class="row"><m>∑_{i=1}^{3} i^2</m><small><m>1 + 4 + 9 = 14</m></small></div></div></div>
+</section>
+
+<!-- 14 -->
+<section class="pg" data-t="02 Why low, why high" data-ep="2">
+ <svg class="fig" viewBox="0 0 360 200" id="midR"></svg>
+ <div class="cap">Midpoint sum, <m>n = 3</m>: heights <m>0.25, 2.25, 6.25</m>. Area <m>8.75</m>. Very close to 9.</div>
+ <h2 class="sec">Why left is low and right is high</h2>
+ <p style="font-size:15px">Suppose <m>f</m> only <b>rises</b> on <m>[a, b]</m> and is above the axis. On one strip, the curve is lowest at the left edge and highest at the right edge. So the left rectangle fits <i>under</i> the curve, and the right one <i>covers</i> it. Add all strips:</p>
+ <span class="m eq">\t{left sum} ≤ \t{true area} ≤ \t{right sum}</span>
+ <p style="font-size:15px">If <m>f</m> only falls, it is the other way round.</p>
+ <h2 class="sec">Why more strips help</h2>
+ <p style="font-size:15px">For a rising curve, right minus left is <m>(f(b) − f(a)) Δx</m>. Thinner strips make this gap small, and the true area is trapped inside it.</p>
+ <table class="tbl tblx"><tr><th><i>n</i></th><th>left</th><th>right</th><th>gap</th></tr>
+  <tr><td>3</td><td>5</td><td>14</td><td>9</td></tr><tr><td>6</td><td>6.875</td><td>11.375</td><td>4.5</td></tr><tr><td>30</td><td>8.555</td><td>9.455</td><td>0.9</td></tr></table>
+ <svg class="fig" viewBox="0 0 360 200" id="manyR"></svg>
+ <div class="cap">Left sum with <m>n = 30</m>: <m>8.555</m>. The planks almost fill the region.</div>
+</section>
+
+<!-- 15 -->
+<section class="pg" data-t="02 Examples 8–11" data-ep="2">
+ <div class="ex"><h4><span>Example 8</span>Left and right sums of <m>x^2</m> on <m>[0, 2]</m>, <m>n = 4</m> <em class="on">on-ramp</em></h4><div class="sol">
+  <b>Solution</b><m>Δx = \frac{2 − 0}{4} = 0.5</m>.
+  <div class="al"><span>left:</span><span><m>(0 + 0.25 + 1 + 2.25) · 0.5 = 1.75</m></span><span>right:</span><span><m>(0.25 + 1 + 2.25 + 4) · 0.5 = 3.75</m></span></div>
+  <span class="why">The curve rises, so the true area (<m>≈ 2.67</m>) is between.</span>
+  <div class="ans"><m>1.75</m> and <m>3.75</m></div>
+ </div></div>
+ <div class="ex"><h4><span>Example 9</span>Midpoint sum, same function and strips <em>standard</em></h4><div class="sol">
+  <b>Solution</b>Middles: <m>0.25, 0.75, 1.25, 1.75</m>.
+  <div class="al"><span>sum of heights:</span><span><m>0.0625 + 0.5625</m> <m>+ 1.5625 + 3.0625</m> <m>= 5.25</m></span><span>area:</span><span><m>5.25 · 0.5 = 2.625</m></span></div>
+  <div class="ans"><m>2.625</m></div>
+ </div></div>
+ <div class="ex"><h4><span>Example 10</span>Work out <m>∑_{i=1}^{4} (2i + 1)</m> <em>standard</em></h4><div class="sol">
+  <b>Solution</b><m>i = 1, 2, 3, 4</m> gives <m>3, 5, 7, 9</m>.
+  <span class="why">Write every term, then add.</span>
+  <div class="ans"><m>24</m></div>
+ </div></div>
+ <div class="ex"><h4><span>Example 11</span>Distance from a speed table <em>Detailed</em></h4><div class="sol">
+  <table class="tbl tblx"><tr><th><i>t</i> (s)</th><td>0</td><td>2</td><td>4</td><td>6</td><td>8</td></tr><tr><th><i>v</i> (m/s)</th><td>0</td><td>5</td><td>8</td><td>9</td><td>10</td></tr></table>
+  <b>Solution</b>Strips are 2 s wide. Speed only rises.
+  <div class="al"><span>left:</span><span><m>2(0 + 5 + 8 + 9) = 44</m> m</span><span>right:</span><span><m>2(5 + 8 + 9 + 10) = 64</m> m</span></div>
+  <span class="why">No formula needed. The car went between 44 and 64 m.</span>
+  <div class="ans">between <m>44</m> m and <m>64</m> m</div>
+ </div></div>
+</section>
+
+<!-- 16 -->
+<section class="pg" data-t="02 Practice" data-ep="2">
+ <div class="prob"><div class="goalmini">You can build a sum.</div>
+  <h4>Problem 3 &nbsp;Warm up</h4>
+  <div class="parts">
+   <div class="part">(1) <m>Δx</m> for <m>[2, 5]</m> with <m>n = 6</m>? <button class="reveal" data-a="#\frac{5 − 2}{6} = 0.5#">Answer</button></div>
+   <div class="part">(2) <m>∑_{i=1}^{5} i</m> <button class="reveal" data-a="#1 + 2 + 3 + 4 + 5 = 15#">Answer</button></div>
+   <div class="part">(3) Left sum of <m>x^2 + 1</m> on <m>[0, 4]</m>, <m>n = 4</m> <button class="reveal" data-a="#1 + 2 + 5 + 10 = 18#, width 1.">Answer</button></div>
+   <div class="part">(4) Right sum, same <button class="reveal" data-a="#2 + 5 + 10 + 17 = 34#">Answer</button></div>
+   <div class="part">(5) Midpoint sum of <m>x</m> on <m>[0, 6]</m>, <m>n = 3</m> <button class="reveal" data-a="#(1 + 3 + 5) · 2 = 18#. That is exactly the triangle's area.">Answer</button></div>
+  </div>
+ </div>
+ <div class="prob"><div class="goalmini">You can tell if a sum is too big or too small.</div>
+  <h4>Problem 4 &nbsp;Step it up</h4>
+  <div class="parts">
+   <div class="part">(1) Right sum of <m>\frac{1}{x}</m> on <m>[1, 3]</m>, <m>n = 4</m> <button class="reveal" data-a="#(0.667 + 0.5 + 0.4 + 0.333) · 0.5 = 0.95#">Answer</button></div>
+   <div class="part">(2) Is that too big or too small? <button class="reveal" data-a="Too small: #1/x# falls, so right rectangles sit under it.">Answer</button></div>
+   <div class="part">(3) Midpoint sum of <m>x^2</m> on <m>[0, 4]</m>, <m>n = 2</m> <button class="reveal" data-a="#(1 + 9) · 2 = 20#">Answer</button></div>
+   <div class="part">(4) Left sum of <m>10 − x</m> on <m>[0, 4]</m>, <m>n = 4</m> <button class="reveal" data-a="#10 + 9 + 8 + 7 = 34#. Too big, since the line falls.">Answer</button></div>
+  </div>
+ </div>
+</section>
+
+<!-- 17 -->
+<section class="pg" data-t="02 Mistake and think further" data-ep="2">
+ <div class="cm">
+  <span class="nar">On the quiz</span>
+  <div class="say j" data-mood="proud"><div>Left sum on <m>[0, 2]</m>, <m>n = 4</m>: I used <m>x = 0, 0.5, 1, 1.5, 2</m>. Five heights!</div></div>
+  <div class="say d shout" data-mood="wow"><div><span class="sfx">Stop!</span> 4 strips need 4 heights. A left sum never uses the last edge.</div></div>
+ </div>
+ <svg class="fig" viewBox="0 0 360 100" id="fence"></svg>
+ <div class="warn"><h4>Common mistake: wrong edges, or no width</h4>
+  <p class="no"><m>(0 + 0.25 + 1 + 2.25 + 4) · 0.5 = 3.75</m></p>
+  <p class="yes"><m>(0 + 0.25 + 1 + 2.25) · 0.5 = 1.75</m></p>
+  <p style="font-size:14.5px">Also don't forget to multiply by <m>Δx</m>: a sum of heights alone is not an area. <b>Rule:</b> <m>n</m> strips, <m>n</m> heights, times <m>Δx</m>.</p>
+ </div>
+ <div class="further"><div class="tag">Think further</div>
+  <p>For <m>x^2</m> on <m>[0, 3]</m>, <m>n = 3</m>: left is 5, right is 14. What is their average? Is it closer to 9?</p>
+  <div class="part"><button class="reveal" data-a="#\frac{5 + 14}{2} = 9.5#. Much closer. That is the trapezoid sum, on the next pages.">Show idea</button></div>
+ </div>
+</section>
+
+<!-- 18 -->
+<section class="pg" data-t="03 Trapezoids" data-day="d48" data-ep="3">
+ <div class="strip"><div class="n">03</div><div><small>Episode 3 <span class="stars" data-ep="3"></span></small><h1>Trapezoids and definite integrals</h1></div></div>
+ <a class="les" href="../lesson.html#d48"><b>Lesson</b>Day 48: trapezoids and signed area ›</a>
+ <div class="goal"><b>Learning<br>goal</b><div>Use a trapezoid sum. Say what a definite integral is. Use its four rules.</div></div>
+ <p class="lead">Flat rectangle tops waste space. A slanted top follows the curve. Scientists use this on data tables, and calculators use ideas like it.</p>
+ <div class="cm">
+  <span class="nar">Carpenter's shop</span>
+  <svg class="fig" viewBox="0 0 360 160" id="saw"></svg>
+  <div class="say d" data-mood="point"><div>Don't cut the top of the plank flat. Cut it at a slant!</div></div>
+  <div class="say j" data-mood="wow"><div>Then it hugs the curve.</div></div>
+ </div>
+ <div class="think">
+  <div class="tag">Think first</div>
+  <div class="q"><b>1</b><div>A plank is 1 wide. Its left side is 1 tall, its right side 4 tall. Guess its area. <button class="reveal" data-a="The average height is #\frac{1 + 4}{2} = 2.5#, so the area is #2.5#.">Answer</button></div></div>
+  <div class="q"><b>2</b><div>Is that between the two rectangles? <button class="reveal" data-a="Yes: rectangles give 1 and 4.">Answer</button></div></div>
+ </div>
+</section>
+
+<!-- 19 -->
+<section class="pg" data-t="03 Trapezoid sum" data-ep="3">
+ <div class="box"><h4>Definition: trapezoid sum</h4><div>
+  A <b>trapezoid</b> is a four-sided shape with two parallel sides. With heights <m>y_0, y_1, …, y_n</m> at the edges of <m>n</m> strips of width <m>Δx</m>:
+  <span class="m eq">T = Δx (\frac{y_0}{2} + y_1 + … + y_{n−1} + \frac{y_n}{2})</span>
+ </div></div>
+ <h2 class="sec">Why the ends are halved</h2>
+ <p style="font-size:15px">One trapezoid has area (average of its two sides) × width: <m>\frac{y_0 + y_1}{2} Δx</m>. It is true because two copies, one turned upside down, make a rectangle of height <m>y_0 + y_1</m>. Add the strips: each inside height is used by <b>two</b> neighbours, half each time, so it counts once in full. The first and last are used once, so they count half.</p>
+ <svg class="fig" viewBox="0 0 360 130" id="twoCopy"></svg>
+ <svg class="fig" viewBox="0 0 360 200" id="trapR"></svg>
+ <div class="cap"><m>y = x^2</m>, <m>n = 3</m>: areas <m>0.5 + 2.5 + 6.5 = 9.5</m>.</div>
+ <div class="see"><b>See</b><div style="font-size:14.5px">Also <m>T</m> = average of left and right: <m>\frac{5 + 14}{2} = 9.5</m>. With <m>n = 6</m>: <m>9.125</m>. With <m>n = 12</m>: <m>≈ 9.031</m>. It closes in on 9.</div></div>
+ <div class="side tip"><b>Note</b><span>A curve that bends upward lies <i>below</i> each slanted top, so <m>T</m> is a bit too big. Bending downward makes <m>T</m> too small.</span></div>
+</section>
+
+<!-- 20 -->
+<section class="pg" data-t="03 Signed area" data-ep="3">
+ <div class="box"><h4>Definition: definite integral</h4><div>
+  <span class="m eq">∫_a^b f(x) dx</span>
+  is the number that the Riemann sums get close to as <m>n</m> grows without end (a <b>limit</b>). It exists when <m>f</m> is continuous (no gaps or jumps) on <m>[a, b]</m>. <m>a</m> and <m>b</m> are the <b>limits of integration</b>: start and stop.
+  <span style="font-size:14px;color:var(--dim)">Read <m>f(x) dx</m> as “height × tiny width”, and <m>∫</m> as a stretched S for “sum”. The answer is a <b>number</b>, not a function.</span>
+ </div></div>
+ <h2 class="sec">Below the axis counts minus</h2>
+ <p style="font-size:15px">Where <m>f(x)</m> is negative, height × width is negative. So the integral is <b>signed area</b>: above the axis plus, below minus.</p>
+ <svg class="fig" viewBox="0 0 360 190" id="signed"></svg>
+ <div class="cap"><m>y = x − 1</m> on <m>[0, 3]</m>: red triangle <m>−\frac{1}{2}</m>, blue triangle <m>+2</m>. Integral <m>= 1.5</m>.</div>
+ <div class="cm">
+  <div class="say j" data-mood="confused"><div>A negative area? Can a floor be minus 2 square metres?</div></div>
+  <div class="say d" data-mood="happy"><div>A floor, no. But if the height is a <i>speed backwards</i>, the distance counts backwards too. The integral keeps the direction.</div></div>
+ </div>
+ <h2 class="sec">Areas you already know</h2>
+ <svg class="fig" viewBox="0 0 360 170" id="semi"></svg>
+ <div class="cap">Half circle of radius 2: <m>∫_{−2}^{2} \sqrt{4 − x^2} dx = \frac{1}{2} π · 2^2 = 2π</m>.</div>
+</section>
+
+<!-- 21 -->
+<section class="pg" data-t="03 Four rules" data-ep="3">
+ <div class="board"><h4>Four rules</h4>
+  <span class="m eq">① ∫_a^a f dx = 0</span>
+  <span class="m eq">② ∫_b^a f dx = −∫_a^b f dx</span>
+  <span class="m eq">③ ∫_a^b f dx = ∫_a^c f dx + ∫_c^b f dx</span>
+  <span class="m eq">④ ∫_a^b (kf + g) dx</span>
+  <span class="m eq">= k∫_a^b f dx + ∫_a^b g dx</span>
+ </div>
+ <svg class="fig" viewBox="0 0 360 180" id="split"></svg>
+ <div class="cap">Rule ③ for <m>y = x</m>: <m>2 + 6 = 8</m>.</div>
+ <h2 class="sec">Why they are true</h2>
+ <p style="font-size:15px"><b>①</b> Width 0, so area 0. <b>②</b> Walking from <m>b</m> back to <m>a</m> makes <m>Δx = \frac{a − b}{n}</m> negative, so every term flips sign. <b>③</b> Areas side by side add. <b>④</b> In the sum, a common factor <m>k</m> comes out of every term, and two sums can be added term by term.</p>
+ <div class="see"><b>See</b><div style="font-size:14.5px">With <m>∫_0^4 x dx = 8</m> (a triangle): <m>∫_4^0 x dx = −8</m> and <m>∫_0^4 3x dx = 24</m>.</div></div>
+ <div class="side tip"><b>Watch out</b><span>There is no rule that splits a product: <m>∫ fg ≠ ∫ f · ∫ g</m>.</span></div>
+</section>
+
+<!-- 22 -->
+<section class="pg" data-t="03 Examples 12–15" data-ep="3">
+ <div class="ex"><h4><span>Example 12</span>Trapezoid sum of <m>x^2</m> on <m>[0, 2]</m>, <m>n = 4</m> <em class="on">on-ramp</em></h4><div class="sol">
+  <b>Solution</b><m>Δx = 0.5</m>, heights <m>0, 0.25, 1, 2.25, 4</m>.
+  <div class="al"><span><m>T</m></span><span><m>= 0.5 (0 + 0.25 + 1 + 2.25 + 2)</m></span><span></span><span><m>= 0.5 · 5.5 = 2.75</m></span></div>
+  <span class="why">True area <m>\frac{8}{3} ≈ 2.67</m>. A bit big, as expected.</span>
+  <div class="ans"><m>2.75</m></div>
+ </div></div>
+ <div class="ex"><h4><span>Example 13</span>The car table of Example 11 <em>standard</em></h4><div class="sol">
+  <b>Solution</b>Speeds <m>0, 5, 8, 9, 10</m>, <m>Δt = 2</m>.
+  <div class="al"><span><m>T</m></span><span><m>= 2 (0 + 5 + 8 + 9 + 5) = 54</m> m</span></div>
+  <span class="why">Exactly the average of left 44 and right 64.</span>
+  <div class="ans">about <m>54</m> m</div>
+ </div></div>
+ <div class="ex"><h4><span>Example 14</span><m>∫_0^5 f = 7</m>, <m>∫_3^5 f = 2</m>. Find <m>∫_0^3 f</m>, <m>∫_5^0 f</m> and <m>∫_0^5 (2f + 1)</m>. <em class="tr">trap</em></h4><div class="sol">
+  <b>Solution</b>
+  <div class="al"><span><m>∫_0^3 f</m></span><span><m>= 7 − 2 = 5</m></span><span><m>∫_5^0 f</m></span><span><m>= −7</m></span><span><m>∫_0^5 (2f + 1)</m></span><span><m>= 14 + 5 = 19</m></span></div>
+  <span class="why">The <m>+1</m> is a rectangle: height 1, width 5.</span>
+  <div class="ans"><m>5, −7, 19</m></div>
+ </div></div>
+ <div class="ex"><h4><span>Example 15</span><m>∫_{−3}^{3} (\sqrt{9 − x^2} + 1) dx</m> <em>Detailed</em></h4><div class="sol">
+  <b>Solution</b>Split into two shapes.
+  <div class="al"><span>half circle, r = 3:</span><span><m>\frac{1}{2} π · 9 = 4.5π</m></span><span>rectangle:</span><span><m>1 · 6 = 6</m></span></div>
+  <div class="ans"><m>4.5π + 6 ≈ 20.14</m></div>
+ </div></div>
+</section>
+
+<!-- 23 -->
+<section class="pg" data-t="03 Practice" data-ep="3">
+ <div class="prob"><div class="goalmini">You can find areas with signs.</div>
+  <h4>Problem 5 &nbsp;Warm up</h4>
+  <div class="parts">
+   <div class="part">(1) Trapezoid sum of <m>x</m> on <m>[0, 4]</m>, <m>n = 2</m> <button class="reveal" data-a="#2 (0 + 2 + 2) = 8#">Answer</button></div>
+   <div class="part">(2) <m>∫_0^6 4 dx</m> <button class="reveal" data-a="A rectangle: #4 · 6 = 24#.">Answer</button></div>
+   <div class="part">(3) <m>∫_{−2}^{2} x dx</m> <button class="reveal" data-a="#−2 + 2 = 0#. The triangles cancel.">Answer</button></div>
+   <div class="part">(4) <m>∫_{−1}^{3} x dx</m> <button class="reveal" data-a="#−0.5 + 4.5 = 4#">Answer</button></div>
+   <div class="part">(5) <m>∫_0^3 (2 − x) dx</m> <button class="reveal" data-a="#2 − 0.5 = 1.5#. The line crosses the axis at 2.">Answer</button></div>
+  </div>
+ </div>
+ <div class="prob"><div class="goalmini">You can use the rules and shapes.</div>
+  <h4>Problem 6 &nbsp;Step it up</h4>
+  <div class="parts">
+   <div class="part">(1) <m>∫_2^7 f = 10</m>, <m>∫_2^4 f = 3</m>. Find <m>∫_7^4 f</m>. <button class="reveal" data-a="#∫_4^7 f = 10 − 3 = 7#, so #∫_7^4 f = −7#.">Answer</button></div>
+   <div class="part">(2) <m>∫_0^2 \sqrt{4 − x^2} dx</m> <button class="reveal" data-a="A quarter circle: #\frac{1}{4} π · 4 = π#.">Answer</button></div>
+   <div class="part">(3) Trapezoid sum of <m>\frac{1}{x}</m> on <m>[1, 3]</m>, <m>n = 2</m> <button class="reveal" data-a="#1 · (0.5 + 0.5 + 0.167) ≈ 1.167#">Answer</button></div>
+   <div class="part">(4) Trapezoid sum of <m>x^2 + 1</m> on <m>[0, 2]</m>, <m>n = 2</m> <button class="reveal" data-a="Heights 1, 2, 5: #0.5 + 2 + 2.5 = 5#.">Answer</button></div>
+  </div>
+ </div>
+</section>
+
+<!-- 24 -->
+<section class="pg" data-t="03 Mistake and think further" data-ep="3">
+ <div class="cm">
+  <span class="nar">Jun's homework</span>
+  <div class="say j" data-mood="happy"><div><m>∫_{−2}^{2} x dx</m>: two triangles of area 2. Total 4!</div></div>
+  <div class="say d big" data-mood="sad"><div>An integral is <b>signed</b>. One triangle is under the axis: <m>−2 + 2 = 0</m>.</div></div>
+ </div>
+ <div class="warn"><h4>Common mistake: losing the sign, or not halving ends</h4>
+  <p class="no"><m>∫_{−2}^{2} x dx = 4</m></p>
+  <p class="yes"><m>∫_{−2}^{2} x dx = −2 + 2 = 0</m></p>
+  <p style="font-size:14.5px">If a question asks for the <b>total area</b>, then add the sizes: 4. Read the words. In a trapezoid sum, halve <m>y_0</m> and <m>y_n</m>. <b>Rule:</b> integral = signed; ends count half.</p>
+ </div>
+ <div class="further"><div class="tag">Think further</div>
+  <p>Without any calculation: what is <m>∫_{−5}^{5} x^3 dx</m>?</p>
+  <div class="part"><button class="reveal" data-a="0. #x^3# is odd: the left side is the right side turned upside down, so the signed areas cancel. For an even function like #x^2#, the two halves are equal instead: #∫_{−5}^{5} x^2 dx# is twice #∫_0^5 x^2 dx#.">Show idea</button></div>
+ </div>
+ <div class="cm"><div class="say j" data-mood="think"><div>Sums with more and more strips… that is a lot of work. Is there a shortcut?</div></div>
+ <div class="say d" data-mood="proud"><div>The biggest shortcut in calculus. Turn the page.</div></div></div>
+</section>
+
+<!-- 25 -->
+<section class="pg" data-t="04 Fundamental theorem" data-day="d49" data-ep="4">
+ <div class="strip"><div class="n">04</div><div><small>Episode 4 <span class="stars" data-ep="4"></span></small><h1>The fundamental theorem</h1></div></div>
+ <a class="les" href="../lesson.html#d49"><b>Lesson</b>Day 49: top minus bottom ›</a>
+ <div class="goal"><b>Learning<br>goal</b><div>Explain why area and slope are opposites. Find exact areas with an antiderivative.</div></div>
+ <p class="lead">This theorem joins episode 1 to episodes 2 and 3. It turns endless sums into one subtraction, in physics, biology and economics.</p>
+ <div class="cm">
+  <span class="nar">Painting a wall</span>
+  <svg class="fig" viewBox="0 0 360 160" id="paint"></svg>
+  <div class="say d" data-mood="point"><div>You paint from left to right. The wall has a curvy top. When does the painted area grow fastest?</div></div>
+  <div class="say j" data-mood="wow"><div>Where the wall is tallest!</div></div>
+ </div>
+ <div class="think">
+  <div class="tag">Think first</div>
+  <div class="q"><b>1</b><div>The wall is 3 m tall here. You move the brush 0.1 m. About how much new area? <button class="reveal" data-a="#3 × 0.1 = 0.3# m².">Answer</button></div></div>
+  <div class="q"><b>2</b><div>So how fast does area grow per metre? <button class="reveal" data-a="#0.3 ÷ 0.1 = 3#: the height.">Answer</button></div></div>
+ </div>
+</section>
+
+<!-- 26 -->
+<section class="pg" data-t="04 Area so far" data-ep="4">
+ <p style="font-size:15px">Let <m>A(x) = ∫_a^x f(t) dt</m>. This is the <b>area so far</b>, from <m>a</m> up to a moving right end <m>x</m>. (We use <m>t</m> inside, because <m>x</m> is already the right end.)</p>
+ <svg class="fig" viewBox="0 0 360 200" id="strip"></svg>
+ <div class="cap">Move <m>x</m> right by a little <m>h</m>: the area grows by a thin yellow strip, about <m>f(x) · h</m>.</div>
+ <h2 class="sec">Why the rate of area is the height</h2>
+ <div class="al" style="font-size:15px"><span><m>A(x + h) − A(x)</m></span><span><m>≈ f(x) · h</m></span><span><m>\frac{A(x + h) − A(x)}{h}</m></span><span><m>≈ f(x)</m></span></div>
+ <p style="font-size:15px">As <m>h → 0</m> the strip gets thinner, the ≈ becomes =, and the left side is the derivative. So <m>A′(x) = f(x)</m>.</p>
+ <div class="see"><b>See</b><div style="font-size:14.5px"><m>f(t) = 2t</m>: <m>A(x)</m> is a triangle, <m>\frac{1}{2} · x · 2x = x^2</m>. <m>A(3) = 9</m>, <m>A(3.01) = 9.0601</m>. Rate <m>0.0601 ÷ 0.01 = 6.01</m>, close to <m>f(3) = 6</m>. ✓</div></div>
+ <div class="cm">
+  <span class="nar">The cover question, solved</span>
+  <div class="say j" data-mood="wow"><div>Speed is the height. Distance so far is the area. So distance is an <b>antiderivative</b> of speed!</div></div>
+  <div class="say d" data-mood="proud"><div>So a broken distance counter is no problem. Integrate the speed dial.</div></div>
+ </div>
+</section>
+
+<!-- 27 -->
+<section class="pg" data-t="04 The theorem" data-ep="4">
+ <div class="thm"><h4>Fundamental theorem of calculus</h4><div>
+  Let <m>f</m> be continuous on <m>[a, b]</m>.<br>
+  <b>Part 1.</b> <m>\frac{d}{dx} ∫_a^x f(t) dt = f(x)</m>.<br>
+  <b>Part 2.</b> If <m>F′ = f</m>, then
+  <span class="m eq">∫_a^b f(x) dx = F(b) − F(a)</span>
+ </div></div>
+ <div class="proof"><h4>Why Part 2 follows</h4>
+  <ol>
+   <li>Part 1 says the area so far, <m>A(x)</m>, is an antiderivative of <m>f</m>.</li>
+   <li>Two antiderivatives differ by a constant: <m>F(x) = A(x) + C</m>.</li>
+   <li><m>F(b) − F(a) = (A(b) + C) − (A(a) + C)</m></li>
+   <li>The <m>C</m> cancels, and <m>A(a) = 0</m>. What is left is <m>A(b)</m>: the integral.</li>
+  </ol>
+  <div class="qed">■</div>
+ </div>
+ <svg class="fig" viewBox="0 0 360 130" id="ftcMap"></svg>
+ <div class="box"><h4>The bracket</h4><div style="font-size:15px">We write <m>[F(x)]_a^b</m> to mean <m>F(b) − F(a)</m>. Example: <m>∫_0^3 2x dx = [x^2]_0^3 = 9 − 0 = 9</m>. The triangle gives <m>\frac{1}{2} · 3 · 6 = 9</m> ✓</div></div>
+ <div class="side"><b>Two kinds</b><span><m>∫ f dx</m> is a family of functions (with <m>+C</m>). <m>∫_a^b f dx</m> is one number (no <m>C</m>).</span></div>
+</section>
+
+<!-- 28 -->
+<section class="pg" data-t="04 Examples 16–20" data-ep="4">
+ <div class="ex"><h4><span>Example 16</span><m>∫_1^3 x^2 dx</m> <em class="on">on-ramp</em></h4><div class="sol">
+  <b>Solution</b><m>[\frac{x^3}{3}]_1^3 = 9 − \frac{1}{3}</m>
+  <div class="ans"><m>\frac{26}{3} ≈ 8.67</m></div>
+ </div></div>
+ <div class="ex"><h4><span>Example 17</span><m>∫_1^e \frac{1}{x} dx</m> <em>ln case</em></h4><div class="sol">
+  <b>Solution</b><m>[ln |x|]_1^e = ln e − ln 1 = 1 − 0</m>
+  <span class="why"><m>ln e = 1</m> and <m>ln 1 = 0</m>.</span>
+  <div class="ans"><m>1</m></div>
+ </div></div>
+ <div class="ex"><h4><span>Example 18</span><m>∫_0^2 (x^2 − 4) dx</m> <em class="tr">trap</em></h4><div class="sol">
+  <b>Solution</b><m>[\frac{x^3}{3} − 4x]_0^2 = (\frac{8}{3} − 8) − 0</m>
+  <span class="why">Negative is right: the curve is under the axis here.</span>
+  <div class="ans"><m>−\frac{16}{3}</m></div>
+ </div></div>
+ <div class="ex"><h4><span>Example 19</span><m>\frac{d}{dx} ∫_0^{x^2} t dt</m> <em>Detailed</em></h4><div class="sol">
+  <b>Solution</b>The top is <m>x^2</m>, not <m>x</m>. So it is <m>A(u)</m> with <m>u = x^2</m>: use the chain rule.
+  <div class="al"><span><m>\frac{d}{dx} A(x^2)</m></span><span><m>= f(x^2) · 2x = x^2 · 2x</m></span></div>
+  <span class="why">Check the long way: <m>A(x^2) = \frac{x^4}{2}</m>, slope <m>2x^3</m>.</span>
+  <div class="ans"><m>2x^3</m></div>
+ </div></div>
+ <div class="ex"><h4><span>Example 20</span>Speed <m>v = 2t + 3</m>. Distance from <m>t = 0</m> to 4? <em>Detailed</em></h4><div class="sol">
+  <b>Solution</b><m>[t^2 + 3t]_0^4 = 28</m> m.
+  <span class="why">Same as <m>s(4) − s(0) = 33 − 5</m> in Example 7. The starting place cancels.</span>
+  <div class="ans"><m>28</m> m</div>
+ </div></div>
+</section>
+
+<!-- 29 -->
+<section class="pg" data-t="04 Practice" data-ep="4">
+ <div class="prob"><div class="goalmini">You can use top minus bottom.</div>
+  <h4>Problem 7 &nbsp;Warm up</h4>
+  <div class="parts">
+   <div class="part">(1) <m>∫_0^3 2x dx</m> <button class="reveal" data-a="#[x^2]_0^3 = 9#">Answer</button></div>
+   <div class="part">(2) <m>∫_0^2 (3x^2 + 1) dx</m> <button class="reveal" data-a="#[x^3 + x]_0^2 = 10#">Answer</button></div>
+   <div class="part">(3) <m>∫_0^3 (2x + 1) dx</m> <button class="reveal" data-a="#[x^2 + x]_0^3 = 12#">Answer</button></div>
+   <div class="part">(4) <m>∫_1^4 \frac{1}{x^2} dx</m> <button class="reveal" data-a="#[−\frac{1}{x}]_1^4 = −\frac{1}{4} + 1 = \frac{3}{4}#">Answer</button></div>
+   <div class="part">(5) <m>∫_0^1 e^x dx</m> <button class="reveal" data-a="#[e^x]_0^1 = e − 1 ≈ 1.718#. Note #e^0 = 1#, not 0.">Answer</button></div>
+  </div>
+ </div>
+ <div class="prob"><div class="goalmini">You can mix both parts.</div>
+  <h4>Problem 8 &nbsp;Step it up</h4>
+  <div class="parts">
+   <div class="part">(1) <m>∫_1^9 \frac{1}{\sqrt{x}} dx</m> <button class="reveal" data-a="#[2\sqrt{x}]_1^9 = 6 − 2 = 4#">Answer</button></div>
+   <div class="part">(2) <m>∫_1^2 \frac{4}{x^2} dx</m> <button class="reveal" data-a="#[−\frac{4}{x}]_1^2 = −2 + 4 = 2#">Answer</button></div>
+   <div class="part">(3) <m>∫_{−2}^{−1} \frac{1}{x} dx</m> <button class="reveal" data-a="#ln 1 − ln 2 = −ln 2 ≈ −0.693#. The bars make #ln |−2| = ln 2#.">Answer</button></div>
+   <div class="part">(4) <m>\frac{d}{dx} ∫_0^x (t^2 + 1) dt</m> at <m>x = 2</m> <button class="reveal" data-a="Replace t by x: #2^2 + 1 = 5#.">Answer</button></div>
+   <div class="part">(5) <m>\frac{d}{dx} ∫_1^x \sqrt{t + 3} dt</m> at <m>x = 1</m> <button class="reveal" data-a="#\sqrt{4} = 2#">Answer</button></div>
+  </div>
+ </div>
+</section>
+
+<!-- 30 -->
+<section class="pg" data-t="04 Together and mistakes" data-ep="4">
+ <div class="together">
+  <div class="tag">Together</div>
+  <p>Find <m>∫_1^4 3\sqrt{x} dx</m>. Tap a tile, then a box.</p>
+  <p style="margin-top:8px"><b>1</b> <m>F =</m> <span class="blank" data-k="2x√x"></span></p>
+  <p><b>2</b> <m>F(4) =</m> <span class="blank" data-k="16"></span> &nbsp; <m>F(1) =</m> <span class="blank" data-k="2"></span></p>
+  <p><b>3</b> Top minus bottom: <span class="blank" data-k="14"></span></p>
+  <div class="picks"><button>14</button><button>2x√x</button><button>2</button><button>18</button><button>16</button></div>
+  <p class="done">F = 2x√x (that is 2x to the power 3/2), and 16 − 2 = 14.</p>
+ </div>
+ <div class="cm">
+  <div class="say j" data-mood="proud"><div><m>∫_0^3 2x dx</m>: put 3 into <m>2x</m>, get 6. Done.</div></div>
+  <div class="say d shout" data-mood="facepalm"><div><span class="sfx">Beep!</span> Put the limits into <m>F</m>, not into <m>f</m>.</div></div>
+ </div>
+ <div class="warn"><h4>Common mistake: limits in f</h4>
+  <p class="no"><m>f(3) − f(0) = 6</m></p>
+  <p class="yes"><m>F(3) − F(0) = 9</m></p>
+  <p style="font-size:14.5px">The triangle has area <m>\frac{1}{2} · 3 · 6 = 9</m>. Also: the theorem needs <m>f</m> continuous on all of <m>[a, b]</m>. <b>Rule:</b> integrate first, then top minus bottom.</p>
+ </div>
+ <div class="further"><div class="tag">Think further</div>
+  <p>The car of Example 20 goes 28 m in 4 s. What steady speed would go just as far? What rectangle is that?</p>
+  <div class="part"><button class="reveal" data-a="#28 ÷ 4 = 7# m/s. A rectangle 4 wide and 7 tall has the same area as the region under #v = 2t + 3#.">Show idea</button></div>
+ </div>
+</section>
+
+<!-- 31 -->
+<section class="pg explore" data-t="Explore: the water tank">
+ <div class="strip"><div class="n">✦</div><div><small>Explore &amp; connect · Science</small><h1>Filling a tank</h1></div></div>
+ <div class="cm">
+  <span class="nar">Delta's rooftop garden</span>
+  <svg class="fig" viewBox="0 0 360 170" id="tank"></svg>
+  <div class="say d" data-mood="point"><div>Rain fills my tank at <m>r(t) = 6 − t</m> litres per minute, for <m>0 ≤ t ≤ 6</m>. It starts with 10 L.</div></div>
+  <div class="say j" data-mood="think"><div>How much after 4 minutes? The rate keeps changing…</div></div>
+ </div>
+ <svg class="fig" viewBox="0 0 360 170" id="rainPlot"></svg>
+ <div class="cap">The blue area under the rate graph is the water that came in from 0 to 4.</div>
+ <div class="board"><h4>Start + area</h4>
+  <span class="m eq">V(4) = 10 + ∫_0^4 (6 − t) dt</span>
+  <span class="m eq">= 10 + [6t − \frac{t^2}{2}]_0^4 = 10 + 16 = 26</span>
+  <small>26 litres. Units: (L per min) × (min) = L. Check with a trapezoid: <m>\frac{6 + 2}{2} · 4 = 16</m>.</small>
+ </div>
+ <p style="font-size:15px">The same idea gives distance from speed, energy from power, and money earned from a pay rate. It is <b>net change</b>: <m>V(b) − V(a) = ∫_a^b V′(t) dt</m>.</p>
+ <div class="further"><div class="tag">Explore</div><p>How much water comes in during all 6 minutes?</p>
+ <div class="part"><button class="reveal" data-a="#[6t − \frac{t^2}{2}]_0^6 = 36 − 18 = 18# L, a triangle: #\frac{1}{2} · 6 · 6 = 18#.">Show idea</button></div></div>
+</section>
+
+<!-- 32 -->
+<section class="pg tool" data-t="Tech tool: slice it">
+ <div class="strip"><div class="n">⚙</div><div><small>Tech tool</small><h1>Slice the area under <m>x^2</m></h1></div></div>
+ <p style="font-size:15px">Pick a method, then add more strips. Watch the sum close in on <m>∫_0^3 x^2 dx = 9</m>.</p>
+ <svg class="fig" viewBox="0 0 360 230" id="tool"></svg>
+ <label>strips <m>n</m> = <span id="w10nv">3</span></label><input type="range" id="w10n" min="1" max="40" step="1" value="3">
+ <label>method: <span id="w10mv">left</span></label><input type="range" id="w10m" min="0" max="3" step="1" value="0">
+ <div class="read">
+  <div>width <m>Δx</m><b id="w10d">1</b></div>
+  <div>your sum<b id="w10s">5</b></div>
+  <div>true area<b>9</b></div>
+  <div>sum − 9<b id="w10g">−4</b></div>
+ </div>
+ <div class="cm"><div class="say j" data-mood="wow"><div>Midpoint with 10 strips is only 0.02 away. Left with 10 strips is still more than 1 away!</div></div>
+ <div class="say d" data-mood="proud"><div>And the theorem gets exactly 9 in one line: <m>[\frac{x^3}{3}]_0^3</m>.</div></div></div>
+</section>
+
+<!-- 33 -->
+<section class="pg review" data-t="Review: summary" data-day="d50">
+ <div class="strip"><div class="n">✔</div><div><small>Chapter 10 · Integrals</small><h1>Review</h1></div></div>
+ <a class="les" href="../lesson.html#d50"><b>Lesson</b>Day 50: weekly test ›</a>
+ <div class="board"><h4>Delta's summary</h4>
+  <small>❶ Backwards power rule, <m>n ≠ −1</m>:</small>
+  <span class="m eq">∫ x^n dx = \frac{x^{n + 1}}{n + 1} + C</span>
+  <small>❷ The exception:</small>
+  <span class="m eq">∫ \frac{1}{x} dx = ln |x| + C</span>
+  <small>❸ Riemann sum: heights × <m>Δx</m>. Trapezoid: ends count half.</small><br>
+  <small>❹ Definite integral: signed area.</small><br>
+  <small>❺ Fundamental theorem:</small>
+  <span class="m eq">∫_a^b f dx = F(b) − F(a)</span>
+  <span class="m eq">\frac{d}{dx} ∫_a^x f dt = f(x)</span>
+ </div>
+ <div class="sum"><h4>Day by day: the trap to dodge</h4>
+  <p style="font-size:14.5px"><b>46</b> <span class="hl">raise, then divide</span>; do not forget <m>C</m>; <m>1/x</m> gives <m>ln |x|</m>.</p>
+  <p style="font-size:14.5px"><b>47</b> <span class="hl"><m>n</m> strips, <m>n</m> heights</span>, then times <m>Δx</m>.</p>
+  <p style="font-size:14.5px"><b>48</b> <span class="hl">below the axis is minus</span>; swapping limits flips the sign.</p>
+  <p style="font-size:14.5px"><b>49</b> <span class="hl">limits go into <m>F</m></span>, top minus bottom.</p>
+ </div>
+ <svg class="fig" viewBox="0 0 360 120" id="sumMap"></svg>
+ <div class="cm"><div class="say d" data-mood="point"><div>Next: 10 Basic, 10 Standard, then the <b>Boss</b>. Write answers on paper first, then tap.</div></div></div>
+</section>
+
+<section class="pg review" data-t="Review: Basic 01–10">
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>01 &nbsp;<m>∫ x^4 dx = ?</m></h4>
+  <div class="mc">
+   <button data-w="You differentiated: #4x^3#. Check: the slope of #4x^3# is #12x^2#, not #x^4#. Rule: raise the power, then divide by it.">4x³ + C</button>
+   <button data-r="New power 5, divide by 5. Check: #(\frac{x^5}{5})′ = x^4#.">x⁵/5 + C</button>
+   <button data-w="You raised but did not divide. #x^5# has slope #5x^4#: at #x = 1# that is 5, not 1. Rule: divide by the new power.">x⁵ + C</button>
+  </div>
+ </div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>02 &nbsp;Find <m>∫ (6x^2 + 2x) dx</m>.</h4>
+  <div class="part"><button class="reveal" data-a="#6 · \frac{x^3}{3} + 2 · \frac{x^2}{2}# #= 2x^3 + x^2#, plus #C#.">Show solution</button></div>
+ </div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>03 &nbsp;<m>∫ \frac{5}{x} dx = ?</m></h4>
+  <div class="mc">
+   <button data-w="That is the derivative of #5/x#. At #x = 1# its slope is 10, but we need #5/x = 5#. Rule: #∫ \frac{1}{x} dx = ln |x|#.">−5/x² + C</button>
+   <button data-w="The power rule needs #n ≠ −1#. Here it divides by 0, which has no value. Rule: #1/x# is the special case and gives #ln |x|#.">5x⁰/0 + C</button>
+   <button data-r="The 5 waits in front. Check: #(5 ln |x|)′ = \frac{5}{x}#.">5 ln |x| + C</button>
+  </div>
+ </div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>04 &nbsp;Left sum of <m>x</m> on <m>[0, 4]</m>, <m>n = 4</m>.</h4>
+  <div class="part"><button class="reveal" data-a="#Δx = 1#, heights #0, 1, 2, 3#: sum #6#.">Show solution</button></div>
+ </div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>05 &nbsp;<m>[1, 7]</m> is cut into 3 strips. <m>Δx = ?</m></h4>
+  <div class="mc">
+   <button data-r="#\frac{7 − 1}{3} = 2#.">2</button>
+   <button data-w="You divided the end point, not the length: #7 ÷ 3#. The interval is #7 − 1 = 6# long, #6 ÷ 3 = 2#. Rule: #Δx = \frac{b − a}{n}#.">7/3</button>
+   <button data-w="That is the number of strips. 3 strips of width 3 would cover 9, but the length is 6. Rule: #Δx = \frac{b − a}{n}#.">3</button>
+  </div>
+ </div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>06 &nbsp;Work out <m>∑_{i=1}^{4} 3i</m>.</h4>
+  <div class="part"><button class="reveal" data-a="#3 + 6 + 9 + 12 = 30#">Show solution</button></div>
+ </div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>07 &nbsp;One trapezoid: side heights 2 and 6, width 3. Area?</h4>
+  <div class="mc">
+   <button data-w="You added the sides but did not halve: #8 · 3#. A #6 × 3# rectangle is only 18, so 24 is too big. Rule: average the two sides, then times width.">24</button>
+   <button data-r="Average height #\frac{2 + 6}{2} = 4#, times 3.">12</button>
+   <button data-w="That is the average height only. The width 3 is missing: #4 · 3 = 12#. Rule: area = average height × width.">4</button>
+  </div>
+ </div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>08 &nbsp;Find <m>∫_0^2 (x − 2) dx</m> from a picture.</h4>
+  <div class="part"><button class="reveal" data-a="A triangle under the axis, base 2, height 2: #−2#.">Show solution</button></div>
+ </div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>09 &nbsp;<m>∫_0^2 4x dx = ?</m></h4>
+  <div class="mc">
+   <button data-r="#[2x^2]_0^2 = 8 − 0#.">8</button>
+   <button data-w="You used #4x^2#: forgot to divide by 2. #(4x^2)′ = 8x#, twice too big. Triangle: #\frac{1}{2} · 2 · 8 = 8#. Rule: divide by the new power.">16</button>
+   <button data-w="You wrote #F = x^2# and lost the 4 in front. Check: #(x^2)′ = 2x#, not #4x#. The triangle has base 2, height 8: area 8. Rule: #F = 2x^2#, keep the number in front.">4</button>
+  </div>
+ </div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>10 &nbsp;Find <m>\frac{d}{dx} ∫_0^x (t + 5) dt</m>.</h4>
+  <div class="part"><button class="reveal" data-a="Part 1: replace #t# by #x#. Answer #x + 5#.">Show solution</button></div>
+ </div>
+</section>
+
+<section class="pg review" data-t="Review: Standard 11–15">
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>11 &nbsp;<m>f′(x) = 3x^2 − 2</m>, <m>f(1) = 4</m>. Find <m>f</m>.</h4>
+  <div class="mc">
+   <button data-w="You used 4 as #C#. Then #f(1) = 1 − 2 + 4 = 3#, not 4. Rule: put the clue in and solve for #C#.">x³ − 2x + 4</button>
+   <button data-r="#f = x^3 − 2x + C#, #1 − 2 + C = 4#, so #C = 5#.">x³ − 2x + 5</button>
+   <button data-w="Sign slip: #1 − 2 = −1#, so #C = 4 + 1 = 5#. With 3, #f(1) = 2#. Rule: check the clue at the end.">x³ − 2x + 3</button>
+  </div>
+ </div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>12 &nbsp;Find <m>∫ \frac{x^2 + 2}{x} dx</m>.</h4>
+  <div class="part"><button class="reveal" data-a="Split: #x + \frac{2}{x}#. So #\frac{x^2}{2} + 2 ln |x| + C#.">Show solution</button></div>
+ </div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>13 &nbsp;Midpoint sum of <m>x^2</m> on <m>[0, 6]</m>, <m>n = 3</m>.</h4>
+  <div class="mc">
+   <button data-w="That is the left sum, edges #0, 2, 4#: #20 · 2#. Middles are #1, 3, 5#: #(1 + 9 + 25) · 2 = 70#. Rule: midpoint uses the middle of each strip.">40</button>
+   <button data-w="You added the heights but forgot #Δx = 2#. Each rectangle is 2 wide, so #35 · 2 = 70#. Rule: heights × width.">35</button>
+   <button data-r="Middles #1, 3, 5#: #(1 + 9 + 25) · 2 = 70#. True area: 72.">70</button>
+  </div>
+ </div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>14 &nbsp;Trapezoid sum from this table.</h4>
+  <table class="tbl tblx"><tr><th><i>x</i></th><td>0</td><td>1</td><td>2</td><td>3</td></tr><tr><th><i>f</i></th><td>2</td><td>3</td><td>7</td><td>6</td></tr></table>
+  <div class="part"><button class="reveal" data-a="#Δx = 1#: #1 + 3 + 7 + 3 = 14#. The ends 2 and 6 are halved.">Show solution</button></div>
+ </div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>15 &nbsp;<m>∫_1^4 \sqrt{x} dx = ?</m></h4>
+  <div class="mc">
+   <button data-r="#[\frac{2}{3}x^{3/2}]_1^4 = \frac{2}{3}(8 − 1) = \frac{14}{3}#.">14/3</button>
+   <button data-w="You put the limits into #\sqrt{x}#: #2 − 1#. But the region is 3 wide with heights 1 to 2, area at least 3. Rule: use #F#, not #f#.">1</button>
+   <button data-w="You multiplied by #\frac{3}{2}# instead of dividing: #\frac{3}{2} · 7#. Area cannot pass #3 · 2 = 6#. Rule: divide by #\frac{3}{2}#, so times #\frac{2}{3}#.">21/2</button>
+  </div>
+ </div>
+ <div class="cm"><div class="say j" data-mood="think"><div>Half way through Standard. Deep breath…</div></div></div>
+</section>
+
+<section class="pg review" data-t="Review: Standard 16–20">
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>16 &nbsp;<m>∫_0^6 f = 4</m>, <m>∫_0^2 f = −1</m>. Find <m>∫_6^2 3f</m>.</h4>
+  <div class="part"><button class="reveal" data-a="#∫_2^6 f = 4 − (−1) = 5#. Swap the limits and times 3: #−15#.">Show solution</button></div>
+ </div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>17 &nbsp;From the graph of <m>y = 3 − x</m>, find <m>∫_0^5 (3 − x) dx</m>.</h4>
+  <svg class="fig" viewBox="0 0 360 160" id="revGraph"></svg>
+  <div class="cap">Blue is above the axis, red is below.</div>
+  <div class="mc">
+   <button data-w="You added both triangles as plus: #4.5 + 2#. The part from 3 to 5 is under the axis, so #4.5 − 2 = 2.5#. Rule: below counts minus.">6.5</button>
+   <button data-r="Above: #\frac{1}{2} · 3 · 3 = 4.5#. Below: #\frac{1}{2} · 2 · 2 = 2#. #4.5 − 2 = 2.5#.">2.5</button>
+   <button data-w="Only the triangle above the axis. From 3 to 5 the line is below, worth #−2#: total #2.5#. Rule: use the whole interval.">4.5</button>
+  </div>
+ </div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>18 &nbsp;Find <m>∫_1^{e^2} \frac{3}{x} dx</m>.</h4>
+  <div class="part"><button class="reveal" data-a="#[3 ln |x|]_1^{e^2} = 3 · 2 − 0 = 6#.">Show solution</button></div>
+ </div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>19 &nbsp;<m>∫_{−1}^{2} (3x^2 − 2x) dx = ?</m></h4>
+  <div class="mc">
+   <button data-w="Sign slip in #F(−1) = −1 − 1 = −2#. You took #4 − 2#, but it is #4 − (−2) = 6#. Rule: bracket #F(a)# before you subtract.">2</button>
+   <button data-r="#[x^3 − x^2]_{−1}^{2}# #= (8 − 4) − (−1 − 1) = 6#.">6</button>
+   <button data-w="Only #F(2) = 4#. The bottom limit is #−1#, where #F = −2#, so #4 − (−2) = 6#. Rule: top minus bottom; #F(a)# is not always 0.">4</button>
+  </div>
+ </div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>20 &nbsp;Speed <m>v = 3t^2</m> m/s, <m>s(0) = 2</m> m. Find the distance from 0 to 2 s, and <m>s(2)</m>.</h4>
+  <div class="part"><button class="reveal" data-a="Distance #[t^3]_0^2 = 8# m. Position #s(2) = 2 + 8 = 10# m.">Show solution</button></div>
+ </div>
+</section>
+
+<section class="pg review boss" data-t="Boss battle and chapter clear">
+ <div class="strip"><div class="n">☠</div><div><small>Challenge 21–25</small><h1>Boss battle!</h1></div></div>
+ <div class="cm">
+  <svg class="fig" viewBox="0 0 360 150" id="bossArt"></svg>
+  <div class="hp">BOSS HP <i></i></div>
+  <div class="say d" data-mood="point"><div>The Area Blob! Each problem you crack takes off one fifth of its HP.</div></div>
+ </div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>21 &nbsp;<m>\frac{d}{dx} ∫_1^{x^3} \frac{1}{t} dt = ?</m> &nbsp;(<m>x > 0</m>)</h4>
+  <div class="mc">
+   <button data-w="You replaced #t# by #x^3# but forgot the chain rule. Long way: #ln(x^3) = 3 ln x#, slope #\frac{3}{x}#. Rule: times the slope of the top limit.">1/x³</button>
+   <button data-r="#\frac{1}{x^3} · 3x^2 = \frac{3}{x}#. Same as #(ln x^3)′#.">3/x</button>
+   <button data-w="Only the slope of the top limit. The height #\frac{1}{x^3}# is missing: #\frac{3x^2}{x^3} = \frac{3}{x}#. Rule: #f(u) · u′#.">3x²</button>
+  </div>
+ </div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>22 &nbsp;<m>∫_0^k (2x − 2) dx = 8</m> and <m>k > 0</m>. Find <m>k</m>.</h4>
+  <div class="part"><button class="reveal" data-a="#[x^2 − 2x]_0^k = k^2 − 2k = 8#. So #(k − 4)(k + 2) = 0#, and #k > 0# gives #k = 4#.">Show solution</button></div>
+ </div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>23 &nbsp;Jun writes <m>∫_{−1}^{1} \frac{1}{x^2} dx = [−\frac{1}{x}]_{−1}^{1} = −2</m>. But <m>\frac{1}{x^2} > 0</m>. What went wrong?</h4>
+  <div class="mc">
+   <button data-w="#(−\frac{1}{x})′ = \frac{1}{x^2}#, so #F# is fine. The trouble is #x = 0#, where #1/x^2# has no value. Rule: check that #f# is continuous first.">F is wrong</button>
+   <button data-w="Top is 1, bottom is #−1#: the order is right. The real gap is at #x = 0#. Rule: the theorem needs #f# continuous on all of #[a, b]#.">Limits swapped</button>
+   <button data-r="At #x = 0# the function blows up, so the theorem does not apply. A positive function cannot give a negative area.">f is not continuous at 0</button>
+  </div>
+ </div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>24 &nbsp;Total area between <m>y = x − 1</m> and the axis, <m>0 ≤ x ≤ 4</m>?</h4>
+  <div class="mc">
+   <button data-w="That is the integral: #−0.5 + 4.5#. Total area counts both pieces as plus: #0.5 + 4.5 = 5#. Rule: split at the zero, add the sizes.">4</button>
+   <button data-r="Zero at #x = 1#. Pieces: #0.5# below and #4.5# above. Total #5#.">5</button>
+   <button data-w="You integrated #x + 1#: #8 + 4#. That changes the line: at #x = 1# it is 2, not 0. Rule: flip only the part below the axis.">12</button>
+  </div>
+ </div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>25 &nbsp;<m>F(x) = ∫_0^x (t^2 − 4t) dt</m>. Where on <m>[0, 6]</m> is <m>F</m> smallest, and what is it?</h4>
+  <div class="part"><button class="reveal" data-a="#F′ = x^2 − 4x = x(x − 4)#: falls until 4, then rises. So #x = 4#: #F(4) = \frac{64}{3} − 32# #= −\frac{32}{3}#.">Show solution</button></div>
+ </div>
+ <div class="cm clear">
+  <span class="sfx">Chapter clear!</span>
+  <svg class="fig" viewBox="0 0 360 122" id="clearArt"></svg>
+  <p style="font-weight:700">Stars this chapter: <span class="startotal">0</span></p>
+  <div class="say j" data-mood="proud"><div>Backwards power rule, thin slices, top minus bottom. I can find the whole from the rate!</div></div>
+  <div class="say d" data-mood="laugh"><div>Next, Chapter 11: harder integrals, starting with substitution. That is your chain rule, backwards.</div></div>
+ </div>
+</section>
+
+</div>
+
+<nav id="bar"><button id="prev">‹</button><button id="cbtn">Contents</button><span id="pno"></span><button class="nx" id="next">Next ›</button></nav>
+<div id="toc"><div><h3>Contents</h3><div id="tocl"></div></div></div>
+<script src="book.js"></script>
+<script src="toon.js"></script>
+<script>
+/* chapter 10 pictures */
+{
+const T=(x,y,t,o)=>label(x,y,t,o);
+const DIM='#5b6576',BL='#2f7de1',RD='#ef5f6b',SUN='#ffc93c';
+const rect=(x,y,w,h,f='#fff',r=8,x2='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${f}" stroke="${INK}" stroke-width="2" ${x2}/>`;
+/* filled region between fn and the x-axis on a plot p, from a to b */
+const w10_area=(p,f,a,b,c)=>{let d=`M${p.X(a)} ${p.Y(0)}`;for(let k=0;k<=80;k++){const x=a+(b-a)*k/80;d+=`L${p.X(x).toFixed(1)} ${p.Y(f(x)).toFixed(1)}`}return `<path d="${d}L${p.X(b)} ${p.Y(0)}Z" fill="${c}" fill-opacity=".4" stroke="${INK}" stroke-width=".8"/>`};
+/* n rectangles (t = 0 left, .5 middle, 1 right) or trapezoids (t = 'T') */
+const w10_bars=(p,f,a,b,n,t)=>{const d=(b-a)/n;let s='';for(let i=0;i<n;i++){const u=a+i*d,v=u+d,l=t==='T'?f(u):f(u+t*d),r=t==='T'?f(v):l;
+ s+=`<path d="M${p.X(u)} ${p.Y(0)}V${p.Y(l)}L${p.X(v)} ${p.Y(r)}V${p.Y(0)}Z" fill="${i%2?SUN:'#7cc4ff'}" fill-opacity=".5" stroke="${INK}" stroke-width="${n>15?.6:1.4}"/>`;
+ if(t!=='T'&&n<9)s+=`<circle cx="${p.X(u+t*d)}" cy="${p.Y(l)}" r="4" fill="${RD}" stroke="${INK}"/>`}return s};
+const sq=x=>x*x;
+const w10_sqFig=(id,n,t,txt)=>{const H=+document.getElementById(id).viewBox.baseVal.height,p=plot(id,sq,0,3.2,-1,10);
+ S(id,p.svg+w10_bars(p,sq,0,3,n,t)+plotTicks(p,H,[[1,'1'],[2,'2'],[3,'3']],[[3,'3'],[6,'6'],[9,'9']])+T(40,26,txt,{a:'',halo:true}))};
+
+S('coverArt',`<rect x="10" y="10" width="340" height="180" rx="12" fill="#fff" stroke="${INK}" stroke-width="2"/>
+<path d="M28 160H214" stroke="${INK}" stroke-width="2"/>${[0,1,2,3,4,5,6].map(i=>{const h=20+i*i*2.9;return `<rect x="${32+i*26}" y="${160-h}" width="24" height="${h}" fill="${i%2?SUN:'#7cc4ff'}" stroke="${INK}" stroke-width="1.5"/>`}).join('')}
+<path d="M30 142Q120 132 212 28" fill="none" stroke="${RD}" stroke-width="4"/>${T(92,50,'∫',{s:44,c:'#0e7c75'})}${T(121,44,'area',{s:14,c:'#0e7c75'})}${toonAt('d','point',250,44,1.15)}${toonAt('j','wow',228,112,.9)}
+${T(114,180,'add the slices',{s:12,c:DIM})}`);
+
+S('backArrows',`<rect width="360" height="150" rx="10" fill="#f4f6f9"/>${rect(30,50,100,50,'#e8f1fd')}${rect(230,50,100,50,'#fdecee')}
+<g font-family="STIX Two Text,serif" font-style="italic" font-size="26" text-anchor="middle"><text x="80" y="84">x³</text><text x="280" y="84">3x²</text></g>
+${stroke('M90 44Q180 2 268 44',BL,3)}${arrow(250,32,270,46,BL,3)}${stroke('M270 108Q180 148 92 108',RD,3)}${arrow(110,120,90,106,RD,3)}
+${T(180,42,'differentiate',{c:BL})}${T(180,118,'antidifferentiate',{c:'#c9414c'})}${T(80,118,'F',{s:14})}${T(280,118,'f',{s:14})}`);
+
+S('rewind',`<rect width="360" height="140" rx="10" fill="#fff6d9"/>${[['x²',8],['x³',134],['x³/3',260]].map(([t,x])=>rect(x,48,92,44)+T(x+46,77,t,{s:20,w:600})).join('')}
+${arrow(103,70,131,70)}${arrow(229,70,257,70)}${T(117,36,'power +1',{c:BL})}${T(243,36,'÷ 3',{c:RD,s:15})}
+${T(180,122,'check: (x³/3)′ = x²  ✓',{s:13,c:'#0e7c75'})}`);
+
+{const p=plot('family',()=>-99,-3.4,3.4,-3,7);const curve=(C,c)=>{let d='';for(let k=0;k<=80;k++){const x=-2.2+4.4*k/80;d+=(k?'L':'M')+p.X(x).toFixed(1)+' '+p.Y(x*x+C).toFixed(1)}return stroke(d,c,2.5)};
+S('family',p.svg+curve(2,'#16a39a')+curve(0,BL)+curve(-2,'#7a5cd6')+[-2,0,2].map(C=>plotSeg(p,.5,C,1.5,C+2,RD,3)+plotDot(p,1,1+C)).join('')+
+[[2,'C = 2','#0e7c75'],[0,'C = 0',BL],[-2,'C = −2','#7a5cd6']].map(([C,t,c])=>T(p.X(-2.3),p.Y(4.84+C)+4,t,{c,a:'end',halo:true})).join('')+T(p.X(1),186,'x = 1',{c:DIM})+stroke('M'+p.X(1)+' 160V172',DIM,1.5))}
+
+{const f=x=>Math.log(Math.max(Math.abs(x),1e-3)),p=plot('lnAbs',x=>0,-5,5,-3,3);const br=(a,b)=>{let d='';for(let k=0;k<=80;k++){const x=a+(b-a)*k/80;d+=(k?'L':'M')+p.X(x).toFixed(1)+' '+p.Y(f(x)).toFixed(1)}return stroke(d,BL,3)};
+const axes=`<rect width="360" height="180" rx="14" fill="#f4f6f9"/><path d="M20 ${p.Y(0)}H340M${p.X(0)} 10V170" stroke="#9aa3b2" stroke-width="1.2"/>`;
+S('lnAbs',axes+br(-4.8,-.06)+br(.06,4.8)+plotDot(p,2,Math.log(2))+plotDot(p,-2,Math.log(2))+plotSeg(p,.8,Math.log(2)-.6,3.2,Math.log(2)+.6)+plotSeg(p,-3.2,Math.log(2)+.6,-.8,Math.log(2)-.6)+
+plotTicks(p,180,[[-4,'−4'],[-2,'−2'],[2,'2'],[4,'4']],[])+T(p.X(2.3),p.Y(2.2),'slope +1/2',{c:RD})+T(p.X(-2.3),p.Y(2.2),'slope −1/2',{c:RD}))}
+
+{const f=x=>2+Math.sin(x*1.1),X=x=>40+x*56,Y=y=>135-y*34;let d=`M${X(0)} ${Y(0)}`;for(let k=0;k<=60;k++){const x=5*k/60;d+=`L${X(x)} ${Y(f(x))}`}d+=`L${X(5)} ${Y(0)}Z`;
+S('tiles',`<rect width="360" height="160" rx="10" fill="#fff6d9"/>${[0,1,2,3,4].map(i=>`<rect x="${X(i)}" y="${Y(f(i+.5))}" width="56" height="${f(i+.5)*34}" fill="${i%2?SUN:'#7cc4ff'}" fill-opacity=".55" stroke="${INK}" stroke-width="1.5"/>`).join('')}<path d="${d}" fill="none" stroke="${RD}" stroke-width="3"/>${T(180,153,'5 planks under one curvy edge',{s:12,c:DIM})}`)}
+
+w10_sqFig('leftR',3,0,'left: 5');
+w10_sqFig('rightR',3,1,'right: 14');
+w10_sqFig('midR',3,.5,'midpoint: 8.75');
+w10_sqFig('manyR',30,0,'n = 30: 8.555');
+
+S('fence',`<rect width="360" height="100" rx="10" fill="#f4f6f9"/>${[0,1,2,3].map(i=>`<rect x="${40+i*70}" y="38" width="70" height="26" fill="${i%2?SUN:'#7cc4ff'}" stroke="${INK}" stroke-width="1.5"/>`+T(75+i*70,56,'strip '+(i+1),{s:11})).join('')}
+${[0,1,2,3,4].map(i=>`<path d="M${40+i*70} 28v46" stroke="${INK}" stroke-width="4"/>`+T(40+i*70,90,['0','0.5','1','1.5','2'][i],{s:12})).join('')}${T(180,18,'4 strips, but 5 edges',{s:13,c:'#c9414c'})}`);
+
+S('saw',`<rect width="360" height="160" rx="10" fill="#fff6d9"/>${[0,1].map(k=>{const x0=30+k*180;return `<path d="M${x0} 135V105L${x0+80} 45V135Z" fill="${k?'#7cc4ff':'#fff'}" fill-opacity="${k?.55:0}" stroke="${k?INK:'none'}" stroke-width="2"/>`+(k?'':`<rect x="${x0}" y="105" width="80" height="30" fill="#7cc4ff" fill-opacity=".55" stroke="${INK}" stroke-width="2"/>`)+`<path d="M${x0} 105Q${x0+50} 90 ${x0+80} 45" fill="none" stroke="${RD}" stroke-width="3"/>`}).join('')}
+${T(70,152,'flat top: big gap',{s:12,c:DIM})}${T(250,152,'slant top: snug',{s:12,c:'#0e7c75'})}${arrow(130,90,185,90)}`);
+
+S('twoCopy',`<rect width="360" height="130" rx="10" fill="#f4f6f9"/><path d="M60 110V80L140 40V110Z" fill="#7cc4ff" stroke="${INK}" stroke-width="2"/><path d="M60 80V10H140V40Z" fill="${SUN}" fill-opacity=".6" stroke="${INK}" stroke-width="2"/>
+${T(48,100,'y₀',{s:14})}${T(155,80,'y₁',{s:14})}${T(100,125,'Δx',{s:13})}${T(100,95,'one',{s:11})}${T(96,36,'turned copy',{s:11})}
+${T(264,50,'rectangle:',{s:13})}${T(264,72,'height y₀ + y₁',{s:13,c:BL})}${T(264,98,'one trapezoid = half',{s:12,c:'#0e7c75'})}`);
+w10_sqFig('trapR',3,'T','trapezoids: 9.5');
+
+{const f=x=>x-1,p=plot('signed',f,-.4,3.4,-1.5,2.5);S('signed',p.svg+w10_area(p,f,0,1,RD)+w10_area(p,f,1,3,'#7cc4ff')+plotTicks(p,190,[[1,'1'],[2,'2'],[3,'3']],[[-1,'−1'],[1,'1'],[2,'2']])+T(p.X(.32),p.Y(-.35),'−',{s:22,c:'#c9414c'})+T(p.X(2.45),p.Y(.55),'+2',{s:18,c:BL})+T(p.X(.75),p.Y(-1.15),'−½',{s:14,c:'#c9414c'})+T(p.X(2),p.Y(1.9),'y = x − 1',{c:BL}))}
+
+{const f=x=>Math.sqrt(Math.max(0,4-x*x)),p=plot('semi',()=>-99,-3,3,-.5,2.6);let d='';for(let k=0;k<=80;k++){const a=Math.PI*(1-k/80);d+=(k?'L':'M')+p.X(2*Math.cos(a)).toFixed(1)+' '+p.Y(2*Math.sin(a)).toFixed(1)}S('semi',p.svg+w10_area(p,f,-2,2,SUN)+stroke(d,BL,3)+plotTicks(p,170,[[-2,'−2'],[2,'2']],[[2,'2']])+T(p.X(0),p.Y(.8),'area = 2π',{s:15,halo:true}))}
+
+{const f=x=>x,p=plot('split',f,-.3,4.5,-.6,4.6);S('split',p.svg+w10_area(p,f,0,2,'#7cc4ff')+w10_area(p,f,2,4,SUN)+plotTicks(p,180,[[2,'2'],[4,'4']],[[2,'2'],[4,'4']])+T(p.X(1.35),p.Y(.4),'2',{s:18,halo:true})+T(p.X(3),p.Y(1.2),'6',{s:18,halo:true})+T(p.X(.9),p.Y(3.6),'y = x',{c:BL,s:14}))}
+
+{const f=x=>60+22*Math.sin((x-30)/48);let d='M30 140';for(let x=30;x<=330;x+=6)d+=`L${x} ${f(x).toFixed(1)}`;let g='M30 140';for(let x=30;x<=180;x+=6)g+=`L${x} ${f(x).toFixed(1)}`;
+S('paint',`<rect width="360" height="160" rx="10" fill="#e8f1fd"/><path d="${d}L330 140Z" fill="#fff" stroke="${INK}" stroke-width="2"/><path d="${g}L180 140Z" fill="#16a39a" fill-opacity=".55"/><rect x="180" y="${f(180)}" width="10" height="${140-f(180)}" fill="${SUN}" stroke="${INK}"/>
+<path d="M185 ${f(180)-4}v-18h16" stroke="#a8743f" stroke-width="5" fill="none"/><rect x="178" y="${f(180)-8}" width="14" height="10" fill="${RD}" stroke="${INK}"/>${T(100,115,'painted A(x)',{s:13,halo:true})}${T(236,112,'new strip',{s:12,halo:true})}${T(180,155,'brush at x',{s:12,c:DIM})}`)}
+
+{const f=x=>.5+x*x/6,p=plot('strip',f,-.3,4.4,-.5,4);S('strip',p.svg+w10_area(p,f,.4,2.6,'#7cc4ff')+w10_area(p,f,2.6,3.05,SUN)+plotTicks(p,200,[[.4,'a'],[2.6,'x'],[3.05,'x+h']],[])+T(p.X(1.5),p.Y(.4),'A(x)',{s:15,halo:true})+arrow(p.X(3.55),p.Y(.9),p.X(2.9),p.Y(.9))+T(p.X(3.75),p.Y(.65),'f(x)·h',{halo:true})+T(p.X(1.9),p.Y(2.6),'y = f(t)',{c:BL}))}
+
+S('ftcMap',`<rect width="360" height="130" rx="10" fill="#f4f6f9"/>${rect(12,44,96,44,'#e8f1fd')}${rect(252,44,96,44,'#fff6d9')}${T(60,71,'f (height)',{s:13})}${T(300,71,'A (area)',{s:13})}
+${stroke('M64 40Q180 -2 290 40','#16a39a',3)}${arrow(272,30,294,42,'#16a39a',3)}${stroke('M296 92Q180 134 70 92',RD,3)}${arrow(88,104,66,90,RD,3)}${T(180,40,'integrate',{c:'#0e7c75'})}${T(180,103,'differentiate',{c:'#c9414c'})}${T(180,70,'opposites',{s:15})}`);
+
+S('tank',`<rect width="360" height="170" rx="10" fill="#e8f1fd"/><g fill="#fff" stroke="${INK}" stroke-width="2"><ellipse cx="90" cy="30" rx="44" ry="18"/></g>${[60,75,90,105,120].map((x,i)=>stroke(`M${x} ${52+i%2*6}l-4 12`,BL,2.5)).join('')}
+<path d="M46 72V152H134V72" fill="#fff" stroke="${INK}" stroke-width="3"/><rect x="48" y="118" width="84" height="32" fill="#7cc4ff"/>${T(90,140,'10 L',{s:14})}${toonAt('d','happy',160,70,1.15)}${T(282,60,'r(t) = 6 − t',{s:14,c:BL})}${T(282,84,'litres per minute',{s:12,c:DIM})}`);
+{const f=t=>6-t,p=plot('rainPlot',f,-.4,6.6,-1,7);S('rainPlot',p.svg+w10_area(p,f,0,4,'#7cc4ff')+plotTicks(p,170,[[4,'4'],[6,'6']],[[2,'2'],[6,'6']])+T(p.X(1.7),p.Y(1.8),'16 L',{s:16,halo:true})+T(p.X(3),p.Y(5),'rate r(t)',{c:BL})+T(p.X(6.5),p.Y(.5),'t',{s:13}))}
+
+{const draw=()=>{const n=+w10n.value,m=+w10m.value,t=[0,.5,1,'T'][m],d=3/n;let s=0;for(let i=0;i<n;i++)s+=t==='T'?(sq(i*d)+sq((i+1)*d))/2*d:sq((i+t)*d)*d;
+ const fx=v=>(Math.round(v*1000)/1000).toString().replace('-','−'),p=plot('tool',sq,0,3.2,-1,10);
+ S('tool',p.svg+w10_bars(p,sq,0,3,n,t)+plotTicks(p,230,[[1,'1'],[2,'2'],[3,'3']],[[3,'3'],[6,'6'],[9,'9']]));
+ w10nv.textContent=n;w10mv.textContent=['left','midpoint','right','trapezoid'][m];w10d.textContent=fx(d);w10s.textContent=fx(s);w10g.textContent=fx(s-9)};
+ w10n.oninput=draw;w10m.oninput=draw;draw()}
+
+S('sumMap',`<rect width="360" height="120" rx="10" fill="#f4f6f9"/>${[['46','backwards','∫','#ffe48a'],['47','slices','∑','#e8f1fd'],['48','signed','±','#f0ebff'],['49','F(b)−F(a)','[ ]','#fdecee']].map(([d,t,s,c],k)=>`<g transform="translate(${10+k*88} 18)">${rect(0,0,74,80,c,12)}${T(37,22,'Day '+d,{c:DIM})}${T(37,50,s,{s:22,w:600})}${T(37,70,t,{s:11})}</g>`).join('')}${[0,1,2].map(k=>arrow(85+k*88,58,97+k*88,58,INK,2)).join('')}`);
+
+{const f=x=>3-x,p=plot('revGraph',f,-.5,5.5,-2.5,3.8);S('revGraph',p.svg+w10_area(p,f,0,3,'#7cc4ff')+w10_area(p,f,3,5,RD)+plotTicks(p,160,[[3,'3'],[5,'5']],[[3,'3'],[-2,'−2']])+T(p.X(3.2),p.Y(2),'y = 3 − x',{c:BL,a:''}))}
+
+S('bossArt',`<rect width="360" height="150" rx="10" fill="#3a1d2b"/><g fill="#ffe48a">${[[30,20],[330,30],[200,130],[60,135],[180,14]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="1.8"/>`).join('')}</g>
+<path d="M196 134Q190 66 226 46Q250 14 282 44Q332 56 326 100Q340 136 300 134Z" fill="#7a5cd6" stroke="${INK}" stroke-width="3"/><circle cx="244" cy="72" r="10" fill="#ffe48a"/><circle cx="278" cy="72" r="10" fill="#ffe48a"/><circle cx="247" cy="75" r="4" fill="${INK}"/><circle cx="275" cy="75" r="4" fill="${INK}"/><path d="M232 100h58l-8 12-10-12-10 12-10-12-10 12z" fill="#fff" stroke="${INK}" stroke-width="1.5"/>${T(314,48,'∫',{s:34,c:'#ffe48a'})}
+${toonAt('j','wow',14,62,.95)}${toonAt('d','point',90,60,1)}<text x="16" y="34" font-family="Bangers,Impact,sans-serif" font-size="24" fill="#ffe48a" letter-spacing="1">THE AREA BLOB</text>`);
+S('clearArt',`${toonAt('j','cheer',84,14,1.3)}${toonAt('d','cheer',176,14,1.3)}<g fill="#ffc93c" stroke="${INK}" stroke-width="1.2">${[[40,30,1],[320,40,1.2],[300,100,.8],[30,100,.9]].map(([x,y,s])=>`<path transform="translate(${x} ${y}) scale(${s})" d="M0-12l3.5 7.5 8 1-6 5.5 1.5 8-7-4-7 4 1.5-8-6-5.5 8-1z"/>`).join('')}</g>`);
+}
+</script>
+</body>
+</html>

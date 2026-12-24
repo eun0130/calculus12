@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Chapter 11: Integration methods</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=STIX+Two+Text:ital,wght@0,500;1,500&family=Bangers&display=swap">
+<link rel="stylesheet" href="book.css">
+</head>
+<body>
+<div id="book">
+
+<!-- 1 cover -->
+<section class="pg" data-t="Cover">
+ <div class="cm cover">
+  <span class="six">11</span>
+  <span class="ep">CHAPTER 11</span>
+  <h1>Integration<br>methods</h1>
+  <p style="color:#1d2433;font-weight:700">Running the derivative rules backwards</p>
+  <svg class="fig" viewBox="0 0 360 180" id="coverArt"></svg>
+ </div>
+ <div class="quote">Water runs into a tank at <m>2t e^{t^2}</m> litres per minute. How much is in the tank after 1 minute?<small>You will answer this on page 12.</small></div>
+ <div class="cast">
+  <div><svg viewBox="0 0 80 80" data-who="j" data-mood="happy"></svg><span><b>Jun</b><br>Grade 12. Likes derivatives, fears the ∫ sign.</span></div>
+  <div><svg viewBox="0 0 80 80" data-who="d" data-mood="proud"></svg><span><b>Professor Delta</b><br>A cat shaped like Δ, the sign for “change”.</span></div>
+ </div>
+ <div class="mapc">
+  <div><b>01</b>Substitution ★<em style="margin-left:auto;color:var(--dim);font-style:normal">p. 3</em></div>
+  <div><b>02</b>ln and e ★<em style="margin-left:auto;color:var(--dim);font-style:normal">p. 9</em></div>
+  <div><b>03</b>Integration by parts<em style="margin-left:auto;color:var(--dim);font-style:normal">p. 15</em></div>
+  <div><b>04</b>Which method?<em style="margin-left:auto;color:var(--dim);font-style:normal">p. 22</em></div>
+  <div><b style="color:var(--coral)">✦</b>Explore: medicine<em style="margin-left:auto;color:var(--dim);font-style:normal">p. 28</em></div>
+  <div><b style="color:var(--blue)">⚙</b>Tech tool: two areas<em style="margin-left:auto;color:var(--dim);font-style:normal">p. 29</em></div>
+  <div><b style="color:var(--violet)">✔</b>Review and boss battle<em style="margin-left:auto;color:var(--dim);font-style:normal">p. 30</em></div>
+ </div>
+ <div class="hint">Swipe left or tap Next to turn the page →</div>
+</section>
+
+<!-- 2 get ready -->
+<section class="pg" data-t="Get ready">
+ <div class="cm">
+  <span class="nar">Monday, after class</span>
+  <div class="say j" data-mood="confused"><div>Last week I learned <m>∫ x^3 dx</m>. Today there is <m>∫ 2x(x^2 + 1)^3 dx</m>. Help!</div></div>
+  <div class="say d" data-mood="happy"><div>Every new tool is an old derivative rule, run backwards. Warm up with eight checks.</div></div>
+ </div>
+ <div class="ready"><div class="from">Chapter 6 · <a href="../lesson.html#d27">Outside and inside</a></div>
+  <h4>1 &nbsp;Find <m>\frac{d}{dx}(x^2 + 1)^4</m>.</h4>
+  <div class="part"><button class="reveal" data-a="#4(x^2 + 1)^3 · 2x = 8x(x^2 + 1)^3#: outside slope times inside slope.">Show answer</button></div></div>
+ <div class="ready"><div class="from">Chapter 10 · <a href="../lesson.html#d46">Antiderivatives</a></div>
+  <h4>2 &nbsp;Find <m>∫ x^3 dx</m>.</h4>
+  <div class="part"><button class="reveal" data-a="#\frac{x^4}{4} + C#: add 1 to the power, divide by the new power.">Show answer</button></div></div>
+ <div class="ready"><div class="from">Chapter 10 · <a href="../lesson.html#d46">1/x gives ln</a></div>
+  <h4>3 &nbsp;Find <m>∫ \frac{1}{x} dx</m>.</h4>
+  <div class="part"><button class="reveal" data-a="#ln|x| + C#. The power rule cannot do this one, since it would divide by 0.">Show answer</button></div></div>
+ <div class="ready"><div class="from">Chapter 7 · <a href="../lesson.html#d31">Derivative of e</a></div>
+  <h4>4 &nbsp;Find <m>\frac{d}{dx} e^{3x}</m>.</h4>
+  <div class="part"><button class="reveal" data-a="#3e^{3x}#: the inside slope 3 comes down.">Show answer</button></div></div>
+ <div class="ready"><div class="from">Chapter 7 · <a href="../lesson.html#d32">Derivative of ln</a></div>
+  <h4>5 &nbsp;Find <m>\frac{d}{dx} ln(x^2 + 1)</m>.</h4>
+  <div class="part"><button class="reveal" data-a="#\frac{2x}{x^2 + 1}#: the slope of the inside over the inside.">Show answer</button></div></div>
+ <div class="ready"><div class="from">Chapter 5 · <a href="../lesson.html#d24">Product rule</a></div>
+  <h4>6 &nbsp;Find <m>\frac{d}{dx}(x e^x)</m>.</h4>
+  <div class="part"><button class="reveal" data-a="#1 · e^x + x · e^x#: first slope times second, plus first times second slope.">Show answer</button></div></div>
+ <div class="ready"><div class="from">Chapter 10 · <a href="../lesson.html#d49">Fundamental theorem</a></div>
+  <h4>7 &nbsp;Find <m>∫_1^2 3x^2 dx</m>.</h4>
+  <div class="part"><button class="reveal" data-a="#[x^3]_1^2 = 8 − 1 = 7#: top value minus bottom value.">Show answer</button></div></div>
+ <div class="ready"><div class="from">Chapter 1 · <a href="../lesson.html#d4">Negative and fraction powers</a></div>
+  <h4>8 &nbsp;Write <m>\sqrt{x}</m> and <m>\frac{1}{x^2}</m> as powers.</h4>
+  <div class="part"><button class="reveal" data-a="#x^{1/2}# and #x^{−2}#.">Show answer</button></div></div>
+</section>
+
+<!-- 3 episode 1 -->
+<section class="pg" data-t="01 Substitution" data-day="d51" data-ep="1">
+ <div class="strip"><div class="n">01</div><div><small>Episode 1 ★ weak spot <span class="stars" data-ep="1"></span></small><h1>Substitution: the chain rule backwards</h1></div></div>
+ <a class="les" href="../lesson.html#d51"><b>Lesson</b>Day 51: practise with steps, drills and a test ›</a>
+ <div class="goal"><b>Learning<br>goal</b><div>Spot an inside and its slope, swap to <m>u</m>, integrate, and swap back.</div></div>
+ <p class="lead">A speed, a flow or a growth rate often has a bracket in it. To add it up, we must undo the chain rule.</p>
+ <div class="cm">
+  <span class="nar">At the desk</span>
+  <svg class="fig" viewBox="0 0 360 150" id="undo"></svg>
+  <div class="say d" data-mood="point"><div>Going right, you differentiate. Going left, you <b>integrate</b>. An <b>integral</b> with no limits asks: which function has this slope?</div></div>
+  <div class="say j" data-mood="think"><div>So <m>∫</m> just walks the arrow backwards?</div></div>
+ </div>
+ <div class="think"><div class="tag">Think first</div>
+  <div class="q"><b>1</b><div>You know <m>\frac{d}{dx}(x^2 + 1)^4 = 8x(x^2 + 1)^3</m>. What is <m>∫ 8x(x^2 + 1)^3 dx</m>? <button class="reveal" data-a="#(x^2 + 1)^4 + C#. The arrow simply runs backwards.">Answer</button></div></div>
+  <div class="q"><b>2</b><div>Then what is <m>∫ 2x(x^2 + 1)^3 dx</m>? <button class="reveal" data-a="#2x# is a quarter of #8x#, so the answer is a quarter: #\frac{(x^2 + 1)^4}{4} + C#.">Answer</button></div></div>
+ </div>
+ <div class="side"><b>Why <m>+ C</m></b><span><b>C</b> is any fixed number. Its slope is 0, so the slope cannot tell us which one it was.</span></div>
+</section>
+
+<!-- 4 rule and why -->
+<section class="pg" data-t="01 The rule and why" data-ep="1">
+ <div class="box"><h4>Theorem: substitution</h4><div>
+  Let <m>u = g(x)</m> have a continuous derivative, and let <m>F′ = f</m> with <m>f</m> continuous. Then
+  <span class="m eq">∫ f(g(x)) g′(x) dx = ∫ f(u) du = F(u) + C</span>
+  <span style="font-size:14px;color:var(--dim)">The <b>integrand</b> (the thing after ∫) must be an outside function of an inside, times the slope of that inside.</span>
+ </div></div>
+ <div class="side"><b>New word</b><span><b>du</b> means <m>g′(x) dx</m>: the slope of the inside times a tiny step <m>dx</m>.</span></div>
+ <svg class="fig" viewBox="0 0 360 180" id="duPic"></svg>
+ <div class="cap">For <m>u = x^2 + 1</m> at <m>x = 1</m>, step <m>dx = 0.3</m>: <m>du = 2 · 0.3 = 0.6</m>. The real change is 0.69. Smaller steps agree better.</div>
+ <h2 class="sec">Why it is true</h2>
+ <p style="font-size:15px">By the chain rule, <m>\frac{d}{dx} F(g(x)) = F′(g(x)) g′(x) = f(g(x)) g′(x)</m>. That is exactly the integrand. So <m>F(g(x))</m> is an <b>antiderivative</b> (a function whose slope is the integrand).</p>
+ <div class="see"><b>See</b><div style="font-size:14.5px">Take <m>F = \frac{(x^2 + 1)^4}{4}</m>. At <m>x = 1</m> it is 4. At <m>x = 1.01</m> it is about 4.1632. It grew 0.1632 for a step of 0.01: a slope of about 16.3. The integrand <m>2x(x^2 + 1)^3</m> at 1 is <m>2 · 8 = 16</m>. They agree.</div></div>
+</section>
+
+<!-- 5 examples 1-4 -->
+<section class="pg" data-t="01 Examples 1–4" data-ep="1">
+ <div class="ex"><h4><span>Example 1</span><m>∫ 2x(x^2 + 1)^3 dx</m> <em class="on">on-ramp</em></h4><div class="sol"><b>Solution</b><m>u = x^2 + 1</m>, <m>du = 2x dx</m>.
+  <span class="why">The inside is <m>x^2 + 1</m>, and its slope <m>2x</m> stands beside it.</span>
+  <m>∫ u^3 du = \frac{u^4}{4} + C</m>
+  <span class="why">Power rule backwards. Then put <m>x</m> back.</span>
+  <div class="ans"><m>\frac{(x^2 + 1)^4}{4} + C</m></div></div></div>
+ <div class="ex"><h4><span>Example 2</span><m>∫ 3x^2(x^3 + 4)^5 dx</m> <em>standard</em></h4><div class="sol"><b>Solution</b><m>u = x^3 + 4</m>, <m>du = 3x^2 dx</m>.
+  <span class="why">The leftover <m>3x^2 dx</m> is exactly <m>du</m>.</span>
+  <m>∫ u^5 du = \frac{u^6}{6} + C</m>
+  <span class="why">Check: <m>\frac{6(x^3 + 4)^5 · 3x^2}{6}</m> is the integrand.</span>
+  <div class="ans"><m>\frac{(x^3 + 4)^6}{6} + C</m></div></div></div>
+ <div class="ex"><h4><span>Example 3</span><m>∫ \frac{6x}{\sqrt{3x^2 + 1}} dx</m> <em>standard</em></h4><div class="sol"><b>Solution</b><m>u = 3x^2 + 1</m>, <m>du = 6x dx</m>.
+  <span class="why">A root on the bottom is the power <m>−\frac{1}{2}</m>.</span>
+  <m>∫ u^{−1/2} du = 2u^{1/2} + C</m>
+  <span class="why">Add 1 to get <m>\frac{1}{2}</m>, divide by <m>\frac{1}{2}</m>. Check at <m>x = 1</m>: slope 3, integrand <m>\frac{6}{2} = 3</m>.</span>
+  <div class="ans"><m>2\sqrt{3x^2 + 1} + C</m></div></div></div>
+ <div class="ex"><h4><span>Example 4</span><m>∫ (3x + 1)^5 dx</m> <em class="tr">trap</em></h4><div class="sol"><b>Solution</b><m>u = 3x + 1</m>, <m>du = 3 dx</m>, so <m>dx = \frac{du}{3}</m>.
+  <span class="why">The integral has no 3, so we make it with <m>\frac{1}{3}</m>.</span>
+  <m>\frac{1}{3} ∫ u^5 du = \frac{u^6}{18} + C</m>
+  <div class="ans"><m>\frac{(3x + 1)^6}{18} + C</m></div></div></div>
+</section>
+
+<!-- 6 missing number -->
+<section class="pg" data-t="01 A missing number" data-ep="1">
+ <div class="cm">
+  <span class="nar">A new puzzle</span>
+  <svg class="fig" viewBox="0 0 360 120" id="half"></svg>
+  <div class="say j" data-mood="confused"><div><m>∫ x(x^2 + 1)^3 dx</m>. The slope is <m>2x</m>, but I only have <m>x</m>.</div></div>
+  <div class="say d" data-mood="proud"><div>Half of <m>du</m> is fine. A plain number may wait in front of the ∫.</div></div>
+ </div>
+ <div class="side tip"><b>Why numbers only</b><span>The slope of <m>k F</m> is <m>k F′</m> for a fixed number <m>k</m>. For <m>x F</m> it is not <m>x F′</m>: the product rule adds a second piece.</span></div>
+ <div class="ex"><h4><span>Example 5</span><m>∫ x(x^2 + 1)^3 dx</m> <em>standard</em></h4><div class="sol"><b>Solution</b><m>u = x^2 + 1</m>, <m>x dx = \frac{du}{2}</m>.
+  <m>\frac{1}{2} ∫ u^3 du = \frac{u^4}{8} + C</m>
+  <span class="why">Check at <m>x = 1</m>: the slope is <m>\frac{4 · 8 · 2}{8} = 8</m>, and <m>1 · 2^3 = 8</m>.</span>
+  <div class="ans"><m>\frac{(x^2 + 1)^4}{8} + C</m></div></div></div>
+ <div class="ex"><h4><span>Example 6</span><m>∫ x\sqrt{x^2 + 4} dx</m> <em>standard</em></h4><div class="sol"><b>Solution</b><m>u = x^2 + 4</m>, <m>x dx = \frac{du}{2}</m>.
+  <m>\frac{1}{2} ∫ u^{1/2} du = \frac{1}{2} · \frac{2}{3} u^{3/2}</m>
+  <span class="why">Dividing by <m>\frac{3}{2}</m> is multiplying by <m>\frac{2}{3}</m>.</span>
+  <div class="ans"><m>\frac{(x^2 + 4)^{3/2}}{3} + C</m></div></div></div>
+ <div class="ex"><h4><span>Example 7</span><m>∫ (5 − 2x)^3 dx</m> <em class="tr">trap</em></h4><div class="sol"><b>Solution</b><m>u = 5 − 2x</m>, <m>du = −2 dx</m>, so <m>dx = −\frac{du}{2}</m>.
+  <span class="why">The minus belongs to the number.</span>
+  <div class="ans"><m>−\frac{(5 − 2x)^4}{8} + C</m></div></div></div>
+ <div class="ex"><h4><span>Example 8</span><m>∫ \frac{1}{(2x + 1)^2} dx</m> <em>Detailed</em></h4><div class="sol"><b>Solution</b><m>u = 2x + 1</m>, <m>dx = \frac{du}{2}</m>.
+  <m>\frac{1}{2} ∫ u^{−2} du = \frac{1}{2} · \frac{u^{−1}}{−1}</m>
+  <span class="why">Power rule: <m>−2 + 1 = −1</m>, then divide by <m>−1</m>.</span>
+  <div class="ans"><m>−\frac{1}{2(2x + 1)} + C</m></div></div></div>
+</section>
+
+<!-- 7 practice -->
+<section class="pg" data-t="01 Practice" data-ep="1">
+ <div class="cm">
+  <svg class="fig" viewBox="0 0 360 130" id="steps4"></svg>
+  <div class="say d" data-mood="point"><div>Four steps, every time. Write <m>u</m> and <m>du</m> even when it feels easy.</div></div>
+ </div>
+ <div class="prob"><div class="goalmini">The slope is already there.</div><h4>Problem 1 &nbsp;Warm up <span class="stars" data-ep="1"></span></h4>
+  <div class="parts">
+   <div class="part">(1) Name <m>u</m> for <m>∫ 2x(x^2 − 5)^7 dx</m>. <button class="reveal" data-a="#u = x^2 − 5#, because #du = 2x dx# is beside it.">Answer</button></div>
+   <div class="part">(2) <m>∫ 2x(x^2 + 3)^4 dx</m> <button class="reveal" data-a="#\frac{(x^2 + 3)^5}{5} + C#">Answer</button></div>
+   <div class="part">(3) <m>∫ 4x^3(x^4 − 1)^2 dx</m> <button class="reveal" data-a="#u = x^4 − 1#: #\frac{(x^4 − 1)^3}{3} + C#">Answer</button></div>
+   <div class="part">(4) <m>∫ (x + 7)^4 dx</m> <button class="reveal" data-a="The inside slope is 1: #\frac{(x + 7)^5}{5} + C#">Answer</button></div>
+   <div class="part">(5) <m>∫ 3x^2 \sqrt{x^3 + 1} dx</m> <button class="reveal" data-a="#∫ u^{1/2} du#: #\frac{2}{3}(x^3 + 1)^{3/2} + C#">Answer</button></div>
+  </div></div>
+ <div class="prob"><div class="goalmini">A number is missing.</div><h4>Problem 2 &nbsp;Step it up</h4>
+  <div class="parts">
+   <div class="part">(1) <m>∫ x^2(x^3 + 1)^2 dx</m> <button class="reveal" data-a="#x^2 dx = \frac{du}{3}#: #\frac{(x^3 + 1)^3}{9} + C#">Answer</button></div>
+   <div class="part">(2) <m>∫ (2x − 5)^3 dx</m> <button class="reveal" data-a="#\frac{(2x − 5)^4}{8} + C#">Answer</button></div>
+   <div class="part">(3) <m>∫ \frac{x}{(x^2 + 1)^2} dx</m> <button class="reveal" data-a="#\frac{1}{2} ∫ u^{−2} du = −\frac{1}{2(x^2 + 1)} + C#">Answer</button></div>
+   <div class="part">(4) <m>∫ \sqrt{4x + 1} dx</m> <button class="reveal" data-a="#\frac{1}{4} · \frac{2}{3} u^{3/2} = \frac{(4x + 1)^{3/2}}{6} + C#">Answer</button></div>
+   <div class="part">(5) Can substitution do <m>∫ x^2(x^2 + 1)^3 dx</m>? <button class="reveal" data-a="No. The inside slope is #2x#, and #x^2# is not a number times #2x#. Expanding the bracket would work.">Answer</button></div>
+  </div></div>
+</section>
+
+<!-- 8 together and mistakes -->
+<section class="pg" data-t="01 Together and mistakes" data-ep="1">
+ <div class="together"><div class="tag">Together</div>
+  <p>Find <m>∫ x(x^2 + 9)^4 dx</m>. Tap a tile, then tap a box.</p>
+  <p style="margin-top:8px"><b>1</b> Inside: <m>u =</m> <span class="blank" data-k="x² + 9"></span></p>
+  <p><b>2</b> <m>du = 2x dx</m>, so <m>x dx =</m> <span class="blank" data-k="du ÷ 2"></span></p>
+  <p><b>3</b> Integrate: <m>\frac{1}{2} ∫ u^4 du =</m> <span class="blank" data-k="u⁵ ÷ 10"></span></p>
+  <p><b>4</b> Put <m>x</m> back: <span class="blank" data-k="(x² + 9)⁵ ÷ 10"></span> <m>+ C</m></p>
+  <div class="picks"><button>u⁵ ÷ 10</button><button>x² + 9</button><button>(x² + 9)⁵ ÷ 10</button><button>du ÷ 2</button><button>2 du</button><button>u⁵ ÷ 5</button></div>
+  <p class="done">Done. Its slope is x(x² + 9)⁴, the integrand.</p>
+ </div>
+ <div class="warn"><h4>Common mistake 1: forgetting the inside number</h4>
+  <p class="no"><m>∫ (3x + 1)^5 dx = \frac{(3x + 1)^6}{6}</m></p>
+  <p class="yes"><m>\frac{(3x + 1)^6}{18}</m></p>
+  <p style="font-size:14.5px">At <m>x = 0</m> the wrong answer has slope 3, but the integrand is 1. <b>Rule:</b> divide by the inside slope too.</p></div>
+ <div class="warn"><h4>Common mistake 2: pulling x outside</h4>
+  <p class="no"><m>∫ x(x^2 + 1)^3 dx = x · \frac{(x^2 + 1)^4}{4}</m></p>
+  <p class="yes"><m>\frac{(x^2 + 1)^4}{8}</m></p>
+  <p style="font-size:14.5px">The <m>x dx</m> is used up by <m>du</m>. At <m>x = 1</m> the wrong slope is <m>4 + 16 = 20</m>, not 8. <b>Rule:</b> no <m>x</m> may be left over.</p></div>
+ <div class="further"><div class="tag">Think further</div>
+  <p><m>∫ (x^2 + 1)^2 dx</m> has no <m>x</m> beside the bracket. Can you still do it?</p>
+  <div class="part"><button class="reveal" data-a="Yes: expand. #x^4 + 2x^2 + 1# gives #\frac{x^5}{5} + \frac{2x^3}{3} + x + C#. Algebra can replace substitution.">Show idea</button></div>
+  <p style="margin-top:8px"><m>∫ x^3(x^2 + 1)^2 dx</m> has <m>x^3</m>, not <m>x</m>. Can <m>u = x^2 + 1</m> still work?</p>
+  <div class="part"><button class="reveal" data-a="Yes: split #x^3 dx = x^2 · x dx = (u − 1) \frac{du}{2}#, since #x^2 = u − 1#. Then #\frac{1}{2} ∫ (u^3 − u^2) du = \frac{(x^2 + 1)^4}{8} − \frac{(x^2 + 1)^3}{6} + C#. Check at #x = 1#: slope #8 − 4 = 4 = 1 · 2^2# ✓.">Show idea</button></div></div>
+</section>
+
+<!-- 9 episode 2 -->
+<section class="pg" data-t="02 ln and e" data-day="d52" data-ep="2">
+ <div class="strip"><div class="n">02</div><div><small>Episode 2 ★ weak spot <span class="stars" data-ep="2"></span></small><h1>Substitution with ln and e</h1></div></div>
+ <a class="les" href="../lesson.html#d52"><b>Lesson</b>Day 52: ln, e and new limits ›</a>
+ <div class="goal"><b>Learning<br>goal</b><div>Integrate “slope over inside” as ln, divide e-powers by their number, and change limits with <m>u</m>.</div></div>
+ <p class="lead">Growth, money, cooling and medicine all use <m>e^x</m> and <m>ln x</m>. Totals in these stories need today's rules.</p>
+ <div class="cm">
+  <span class="nar">In the lab: bacteria</span>
+  <svg class="fig" viewBox="0 0 360 140" id="germs"></svg>
+  <div class="say j" data-mood="wow"><div>The dish fills faster and faster!</div></div>
+  <div class="say d" data-mood="point"><div>Its growth rate is like <m>e^{kt}</m>. To count the total growth, we integrate that.</div></div>
+ </div>
+ <div class="think"><div class="tag">Think first</div>
+  <div class="q"><b>1</b><div><m>e^{2x}</m> has slope <m>2e^{2x}</m>. Which function has slope <m>e^{2x}</m>? <button class="reveal" data-a="#\frac{e^{2x}}{2}#: the #\frac{1}{2}# cancels the 2 that comes down.">Answer</button></div></div>
+  <div class="q"><b>2</b><div>Which function has slope <m>\frac{2x}{x^2 + 1}</m>? <button class="reveal" data-a="#ln(x^2 + 1)#: you saw this in Get ready.">Answer</button></div></div>
+ </div>
+</section>
+
+<!-- 10 rules and why -->
+<section class="pg" data-t="02 The two rules and why" data-ep="2">
+ <div class="box"><h4>Rule 1: slope over inside gives ln</h4><div>
+  If <m>f</m> has a continuous derivative and <m>f(x) ≠ 0</m> on the interval, then
+  <span class="m eq">∫ \frac{f′(x)}{f(x)} dx = ln|f(x)| + C</span></div></div>
+ <div class="box"><h4>Rule 2: e to a number times x</h4><div>
+  For a fixed number <m>k ≠ 0</m>,
+  <span class="m eq">∫ e^{kx} dx = \frac{e^{kx}}{k} + C</span></div></div>
+ <svg class="fig" viewBox="0 0 360 130" id="lnMap"></svg>
+ <h2 class="sec">Why rule 1 is true</h2>
+ <p style="font-size:15px">If <m>f > 0</m>, the chain rule gives <m>(ln f)′ = \frac{f′}{f}</m>. If <m>f < 0</m>, then <m>|f| = −f</m>, and <m>(ln(−f))′ = \frac{−f′}{−f} = \frac{f′}{f}</m>. Same result, so the bars cover both.</p>
+ <div class="see"><b>See</b><div style="font-size:14.5px"><m>ln(x^2 + 1)</m>: at 1 it is 0.6931, at 1.01 it is 0.7031. Slope about <m>\frac{0.0100}{0.01} = 1</m>. And <m>\frac{2x}{x^2 + 1} = \frac{2}{2} = 1</m>.</div></div>
+ <h2 class="sec">Why rule 2 is true</h2>
+ <p style="font-size:15px">By the chain rule, <m>(\frac{e^{kx}}{k})′ = \frac{k e^{kx}}{k} = e^{kx}</m>.</p>
+ <div class="see"><b>See</b><div style="font-size:14.5px"><m>\frac{e^{3x}}{3}</m>: at 0 it is 0.3333, at 0.01 it is 0.3435. Slope about 1.02, close to <m>e^0 = 1</m>.</div></div>
+</section>
+
+<!-- 11 examples 9-12 -->
+<section class="pg" data-t="02 Examples 9–12" data-ep="2">
+ <div class="ex"><h4><span>Example 9</span><m>∫ \frac{2x}{x^2 + 1} dx</m> <em class="on">on-ramp</em></h4><div class="sol"><b>Solution</b><m>u = x^2 + 1</m>, <m>du = 2x dx</m>.
+  <m>∫ \frac{du}{u} = ln|u| + C</m>
+  <span class="why"><m>x^2 + 1</m> is always positive, so the bars can go.</span>
+  <div class="ans"><m>ln(x^2 + 1) + C</m></div></div></div>
+ <div class="ex"><h4><span>Example 10</span><m>∫ \frac{x^2}{x^3 + 5} dx</m> <em>standard</em></h4><div class="sol"><b>Solution</b><m>u = x^3 + 5</m>, <m>x^2 dx = \frac{du}{3}</m>.
+  <m>\frac{1}{3} ∫ \frac{du}{u} = \frac{1}{3} ln|u| + C</m>
+  <span class="why">The bars stay: <m>x^3 + 5</m> can be negative.</span>
+  <div class="ans"><m>\frac{1}{3} ln|x^3 + 5| + C</m></div></div></div>
+ <div class="ex"><h4><span>Example 11</span><m>∫ x e^{x^2} dx</m> <em>standard</em></h4><div class="sol"><b>Solution</b><m>u = x^2</m>, <m>x dx = \frac{du}{2}</m>.
+  <m>\frac{1}{2} ∫ e^u du = \frac{e^u}{2} + C</m>
+  <span class="why">Check at <m>x = 1</m>: the slope is <m>\frac{e · 2}{2} = e</m>, and <m>1 · e^1 = e</m>.</span>
+  <div class="ans"><m>\frac{e^{x^2}}{2} + C</m></div></div></div>
+ <div class="ex"><h4><span>Example 12</span><m>∫ \frac{ln x}{x} dx</m>, <m>x > 0</m> <em>Detailed</em></h4><div class="sol"><b>Solution</b><m>u = ln x</m>, <m>du = \frac{dx}{x}</m>.
+  <span class="why">Here the inside is <m>ln x</m> itself, and its slope <m>\frac{1}{x}</m> is beside it.</span>
+  <m>∫ u du = \frac{u^2}{2} + C</m>
+  <div class="ans"><m>\frac{(ln x)^2}{2} + C</m></div></div></div>
+ <svg class="fig" viewBox="0 0 360 110" id="lnSpot"></svg>
+</section>
+
+<!-- 12 limits -->
+<section class="pg" data-t="02 Changing the limits" data-ep="2">
+ <div class="box"><h4>Rule: definite integrals with u</h4><div>
+  <span class="m eq">∫_a^b f(g(x)) g′(x) dx = ∫_{g(a)}^{g(b)} f(u) du</span>
+  <span style="font-size:14px;color:var(--dim)">The <b>limits</b> (the numbers on the ∫) belong to <m>x</m>. When <m>x</m> becomes <m>u</m>, they change too.</span></div></div>
+ <p style="font-size:15px"><b>Why:</b> both sides equal <m>F(g(b)) − F(g(a))</m>, by the fundamental theorem.</p>
+ <svg class="fig" viewBox="0 0 360 170" id="twoAreas"></svg>
+ <div class="cap">Different shapes, same area: <m>e − 1 ≈ 1.72</m>.</div>
+ <div class="ex"><h4><span>Example 13</span>The tank: <m>∫_0^1 2t e^{t^2} dt</m> <em>standard</em></h4><div class="sol"><b>Solution</b><m>u = t^2</m>, <m>du = 2t dt</m>. <m>t = 0 → u = 0</m>, <m>t = 1 → u = 1</m>.
+  <m>∫_0^1 e^u du = [e^u]_0^1 = e − 1</m>
+  <span class="why">No need to go back to <m>t</m>: the limits are already for <m>u</m>.</span>
+  <div class="ans">About 1.72 litres</div></div></div>
+ <div class="ex"><h4><span>Example 14</span><m>∫_0^2 \frac{x}{x^2 + 1} dx</m> <em>standard</em></h4><div class="sol"><b>Solution</b><m>u = x^2 + 1</m>, <m>x dx = \frac{du}{2}</m>. Limits <m>1</m> and <m>5</m>.
+  <m>\frac{1}{2}[ln u]_1^5 = \frac{1}{2}(ln 5 − ln 1)</m>
+  <span class="why"><m>ln 1 = 0</m>.</span>
+  <div class="ans"><m>\frac{1}{2} ln 5 ≈ 0.80</m></div></div></div>
+ <div class="ex"><h4><span>Example 15</span><m>∫_1^e \frac{ln x}{x} dx</m> <em>Detailed</em></h4><div class="sol"><b>Solution</b><m>u = ln x</m>: limits <m>ln 1 = 0</m> and <m>ln e = 1</m>.
+  <m>∫_0^1 u du = [\frac{u^2}{2}]_0^1</m>
+  <div class="ans"><m>\frac{1}{2}</m></div></div></div>
+ <div class="ex"><h4><span>Example 16</span><m>∫ \frac{e^x}{e^x + 1} dx</m> <em>Detailed</em></h4><div class="sol"><b>Solution</b><m>u = e^x + 1</m>, <m>du = e^x dx</m>.
+  <span class="why">The top is the slope of the bottom.</span>
+  <div class="ans"><m>ln(e^x + 1) + C</m></div></div></div>
+</section>
+
+<!-- 13 practice -->
+<section class="pg" data-t="02 Practice" data-ep="2">
+ <div class="cm">
+  <svg class="fig" viewBox="0 0 360 120" id="sorter"></svg>
+  <div class="say d" data-mood="point"><div>First ask: is this a fraction (maybe ln) or an e-power?</div></div>
+ </div>
+ <div class="prob"><div class="goalmini">Use the two rules.</div><h4>Problem 3 &nbsp;Warm up <span class="stars" data-ep="2"></span></h4>
+  <div class="parts">
+   <div class="part">(1) <m>∫ \frac{3x^2}{x^3 + 2} dx</m> <button class="reveal" data-a="Top is the bottom's slope: #ln|x^3 + 2| + C#">Answer</button></div>
+   <div class="part">(2) <m>∫ e^{5x} dx</m> <button class="reveal" data-a="#\frac{e^{5x}}{5} + C#">Answer</button></div>
+   <div class="part">(3) <m>∫ \frac{1}{2x + 1} dx</m> <button class="reveal" data-a="#\frac{1}{2} ln|2x + 1| + C#">Answer</button></div>
+   <div class="part">(4) <m>∫ e^{−x} dx</m> <button class="reveal" data-a="#k = −1#: #−e^{−x} + C#">Answer</button></div>
+   <div class="part">(5) <m>∫ x^2 e^{x^3} dx</m> <button class="reveal" data-a="#x^2 dx = \frac{du}{3}#: #\frac{e^{x^3}}{3} + C#">Answer</button></div>
+  </div></div>
+ <div class="prob"><div class="goalmini">Limits and ln inside.</div><h4>Problem 4 &nbsp;Step it up</h4>
+  <div class="parts">
+   <div class="part">(1) <m>∫_0^1 e^{2x} dx</m> <button class="reveal" data-a="#[\frac{e^{2x}}{2}]_0^1 = \frac{e^2 − 1}{2} ≈ 3.19#">Answer</button></div>
+   <div class="part">(2) <m>∫_0^1 \frac{2x}{x^2 + 1} dx</m> <button class="reveal" data-a="#u# goes 1 to 2: #ln 2 − ln 1 = ln 2 ≈ 0.69#">Answer</button></div>
+   <div class="part">(3) <m>∫ \frac{(ln x)^2}{x} dx</m> <button class="reveal" data-a="#u = ln x#: #\frac{(ln x)^3}{3} + C#">Answer</button></div>
+   <div class="part">(4) <m>∫_0^1 x^2 e^{x^3} dx</m> <button class="reveal" data-a="#\frac{1}{3}[e^u]_0^1 = \frac{e − 1}{3} ≈ 0.57#">Answer</button></div>
+   <div class="part">(5) <m>∫ \frac{1}{x ln x} dx</m>, <m>x > 1</m> <button class="reveal" data-a="#u = ln x#, #du = \frac{dx}{x}#: #∫ \frac{du}{u} = ln(ln x) + C#">Answer</button></div>
+  </div></div>
+</section>
+
+<!-- 14 together and mistakes -->
+<section class="pg" data-t="02 Together and mistakes" data-ep="2">
+ <div class="together"><div class="tag">Together</div>
+  <p>Find <m>∫_0^1 \frac{4x}{x^2 + 1} dx</m>.</p>
+  <p style="margin-top:8px"><b>1</b> <m>u = x^2 + 1</m>, <m>du = 2x dx</m>, so <m>4x dx =</m> <span class="blank" data-k="2 du"></span></p>
+  <p><b>2</b> New limits: from <span class="blank" data-k="1"></span> to <span class="blank" data-k="2"></span></p>
+  <p><b>3</b> Value: <span class="blank" data-k="2 ln 2"></span></p>
+  <div class="picks"><button>2 ln 2</button><button>2</button><button>du ÷ 2</button><button>1</button><button>2 du</button><button>0</button></div>
+  <p class="done">2 ln 2 ≈ 1.39.</p>
+ </div>
+ <div class="warn"><h4>Common mistake 1: old limits</h4>
+  <p class="no"><m>∫_0^2 x e^{x^2} dx = [\frac{e^u}{2}]_0^2 ≈ 3.19</m></p>
+  <p class="yes"><m>[\frac{e^u}{2}]_0^4 ≈ 26.80</m></p>
+  <p style="font-size:14.5px"><m>x = 2</m> gives <m>u = 2^2 = 4</m>. <b>Rule:</b> new letter, new limits.</p></div>
+ <div class="warn"><h4>Common mistake 2: ln for every fraction</h4>
+  <p class="no"><m>∫ \frac{1}{x^2} dx = ln(x^2)</m></p>
+  <p class="yes"><m>∫ x^{−2} dx = −\frac{1}{x}</m></p>
+  <p style="font-size:14.5px">At <m>x = 1</m> the wrong slope is 2, not 1. <b>Rule:</b> ln needs the bottom's slope on top.</p></div>
+ <div class="further"><div class="tag">Think further</div>
+  <p>Find <m>∫_{−3}^{−1} \frac{1}{x} dx</m>. Why do we need the bars in <m>ln|x|</m>?</p>
+  <svg class="fig" viewBox="0 0 360 150" id="negArea"></svg>
+  <div class="part"><button class="reveal" data-a="#[ln|x|]_{−3}^{−1} = ln 1 − ln 3 = −ln 3 ≈ −1.10#. Without bars we would ask for #ln# of a negative number, which does not exist. The minus means the area is below the axis.">Show idea</button></div></div>
+</section>
+
+<!-- 15 episode 3 -->
+<section class="pg" data-t="03 Integration by parts" data-day="d53" data-ep="3">
+ <div class="strip"><div class="n">03</div><div><small>Episode 3 <span class="stars" data-ep="3"></span></small><h1>Integration by parts</h1></div></div>
+ <a class="les" href="../lesson.html#d53"><b>Lesson</b>Day 53: the product rule backwards ›</a>
+ <div class="goal"><b>Learning<br>goal</b><div>Use <m>∫ u dv = uv − ∫ v du</m>, and choose <m>u</m> well.</div></div>
+ <p class="lead">Substitution needs a slope beside an inside. Products like <m>x e^x</m> do not have one. They appear in signals, statistics and medicine.</p>
+ <div class="cm">
+  <span class="nar">Stuck</span>
+  <div class="say j" data-mood="sad"><div><m>∫ x e^x dx</m>. No inside, no slope. Is it <m>\frac{x^2}{2} e^x</m>?</div></div>
+  <div class="say d shout" data-mood="wow"><div><span class="sfx">Nope!</span> Differentiate your guess. You get <m>x e^x + \frac{x^2}{2} e^x</m>.</div></div>
+ </div>
+ <div class="think"><div class="tag">Think first</div>
+  <svg class="fig" viewBox="0 0 360 110" id="prodBack"></svg>
+  <div class="q"><b>1</b><div>Since <m>(x e^x)′ = e^x + x e^x</m>, what is <m>∫ (e^x + x e^x) dx</m>? <button class="reveal" data-a="#x e^x + C#">Answer</button></div></div>
+  <div class="q"><b>2</b><div>Take away <m>∫ e^x dx</m>. What is left? <button class="reveal" data-a="#∫ x e^x dx = x e^x − e^x + C#. That is integration by parts!">Answer</button></div></div>
+ </div>
+</section>
+
+<!-- 16 rule and why -->
+<section class="pg" data-t="03 The parts rule and why" data-ep="3">
+ <div class="box"><h4>Theorem: integration by parts</h4><div>
+  If <m>u</m> and <m>v</m> are functions of <m>x</m> with continuous derivatives, then
+  <span class="m eq">∫ u dv = uv − ∫ v du</span>
+  <span style="font-size:14px;color:var(--dim)">Here <m>du = u′ dx</m> and <m>dv = v′ dx</m>.</span></div></div>
+ <div class="proof"><h4>Why it is true</h4><ol>
+  <li>Product rule: <m>(uv)′ = u′v + uv′</m>.</li>
+  <li>Move one term: <m>uv′ = (uv)′ − u′v</m>.</li>
+  <li>Integrate both sides: <m>∫ uv′ dx = uv − ∫ u′v dx</m>.</li></ol><div class="qed">∎</div></div>
+ <svg class="fig" viewBox="0 0 360 200" id="uvRect"></svg>
+ <div class="cap">The whole rectangle is <m>uv</m>. Blue (under the curve) is <m>∫ u dv</m>, yellow is <m>∫ v du</m>. So blue = rectangle − yellow. (Picture for <m>u</m>, <m>v</m> growing from 0.)</div>
+ <div class="see"><b>See</b><div style="font-size:14.5px">The rule says <m>∫_0^1 x e^x dx = [x e^x − e^x]_0^1 = 0 − (−1) = 1</m>. Two midpoint strips of width <m>\frac{1}{2}</m> give about <m>\frac{1}{2}(0.32 + 1.59) ≈ 0.95</m>. Close.</div></div>
+</section>
+
+<!-- 17 choose u -->
+<section class="pg" data-t="03 Choosing u" data-ep="3">
+ <h2 class="sec">Which one is u?</h2>
+ <p style="font-size:15px">We differentiate <m>u</m> and integrate <m>dv</m>. So <m>u</m> should become <b>simpler</b> when differentiated.</p>
+ <svg class="fig" viewBox="0 0 360 170" id="ladder"></svg>
+ <div class="board"><h4>Delta's order for u</h4>
+  <small>❶ <m>ln x</m> first: it turns into <m>\frac{1}{x}</m>.</small><br>
+  <small>❷ Then <m>x</m> or <m>x^2</m>: the power drops.</small><br>
+  <small>❸ <m>e^x</m> last: it never gets simpler, so it is <m>dv</m>.</small></div>
+ 
+ <table class="tbl"><tr><th>Pick for <m>∫ x e^x dx</m></th><th>Next integral</th><th>Easier?</th></tr>
+  <tr><td><m>u = x</m></td><td><m>∫ e^x dx</m></td><td><span class="yes">yes</span></td></tr>
+  <tr><td><m>u = e^x</m></td><td><m>∫ \frac{x^2}{2} e^x dx</m></td><td><span class="no">worse</span></td></tr></table>
+ <div class="cm"><div class="say j" data-mood="wow"><div>If the new integral looks harder, I swap <m>u</m> and <m>dv</m>!</div></div></div>
+</section>
+
+<!-- 18 examples 17-20 -->
+<section class="pg" data-t="03 Examples 17–20" data-ep="3">
+ <div class="ex"><h4><span>Example 17</span><m>∫ x e^x dx</m> <em class="on">on-ramp</em></h4><div class="sol"><b>Solution</b><m>u = x</m>, <m>dv = e^x dx</m>. So <m>du = dx</m>, <m>v = e^x</m>.
+  <m>x e^x − ∫ e^x dx</m>
+  <span class="why">The formula <m>uv − ∫ v du</m>. No <m>C</m> is needed inside <m>v</m>.</span>
+  <div class="ans"><m>x e^x − e^x + C</m></div></div></div>
+ <div class="ex"><h4><span>Example 18</span><m>∫ x ln x dx</m> <em>standard</em></h4><div class="sol"><b>Solution</b><m>u = ln x</m>, <m>dv = x dx</m>. So <m>du = \frac{dx}{x}</m>, <m>v = \frac{x^2}{2}</m>.
+  <m>\frac{x^2}{2} ln x − ∫ \frac{x^2}{2} · \frac{1}{x} dx</m>
+  <span class="why">One <m>x</m> cancels, leaving <m>∫ \frac{x}{2} dx</m>.</span>
+  <div class="ans"><m>\frac{x^2}{2} ln x − \frac{x^2}{4} + C</m></div></div></div>
+ <div class="ex"><h4><span>Example 19</span><m>∫ ln x dx</m> <em class="tr">trick</em></h4><div class="sol"><b>Solution</b>Write <m>ln x = ln x · 1</m>. Then <m>u = ln x</m>, <m>dv = dx</m>, <m>v = x</m>.
+  <m>x ln x − ∫ x · \frac{1}{x} dx</m>
+  <span class="why">A hidden product. Check: <m>ln x + 1 − 1 = ln x</m>.</span>
+  <div class="ans"><m>x ln x − x + C</m></div></div></div>
+ <div class="ex"><h4><span>Example 20</span><m>∫ x e^{2x} dx</m> <em>standard</em></h4><div class="sol"><b>Solution</b><m>u = x</m>, <m>dv = e^{2x} dx</m>, <m>v = \frac{e^{2x}}{2}</m>.
+  <m>\frac{x e^{2x}}{2} − ∫ \frac{e^{2x}}{2} dx</m>
+  <span class="why">The number 2 divides, and divides again.</span>
+  <div class="ans"><m>\frac{x e^{2x}}{2} − \frac{e^{2x}}{4} + C</m></div></div></div>
+</section>
+
+<!-- 19 examples 21-23 -->
+<section class="pg" data-t="03 Parts with limits" data-ep="3">
+ <div class="box"><h4>Parts with limits</h4><div><span class="m eq">∫_a^b u dv = [uv]_a^b − ∫_a^b v du</span>
+  <span style="font-size:14px;color:var(--dim)">Here the letter stays <m>x</m>, so the limits do not change.</span></div></div>
+ <svg class="fig" viewBox="0 0 360 160" id="xexArea"></svg>
+ <div class="ex"><h4><span>Example 21</span><m>∫_0^1 x e^x dx</m> <em>standard</em></h4><div class="sol"><b>Solution</b><m>[x e^x − e^x]_0^1</m>
+  <span class="why">At 1: <m>e − e = 0</m>. At 0: <m>0 − 1 = −1</m>.</span>
+  <div class="ans"><m>0 − (−1) = 1</m></div></div></div>
+ <div class="ex"><h4><span>Example 22</span><m>∫ x^2 ln x dx</m> <em>standard</em></h4><div class="sol"><b>Solution</b><m>u = ln x</m>, <m>dv = x^2 dx</m>, <m>v = \frac{x^3}{3}</m>.
+  <m>\frac{x^3}{3} ln x − ∫ \frac{x^2}{3} dx</m>
+  <div class="ans"><m>\frac{x^3}{3} ln x − \frac{x^3}{9} + C</m></div></div></div>
+ <div class="ex"><h4><span>Example 23</span><m>∫_1^e ln x dx</m> <em>Detailed</em></h4><div class="sol"><b>Solution</b><m>[x ln x − x]_1^e</m>
+  <span class="why">At <m>e</m>: <m>e · 1 − e = 0</m>. At 1: <m>0 − 1 = −1</m>.</span>
+  <div class="ans"><m>1</m></div></div></div>
+</section>
+
+<!-- 20 practice -->
+<section class="pg" data-t="03 Practice" data-ep="3">
+ <div class="cm">
+  <svg class="fig" viewBox="0 0 360 110" id="seven"></svg>
+  <div class="say d" data-mood="point"><div>Draw this little box every time: <m>u</m>, <m>dv</m>, then <m>du</m>, <m>v</m>.</div></div>
+ </div>
+ <div class="prob"><div class="goalmini">Pick u, write four lines.</div><h4>Problem 5 &nbsp;Warm up <span class="stars" data-ep="3"></span></h4>
+  <div class="parts">
+   <div class="part">(1) <m>∫ x e^{3x} dx</m> <button class="reveal" data-a="#\frac{x e^{3x}}{3} − \frac{e^{3x}}{9} + C#">Answer</button></div>
+   <div class="part">(2) <m>∫ x^3 ln x dx</m> <button class="reveal" data-a="#v = \frac{x^4}{4}#: #\frac{x^4}{4} ln x − \frac{x^4}{16} + C#">Answer</button></div>
+   <div class="part">(3) <m>∫ (x + 1) e^x dx</m> <button class="reveal" data-a="#(x + 1)e^x − e^x = x e^x + C#">Answer</button></div>
+   <div class="part">(4) <m>∫ x e^{−x} dx</m> <button class="reveal" data-a="#v = −e^{−x}#: #−x e^{−x} − e^{−x} + C#">Answer</button></div>
+  </div></div>
+ <div class="prob"><div class="goalmini">Limits and harder products.</div><h4>Problem 6 &nbsp;Step it up</h4>
+  <div class="parts">
+   <div class="part">(1) <m>∫_1^e x ln x dx</m> <button class="reveal" data-a="#[\frac{x^2}{2} ln x − \frac{x^2}{4}]_1^e = \frac{e^2 + 1}{4} ≈ 2.10#">Answer</button></div>
+   <div class="part">(2) <m>∫ ln(2x) dx</m> <button class="reveal" data-a="#u = ln(2x)#, #du = \frac{dx}{x}#: #x ln(2x) − x + C#">Answer</button></div>
+   <div class="part">(3) <m>∫ (2x + 3) e^x dx</m> <button class="reveal" data-a="#(2x + 3)e^x − 2e^x = (2x + 1)e^x + C#">Answer</button></div>
+   <div class="part">(4) <m>∫_0^2 x e^x dx</m> <button class="reveal" data-a="#[x e^x − e^x]_0^2 = e^2 + 1 ≈ 8.39#">Answer</button></div>
+  </div></div>
+</section>
+
+<!-- 21 together and mistakes -->
+<section class="pg" data-t="03 Together and mistakes" data-ep="3">
+ <div class="together"><div class="tag">Together</div>
+  <p>Find <m>∫ x e^{4x} dx</m>.</p>
+  <p style="margin-top:8px"><b>1</b> <m>u =</m> <span class="blank" data-k="x"></span>, <m>dv = e^{4x} dx</m></p>
+  <p><b>2</b> <m>v =</m> <span class="blank" data-k="e⁴ˣ ÷ 4"></span></p>
+  <p><b>3</b> <m>uv =</m> <span class="blank" data-k="x e⁴ˣ ÷ 4"></span></p>
+  <p><b>4</b> minus <m>∫ v du =</m> <span class="blank" data-k="e⁴ˣ ÷ 16"></span></p>
+  <div class="picks"><button>x e⁴ˣ ÷ 4</button><button>4e⁴ˣ</button><button>e⁴ˣ ÷ 16</button><button>x</button><button>e⁴ˣ ÷ 4</button><button>e⁴ˣ</button></div>
+  <p class="done">Answer: x e⁴ˣ ÷ 4 − e⁴ˣ ÷ 16 + C.</p>
+ </div>
+ <div class="warn"><h4>Common mistake 1: a plus sign</h4>
+  <p class="no"><m>∫ x e^x dx = x e^x + e^x</m></p>
+  <p class="yes"><m>x e^x − e^x + C</m></p>
+  <p style="font-size:14.5px">At <m>x = 0</m> the wrong slope is 2, but the integrand is 0. <b>Rule:</b> <m>uv</m> <b>minus</b> the integral.</p></div>
+ <div class="warn"><h4>Common mistake 2: integrating each factor</h4>
+  <p class="no"><m>∫ x e^x dx = \frac{x^2}{2} e^x</m></p>
+  <p class="yes">Use parts.</p>
+  <p style="font-size:14.5px">The integral of a product is not the product of the integrals. <b>Rule:</b> check by differentiating.</p></div>
+ <div class="further"><div class="tag">Think further (extra)</div>
+  <p>What if <m>u = x^2</m>, as in <m>∫ x^2 e^x dx</m>?</p>
+  <div class="part"><button class="reveal" data-a="Use parts twice. #x^2 e^x − ∫ 2x e^x dx = x^2 e^x − 2x e^x + 2e^x + C#. Each round lowers the power by one.">Show idea</button></div></div>
+</section>
+
+<!-- 22 episode 4 -->
+<section class="pg" data-t="04 Which method?" data-day="d54" data-ep="4">
+ <div class="strip"><div class="n">04</div><div><small>Episode 4 <span class="stars" data-ep="4"></span></small><h1>Which method?</h1></div></div>
+ <a class="les" href="../lesson.html#d54"><b>Lesson</b>Day 54: a decision list ›</a>
+ <div class="goal"><b>Learning<br>goal</b><div>Look at any integral of this chapter and pick the right tool before you write.</div></div>
+ <p class="lead">On a test nobody tells you the method. A wrong pick costs ten minutes. A short list of questions picks in seconds.</p>
+ <div class="cm">
+  <span class="nar">Delta's toolbox</span>
+  <svg class="fig" viewBox="0 0 360 160" id="toolbox"></svg>
+  <div class="say j" data-mood="confused"><div>Four tools. Which one do I grab first?</div></div>
+  <div class="say d" data-mood="happy"><div>The cheapest one that fits. Ask in order.</div></div>
+ </div>
+ <div class="think"><div class="tag">Think first</div>
+  <div class="q"><b>1</b><div><m>x e^{x^2}</m> and <m>x e^x</m> look alike. Which has an inside with its slope beside it? <button class="reveal" data-a="#x e^{x^2}#: the inside #x^2# has slope #2x#, and #x# is half of it.">Answer</button></div></div>
+ </div>
+</section>
+
+<!-- 23 four questions -->
+<section class="pg" data-t="04 The four questions" data-ep="4">
+ <div class="box"><h4>Definition: the four tools</h4><div style="font-size:15px">
+  <b>Algebra</b>: rewrite the integrand in simpler terms.<br>
+  <b>Basic rule</b>: a known derivative run backwards.<br>
+  <b>Substitution</b>: the chain rule backwards.<br>
+  <b>Parts</b>: the product rule backwards.</div></div>
+ <svg class="fig" viewBox="0 0 360 330" id="flow"></svg>
+ <div class="cap">Go down. Stop at the first “yes”.</div>
+ <p style="font-size:15px"><b>Why this order?</b> The tools get longer as you go down. Parts has the most places for a sign slip, so it comes last. Each tool undoes one derivative rule, so choosing a method means asking which rule built the formula.</p>
+</section>
+
+<!-- 24 look-alikes -->
+<section class="pg" data-t="04 Look-alikes" data-ep="4">
+ <h2 class="sec">Look-alikes</h2>
+ <table class="tbl"><tr><th>Integrand</th><th>Tool and why</th></tr>
+  <tr><td><m>x e^{x^2}</m></td><td><b>Substitution</b>: inside <m>x^2</m>, slope beside it</td></tr>
+  <tr><td><m>x e^x</m></td><td><b>Parts</b>: nothing to use as <m>du</m></td></tr>
+  <tr><td><m>\frac{ln x}{x}</m></td><td><b>Substitution</b>: inside <m>ln x</m>, slope <m>\frac{1}{x}</m></td></tr>
+  <tr><td><m>x ln x</m></td><td><b>Parts</b>: no <m>\frac{1}{x}</m> beside <m>ln x</m></td></tr>
+  <tr><td><m>\frac{x^2 + 1}{x}</m></td><td><b>Algebra</b>: it is <m>x + \frac{1}{x}</m></td></tr>
+  <tr><td><m>\frac{x}{x^2 + 1}</m></td><td><b>Substitution</b>: gives ln</td></tr></table>
+ <svg class="fig" viewBox="0 0 360 140" id="split"></svg>
+ <div class="cap">A sum on the <b>top</b> can be split. A sum on the <b>bottom</b> cannot.</div>
+ <h2 class="sec">Why the slope must be there</h2>
+ <p style="font-size:15px">In <m>∫ x e^{x^2} dx</m>, <m>x dx</m> turns into <m>\frac{du}{2}</m>, so all the <m>x</m> disappears. In <m>∫ x e^x dx</m> with <m>u = x</m> nothing changes. A guess like <m>\frac{x^2}{2} e^x</m> has slope <m>1.5e ≈ 4.08</m> at 1, but the integrand is <m>e ≈ 2.72</m>.</p>
+</section>
+
+<!-- 25 examples 24-29 -->
+<section class="pg" data-t="04 Examples 24–29" data-ep="4">
+ <div class="ex"><h4><span>Example 24</span><m>∫ \frac{x^2 + 1}{x} dx</m> <em class="on">algebra</em></h4><div class="sol"><b>Solution</b><m>∫ (x + \frac{1}{x}) dx</m>
+  <span class="why">Question 1: split the top.</span>
+  <div class="ans"><m>\frac{x^2}{2} + ln|x| + C</m></div></div></div>
+ <div class="ex"><h4><span>Example 25</span><m>∫ (x + 1)^2 dx</m> <em class="on">basic</em></h4><div class="sol"><b>Solution</b>The inside slope is 1.
+  <span class="why">A basic rule is enough.</span>
+  <div class="ans"><m>\frac{(x + 1)^3}{3} + C</m></div></div></div>
+ <div class="ex"><h4><span>Example 26</span><m>∫ e^x(1 + e^x)^3 dx</m> <em>substitution</em></h4><div class="sol"><b>Solution</b><m>u = 1 + e^x</m>, <m>du = e^x dx</m>.
+  <span class="why">Question 3: the slope of the bracket is beside it.</span>
+  <div class="ans"><m>\frac{(1 + e^x)^4}{4} + C</m></div></div></div>
+ <div class="ex"><h4><span>Example 27</span><m>∫ \frac{x}{x^2 + 4} dx</m> <em>substitution</em></h4><div class="sol"><b>Solution</b><m>u = x^2 + 4</m>, <m>x dx = \frac{du}{2}</m>.
+  <div class="ans"><m>\frac{1}{2} ln(x^2 + 4) + C</m></div></div></div>
+ <div class="ex"><h4><span>Example 28</span><m>∫ x e^{−3x} dx</m> <em>parts</em></h4><div class="sol"><b>Solution</b><m>u = x</m>, <m>v = −\frac{e^{−3x}}{3}</m>.
+  <m>−\frac{x e^{−3x}}{3} + \frac{1}{3} ∫ e^{−3x} dx</m>
+  <span class="why">Minus times minus is plus.</span>
+  <div class="ans"><m>−\frac{x e^{−3x}}{3} − \frac{e^{−3x}}{9} + C</m></div></div></div>
+ <div class="ex"><h4><span>Example 29</span><m>∫ \frac{ln x}{x^2} dx</m> <em class="tr">look-alike</em></h4><div class="sol"><b>Solution</b><m>\frac{1}{x^2}</m> is not the slope of <m>ln x</m>, so parts: <m>u = ln x</m>, <m>v = −\frac{1}{x}</m>.
+  <m>−\frac{ln x}{x} + ∫ \frac{1}{x^2} dx</m>
+  <div class="ans"><m>−\frac{ln x}{x} − \frac{1}{x} + C</m></div></div></div>
+</section>
+
+<!-- 26 practice -->
+<section class="pg" data-t="04 Practice" data-ep="4">
+ <div class="cm">
+  <svg class="fig" viewBox="0 0 360 120" id="bins"></svg>
+  <div class="say d" data-mood="point"><div>Problem 7: only name the bin. Problem 8: finish the job.</div></div>
+ </div>
+ <div class="prob"><div class="goalmini">Sort first.</div><h4>Problem 7 &nbsp;Name the tool <span class="stars" data-ep="4"></span></h4>
+  <div class="parts">
+   <div class="part">(1) <m>x^5</m> <button class="reveal" data-a="Basic rule.">Answer</button></div>
+   <div class="part">(2) <m>x(x^2 + 1)^5</m> <button class="reveal" data-a="Substitution: #u = x^2 + 1#.">Answer</button></div>
+   <div class="part">(3) <m>x e^{5x}</m> <button class="reveal" data-a="Parts: #u = x#.">Answer</button></div>
+   <div class="part">(4) <m>\frac{ln x}{x}</m> <button class="reveal" data-a="Substitution: #u = ln x#.">Answer</button></div>
+   <div class="part">(5) <m>x^2 ln x</m> <button class="reveal" data-a="Parts: #u = ln x#.">Answer</button></div>
+  </div></div>
+ <div class="prob"><div class="goalmini">Sort, then solve.</div><h4>Problem 8 &nbsp;Finish it</h4>
+  <div class="parts">
+   <div class="part">(1) <m>∫ \frac{x^3 + x}{x} dx</m> <button class="reveal" data-a="Algebra: #x^2 + 1# gives #\frac{x^3}{3} + x + C#">Answer</button></div>
+   <div class="part">(2) <m>∫ \frac{2x + 1}{x^2 + x} dx</m> <button class="reveal" data-a="Top is the bottom's slope: #ln|x^2 + x| + C#">Answer</button></div>
+   <div class="part">(3) <m>∫ \frac{e^{\sqrt{x}}}{\sqrt{x}} dx</m> <button class="reveal" data-a="#u = \sqrt{x}#, #du = \frac{dx}{2\sqrt{x}}#: #2e^{\sqrt{x}} + C#">Answer</button></div>
+   <div class="part">(4) <m>∫ \frac{(x + 2)^2}{x} dx</m> <button class="reveal" data-a="Algebra: #x + 4 + \frac{4}{x}# gives #\frac{x^2}{2} + 4x + 4 ln|x| + C#">Answer</button></div>
+   <div class="part">(5) <m>∫ (ln x + 1) dx</m> <button class="reveal" data-a="Parts for #ln x#: #x ln x − x + x = x ln x + C#">Answer</button></div>
+  </div></div>
+</section>
+
+<!-- 27 together and mistakes -->
+<section class="pg" data-t="04 Together and mistakes" data-ep="4">
+ <div class="together"><div class="tag">Together</div>
+  <p>Sort and solve <m>∫ \frac{6x}{x^2 + 1} dx</m>.</p>
+  <p style="margin-top:8px"><b>1</b> Tool: <span class="blank" data-k="substitution"></span></p>
+  <p><b>2</b> <m>u = x^2 + 1</m>, so <m>6x dx =</m> <span class="blank" data-k="3 du"></span></p>
+  <p><b>3</b> Answer: <span class="blank" data-k="3 ln(x² + 1)"></span> <m>+ C</m></p>
+  <div class="picks"><button>3 du</button><button>parts</button><button>3 ln(x² + 1)</button><button>6 du</button><button>substitution</button><button>6 ln(x² + 1)</button></div>
+  <p class="done">The slope of 3 ln(x² + 1) is 6x over (x² + 1).</p>
+ </div>
+ <div class="warn"><h4>Common mistake 1: splitting the bottom</h4>
+  <p class="no"><m>\frac{1}{x^2 + 4} = \frac{1}{x^2} + \frac{1}{4}</m></p>
+  <p class="yes">It cannot be split.</p>
+  <p style="font-size:14.5px">At <m>x = 1</m>: left 0.2, right 1.25. <b>Rule:</b> only split a sum on the top.</p></div>
+ <div class="warn"><h4>Common mistake 2: cancelling inside a sum</h4>
+  <p class="no"><m>\frac{x}{x^2 + 4} = \frac{1}{x + 4}</m></p>
+  <p class="yes">Substitute <m>u = x^2 + 4</m>.</p>
+  <p style="font-size:14.5px">At <m>x = 2</m>: left 0.25, right about 0.17. <b>Rule:</b> cancel only factors (things that multiply).</p></div>
+ <div class="further"><div class="tag">Think further</div>
+  <p>Try the four questions on <m>∫ e^{x^2} dx</m>.</p>
+  <div class="part"><button class="reveal" data-a="All four say no. #2x# is not there, and parts makes it worse. Its antiderivative cannot be written with our usual functions. Areas under it are found numerically, like with Riemann sums.">Show idea</button></div></div>
+</section>
+
+<!-- 28 explore -->
+<section class="pg explore" data-t="Explore: medicine">
+ <div class="strip"><div class="n">✦</div><div><small>Explore &amp; connect · Health science</small><h1>Medicine in the blood</h1></div></div>
+ <div class="cm">
+  <span class="nar">At the pharmacy (a simple model, made-up numbers)</span>
+  <svg class="fig" viewBox="0 0 360 190" id="drug"></svg>
+  <div class="say j" data-mood="think"><div>A pill passes medicine into the blood at <m>r(t) = 100t e^{−t}</m> mg per hour. How much gets in during the first 3 hours?</div></div>
+  <div class="say d" data-mood="point"><div>Total = area under the rate. And <m>t e^{−t}</m> is a product: <b>parts</b>!</div></div>
+ </div>
+ <div class="board"><h4>Three steps</h4>
+  <small>1. <m>u = t</m>, <m>dv = e^{−t} dt</m>, so <m>v = −e^{−t}</m>.</small><br>
+  <small>2. <m>∫ t e^{−t} dt = −t e^{−t} − e^{−t} = −(t + 1)e^{−t}</m>.</small><br>
+  <small>3. <m>100[−(t + 1)e^{−t}]_0^3 = 100(1 − 4e^{−3}) ≈ 80.1</m> mg.</small>
+ </div>
+ <table class="tbl"><tr><th>hours <m>T</m></th><td>1</td><td>3</td><td>6</td></tr><tr><th>mg in</th><td>26.4</td><td>80.1</td><td>98.3</td></tr></table>
+ <div class="further"><div class="tag">Explore</div><p>Why does the total never pass 100 mg?</p>
+ <div class="part"><button class="reveal" data-a="The total is #100(1 − (T + 1)e^{−T})#. The part taken away is always positive, and it shrinks toward 0. So the total creeps up to 100 mg.">Show idea</button></div></div>
+</section>
+
+<!-- 29 tech tool -->
+<section class="pg tool" data-t="Tech tool: two areas">
+ <div class="strip"><div class="n">⚙</div><div><small>Tech tool</small><h1>Two areas, one number</h1></div></div>
+ <p style="font-size:15px">Move <m>b</m>. Top: area under <m>\frac{2x}{x^2 + 1}</m> from 0 to <m>b</m>. Bottom: area under <m>\frac{1}{u}</m> from 1 to <m>b^2 + 1</m>.</p>
+ <svg class="fig" viewBox="0 0 360 150" id="toolX"></svg>
+ <svg class="fig" viewBox="0 0 360 150" id="toolU"></svg>
+ <label>end point <m>b</m> = <span id="w11bv">1</span></label><input type="range" id="w11b" min="0.2" max="3" step="0.1" value="1">
+ <div class="read">
+  <div>new limit <m>u = b^2 + 1</m><b id="w11u">2</b></div>
+  <div>area in <m>x</m> (200 strips)<b id="w11x">0.693</b></div>
+  <div>area in <m>u</m> (200 strips)<b id="w11w">0.693</b></div>
+  <div><m>ln(b^2 + 1)</m><b id="w11l">0.693</b></div>
+ </div>
+ <div class="cm"><div class="say j" data-mood="wow"><div>The shapes are totally different, but the areas always match!</div></div></div>
+</section>
+
+<!-- 30 review summary -->
+<section class="pg review" data-t="Review: summary" data-day="d55">
+ <div class="strip"><div class="n">✔</div><div><small>Chapter 11 · Integration methods</small><h1>Review</h1></div></div>
+ <a class="les" href="../lesson.html#d55"><b>Lesson</b>Day 55: weekly test ›</a>
+ <div class="board"><h4>Delta's summary</h4>
+  <small>❶ Substitution (chain rule backwards):</small>
+  <span class="m eq">∫ f(g(x)) g′(x) dx = ∫ f(u) du</span>
+  <small>❷ ln and e:</small>
+  <span class="m eq">∫ \frac{f′}{f} dx = ln|f| + C</span>
+  <span class="m eq">∫ e^{kx} dx = \frac{e^{kx}}{k} + C</span>
+  <small>❸ Parts (product rule backwards):</small>
+  <span class="m eq">∫ u dv = uv − ∫ v du</span>
+  <small>❹ Order: algebra, basic rule, substitution, parts.</small>
+ </div>
+ <div class="sum"><h4>Day by day: the trap to dodge</h4>
+  <p style="font-size:14.5px"><b>51</b> <span class="hl">divide by the missing number</span>, and leave no <m>x</m> behind.</p>
+  <p style="font-size:14.5px"><b>52</b> <span class="hl">new letter, new limits</span>; ln only with the slope on top.</p>
+  <p style="font-size:14.5px"><b>53</b> <span class="hl">uv minus the integral</span>; choose ln, then <m>x</m>, then <m>e^x</m>.</p>
+  <p style="font-size:14.5px"><b>54</b> <span class="hl">check the answer by differentiating</span>.</p>
+ </div>
+ <svg class="fig" viewBox="0 0 360 120" id="sumMap"></svg>
+ <div class="cm"><div class="say d" data-mood="point"><div>10 Basic, 10 Standard, then the <b>Boss</b>. Write on paper first, then tap.</div></div></div>
+</section>
+
+<!-- 31 basic -->
+<section class="pg review" data-t="Review: Basic 01–10">
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>01 &nbsp;<m>∫ 2x(x^2 + 5)^3 dx</m></h4>
+  <div class="mc">
+   <button data-w="Not divided by the new power: #(x^2 + 5)^4#. Its slope at #x = 1# is #4 · 216 · 2 = 1728#, but the integrand is #2 · 216 = 432#. Rule: divide by the new power.">(x² + 5)⁴ + C</button>
+   <button data-r="#u = x^2 + 5#, #du = 2x dx#: #∫ u^3 du = \frac{u^4}{4}#.">(x² + 5)⁴/4 + C</button>
+   <button data-w="Kept an #x^2# outside: #\frac{x^2(x^2 + 5)^4}{4}#. Its slope at 1 is #648 + 432 = 1080#, not 432. Rule: #2x dx# becomes #du#, nothing stays.">x²(x² + 5)⁴/4 + C</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>02 &nbsp;<m>∫ x^2 e^{x^3} dx</m></h4>
+  <div class="part"><button class="reveal" data-a="#u = x^3#, #x^2 dx = \frac{du}{3}#: #\frac{1}{3} ∫ e^u du = \frac{e^{x^3}}{3} + C#.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>03 &nbsp;<m>∫ e^{4x} dx</m></h4>
+  <div class="mc">
+   <button data-w="Multiplied by 4: #4e^{4x}#. Its slope at 0 is 16, but the integrand is 1. Rule: integrating divides by the number."><m>4e^{4x} + C</m></button>
+   <button data-w="Ignored the 4: #e^{4x}# has slope 4 at 0, but the integrand is 1. Rule: divide by the number in front of #x#."><m>e^{4x} + C</m></button>
+   <button data-r="#k = 4#, so #\frac{e^{4x}}{4}#. Its slope at 0 is 1."><m>\frac{e^{4x}}{4} + C</m></button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>04 &nbsp;<m>∫ (4x + 3)^2 dx</m></h4>
+  <div class="part"><button class="reveal" data-a="#u = 4x + 3#, #dx = \frac{du}{4}#: #\frac{1}{4} · \frac{u^3}{3} = \frac{(4x + 3)^3}{12} + C#.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>05 &nbsp;<m>∫ \frac{1}{x + 5} dx</m></h4>
+  <div class="mc">
+   <button data-r="Bottom slope 1 is already on top: #ln|x + 5|#. At 0 its slope is #\frac{1}{5}#.">ln|x + 5| + C</button>
+   <button data-w="Differentiated instead: #−\frac{1}{(x + 5)^2}#. Its slope at 0 is #\frac{2}{125} = 0.016#, but the integrand is 0.2. Rule: #\frac{1}{u}# integrates to #ln|u|#.">−1/(x + 5)² + C</button>
+   <button data-w="Extra half: #\frac{1}{2} ln|x + 5|# has slope 0.1 at 0, but the integrand is 0.2. Rule: divide only by the inside slope, here 1.">½ ln|x + 5| + C</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>06 &nbsp;<m>∫ 2x e^x dx</m></h4>
+  <div class="part"><button class="reveal" data-a="#u = 2x#, #dv = e^x dx#: #2x e^x − ∫ 2e^x dx = 2x e^x − 2e^x + C#.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>07 &nbsp;<m>∫ \frac{2x}{x^2 + 9} dx</m></h4>
+  <div class="mc">
+   <button data-w="Extra 2: #2 ln(x^2 + 9)# has slope 0.4 at 1, but the integrand is 0.2. Rule: the top #2x# is already #du#.">2 ln(x² + 9) + C</button>
+   <button data-r="Top is the slope of the bottom: #ln(x^2 + 9)#. At 1 the slope is #\frac{2}{10} = 0.2#.">ln(x² + 9) + C</button>
+   <button data-w="Took ln of the top: #ln(2x)# has slope #\frac{1}{x} = 1# at 1, but the integrand is 0.2. Rule: ln of the bottom, when the top is its slope.">ln(2x) + C</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>08 &nbsp;<m>∫ 4 ln x dx</m></h4>
+  <div class="part"><button class="reveal" data-a="The 4 waits outside: #4(x ln x − x) + C#.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>09 &nbsp;Which tool for <m>∫ x e^{x^2} dx</m>?</h4>
+  <div class="mc">
+   <button data-w="Parts with #u = x# needs #v = ∫ e^{x^2} dx#, which we cannot write. But the inside #x^2# has slope #2x#, and #x# is half of it: #x dx = \frac{du}{2}#. Answer #\frac{e^{x^2}}{2}#: slope at 1 is #e#, the integrand ✓. Rule: try substitution before parts.">Parts</button>
+   <button data-w="Guess #e^{x^2}#: its slope at 1 is #2e ≈ 5.44#, but the integrand is #e ≈ 2.72#. Rule: basic rules need a plain #e^{kx}#.">Basic rule</button>
+   <button data-r="Inside #x^2# with slope #2x# beside it, up to a number.">Substitution</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>10 &nbsp;<m>∫ \frac{x^3 + 2x}{x} dx</m></h4>
+  <div class="part"><button class="reveal" data-a="Algebra: #x^2 + 2#, so #\frac{x^3}{3} + 2x + C#.">Show solution</button></div></div>
+</section>
+
+<!-- 32 standard 11-15 -->
+<section class="pg review" data-t="Review: Standard 11–15">
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>11 &nbsp;<m>∫ x(x^2 + 2)^5 dx</m></h4>
+  <div class="mc">
+   <button data-w="Forgot the half: #\frac{(x^2 + 2)^6}{6}# has slope #2 · 243 = 486# at 1, but the integrand is 243. Rule: #x dx = \frac{du}{2}#.">(x² + 2)⁶/6 + C</button>
+   <button data-r="#\frac{1}{2} ∫ u^5 du = \frac{u^6}{12}#.">(x² + 2)⁶/12 + C</button>
+   <button data-w="Multiplied by 2: #\frac{(x^2 + 2)^6}{3}# has slope #4 · 243 = 972# at 1, not 243. Rule: #x dx# is half of #du#, so multiply by #\frac{1}{2}#.">(x² + 2)⁶/3 + C</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>12 &nbsp;<m>∫_0^1 x(x^2 + 1)^3 dx</m></h4>
+  <div class="part"><button class="reveal" data-a="#u# from 1 to 2: #\frac{1}{2}[\frac{u^4}{4}]_1^2 = \frac{16 − 1}{8} = \frac{15}{8}#.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>13 &nbsp;<m>∫_0^2 3x^2 e^{x^3} dx</m></h4>
+  <div class="mc">
+   <button data-w="Old limits: #e^2 − 1 ≈ 6.39#. With #u = x^3#, #x = 2# gives #u = 2^3 = 8#. Rule: change the limits with the letter.">e² − 1</button>
+   <button data-w="Forgot the bottom limit: #e^0 = 1# must be taken away, and #2^3 = 8#, so #e^8 − 1#. Rule: top value minus bottom value.">e⁸</button>
+   <button data-r="#u# from 0 to 8: #[e^u]_0^8 = e^8 − 1#.">e⁸ − 1</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>14 &nbsp;<m>∫_1^e x^2 ln x dx</m></h4>
+  <div class="part"><button class="reveal" data-a="#[\frac{x^3}{3} ln x − \frac{x^3}{9}]_1^e #&lt;br&gt;#= \frac{e^3}{3} − \frac{e^3}{9} + \frac{1}{9}#&lt;br&gt;#= \frac{2e^3 + 1}{9} ≈ 4.57#.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>15 &nbsp;<m>∫ \frac{(ln x)^3}{x} dx</m></h4>
+  <div class="mc">
+   <button data-r="#u = ln x#, #du = \frac{dx}{x}#: #\frac{u^4}{4}#.">(ln x)⁴/4 + C</button>
+   <button data-w="Kept #\frac{1}{x}#: #\frac{(ln x)^4}{4x}# has slope #\frac{3}{4e^2} ≈ 0.10# at #x = e#, but the integrand is #\frac{1}{e} ≈ 0.37#. Rule: #\frac{dx}{x}# becomes #du#.">(ln x)⁴/(4x) + C</button>
+   <button data-w="Differentiated #u^3#: #3(ln x)^2# has slope #\frac{6}{e} ≈ 2.21# at #e#, but the integrand is 0.37. Rule: integrate, add 1 to the power.">3(ln x)² + C</button>
+  </div></div>
+ <div class="cm"><div class="say j" data-mood="think"><div>Halfway through Standard. Deep breath…</div></div></div>
+</section>
+
+<!-- 33 standard 16-20 -->
+<section class="pg review" data-t="Review: Standard 16–20">
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>16 &nbsp;<m>∫ (x + 3) e^x dx</m></h4>
+  <div class="part"><button class="reveal" data-a="#u = x + 3#, #v = e^x#: #(x + 3)e^x − e^x = (x + 2)e^x + C#.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>17 &nbsp;<m>∫_1^2 \frac{1}{3x − 2} dx</m></h4>
+  <div class="mc">
+   <button data-w="Forgot the #\frac{1}{3}#: #ln 4 ≈ 1.39#. The integrand is never above 1 on #[1, 2]#, so the area cannot pass 1. Rule: #dx = \frac{du}{3}#.">ln 4</button>
+   <button data-r="#u = 3x − 2# from 1 to 4: #\frac{1}{3}(ln 4 − ln 1) ≈ 0.46#.">(ln 4)/3</button>
+   <button data-w="Old limits: #\frac{ln 2 − ln 1}{3} ≈ 0.23#. #x = 2# gives #u = 3 · 2 − 2 = 4#. Rule: change the limits with the letter.">(ln 2)/3</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>18 &nbsp;<m>∫_0^3 \frac{x}{\sqrt{x^2 + 16}} dx</m></h4>
+  <div class="part"><button class="reveal" data-a="#u = x^2 + 16# from 16 to 25: #\frac{1}{2} ∫ u^{−1/2} du = [\sqrt{u}]_{16}^{25} = 5 − 4 = 1#.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>19 &nbsp;<m>∫ x e^{−x} dx</m></h4>
+  <div class="mc">
+   <button data-w="Sign slip: #−x e^{−x} + e^{−x}# has slope #−2# at 0, but the integrand is 0. Rule: #uv − ∫ v du# with #v = −e^{−x}#."><m>−x e^{−x} + e^{−x} + C</m></button>
+   <button data-r="#v = −e^{−x}#: #−x e^{−x} + ∫ e^{−x} dx = −x e^{−x} − e^{−x}#."><m>−x e^{−x} − e^{−x} + C</m></button>
+   <button data-w="Integrated each factor: #−\frac{x^2}{2} e^{−x}# has slope about #−0.18# at 1, but the integrand is about 0.37. Rule: a product needs parts."><m>−\frac{x^2}{2} e^{−x} + C</m></button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>20 &nbsp;Find the shaded area under <m>y = x e^{x^2}</m> from 0 to 1.</h4>
+  <svg class="fig" viewBox="0 0 360 160" id="revArea"></svg>
+  <div class="part"><button class="reveal" data-a="#u = x^2# from 0 to 1: #\frac{1}{2}[e^u]_0^1 = \frac{e − 1}{2} ≈ 0.86#.">Show solution</button></div></div>
+</section>
+
+<!-- 34 boss -->
+<section class="pg review boss" data-t="Boss battle and chapter clear">
+ <div class="strip"><div class="n">☠</div><div><small>Challenge 21–25</small><h1>Boss battle!</h1></div></div>
+ <div class="cm">
+  <svg class="fig" viewBox="0 0 360 150" id="bossArt"></svg>
+  <div class="hp">BOSS HP <i></i></div>
+  <div class="say d" data-mood="point"><div>The Integrator! Each problem you crack takes off one fifth of its HP.</div></div>
+ </div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>21 &nbsp;Prove <m>∫ u dv = uv − ∫ v du</m> in three lines.</h4>
+  <div class="part"><button class="reveal" data-a="Product rule: #(uv)′ = u′v + uv′#. So #uv′ = (uv)′ − u′v#. Integrate: #∫ u dv = uv − ∫ v du#.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>22 &nbsp;<m>∫_0^k \frac{2x}{x^2 + 1} dx = ln 10</m> with <m>k > 0</m>. Find <m>k</m>.</h4>
+  <div class="mc">
+   <button data-w="Forgot the square: #k = 9# gives #ln(81 + 1) = ln 82 ≈ 4.41#, but #ln 10 ≈ 2.30#. Rule: the integral is #ln(k^2 + 1)#.">k = 9</button>
+   <button data-r="#ln(k^2 + 1) = ln 10#, so #k^2 = 9#, and #k = 3# since #k > 0#.">k = 3</button>
+   <button data-w="Forgot the #+ 1#: you solved #k^2 = 10#. Then #ln(10 + 1) = ln 11 ≈ 2.40#, not #ln 10 ≈ 2.30#. Rule: solve #k^2 + 1 = 10#.">k = √10</button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>23 &nbsp;<m>∫_1^4 \frac{e^{\sqrt{x}}}{\sqrt{x}} dx</m></h4>
+  <div class="part"><button class="reveal" data-a="#u = \sqrt{x}#, #\frac{dx}{\sqrt{x}} = 2 du#, limits 1 to 2: #2[e^u]_1^2 = 2(e^2 − e) ≈ 9.34#.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>24 &nbsp;<m>∫ x^3 e^{x^2} dx</m> (two tools)</h4>
+  <div class="mc">
+   <button data-w="Integrated each factor: #\frac{x^4}{4} e^{x^2}# has slope #1.5e ≈ 4.08# at 1, but the integrand is #e ≈ 2.72#. Rule: substitute #u = x^2#, then use parts."><m>\frac{x^4}{4} e^{x^2} + C</m></button>
+   <button data-w="Stopped early: #\frac{x^2}{2} e^{x^2}# has slope #2e ≈ 5.44# at 1, not #e#. The parts step also takes away #\frac{e^u}{2}#. Rule: #uv − ∫ v du#."><m>\frac{x^2}{2} e^{x^2} + C</m></button>
+   <button data-r="#u = x^2#: #\frac{1}{2} ∫ u e^u du = \frac{1}{2}(u − 1)e^u#."><m>\frac{(x^2 − 1) e^{x^2}}{2} + C</m></button>
+  </div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>25 &nbsp;<m>F′(x) = \frac{x}{x^2 + 1} + e^{2x}</m> and <m>F(0) = 3</m>. Find <m>F</m>.</h4>
+  <div class="part"><button class="reveal" data-a="#F = \frac{1}{2} ln(x^2 + 1) + \frac{e^{2x}}{2} + C#. At 0: #0 + \frac{1}{2} + C = 3#, so #C = \frac{5}{2}#.">Show solution</button></div></div>
+ <div class="cm clear">
+  <span class="sfx">Chapter clear!</span>
+  <svg class="fig" viewBox="0 0 360 122" id="clearArt"></svg>
+  <p style="font-weight:700">Stars this chapter: <span class="startotal">0</span></p>
+  <div class="say j" data-mood="proud"><div>Every ∫ tool is a derivative rule in reverse!</div></div>
+  <div class="say d" data-mood="laugh"><div>Next, Chapter 12: using integrals for area, volume and growth.</div></div>
+ </div>
+</section>
+
+</div>
+
+<nav id="bar"><button id="prev">‹</button><button id="cbtn">Contents</button><span id="pno"></span><button class="nx" id="next">Next ›</button></nav>
+<div id="toc"><div><h3>Contents</h3><div id="tocl"></div></div></div>
+<script src="book.js"></script>
+<script src="toon.js"></script>
+<script>
+/* pictures */
+{
+const SER='font-family="STIX Two Text,serif"';
+/* rounded box with centred lines of text */
+const w11_box=(x,y,w,h,fill,lines,s=13)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10" fill="${fill}" stroke="#1d2433" stroke-width="2"/>`+lines.map((t,i)=>label(x+w/2,y+h/2+4+(i-(lines.length-1)/2)*(s+4),t,{s})).join('');
+/* shaded region under f between a and b on plot p */
+const w11_area=(p,f,a,b,col)=>{let d=`M${p.X(a)} ${p.Y(0)}`;for(let k=0;k<=80;k++){const x=a+(b-a)*k/80;d+=`L${p.X(x).toFixed(1)} ${p.Y(f(x)).toFixed(1)}`}return `<path d="${d}L${p.X(b)} ${p.Y(0)}Z" fill="${col}" opacity=".55"/>`};
+/* plot with its shading painted between background and curve */
+const w11_plot=(id,f,x0,x1,y0,y1,shade)=>{const p=plot(id,f,x0,x1,y0,y1);const a=shade?shade(p):'';p.svg=p.svg.replace(/(<path d="M20 )/,a+'$1');return p};
+
+S('coverArt',`${w11_box(14,20,130,48,'#ffe48a',['(x² + 1)⁴ ÷ 4'],15)}${w11_box(216,20,130,48,'#fff',['2x(x² + 1)³'],15)}${arrow(148,32,212,32)}${arrow(212,58,148,58,'#ef5f6b',4)}${label(180,22,'d/dx',{s:12})}${label(180,82,'∫ !',{s:20,c:'#ef5f6b'})}${toonAt('j','wow',60,86,1.15)}${toonAt('d','point',200,82,1.2)}`);
+S('undo',`<rect width="360" height="150" rx="10" fill="#fff"/>${w11_box(10,48,120,54,'#e8f1fd',['F(x)','(x² + 1)⁴'])}${w11_box(230,48,120,54,'#fff6d9',['slope F′(x)','8x(x² + 1)³'])}${arrow(136,60,224,60,'#2f7de1',3)}${arrow(224,92,136,92,'#ef5f6b',3)}${label(180,48,'differentiate',{c:'#2f7de1'})}${label(180,112,'integrate',{c:'#ef5f6b'})}${label(180,24,'One road, two directions',{s:14})}`);
+{const f=x=>x*x+1,p=w11_plot('duPic',f,0,1.9,0,4.6);
+ S('duPic',p.svg+plotSeg(p,1,2,1.3,2,'#5b6576',2,'4 3')+plotSeg(p,1,2,1.3,2.6,'#ef5f6b',3)+plotSeg(p,1.3,2,1.3,2.69,'#1d2433',2)+plotDot(p,1,2)+plotDot(p,1.3,2.69)+plotTicks(p,180,[[1,'1'],[1.3,'1.3']],[[2,'2']])+
+ label(p.X(1.15),p.Y(2)+16,'dx')+label(p.X(1.3)+8,p.Y(2.3),'real change 0.69',{a:'start',s:11})+label(p.X(1.12),p.Y(2.65),'du = 0.6',{a:'end',c:'#c9414c'})+label(p.X(.35),p.Y(4),'u = x² + 1',{c:'#2f7de1'}))}
+S('half',`<rect width="360" height="120" rx="10" fill="#fff6d9"/>${label(70,22,'du = 2x dx',{s:14})}<circle cx="70" cy="70" r="36" fill="#ffc93c" stroke="#1d2433" stroke-width="2.5"/><path d="M70 34v72" stroke="#1d2433" stroke-width="2" stroke-dasharray="4 3"/>${label(52,75,'x dx')}${label(89,75,'x dx')}${arrow(120,70,180,70)}<path d="M236 34a36 36 0 0 0 0 72z" fill="#ffc93c" stroke="#1d2433" stroke-width="2.5"/>${label(218,75,'x dx')}${label(300,66,'= du ÷ 2',{s:16,c:'#c9414c'})}${label(300,86,'we have half',{s:11,c:'#5b6576'})}`);
+S('steps4',`<rect width="360" height="130" rx="10" fill="#f4f6f9"/>${[['1','Spot','inside u','#ffe48a'],['2','Write','du','#e8f1fd'],['3','Integrate','in u','#f0ebff'],['4','Put x','back','#fdecee']].map(([n,a,b,c],k)=>w11_box(8+k*89,40,76,62,c,[a,b],12)+`<circle cx="${46+k*89}" cy="32" r="13" fill="#1d2433"/>`+label(46+k*89,37,n,{c:'#fff'})+(k<3?arrow(85+k*89,71,96+k*89,71):'')).join('')}`);
+S('germs',`<rect width="360" height="140" rx="10" fill="#e9f7ef"/>${[[60,3],[180,8],[300,20]].map(([x,n],k)=>`<circle cx="${x}" cy="66" r="50" fill="#fff" stroke="#1d2433" stroke-width="2.5"/>`+Array.from({length:n},(_,i)=>{const r=i?9*Math.sqrt(i)*1.0:0,a=i*2.4;return `<ellipse cx="${(x+r*Math.cos(a)).toFixed(1)}" cy="${(66+r*Math.sin(a)).toFixed(1)}" rx="6" ry="4" fill="#7fd18b" stroke="#1d2433"/>`}).join('')+label(x,133,'hour '+(k+1),{s:12})).join('')}${arrow(114,66,126,66)}${arrow(234,66,246,66)}`);
+S('lnMap',`<rect width="360" height="130" rx="10" fill="#f4f6f9"/>${w11_box(14,12,140,44,'#e8f1fd',['ln|f(x)|'],15)}${w11_box(216,12,130,44,'#fff6d9',['f′(x) ÷ f(x)'],14)}${w11_box(14,74,140,44,'#e8f1fd',['eᵏˣ ÷ k'],15)}${w11_box(216,74,130,44,'#fff6d9',['eᵏˣ'],14)}${[34,96].map(y=>arrow(212,y,160,y,'#ef5f6b',3)+label(186,y-8,'∫',{s:17,c:'#ef5f6b'})).join('')}`);
+S('lnSpot',`<rect width="360" height="110" rx="10" fill="#f0ebff"/>${w11_box(30,32,110,44,'#fff',['u = ln x'],15)}${w11_box(220,32,110,44,'#fff',['du = dx ÷ x'],15)}${label(180,60,'and',{s:14})}${label(180,20,'Both pieces must be in the integral',{s:12})}${label(180,100,'ln x ÷ x = (ln x) · (1 ÷ x)',{s:13,c:'#5b6576'})}`);
+/* the same area in x and in t^2 = u */
+{const half=(x0,f,x1,y1,name,col)=>{const X=x=>x0+x/x1*130,Y=y=>148-y/y1*124;let d=`M${X(0)} ${Y(0)}`,l='';for(let k=0;k<=60;k++){const x=k/60,q=`L${X(x).toFixed(1)} ${Y(f(x)).toFixed(1)}`;d+=q;l+=(k?q:'M'+X(0)+' '+Y(f(0)))}
+  return `<path d="${d}L${X(1)} ${Y(0)}Z" fill="${col}" opacity=".6"/>${stroke(l,'#2f7de1',3)}${stroke(`M${X(0)} ${Y(0)}H${X(x1)}M${X(0)} ${Y(0)}V20`,'#9aa3b2',1.5)}${label(X(1),164,'1',{s:11})}${label(X(0),164,'0',{s:11})}${label(x0+65,16,name,{s:12})}`};
+ S('twoAreas',`<rect width="360" height="170" rx="10" fill="#f4f6f9"/>${half(24,t=>2*t*Math.exp(t*t),1.15,6,'2t·e<tspan font-size="9" dy="-5">t²</tspan><tspan dy="5">, t: 0 to 1</tspan>','#ffc93c')}${half(204,u=>Math.exp(u),1.15,6,'eᵘ, u: 0 to 1','#7fd18b')}${label(180,90,'=',{s:28})}`)}
+S('sorter',`<rect width="360" height="120" rx="10" fill="#f4f6f9"/>${w11_box(120,8,120,34,'#fff',['integral'])}${arrow(150,44,92,70)}${arrow(210,44,268,70)}${w11_box(20,74,144,38,'#fff6d9',['fraction: try ln'])}${w11_box(196,74,144,38,'#e8f1fd',['e-power: divide'])}`);
+{const f=x=>1/x,p=w11_plot('negArea',f,-4,.5,-1.6,.5,p=>w11_area(p,f,-3,-1,'#ef5f6b'));
+ S('negArea',p.svg.replace(/<path d="M20[^>]*stroke="#2f7de1"[^>]*\/>/,'')+(()=>{let d='';for(let k=0;k<=80;k++){const x=-4+(3.35)*k/80;d+=(k?'L':'M')+p.X(x).toFixed(1)+' '+p.Y(1/x).toFixed(1)}return stroke(d,'#2f7de1',3)})()+plotTicks(p,150,[[-3,'−3'],[-1,'−1']],[[-1,'−1']])+label(p.X(-2.9),p.Y(-1.15),'y = 1/x',{c:'#2f7de1'}))}
+S('prodBack',`<rect width="360" height="110" rx="10" fill="#f4f6f9"/>${w11_box(12,34,86,44,'#e8f1fd',['x·eˣ'],15)}${arrow(102,56,142,56,'#2f7de1')}${label(122,46,'d/dx',{s:11})}${w11_box(146,34,88,44,'#fff6d9',['eˣ'],15)}${label(246,61,'+',{s:20})}${w11_box(260,34,88,44,'#fdecee',['x·eˣ'],15)}${label(304,100,'the part we want',{s:11,c:'#c9414c'})}${label(190,100,'easy to integrate',{s:11,c:'#5b6576'})}`);
+/* rectangle uv split by the curve */
+S('uvRect',`<rect width="360" height="200" rx="10" fill="#fff"/><path d="M60 170Q220 160 300 30H60Z" fill="#ffe48a"/><path d="M60 170Q220 160 300 30V170Z" fill="#9fd3ff"/><rect x="60" y="30" width="240" height="140" fill="none" stroke="#1d2433" stroke-width="2.5"/><path d="M60 170Q220 160 300 30" fill="none" stroke="#1d2433" stroke-width="3"/>${label(135,80,'∫ v du',{s:18})}${label(250,146,'∫ u dv',{s:18})}${label(180,188,'v  (width)',{s:13})}${label(36,104,'u',{s:15})}${label(322,104,'u',{s:15,c:'#5b6576'})}${label(180,20,'whole area = u · v',{s:13})}`);
+S('ladder',`<rect width="360" height="170" rx="10" fill="#f4f6f9"/>${[['ln x → 1/x','#fdecee','pick as u first'],['x² → 2x → 2','#fff6d9','then these'],['eˣ → eˣ','#e8f1fd','dv (never simpler)']].map(([t,c,n],k)=>w11_box(14+k*34,14+k*52,148,40,c,[t],14)+label(176+k*34,39+k*52,n,{a:'start',s:11,c:'#5b6576'})).join('')}${arrow(24,62,24,150,'#ef5f6b',3)}`);
+{const f=x=>x*Math.exp(x),p=w11_plot('xexArea',f,-.15,1.08,-.4,3.6,p=>w11_area(p,f,0,1,'#ffc93c'));
+ S('xexArea',p.svg+plotDot(p,1,Math.E)+plotTicks(p,160,[[1,'1']],[[1,'1'],[2,'2']])+label(p.X(.72),p.Y(.45),'area = 1',{s:13})+label(p.X(.86),p.Y(2.9),'y = x eˣ',{a:'end',c:'#2f7de1'}))}
+S('seven',`<rect width="360" height="110" rx="10" fill="#f0ebff"/>${w11_box(60,12,100,36,'#fff',['u = x'])}${w11_box(200,12,100,36,'#fff',['dv = eˣ dx'])}${w11_box(60,66,100,36,'#fff6d9',['du = dx'])}${w11_box(200,66,100,36,'#fff6d9',['v = eˣ'])}${arrow(110,50,110,62)}${arrow(250,50,250,62)}${label(30,35,'choose',{s:11,c:'#5b6576'})}${label(30,89,'work out',{s:11,c:'#5b6576'})}${label(330,62,'uv − ∫v du',{s:9})}`);
+S('toolbox',`<rect width="360" height="160" rx="10" fill="#fff"/><path d="M120 34q0-22 60-22t60 22" fill="none" stroke="#1d2433" stroke-width="6"/><rect x="16" y="34" width="328" height="112" rx="12" fill="#ef5f6b" stroke="#1d2433" stroke-width="2.5"/><path d="M16 60H344" stroke="#1d2433" stroke-width="2.5"/>${[['1','Algebra','#ffe48a'],['2','Basic rule','#e8f1fd'],['3','Substitute','#f0ebff'],['4','Parts','#e9f7ef']].map(([n,t,c],k)=>w11_box(26+k*79,72,71,62,c,[n,t],11.5)).join('')}`);
+S('flow',`<rect width="360" height="330" rx="12" fill="#f4f6f9"/>${[['1. Fraction or bracket','you can simplify?','Algebra first','#ffe48a'],['2. A plain xⁿ, eˣ,','1/x or eᵏˣ?','Basic rule','#e8f1fd'],['3. An inside with its','slope beside it?','Substitution','#f0ebff'],['4. Product of unlike','kinds, or ln x alone?','Parts','#e9f7ef']].map(([a,b,t,c],k)=>{const y=14+k*80;return w11_box(12,y,176,58,'#fff',[a,b],12)+arrow(190,y+29,232,y+29,'#16a39a',3)+label(211,y+20,'yes',{s:11,c:'#0e7c75'})+w11_box(236,y+8,112,42,c,[t],13)+(k<3?arrow(100,y+60,100,y+76)+label(122,y+72,'no',{s:11,c:'#c9414c'}):'')}).join('')}`);
+S('split',`<rect width="360" height="140" rx="10" fill="#f4f6f9"/><g ${SER} font-size="20" text-anchor="middle"><text x="70" y="42">x² + 1</text><path d="M34 50h72" stroke="#1d2433" stroke-width="2"/><text x="70" y="74">x</text><text x="140" y="56">=</text><text x="190" y="42">x²</text><path d="M172 50h36" stroke="#1d2433" stroke-width="2"/><text x="190" y="74">x</text><text x="230" y="56">+</text><text x="270" y="42">1</text><path d="M254 50h32" stroke="#1d2433" stroke-width="2"/><text x="270" y="74">x</text></g>${label(325,62,'✓',{s:28,c:'#16a39a'})}<g ${SER} font-size="20" text-anchor="middle"><text x="70" y="102">1</text><path d="M34 108h72" stroke="#1d2433" stroke-width="2"/><text x="70" y="130">x² + 4</text><text x="140" y="116">≠</text><text x="212" y="116">1/x² + 1/4</text></g>${label(325,122,'✗',{s:28,c:'#ef5f6b'})}`);
+S('bins',`<rect width="360" height="120" rx="10" fill="#fff6d9"/>${[['Algebra','#ffe48a'],['Basic','#9fd3ff'],['Substitute','#d8ccff'],['Parts','#b8e8c6']].map(([t,c],k)=>`<path d="M${14+k*87} 44h72l-9 60h-54z" fill="${c}" stroke="#1d2433" stroke-width="2"/>`+label(50+k*87,80,t,{s:10.5})).join('')}${label(180,26,'Which bin does each integral go in?',{s:13})}`);
+{const f=t=>100*t*Math.exp(-t),p=w11_plot('drug',f,0,6.5,-6,44,p=>w11_area(p,f,0,3,'#7fd18b'));
+ S('drug',p.svg+plotDot(p,1,f(1))+plotTicks(p,190,[[1,'1'],[3,'3'],[6,'6']],[[20,'20']])+label(p.X(1)+8,p.Y(f(1))-4,'36.8',{a:'start',s:11})+label(p.X(1.55),p.Y(9),'≈ 80.1 mg',{s:13})+label(p.X(3.2),p.Y(33),'rate r(t), mg per hour',{c:'#2f7de1'})+label(p.X(5.6),p.Y(5),'hours',{s:11,c:'#5b6576'}))}
+S('sumMap',`<rect width="360" height="120" rx="10" fill="#f4f6f9"/>${[['51','chain','u, du','#ffe48a'],['52','ln, e','f′/f','#e8f1fd'],['53','product','uv − ∫','#f0ebff'],['54','choose','1 2 3 4','#fdecee']].map(([d,t,s,c],k)=>`<g transform="translate(${10+k*88} 18)"><rect width="74" height="80" rx="12" fill="${c}" stroke="#1d2433" stroke-width="2"/><text x="37" y="22" text-anchor="middle" font-size="12" font-weight="900" fill="#5b6576">Day ${d}</text><text x="37" y="50" text-anchor="middle" ${SER} font-size="18" font-style="italic">${s}</text><text x="37" y="70" text-anchor="middle" font-size="11.5" font-weight="800">${t}</text></g>`).join('')}`);
+{const f=x=>x*Math.exp(x*x),p=w11_plot('revArea',f,-.15,1.08,-.4,3.6,p=>w11_area(p,f,0,1,'#9fd3ff'));
+ S('revArea',p.svg+plotDot(p,1,Math.E)+plotTicks(p,160,[[1,'1']],[[1,'1'],[2,'2']])+label(p.X(1)-8,p.Y(Math.E),'(1, e)',{a:'end'})+label(p.X(.4),p.Y(1.9),'y = x e<tspan font-size="9" dy="-5">x²</tspan>',{c:'#2f7de1'}))}
+S('bossArt',`<rect width="360" height="150" rx="10" fill="#1f2a4a"/><g fill="#ffe48a">${[[30,20],[330,30],[300,130],[60,120],[180,12]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="1.8"/>`).join('')}</g><g transform="translate(268 76)"><path d="M30-58C2-72 0-40 0 0S-2 72-30 58" fill="none" stroke="#ef5f6b" stroke-width="22" stroke-linecap="round"/><circle cx="-10" cy="-14" r="9" fill="#ffe48a"/><circle cx="12" cy="-14" r="9" fill="#ffe48a"/><circle cx="-8" cy="-12" r="4" fill="#1d2433"/><circle cx="14" cy="-12" r="4" fill="#1d2433"/><path d="M-14 8h30l-5 8-5-8-5 8-5-8-5 8z" fill="#fff"/></g>${toonAt('j','wow',14,64,.95)}${toonAt('d','point',84,62,1)}<text x="16" y="34" font-family="Bangers,Impact,sans-serif" font-size="24" fill="#ffe48a" letter-spacing="1">THE INTEGRATOR</text>`);
+S('clearArt',`${toonAt('j','cheer',84,14,1.3)}${toonAt('d','cheer',176,14,1.3)}<g fill="#ffc93c" stroke="#1d2433" stroke-width="1.2">${[[40,30,1],[320,40,1.2],[300,110,.8],[30,110,.9],[180,14,.7]].map(([x,y,s])=>`<path transform="translate(${x} ${y}) scale(${s})" d="M0-12l3.5 7.5 8 1-6 5.5 1.5 8-7-4-7 4 1.5-8-6-5.5 8-1z"/>`).join('')}</g>`);
+/* tech tool: the same area in x and in u */
+{const f=x=>2*x/(x*x+1),g=u=>1/u,mid=(h,a,b,n=200)=>{const d=(b-a)/n;let t=0;for(let i=0;i<n;i++)t+=h(a+(i+.5)*d);return t*d};
+ const draw=()=>{const b=+w11b.value,u=b*b+1;
+  const p=w11_plot('toolX',f,-.1,3.1,-.12,1.25,p=>w11_area(p,f,0,b,'#ffc93c')),q=w11_plot('toolU',g,0,10.3,-.12,1.25,q=>w11_area(q,g,1,u,'#7fd18b'));
+  /* 1/u is drawn only from u = 0.8, where it fits the window */
+  let d='';for(let k=0;k<=200;k++){const t=.8+9.5*k/200;d+=(k?'L':'M')+q.X(t).toFixed(1)+' '+q.Y(1/t).toFixed(1)}
+  S('toolX',p.svg+plotTicks(p,150,[[1,'1'],[2,'2'],[3,'3']],[[1,'1']])+label(350,20,'height 2x ÷ (x² + 1)',{a:'end',s:11,c:'#2f7de1'}));
+  S('toolU',q.svg.replace(/<path d="M20[^>]*stroke="#2f7de1"[^>]*\/>/,'')+stroke(d,'#2f7de1',3)+plotTicks(q,150,[[1,'1'],[5,'5'],[10,'10']],[[1,'1']])+label(350,20,'height 1 ÷ u',{a:'end',s:11,c:'#2f7de1'}));
+  const n=v=>v.toFixed(3);w11bv.textContent=b;w11u.textContent=Math.round(u*100)/100;w11x.textContent=n(mid(f,0,b));w11w.textContent=n(mid(g,1,u));w11l.textContent=n(Math.log(u))};
+ w11b.oninput=draw;draw()}
+}
+</script>
+</body>
+</html>

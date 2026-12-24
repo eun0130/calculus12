@@ -39,4 +39,4 @@ const after=(c,n)=>n<65?[c,n+1]:c==='d'?['u',1]:null;
 const before=(c,n)=>n>1?[c,n-1]:c==='u'?['d',65]:null;
 
 /* textbook chapters that exist: book/w6.html is Calculus 12 week 6, book/u3.html university week 3. A lesson day opens its chapter at the page marked data-day="d26". */
-const BOOKS=['w1','w2','w3','w4','w5','w6','w7'];
+const BOOKS=['w1','w2','w3','w4','w5','w6','w7','w10','w11'];
