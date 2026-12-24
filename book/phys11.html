@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Physics 12 · Chapter 11: Magnetism</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=STIX+Two+Text:ital,wght@0,500;1,500&family=Bangers&display=swap">
+<link rel="stylesheet" href="book.css">
+<style>
+/* this chapter only (shared look: book.css) */
+.say>div{min-width:0}
+.ex h4 span:not(:first-child){color:inherit;margin-right:0;font-weight:inherit}
+.law{font-size:14.5px}
+.toc11 em{margin-left:auto;color:var(--dim);font-style:normal;white-space:nowrap}
+</style>
+</head>
+<body>
+<div id="book">
+
+<section class="pg" data-t="Cover">
+<div class="cm cover"><span class="six">11</span><span class="ep">PHYSICS 12 · CHAPTER 11</span><h1>Magnetism</h1>
+<p style="color:#1d2433;font-weight:700">Motors, MRI and the Northern Lights</p><svg class="fig" viewBox="0 0 360 200" id="p11cover"></svg></div>
+<div class="quote">A magnet can bend a proton's path into a circle, yet it can never speed the proton up. How?<small>You will answer this on page <span data-pg="02"></span>.</small></div>
+<div class="cast"><div><svg viewBox="0 0 80 80" data-who="j" data-mood="happy"></svg><span><b>Jun</b><br>Grade 12. Sticks fridge magnets on everything.</span></div>
+<div><svg viewBox="0 0 80 80" data-who="d" data-mood="point"></svg><span><b>Professor Delta</b><br>A cat shaped like Δ. Loves a good right hand.</span></div></div>
+<div class="mapc toc11"><div><b>01</b>Fields of magnets and wires<em>p. <span data-pg="01"></span></em></div><div><b>02</b>Force on a moving charge<em>p. <span data-pg="02"></span></em></div><div><b>03</b>Force on a wire<em>p. <span data-pg="03"></span></em></div><div><b>04</b>Solenoids and hand rules<em>p. <span data-pg="04"></span></em></div><div><b>⚙</b>Particle chamber<em>p. <span data-pg="tool"></span></em></div><div><b>✦</b>Explore and connect<em>p. <span data-pg="explore"></span></em></div><div><b>✔</b>Review and boss battle<em>p. <span data-pg="review"></span></em></div></div>
+<div class="hint">Swipe left or tap Next to turn the page →</div>
+</section>
+
+<section class="pg" data-t="Get ready">
+<div class="cm"><span class="nar">Sunday, at the kitchen fridge</span><div class="say j" data-mood="happy"><div><b class="who">JUN</b>I know magnets. They stick. Chapter done!</div></div><div class="say d" data-mood="point"><div><b class="who">PROF. DELTA</b>Six quick checks first. If two feel shaky, follow the links back.</div></div></div>
+<div class="ready"><div class="from"><a href="physf2.html">Foundations · Vectors</a></div><h4>1 &nbsp;Two arrows of the same length point in opposite directions. What is their sum?</h4><div class="part"><button class="reveal" data-a="Zero. Opposite vectors of equal size cancel.">Show answer</button></div></div>
+<div class="ready"><div class="from"><a href="physf5.html">Foundations · Forces and Newton's laws</a></div><h4>2 &nbsp;A 0.040 kg rod is held up by one upward force. How big must it be?</h4><div class="part"><button class="reveal" data-a="#mg = 0.040 × 9.8 = 0.39# N.">Show answer</button></div></div>
+<div class="ready"><div class="from"><a href="physf8.html">Foundations · Electric circuits</a></div><h4>3 &nbsp;What does a current of 2 A mean?</h4><div class="part"><button class="reveal" data-a="2 coulombs of charge pass a point every second (#I = Q/t#). Conventional current points the way positive charge would move.">Show answer</button></div></div>
+<div class="ready"><div class="from"><a href="phys7.html">Chapter 7 · Circular motion</a></div><h4>4 &nbsp;An object circles at speed <m>v</m> with radius <m>r</m>. What net force does it need, and which way?</h4><div class="part"><button class="reveal" data-a="#F = \frac{mv^2}{r}#, toward the centre.">Show answer</button></div></div>
+<div class="ready"><div class="from"><a href="phys9.html">Chapter 9 · Electric force and field</a></div><h4>5 &nbsp;What is the force on a charge <m>q</m> in an electric field <m>E</m>?</h4><div class="part"><button class="reveal" data-a="#F = qE#. A positive charge is pushed along #E#, a negative one the opposite way.">Show answer</button></div></div>
+<div class="ready"><div class="from"><a href="physf6.html">Foundations · Work and energy</a></div><h4>6 &nbsp;A force always acts at right angles to the motion. How much work does it do?</h4><div class="part"><button class="reveal" data-a="None. Only the part of a force along the motion does work, so the speed does not change.">Show answer</button></div></div>
+</section>
+
+<section class="pg" data-t="01 Fields of magnets and wires" data-ep="01">
+<div class="strip"><div class="n">01</div><div><small>Episode 1 <span class="stars" data-ep="01"></span></small><h1>Magnetic fields of magnets and wires</h1></div></div><div class="goal"><b>Learning<br>goal</b><div>Draw the magnetic field of a magnet, the Earth and a straight wire, and find <m>B</m> near a wire.</div></div><p class="lead">Compasses, speakers, card readers and MRI scanners all start with this map.</p>
+<div class="cm"><span class="nar">On a BC Ferry to Swartz Bay (model story)</span><svg class="fig" viewBox="0 0 360 180" id="p11ferry"></svg><div class="say j" data-mood="wow"><div><b class="who">JUN</b>I put my phone beside the compass and the needle swung! Is my phone a magnet?</div></div><div class="say d" data-mood="point"><div><b class="who">PROF. DELTA</b>It has a small magnet in the speaker. And electric currents make magnetism too.</div></div></div>
+<div class="think"><div class="tag">Think first</div><div class="q"><b>1</b><div>You cut a bar magnet in half. Do you get a lone north pole? <button class="reveal" data-a="No. Each half has both a north and a south pole. A single pole has never been found.">Answer</button></div></div><div class="q"><b>2</b><div>Two north poles face each other. What happens? <button class="reveal" data-a="They push apart. Like poles repel, unlike poles attract.">Answer</button></div></div></div>
+<div class="side"><b>New words</b><span><b>Pole</b>: an end of a magnet where its pull is strongest (N or S). <b>Magnetic field</b> <m>B</m>: the region where a magnet or current acts on other magnets. Unit: <b>tesla</b> (T). 1 µT = one millionth of a tesla.</span></div>
+</section>
+
+<section class="pg" data-t="01 Field lines and the Earth" data-ep="01">
+<div class="board"><h4>Magnetic field: the definition</h4><div class="law">The direction of <b>B</b> at a point is the direction the <b>north end of a small compass</b> points there.<br>Field lines: leave N and enter S (outside the magnet), never cross, form closed loops, and are crowded where the field is strong.</div></div>
+<svg class="fig" viewBox="0 0 360 200" id="p11bar"></svg><div class="cap">Field lines of a bar magnet. Small arrows show how a compass would point.</div>
+<h2 class="sec">How we know: filings and compasses</h2><p style="font-size:15px">Sprinkle iron filings on paper over a magnet and tap it. Each filing becomes a tiny magnet and turns along the field, so the lines appear. A small compass moved point by point gives the direction.</p>
+<svg class="fig" viewBox="0 0 360 230" id="p11earth"></svg><div class="cap">The Earth acts roughly like a giant bar magnet (not to scale).</div>
+<p style="font-size:15px">A compass N end points north, so there must be a magnetic <b>south</b> pole up north. Near Vancouver the field points north and steeply <b>down</b> into the ground. Its level part is about 19 µT, and compass north is about 16° east of true north (rounded values; both drift slowly year to year).</p>
+</section>
+
+<section class="pg" data-t="01 The field of a wire" data-ep="01">
+<h2 class="sec">A current makes a field</h2><p style="font-size:15px">In 1820 Hans Christian Ørsted saw a compass needle turn when a nearby wire carried current. The field of a long straight wire is a set of <b>circles</b> around the wire.</p>
+<svg class="fig" viewBox="0 0 360 210" id="p11wire"></svg><div class="cap">End view. ⊙ = current coming toward you, ⊗ = current going away.</div>
+<div class="board"><h4>Right-hand rule 1: wire</h4><div class="law">Point your right <b>thumb</b> along the current. Your <b>curled fingers</b> show the way the field circles.</div></div>
+<div class="board"><h4>Field of a long straight wire</h4><div class="law"><span class="m eq">B = \frac{μ_0 I}{2πr}</span><small><m>μ_0 = 4π × 10^{−7}</m> T·m/A, so <m>B = (2 × 10^{−7}) \frac{I}{r}</m> in teslas. <m>r</m> is the distance from the wire in metres.</small></div></div>
+<h2 class="sec">How we know: move a field sensor</h2><p style="font-size:15px">Model lab: a long wire carries 10 A. A sensor (with the Earth's field subtracted) reads:</p>
+<table class="tbl"><tr><th>r (cm)</th><td>1.0</td><td>2.0</td><td>4.0</td><td>10</td></tr><tr><th>B (µT)</th><td>200</td><td>100</td><td>50</td><td>20</td></tr></table>
+<svg class="fig" viewBox="0 0 360 200" id="p11graph1"></svg><div class="cap">Twice as far, half the field: B is proportional to 1/r.</div>
+<div class="side tip"><b>Note</b><span>Fields from two sources add as <b>vectors</b>. Same direction: add. Opposite: subtract.</span></div>
+</section>
+
+<section class="pg" data-t="01 Examples 1–3" data-ep="01">
+<div class="ex"><h4><span>Example 1</span>A long wire carries 10 A. Find <m>B</m> at 5.0 cm. <em class="on">on-ramp</em></h4><div class="sol"><b>Solution</b><div class="al" style="font-size:15px"><span><m>B</m></span><span><m>= (2 × 10^{−7}) \frac{10}{0.050} = 4.0 × 10^{−5}</m> T</span></div><span class="why">Change cm to m first. 40 µT is about the size of the Earth's own field.</span><div class="ans">40 µT</div></div></div>
+<div class="ex"><h4><span>Example 2</span>What current gives 20 µT at 10 cm from a wire? <em class="">standard</em></h4><div class="sol"><b>Solution</b><div class="al" style="font-size:15px"><span><m>I</m></span><span><m>= \frac{B r}{2 × 10^{−7}}</m></span><span></span><span><m>= \frac{(20 × 10^{−6})(0.10)}{2 × 10^{−7}} = 10</m> A</span></div><span class="why">Rearrange before putting numbers in. µT means × 10⁻⁶ T.</span><div class="ans">10 A</div></div></div>
+<div class="ex"><h4><span>Example 3</span>Two long parallel wires are 10 cm apart, each with 8.0 A. Find <m>B</m> halfway between them if the currents run (a) the same way, (b) opposite ways. <em class="tr">trap</em></h4><div class="sol"><b>Solution</b>Each wire alone, at 0.050 m: <m>B = (2 × 10^{−7}) \frac{8.0}{0.050} = 32</m> µT.<span class="why">The trap: do not just add the sizes. Check the directions with your right hand.</span><p>(a) Same way: between the wires the two fields point opposite: <m>32 − 32 = 0</m>.</p><p>(b) Opposite ways: they point the same way: <m>32 + 32 = 64</m> µT.</p><div class="ans">(a) 0 &nbsp;(b) 64 µT</div></div></div>
+<svg class="fig" viewBox="0 0 360 190" id="p11two"></svg><div class="cap">Example 3, end view. Arrows show each wire's field at the midpoint.</div>
+</section>
+
+<section class="pg" data-t="01 Practice" data-ep="01">
+<div class="prob"><h4>1 &nbsp;Outside a bar magnet, field lines run:</h4><div class="mc"><button data-w="Backwards. A compass near the N end points away from it: at 1 cm beyond N its needle points outward, not in. Rule: outside the magnet, N to S.">from S to N</button><button data-r="They leave the north pole and enter the south pole.">from N to S</button><button data-w="Straight out lines would never return, but filings show curves that close: a line leaving N enters S, 1 loop not 2 ends. Rule: field lines form closed loops.">straight out from both poles</button></div></div>
+<div class="prob"><h4>2 &nbsp;You move twice as far from a long wire. <m>B</m> becomes:</h4><div class="mc"><button data-w="That is an inverse-square law, right for a point charge. For a wire, at 10 A: 2 cm gives 100 µT and 4 cm gives 50 µT. Rule: B of a wire goes as 1/r.">one quarter</button><button data-r="#B ∝ 1/r#: 100 µT at 2 cm becomes 50 µT at 4 cm.">one half</button><button data-w="Distance is in the formula: 10 A gives 100 µT at 2 cm but 50 µT at 4 cm. Rule: farther from the wire, weaker field.">the same</button></div></div>
+<div class="prob"><h4>3 &nbsp;A wire carries 15 A. Find <m>B</m> at 3.0 cm.</h4><div class="part"><button class="reveal" data-a="#B = (2 × 10^{−7}) \frac{15}{0.030} = 1.0 × 10^{−4}# T (100 µT).">Show solution</button></div></div>
+<div class="prob"><h4>4 &nbsp;A wire on a page carries current up the page. Which way is <b>B</b> just to the right of it?</h4><div class="part"><button class="reveal" data-a="Into the page. Thumb up, fingers curl: on the right side they go into the paper, on the left side they come out.">Show solution</button></div></div>
+<div class="cm"><span class="nar">Jun tries it</span><div class="say j" data-mood="happy"><div><b class="who">JUN</b>The wire field points along the current, like water in a hose!</div></div><div class="say d" data-mood="facepalm"><div><b class="who">PROF. DELTA</b><span class="sfx s">Nope!</span> Put a compass there. It turns <b>across</b> the wire.</div></div></div>
+<div class="warn"><h4>Common mistake: the field points along the wire</h4><p class="no">B runs along the current</p><p class="yes">B circles the wire, at right angles to the current</p><p style="font-size:14.5px">Check: with current up, B right of the wire is into the page, left of it out of the page. Neither is "up". <b>Rule:</b> thumb = current, fingers = field.</p></div>
+<div class="further"><div class="tag">Think further</div><p>A level wire runs north-south just above a compass. The wire's field there is 20 µT east-west; the Earth's level field is 19 µT north. What angle does the needle turn?</p><div class="part"><button class="reveal" data-a="The needle follows the vector sum: #tan θ = \frac{20}{19}#, so #θ ≈ 46°# from north.">Show idea</button></div></div>
+</section>
+
+<section class="pg" data-t="02 Force on a moving charge" data-ep="02">
+<div class="strip"><div class="n">02</div><div><small>Episode 2 <span class="stars" data-ep="02"></span></small><h1>Force on a moving charge</h1></div></div><div class="goal"><b>Learning<br>goal</b><div>Find the size and direction of the magnetic force on a moving charge, and the radius of its circle.</div></div><p class="lead">This force steers particles in accelerators and helps to paint the sky with aurora.</p>
+<div class="cm"><span class="nar">Night in northern BC, near Fort Nelson (model story)</span><svg class="fig" viewBox="0 0 360 180" id="p11aurora"></svg><div class="say j" data-mood="wow"><div><b class="who">JUN</b>Green curtains in the sky! Why only up north?</div></div><div class="say d" data-mood="point"><div><b class="who">PROF. DELTA</b>Fast charged particles from the Sun are steered by the Earth's field toward the poles.</div></div></div>
+<div class="think"><div class="tag">Think first</div><div class="q"><b>1</b><div>A charge sits still beside a magnet. Is there a magnetic force on it? <button class="reveal" data-a="No. The magnetic force acts only on a moving charge.">Answer</button></div></div><div class="q"><b>2</b><div>A charge moves exactly along a field line. Guess the force. <button class="reveal" data-a="Zero. Only the part of the velocity across the field counts.">Answer</button></div></div></div>
+<div class="board"><h4>Magnetic force on a moving charge</h4><div class="law"><span class="m eq">F = qvB sin θ</span><small><m>q</m>: size of the charge (C), <m>v</m>: speed (m/s), <m>θ</m>: angle between <b>v</b> and <b>B</b>. The force is at right angles to <b>both</b> v and B.</small></div></div>
+<div class="side"><b>Unit</b><span>1 T is the field that pushes a 1 C charge with 1 N when it moves at 1 m/s across the field.</span></div>
+</section>
+
+<section class="pg" data-t="02 Hand rule and circles" data-ep="02">
+<div class="board"><h4>Right-hand rule 2: force</h4><div class="law">Hold your right hand flat. <b>Thumb</b> along <b>v</b>. <b>Fingers</b> along <b>B</b>. Your <b>palm pushes</b> the way <b>F</b> points on a <b>positive</b> charge. For a negative charge, flip the answer.</div></div>
+<svg class="fig" viewBox="0 0 360 170" id="p11hand"></svg><div class="cap">v right, B into the page (×): a positive charge is pushed up the page.</div>
+<h2 class="sec">Why it goes in a circle</h2><p style="font-size:15px">In a uniform field with <b>v</b> across <b>B</b>, the force is always at right angles to the motion. So it does <b>no work</b>: the speed stays the same, only the direction turns. A force of steady size that always turns you sideways makes a circle (<a href="phys7.html">chapter 7</a>).</p>
+<svg class="fig" viewBox="0 0 360 220" id="p11circle"></svg><div class="cap">Positive charge, B into the page: F always points to the centre.</div>
+<div class="al" style="font-size:15px"><span>net force:</span><span><m>qvB = \frac{mv^2}{r}</m></span><span>radius:</span><span><m>r = \frac{mv}{qB}</m></span><span>one turn:</span><span><m>T = \frac{2πr}{v} = \frac{2πm}{qB}</m></span></div>
+<div class="see"><b>See</b><div style="font-size:14.5px">Faster means a bigger circle, but the <b>time</b> for one turn has no <m>v</m> in it: it stays the same.</div></div>
+<div class="side tip"><b>Cover answer</b><span>The proton bends because the force is sideways. It never speeds up because a sideways force does no work.</span></div>
+</section>
+
+<section class="pg" data-t="02 Examples 4–6" data-ep="02">
+<p style="font-size:14px;color:var(--dim)">Proton: <m>q = 1.60 × 10^{−19}</m> C, <m>m = 1.67 × 10^{−27}</m> kg. Electron: same size of charge, <m>m = 9.11 × 10^{−31}</m> kg.</p>
+<div class="ex"><h4><span>Example 4</span>A proton moves at <m>3.0 × 10^6</m> m/s across a 0.20 T field. Find the force. <em class="on">on-ramp</em></h4><div class="sol"><b>Solution</b><div class="al" style="font-size:15px"><span><m>F</m></span><span><m>= qvB sin 90°</m></span><span></span><span><m>= (1.60 × 10^{−19})(3.0 × 10^6)(0.20)</m></span><span></span><span><m>= 9.6 × 10^{−14}</m> N</span></div><span class="why">Tiny, but the proton is tinier: a = F/m = 5.7 × 10¹³ m/s².</span><div class="ans"><m>9.6 × 10^{−14}</m> N</div></div></div>
+<div class="ex"><h4><span>Example 5</span>Find the radius of that proton's circle. <em class="">standard</em></h4><div class="sol"><b>Solution</b><div class="al" style="font-size:15px"><span><m>r</m></span><span><m>= \frac{mv}{qB}</m></span><span></span><span><m>= \frac{(1.67 × 10^{−27})(3.0 × 10^6)}{(1.60 × 10^{−19})(0.20)} = 0.157</m> m</span></div><span class="why">From qvB = mv²/r, one v cancels.</span><div class="ans">0.16 m</div></div></div>
+<svg class="fig" viewBox="0 0 360 170" id="p11angle"></svg><div class="cap">Example 6: B lies in the page, 30° above the velocity.</div>
+<div class="ex"><h4><span>Example 6</span>An electron moves right at <m>5.0 × 10^6</m> m/s. A 0.040 T field in the page points 30° above its velocity. Find the force and direction. <em class="tr">trap</em></h4><div class="sol"><b>Solution</b><div class="al" style="font-size:15px"><span><m>F</m></span><span><m>= (1.60 × 10^{−19})(5.0 × 10^6)(0.040) sin 30°</m></span><span></span><span><m>= 1.6 × 10^{−14}</m> N</span></div><p>Right hand: thumb right, fingers up-right, palm faces you (out of the page).</p><span class="why">The trap: an electron is negative, so flip it.</span><div class="ans"><m>1.6 × 10^{−14}</m> N, into the page</div></div></div>
+</section>
+
+<section class="pg" data-t="02 Practice" data-ep="02">
+<div class="prob"><h4>1 &nbsp;A proton is at rest in a 0.50 T field. The magnetic force is:</h4><div class="mc"><button data-r="#v = 0#, so #qvB = 0#.">zero</button><button data-w="That uses qB only: (1.6 × 10⁻¹⁹)(0.50) = 8 × 10⁻²⁰, but its unit is not newtons. With v = 0, qvB = 0. Rule: no motion, no magnetic force.">8 × 10⁻²⁰ N</button><button data-w="A magnet does not pull a still charge the way it pulls iron. With v = 0: F = q × 0 × 0.50 = 0 N. Rule: B acts only on moving charges.">toward the N pole</button></div></div>
+<div class="prob"><h4>2 &nbsp;A proton moves east. B points north (level). The force is:</h4><div class="mc"><button data-w="That is along B. The force is at right angles to both: east and north are level, so F is vertical. Thumb east, fingers north, palm up. Rule: F is never along B.">north</button><button data-r="Thumb east, fingers north: the palm pushes up.">up</button><button data-w="That is the answer for an electron. For a positive charge the palm pushes up, e.g. +1.6 × 10⁻¹⁹ C is not flipped. Rule: flip only for negative charges.">down</button></div></div>
+<div class="prob"><h4>3 &nbsp;A proton moves at <m>1.2 × 10^6</m> m/s across 0.50 T. Find <m>F</m> and <m>r</m>.</h4><div class="part"><button class="reveal" data-a="#F = (1.60 × 10^{−19})(1.2 × 10^6)(0.50) = 9.6 × 10^{−14}# N. #r = \frac{(1.67 × 10^{−27})(1.2 × 10^6)}{(1.60 × 10^{−19})(0.50)} = 0.025# m.">Show solution</button></div></div>
+<div class="prob"><h4>4 &nbsp;The same proton goes twice as fast in the same field. Then:</h4><div class="mc"><button data-r="#r = mv/(qB)# doubles; #T = 2πm/(qB)# has no #v#.">radius doubles, time per turn same</button><button data-w="Force doubles, but mv² grows 4 times, so r = mv/(qB) doubles: 0.025 m to 0.050 m. Rule: faster means a bigger circle.">radius same, time halves</button><button data-w="The circle is twice as long and the speed is twice as big: 2 ÷ 2 = 1, the time is the same. Rule: T = 2πm/(qB) has no v.">radius doubles, time doubles</button></div></div>
+<div class="cm"><span class="nar">Jun tries it</span><div class="say j" data-mood="happy"><div><b class="who">JUN</b>Strong magnet, so the proton gets faster and faster!</div></div><div class="say d" data-mood="sad"><div><b class="who">PROF. DELTA</b>Which way does the force point compared with the motion?</div></div><div class="say j" data-mood="think"><div><b class="who">JUN</b>Sideways… always sideways. No work!</div></div></div>
+<div class="warn"><h4>Common mistake: a magnetic field speeds charges up</h4><p class="no">bigger B, bigger speed</p><p class="yes">bigger B, tighter circle, <b>same speed</b></p><p style="font-size:14.5px">At 1.2 × 10⁶ m/s: 0.50 T gives r = 0.025 m; 1.0 T gives r = 0.013 m, still at 1.2 × 10⁶ m/s. <b>Rule:</b> magnetic force turns, it does no work.</p></div>
+<div class="further"><div class="tag">Think further</div><p>Point an electric field up and a magnetic field into the page. Can a positive charge moving right pass straight through?</p><div class="part"><button class="reveal" data-a="Not with E up: both forces point up. Point E down instead. Then #qE# down and #qvB# up cancel when #v = E/B#. This is a velocity selector.">Show idea</button></div></div>
+</section>
+
+<section class="pg" data-t="03 Force on a wire" data-ep="03">
+<div class="strip"><div class="n">03</div><div><small>Episode 3 <span class="stars" data-ep="03"></span></small><h1>Force on a wire</h1></div></div><div class="goal"><b>Learning<br>goal</b><div>Use <m>F = BIL sin θ</m> and explain how it makes speakers and motors move.</div></div><p class="lead">A current is charges on the move, so a field pushes the whole wire.</p>
+<div class="cm"><span class="nar">Jun opens an old speaker (unplugged!)</span><svg class="fig" viewBox="0 0 360 180" id="p11speaker"></svg><div class="say j" data-mood="confused"><div><b class="who">JUN</b>Just a coil and a magnet. Where is the sound?</div></div><div class="say d" data-mood="point"><div><b class="who">PROF. DELTA</b>Current in the coil, magnet around it. Force! When the current flips, the force flips, and the cone shakes the air.</div></div></div>
+<div class="think"><div class="tag">Think first</div><div class="q"><b>1</b><div>The current reverses 440 times a second, there and back. What note do you hear? <button class="reveal" data-a="A 440 Hz tone (the A above middle C): the cone goes to and fro 440 times a second.">Answer</button></div></div></div>
+<div class="board"><h4>Force on a straight wire in a uniform field</h4><div class="law"><span class="m eq">F = BIL sin θ</span><small><m>L</m>: length of wire <b>inside the field</b>, <m>θ</m>: angle between the current and <b>B</b>. Direction: right-hand rule 2 with the <b>thumb along the current</b>.</small></div></div>
+</section>
+
+<section class="pg" data-t="03 Why and how we know" data-ep="03">
+<h2 class="sec">Why: add up the charges</h2><p style="font-size:15px">A wire piece of length <m>L</m> holds a moving charge <m>Q</m> that takes time <m>t</m> to cross it. Its speed is <m>v = L/t</m> and the current is <m>I = Q/t</m>. So:</p>
+<div class="al" style="font-size:15px"><span><m>F</m></span><span><m>= QvB = Q \frac{L}{t} B</m></span><span></span><span><m>= (\frac{Q}{t}) L B = BIL</m></span></div>
+<h2 class="sec">How we know: the balance lab</h2><p style="font-size:15px">Model lab: a magnet sits on a balance. A wire, 0.050 m of it inside the field, is held still between the poles. The wire is pushed up, so the magnet is pushed down (Newton's third law) and the reading grows.</p>
+<svg class="fig" viewBox="0 0 360 170" id="p11balance"></svg>
+<table class="tbl"><tr><th>I (A)</th><td>1.0</td><td>2.0</td><td>3.0</td><td>4.0</td></tr><tr><th>extra reading (g)</th><td>1.02</td><td>2.04</td><td>3.06</td><td>4.08</td></tr><tr><th>F = mg (mN)</th><td>10</td><td>20</td><td>30</td><td>40</td></tr></table>
+<svg class="fig" viewBox="0 0 360 200" id="p11graph2"></svg><div class="cap">F against I: a straight line through zero. Slope = BL.</div>
+<p style="font-size:15px">Slope = 0.010 N/A, so <m>B = \frac{0.010}{0.050} = 0.20</m> T.</p>
+<div class="side"><b>Unit</b><span>1 mN = 0.001 N.</span></div>
+</section>
+
+<section class="pg" data-t="03 Motors and parallel wires" data-ep="03">
+<h2 class="sec">From a push to a spin: the DC motor</h2><svg class="fig" viewBox="0 0 360 200" id="p11motor"></svg><div class="cap">The two sides carry opposite currents, so one is pushed up and the other down.</div>
+<p style="font-size:15px">The two forces twist the loop (a torque). After half a turn a split ring, the <b>commutator</b>, swaps the current so the twist keeps the same sense. Fans, drills and electric cars run on motors built on this idea. SkyTrain's Expo and Millennium Line trains use <b>linear induction motors</b>, which also push with magnetic fields (<a href="phys12.html">chapter 12</a>).</p>
+<h2 class="sec">Two wires push on each other</h2><p style="font-size:15px">Wire 1 makes a field at wire 2, and that field pushes wire 2's current. For wires a distance <m>d</m> apart:</p>
+<div class="al" style="font-size:15px"><span><m>\frac{F}{L}</m></span><span><m>= B_1 I_2 = (2 × 10^{−7}) \frac{I_1 I_2}{d}</m></span></div>
+<svg class="fig" viewBox="0 0 360 150" id="p11pair"></svg><div class="cap">Same direction: attract. Opposite directions: repel.</div>
+<div class="see"><b>See</b><div style="font-size:14.5px">Wire 1's field is at right angles to wire 2 (<m>θ = 90°</m>). Two 10 A wires 5.0 cm apart: <m>F/L = (2 × 10^{−7})(100)/0.050 = 4.0 × 10^{−4}</m> N per metre.</div></div>
+</section>
+
+<section class="pg" data-t="03 Examples 7–9" data-ep="03">
+<div class="ex"><h4><span>Example 7</span>0.30 m of wire carrying 5.0 A lies across a 0.40 T field. Find the force. <em class="on">on-ramp</em></h4><div class="sol"><b>Solution</b><div class="al" style="font-size:15px"><span><m>F</m></span><span><m>= BIL = (0.40)(5.0)(0.30) = 0.60</m> N</span></div><span class="why">Across the field means θ = 90° and sin θ = 1.</span><div class="ans">0.60 N</div></div></div>
+<div class="ex"><h4><span>Example 8</span>0.25 m of wire with 4.0 A is at 30° to a 0.60 T field. Find the force. <em class="">standard</em></h4><div class="sol"><b>Solution</b><div class="al" style="font-size:15px"><span><m>F</m></span><span><m>= (0.60)(4.0)(0.25) sin 30° = 0.30</m> N</span></div><span class="why">Only the part of the wire across the field is pushed.</span><div class="ans">0.30 N</div></div></div>
+<svg class="fig" viewBox="0 0 360 170" id="p11float"></svg><div class="cap">Example 9, seen from the south: current east (right), B north (into the page).</div>
+<div class="ex"><h4><span>Example 9</span>A level wire has 0.040 kg of mass per metre. A level 0.49 T field points north and the current flows east. What current makes the wire float? <em class="tr">trap</em></h4><div class="sol"><b>Solution</b>Force up must equal weight down, for 1 m of wire:<div class="al" style="font-size:15px"><span><m>BIL</m></span><span><m>= mg</m></span><span><m>I</m></span><span><m>= \frac{(0.040)(9.8)}{(0.49)(1.0)} = 0.80</m> A</span></div><span class="why">The trap: weight is mg in newtons, not the mass in kg. Check direction: thumb east, fingers north, palm up.</span><div class="ans">0.80 A</div></div></div>
+</section>
+
+<section class="pg" data-t="03 Practice and Together" data-ep="03">
+<div class="prob"><h4>1 &nbsp;A current runs <b>parallel</b> to the field. The force is:</h4><div class="mc"><button data-w="BIL is the value at 90°. Here θ = 0°: for B = 0.5 T, I = 2 A, L = 1 m, F = 1 × sin 0° = 0 N, not 1 N. Rule: use sin θ.">BIL</button><button data-r="#sin 0° = 0#.">zero</button><button data-w="Half would need θ = 30°. Here θ = 0° and sin 0° = 0, so 1 N × 0 = 0 N. Rule: along the field, no force.">half of BIL</button></div></div>
+<div class="prob"><h4>2 &nbsp;Find the force on 0.40 m of wire, 8.0 A, across 0.25 T.</h4><div class="part"><button class="reveal" data-a="#F = (0.25)(8.0)(0.40) = 0.80# N.">Show solution</button></div></div>
+<div class="prob"><h4>3 &nbsp;A 0.20 m wire carrying 3.0 A across a field feels 0.12 N. Find <m>B</m>.</h4><div class="part"><button class="reveal" data-a="#B = \frac{F}{IL} = \frac{0.12}{(3.0)(0.20)} = 0.20# T.">Show solution</button></div></div>
+<div class="prob"><h4>4 &nbsp;Two long parallel wires carry current in opposite directions. They:</h4><div class="mc"><button data-w="That is for same-direction currents. Opposite: wire 1's field at wire 2 is reversed compared with that case, so the push flips. Rule: same attract, opposite repel (unlike charges!).">attract</button><button data-r="Opposite currents push each other apart.">repel</button><button data-w="Each sits in the other's field at 90°: two 10 A wires 5 cm apart feel 4 × 10⁻⁴ N per metre, not 0. Rule: parallel currents always interact.">feel no force</button></div></div>
+<div class="together"><div class="tag">Together</div><p>A motor coil has 50 turns. Each side is 0.040 m long, carries 2.0 A and sits across 0.30 T (model). Tap a tile, then a box.</p>
+<p style="margin-top:8px"><b>1</b> Force on one wire: <m>BIL =</m> <span class="blank" data-k="0.024 N"></span></p>
+<p><b>2</b> All 50 wires on that side: <span class="blank" data-k="1.2 N"></span></p>
+<p><b>3</b> The other side's force points the <span class="blank" data-k="opposite"></span> way</p>
+<p><b>4</b> So the coil <span class="blank" data-k="turns"></span></p>
+<div class="picks"><button>1.2 N</button><button>turns</button><button>same</button><button>0.024 N</button><button>stays</button><button>opposite</button></div>
+<p class="done">0.024 N × 50 = 1.2 N up on one side, 1.2 N down on the other: the coil turns. That is a motor!</p></div>
+<div class="cm"><span class="nar">Jun tries it</span><div class="say j" data-mood="happy"><div><b class="who">JUN</b>The wire gets pushed toward the north pole, along B!</div></div><div class="say d" data-mood="point"><div><b class="who">PROF. DELTA</b>Palm, not fingers. Fingers are B; the push comes out of the palm.</div></div></div>
+<div class="warn"><h4>Common mistake: the force is along B or along I</h4><p class="no">wire moves along the field lines</p><p class="yes">force is at right angles to <b>both</b> I and B</p><p style="font-size:14.5px">Example 9: I east, B north, F up: three different directions. <b>Rule:</b> F is perpendicular to the plane of I and B.</p></div>
+<div class="further"><div class="tag">Think further</div><p>In a welding shop two cables carry 200 A each, 2.0 cm apart, in opposite directions. Find the push per metre.</p><div class="part"><button class="reveal" data-a="#F/L = (2 × 10^{−7}) \frac{200 × 200}{0.020} = 0.40# N per metre, pushing apart (model values).">Show idea</button></div></div>
+</section>
+
+<section class="pg" data-t="04 Solenoids and right-hand rules" data-ep="04">
+<div class="strip"><div class="n">04</div><div><small>Episode 4 <span class="stars" data-ep="04"></span></small><h1>Solenoids and right-hand rules</h1></div></div><div class="goal"><b>Learning<br>goal</b><div>Find the field inside a solenoid, its poles, and pick the right hand rule.</div></div><p class="lead">Electromagnets lift scrap cars, lock doors and power MRI scanners.</p>
+<div class="cm"><span class="nar">Visiting a hospital in Vancouver (model story)</span><svg class="fig" viewBox="0 0 360 170" id="p11mri"></svg><div class="say j" data-mood="wow"><div><b class="who">JUN</b>The nurse says no keys near this giant doughnut!</div></div><div class="say d" data-mood="point"><div><b class="who">PROF. DELTA</b>It is a huge coil with current in it. A typical clinical MRI is 1.5 T, about 30 000 times the Earth's field.</div></div></div>
+<p style="font-size:15px">A <b>solenoid</b> is a long coil of wire. Inside it the fields of all the loops add to a strong, nearly <b>uniform</b> field. Outside they mostly cancel, and the shape looks like a bar magnet.</p>
+<svg class="fig" viewBox="0 0 360 200" id="p11sol"></svg><div class="cap">Cut through a solenoid. Top wires carry current toward you (⊙), bottom wires away (⊗).</div>
+<div class="think"><div class="tag">Think first</div><div class="q"><b>1</b><div>Which end of the coil above acts as the north pole? <button class="reveal" data-a="The right end: the field leaves the coil there, just like the N pole of a bar magnet.">Answer</button></div></div></div>
+</section>
+
+<section class="pg" data-t="04 The rule and the three hands" data-ep="04">
+<div class="board"><h4>Field inside a long solenoid</h4><div class="law"><span class="m eq">B = μ_0 n I, n = \frac{N}{L}</span><small><m>N</m>: number of turns, <m>L</m>: length of the coil (m), <m>n</m>: turns per metre. The radius does not appear (long, thin coil).</small></div></div>
+<div class="board"><h4>Right-hand rule 3: coil</h4><div class="law">Curl your right <b>fingers</b> the way the current goes round the coil. Your <b>thumb</b> points along <b>B</b> inside, out of the <b>north</b> end.</div></div>
+<h2 class="sec">How we know: coil and sensor</h2><p style="font-size:15px">Model lab: a long coil with 2000 turns per metre, sensor in the middle.</p>
+<table class="tbl"><tr><th>I (A)</th><td>1.0</td><td>2.0</td><td>3.0</td></tr><tr><th>B (mT)</th><td>2.5</td><td>5.0</td><td>7.5</td></tr></table>
+<p style="font-size:15px">B doubles with I, and doubles again with twice the turns per metre: <m>B ∝ nI</m>. The constant is <m>μ_0</m>. Why exactly <m>μ_0</m> comes from Ampère's law in university physics. (1 mT = 0.001 T.)</p>
+<h2 class="sec">Which hand, when?</h2><table class="tbl"><tr><th>you know</th><th>you want</th><th>rule</th></tr><tr><td>current in a straight wire</td><td>its circling field</td><td>1: thumb I, fingers curl</td></tr><tr><td>moving charge or wire, in a field</td><td>the force</td><td>2: thumb v or I, fingers B, palm F</td></tr><tr><td>current round a coil</td><td>field inside, N end</td><td>3: fingers I, thumb B</td></tr></table>
+<svg class="fig" viewBox="0 0 360 150" id="p11rules"></svg><div class="cap">First ask: "Am I finding a field or a force?"</div>
+<div class="side tip"><b>Tip</b><span>An <b>iron core</b> inside the coil lines up its own tiny magnets and can make the field hundreds of times stronger.</span></div>
+</section>
+
+<section class="pg" data-t="04 Examples 10–12" data-ep="04">
+<div class="ex"><h4><span>Example 10</span>A coil has 500 turns over 0.25 m and carries 2.0 A. Find <m>B</m> inside. <em class="on">on-ramp</em></h4><div class="sol"><b>Solution</b><div class="al" style="font-size:15px"><span><m>n</m></span><span><m>= \frac{500}{0.25} = 2000</m> per m</span><span><m>B</m></span><span><m>= (4π × 10^{−7})(2000)(2.0)</m></span><span></span><span><m>= 5.0 × 10^{−3}</m> T</span></div><span class="why">About 100 times the Earth's field, with no iron at all.</span><div class="ans">5.0 mT</div></div></div>
+<div class="ex"><h4><span>Example 11</span>With 4000 turns per metre, what current gives 0.010 T? <em class="">standard</em></h4><div class="sol"><b>Solution</b><div class="al" style="font-size:15px"><span><m>I</m></span><span><m>= \frac{B}{μ_0 n}</m></span><span></span><span><m>= \frac{0.010}{(4π × 10^{−7})(4000)} = 2.0</m> A</span></div><span class="why">μ₀n = 5.0 × 10⁻³ T per amp.</span><div class="ans">2.0 A</div></div></div>
+<div class="ex"><h4><span>Example 12</span>Treat an MRI coil as a long solenoid: 6000 turns per metre, 1.5 T (model). Find the current. Could thin home wiring carry it? <em class="tr">trap</em></h4><div class="sol"><b>Solution</b><div class="al" style="font-size:15px"><span><m>I</m></span><span><m>= \frac{1.5}{(4π × 10^{−7})(6000)} = 199</m> A</span></div><span class="why">A home circuit breaker trips at 15 A. Real MRI magnets use superconducting wire, cooled with liquid helium, which has no resistance.</span><div class="ans">about <m>2.0 × 10^2</m> A; no</div></div></div>
+<div class="side tip"><b>Tip</b><span>Real MRI coils are not very long compared with their width, so this is only an estimate.</span></div>
+</section>
+
+<section class="pg" data-t="04 Practice" data-ep="04">
+<div class="prob"><h4>1 &nbsp;A coil gets twice the turns <b>and</b> twice the length. Same current. <m>B</m> inside:</h4><div class="mc"><button data-w="More turns alone would double it, but the length doubled too: 1000 turns over 0.50 m is still 2000 per m. Rule: B depends on turns per metre.">doubles</button><button data-r="#n = N/L# is unchanged, so #B = μ_0 n I# is too.">stays the same</button><button data-w="Halving needs half the turns per metre. 500/0.25 = 1000/0.50 = 2000 per m. Rule: find n = N/L first.">halves</button></div></div>
+<div class="prob"><h4>2 &nbsp;800 turns, 0.40 m long, 1.5 A. Find <m>B</m> inside.</h4><div class="part"><button class="reveal" data-a="#n = 800/0.40 = 2000# per m. #B = (4π × 10^{−7})(2000)(1.5) = 3.8 × 10^{−3}# T.">Show solution</button></div></div>
+<div class="prob"><h4>3 &nbsp;You look at one end of a coil and see the current going counterclockwise. That end is:</h4><div class="mc"><button data-r="Curl right fingers counterclockwise: the thumb points toward you, so B comes out of this end.">a north pole</button><button data-w="That needs clockwise current. Counterclockwise: thumb points at your eye, so lines come out, like the N end of a bar magnet. Rule: field comes out of the N end.">a south pole</button><button data-w="A coil with current always has 2 poles, like a magnet: one at each end. Rule: fingers = current, thumb = north end.">no pole</button></div></div>
+<div class="prob"><h4>4 &nbsp;What happens to a compass at the middle of a long coil, with the current on?</h4><div class="part"><button class="reveal" data-a="It lines up with the coil's axis, along the thumb of rule 3 (the coil field is much bigger than the Earth's).">Show solution</button></div></div>
+<div class="cm"><span class="nar">Jun tries it</span><div class="say j" data-mood="happy"><div><b class="who">JUN</b>I'll make a wider coil. Bigger coil, stronger magnet!</div></div><div class="say d" data-mood="think"><div><b class="who">PROF. DELTA</b>Read the formula. Where is the radius?</div></div></div>
+<div class="warn"><h4>Common mistake: more total turns or a wider coil always wins</h4><p class="no">B depends on N or on the radius</p><p class="yes">long coil: <m>B = μ_0 n I</m>, only turns <b>per metre</b> and current</p><p style="font-size:14.5px">500 turns/0.25 m and 1000 turns/0.50 m both give 5.0 mT at 2.0 A. <b>Rule:</b> squeeze turns closer or raise the current.</p></div>
+<div class="further"><div class="tag">Think further</div><p>A doorbell uses an electromagnet with an iron core. Why is an electromagnet better here than a permanent magnet?</p><div class="part"><button class="reveal" data-a="You can switch it off. With current it pulls the hammer; without current the iron mostly loses its magnetism and a spring takes the hammer back.">Show idea</button></div></div>
+</section>
+
+<section class="pg tool" data-t="Tech tool: particle chamber">
+<div class="strip"><div class="n">⚙</div><div><small>Tech tool</small><h1>Particle chamber</h1></div></div><p style="font-size:15px">A particle enters from the left. The field points into the page (×). Change the particle, speed and field, then move it along its path. (Model chamber, drawn to scale.)</p>
+<svg class="fig" viewBox="0 0 360 320" id="p11sim"></svg>
+<label>particle: <span id="p11kn">proton</span></label><input type="range" id="p11k" min="0" max="2" step="1" value="0">
+<label>speed = <span id="p11vn">2.0</span> × 10⁶ m/s</label><input type="range" id="p11v" min="0.5" max="3" step="0.1" value="2">
+<label>field B = <span id="p11bn">0.20</span> T</label><input type="range" id="p11b" min="0.1" max="0.5" step="0.01" value="0.2">
+<label>angle turned = <span id="p11an">90</span>°</label><input type="range" id="p11a" min="0" max="180" step="5" value="90">
+<div class="read"><div>radius (cm)<b id="p11r1"></b></div><div>force (N)<b id="p11r2"></b></div><div>time for one full turn (ns)<b id="p11r3"></b></div><div>speed along path (m/s)<b id="p11r4"></b></div></div>
+<div class="side"><b>How it works</b><span><m>r = mv/(qB)</m>, <m>F = qvB</m>, <m>T = 2πm/(qB)</m>. Alpha particle: a helium nucleus, charge <m>+2e</m>, mass <m>6.64 × 10^{−27}</m> kg. Antiproton: a proton's mass with charge <m>−e</m>. 1 ns = 10⁻⁹ s.</span></div>
+<div class="think"><div class="tag">Think first</div><div class="q"><b>1</b><div>Change only the speed. Does the time for one turn change? <button class="reveal" data-a="No. The circle grows exactly as fast as the speed.">Answer</button></div></div><div class="q"><b>2</b><div>Switch from proton to antiproton. What changes? <button class="reveal" data-a="It curves the other way (down). Radius, force size and time stay the same.">Answer</button></div></div></div>
+</section>
+
+<section class="pg explore" data-t="Explore and connect">
+<div class="strip"><div class="n">✦</div><div><small>Explore and connect</small><h1>Sky, coast and lab</h1></div></div><h2 class="sec">The Northern Lights</h2><svg class="fig" viewBox="0 0 360 180" id="p11spiral"></svg><div class="cap">A charged particle spirals along a field line toward the pole.</div>
+<p style="font-size:15px">Across B, a charge circles. Along B, there is no force, so it drifts on. Together: a <b>spiral</b> that follows the field line down near the poles. There the particles hit gases high in the air, which glow (oxygen often green). Strong solar storms can bring aurora as far south as Vancouver.</p>
+<div class="ex"><h4><span>Example 13</span>A proton moves at <m>4.0 × 10^5</m> m/s across the Earth's field, 50 µT (model values). Find its circle radius. <em class="">standard</em></h4><div class="sol"><b>Solution</b><div class="al" style="font-size:15px"><span><m>r</m></span><span><m>= \frac{(1.67 × 10^{−27})(4.0 × 10^5)}{(1.60 × 10^{−19})(5.0 × 10^{−5})} = 84</m> m</span></div><span class="why">Tiny next to the Earth: the particle is tied closely to its field line.</span><div class="ans">84 m</div></div></div>
+<h2 class="sec">BC connection: sky stories</h2><p style="font-size:15px">Many First Nations in BC and Inuit in the North have their own stories and teachings about the northern lights. They differ from place to place, so ask a local knowledge keeper or library rather than relying on one version from a textbook. Listen for what people observed: when the lights appear, how they move, what they were taught to do.</p>
+<h2 class="sec">TRIUMF at UBC</h2><p style="font-size:15px">Canada's particle accelerator centre in Vancouver has the world's largest normal-conducting (not superconducting) <b>cyclotron</b>, running since 1974. Its magnet, about 18 m across, bends particles into an outward spiral, and an alternating voltage gives them a kick on each half turn. The magnet steers; the voltage speeds up (<a href="phys10.html">chapter 10</a>). Some of its beams help make medical isotopes and treat or study disease.</p>
+<svg class="fig" viewBox="0 0 360 190" id="p11cyc"></svg><div class="cap">Cyclotron idea: two D-shaped halves, B into the page (simplified).</div>
+<div class="see"><b>See</b><div style="font-size:14.5px">Model: a proton in 0.30 T turns <m>f = \frac{qB}{2πm} = 4.6 × 10^6</m> times a second, at any (non-relativistic) speed. So the voltage can flip with a fixed rhythm.</div></div>
+</section>
+
+<section class="pg review" data-t="Review: summary">
+<div class="strip"><div class="n">✔</div><div><small>Chapter 11 · Magnetism</small><h1>Review</h1></div></div><div class="board"><h4>Delta's summary</h4><div class="law"><small>❶ Field lines: N to S outside; compass N shows B.</small><br><small>❷ Straight wire (circles):</small><span class="m eq">B = \frac{μ_0 I}{2πr}</span><small>❸ Long coil:</small><span class="m eq">B = μ_0 n I</span><small>❹ Moving charge, and wire:</small><span class="m eq">F = qvB sin θ, F = BIL sin θ</span><small>❺ Circle across a uniform field:</small><span class="m eq">r = \frac{mv}{qB}, T = \frac{2πm}{qB}</span></div></div>
+<div class="sum"><h4>Traps to dodge</h4><p style="font-size:14.5px"><span class="hl">magnetic force does no work</span></p><p style="font-size:14.5px"><span class="hl">flip the hand answer for negative charges</span></p><p style="font-size:14.5px"><span class="hl">along the field: no force</span></p><p style="font-size:14.5px"><span class="hl">solenoid: turns per metre, not total turns</span></p></div>
+<svg class="fig" viewBox="0 0 360 210" id="p11flow"></svg><div class="cap">A problem-solving route.</div>
+<div class="cm"><div class="say d" data-mood="point"><div><b class="who">PROF. DELTA</b>Next: 5 Basic, 5 Standard, then the <b>Boss</b>. Write on paper first, then tap.</div></div></div>
+</section>
+
+<section class="pg review" data-t="Review: Basic 01–05">
+<div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>01 &nbsp;A small compass in a magnetic field points its N end:</h4><div class="mc"><button data-r="That is how the direction of B is defined.">along B</button><button data-w="Against B would be unstable: at 180° to a 20 µT field the needle swings round to 0°. Rule: compass N points along B.">against B</button><button data-w="At 90° to B the field twists the needle the most, so it moves on until it reaches 0°. Rule: it settles along B.">at 90° to B</button></div></div>
+<div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>02 &nbsp;Find <m>B</m> 0.20 m from a wire carrying 30 A.</h4><div class="part"><button class="reveal" data-a="#B = (2 × 10^{−7}) \frac{30}{0.20} = 3.0 × 10^{−5}# T.">Show solution</button></div></div>
+<div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>03 &nbsp;A proton moves at <m>2.0 × 10^6</m> m/s across 0.10 T. The force is:</h4><div class="mc"><button data-w="That leaves out q: (2.0 × 10⁶)(0.10) = 2 × 10⁵. Multiply by 1.6 × 10⁻¹⁹ C to get 3.2 × 10⁻¹⁴ N. Rule: F = qvB.">2 × 10⁵ N</button><button data-r="#(1.60 × 10^{−19})(2.0 × 10^6)(0.10) = 3.2 × 10^{−14}# N.">3.2 × 10⁻¹⁴ N</button><button data-w="That is qv = 3.2 × 10⁻¹³ without B. Times 0.10 T gives 3.2 × 10⁻¹⁴. Rule: all three factors q, v, B.">3.2 × 10⁻¹³ N</button></div></div>
+<div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>04 &nbsp;Find the force on 0.50 m of wire with 2.0 A across 0.10 T.</h4><div class="part"><button class="reveal" data-a="#F = (0.10)(2.0)(0.50) = 0.10# N.">Show solution</button></div></div>
+<div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>05 &nbsp;A charge circles in a uniform magnetic field. Its kinetic energy:</h4><div class="mc"><button data-w="The force is at 90° to the motion, so work = 0 J each turn. 1 m/s stays 1 m/s. Rule: magnetic force does no work.">keeps rising</button><button data-r="No work is done, so the speed and #\frac{1}{2}mv^2# stay constant.">stays the same</button><button data-w="Nothing takes energy away: force at 90° gives 0 J of work, so 5 J stays 5 J (in a vacuum). Rule: turning is not slowing.">keeps falling</button></div></div>
+</section>
+
+<section class="pg review" data-t="Review: Standard 06–10">
+<div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>06 &nbsp;An electron moves north. B points straight down. The force on it is:</h4><div class="mc"><button data-r="For a positive charge: thumb north, fingers down, palm faces west. Flip for the electron: east.">east</button><button data-w="That is the positive-charge answer (thumb north, fingers down, palm west). The electron has −1.6 × 10⁻¹⁹ C, so flip it. Rule: negative charge, opposite force.">west</button><button data-w="That is along B. The force is at 90° to both north and down, so it is level, east or west. Rule: F is never along B.">down</button></div></div>
+<div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>07 &nbsp;Find the radius for an electron at <m>4.0 × 10^6</m> m/s across <m>1.0 × 10^{−3}</m> T.</h4><div class="part"><button class="reveal" data-a="#r = \frac{(9.11 × 10^{−31})(4.0 × 10^6)}{(1.60 × 10^{−19})(1.0 × 10^{−3})} = 0.023# m (2.3 cm).">Show solution</button></div></div>
+<div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>08 &nbsp;A solenoid has <m>B = 2.0</m> mT. The current is tripled. Now <m>B</m> is:</h4><div class="mc"><button data-w="B is proportional to I, not I²: at 1 A with 2.0 mT, 3 A gives 6.0 mT, not 18. Rule: B = μ0 n I is linear in I.">18 mT</button><button data-r="#3 × 2.0 = 6.0# mT.">6.0 mT</button><button data-w="Adding 3 is not tripling: 3 times 2.0 is 6.0 mT, not 5.0. Rule: B is proportional to I.">5.0 mT</button></div></div>
+<div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>09 &nbsp;Protons start from rest, gain speed through 500 V, then enter 0.10 T at right angles. Find <m>r</m>. (Energy: <a href="phys10.html">chapter 10</a>.)</h4><div class="part"><button class="reveal" data-a="Energy (chapter 10): #\frac{1}{2}mv^2 = qΔV#, so #v^2 = \frac{2(1.60 × 10^{−19})(500)}{1.67 × 10^{−27}} = 9.58 × 10^{10}# and #v = 3.10 × 10^5# m/s. Then #r = \frac{mv}{qB} = 0.032# m (3.2 cm).">Show solution</button></div></div>
+<div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>10 &nbsp;Two wires 0.050 m apart carry 10 A each, same direction. Per metre they:</h4><div class="mc"><button data-r="#(2 × 10^{−7})(10)(10)/0.050 = 4.0 × 10^{−4}# N, and like currents attract.">attract, 4.0 × 10⁻⁴ N</button><button data-w="The size is right, 4.0 × 10⁻⁴ N, but same-direction currents pull together (the field between them cancels). Rule: same attract, opposite repel.">repel, 4.0 × 10⁻⁴ N</button><button data-w="You forgot to divide by d: 2 × 10⁻⁷ × 100 = 2 × 10⁻⁵. Divide by 0.050 to get 4.0 × 10⁻⁴. Rule: F/L = (2 × 10⁻⁷) I1 I2 / d.">attract, 2.0 × 10⁻⁵ N</button></div></div>
+</section>
+
+<section class="pg review boss" data-t="Boss battle and chapter clear">
+<div class="strip"><div class="n">☠</div><div><small>Challenge 11–14</small><h1>Boss battle!</h1></div></div><div class="cm"><svg class="fig" viewBox="0 0 360 150" id="p11boss"></svg><div class="hp" data-hits="4">BOSS HP <i></i></div><div class="say d" data-mood="point"><div><b class="who">PROF. DELTA</b>The Magneto Monster! Each problem you crack takes a quarter of its HP.</div></div></div>
+<div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>11 &nbsp;Mass spectrometer (model): single-charged ions of mass 20 u and 22 u enter 0.25 T at <m>1.0 × 10^5</m> m/s and hit a plate after half a circle. How far apart do they land? <m>u = 1.66 × 10^{−27}</m> kg.</h4><div class="part"><button class="reveal" data-a="#r = \frac{mv}{qB}# gives #r_{20} = 0.0830# m and #r_{22} = 0.0913# m. They land one diameter from the entry, so the gap is #2(0.0913 − 0.0830) = 0.017# m (1.7 cm).">Show solution</button></div></div>
+<div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>12 &nbsp;A 0.030 kg rod, 0.50 m long, lies across a level 0.20 T field. What current floats it?</h4><div class="mc"><button data-w="You used mass as force: 0.030/(0.20 × 0.50) = 0.30. The weight is 0.030 × 9.8 = 0.294 N. Rule: balance BIL with mg.">0.30 A</button><button data-r="#I = \frac{mg}{BL} = \frac{0.294}{0.10} = 2.9# A.">2.9 A</button><button data-w="You left out L: 0.294/0.20 = 1.47. With L = 0.50 m the force is only 0.20 × 1.47 × 0.50 = 0.15 N, half the weight. Rule: I = mg/(BL).">1.5 A</button></div></div>
+<div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>13 &nbsp;A north-south wire is 5.0 cm above a compass. The Earth's level field is 19 µT. What current turns the needle 45°?</h4><div class="part"><button class="reveal" data-a="45° means the wire field equals 19 µT. #I = \frac{(19 × 10^{−6})(0.050)}{2 × 10^{−7}} = 4.8# A.">Show solution</button></div></div>
+<div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>14 &nbsp;An electron is fired along the centre line of a solenoid with current on. It:</h4><div class="mc"><button data-w="Circling needs a velocity part across B. Here θ = 0°, so qvB sin 0° = 0 N. Rule: along the field, no magnetic force.">circles</button><button data-r="#v# is along #B#, #sin 0° = 0#, so no force.">goes straight at steady speed</button><button data-w="A magnetic field does no work, and here there is no force at all: 1 × 10⁶ m/s stays 1 × 10⁶ m/s. Rule: B never speeds a charge up.">speeds up</button></div></div>
+<div class="cm clear"><span class="sfx">Chapter clear!</span><svg class="fig" viewBox="0 0 360 122" id="p11clear"></svg><p style="font-weight:700">Stars this chapter: <span class="startotal">0</span></p><div class="say j" data-mood="happy"><div><b class="who">JUN</b>Magnets turn charges, push wires, and never do work on a charge!</div></div><div class="say d" data-mood="happy"><div><b class="who">PROF. DELTA</b>Next, <a href="phys12.html">chapter 12</a>: <b>change</b> a magnetic field and you get a voltage.</div></div></div>
+</section>
+</div>
+<nav id="bar"><button id="prev">‹</button><button id="cbtn">Contents</button><span id="pno"></span><button class="nx" id="next">Next ›</button></nav>
+<div id="toc"><div><h3>Contents</h3><div id="tocl"></div></div></div>
+<script src="book.js"></script>
+<script src="toon.js"></script>
+<script>
+toonFeedback.right=['j','happy'];
+document.querySelectorAll('[data-pg]').forEach(e=>{const k=e.dataset.pg,i=P.findIndex(p=>/^\d/.test(k)?p.dataset.ep===k:k==='tool'?p.classList.contains('tool'):k==='explore'?p.classList.contains('explore'):p.classList.contains('review'));e.textContent=i+1});
+/* the cover question is answered on the hand-rule page (second page of episode 2) */
+document.querySelector('.quote [data-pg]').textContent=P.findIndex(p=>p.dataset.ep==='02')+2;
+
+/* ---------- drawing helpers ---------- */
+const phys11_RED='#d23c4a',phys11_BLUE='#2f7de1',phys11_GRN='#0e7c75',phys11_VIO='#7a5cd6';
+const phys11_t=(x,y,s,o={})=>label(x,y,s,o);
+const phys11_box=(x,y,w,h,f,r=4,s=INK)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${f}" stroke="${s}" stroke-width="2"/>`;
+const phys11_c=(x,y,r,f='#fff',s=INK,w=2)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" stroke="${s}" stroke-width="${w}"/>`;
+/* current toward you (dot) or away (cross) */
+const phys11_dot=(x,y,r=9)=>phys11_c(x,y,r,'#ffc93c')+phys11_c(x,y,r*.3,INK);
+const phys11_x=(x,y,r=9)=>{const d=r*.65;return phys11_c(x,y,r,'#ffc93c')+stroke(`M${x-d} ${y-d}l${2*d} ${2*d}M${x+d} ${y-d}l${-2*d} ${2*d}`,INK,2)};
+/* grid of field-into-page crosses */
+const phys11_field=(x0,y0,x1,y1,s=36)=>{let o='';for(let x=x0;x<=x1;x+=s)for(let y=y0;y<=y1;y+=s)o+=stroke(`M${x-4} ${y-4}l8 8M${x+4} ${y-4}l-8 8`,'#9aa3b2',1.6);return o};
+/* small chevron showing the direction of a line at (x,y), angle a in degrees */
+const phys11_tip=(x,y,a,c=phys11_BLUE)=>`<path transform="translate(${x} ${y}) rotate(${a})" d="M-4 -5L4 0L-4 5" fill="none" stroke="${c}" stroke-width="2.2" stroke-linecap="round"/>`;
+const phys11_mag=(x,y,w,h,flip)=>phys11_box(x,y,w/2,h,flip?'#7cc4ff':'#ef5f6b',0)+phys11_box(x+w/2,y,w/2,h,flip?'#ef5f6b':'#7cc4ff',0)+phys11_t(x+w/4,y+h/2+5,flip?'S':'N',{s:15})+phys11_t(x+3*w/4,y+h/2+5,flip?'N':'S',{s:15});
+
+/* cover: magnet bending a particle */
+S('p11cover',bg(200,'#1d2b4a')+`<path d="M0 62Q60 18 120 52T250 40T360 56" fill="none" stroke="#5ee6a0" stroke-width="16" opacity=".45"/>`
++phys11_field(196,86,340,180,30)+stroke('M110 160H210A50 50 0 0 0 210 60H190','#ffc93c',4,'stroke-dasharray="9 6"')+phys11_tip(192,60,180,'#ffc93c')+phys11_c(110,160,9,'#ef5f6b')+phys11_t(110,164,'+',{c:'#fff'})
++`<path d="M22 72v52a34 34 0 0 0 68 0V72H70v52a14 14 0 0 1-28 0V72z" fill="#d23c4a" stroke="#fff" stroke-width="2"/>`+phys11_box(22,60,20,16,'#fff',0)+phys11_box(70,60,20,16,'#fff',0)+phys11_t(32,73,'N')+phys11_t(80,73,'S')
++toonAt('j','wow',282,120,.9)+toonAt('d','point',118,70,.75)+`<text x="300" y="34" font-family="Bangers,Impact,sans-serif" font-size="24" fill="#ffe48a" text-anchor="middle">ZWOOP!</text>`);
+
+/* ferry with compass */
+S('p11ferry',bg(180,'#dff3ff')+`<path d="M0 140q30-10 60 0t60 0t60 0t60 0t60 0t60 0V180H0Z" fill="#7cc4ff"/>`+phys11_box(30,96,300,40,'#fff',8)+phys11_box(60,70,200,28,'#cfd6e2')+[...Array(7)].map((_,i)=>phys11_box(72+i*27,77,16,12,'#2f7de1',2)).join('')+phys11_t(180,122,'BC FERRY (model)',{s:11})
++phys11_c(100,36,28)+`<g transform="rotate(38 100 36)"><path d="M100 13L106 36H94Z" fill="#ef5f6b"/><path d="M100 59L106 36H94Z" fill="#9aa3b2"/></g>`+phys11_t(100,21,'N',{s:11})+phys11_box(160,14,24,44,'#1d2433',5)+phys11_box(164,19,16,30,'#cfe8ff',2)+stroke('M150 26q-6 10 0 20M141 22q-9 14 0 28',phys11_VIO,2)+toonAt('j','wow',210,4,.82)+phys11_t(318,34,'needle')+phys11_t(318,50,'swung!'));
+
+/* bar magnet field lines */
+{let g=bg(200);
+ for(const [h,w] of [[34,28],[66,62],[92,96]]){g+=stroke(`M132 ${100-6}C${132-w} ${100-h} ${228+w} ${100-h} 228 ${100-6}`,phys11_BLUE,2)+stroke(`M132 106C${132-w} ${100+h} ${228+w} ${100+h} 228 106`,phys11_BLUE,2);
+  const ym=(k)=>(0.25*(100+k*6)+0.75*(100+k*h));g+=phys11_tip(180,ym(-1),0)+phys11_tip(180,ym(1),0)}
+ g+=stroke('M128 100H20M340 100H232',phys11_BLUE,2)+phys11_tip(60,100,180)+phys11_tip(304,100,180);
+ S('p11bar',g+phys11_mag(128,87,104,26)+phys11_t(20,192,'crowded = strong (at the poles)',{a:'start',s:11}))}
+
+/* earth */
+{let g=bg(230,'#1d2b4a')+phys11_c(180,115,72,'#7cc4ff')+`<path d="M140 70q20-14 42-4q-6 20-24 18t-18-14zM185 120q22-4 30 14q-10 26-24 22t-6-36z" fill="#7ccf6b"/>`;
+ g+=`<g transform="rotate(-10 180 115)">${phys11_box(171,73,18,42,'#7cc4ff',2)+phys11_box(171,115,18,42,'#ef5f6b',2)+phys11_t(180,97,'S',{s:13})+phys11_t(180,142,'N',{s:13})}</g>`;
+ for(const s of [-1,1])for(const w of [118,160]){g+=stroke(`M${180+s*14} 186C${180+s*w} 222 ${180+s*w} 8 ${180+s*14} 44`,'#ffc93c',2);g+=phys11_tip(180+s*(0.75*w+0.25*14),115,-90,'#ffc93c')}
+ S('p11earth',g+phys11_t(180,22,'geographic North',{c:'#fff'})+phys11_t(180,220,'geographic South',{c:'#fff'})+phys11_t(310,16,'B runs S → N',{c:'#ffe48a',s:11})+phys11_c(150,88,4,'#d23c4a','#fff')+phys11_t(62,28,'Vancouver •',{c:'#ffe48a',s:11})+stroke('M92 34L146 86','#ffe48a',1.2))}
+
+/* wire field: end view, out of page (ccw) and into page (cw) */
+{let g=bg(210);
+ for(const [cx,out,txt] of [[90,true,'current out ⊙'],[270,false,'current in ⊗']]){for(const r of [30,52,74]){g+=phys11_c(cx,100,r,'none',phys11_BLUE,2)+phys11_tip(cx,100-r,out?180:0)+phys11_tip(cx,100+r,out?0:180)}g+=(out?phys11_dot:phys11_x)(cx,100,12)+phys11_t(cx,196,txt,{s:12})}
+ S('p11wire',g+phys11_t(90,18,'field: counterclockwise',{s:11})+phys11_t(270,18,'field: clockwise',{s:11}))}
+
+/* B against r */
+{const X=r=>50+r*27,Y=b=>165-b*.7;let g=bg(200);
+ for(const r of [0,2,4,6,8,10])g+=stroke(`M${X(r)} 165v5`)+phys11_t(X(r),182,r,{w:600});
+ for(const b of [0,50,100,150,200])g+=stroke(`M45 ${Y(b)}h5`)+phys11_t(40,Y(b)+4,b,{a:'end',w:600})+(b?stroke(`M50 ${Y(b)}H320`,'#dde3ec',1):'');
+ let d='';for(let r=1;r<=10.01;r+=.1)d+=(d?'L':'M')+X(r).toFixed(1)+' '+Y(200/r).toFixed(1);
+ g+=stroke('M50 20V165H325')+stroke(d,phys11_BLUE,3)+[[1,200],[2,100],[4,50],[10,20]].map(([r,b])=>phys11_c(X(r),Y(b),5,phys11_RED)+phys11_t(X(r)+8,Y(b)-6,`${b}`,{a:'start',s:11})).join('');
+ S('p11graph1',g+phys11_t(186,16,'B (µT), wire with 10 A',{a:'start'})+phys11_t(186,196,'distance r (cm)'))}
+
+/* two wires, midpoint fields */
+{const row=(y,same,lab)=>{let g=phys11_t(10,y-30,lab,{a:'start'})+phys11_dot(80,y,11)+(same?phys11_dot:phys11_x)(280,y,11)+phys11_c(180,y,4,INK);
+  /* left wire out: B at midpoint (to its right) points up; right wire out: down; right wire in: up */
+  g+=arrow(172,y,172,y-30,phys11_BLUE,3)+arrow(188,y,188,same?y+30:y-30,phys11_RED,3);
+  return g+phys11_t(120,y-8,'32 µT',{c:phys11_BLUE,s:11})+phys11_t(230,y-8,'32 µT',{c:phys11_RED,s:11})};
+ S('p11two',bg(190)+row(52,true,'(a) both ⊙: total 0')+row(144,false,'(b) ⊙ and ⊗: total 64 µT up'))}
+
+/* aurora */
+S('p11aurora',bg(180,'#14203d')+[...Array(14)].map((_,i)=>`<path d="M${14+i*25} ${18+(i%3)*9}q10 40-4 78" stroke="${i%4?'#5ee6a0':'#b58cff'}" stroke-width="13" opacity=".5" fill="none" stroke-linecap="round"/>`).join('')+`<path d="M0 150L50 112L90 146L150 104L220 150L280 118L360 152V180H0Z" fill="#0c1426"/>`+[[30,20],[120,12],[210,26],[320,14],[260,60],[70,70]].map(([x,y])=>phys11_c(x,y,1.6,'#fff','#fff',0)).join('')+toonAt('j','wow',236,108,.9)+toonAt('d','point',296,112,.8));
+
+/* hand rule picture */
+S('p11hand',bg(170,'#f0ebff')+phys11_field(30,26,240,150,35)+phys11_c(90,110,12,'#ef5f6b')+phys11_t(90,115,'+',{c:'#fff',s:16})+arrow(104,110,200,110,phys11_BLUE,4)+arrow(90,96,90,30,phys11_RED,4)
++phys11_t(196,130,'v (thumb)',{c:phys11_BLUE,halo:true})+phys11_t(98,36,'F (palm)',{a:'start',c:phys11_RED,halo:true})+phys11_t(302,70,'× = B into')+phys11_t(302,86,'the page')+phys11_t(302,102,'(fingers)'));
+
+/* circular path */
+{let g=bg(220)+phys11_field(30,26,330,200,40)+phys11_c(150,110,75,'none',phys11_VIO,3);
+ for(const a of [90,0,-90,180]){const t=a*Math.PI/180,x=150+75*Math.cos(t),y=110+75*Math.sin(t);
+  /* counterclockwise on screen: velocity = (sin t, -cos t) */
+  g+=arrow(+x.toFixed(1),+y.toFixed(1),+(x+40*Math.sin(t)).toFixed(1),+(y-40*Math.cos(t)).toFixed(1),phys11_BLUE,3)+arrow(+x.toFixed(1),+y.toFixed(1),+(x-34*Math.cos(t)).toFixed(1),+(y-34*Math.sin(t)).toFixed(1),phys11_RED,3)+phys11_c(x.toFixed(1),y.toFixed(1),7,'#ef5f6b')}
+ S('p11circle',g+phys11_c(150,110,3,INK)+phys11_t(150,126,'centre',{halo:true})+phys11_t(296,100,'blue: v',{c:phys11_BLUE,halo:true})+phys11_t(296,120,'red: F',{c:phys11_RED,halo:true}))}
+
+/* 30 degrees */
+S('p11angle',bg(170)+stroke('M90 120H300','#9aa3b2',1.5,'stroke-dasharray="6 5"')+arrow(90,120,210,120,phys11_BLUE,3.5)+arrow(90,120,90+160*Math.cos(Math.PI/6),120-160*.5,phys11_VIO,3.5)+stroke('M140 120A50 50 0 0 0 133 95')+phys11_t(160,108,'30°',{halo:true})+phys11_c(90,120,11,'#7cc4ff')+phys11_t(90,125,'−',{s:16})+phys11_t(214,140,'v (electron)',{c:phys11_BLUE})+phys11_t(236,34,'B',{c:phys11_VIO,s:14})+phys11_x(60,48,11)+phys11_t(60,74,'F: into page',{c:phys11_RED}));
+
+/* speaker */
+S('p11speaker',bg(180,'#fff6d9')+phys11_box(40,45,44,90,'#9aa3b2',8)+phys11_t(62,95,'magnet',{s:10})+[0,1,2,3,4].map(i=>`<ellipse cx="${92+i*7}" cy="90" rx="6" ry="24" fill="none" stroke="#c9782e" stroke-width="2.5"/>`).join('')+`<path d="M124 76L180 30V150L124 104Z" fill="#cfd6e2" stroke="#1d2433" stroke-width="2.5"/>`+stroke('M198 62q14 28 0 56M214 50q22 40 0 80',phys11_VIO,3)+arrow(100,160,140,160,phys11_RED,3)+arrow(100,160,60,160,phys11_RED,3)+phys11_t(100,176,'push, pull',{c:phys11_RED,s:11})+phys11_t(110,56,'coil')+phys11_t(160,22,'cone')+toonAt('j','confused',238,70,1)+phys11_t(276,40,'no power!',{c:phys11_RED}));
+
+/* balance experiment */
+S('p11balance',bg(170)+phys11_box(70,120,220,34,'#cfd6e2',8)+phys11_box(146,127,68,20,'#1d2433',3)+phys11_t(180,142,'+3.06 g',{c:'#5ee6a0'})+phys11_box(110,60,30,60,'#ef5f6b',2)+phys11_box(220,60,30,60,'#7cc4ff',2)+phys11_box(110,108,140,12,'#9aa3b2',2)+phys11_t(125,92,'N')+phys11_t(235,92,'S')+phys11_dot(180,80,10)+arrow(180,66,180,28,phys11_RED,3.5)+phys11_t(188,40,'F on wire (up)',{a:'start',c:phys11_RED})+phys11_t(60,70,'3.0 A',{s:13})+stroke('M84 70H166','#9aa3b2',1.2,'stroke-dasharray="4 4"')+arrow(268,70,268,112,phys11_VIO,3)+phys11_t(274,96,'on magnet',{a:'start',c:phys11_VIO,s:11})+phys11_t(180,166,'balance',{s:10}));
+/* F against I */
+{const X=i=>50+i*60,Y=f=>165-f*3.2;let g=bg(200);
+ for(const i of [0,1,2,3,4])g+=stroke(`M${X(i)} 165v5`)+phys11_t(X(i),182,i,{w:600});
+ for(const f of [0,10,20,30,40])g+=stroke(`M45 ${Y(f)}h5`)+phys11_t(40,Y(f)+4,f,{a:'end',w:600})+(f?stroke(`M50 ${Y(f)}H310`,'#dde3ec',1):'');
+ g+=stroke('M50 20V165H315')+stroke(`M${X(0)} ${Y(0)}L${X(4)} ${Y(40)}`,phys11_BLUE,3)+[1,2,3,4].map(i=>phys11_c(X(i),Y(10*i),5,phys11_RED)).join('');
+ S('p11graph2',g+phys11_t(58,16,'F (mN)',{a:'start'})+phys11_t(180,196,'current I (A)')+phys11_t(250,128,'slope 10 mN/A',{c:phys11_BLUE}))}
+
+/* motor: loop between poles */
+S('p11motor',bg(200)+phys11_box(10,50,44,100,'#ef5f6b',6)+phys11_box(306,50,44,100,'#7cc4ff',6)+phys11_t(32,105,'N',{s:18})+phys11_t(328,105,'S',{s:18})+[70,130].map(y=>arrow(60,y,104,y,'#9aa3b2',2)+arrow(256,y,300,y,'#9aa3b2',2)).join('')+phys11_t(80,62,'B',{c:'#6b7486'})
++stroke('M120 100H240','#c9782e',4)+phys11_dot(120,100,13)+phys11_x(240,100,13)+arrow(120,82,120,30,phys11_RED,4)+arrow(240,118,240,170,phys11_RED,4)+phys11_t(128,36,'F up',{a:'start',c:phys11_RED})+phys11_t(232,170,'F down',{a:'end',c:phys11_RED})+stroke('M158 66A42 42 0 0 1 214 74',phys11_VIO,3)+phys11_tip(214,74,50,phys11_VIO)+phys11_t(190,52,'turns',{c:phys11_VIO})+phys11_c(180,100,6,'#fff')+phys11_t(180,190,'end view: B points right (N to S)',{s:11}));
+/* check: at left wire current out (z), B right (x): z × x = +y (up). */
+
+/* parallel wires */
+{const w=(x,up)=>stroke(`M${x} 24V124`,'#c9782e',5)+(up?arrow(x,90,x,50,INK,3):arrow(x,50,x,90,INK,3));
+ S('p11pair',bg(150)+w(40,true)+w(140,true)+arrow(48,75,78,75,phys11_RED,3.5)+arrow(132,75,102,75,phys11_RED,3.5)+phys11_t(90,144,'same: attract')
+ +w(240,true)+w(300,false)+arrow(232,75,202,75,phys11_RED,3.5)+arrow(308,75,338,75,phys11_RED,3.5)+phys11_t(270,144,'opposite: repel'))}
+
+/* floating wire */
+S('p11float',bg(170,'#eaf6ff')+phys11_field(30,24,330,140,44)+stroke('M20 90H340','#c9782e',7)+arrow(40,90,108,90,INK,3)+phys11_t(62,112,'I (east)',{halo:true})+arrow(180,84,180,28,phys11_GRN,4)+arrow(180,96,180,152,phys11_VIO,4)+phys11_t(190,38,'BIL (up)',{a:'start',c:phys11_GRN,halo:true})+phys11_t(190,148,'mg (down)',{a:'start',c:phys11_VIO,halo:true})+phys11_t(300,162,'× = B north',{s:11,halo:true}));
+
+/* MRI */
+S('p11mri',bg(170,'#e3f6f4')+`<ellipse cx="150" cy="82" rx="74" ry="70" fill="#fff" stroke="#1d2433" stroke-width="2.5"/><ellipse cx="150" cy="82" rx="34" ry="34" fill="#cfd6e2" stroke="#1d2433" stroke-width="2.5"/>`+phys11_box(54,96,130,12,'#9aa3b2',4)+phys11_box(70,108,12,44,'#9aa3b2',2)+stroke('M10 153H350')+phys11_t(150,32,'MRI  1.5 T',{s:13})+toonAt('j','wow',236,74,1)+phys11_box(302,30,44,40,'#ffc93c',6)+phys11_t(324,48,'NO',{s:13})+phys11_t(324,63,'METAL',{s:10}));
+
+/* solenoid cross-section */
+{let g=bg(200);const xs=[100,128,156,184,212,240,268];
+ for(const y of [100])g+=[-22,0,22].map(d=>stroke(`M72 ${y+d}H296`,phys11_BLUE,2)+phys11_tip(200,y+d,0)).join('');
+ g+=stroke('M296 78C352 40 340 16 184 16C28 16 16 40 72 78',phys11_BLUE,2)+stroke('M296 122C352 160 340 184 184 184C28 184 16 160 72 122',phys11_BLUE,2)+phys11_tip(184,16,180)+phys11_tip(184,184,180);
+ g+=xs.map(x=>phys11_dot(x,56,11)+phys11_x(x,144,11)).join('');
+ S('p11sol',g+phys11_t(48,105,'S',{s:18,c:phys11_BLUE})+phys11_t(318,105,'N',{s:18,c:phys11_RED})+phys11_t(184,172,'B inside: uniform, to the right',{s:11}))}
+
+/* which rule */
+S('p11rules',bg(150)+phys11_box(100,8,160,32,'#fff6d9',10)+phys11_t(180,29,'field or force?',{s:13})+arrow(130,42,80,66)+arrow(230,42,286,66)+phys11_box(10,68,150,30,'#e8f1fd',8)+phys11_t(85,88,'field')+phys11_box(220,68,130,30,'#ffe1e5',8)+phys11_t(285,88,'force: rule 2')+arrow(55,100,48,116)+arrow(115,100,128,116)+phys11_box(6,118,86,26,'#e3f6f4',8)+phys11_t(49,136,'wire: 1')+phys11_box(98,118,86,26,'#e3f6f4',8)+phys11_t(141,136,'coil: 3'));
+
+/* aurora spiral */
+{let d='';for(let i=0;i<=400;i++){const u=i/400,a=u*14*Math.PI,x=24+290*u+15*(1-u*.6)*Math.cos(a),y=60+90*u*u+22*(1-u*.6)*Math.sin(a);d+=(i?'L':'M')+x.toFixed(1)+' '+y.toFixed(1)}
+ S('p11spiral',bg(180,'#14203d')+stroke('M24 60Q169 60 314 150','#ffc93c',1.5,'stroke-dasharray="6 5"')+stroke(d,'#5ee6a0',2)+phys11_c(336,176,42,'#7cc4ff')+phys11_t(70,24,'from the Sun',{c:'#fff'})+phys11_t(190,150,'field line',{c:'#ffc93c'})+phys11_t(314,112,'glow!',{c:'#5ee6a0'}))}
+
+/* cyclotron */
+{let g=bg(190)+phys11_field(40,30,320,170,35)+`<path d="M172 15A80 80 0 0 0 172 175ZM188 15A80 80 0 0 1 188 175Z" fill="#cfd6e2" fill-opacity=".45" stroke="#1d2433" stroke-width="2"/>`;
+ let d='M180 95',r=10,y=95,side=1;for(let i=0;i<8;i++){const y2=y+(side>0?-2*r:2*r);d+=`A${r} ${r} 0 0 0 180 ${y2}`;y=y2;r+=8;side=-side}
+ S('p11cyc',g+stroke(d,phys11_RED,2.5)+phys11_c(180,95,4,phys11_RED)+phys11_t(54,20,'D half',{halo:true})+phys11_t(306,20,'D half',{halo:true})+phys11_t(306,96,'kick in the',{halo:true,s:11})+phys11_t(306,110,'gap ↕ volts',{halo:true,s:11}))}
+
+/* review flow */
+S('p11flow',bg(210)+[['1 Field or force? Pick the hand rule','#e3f6f4'],['2 Find the angle with B (sin θ)','#e8f1fd'],['3 Negative charge? Flip the direction','#f0ebff'],['4 Circle? Set qvB = mv²/r','#fff6d9']].map(([s,c],i)=>phys11_box(30,8+i*51,300,36,c,10)+phys11_t(180,31+i*51,s,{s:13})+(i<3?arrow(180,45+i*51,180,58+i*51,INK,2):'')).join(''));
+S('p11boss',bg(150,'#3a1d2b')+`<path d="M164 36v52a36 36 0 0 0 72 0V36h-22v52a14 14 0 0 1-28 0V36z" fill="#7a5cd6" stroke="#fff" stroke-width="2"/>`+phys11_c(182,104,6)+phys11_c(218,104,6)+phys11_c(182,105,2.5,INK)+phys11_c(218,105,2.5,INK)+stroke('M190 116l5 5 5-5 5 5 5-5','#fff',2.5)+stroke('M164 22q36-24 72 0','#ffc93c',3,'stroke-dasharray="6 6"')+toonAt('j','point',40,44,1.1)+phys11_t(304,60,'MAGNETO',{c:'#ffe48a',s:16})+phys11_t(304,80,'MONSTER',{c:'#ffe48a',s:16}));
+S('p11clear',toonAt('j','happy',84,14,1.3)+toonAt('d','happy',176,14,1.3)+`<g fill="#ffc93c" stroke="#1d2433" stroke-width="1.2">${[[40,30,1],[320,40,1.2],[300,100,.8],[40,95,.9],[180,14,.7]].map(([x,y,s])=>`<path transform="translate(${x} ${y}) scale(${s})" d="M0-12l3.5 7.5 8 1-6 5.5 1.5 8-7-4-7 4 1.5-8-6-5.5 8-1z"/>`).join('')}</g>`);
+
+/* particle chamber: scale 200 px per metre; positive charges enter low (curve up), negative enter high (curve down), B into the page */
+{const e=1.6e-19,K=[['proton',1.67e-27,e,1],['alpha particle',6.64e-27,2*e,1],['antiproton',1.67e-27,e,-1]],x0=110;
+ const el=id=>document.getElementById(id);
+ function draw(){
+  const [name,m,q,sg]=K[+el('p11k').value],v=+el('p11v').value*1e6,B=+el('p11b').value,deg=+el('p11a').value,r=m*v/(q*B),R=r*200,y0=sg>0?286:44,t=deg*Math.PI/180;
+  const pos=a=>[x0+R*Math.sin(a),y0-sg*R*(1-Math.cos(a))],[x,y]=pos(t),f=n=>n.toFixed(1);
+  let d='';for(let i=0;i<=90;i++){const p=pos(i*Math.PI/90);d+=(i?'L':'M')+f(p[0])+' '+f(p[1])}
+  let o=bg(320)+phys11_field(30,24,330,300,34)+stroke(`M10 ${y0}H${x0}`,'#9aa3b2',2,'stroke-dasharray="5 4"')+stroke(d,phys11_VIO,2.5,'stroke-dasharray="6 5"')+phys11_box(2,y0-12,26,24,'#cfd6e2');
+  /* arrows from the particle: velocity along the path, force toward the centre */
+  o+=arrow(+f(x),+f(y),+f(x+38*Math.cos(t)),+f(y-sg*38*Math.sin(t)),phys11_BLUE,3)+arrow(+f(x),+f(y),+f(x-30*Math.sin(t)),+f(y-sg*30*Math.cos(t)),phys11_RED,3)+phys11_c(f(x),f(y),8,sg>0?'#ef5f6b':'#7cc4ff')+phys11_t(+f(x),+f(y)+4,sg>0?'+':'−',{s:12});
+  o+=stroke('M290 306h50M290 300v12M340 300v12')+phys11_t(315,297,'0.25 m',{halo:true})+phys11_t(350,20,'blue v, red F (not to scale)',{a:'end',s:10,halo:true})+phys11_t(12,20,'B into page ×',{a:'start',s:11,halo:true});
+  S('p11sim',o);
+  el('p11kn').textContent=name;el('p11vn').textContent=(v/1e6).toFixed(1);el('p11bn').textContent=B.toFixed(2);el('p11an').textContent=deg;
+  el('p11r1').textContent=(r*100).toFixed(1);el('p11r2').textContent=(q*v*B).toExponential(1).replace(/e-(\d+)/,(_,n)=>' × 10⁻'+[...n].map(c=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[c]).join(''));
+  el('p11r3').textContent=(2*Math.PI*m/(q*B)*1e9).toFixed(0);el('p11r4').textContent=(v/1e6).toFixed(1)+' × 10⁶';
+ }
+ ['p11k','p11v','p11b','p11a'].forEach(i=>el(i).oninput=draw);draw()}
+</script>
+</body>
+</html>
