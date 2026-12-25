@@ -71,7 +71,7 @@ function show(){
  stg.innerHTML=s.st.map(t=>`<button data-k="${t.k}" class="${t.k===k?'on':''}">${esc(t.nm||STAGE[t.k])}</button>`).join('');
  sub.textContent=st.sub;
  list.innerHTML=chapters(s).find(t=>t.k===k).list.map(({c,id:f,label})=>{return `<div class="ch"><div><span class="n">${label}</span><div><h3>${esc(c[0])}</h3><small>${esc(c[1])}</small></div></div><ol>${c[2].map(e=>`<li>${esc(e)}</li>`).join('')}</ol><div class="go">${OPEN.includes(f)?`<a href="../book/${f}.html">Open chapter ›</a>`:'<span>Coming soon</span>'}</div></div>`}).join('')
-  +`<div class="ms"><b>🏁 ${esc(st.ms[0])}</b>You can:<ul>${st.ms[1].map(c=>`<li>${esc(c)}</li>`).join('')}</ul><span>Milestone check: coming soon</span></div>`;
+  +`<div class="ms"><b>🏁 ${esc(st.ms[0])}</b>You can:<ul>${st.ms[1].map(c=>`<li>${esc(c)}</li>`).join('')}</ul>${(L=>OPEN.includes(L.id)?`<a href="../book/${L.id}.html">Milestone check: in chapter ${esc(L.label)} ›</a>`:'<span>Milestone check: coming soon</span>')(chapters(s).find(t=>t.k===k).list.slice(-1)[0])}</div>`;
 }
 chips.onclick=e=>{const b=e.target.closest('[data-s]');if(b)location.hash=b.dataset.s};
 const pick=e=>{const b=e.target.closest('[data-k]');if(b)location.hash=(location.hash.slice(1).split('-')[0]||'phys')+'-'+b.dataset.k};
