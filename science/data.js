@@ -188,7 +188,7 @@ const SUBJ=[
   ['Ecosystems','How energy and matter cycle.',['Food webs','Carbon and water cycles']],
   ['Electricity','Charges, current and circuits.',['Static electricity','Simple circuits']]],
   ms:['Milestone 1: ready for Science 10',['Describe atoms and elements','Explain how cells divide','Build a simple circuit']]},
- {k:'g',sub:'BC Science 10',ch:[
+ {k:'g',nm:'Science 10',sub:'BC Science 10',ch:[
   ['DNA and genes','What makes you you.',['DNA, genes, chromosomes','Gene expression']],
   ['Inheritance','Why you have your grandma\'s eyes.',['Punnett squares','Dominance patterns','Sex-linked traits']],
   ['Mutation and selection','How species change.',['Mutations','Natural and artificial selection']],
@@ -200,7 +200,7 @@ const SUBJ=[
   ['The universe','Where everything came from.',['The big bang','Evidence from telescopes']],
   ['Review','Ready for Grade 12 science.',['Mixed practice']]],
   ms:['Milestone 2: Science 10 complete',['Solve Punnett squares','Balance and classify reactions','Use energy equations']]},
- {k:'u1',sub:'Next: choose a Grade 12 science',ch:[
+ {k:'u1',nm:'Next step',sub:'Next: choose a Grade 12 science',ch:[
   ['Pick your path','Each subject leads to different university programs.',['Physics 12: engineering, physics','Chemistry 12: health, chemistry, engineering','Anatomy & Physiology 12: nursing, kinesiology, medicine','Geology 12: earth science, environment, mining']]],
   ms:['Milestone 3: your Grade 12 science chosen',['Know what each subject leads to','Start its Foundations stage']]}]}
 ];

@@ -84,7 +84,7 @@ function build(get){
   const n=i*5+j,d=dayInfo(c.id,n),ch=(c.id==='d'?'w':'u')+(i+1),id=c.id+n;
   return {id,no:n,title:d.title[0],find:`day ${n} ${d.title[1]}`,href:d.ready&&`lesson.html#${id}`,book:BOOKS.includes(ch)&&`book/${ch}.html#${id}`}})}))}));
  courses.push({key:'essay',name:'Essay',groups:[{key:'0',name:'Grade 12 essay lessons',rows:[...SK.filter(s=>s.g.includes(12)).map((s,i)=>({id:s.id,no:i+1,title:s.n,href:`essay/index.html#12-${s.id}`,note:L[s.id]?'':'key idea'})),{id:'check',no:'✓',title:'Check my essay',href:'essay/index.html#12-check'}]}]});
- for(const s of SUBJ)courses.push({key:s.id,name:s.n.replace(s.id==='sci'?/ refresher$/:/ 12$/,''),groups:chapters(s).map(t=>({key:t.k,name:STAGE[t.k],find:t.sub,rows:t.list.map(q=>{
+ for(const s of SUBJ)courses.push({key:s.id,name:s.n.replace(s.id==='sci'?/ refresher$/:/ 12$/,''),groups:chapters(s).map(t=>({key:t.k,name:t.nm||STAGE[t.k],find:t.sub,rows:t.list.map(q=>{
   const open=OPEN.includes(q.id);return {id:q.id,no:q.label,title:q.c[0],find:q.c[2].join(' '),href:open&&`book/${q.id}.html`,book:open&&`book/${q.id}.html`}})}))});
  return courses;
 }
