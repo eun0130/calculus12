@@ -181,11 +181,11 @@
 <section class="pg" data-t="01 Together and mistakes" data-ep="1">
 <div class="together">
  <div class="tag">Together</div>
- <p>Differentiate <m>y = ln(sin(x^2))</m>. Tap a tile, then a box.</p>
- <p style="margin-top:8px"><b>1</b> Outer rate (ln): <span class="blank" data-k="1/sin(x²)"></span></p>
- <p style="margin-top:8px"><b>2</b> Middle rate (sine): <span class="blank" data-k="cos(x²)"></span></p>
- <p style="margin-top:8px"><b>3</b> Inner rate (square): <span class="blank" data-k="2x"></span></p>
- <p style="margin-top:8px"><b>4</b> Multiply: <m>y′ =</m> <span class="blank" data-k="2x cos(x²)/sin(x²)"></span></p>
+ <p><b>Goal:</b> differentiate <m>y = ln(sin(x^2))</m>: find <m>y′</m>, how fast <m>y</m> changes. It has three layers: ln, sine, square. Plan: find each layer’s rate, then multiply them.</p>
+ <p style="margin-top:8px"><b>1</b> Outer rate (ln): <span class="blank" data-k="1/sin(x²)" data-h="The rate of #ln u# is #\frac{1}{u}#. Here #u# is everything inside ln."></span></p>
+ <p style="margin-top:8px"><b>2</b> Middle rate (sine): <span class="blank" data-k="cos(x²)" data-h="The rate of #sin u# is #cos u#. Keep the same inside, #u = x^2#."></span></p>
+ <p style="margin-top:8px"><b>3</b> Inner rate (square): <span class="blank" data-k="2x" data-h="Power rule on #x^2#: bring the 2 down and lower the power by 1."></span></p>
+ <p style="margin-top:8px"><b>4</b> Multiply: <m>y′ =</m> <span class="blank" data-k="2x cos(x²)/sin(x²)" data-h="Multiply the three rates from steps 1, 2 and 3 into one fraction."></span></p>
  <div class="picks"><button>cos(x²)</button><button>1/x²</button><button>2x cos(x²)/sin(x²)</button><button>2x</button><button>sin(2x)</button><button>1/sin(x²)</button></div>
  <p class="done">One factor per layer: (1/sin(x²)) · cos(x²) · 2x.</p>
 </div><div class="cm">
@@ -295,11 +295,11 @@
  <p style="font-size:14.5px"><b>Rule:</b> put the number in first. Only <m>\frac{0}{0}</m> and <m>\frac{∞}{∞}</m> allow the rule.</p>
 </div><div class="together">
  <div class="tag">Together</div>
- <p>Find <m>\lim_{x->0} \frac{e^{3x} − 1}{sin x}</m>. Tap a tile, then a box.</p>
- <p style="margin-top:8px"><b>1</b> Shape at 0: <span class="blank" data-k="0/0"></span></p>
- <p style="margin-top:8px"><b>2</b> Top slope: <span class="blank" data-k="3e³ˣ"></span></p>
- <p style="margin-top:8px"><b>3</b> Bottom slope: <span class="blank" data-k="cos x"></span></p>
- <p style="margin-top:8px"><b>4</b> Limit: <span class="blank" data-k="3"></span></p>
+ <p><b>Goal:</b> find <m>\lim_{x->0} \frac{e^{3x} − 1}{sin x}</m>, the number this fraction heads to near 0. Plan: check the shape, take both slopes (L’Hôpital’s rule), then put in 0.</p>
+ <p style="margin-top:8px"><b>1</b> Shape at 0: <span class="blank" data-k="0/0" data-h="Put #x = 0# into the top and into the bottom separately."></span></p>
+ <p style="margin-top:8px"><b>2</b> Top slope: <span class="blank" data-k="3e³ˣ" data-h="The slope of #e^{3x}# is itself times the slope of #3x#. The #−1# has slope 0."></span></p>
+ <p style="margin-top:8px"><b>3</b> Bottom slope: <span class="blank" data-k="cos x" data-h="The slope (derivative) of #sin x#."></span></p>
+ <p style="margin-top:8px"><b>4</b> Limit: <span class="blank" data-k="3" data-h="Put #x = 0# into #\frac{3e^{3x}}{cos x}#."></span></p>
  <div class="picks"><button>cos x</button><button>1</button><button>3e³ˣ</button><button>0/0</button><button>e³ˣ</button><button>3</button><button>∞/∞</button></div>
  <p class="done">3e^0 / cos 0 = 3.</p>
 </div><div class="box"><h4>When the rule says nothing</h4><div style="font-size:15px">
@@ -410,10 +410,10 @@
  <p style="font-size:14.5px">At <m>x = 1</m>: <m>ln 2 ≈ 0.69</m>, but <m>ln 1 + ln 1 = 0</m>. <b>Rule:</b> ln splits products and quotients, never sums.</p>
 </div><div class="together">
  <div class="tag">Together</div>
- <p>Differentiate <m>y = x^{x^2}</m>, <m>x > 0</m>. Tap a tile, then a box.</p>
- <p style="margin-top:8px"><b>1</b> <m>ln y =</m> <span class="blank" data-k="x² ln x"></span></p>
- <p style="margin-top:8px"><b>2</b> <m>\frac{y′}{y} =</m> <span class="blank" data-k="2x ln x"></span> <m>+</m> <span class="blank" data-k="x"></span></p>
- <p style="margin-top:8px"><b>3</b> So <m>y′ =</m> <span class="blank" data-k="y"></span> <m>· (2x ln x + x)</m></p>
+ <p><b>Goal:</b> differentiate <m>y = x^{x^2}</m>, <m>x > 0</m>: find <m>y′</m>, its rate of change. Plan: take ln of both sides to bring the power down, differentiate, then solve for <m>y′</m>.</p>
+ <p style="margin-top:8px"><b>1</b> <m>ln y =</m> <span class="blank" data-k="x² ln x" data-h="Log rule: #ln(a^b) = b ln a#. Here the power #b# is #x^2#."></span></p>
+ <p style="margin-top:8px"><b>2</b> <m>\frac{y′}{y} =</m> <span class="blank" data-k="2x ln x" data-h="Product rule on #x^2 ln x#, first part: slope of #x^2# times #ln x#."></span> <m>+</m> <span class="blank" data-k="x" data-h="Product rule, second part: #x^2# times the slope of #ln x#, which is #\frac{1}{x}#. Simplify."></span></p>
+ <p style="margin-top:8px"><b>3</b> So <m>y′ =</m> <span class="blank" data-k="y" data-h="Step 2 has #y′# divided by something. Multiply both sides by that something."></span> <m>· (2x ln x + x)</m></p>
  <div class="picks"><button>x² ln x</button><button>2 ln x</button><button>x</button><button>ln y</button><button>2x ln x</button><button>y</button><button>2x/x</button></div>
  <p class="done">y′ = y(2x ln x + x), where y is x to the power x².</p>
 </div><div class="further"><div class="tag">Think further</div>
@@ -512,11 +512,11 @@
  <p style="font-size:14.5px">A sine is never bigger than 1. <b>Rule:</b> turn degrees into radians first. The true value is 0.0872.</p>
 </div><div class="together">
  <div class="tag">Together</div>
- <p>Estimate <m>\root{3}{8.12}</m>. Tap a tile, then a box.</p>
- <p style="margin-top:8px"><b>1</b> Easy point <m>a =</m> <span class="blank" data-k="8"></span>, height <span class="blank" data-k="2"></span></p>
- <p style="margin-top:8px"><b>2</b> Slope <m>\frac{1}{3}a^{−2/3} =</m> <span class="blank" data-k="1/12"></span></p>
- <p style="margin-top:8px"><b>3</b> Step <m>x − a =</m> <span class="blank" data-k="0.12"></span></p>
- <p style="margin-top:8px"><b>4</b> Estimate: <span class="blank" data-k="2.01"></span></p>
+ <p><b>Goal:</b> estimate the cube root <m>\root{3}{8.12}</m> without a calculator, using the tangent line (a straight copy of the curve) at an easy point. Plan: point, slope, step, then add.</p>
+ <p style="margin-top:8px"><b>1</b> Easy point <m>a =</m> <span class="blank" data-k="8" data-h="Which number close to 8.12 has a whole-number cube root?"></span>, height <span class="blank" data-k="2" data-h="The cube root of your #a#: which number cubed gives 8?"></span></p>
+ <p style="margin-top:8px"><b>2</b> Slope <m>\frac{1}{3}a^{−2/3} =</m> <span class="blank" data-k="1/12" data-h="#8^{2/3}# means the cube root of 8, squared. Then take #\frac{1}{3}# of 1 over that."></span></p>
+ <p style="margin-top:8px"><b>3</b> Step <m>x − a =</m> <span class="blank" data-k="0.12" data-h="Subtract the easy point from 8.12."></span></p>
+ <p style="margin-top:8px"><b>4</b> Estimate: <span class="blank" data-k="2.01" data-h="Estimate = height + slope × step: #2 + \frac{1}{12} · 0.12#."></span></p>
  <div class="picks"><button>1/12</button><button>8.12</button><button>8</button><button>0.12</button><button>2.01</button><button>1/3</button><button>2</button></div>
  <p class="done">2 + 0.12/12 = 2.01. The true value is 2.00995.</p>
 </div><div class="further"><div class="tag">Think further</div>

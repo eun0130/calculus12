@@ -238,11 +238,11 @@
 <section class="pg" data-t="01 Together and mistakes" data-ep="1">
  <div class="together">
   <div class="tag">Together</div>
-  <p>Solve <m>∫ x e^{x^2} dx</m>. Tap a tile, then tap a box.</p>
-  <p style="margin-top:8px"><b>1</b> The inside is <m>u =</m> <span class="blank" data-k="x²"></span></p>
-  <p><b>2</b> Its slope gives <m>du =</m> <span class="blank" data-k="2x dx"></span></p>
-  <p><b>3</b> So <m>x dx =</m> <span class="blank" data-k="du ÷ 2"></span></p>
-  <p><b>4</b> Answer: <span class="blank" data-k="eᵘ ÷ 2 + C"></span></p>
+  <p><b>Goal:</b> solve <m>∫ x e^{x^2} dx</m>: find a function whose slope is <m>x e^{x^2}</m>. Plan: rename the inside as <m>u</m> (substitution), swap <m>dx</m>, then integrate.</p>
+  <p style="margin-top:8px"><b>1</b> The inside is <m>u =</m> <span class="blank" data-k="x²" data-h="Look at the power of #e#. That is the inside part."></span></p>
+  <p><b>2</b> Its slope gives <m>du =</m> <span class="blank" data-k="2x dx" data-h="Differentiate #u = x^2#, then write #dx# after it."></span></p>
+  <p><b>3</b> So <m>x dx =</m> <span class="blank" data-k="du ÷ 2" data-h="Divide both sides of #du = 2x dx# by 2."></span></p>
+  <p><b>4</b> Answer: <span class="blank" data-k="eᵘ ÷ 2 + C" data-h="You now have #∫ e^u# times half of #du#. #e^u# integrates to itself; keep the half and add C."></span></p>
   <div class="picks"><button>eᵘ ÷ 2 + C</button><button>2x dx</button><button>x dx</button><button>x²</button><button>du ÷ 2</button><button>2eᵘ + C</button></div>
   <p class="done">Put x back: e to the x² over 2, plus C. Done!</p>
  </div>
@@ -404,10 +404,10 @@
 <section class="pg" data-t="02 Together and mistakes" data-ep="2">
  <div class="together">
   <div class="tag">Together</div>
-  <p>Solve <m>∫ x^2 sin x dx</m> with <m>u = x^2</m>.</p>
-  <p style="margin-top:8px"><b>1</b> <m>v =</m> <span class="blank" data-k="−cos x"></span></p>
-  <p><b>2</b> Round 1: <m>−x^2 cos x +</m> ∫ <span class="blank" data-k="2x cos x"></span> <m>dx</m></p>
-  <p><b>3</b> Round 2: that integral is <span class="blank" data-k="2x sin x + 2 cos x"></span></p>
+  <p><b>Goal:</b> solve <m>∫ x^2 sin x dx</m> with <m>u = x^2</m>, by parts (<m>∫u dv = uv − ∫v du</m>). Plan: find <m>v</m>, do round 1, then do round 2 on the new integral.</p>
+  <p style="margin-top:8px"><b>1</b> <m>v =</m> <span class="blank" data-k="−cos x" data-h="#dv = sin x dx#. Which function has slope #sin x#? Watch the sign."></span></p>
+  <p><b>2</b> Round 1: <m>−x^2 cos x +</m> ∫ <span class="blank" data-k="2x cos x" data-h="#−∫v du# with #v = −cos x# and #du = 2x dx#: the two minus signs make a plus."></span> <m>dx</m></p>
+  <p><b>3</b> Round 2: that integral is <span class="blank" data-k="2x sin x + 2 cos x" data-h="Parts again: #u = 2x#, #dv = cos x dx#, so #v = sin x#. Then #uv − ∫ 2 sin x dx#."></span></p>
   <div class="picks"><button>2x sin x</button><button>−cos x</button><button>2x sin x + 2 cos x</button><button>cos x</button><button>2x cos x</button></div>
   <p class="done">Total: −x² cos x + 2x sin x + 2 cos x + C.</p>
  </div>
@@ -555,11 +555,11 @@
 <section class="pg" data-t="03 Together and mistakes" data-ep="3">
  <div class="together">
   <div class="tag">Together</div>
-  <p>Set up <m>∫ sin^5 x cos^2 x dx</m>.</p>
-  <p style="margin-top:8px"><b>1</b> The odd function is <span class="blank" data-k="sin x"></span></p>
-  <p><b>2</b> <m>sin^4 x = (1 −</m> <span class="blank" data-k="cos² x"></span> <m>)^2</m></p>
-  <p><b>3</b> Let <m>u =</m> <span class="blank" data-k="cos x"></span></p>
-  <p><b>4</b> Integral: <span class="blank" data-k="−∫(1 − u²)² u² du"></span></p>
+  <p><b>Goal:</b> set up <m>∫ sin^5 x cos^2 x dx</m> so it becomes an easy power integral. Plan: save one factor from the odd power, rewrite the rest, then substitute <m>u</m>.</p>
+  <p style="margin-top:8px"><b>1</b> The odd function is <span class="blank" data-k="sin x" data-h="Compare the powers 5 and 2. Which function has the odd one?"></span></p>
+  <p><b>2</b> <m>sin^4 x = (1 −</m> <span class="blank" data-k="cos² x" data-h="Use #sin^2 x + cos^2 x = 1# to rewrite #sin^2 x#."></span> <m>)^2</m></p>
+  <p><b>3</b> Let <m>u =</m> <span class="blank" data-k="cos x" data-h="Pick the function whose slope uses the one saved #sin x#."></span></p>
+  <p><b>4</b> Integral: <span class="blank" data-k="−∫(1 − u²)² u² du" data-h="#du = −sin x dx#, so a minus goes in front. Replace #cos x# by #u#."></span></p>
   <div class="picks"><button>cos x</button><button>sin² x</button><button>sin x</button><button>∫(1 − u²)² u² du</button><button>cos² x</button><button>−∫(1 − u²)² u² du</button></div>
   <p class="done">Expand (1 − u²)² u² and use the power rule. Done!</p>
  </div>
@@ -697,11 +697,11 @@
 <section class="pg" data-t="04 Together and mistakes" data-ep="4">
  <div class="together">
   <div class="tag">Together</div>
-  <p>Solve <m>∫ \frac{dx}{x^2 + 16}</m>.</p>
-  <p style="margin-top:8px"><b>1</b> Put <m>x =</m> <span class="blank" data-k="4 tan θ"></span></p>
-  <p><b>2</b> Then <m>dx =</m> <span class="blank" data-k="4 sec² θ dθ"></span></p>
-  <p><b>3</b> Bottom <m>=</m> <span class="blank" data-k="16 sec² θ"></span></p>
-  <p><b>4</b> Answer: <span class="blank" data-k="¼ arctan(x/4) + C"></span></p>
+  <p><b>Goal:</b> solve <m>∫ \frac{dx}{x^2 + 16}</m> with a trig swap (replace <m>x</m> using an angle <m>θ</m>). Plan: swap <m>x</m>, find <m>dx</m>, simplify the bottom, then integrate.</p>
+  <p style="margin-top:8px"><b>1</b> Put <m>x =</m> <span class="blank" data-k="4 tan θ" data-h="For #x^2 + a^2#, use #x = a tan θ#. Here #a^2 = 16#."></span></p>
+  <p><b>2</b> Then <m>dx =</m> <span class="blank" data-k="4 sec² θ dθ" data-h="The slope of #tan θ# is #sec^2 θ#. Keep the 4 and add #dθ#."></span></p>
+  <p><b>3</b> Bottom <m>=</m> <span class="blank" data-k="16 sec² θ" data-h="#(4 tan θ)^2 + 16 = 16(tan^2 θ + 1)#, and #tan^2 θ + 1 = sec^2 θ#."></span></p>
+  <p><b>4</b> Answer: <span class="blank" data-k="¼ arctan(x/4) + C" data-h="You get #∫ \frac{4 sec^2 θ}{16 sec^2 θ} dθ#. Cancel, integrate, then use #θ = arctan(x/4)#."></span></p>
   <div class="picks"><button>16 sec² θ</button><button>arctan(x/4) + C</button><button>4 tan θ</button><button>16 tan θ</button><button>¼ arctan(x/4) + C</button><button>4 sec² θ dθ</button></div>
   <p class="done">The secants cancel and leave θ ÷ 4.</p>
  </div>

@@ -232,11 +232,11 @@
 <section class="pg" data-t="01 Together and mistakes" data-ep="1">
  <div class="together">
   <div class="tag">Together</div>
-  <p>Find <m>∫_0^3 ∫_0^x 2y dy dx</m>. Tap a tile, then a box.</p>
-  <p style="margin-top:8px"><b>1</b> Antiderivative in <m>y</m> of <m>2y</m>: <span class="blank" data-k="y²"></span></p>
-  <p><b>2</b> Put in the limits 0 and <m>x</m>: <span class="blank" data-k="x²"></span></p>
-  <p><b>3</b> Antiderivative in <m>x</m>: <span class="blank" data-k="x³/3"></span></p>
-  <p><b>4</b> Put in 0 and 3: <span class="blank" data-k="9"></span></p>
+  <p><b>Goal:</b> find <m>∫_0^3 ∫_0^x 2y dy dx</m>, the volume under the height <m>2y</m> over a triangle floor. Plan: do the inside integral (in <m>y</m>) first, then the outside one (in <m>x</m>).</p>
+  <p style="margin-top:8px"><b>1</b> Antiderivative in <m>y</m> of <m>2y</m>: <span class="blank" data-k="y²" data-h="An antiderivative is a function whose slope is what you have. Which function of #y# has slope #2y#?"></span></p>
+  <p><b>2</b> Put in the limits 0 and <m>x</m>: <span class="blank" data-k="x²" data-h="Take step 1 at the top limit #x#, minus step 1 at the bottom limit 0."></span></p>
+  <p><b>3</b> Antiderivative in <m>x</m>: <span class="blank" data-k="x³/3" data-h="Power rule backwards on step 2: raise the power by 1, then divide by the new power."></span></p>
+  <p><b>4</b> Put in 0 and 3: <span class="blank" data-k="9" data-h="Put #x = 3# into step 3, then subtract its value at #x = 0#."></span></p>
   <div class="picks"><button>x²</button><button>x³/3</button><button>2x</button><button>9</button><button>y²</button><button>27</button></div>
   <p class="done">The slice area is x², and the slices add to 9.</p>
  </div>
@@ -377,11 +377,11 @@
  </div>
  <div class="together">
   <div class="tag">Together</div>
-  <p>Swap <m>∫_0^1 ∫^1_{x^2} f dy dx</m>. Tap a tile, then a box.</p>
-  <p style="margin-top:8px"><b>1</b> The curve <m>y = x^2</m> solved for <m>x</m>: <m>x =</m> <span class="blank" data-k="√y"></span></p>
-  <p><b>2</b> A flat strip starts at <m>x =</m> <span class="blank" data-k="0"></span></p>
-  <p><b>3</b> It stops at <m>x =</m> <span class="blank" data-k="√y"></span></p>
-  <p><b>4</b> Heights run from 0 to <span class="blank" data-k="1"></span></p>
+  <p><b>Goal:</b> swap the order of <m>∫_0^1 ∫^1_{x^2} f dy dx</m>: same region, but cut into flat strips, so <m>x</m> goes inside. Plan: solve the curve for <m>x</m>, then read the strip ends and the heights.</p>
+  <p style="margin-top:8px"><b>1</b> The curve <m>y = x^2</m> solved for <m>x</m>: <m>x =</m> <span class="blank" data-k="√y" data-h="Undo the square in #y = x^2#. Here #x# is not negative, so take the positive root."></span></p>
+  <p><b>2</b> A flat strip starts at <m>x =</m> <span class="blank" data-k="0" data-h="The region has #x# from 0 to 1, above the curve. Its left edge is the #y#-axis."></span></p>
+  <p><b>3</b> It stops at <m>x =</m> <span class="blank" data-k="√y" data-h="Moving right, the flat strip leaves the region at the curve. Use step 1."></span></p>
+  <p><b>4</b> Heights run from 0 to <span class="blank" data-k="1" data-h="The lowest point of the region has #y = 0#. The top edge is the upper limit of the old #dy# integral."></span></p>
   <div class="picks"><button>y²</button><button>0</button><button>√y</button><button>1</button><button>√y</button><button>x²</button></div>
   <p class="done">So the integral is ∫ from 0 to 1, ∫ from 0 to √y, f dx dy.</p>
  </div>
@@ -537,11 +537,11 @@
  </div>
  <div class="together">
   <div class="tag">Together</div>
-  <p><m>∬ (x^2 + y^2) dA</m> over the unit disc. Tap a tile, then a box.</p>
-  <p style="margin-top:8px"><b>1</b> <m>x^2 + y^2</m> becomes <span class="blank" data-k="r²"></span></p>
-  <p><b>2</b> <m>dA</m> becomes <span class="blank" data-k="r dr dθ"></span></p>
-  <p><b>3</b> <m>∫_0^1 r^3 dr =</m> <span class="blank" data-k="1/4"></span></p>
-  <p><b>4</b> Times <m>2π</m>: <span class="blank" data-k="π/2"></span></p>
+  <p><b>Goal:</b> find <m>∬ (x^2 + y^2) dA</m> over the unit disc (radius 1), the volume under a bowl. Plan: switch to polar coordinates (distance <m>r</m>, angle <m>θ</m>), then integrate.</p>
+  <p style="margin-top:8px"><b>1</b> <m>x^2 + y^2</m> becomes <span class="blank" data-k="r²" data-h="In polar coordinates #x = r cos θ# and #y = r sin θ#. Use #cos^2 θ + sin^2 θ = 1#."></span></p>
+  <p><b>2</b> <m>dA</m> becomes <span class="blank" data-k="r dr dθ" data-h="A small polar tile has sides #dr# and #r dθ#. Multiply them."></span></p>
+  <p><b>3</b> <m>∫_0^1 r^3 dr =</m> <span class="blank" data-k="1/4" data-h="#r^3# has antiderivative #\frac{r^4}{4}#. Put in 1, then subtract the value at 0."></span></p>
+  <p><b>4</b> Times <m>2π</m>: <span class="blank" data-k="π/2" data-h="The angle goes all the way round, #2π#. Multiply it by step 3."></span></p>
   <div class="picks"><button>r²</button><button>1/4</button><button>dr dθ</button><button>π/2</button><button>r dr dθ</button><button>1/3</button></div>
   <p class="done">The answer is π/2: less than the floor area π, since r² is below 1 inside.</p>
  </div>

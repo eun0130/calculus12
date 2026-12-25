@@ -200,11 +200,11 @@
 <!-- 9 together and mistakes -->
 <section class="pg" data-t="01 Together and mistakes" data-ep="1">
  <div class="together"><div class="tag">Together</div>
-  <p>Solve <m>y′ = 3y</m> with <m>y(0) = 2</m>. Tap a tile, then a box.</p>
-  <p style="margin-top:8px"><b>1</b> Sort: <span class="blank" data-k="dy/y"></span> <m>= 3 dx</m></p>
-  <p><b>2</b> Integrate: <span class="blank" data-k="ln|y|"></span> <m>= 3x + C</m></p>
-  <p><b>3</b> Undo ln: <m>y =</m> <span class="blank" data-k="Ae³ˣ"></span></p>
-  <p><b>4</b> Start value: <m>A =</m> <span class="blank" data-k="2"></span></p>
+  <p><b>Goal:</b> solve <m>y′ = 3y</m> with <m>y(0) = 2</m>: find the function <m>y</m> that grows at 3 times its own size and starts at 2. Plan: sort <m>y</m> and <m>x</m> apart, integrate, undo ln, use the start.</p>
+  <p style="margin-top:8px"><b>1</b> Sort: <span class="blank" data-k="dy/y" data-h="Write #y′ = \frac{dy}{dx}#. Divide by #y# and multiply by #dx#, so all #y# is on the left."></span> <m>= 3 dx</m></p>
+  <p><b>2</b> Integrate: <span class="blank" data-k="ln|y|" data-h="Which function of #y# has slope #\frac{1}{y}#? Keep the bars, since #y# could be negative."></span> <m>= 3x + C</m></p>
+  <p><b>3</b> Undo ln: <m>y =</m> <span class="blank" data-k="Ae³ˣ" data-h="Raise #e# to both sides: #|y| = e^C · e^{3x}#. Call the constant in front #A#."></span></p>
+  <p><b>4</b> Start value: <m>A =</m> <span class="blank" data-k="2" data-h="At #x = 0#, #e^0 = 1#, so #y(0) = A#. Use the start value."></span></p>
   <div class="picks"><button>ln|y|</button><button>2</button><button>y dy</button><button>Ae³ˣ</button><button>dy/y</button><button>e³ˣ + A</button></div>
   <p class="done">y = 2e³ˣ. Check: y′ = 6e³ˣ = 3y.</p></div>
  <div class="cm">
@@ -346,11 +346,11 @@
 <!-- 16 mistake -->
 <section class="pg" data-t="02 Together and mistakes" data-ep="2">
  <div class="together"><div class="tag">Together</div>
-  <p>Solve <m>y′ + 4y = 8</m>. Tap a tile, then a box.</p>
-  <p style="margin-top:8px"><b>1</b> <m>μ =</m> <span class="blank" data-k="e⁴ˣ"></span></p>
-  <p><b>2</b> Left side becomes <span class="blank" data-k="(e⁴ˣy)′"></span></p>
-  <p><b>3</b> Right side becomes <span class="blank" data-k="8e⁴ˣ"></span></p>
-  <p><b>4</b> So <m>y =</m> <span class="blank" data-k="2 + Ce⁻⁴ˣ"></span></p>
+  <p><b>Goal:</b> solve <m>y′ + 4y = 8</m>: find every function <m>y</m> that fits. Plan: multiply by the helper <m>μ</m> (“mu”, the integrating factor), integrate both sides, then get <m>y</m> alone.</p>
+  <p style="margin-top:8px"><b>1</b> <m>μ =</m> <span class="blank" data-k="e⁴ˣ" data-h="The rule is #μ = e^{∫p dx}#, where #p# is the number in front of #y#."></span></p>
+  <p><b>2</b> Left side becomes <span class="blank" data-k="(e⁴ˣy)′" data-h="The product rule backwards: #μy′ + 4μy# is the slope of #μ# times #y#."></span></p>
+  <p><b>3</b> Right side becomes <span class="blank" data-k="8e⁴ˣ" data-h="Multiply the right side 8 by #μ# from step 1."></span></p>
+  <p><b>4</b> So <m>y =</m> <span class="blank" data-k="2 + Ce⁻⁴ˣ" data-h="Integrate step 3 and add #C#: #e^{4x}y = 2e^{4x} + C#. Then divide every term by #e^{4x}#."></span></p>
   <div class="picks"><button>8</button><button>e⁴ˣ</button><button>2 + Ce⁻⁴ˣ</button><button>(e⁴ˣy)′</button><button>8e⁴ˣ</button><button>2 + C</button></div>
   <p class="done">e⁴ˣy = 2e⁴ˣ + C, so y = 2 + Ce⁻⁴ˣ. It tends to 2.</p></div>
  <div class="cm">
@@ -486,10 +486,10 @@
 <!-- 23 mistake -->
 <section class="pg" data-t="03 Together and mistakes" data-ep="3">
  <div class="together"><div class="tag">Together</div>
-  <p><m>y″ + 6y′ + 9y = 0</m>. Tap a tile, then a box.</p>
-  <p style="margin-top:8px"><b>1</b> Characteristic equation: <span class="blank" data-k="r² + 6r + 9 = 0"></span></p>
-  <p><b>2</b> Only root: <m>r =</m> <span class="blank" data-k="−3"></span></p>
-  <p><b>3</b> <m>y =</m> <span class="blank" data-k="(A + Bx)e⁻³ˣ"></span></p>
+  <p><b>Goal:</b> solve <m>y″ + 6y′ + 9y = 0</m>: find every function <m>y</m> that fits. Plan: turn it into a number equation in <m>r</m>, solve it, then build <m>y</m>.</p>
+  <p style="margin-top:8px"><b>1</b> Characteristic equation: <span class="blank" data-k="r² + 6r + 9 = 0" data-h="Try #y = e^{rx}#: swap #y″# for #r^2#, #y′# for #r#, and #y# for 1."></span></p>
+  <p><b>2</b> Only root: <m>r =</m> <span class="blank" data-k="−3" data-h="Factor step 1: it is a perfect square, #(r + ?)^2 = 0#."></span></p>
+  <p><b>3</b> <m>y =</m> <span class="blank" data-k="(A + Bx)e⁻³ˣ" data-h="A repeated root needs two different solutions: #e^{rx}# and #x e^{rx}#, each with its own constant."></span></p>
   <div class="picks"><button>3</button><button>(A + Bx)e⁻³ˣ</button><button>r² + 6r + 9 = 0</button><button>Ae⁻³ˣ + Be⁻³ˣ</button><button>−3</button></div>
   <p class="done">Two letters, two different solutions: e⁻³ˣ and xe⁻³ˣ.</p></div>
  <div class="cm">
@@ -614,10 +614,10 @@
 <!-- 30 together mistake -->
 <section class="pg" data-t="04 Together and mistakes" data-ep="4">
  <div class="together"><div class="tag">Together</div>
-  <p><m>A = [3, 1; 1, 3]</m>. Find the solutions. Tap a tile, then a box.</p>
-  <p style="margin-top:8px"><b>1</b> Trace <m>=</m> <span class="blank" data-k="6"></span>, det <m>=</m> <span class="blank" data-k="8"></span></p>
-  <p><b>2</b> Eigenvalues: <span class="blank" data-k="4 and 2"></span></p>
-  <p><b>3</b> Vector for 4: <span class="blank" data-k="(1, 1)"></span></p>
+  <p><b>Goal:</b> solve the system <m>x′ = Ax</m> with <m>A = [3, 1; 1, 3]</m>: two amounts that change together. Plan: find the trace and det, then the eigenvalues (growth rates) and their vectors (directions).</p>
+  <p style="margin-top:8px"><b>1</b> Trace <m>=</m> <span class="blank" data-k="6" data-h="The trace is the sum of the diagonal entries: #3 + 3#."></span>, det <m>=</m> <span class="blank" data-k="8" data-h="det of #[a, b; c, d]# is #ad − bc#: here #3 · 3 − 1 · 1#."></span></p>
+  <p><b>2</b> Eigenvalues: <span class="blank" data-k="4 and 2" data-h="Solve #λ^2 − 6λ + 8 = 0#: two numbers with sum 6 and product 8."></span></p>
+  <p><b>3</b> Vector for 4: <span class="blank" data-k="(1, 1)" data-h="Find #v# with #Av = 4v#. The top row says #3a + b = 4a#."></span></p>
   <div class="picks"><button>(1, −1)</button><button>8</button><button>4 and 2</button><button>10</button><button>(1, 1)</button><button>6</button></div>
   <p class="done">x = C₁e⁴ᵗ(1, 1) + C₂e²ᵗ(1, −1).</p></div>
  <div class="cm">
