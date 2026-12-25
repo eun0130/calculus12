@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Geology U7: Hydrogeology</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=STIX+Two+Text:ital,wght@0,500;1,500&family=Bangers&display=swap">
+<link rel="stylesheet" href="book.css">
+<style>
+/* this chapter only (shared look: book.css) */
+.cover{background:linear-gradient(160deg,#123a5c,#2b7fb0 55%,#ffd98a)}
+.mapc em{margin-left:auto;color:var(--dim);font-style:normal;white-space:nowrap}
+.mapc b i{font-style:normal}
+.tblx td,.tblx th{font-family:Inter,sans-serif;font-size:13px}
+.together .blank,.picks button{font-family:Inter,sans-serif;font-size:14px}
+.pg p.t{font-size:15px}
+.board p{margin-top:8px}
+.ex h4 .m,.ex h4 .m span{color:inherit;font-weight:inherit;margin:0}
+.geolu7go{font-size:13px;font-weight:700}
+</style>
+</head>
+<body>
+<div id="book">
+
+<!-- 1 -->
+<section class="pg" data-t="Cover">
+ <div class="cm cover">
+  <span class="six">U7</span>
+  <span class="ep">GEOLOGY · UNIVERSITY YEAR 2<br>APPLIED GEOLOGY</span>
+  <h1>Hydro­geology</h1>
+  <p style="color:#1d2433;font-weight:700">Clean water from the ground</p>
+  <svg class="fig" viewBox="0 0 360 180" id="geolu7_cover"></svg>
+ </div>
+ <div class="quote">Fuel leaks into gravel 500 m from your well. Will it arrive in a week, in five years, or never?<small>You will be able to estimate it, and say how sure you are.</small></div>
+ <div class="cast">
+  <div><svg viewBox="0 0 80 80" data-who="j" data-mood="happy"></svg><span><b>Jun</b><br>Knows what an aquifer is. Now wants numbers.</span></div>
+  <div><svg viewBox="0 0 80 80" data-who="d" data-mood="point"></svg><span><b>Professor Delta</b><br>A cat shaped like Δ. Water moves when Δh is not zero.</span></div>
+ </div>
+ <div class="mapc">
+  <div><b>?</b><span>Get ready</span><em data-go="Get ready"></em></div>
+  <div><b>01</b><span>Groundwater flow</span><em data-go="01"></em></div>
+  <div><b><i style="color:var(--blue)">⚙</i></b><span>Tech tool: pump a well</span><em data-go="Tech tool: pump"></em></div>
+  <div><b><i style="color:var(--teal)">✎</i></b><span>Together: test an aquifer</span><em data-go="Together"></em></div>
+  <div><b>02</b><span>Contamination</span><em data-go="02"></em></div>
+  <div><b><i style="color:var(--blue)">⚙</i></b><span>Tech tool: chase a plume</span><em data-go="Tech tool: chase"></em></div>
+  <div><b><i style="color:var(--coral)">✦</i></b><span>Explore: Abbotsford–Sumas</span><em data-go="Explore"></em></div>
+  <div><b><i style="color:var(--violet)">✔</i></b><span>Review and boss battle</span><em data-go="Review"></em></div>
+ </div>
+ <p style="font-size:13.5px;text-align:center"><a href="geolu6.html">← Chapter U6</a> · <a href="geolu8.html">Chapter U8 →</a> · <a href="geol12.html#p16">Geology 12: aquifers and wells</a></p>
+ <div class="hint">Swipe left or tap Next →</div>
+</section>
+
+<!-- 2 -->
+<section class="pg" data-t="Get ready">
+ <div class="cm"><span class="nar">A new stage: Year 2, applied geology</span>
+  <div class="say j" data-mood="proud"><div>Water table, aquifer, Darcy’s sand. Geology 12 done!</div></div>
+  <div class="say d" data-mood="point"><div>Now we predict: <b>which way, how fast, how much</b>, and what travels with the water. Six checks.</div></div></div>
+ <div class="ready"><div class="from">Geology 12 · water table</div><h4>1 &nbsp;What is the water table?</h4><div class="part"><button class="reveal" data-a="The top of the saturated zone, where every pore is full.">Show answer</button> <a class="geolu7go" href="geol12.html#p16">Rusty?</a></div></div>
+ <div class="ready"><div class="from">Geology 12 · layers</div><h4>2 &nbsp;Aquifer or aquitard: thick clay?</h4><div class="part"><button class="reveal" data-a="Aquitard: it passes water only very slowly. An aquifer under it is confined.">Show answer</button> <a class="geolu7go" href="geol12.html#p17">Rusty?</a></div></div>
+ <div class="ready"><div class="from">Geology 12 · Darcy</div><h4>3 &nbsp;Double the water-level drop along the same sand tube. What happens to the flow?</h4><div class="part"><button class="reveal" data-a="It doubles: #Q = K A \frac{Δh}{L}#.">Show answer</button> <a class="geolu7go" href="geol12.html#p18">Rusty?</a></div></div>
+ <div class="ready"><div class="from">U4 · pore pressure</div><h4>4 &nbsp;Water pressure 10 m below a still water surface?</h4><div class="part"><button class="reveal" data-a="#p = ρgψ = 1000 × 9.8 × 10 = 98 000# Pa = 98 kPa.">Show answer</button> <a class="geolu7go" href="geolu4.html#p6">Rusty?</a></div></div>
+ <div class="ready"><div class="from">Calculus · gradient</div><h4>5 &nbsp;Which way does the gradient <m>∇h</m> point?</h4><div class="part"><button class="reveal" data-a="Toward the fastest increase of h, at right angles to the contour lines.">Show answer</button> <a class="geolu7go" href="u9.html#p24">Rusty?</a></div></div>
+ <div class="ready"><div class="from">Calculus · integrals</div><h4>6 &nbsp;Find <m>∫_{10}^{100} \frac{dr}{r}</m>.</h4><div class="part"><button class="reveal" data-a="#ln 100 − ln 10 = ln 10 ≈ 2.303#.">Show answer</button> <a class="geolu7go" href="w10.html#p7">Rusty?</a></div></div>
+</section>
+
+<!-- 3 -->
+<section class="pg" data-t="01 Groundwater flow" data-ep="1">
+ <div class="strip"><div class="n">01</div><div><small>Episode 1 <span class="stars" data-ep="1"></span></small><h1>Groundwater flow</h1></div></div>
+ <div class="goal"><b>Learning<br>goal</b><div>Measure hydraulic head, use Darcy’s law, read a flow net, and predict what a pumping well does.</div></div>
+ <p class="lead">Wells, dams, mines and clean-up jobs all start with one question: where is the water going?</p>
+ <div class="cm"><span class="nar">A farm in the Fraser Valley (made-up visit)</span>
+  <svg class="fig" viewBox="0 0 360 160" id="geolu7_farm"></svg>
+  <div class="say j" data-mood="confused"><div>Two pipes side by side. The deeper one has <b>higher</b> water in it. So water flows down into it?</div></div>
+  <div class="say d" data-mood="point"><div>The other way round: it is coming <b>up</b>. Let’s build the tool that shows why.</div></div></div>
+ <div class="think"><div class="tag">Think first</div>
+  <div class="q"><b>1</b><div>In a still swimming pool, pressure is higher at the bottom. Does water flow from bottom to top? <button class="reveal" data-a="No. The extra pressure only holds up the water above. Pressure alone does not tell you the flow.">Answer</button></div></div>
+  <div class="q"><b>2</b><div>A garden hose lies flat. What must differ between its two ends for water to move? <button class="reveal" data-a="The energy of the water, seen as a difference in the height it would rise to in an upright tube.">Answer</button></div></div></div>
+</section>
+
+<!-- 4 -->
+<section class="pg" data-t="01 Hydraulic head" data-ep="1">
+ <h2 class="sec">Head: the height water wants to reach</h2>
+ <p class="t">A <b>piezometer</b> is a narrow pipe open only at its lower end (the <b>screen</b>). Water rises in it until it balances the pressure at the screen.</p>
+ <svg class="fig" viewBox="0 0 360 220" id="geolu7_head"></svg>
+ <div class="cap">Heights above sea level. Still water in the pipe shows the head at the screen.</div>
+ <div class="board"><h4>Exact definitions</h4>
+  <span class="m eq">h = z + ψ, &nbsp; ψ = \frac{p}{ρ g}</span>
+  <small><m>h</m> = <b>hydraulic head</b> (m); <m>z</m> = <b>elevation head</b>, the height of the screen; <m>ψ</m> = <b>pressure head</b>, the height of water in the pipe above the screen; <m>p</m> = water pressure.</small></div>
+ <div class="proof"><h4>Why: head is energy per weight</h4><ol>
+  <li>A kilogram of water at height <m>z</m> and pressure <m>p</m> stores energy <m>g z + \frac{p}{ρ}</m>.</li>
+  <li>Divide by <m>g</m>: <m>h = z + \frac{p}{ρ g}</m>, a length.</li>
+  <li>The speed term <m>\frac{v^2}{2g}</m> is far too small to matter underground.</li>
+  <li>Friction in the pores uses energy, so water moves from high <m>h</m> to low <m>h</m>.</li></ol><div class="qed">∎</div></div>
+ <div class="see"><b>See</b> Still water: go 3 m deeper, <m>z</m> drops 3 m and <m>ψ</m> rises 3 m. <m>h</m> is unchanged, so nothing flows.</div>
+</section>
+
+<!-- 5 -->
+<section class="pg" data-t="01 Darcy’s law" data-ep="1">
+ <h2 class="sec">Darcy’s law, grown up</h2>
+ <p class="t">Geology 12 wrote <a href="geol12.html#p18"><m>Q = K A \frac{Δh}{L}</m></a>. Shrink <m>L</m> to nothing and the slope becomes a derivative. In 3D it is the <a href="u9.html#p24">gradient</a>.</p>
+ <div class="board"><h4>Darcy’s law</h4>
+  <span class="m eq">q = −K ∇h &nbsp; (1D: q = −K \frac{dh}{dx})</span>
+  <span class="m eq">v = \frac{q}{n_e}</span>
+  <small><m>q = Q ÷ A</m> = <b>specific discharge</b> (Darcy flux, m/s); <m>K</m> = <b>hydraulic conductivity</b> (m/s); <m>n_e</m> = <b>effective porosity</b>, the share of the volume the water really moves through; <m>v</m> = average water speed. The minus sign means downhill in head.</small></div>
+ <p class="t"><b>How we know:</b> Darcy’s sand tubes (1856). <m>K</m> depends on rock <b>and</b> fluid: <m>K = \frac{k ρ g}{μ}</m>, with <m>k</m> the <b>permeability</b> (m², the rock alone) and <m>μ</m> the viscosity.</p>
+ <svg class="fig" viewBox="0 0 360 200" id="geolu7_k"></svg>
+ <div class="cap">Typical ranges of <m>K</m> in m/s, rounded (Freeze and Cherry, 1979). Each step to the right is 10 times bigger.</div>
+ <div class="side tip"><b>Layer</b><span>A layer of thickness <m>b</m> has <b>transmissivity</b> <m>T = Kb</m> (m²/s): the flow through a 1 m wide strip when the gradient is 1.</span></div>
+ <div class="side"><b>Limit</b><span>Darcy’s law holds for slow, smooth flow. Fast flow in big cave passages in limestone breaks it.</span></div>
+</section>
+
+<!-- 6 -->
+<section class="pg" data-t="01 The Laplace equation" data-ep="1">
+ <h2 class="sec">Nothing piles up: Laplace</h2>
+ <p class="t">Take a small box of saturated ground. In <b>steady</b> flow nothing changes with time, so water in = water out.</p>
+ <svg class="fig" viewBox="0 0 360 180" id="geolu7_box"></svg>
+ <div class="proof"><h4>Why: balance the box</h4><ol>
+  <li>Extra flow leaving across x: <m>\frac{∂q_x}{∂x}</m> per unit volume. Across z: <m>\frac{∂q_z}{∂z}</m>.</li>
+  <li>Balance: <m>\frac{∂q_x}{∂x} + \frac{∂q_z}{∂z} = 0</m> (the <a href="u11.html#p23">divergence</a> is zero).</li>
+  <li>Put in <m>q = −K∇h</m>, with the same <m>K</m> everywhere and in every direction.</li></ol><div class="qed">∎</div></div>
+ <div class="board"><h4>Laplace’s equation (steady flow)</h4>
+  <span class="m eq">\frac{∂^2 h}{∂x^2} + \frac{∂^2 h}{∂z^2} = 0</span></div>
+ <p class="t">It says: <b>each point’s head is the average of its neighbours</b>. No peaks or pits of head inside the ground.</p>
+ <table class="tbl tblx"><tr><th></th><th>12.0</th><th></th></tr><tr><td>13.0</td><td><b>h = ?</b></td><td>11.0</td></tr><tr><th></th><th>12.0</th><th></th></tr></table>
+ <div class="see"><b>See</b> On a square grid, <m>h ≈ \frac{13.0 + 11.0 + 12.0 + 12.0}{4} = 12.0</m> m. Computers solve big grids by repeating this average.</div>
+</section>
+
+<!-- 7 -->
+<section class="pg" data-t="01 Flow nets" data-ep="1">
+ <h2 class="sec">Draw the answer: flow nets</h2>
+ <p class="t">An <b>equipotential line</b> joins equal head. A <b>flow line</b> is the path of water. In uniform ground they cross at right angles, because flow follows <m>−∇h</m> (<a href="u9.html#p25">across the contours</a>).</p>
+ <svg class="fig" viewBox="0 0 360 245" id="geolu7_net"></svg>
+ <div class="cap">Seepage under a flat dam (made-up: upstream head 6 m above downstream; curved bedrock below lets no water through).</div>
+ <div class="box"><h4>Drawing rules</h4><div style="font-size:15px">A no-flow boundary (rock, dam base) is a flow line. A pond bed is an equipotential. Make every cell a “curvy square”. Then each <b>flow channel</b> carries the same flow and each <b>step</b> drops the same head.</div></div>
+ <div class="board"><h4>Flow through a net (per metre of dam)</h4>
+  <span class="m eq">Q′ = K H \frac{N_f}{N_d}</span>
+  <small><m>H</m> = total head drop, <m>N_f</m> = number of flow channels, <m>N_d</m> = number of head steps.</small></div>
+ <div class="side"><b>Why</b><span>One square of side <m>a</m>: <m>ΔQ = K × \frac{H/N_d}{a} × a = K\frac{H}{N_d}</m>. The <m>a</m> cancels. Add <m>N_f</m> channels.</span></div>
+</section>
+
+<!-- 8 -->
+<section class="pg" data-t="01 Examples 1–3" data-ep="1">
+ <p class="t">All numbers in the examples are made up for practice.</p>
+ <div class="ex"><h4><span>Example 1</span>Screen A is 10 m above sea level, water stands at 24 m. Screen B, just below, is at 2 m, water at 25 m. Find the pressure heads and the vertical flow.</h4><div class="sol">
+  <b>Solution</b><m>ψ_A = 24 − 10 = 14</m> m, <m>ψ_B = 25 − 2 = 23</m> m.
+  <span class="why">Pressure head = water level − screen.</span>
+  Gradient between screens <m>= \frac{25 − 24}{10 − 2} = 0.125</m>.
+  <span class="why">Compare heads, not pressures.</span>
+  <div class="ans">14 m and 23 m; water flows upward, from B to A</div></div></div>
+ <div class="ex"><h4><span>Example 2</span>Sand: <m>K</m> = 2 × 10⁻⁴ m/s, head drops 2.0 m over 500 m, <m>n_e</m> = 0.25. How long does water take to go 500 m?</h4><div class="sol">
+  <b>Solution</b><m>q = 2 × 10^{−4} × 0.004 = 8 × 10^{−7}</m> m/s.
+  <span class="why">Gradient = 2.0 ÷ 500 = 0.004.</span>
+  <m>v = q ÷ 0.25 = 3.2 × 10^{−6}</m> m/s ≈ 0.28 m/day.
+  <span class="why">Only the pores carry water, so it moves faster than q.</span>
+  <m>500 ÷ 0.276 ≈ 1810</m> days.
+  <div class="ans">about 5 years</div></div></div>
+ <div class="ex"><h4><span>Example 3</span>Under the dam on the flow net page, <m>K</m> = 1 × 10⁻⁵ m/s and the dam is 40 m long. Find the seepage, and the head under the middle of the dam.</h4><div class="sol">
+  <b>Solution</b><m>Q′ = 10^{−5} × 6 × \frac{3}{6} = 3.0 × 10^{−5}</m> m²/s.
+  <span class="why">3 channels, 6 steps.</span>
+  <m>× 40</m> m <m>= 1.2 × 10^{−3}</m> m³/s ≈ 104 m³/day.
+  <span class="why">Multiply by the dam’s length (ends ignored).</span>
+  The middle sits after 3 of 6 steps: 3 m above downstream.
+  <span class="why">That leftover head pushes up on the dam (uplift).</span>
+  <div class="ans">about 104 m³/day; 3 m of head</div></div></div>
+</section>
+
+<!-- 9 -->
+<section class="pg" data-t="01 Practice and mistakes" data-ep="1">
+ <div class="prob"><h4>Problem set 1</h4><div class="parts">
+  <div class="part">(1) Screen at <m>z</m> = 15 m, pressure head 8 m. Head? <button class="reveal" data-a="#h = 15 + 8 = 23# m.">Answer</button></div>
+  <div class="part">(2) Screen at <m>z</m> = 12 m, pressure 49 kPa. Head? <button class="reveal" data-a="#ψ = 49 000 ÷ 9800 = 5.0# m, so #h = 17.0# m.">Answer</button></div>
+  <div class="part">(3) <m>K</m> = 5 × 10⁻⁵ m/s, gradient 0.010. Find <m>q</m>. <button class="reveal" data-a="#q = 5 × 10^{−5} × 0.010 = 5 × 10^{−7}# m/s.">Answer</button></div>
+  <div class="part">(4) Same place, <m>n_e</m> = 0.20. Water speed in m/day? <button class="reveal" data-a="#v = 2.5 × 10^{−6}# m/s, times 86 400 ≈ 0.22 m/day.">Answer</button></div>
+  <div class="part">(5) A net has 4 channels, 10 steps, <m>H</m> = 5 m, <m>K</m> = 2 × 10⁻⁶ m/s. <m>Q′</m>? <button class="reveal" data-a="#2 × 10^{−6} × 5 × \frac{4}{10} = 4 × 10^{−6}# m²/s.">Answer</button></div></div></div>
+ <div class="cm"><span class="nar">Jun reads two gauges</span>
+  <div class="say j" data-mood="proud"><div>Screen C at 2 m reads 206 kPa. A, above it, only 137. So water goes up, from C to A.</div></div>
+  <div class="say d shout" data-mood="facepalm"><div><span class="sfx">Splash!</span> Head! C is only 23 m, A is 24 m. It flows <b>down</b>, from low pressure to high.</div></div></div>
+ <svg class="fig" viewBox="0 0 360 130" id="geolu7_pond"></svg>
+ <div class="warn"><h4>Common mistake: pressure instead of head</h4>
+  <p class="no">Water always flows from high pressure to low pressure.</p>
+  <p class="yes">Water flows from high <b>head</b> to low head.</p>
+  <p style="font-size:14.5px">Tiny check: still pond, 1 m down: <m>h = 9 + 1 = 10</m>; 4 m down: <m>h = 6 + 4 = 10</m>. Pressures differ 4 times, no flow. <b>Rule:</b> add <m>z</m> before you compare.</p></div>
+ <div class="further"><div class="tag">Think further</div>
+  <p>Why does water usually go down under hills and come up under valley streams?</p>
+  <div class="part"><button class="reveal" data-a="The water table is high under hills (high head at the top) and low at streams. Under hills head falls with depth; near streams head rises with depth. These are recharge and discharge areas.">Show idea</button></div></div>
+</section>
+
+<!-- 10 -->
+<section class="pg" data-t="01 Wells: steady pumping" data-ep="1">
+ <h2 class="sec">A pumping well: Thiem</h2>
+ <p class="t">Pumping pulls the head down in a <b>cone of depression</b>. The <b>drawdown</b> <m>s</m> is how far the head has fallen. Take a confined aquifer and wait until the levels near the well stop changing.</p>
+ <svg class="fig" viewBox="0 0 360 200" id="geolu7_thiem"></svg>
+ <div class="proof"><h4>Why: the same water crosses every ring</h4><ol>
+  <li>A ring of radius <m>r</m> around the well has area <m>2πrb</m>.</li>
+  <li>Darcy: <m>Q = K (2πrb) \frac{dh}{dr}</m> (head rises outward).</li>
+  <li><a href="u12.html#p4">Separate</a>: <m>dh = \frac{Q}{2πT} \frac{dr}{r}</m>, with <m>T = Kb</m>.</li>
+  <li>Integrate from <m>r_1</m> to <m>r_2</m>; <m>∫\frac{dr}{r}</m> is <a href="w10.html#p7">ln r</a>.</li></ol><div class="qed">∎</div></div>
+ <div class="board"><h4>Thiem equation</h4>
+  <span class="m eq">h_2 − h_1 = s_1 − s_2 = \frac{Q}{2πT} ln \frac{r_2}{r_1}</span>
+  <small><m>Q</m> = pumping rate (m³/s). Assumes: confined, uniform, flat layer of wide extent; well screened through the whole layer; steady flow. G. Thiem, 1906.</small></div>
+ <div class="see"><b>See</b> Far rings are wide, so water moves slowly there and the head slope is gentle. Near the well the cone is steep.</div>
+</section>
+
+<!-- 11 -->
+<section class="pg" data-t="01 Wells: Theis" data-ep="1">
+ <h2 class="sec">The cone grows with time: Theis</h2>
+ <p class="t">At first the pumped water comes out of <b>storage</b>: the water expands a little and the aquifer skeleton squeezes. <b>Storativity</b> <m>S</m> = volume released per square metre for 1 m drop in head. Freeze and Cherry give about 0.005 or less for confined aquifers, and about 0.01 to 0.30 for unconfined ones (pores drain).</p>
+ <div class="board"><h4>Flow with storage, around a well</h4>
+  <span class="m eq">\frac{∂^2 h}{∂r^2} + \frac{1}{r} \frac{∂h}{∂r} = \frac{S}{T} \frac{∂h}{∂t}</span>
+  <small>Laplace’s left side, plus a term for water leaving storage. It has the same form as heat spreading through a plate.</small></div>
+ <div class="board"><h4>Theis solution (1935)</h4>
+  <span class="m eq">s = \frac{Q}{4πT} W(u), &nbsp; u = \frac{r^2 S}{4 T t}</span>
+  <small><m>W(u) = ∫_u^∞ \frac{e^{−y}}{y} dy</m> is the <b>well function</b>. <m>t</m> = time since pumping began.</small></div>
+ <svg class="fig" viewBox="0 0 360 180" id="geolu7_w"></svg>
+ <table class="tbl tblx"><tr><th>u</th><td>1</td><td>0.1</td><td>0.01</td><td>0.001</td><td>0.0001</td></tr><tr><th>W</th><td>0.219</td><td>1.82</td><td>4.04</td><td>6.33</td><td>8.63</td></tr></table>
+ <div class="box"><h4>Cooper–Jacob shortcut</h4><div style="font-size:15px">For small <m>u</m> (below about 0.01): <m>W ≈ −0.5772 − ln u</m>. So <m>s</m> rises by the same amount <m>Δs = \frac{2.303 Q}{4πT}</m> every time <m>t</m> grows 10 times. Measure that step and you have <m>T</m>.</div></div>
+</section>
+
+<!-- 12 tool -->
+<section class="pg tool" data-t="Tech tool: pump a well" data-ep="1">
+ <div class="strip"><div class="n">⚙</div><div><small>Simulation</small><h1>Pump a well</h1></div></div>
+ <p class="t">A made-up confined aquifer, drawn from the Theis equation. The curve is drawdown at each distance.</p>
+ <svg class="fig" viewBox="0 0 360 210" id="geolu7_sim"></svg>
+ <label for="geolu7Q">pumping Q: <span id="geolu7Qv">10</span> L/s</label>
+ <input type="range" id="geolu7Q" min="2" max="20" step="1" value="10">
+ <label for="geolu7T">transmissivity T: <span id="geolu7Tv">5</span> × 10⁻³ m²/s</label>
+ <input type="range" id="geolu7T" min="1" max="20" step="1" value="5">
+ <label for="geolu7S">storativity S: <span id="geolu7Sv">0.0002</span></label>
+ <input type="range" id="geolu7S" min="0" max="5" step="1" value="2">
+ <label for="geolu7D">time pumping: <span id="geolu7Dv">1 day</span></label>
+ <input type="range" id="geolu7D" min="0" max="5" step="1" value="2">
+ <div class="read">
+  <div>u at 50 m<b id="geolu7U">0.00029</b></div>
+  <div>W(u) at 50 m<b id="geolu7W">7.57</b></div>
+  <div style="grid-column:1/3">drawdown at 50 m<b id="geolu7s">1.20 m</b></div></div>
+ <div class="cm"><div class="say j" data-mood="wow"><div>Ten times longer only adds a fixed step. The cone slows down!</div></div>
+  <div class="say d" data-mood="point"><div>Now shrink <b>S</b>: the cone reaches far sooner. Little storage, big reach.</div></div></div>
+</section>
+
+<!-- 13 -->
+<section class="pg" data-t="01 Examples 4–6" data-ep="1">
+ <p class="t">Made-up aquifers again. Watch the units: 10 L/s = 0.010 m³/s.</p>
+ <div class="ex"><h4><span>Example 4</span>Steady pumping at 0.020 m³/s. Drawdown is 1.80 m at 10 m and 0.90 m at 100 m. Find <m>T</m>.</h4><div class="sol">
+  <b>Solution</b><m>T = \frac{Q ln(r_2/r_1)}{2π (s_1 − s_2)}</m>
+  <span class="why">Thiem, solved for T.</span>
+  <m>T = \frac{0.020 × 2.303}{2π × 0.90} ≈ 8.1 × 10^{−3}</m> m²/s.
+  <span class="why">ln(100 ÷ 10) = ln 10. Natural log!</span>
+  <div class="ans">about 8.1 × 10⁻³ m²/s</div></div></div>
+ <div class="ex"><h4><span>Example 5</span><m>Q</m> = 0.010 m³/s, <m>T</m> = 5 × 10⁻³ m²/s, <m>S</m> = 2 × 10⁻⁴. Drawdown 50 m away after 1 day?</h4><div class="sol">
+  <b>Solution</b><m>u = \frac{r^2 S}{4Tt} = \frac{0.50}{1728} = 2.89 × 10^{−4}</m>
+  <span class="why">Top: 50² × 0.0002. Bottom: 4 × 0.005 × 86 400 (seconds in a day).</span>
+  <m>W ≈ −0.5772 − ln u ≈ 7.57</m>
+  <span class="why">u is below 0.01, so the shortcut is fine.</span>
+  <m>s = \frac{0.010}{4π × 0.005} × 7.57 = 0.159 × 7.57</m>
+  <div class="ans">about 1.20 m</div></div></div>
+ <div class="ex"><h4><span>Example 6</span>A second identical well starts at the same moment, 100 m from the same spot. Total drawdown there after 1 day?</h4><div class="sol">
+  <b>Solution</b><m>u_2 = 4 × u = 1.16 × 10^{−3}</m>, <m>W ≈ 6.19</m>.
+  <span class="why">Twice the distance, 4 times u.</span>
+  <m>s_2 = 0.159 × 6.19 ≈ 0.98</m> m.
+  <span class="why">Each well alone.</span>
+  <m>s = 1.205 + 0.985</m>
+  <span class="why">Superposition: the equation is linear, so drawdowns add.</span>
+  <div class="ans">about 2.19 m</div></div></div>
+</section>
+
+<!-- 14 -->
+<section class="pg" data-t="Together: test an aquifer" data-ep="1">
+ <div class="together"><div class="tag">Together</div>
+  <p><b>Goal:</b> find the drawdown a neighbour’s well 40 m away will feel. Plan: get <m>T</m> from two observation wells, then step from 20 m out to 40 m.</p>
+  <p style="font-size:14px">Steady pumping at <m>Q</m> = 0.012 m³/s. Drawdown 1.50 m at 20 m and 0.80 m at 80 m (made-up test).</p>
+  <p><b>1</b> <m>ln(80/20) = ln 4</m> = <span class="blank" data-k="1.386" data-h="Natural log of 4, not log base 10."></span></p>
+  <p><b>2</b> <m>T = \frac{0.012 × 1.386}{2π × (1.50 − 0.80)}</m> ≈ <span class="blank" data-k="3.8 × 10⁻³" data-h="Top is about 0.0166, bottom about 4.40."></span> m²/s</p>
+  <p><b>3</b> Drop from 20 m to 40 m: <m>\frac{Q}{2πT} ln 2</m> = <span class="blank" data-k="0.35 m" data-h="ln 2 is half of ln 4, so it is half of the 0.70 m drop."></span></p>
+  <p><b>4</b> Drawdown at 40 m = <span class="blank" data-k="1.15 m" data-h="Farther from the well means less drawdown: subtract from 1.50."></span></p>
+  <div class="picks"><button>0.35 m</button><button>0.602</button><button>1.15 m</button><button>1.386</button><button>1.85 m</button><button>3.8 × 10⁻³</button><button>8.7 × 10⁻³</button></div>
+  <p class="done">1.15 m. Note: halfway in metres would be 50 m, but drawdown is straight against ln r, not r.</p></div>
+ <svg class="fig" viewBox="0 0 360 190" id="geolu7_tog"></svg>
+ <div class="prob"><h4>Problem set 2</h4><div class="parts">
+  <div class="part">(1) Steady, <m>Q</m> = 0.005 m³/s, <m>T</m> = 2 × 10⁻³ m²/s. Head difference between 10 m and 40 m? <button class="reveal" data-a="#\frac{0.005}{2π × 0.002} × ln 4 = 0.398 × 1.386 ≈ 0.55# m.">Answer</button></div>
+  <div class="part">(2) <m>r</m> = 20 m, <m>S</m> = 10⁻⁴, <m>T</m> = 10⁻³ m²/s, <m>t</m> = 1 h. Find <m>u</m> and <m>W</m>. <button class="reveal" data-a="#u = \frac{400 × 10^{−4}}{4 × 10^{−3} × 3600} ≈ 0.0028#, #W ≈ 5.31#.">Answer</button></div>
+  <div class="part">(3) In the Theis equation, you double <m>Q</m>. What happens to <m>s</m>? <button class="reveal" data-a="It doubles everywhere. s is proportional to Q.">Answer</button></div>
+  <div class="part">(4) <m>s</m> grows 0.40 m per tenfold time at <m>Q</m> = 0.012 m³/s. <m>T</m>? <button class="reveal" data-a="#T = \frac{2.303 × 0.012}{4π × 0.40} ≈ 5.5 × 10^{−3}# m²/s.">Answer</button></div></div></div>
+ <div class="warn"><h4>Common mistake: log instead of ln</h4>
+  <p class="no">In Example 4 use log(100 ÷ 10) = 1: <m>T</m> = 3.5 × 10⁻³.</p>
+  <p class="yes">Use ln 10 = 2.303: <m>T</m> = 8.1 × 10⁻³ m²/s.</p>
+  <p style="font-size:14.5px">Tiny check: the two answers differ by exactly 2.303 times. <b>Rule:</b> <m>∫\frac{dr}{r}</m> gives the natural log.</p></div>
+</section>
+
+<!-- 15 -->
+<section class="pg" data-t="02 Contamination" data-ep="2">
+ <div class="strip"><div class="n">02</div><div><small>Episode 2 <span class="stars" data-ep="2"></span></small><h1>Contamination</h1></div></div>
+ <div class="goal"><b>Learning<br>goal</b><div>Explain how a dissolved pollutant is carried, spread and delayed, estimate when it arrives, and plan how to catch it.</div></div>
+ <p class="lead">Water is slow and out of sight, so a leak can travel for years before anyone tastes it.</p>
+ <div class="cm"><span class="nar">A buried fuel tank (made-up site)</span>
+  <svg class="fig" viewBox="0 0 360 180" id="geolu7_tank"></svg>
+  <div class="say j" data-mood="wow"><div>One leak, and three different behaviours!</div></div>
+  <div class="say d" data-mood="point"><div>Some floats, some sinks, some <b>dissolves</b> and rides with the water. We follow the dissolved part.</div></div></div>
+ <table class="tbl tblx"><tr><th>source</th><th>examples</th></tr>
+  <tr><td>point source</td><td>leaking tank, spill, septic system</td></tr>
+  <tr><td>spread-out (non-point) source</td><td>fertiliser and manure on fields, road salt</td></tr>
+  <tr><td><b>LNAPL</b>, lighter than water, does not mix</td><td>gasoline, diesel: floats on the water table</td></tr>
+  <tr><td><b>DNAPL</b>, denser than water, does not mix</td><td>many chlorinated solvents: sink below it</td></tr></table>
+ <div class="think"><div class="tag">Think first</div>
+  <div class="q"><b>1</b><div>Drop ink into a slow stream in sand. Does the blob stay the same size? <button class="reveal" data-a="No. It stretches and widens as it travels, and its darkest point fades.">Answer</button></div></div></div>
+</section>
+
+<!-- 16 -->
+<section class="pg" data-t="02 Carried and spread" data-ep="2">
+ <h2 class="sec">Advection and dispersion</h2>
+ <div class="board"><h4>Exact definitions</h4>
+  <b style="color:#ffe48a">Concentration</b> <m>C</m>: mass of pollutant per volume of water (mg/L).<br>
+  <b style="color:#ffe48a">Advection</b>: being carried along at the water speed <m>v = q ÷ n_e</m>.<br>
+  <b style="color:#ffe48a">Mechanical dispersion</b>: spreading because water takes faster and slower paths.<br>
+  <b style="color:#ffe48a">Diffusion</b>: spreading from random molecular motion, even in still water.
+  <span class="m eq">D = α_L v + D_e</span>
+  <small><m>D</m> = <b>dispersion coefficient</b> (m²/day) along the flow; <m>α_L</m> = <b>dispersivity</b> (m); <m>D_e</m> = effective diffusion, tiny except in clay.</small></div>
+ <svg class="fig" viewBox="0 0 360 150" id="geolu7_paths"></svg>
+ <div class="cap">Why paths differ: faster in wide pores, faster mid-pore, and some routes are longer.</div>
+ <svg class="fig" viewBox="0 0 360 190" id="geolu7_pulse"></svg>
+ <div class="cap">One short spill, <m>v</m> = 0.5 m/day, <m>D</m> = 5 m²/day (made-up). The centre moves with <m>vt</m>; the width grows like <m>\sqrt{2Dt}</m>.</div>
+ <div class="see"><b>See</b> At 200 days the centre is at 100 m and the spread <m>σ = \sqrt{2 × 5 × 200} ≈ 45</m> m.</div>
+ <div class="side tip"><b>Scale</b><span>Field dispersivity tends to grow with the size of the plume, because bigger plumes meet bigger sand and clay patches. It is the least certain number here.</span></div>
+</section>
+
+<!-- 17 -->
+<section class="pg" data-t="02 The transport equation" data-ep="2">
+ <h2 class="sec">One equation for a plume</h2>
+ <div class="proof"><h4>Why: count the pollutant in a thin slice</h4><ol>
+  <li>Mass crossing 1 m² of ground per day: <m>J = n_e (v C − D \frac{∂C}{∂x})</m>. Water carries it; spreading moves it from high to low <m>C</m>.</li>
+  <li>The slice gains what enters minus what leaves: <m>n_e \frac{∂C}{∂t} = −\frac{∂J}{∂x}</m></li>
+  <li>With <m>v</m> and <m>D</m> constant, differentiate and cancel <m>n_e</m>.</li></ol><div class="qed">∎</div></div>
+ <div class="board"><h4>Advection–dispersion equation (1D)</h4>
+  <span class="m eq">\frac{∂C}{∂t} = D \frac{∂^2 C}{∂x^2} − v \frac{∂C}{∂x}</span></div>
+ <p class="t"><b>Two useful solutions.</b> A sudden spill of mass <m>M</m> per m² of cross-section gives a bell curve:</p>
+ <span class="m eq">C = \frac{M}{n_e \sqrt{4πDt}} e^{−(x − vt)^2 / (4Dt)}</span>
+ <p class="t">A source that keeps <m>C = C_0</m> at <m>x = 0</m> from time zero gives, to a good approximation far from the source:</p>
+ <span class="m eq">\frac{C}{C_0} ≈ \frac{1}{2} erfc(\frac{x − vt}{2 \sqrt{Dt}})</span>
+ <p class="t"><m>erfc</m> (complementary error function) is an S-shaped step from 2 down to 0. It is the first term of the Ogata–Banks solution (1961).</p>
+ <table class="tbl tblx"><tr><th>a</th><td>−1</td><td>0</td><td>0.5</td><td>0.707</td><td>1</td></tr><tr><th>erfc a</th><td>1.84</td><td>1.00</td><td>0.48</td><td>0.32</td><td>0.16</td></tr></table>
+ <div class="see"><b>See</b> At <m>x = vt</m>: <m>erfc 0 = 1</m>, so <m>C = 0.5 C_0</m>. The half-way front moves exactly with the water.</div>
+</section>
+
+<!-- 18 -->
+<section class="pg" data-t="02 Retardation" data-ep="2">
+ <h2 class="sec">Sticky pollutants lag behind</h2>
+ <p class="t"><b>Sorption</b>: some dissolved chemicals cling to grains, especially to organic matter and clay, and later let go.</p>
+ <svg class="fig" viewBox="0 0 360 140" id="geolu7_sorb"></svg>
+ <div class="proof"><h4>Why: only the dissolved share is moving</h4><ol>
+  <li>In 1 L of ground: <m>n C</m> is dissolved, <m>ρ_b K_d C</m> sits on grains.</li>
+  <li>Dissolved share <m>= \frac{n C}{n C + ρ_b K_d C} = \frac{1}{R}</m>.</li>
+  <li>A molecule moves only while dissolved, so its average speed is <m>v ÷ R</m>.</li></ol><div class="qed">∎</div></div>
+ <div class="board"><h4>Retardation factor</h4>
+  <span class="m eq">R = 1 + \frac{ρ_b K_d}{n}, &nbsp; v_c = \frac{v}{R}</span>
+  <small><m>ρ_b</m> = dry bulk density (kg/L), <m>K_d</m> = <b>distribution coefficient</b> (L/kg), <m>n</m> = porosity. Assumes fast, reversible sorption, in proportion to <m>C</m>. In the transport equation, divide <m>v</m> and <m>D</m> by <m>R</m>.</small></div>
+ <div class="see"><b>See</b> <m>ρ_b</m> = 1.7, <m>K_d</m> = 0.50, <m>n</m> = 0.30: <m>R = 1 + \frac{1.7 × 0.50}{0.30} ≈ 3.8</m>.</div>
+ <div class="side tip"><b>Who lags</b><span>Chloride and nitrate hardly sorb in most aquifers (<m>R ≈ 1</m>). Many metals and oily organic chemicals lag. Some are also broken down by microbes or reactions, which lowers <m>C</m>.</span></div>
+</section>
+
+<!-- 19 tool -->
+<section class="pg tool" data-t="Tech tool: chase a plume" data-ep="2">
+ <div class="strip"><div class="n">⚙</div><div><small>Simulation</small><h1>Chase a plume</h1></div></div>
+ <p class="t">A made-up leak keeps <m>C_0</m> at the source. A well sits 200 m down-flow. Uses the <m>erfc</m> formula (diffusion ignored).</p>
+ <svg class="fig" viewBox="0 0 360 200" id="geolu7_plume"></svg>
+ <label for="geolu7t">time since leak: <span id="geolu7tv">300</span> days</label>
+ <input type="range" id="geolu7t" min="20" max="2000" step="20" value="300">
+ <label for="geolu7v">water speed v: <span id="geolu7vv">0.5</span> m/day</label>
+ <input type="range" id="geolu7v" min="0.1" max="1" step="0.1" value="0.5">
+ <label for="geolu7a">dispersivity α<sub>L</sub>: <span id="geolu7av">10</span> m</label>
+ <input type="range" id="geolu7a" min="1" max="20" step="1" value="10">
+ <label for="geolu7R">retardation R: <span id="geolu7Rv">1</span></label>
+ <input type="range" id="geolu7R" min="1" max="5" step="0.5" value="1">
+ <div class="read">
+  <div>half-way front<b id="geolu7F">150 m</b></div>
+  <div>C/C₀ at the well<b id="geolu7C">0.18</b></div>
+  <div style="grid-column:1/3">well reaches half of C₀ after<b id="geolu7H">400 days</b></div></div>
+ <div class="cm"><div class="say j" data-mood="confused"><div>With big dispersivity, the well gets a taste long before 400 days.</div></div>
+  <div class="say d" data-mood="point"><div>Yes. Safe limits are often a small fraction of <b>C₀</b>, so the early tail matters.</div></div></div>
+</section>
+
+<!-- 20 -->
+<section class="pg" data-t="02 Examples 7–9" data-ep="2">
+ <div class="ex"><h4><span>Example 7</span><m>v</m> = 0.40 m/day, <m>α_L</m> = 5 m. A spill: where is the centre after 500 days, and how spread out? (made-up)</h4><div class="sol">
+  <b>Solution</b><m>D = 5 × 0.40 = 2.0</m> m²/day.
+  <span class="why">Ignore diffusion in sand.</span>
+  Centre: <m>0.40 × 500 = 200</m> m.
+  <span class="why">Advection.</span>
+  <m>σ = \sqrt{2 × 2.0 × 500} ≈ 45</m> m.
+  <div class="ans">200 m, spread about 45 m</div></div></div>
+ <div class="ex"><h4><span>Example 8</span>Same ground, constant source <m>C_0</m> = 100 mg/L. Find <m>C</m> at 200 m after 400 days.</h4><div class="sol">
+  <b>Solution</b><m>x − vt = 200 − 160 = 40</m> m.
+  <span class="why">The front is still 40 m short.</span>
+  <m>2 \sqrt{Dt} = 2 \sqrt{800} ≈ 56.6</m>, so <m>a = 40 ÷ 56.6 ≈ 0.707</m>.
+  <m>C = 50 × erfc(0.707) = 50 × 0.317</m>
+  <span class="why">Read erfc from the table.</span>
+  <div class="ans">about 16 mg/L, before the front arrives</div></div></div>
+ <div class="ex"><h4><span>Example 9</span>The chemical has <m>R</m> = 3.8. When does its half-way front reach 200 m?</h4><div class="sol">
+  <b>Solution</b><m>v_c = 0.40 ÷ 3.8 ≈ 0.105</m> m/day.
+  <span class="why">Sorption slows the chemical, not the water.</span>
+  <m>200 ÷ 0.105 = 500 × 3.8 = 1900</m> days.
+  <div class="ans">about 5.2 years, instead of 1.4</div></div></div>
+ <div class="prob"><h4>Problem set 3</h4><div class="parts">
+  <div class="part">(1) <m>v</m> = 0.20 m/day. Time to go 90 m with no sorption? <button class="reveal" data-a="#90 ÷ 0.20 = 450# days.">Answer</button></div>
+  <div class="part">(2) <m>ρ_b</m> = 1.6, <m>K_d</m> = 0.25, <m>n</m> = 0.32. <m>R</m>, and the new time? <button class="reveal" data-a="#R = 1 + \frac{1.6 × 0.25}{0.32} = 2.25#; #450 × 2.25 ≈ 1010# days.">Answer</button></div>
+  <div class="part">(3) <m>D</m> = 0.5 m²/day, <m>t</m> = 100 days. Spread <m>σ</m>? <button class="reveal" data-a="#\sqrt{2 × 0.5 × 100} = 10# m.">Answer</button></div>
+  <div class="part">(4) Gasoline and a chlorinated solvent leak. Where do you look for each pool? <button class="reveal" data-a="Gasoline floats near the water table. The dense solvent can sink and pool on a low-permeability layer below.">Answer</button></div></div></div>
+</section>
+
+<!-- 21 -->
+<section class="pg" data-t="02 Cleaning up" data-ep="2">
+ <h2 class="sec">Catch it: capture zones</h2>
+ <p class="t"><b>Pump-and-treat</b>: pump the dirty water out and clean it. Where must the well go? Add the well’s pull to the natural flow <m>q</m> in a confined layer of thickness <m>b</m>.</p>
+ <svg class="fig" viewBox="0 0 360 200" id="geolu7_cap"></svg>
+ <div class="cap">Map view. Water inside the dashed boundary ends up in the well.</div>
+ <div class="board"><h4>Capture zone of one well</h4>
+  <span class="m eq">W_{far} = \frac{Q}{b q}, &nbsp; x_0 = \frac{Q}{2π b q}</span>
+  <small><m>W_{far}</m> = width far up-flow; <m>x_0</m> = distance down-flow to the <b>stagnation point</b>, where water stands still. Width beside the well is <m>W_{far} ÷ 2</m>.</small></div>
+ <div class="proof"><h4>Why these are true</h4><ol>
+  <li>Far up-flow, the strip of width <m>W_{far}</m> carries <m>q × b × W_{far}</m>, and all of it goes to the well: it equals <m>Q</m>.</li>
+  <li>The well alone pulls water inward with flux <m>\frac{Q}{2πrb}</m> (flow ÷ ring area) at distance <m>r</m>.</li>
+  <li>Down-flow, that pull opposes <m>q</m>. They cancel when <m>\frac{Q}{2πx_0 b} = q</m>.</li></ol><div class="qed">∎</div></div>
+ <div class="see"><b>See</b> <m>Q</m> = 5 × 10⁻⁴ m³/s, <m>b</m> = 10 m, <m>q</m> = 8 × 10⁻⁷ m/s (made-up): <m>W_{far}</m> ≈ 63 m, <m>x_0</m> ≈ 10 m.</div>
+ <div class="side"><b>Other tools</b><span>Remove the source first. Then: pumping, walls, reactive barriers, or letting microbes work while monitoring. Sorbed pollutant leaks back slowly, so clean-up often takes far longer than the first estimate.</span></div>
+</section>
+
+<!-- 22 -->
+<section class="pg" data-t="02 Practice and mistakes" data-ep="2">
+ <div class="cm"><span class="nar">Jun gives a safety date</span>
+  <div class="say j" data-mood="proud"><div>200 m at 0.4 m/day is 500 days. So the well is perfectly clean until day 500!</div></div>
+  <div class="say d shout" data-mood="sad"><div><span class="sfx">Meow no!</span> 500 days is when <b>half</b> the source level arrives. The leading edge is much earlier.</div></div></div>
+ <svg class="fig" viewBox="0 0 360 170" id="geolu7_early"></svg>
+ <div class="warn"><h4>Common mistake: forgetting the early tail</h4>
+  <p class="no">Nothing arrives before <m>t = x ÷ v</m>.</p>
+  <p class="yes">Dispersion sends some ahead: design for the first trace, not the middle.</p>
+  <p style="font-size:14.5px">Tiny check: Example 8 found 16 mg/L at day 400, a hundred days early. <b>Rule:</b> <m>x ÷ v</m> is the arrival of the middle.</p></div>
+ <div class="prob"><h4>Problem set 4</h4><div class="parts">
+  <div class="part">(1) <m>Q</m> = 1 × 10⁻³ m³/s, <m>b</m> = 8 m, <m>q</m> = 5 × 10⁻⁷ m/s. Far capture width? <button class="reveal" data-a="#\frac{10^{−3}}{8 × 5 × 10^{−7}} = 250# m.">Answer</button></div>
+  <div class="part">(2) Same well: stagnation distance? <button class="reveal" data-a="#250 ÷ 2π ≈ 40# m.">Answer</button></div>
+  <div class="part">(3) The regional flow <m>q</m> doubles. What happens to the capture width? <button class="reveal" data-a="It halves: the well must be pumped twice as hard to keep it.">Answer</button></div>
+  <div class="part">(4) Why does nitrate travel as fast as the water? <button class="reveal" data-a="It hardly sorbs, so #K_d ≈ 0# and #R ≈ 1#.">Answer</button></div></div></div>
+ <div class="further"><div class="tag">Think further</div>
+  <p>A plume is cleaned until wells read safe, then pumping stops. Months later levels rise again. Why?</p>
+  <div class="part"><button class="reveal" data-a="Pollutant sorbed on grains, stuck in clay lenses, or left as undissolved liquid keeps releasing into the water. This is called rebound.">Show idea</button></div></div>
+</section>
+
+<!-- 23 -->
+<section class="pg explore" data-t="Explore: Abbotsford–Sumas">
+ <div class="strip"><div class="n">✦</div><div><small>Explore &amp; connect · BC</small><h1>A shared aquifer</h1></div></div>
+ <p class="t">The <b>Abbotsford–Sumas aquifer</b> lies under BC and Washington State. It is thick sand and gravel left by retreating ice, <b>unconfined</b>, and used for drinking water and farming. Groundwater there also flows south, across the border.</p>
+ <svg class="fig" viewBox="0 0 360 200" id="geolu7_map"></svg>
+ <div class="cap">Simplified map: the shaded patch and arrows are only a sketch.</div>
+ <svg class="fig" viewBox="0 0 360 140" id="geolu7_sec"></svg>
+ <div class="cap">Simplified section, not to scale. Nothing seals the top.</div>
+ <p class="t">Nitrate from fertiliser and manure has been a long-standing concern. Canada’s drinking water limit is <b>45 mg/L of nitrate</b> (10 mg/L counted as nitrogen).</p>
+ <div class="box"><h4>Estimate with made-up numbers</h4><div style="font-size:15px">Gravel <m>K</m> = 1 × 10⁻³ m/s, gradient 0.005, <m>n_e</m> = 0.25. Then <m>v = \frac{10^{−3} × 0.005}{0.25} = 2 × 10^{−5}</m> m/s ≈ 1.7 m/day, about 1.6 years per kilometre. Real values vary from place to place.</div></div>
+ <div class="think"><div class="tag">Think first</div>
+  <div class="q"><b>1</b><div>Farmers stop over-fertilising today. Is a well 3 km down-flow clean tomorrow? <button class="reveal" data-a="No. With these made-up numbers the old water needs about 3 × 1.6 ≈ 5 years to pass, and the tail lasts longer.">Answer</button></div></div>
+  <div class="q"><b>2</b><div>Why must two countries plan together here? <button class="reveal" data-a="Water and dissolved nitrate cross the border underground, so what is done on one side reaches wells on the other.">Answer</button></div></div></div>
+</section>
+
+<!-- 24 -->
+<section class="pg review" data-t="Review: summary">
+ <div class="strip"><div class="n">✔</div><div><small>Chapter U7 · Hydrogeology</small><h1>Review</h1></div></div>
+ <div class="board"><h4>Delta’s summary</h4>
+  <p><m>h = z + \frac{p}{ρg}</m>, <m>q = −K∇h</m>, <m>v = \frac{q}{n_e}</m></p>
+  <p><m>∇^2 h = 0</m> (steady), <m>Q′ = K H \frac{N_f}{N_d}</m></p>
+  <p><m>s_1 − s_2 = \frac{Q}{2πT} ln\frac{r_2}{r_1}</m></p>
+  <p><m>s = \frac{Q}{4πT} W(u)</m>, <m>u = \frac{r^2 S}{4Tt}</m></p>
+  <p><m>\frac{∂C}{∂t} = D\frac{∂^2 C}{∂x^2} − v\frac{∂C}{∂x}</m>, <m>D = α_L v + D_e</m></p>
+  <p><m>R = 1 + \frac{ρ_b K_d}{n}</m>, <m>W_{far} = \frac{Q}{bq}</m></p></div>
+ <svg class="fig" viewBox="0 0 360 170" id="geolu7_sum"></svg>
+ <div class="sum"><h4>Three things to keep</h4><p class="t"><span class="hl">head drives the flow</span>, <span class="hl">pumping makes a growing cone</span>, <span class="hl">a plume is carried, spread and delayed</span>.</p></div>
+ <div class="cm"><div class="say d" data-mood="point"><div>Seven warm-ups, then the <b>Boss</b>. Paper first.</div></div></div>
+</section>
+
+<!-- 25 -->
+<section class="pg review" data-t="Review: 1–7">
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>01 &nbsp;Screen at 30 m, water in the pipe at 42 m. The pressure head is…</h4>
+  <div class="mc">
+   <button data-w="That is the hydraulic head, measured from sea level. Pressure head is #42 − 30 = 12# m. Rule: h = z + ψ.">42 m</button>
+   <button data-r="#ψ = h − z = 42 − 30 = 12# m.">12 m</button>
+   <button data-w="You added: #42 + 30 = 72#. Check: a screen at 30 m plus 72 m of water would reach 102 m, not 42 m. Rule: ψ = h − z.">72 m</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>02 &nbsp;<m>K</m> = 1 × 10⁻⁴ m/s, gradient 0.006, <m>n_e</m> = 0.30 (made-up). Find <m>q</m> and <m>v</m>.</h4>
+  <div class="part"><button class="reveal" data-a="#q = 10^{−4} × 0.006 = 6 × 10^{−7}# m/s; #v = q ÷ 0.30 = 2 × 10^{−6}# m/s ≈ 0.17 m/day.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>03 &nbsp;In uniform ground, flow lines cross equipotentials at…</h4>
+  <div class="mc">
+   <button data-w="Water follows −∇h, which is at right angles to the contour of h: 90°, not 45°. A 45° path would use only #cos 45° = 0.71# of the slope. Rule: flow is square to equal head.">45°</button>
+   <button data-r="Flow follows #−∇h#, at right angles to lines of equal head.">90°</button>
+   <button data-w="Then water would run along a line of equal head, where #Δh = 0#, so #q = 0#. Rule: no head difference, no flow.">0°</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>04 &nbsp;Still-water test: <m>h</m> = 18 m at a screen at <m>z</m> = 6 m. Water pressure there?</h4>
+  <div class="part"><button class="reveal" data-a="#ψ = 12# m, #p = 1000 × 9.8 × 12 ≈ 118# kPa.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>05 &nbsp;Same well and <m>T</m>, but <m>S</m> is 10 times smaller. After the same time, drawdown far away is…</h4>
+  <div class="mc">
+   <button data-w="Smaller S makes u smaller, and W grows as u shrinks: #W(0.01) = 4.04#, #W(0.001) = 6.33#. Rule: less storage, more drawdown.">smaller</button>
+   <button data-r="u is 10 times smaller, so W and s are larger.">larger</button>
+   <button data-w="S is inside u = r²S ÷ 4Tt, so it changes W: from 4.04 to 6.33 in one example. Rule: only steady (Thiem) differences ignore S.">the same</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>06 &nbsp;<m>v</m> = 0.60 m/day, <m>R</m> = 4. When is the half-way front 150 m out?</h4>
+  <div class="part"><button class="reveal" data-a="#v_c = 0.60 ÷ 4 = 0.15# m/day, #150 ÷ 0.15 = 1000# days.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>07 &nbsp;A dense solvent leaks in sand above a clay layer. Most of the undissolved liquid ends up…</h4>
+  <div class="mc">
+   <button data-w="That is the light kind (LNAPL, density below 1.00 g/cm³). A solvent of about 1.5 g/cm³ is heavier than water at 1.00. Rule: denser sinks.">floating on the water table</button>
+   <button data-r="DNAPL is denser than water, sinks, and collects on low-permeability layers.">pooled on top of the clay</button>
+   <button data-w="Some dissolves, but solvents that form a separate liquid dissolve only a little at a time: 1 L does not vanish into 1 L of water. Rule: NAPL means a separate liquid.">all dissolved within a day</button></div></div>
+</section>
+
+<!-- 26 -->
+<section class="pg review boss" data-t="Boss battle and chapter clear">
+ <div class="strip"><div class="n">👊</div><div><small>Challenge</small><h1>Boss battle</h1></div></div>
+ <div class="hp">BOSS HP <i></i></div>
+ <div class="prob"><h4><span class="lvl" style="background:#7a2335">Boss</span>08 &nbsp;Flow net: <m>K</m> = 4 × 10⁻⁶ m/s, <m>H</m> = 9 m, 3 channels, 9 steps. <m>Q′</m>?</h4>
+  <div class="mc">
+   <button data-w="Upside down: #\frac{N_d}{N_f} = 3# gives #4 × 10^{−6} × 9 × 3 = 1.08 × 10^{−4}#. More steps mean a longer path and less flow. Rule: Q′ = KH × Nf ÷ Nd.">1.08 × 10⁻⁴ m²/s</button>
+   <button data-r="#4 × 10^{−6} × 9 × \frac{3}{9} = 1.2 × 10^{−5}#.">1.2 × 10⁻⁵ m²/s</button>
+   <button data-w="You left out the net: #KH = 4 × 10^{−6} × 9 = 3.6 × 10^{−5}#. Multiply by #3/9#. Rule: Q′ = KH × Nf ÷ Nd.">3.6 × 10⁻⁵ m²/s</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:#7a2335">Boss</span>09 &nbsp;Steady pumping 0.015 m³/s; drawdown 2.0 m at 15 m and 1.1 m at 90 m. Find <m>T</m>.</h4>
+  <div class="part"><button class="reveal" data-a="#T = \frac{0.015 × ln 6}{2π × 0.9} = \frac{0.015 × 1.792}{5.655} ≈ 4.8 × 10^{−3}# m²/s.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:#7a2335">Boss</span>10 &nbsp;At <m>r</m> = 100 m, <m>u</m> = 0.01 after 2 days. At <m>r</m> = 100 m after 20 days, drawdown is about…</h4>
+  <div class="mc">
+   <button data-w="Time does not multiply s: W goes from 4.04 to 6.33, a factor of #1.57#, not 10. Rule: s grows with ln t.">10 times bigger</button>
+   <button data-r="u drops to 0.001, so W rises from 4.04 to 6.33: #6.33 ÷ 4.04 ≈ 1.57#.">1.57 times bigger</button>
+   <button data-w="The cone is still growing: u fell from 0.01 to 0.001, so W rose from 4.04 to 6.33. Rule: Theis never fully stops.">the same</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:#7a2335">Boss</span>11 &nbsp;Constant source, <m>v</m> = 1.0 m/day, <m>D</m> = 4 m²/day. Find <m>C/C_0</m> at 120 m after 100 days.</h4>
+  <div class="part"><button class="reveal" data-a="#2 \sqrt{4 × 100} = 40#, #a = (120 − 100) ÷ 40 = 0.5#, so #C/C_0 = 0.5 × 0.48 = 0.24#.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:#7a2335">Boss</span>12 &nbsp;A plume is 100 m wide. <m>b</m> = 5 m, <m>q</m> = 4 × 10⁻⁷ m/s. Smallest <m>Q</m> for a far capture width of 100 m?</h4>
+  <div class="mc">
+   <button data-r="#Q = W_{far} b q = 100 × 5 × 4 × 10^{−7} = 2 × 10^{−4}#.">2 × 10⁻⁴ m³/s</button>
+   <button data-w="You forgot the thickness: #100 × 4 × 10^{−7} = 4 × 10^{−5}#. That only supplies a 1 m thick layer. Rule: Q = W × b × q.">4 × 10⁻⁵ m³/s</button>
+   <button data-w="You used 2π: #2π × 2 × 10^{−4} ≈ 1.3 × 10^{−3}#. 2π belongs to x₀, not the far width. Rule: Q = W × b × q.">1.3 × 10⁻³ m³/s</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:#7a2335">Boss</span>13 &nbsp;Steady 1D flow between two ditches: <m>h</m> = 14 m at <m>x</m> = 0 and 11 m at <m>x</m> = 300 m, confined. Solve <m>\frac{d^2 h}{dx^2} = 0</m> and find <m>h</m> at 100 m.</h4>
+  <div class="part"><button class="reveal" data-a="Integrate twice: #h = a x + c#. #c = 14#, #a = −3 ÷ 300 = −0.01#. So #h(100) = 13# m.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:#7a2335">Boss</span>14 &nbsp;A sample holds 27 mg of nitrate in 500 mL. Over the Canadian limit? Name two reasons an unconfined gravel aquifer is at risk.</h4>
+  <div class="part"><button class="reveal" data-a="#27 ÷ 0.500 = 54# mg/L, above 45. No clay lid above; high K carries it quickly; nitrate hardly sorbs.">Show solution</button></div></div>
+ <div class="cm clear"><span class="sfx">Chapter clear!</span>
+  <svg class="fig" viewBox="0 0 360 110" id="geolu7_clear"></svg>
+  <div class="say j" data-mood="cheer"><div>I can tell where the water goes, and what goes with it!</div></div>
+  <div class="say d" data-mood="happy"><div>And you say how sure you are. That is the professional part.</div></div></div>
+ <div class="side tip"><b>Progress</b><span>Progress toward Milestone 5: <b>Model groundwater flow</b>.</span></div>
+ <p style="font-size:13.5px;text-align:center"><a href="geolu6.html">← Chapter U6</a> · <a href="geolu8.html">Chapter U8: natural hazards →</a> · <a href="geol12.html#p16">Geology 12: groundwater</a></p>
+</section>
+
+</div>
+<nav id="bar"><button id="cbtn">☰</button><button id="prev">‹</button><span id="pno"></span><button id="next" class="nx">Next ›</button></nav>
+<div id="toc"><div><h3>Contents</h3><div id="tocl"></div></div></div>
+<script src="book.js"></script>
+<script src="toon.js"></script>
+<script>
+toonFeedback.right=['j','happy'];
+document.querySelectorAll('[data-go]').forEach(e=>{const i=P.findIndex(p=>p.dataset.t.startsWith(e.dataset.go));e.textContent='p. '+(i+1)});
+
+const geolu7_K='#1d2433',geolu7_D='#5b6576',geolu7_R='#c02d3c',geolu7_B='#1f4f9a',geolu7_W='#7fc4e8',geolu7_S='#e8c98f';
+const geolu7_t=(x,y,s,o={})=>label(x,y,s,{s:o.s||11,w:o.w||800,c:o.c,a:o.a,halo:o.halo});
+const geolu7_p=(d,f='none',w=2,c=geolu7_K,x='')=>`<path d="${d}" fill="${f}" stroke="${c}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round" ${x}/>`;
+const geolu7_c=(x,y,r,f,w=1.5)=>`<circle cx="${(+x).toFixed(1)}" cy="${(+y).toFixed(1)}" r="${r}" fill="${f}" stroke="${geolu7_K}" stroke-width="${w}"/>`;
+const geolu7_r=(x,y,w,h,f,rx=0,sw=1.5)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${f}" stroke="${geolu7_K}" stroke-width="${sw}"/>`;
+const geolu7_line=a=>a.map(([x,y],i)=>(i?'L':'M')+x.toFixed(1)+' '+y.toFixed(1)).join('');
+const geolu7_dash='stroke-dasharray="5 4"';
+const geolu7_a=(x1,y1,x2,y2,c=geolu7_K,w=2.5)=>arrow(x1,y1,x2,y2,c,w);
+/* water-table mark */
+const geolu7_wt=(x,y)=>geolu7_p(`M${x-6} ${y-9}h12l-6 8z`,'#fff',1.5,geolu7_B)+geolu7_p(`M${x-5} ${y+4}h10M${x-2} ${y+8}h4`,'none',1.5,geolu7_B);
+/* erfc, good to about 1e-7 */
+function geolu7_erfc(x){const z=Math.abs(x),t=1/(1+z/2),r=t*Math.exp(-z*z-1.26551223+t*(1.00002368+t*(.37409196+t*(.09678418+t*(-.18628806+t*(.27886807+t*(-1.13520398+t*(1.48851587+t*(-.82215223+t*.17087277)))))))));return x>=0?r:2-r}
+/* well function W(u) */
+function geolu7_W_(u){if(u<1){let s=-.5772156649-Math.log(u),t=1;for(let n=1;n<40;n++){t*=u/n;s+=(n%2?1:-1)*t/n}return s}
+ let s=0;const h=.005;for(let v=0;v<6;v+=h){const y=u*Math.exp(v+h/2);s+=Math.exp(-y)*h}return s}
+
+/* cover */
+{let s=`<rect width="360" height="180" fill="#bfe3f5"/>`;
+ s+=geolu7_p('M0 70Q60 40 120 66T260 96Q310 100 360 88V180H0Z',geolu7_S,1.5)+geolu7_p('M0 104Q70 80 140 98T262 108Q310 112 360 108V180H0Z',geolu7_W,1.5,geolu7_B)+geolu7_p('M0 156Q120 140 220 158T360 154V180H0Z','#7d8494',1.5);
+ s+=geolu7_p('M262 96Q288 116 322 94Z','#4f9bd6',1.5)+geolu7_r(176,56,12,84,'#e9edf3',2)+geolu7_r(170,44,24,14,'#d23c4a',3);
+ s+=geolu7_a(66,120,122,128,'#fff',3)+geolu7_a(238,140,200,132,'#fff',3)+geolu7_a(60,144,120,148,'#fff',3);
+ s+=toonAt('j','wow',8,8,.8)+toonAt('d','point',290,4,.8);S('geolu7_cover',s)}
+
+/* farm: nest of two piezometers, z A=10 h=24, z B=2 h=25 (1 m = 5 px) */
+{const Y=z=>154-z*4.6;let s=`<rect width="360" height="160" rx="12" fill="#dff1fb"/>`+`<rect y="${Y(27)}" width="360" height="${160-Y(27)}" fill="${geolu7_S}"/>`+geolu7_p(`M0 ${Y(27)}H360`);
+ [[150,10,24,'A'],[196,2,25,'B']].forEach(([x,z,h,n])=>{s+=geolu7_r(x-7,Y(29),14,Y(z)-Y(29),'#fff')+`<rect x="${x-5}" y="${Y(h)}" width="10" height="${Y(z)-Y(h)}" fill="${geolu7_W}"/>`+geolu7_p(`M${x-5} ${Y(h)}h10`,'none',2,geolu7_B)+geolu7_p(`M${x-7} ${Y(z)-6}h14M${x-7} ${Y(z)-2}h14`,'none',1.2)+geolu7_t(x,13,n,{s:13})});
+ s+=geolu7_t(140,Y(24)+4,'24 m',{a:'end',c:geolu7_B,halo:1})+geolu7_t(206,Y(25)+3,'25 m',{a:'start',c:geolu7_B,halo:1})+toonAt('j','confused',6,76,.7)+toonAt('d','point',296,80,.7);S('geolu7_farm',s)}
+
+/* head definition: screen z=10, h=24; 1 m = 7 px, sea level y=196 */
+{const Y=z=>196-z*6;let s=bg(220);
+ s+=`<rect x="0" y="${Y(27)}" width="360" height="${Y(0)-Y(27)}" fill="#f3e2bd"/>`+geolu7_p(`M0 ${Y(27)}H360`,'none',2)+geolu7_p(`M20 ${Y(0)}H340`,'none',2.5,geolu7_B);
+ s+=geolu7_r(170,Y(29),20,Y(10)-Y(29),'#fff')+`<rect x="172" y="${Y(24)}" width="16" height="${Y(10)-Y(24)}" fill="${geolu7_W}"/>`+geolu7_p(`M172 ${Y(24)}h16`,'none',2.5,geolu7_B)+geolu7_p(`M170 ${Y(10)-8}h20M170 ${Y(10)-3}h20`,'none',1.4);
+ const dim=(x,a,b,c)=>geolu7_p(`M${x} ${Y(a)}V${Y(b)}M${x-5} ${Y(a)}h10M${x-5} ${Y(b)}h10`,'none',2,c);
+ s+=dim(130,10,24,geolu7_B)+dim(130,0,10,'#2b7a47')+dim(236,0,24,geolu7_R)+geolu7_p(`M130 ${Y(24)}H170M130 ${Y(10)}H170M190 ${Y(24)}H236`,'none',1,geolu7_D,geolu7_dash);
+ s+=geolu7_t(122,Y(17),'ψ = 14 m',{a:'end',c:geolu7_B,s:13})+geolu7_t(122,Y(5)+4,'z = 10 m',{a:'end',c:'#2b7a47',s:13})+geolu7_t(246,Y(13),'h = 24 m',{a:'start',c:geolu7_R,s:13})+geolu7_t(196,Y(10)+4,'screen',{a:'start',s:10})+geolu7_t(338,Y(0)+14,'sea level (z = 0)',{a:'end',c:geolu7_B})+geolu7_t(14,Y(27)-5,'ground',{a:'start',s:10});S('geolu7_head',s)}
+
+/* K ranges, log axis 1e-12 .. 1e0 */
+{let s=bg(200);const X=e=>104+(e+12)*20;
+ for(let e=-12;e<=0;e+=2){s+=geolu7_p(`M${X(e)} 14V170`,'none',1,'#dde1e8')+geolu7_t(X(e),184,'10'+'⁻¹²,⁻¹⁰,⁻⁸,⁻⁶,⁻⁴,⁻²,⁰'.split(',')[(e+12)/2],{s:10})}
+ [['gravel',-3,0,'#c99b5f'],['clean sand',-6,-2,geolu7_S],['silty sand',-7,-3,'#f3e2bd'],['glacial till',-12,-6,'#a9a5a0'],['marine clay',-12,-9,'#8b93a8']].forEach(([n,a,b,f],i)=>{const y=20+i*30;s+=geolu7_r(X(a),y,X(b)-X(a),18,f,6)+geolu7_t(98,y+13,n,{a:'end'})});
+ s+=geolu7_t(224,197,'K (m/s)',{s:10});S('geolu7_k',s)}
+
+/* box balance */
+{let s=bg(180);s+=geolu7_r(130,48,100,84,'#f3e2bd',4,2);
+ s+=geolu7_a(78,90,128,90,geolu7_B,4)+geolu7_a(232,90,292,90,geolu7_B,5)+geolu7_a(180,174,180,134,geolu7_B,4)+geolu7_a(180,46,180,14,geolu7_B,3);
+ s+=geolu7_t(72,94,'qx in',{a:'end',c:geolu7_B,s:12})+geolu7_t(298,94,'more out',{a:'start',c:geolu7_B,s:12})+geolu7_t(190,162,'qz in',{a:'start',c:geolu7_B,s:12})+geolu7_t(190,28,'less out',{a:'start',c:geolu7_B,s:12})+geolu7_t(180,94,'in = out',{s:14});S('geolu7_box',s)}
+
+/* flow net: elliptic coordinates give exact curvy squares. b = 68 px */
+{const b=68,cx=180,y0=66,pt=(u,v)=>[cx+b*Math.cosh(u)*Math.cos(v),y0+b*Math.sinh(u)*Math.sin(v)],U=Math.PI/2;
+ const arc=u=>{const a=[];for(let i=0;i<=60;i++)a.push(pt(u,Math.PI*i/60));return a};
+ let s=bg(245);
+ s+=geolu7_p(geolu7_line(arc(U))+`L4 ${y0}L4 240H356V${y0}Z`,'#8b93a8',0,'none')+geolu7_p(geolu7_line(arc(U))+'Z','#f7e7c3',0,'none');
+ s+=`<rect x="4" y="24" width="${cx-b-4}" height="${y0-24}" fill="${geolu7_W}"/><rect x="${cx+b}" y="56" width="${356-cx-b}" height="${y0-56}" fill="${geolu7_W}"/>`;
+ [1,2,3,4,5].forEach(k=>{const a=[];for(let i=0;i<=20;i++)a.push(pt(U*i/20,Math.PI*k/6));s+=geolu7_p(geolu7_line(a),'none',1.8,geolu7_R,geolu7_dash);const [x,y]=pt(U,Math.PI*k/6);s+=geolu7_t(x+(k===3?0:(k<3?6:-6)),y+13,(k)+' m',{s:10,c:geolu7_R,halo:1})});
+ [Math.PI/6,Math.PI/3].forEach(u=>{s+=geolu7_p(geolu7_line(arc(u)),'none',2.5,geolu7_B);const [x,y]=pt(u,.35),[x2,y2]=pt(u,.2);s+=geolu7_a(x2+(x-x2)*1,y2+(y-y2)*1,x2,y2,geolu7_B,2.5)});
+ s+=geolu7_p(geolu7_line(arc(U)),'none',3)+geolu7_p(`M4 ${y0}H356`,'none',2)+geolu7_r(cx-b,14,2*b,y0-14,'#c3c8d3',3,2)+geolu7_t(cx,44,'dam',{s:13});
+ s+=geolu7_t(46,18,'upstream: 6 m',{c:geolu7_B})+geolu7_t(312,48,'downstream: 0 m',{c:geolu7_B})+geolu7_t(354,238,'bedrock, no flow',{a:'end',s:10,c:'#fff'})+geolu7_t(6,238,'red: equal head · blue: flow',{a:'start',s:10,c:'#fff'});S('geolu7_net',s)}
+
+/* pond: head equal at two depths, floor z=0, surface 10 m (1 m = 10 px) */
+{let s=bg(130)+`<rect x="30" y="20" width="300" height="100" fill="${geolu7_W}"/>`+geolu7_p('M30 8V120H330V8','none',3)+geolu7_p('M30 20H330','none',2,geolu7_B)+geolu7_wt(300,20);
+ s+=geolu7_c(90,30,5,'#ffc93c')+geolu7_c(90,60,5,'#ffc93c')+geolu7_t(102,34,'1 m down: z = 9, ψ = 1, h = 10',{a:'start'})+geolu7_t(102,64,'4 m down: z = 6, ψ = 4, h = 10',{a:'start'})+geolu7_t(180,98,'same head: still water',{s:13,c:geolu7_B})+geolu7_t(322,115,'floor z = 0',{a:'end',s:10});S('geolu7_pond',s)}
+
+/* cone of depression, confined */
+{let s=bg(200)+`<rect y="110" width="360" height="56" fill="${geolu7_S}"/><rect y="86" width="360" height="24" fill="#8b93a8"/><rect y="166" width="360" height="34" fill="#8b93a8"/>`;
+ const hd=r=>30+17*Math.log(150/Math.max(r,6));const a=[];for(let x=20;x<=340;x+=4){const r=Math.abs(x-180)*1;a.push([x,hd(Math.min(150,r))])}
+ s+=geolu7_p('M20 30H340','none',1.5,geolu7_D,geolu7_dash)+geolu7_p(geolu7_line(a),'none',3,geolu7_B)+geolu7_r(174,20,12,146,'#fff')+geolu7_a(180,20,180,2,geolu7_R,3);
+ [[60,138,150,138],[300,138,210,138]].forEach(q=>s+=geolu7_a(...q,geolu7_B,3));
+ s+=geolu7_t(192,14,'pump Q',{a:'start',c:geolu7_R})+geolu7_t(20,22,'head before pumping',{a:'start',s:10,c:geolu7_D})+geolu7_t(272,66,'head now',{c:geolu7_B})+geolu7_t(20,102,'clay',{a:'start',c:'#fff'})+geolu7_t(20,160,'sand aquifer, thickness b',{a:'start',halo:1})+geolu7_t(20,187,'clay',{a:'start',c:'#fff'});S('geolu7_thiem',s)}
+
+/* W(u) against log u */
+{let s=bg(180);const X=e=>46+(e+4)*72,Y=w=>146-w*13;
+ [-4,-3,-2,-1,0].forEach((e,i)=>s+=geolu7_p(`M${X(e)} 14V146`,'none',1,'#dde1e8')+geolu7_t(X(e),160,['0.0001','0.001','0.01','0.1','1'][i],{s:10}));
+ [0,3,6,9].forEach(w=>s+=geolu7_t(38,Y(w)+4,w,{a:'end',s:10})+geolu7_p(`M46 ${Y(w)}H334`,'none',1,'#dde1e8'));
+ const a=[];for(let e=-4;e<=0.001;e+=.05)a.push([X(e),Y(geolu7_W_(Math.min(10**e,.999999)))]);
+ s+=geolu7_p(geolu7_line(a),'none',3.5,geolu7_B)+geolu7_t(190,175,'u (each step 10 times bigger)',{s:10})+geolu7_t(10,13,'W',{a:'start'})+geolu7_t(200,50,'small u: a straight line',{a:'start',c:geolu7_B})+geolu7_t(334,30,'late time or near ←',{a:'end',s:10});S('geolu7_w',s)}
+
+/* Theis tool */
+const geolu7_SS=[.00005,.0001,.0002,.0005,.001,.005],geolu7_TT=[[3600,'1 hour'],[21600,'6 hours'],[86400,'1 day'],[864000,'10 days'],[2592000,'30 days'],[8640000,'100 days']];
+function geolu7_sim(){
+ const q=+geolu7Q.value,T=geolu7T.value*1e-3,St=geolu7_SS[+geolu7S.value],[t,name]=geolu7_TT[+geolu7D.value];
+ const u=r=>r*r*St/(4*T*t),sd=r=>q/1000/(4*Math.PI*T)*geolu7_W_(u(r));
+ const top=sd(2),m=[1,2,3,6,9,12,18,24,30,45,60].find(v=>v>=top)||90;
+ const X=r=>44+r*.99,Y=v=>26+v/m*140;let h=bg(210);
+ [0,1,2,3].forEach(i=>{const v=m*i/3;h+=geolu7_p(`M44 ${Y(v)}H343`,'none',1,'#dde1e8')+geolu7_t(38,Y(v)+4,+v.toFixed(2),{a:'end',s:10})});
+ [0,100,200,300].forEach(r=>h+=geolu7_t(X(r),182,r,{s:10}));
+ const a=[];for(let r=2;r<=302;r+=2)a.push([X(Math.min(r,300)),Y(sd(Math.min(r,300)))]);
+ h+=geolu7_p(geolu7_line(a),'none',3.5,geolu7_B)+geolu7_p('M44 16V166H346','none',1.6)+geolu7_p(`M${X(50)} 26V166`,'none',1.2,geolu7_R,geolu7_dash)+geolu7_c(X(50),Y(sd(50)),5,'#ffc93c',2)+geolu7_t(194,200,'distance from the well (m)',{s:10})+geolu7_t(10,13,'drawdown (m), down is more',{a:'start',s:10});
+ S('geolu7_sim',h);geolu7Qv.textContent=q;geolu7Tv.textContent=geolu7T.value;geolu7Sv.textContent=St;geolu7Dv.textContent=name;
+ geolu7U.textContent=u(50).toPrecision(2);geolu7W.textContent=geolu7_W_(u(50)).toFixed(2);geolu7s.textContent=sd(50).toFixed(2)+' m'}
+geolu7Q.oninput=geolu7T.oninput=geolu7S.oninput=geolu7D.oninput=geolu7_sim;geolu7_sim();
+
+/* together: drawdown is straight against ln r */
+{let s=bg(190);const X=r=>50+Math.log(r/10)/Math.log(10)*280,Y=v=>26+v*70;
+ [0,.5,1,1.5,2].forEach(v=>s+=geolu7_p(`M50 ${Y(v)}H334`,'none',1,'#dde1e8')+geolu7_t(44,Y(v)+4,v.toFixed(1),{a:'end',s:10}));
+ [10,20,40,80,100].forEach(r=>s+=geolu7_t(X(r),180,r,{s:10}));
+ const f=r=>1.5-.35*Math.log(r/20)/Math.log(2);
+ s+=geolu7_p(`M${X(14)} ${Y(f(14))}L${X(100)} ${Y(f(100))}`,'none',2.5,geolu7_B)+geolu7_c(X(20),Y(1.5),6,'#ffc93c')+geolu7_c(X(80),Y(.8),6,'#ffc93c')+geolu7_c(X(40),Y(f(40)),6,'#fff',2);
+ s+=geolu7_t(X(20)+8,Y(1.5)+12,'1.50 m',{a:'start'})+geolu7_t(X(80),Y(.8)-10,'0.80 m')+geolu7_t(X(40)+6,Y(f(40))-9,'?',{a:'start',s:15,c:geolu7_R})+geolu7_t(10,13,'drawdown (m)',{a:'start',s:10})+geolu7_t(336,160,'r (m), log scale',{a:'end',s:10});S('geolu7_tog',s)}
+
+/* leaking tank */
+{let s=`<rect width="360" height="180" rx="12" fill="#dff1fb"/><rect y="42" width="360" height="138" fill="#f3e2bd"/><rect y="92" width="360" height="66" fill="#cfe6f5"/><rect y="158" width="360" height="22" fill="#8b93a8"/>`;
+ s+=geolu7_p('M0 42H360')+geolu7_p('M0 92H360','none',2,geolu7_B)+geolu7_wt(334,92)+geolu7_r(40,54,54,22,'#d23c4a',11)+geolu7_p('M80 76Q84 86 82 92','none',4,'#7a4a1a');
+ s+=geolu7_p('M56 92Q90 88 150 92Q130 102 82 101Z','#c98a2a',1.5)+geolu7_p('M78 101Q76 130 84 156','none',4,'#6a3f9a')+geolu7_p('M66 158Q90 148 118 158Z','#6a3f9a',1.5);
+ s+=geolu7_p('M100 104Q200 98 290 108Q330 122 288 134Q190 144 100 118Z','#ef9a9a',1.5,geolu7_R,'opacity=".65"')+geolu7_a(150,120,200,121,geolu7_B,3);
+ s+=geolu7_t(104,66,'tank',{a:'start'})+geolu7_t(158,87,'LNAPL floats',{a:'start',c:'#7a4a00'})+geolu7_t(124,153,'DNAPL sinks',{a:'start',c:'#6a3f9a'})+geolu7_t(248,125,'dissolved plume',{c:'#7a1020'})+geolu7_t(354,173,'clay',{a:'end',c:'#fff',s:10});S('geolu7_tank',s)}
+
+/* pore paths */
+{let s=bg(150);let g='';[[70,30,20],[140,26,16],[215,36,24],[292,28,18],[40,82,18],[112,78,26],[190,92,18],[258,80,22],[322,88,17],[76,128,20],[160,132,18],[232,128,20],[300,134,15]].forEach(([x,y,r])=>g+=geolu7_c(x,y,r,'#c9a86a'));
+ s+=g+geolu7_p('M8 56Q60 58 110 46T200 58T352 52','none',3,geolu7_B)+geolu7_p('M8 60Q50 66 74 100T156 108T226 98T296 112T352 104','none',3,geolu7_R)+geolu7_a(330,53,356,52,geolu7_B)+geolu7_a(330,106,356,104,geolu7_R);
+ s+=geolu7_t(352,44,'short, fast',{a:'end',c:geolu7_B,halo:1})+geolu7_t(352,124,'long, late',{a:'end',c:geolu7_R,halo:1});S('geolu7_paths',s)}
+
+/* pulse at t = 50, 200, 600 d, v=.5, D=5, x 0..500 */
+{let s=bg(190);const X=x=>30+x*.64,Y=c=>150-c*4800;
+ [0,100,200,300,400,500].forEach(x=>s+=geolu7_t(X(x),165,x,{s:10}));
+ [[50,geolu7_R],[200,geolu7_B],[600,'#2b7a47']].forEach(([t,c])=>{const a=[];for(let x=0;x<=500;x+=4)a.push([X(x),Y(Math.exp(-((x-.5*t)**2)/(20*t))/Math.sqrt(20*Math.PI*t))]);s+=geolu7_p(geolu7_line(a),'none',3,c)});
+ s+=geolu7_p('M30 14V150H354','none',1.6)+geolu7_t(58,40,'50 days',{a:'start',c:geolu7_R})+geolu7_t(X(100),82,'200 days',{a:'start',c:geolu7_B,halo:1})+geolu7_t(X(300),112,'600 days',{c:'#2b7a47',halo:1})+geolu7_t(190,182,'distance down-flow (m)',{s:10})+geolu7_t(36,16,'C',{a:'start'});S('geolu7_pulse',s)}
+
+/* sorption */
+{let s=bg(140);[[70,60],[180,86],[290,58]].forEach(([x,y],i)=>{s+=geolu7_c(x,y,34,'#c9a86a');for(let k=0;k<6;k++){const a=k*1.05+i;s+=geolu7_c(x+35*Math.cos(a),y+35*Math.sin(a),4.5,geolu7_R,1)}});
+ [[125,40],[132,110],[235,34],[238,108],[344,100],[18,104]].forEach(([x,y])=>s+=geolu7_c(x,y,4.5,'#ffc93c',1));
+ s+=geolu7_a(100,126,260,126,geolu7_B,3)+geolu7_t(180,16,'yellow: dissolved, moving · red: stuck, waiting')+geolu7_t(268,130,'water flow',{a:'start',c:geolu7_B,s:10});S('geolu7_sorb',s)}
+
+/* plume tool */
+function geolu7_plume_(){
+ const t=+geolu7t.value,v=+geolu7v.value,al=+geolu7a.value,R=+geolu7R.value,vc=v/R,D=al*vc;
+ const C=x=>.5*geolu7_erfc((x-vc*t)/(2*Math.sqrt(D*t)));
+ const X=x=>40+x*.76,Y=c=>150-c*120;let h=bg(200);
+ [0,.5,1].forEach(c=>h+=geolu7_p(`M40 ${Y(c)}H344`,'none',1,'#dde1e8')+geolu7_t(34,Y(c)+4,c,{a:'end',s:10}));
+ [0,100,200,300,400].forEach(x=>h+=geolu7_t(X(x),166,x,{s:10}));
+ const a=[];for(let x=0;x<=400;x+=2)a.push([X(x),Y(C(x))]);
+ h+=geolu7_p(geolu7_line(a)+`L${X(400)} 150L40 150Z`,'#f7c9c9',0,'none')+geolu7_p(geolu7_line(a),'none',3.5,geolu7_R)+geolu7_p('M40 18V150H346','none',1.6)+geolu7_p(`M${X(200)} 26V150`,'none',2,geolu7_B,geolu7_dash)+geolu7_c(X(200),Y(C(200)),5,'#ffc93c',2)+geolu7_t(X(200),20,'well',{c:geolu7_B})+geolu7_t(10,13,'C/C₀',{a:'start',s:10})+geolu7_t(192,188,'distance from the leak (m)',{s:10});
+ S('geolu7_plume',h);geolu7tv.textContent=t;geolu7vv.textContent=v;geolu7av.textContent=al;geolu7Rv.textContent=R;
+ geolu7F.textContent=(vc*t).toFixed(0)+' m'+(vc*t>400?' (off chart)':'');geolu7C.textContent=C(200).toFixed(2);geolu7H.textContent=Math.round(200/vc)+' days'}
+geolu7t.oninput=geolu7v.oninput=geolu7a.oninput=geolu7R.oninput=geolu7_plume_;geolu7_plume_();
+
+/* capture zone, map: stagnation x0=10 m, far width 62.8 m; boundary y/x = tan(2πbq y/Q) */
+{let s=bg(200);const k=2.4,wx=226,wy=100,x0=10;const a=[],b=[];
+ for(let th=.001;th<Math.PI-.12;th+=.04){const y=x0*th,x=th<.01?x0:y/Math.tan(th);a.push([wx+x*k,wy-y*k]);b.unshift([wx+x*k,wy+y*k])}
+ const clip=q=>q.filter(p=>p[0]>=14);
+ s+=geolu7_p(geolu7_line(clip(b).concat(clip(a))),'#dcefff',2.5,geolu7_B,geolu7_dash);
+ [22,54,100,146,178].forEach(y=>s+=geolu7_a(16,y,46,y,geolu7_D,2));
+ [72,128].forEach(y=>s+=geolu7_a(110,y,160,(y+wy)/2,geolu7_B,2.5));
+ s+=geolu7_c(wx,wy,7,'#d23c4a')+geolu7_c(wx+x0*k,wy,4,'#ffc93c')+geolu7_t(wx,86,'well')+geolu7_t(wx+x0*k+8,104,'stagnation point',{a:'start',s:10,halo:1})+geolu7_p(`M${wx} 128H${wx+x0*k}M${wx} 123v10M${wx+x0*k} 123v10`,'none',1.5)+geolu7_t(wx+12,146,'x₀');
+ s+=geolu7_t(90,188,'capture zone',{c:geolu7_B})+geolu7_t(14,13,'regional flow q →',{a:'start',s:10,c:geolu7_D});S('geolu7_cap',s)}
+
+/* early tail: C/C0 at 200 m, v=.4, D=2 */
+{let s=bg(170);const X=t=>40+t*.38,Y=c=>134-c*104,f=t=>.5*geolu7_erfc((200-.4*t)/(2*Math.sqrt(2*t)));
+ [0,.5,1].forEach(c=>s+=geolu7_p(`M40 ${Y(c)}H344`,'none',1,'#dde1e8')+geolu7_t(34,Y(c)+4,c,{a:'end',s:10}));
+ [0,200,400,600,800].forEach(t=>s+=geolu7_t(X(t),150,t,{s:10}));
+ const a=[];for(let t=4;t<=800;t+=4)a.push([X(t),Y(f(t))]);
+ s+=geolu7_p(geolu7_line(a),'none',3.5,geolu7_R)+geolu7_p('M40 16V134H346','none',1.6)+geolu7_c(X(400),Y(f(400)),5,'#ffc93c',2)+geolu7_c(X(500),Y(.5),5,'#fff',2)+geolu7_t(X(400)-8,Y(f(400))-4,'day 400: 0.16',{a:'end'})+geolu7_t(X(500)+8,Y(.5)+4,'day 500: 0.50',{a:'start'})+geolu7_t(10,13,'C/C₀ at 200 m',{a:'start',s:10})+geolu7_t(192,165,'days since the leak began',{s:10});S('geolu7_early',s)}
+
+/* Abbotsford–Sumas, sketch map */
+{let s=bg(200,'#eef2e8');
+ s+=geolu7_p('M0 34Q70 56 150 40T360 48','none',9,'#4f9bd6')+geolu7_p('M128 82Q188 60 254 84Q280 118 250 156Q196 180 148 152Q110 116 128 82Z','#e8c98f',1.8,geolu7_K,geolu7_dash)+geolu7_p('M0 116H360','none',2.5,geolu7_R,'stroke-dasharray="10 5"');
+ [[166,90,172,126],[208,88,208,134],[238,96,230,136]].forEach(q=>s+=geolu7_a(...q,geolu7_B,3));
+ s+=geolu7_t(14,28,'Fraser River',{a:'start',c:geolu7_B})+geolu7_c(186,72,4.5,'#ffc93c')+geolu7_t(196,74,'Abbotsford',{a:'start',halo:1})+geolu7_c(182,164,4.5,'#ffc93c')+geolu7_t(192,178,'Sumas',{a:'start',halo:1})+geolu7_t(14,108,'British Columbia',{a:'start',c:geolu7_R})+geolu7_t(14,134,'Washington, USA',{a:'start',c:geolu7_R})+geolu7_t(346,24,'N ↑',{a:'end'})+geolu7_t(306,148,'aquifer (rough)',{s:10});S('geolu7_map',s)}
+
+/* section through it */
+{let s=bg(140,'#dff1fb')+`<rect y="38" width="360" height="102" fill="#e8c98f"/><rect y="78" width="360" height="42" fill="#cfe6f5"/><rect y="120" width="360" height="20" fill="#8b93a8"/>`;
+ s+=geolu7_p('M0 38H360')+geolu7_p('M0 72Q180 76 360 86','none',2.5,geolu7_B)+geolu7_wt(318,83)+geolu7_r(246,24,10,76,'#fff')+geolu7_r(242,16,18,10,'#d23c4a',2);
+ [140,175,210].forEach(x=>s+=geolu7_a(x,42,x,70,'#7a4a1a',2.5));[[120,100],[190,104]].forEach(([x,y])=>s+=geolu7_a(x,y,x+44,y+2,geolu7_B,3));
+ s+=geolu7_t(110,30,'fields: nitrate soaks down')+geolu7_t(270,30,'well',{a:'start'})+geolu7_t(12,62,'gravel and sand',{a:'start'})+geolu7_t(12,134,'finer, tighter layers below',{a:'start',c:'#fff',s:10})+geolu7_t(348,108,'south →',{a:'end',c:geolu7_B});S('geolu7_sec',s)}
+
+/* summary flow */
+{const box=(x,y,a,b,f)=>geolu7_r(x,y,104,44,f,8)+geolu7_t(x+52,y+19,a)+geolu7_t(x+52,y+34,b,{s:10,w:600});
+ S('geolu7_sum',bg(170)+box(8,12,'head','h = z + ψ','#cfe0fa')+box(128,12,'flow','q = −K∇h','#ffe48a')+box(248,12,'wells','Thiem, Theis','#f3b7b0')+box(248,108,'pollutant','carried, spread','#e3d3ee')+box(128,108,'delay','v ÷ R','#d9efc9')+box(8,108,'clean-up','capture zone','#ffd0a8')+geolu7_a(113,34,126,34)+geolu7_a(233,34,246,34)+geolu7_a(300,58,300,105)+geolu7_a(247,130,234,130)+geolu7_a(127,130,114,130))}
+
+S('geolu7_clear',`${toonAt('j','cheer',100,10,1.2)}${toonAt('d','happy',170,10,1.2)}<g fill="#7fc4e8" stroke="${geolu7_K}" stroke-width="2">${[[40,40],[70,80],[290,35],[320,80]].map(([x,y])=>`<path d="M${x} ${y-16}q14 18 9 25a11 11 0 0 1-18 0q-5-7 9-25z"/>`).join('')}</g>`);
+</script>
+</body>
+</html>

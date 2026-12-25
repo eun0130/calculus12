@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Geology U8: Natural hazards</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=STIX+Two+Text:ital,wght@0,500;1,500&family=Bangers&display=swap">
+<link rel="stylesheet" href="book.css">
+<style>
+/* this chapter only (shared look: book.css) */
+.cover{background:linear-gradient(160deg,#173b52,#2f7d7a 55%,#ffd28a)}
+.mapc em{margin-left:auto;color:var(--dim);font-style:normal;white-space:nowrap}
+.mapc b i{font-style:normal}
+.tblx td,.tblx th{font-family:Inter,sans-serif;font-size:13px}
+.together .blank,.picks button{font-family:Inter,sans-serif;font-size:14px}
+.pg p.t{font-size:15px}
+.board p{margin-top:8px}
+.ex h4 .m,.ex h4 .m span{color:inherit;font-weight:inherit;margin:0}
+.geolu8go{font-size:13px;font-weight:700}
+</style>
+</head>
+<body>
+<div id="book">
+
+<!-- 1 -->
+<section class="pg" data-t="Cover">
+ <div class="cm cover">
+  <span class="six">U8</span>
+  <span class="ep">GEOLOGY · UNIVERSITY YEAR 2<br>APPLIED GEOLOGY</span>
+  <h1>Natural<br>hazards</h1>
+  <p style="color:#1d2433;font-weight:700">Know the odds. Build wisely. Be ready.</p>
+ <svg class="fig" viewBox="0 0 360 180" id="geolu8_cover"></svg>
+ </div>
+ <div class="quote">A creek floods a fan “once in 100 years”. A family lives there for 30 years. What is the chance they see it?<small>You will work it out on page 5.</small></div>
+ <div class="cast">
+  <div><svg viewBox="0 0 80 80" data-who="j" data-mood="happy"></svg><span><b>Jun</b><br>Has done the ShakeOut drill. Now wants the numbers.</span></div>
+  <div><svg viewBox="0 0 80 80" data-who="d" data-mood="point"></svg><span><b>Professor Delta</b><br>A cat shaped like Δ, the sign for “change”. Calm, and likes a plan.</span></div>
+ </div>
+ <div class="mapc">
+  <div><b>?</b><span>Get ready</span><em data-go="Get ready"></em></div>
+  <div><b>01</b><span>Hazard and risk</span><em data-go="01"></em></div>
+  <div><b><i style="color:var(--blue)">⚙</i></b><span>Tool: chance in n years</span><em data-go="Tool: chance"></em></div>
+  <div><b>02</b><span>Engineering geology</span><em data-go="02"></em></div>
+  <div><b><i style="color:var(--blue)">⚙</i></b><span>Tool: wet slope</span><em data-go="Tool: wet"></em></div>
+  <div><b><i style="color:var(--teal)">✎</i></b><span>Together: assess a fan</span><em data-go="Together"></em></div>
+  <div><b><i style="color:var(--coral)">✦</i></b><span>Explore: BC and being ready</span><em data-go="Explore"></em></div>
+  <div><b><i style="color:var(--violet)">✔</i></b><span>Review and boss battle</span><em data-go="Review"></em></div>
+ </div>
+ <p style="font-size:13.5px;text-align:center"><a href="geolu7.html">← Chapter U7</a> · <a href="geolu9.html">Chapter U9 →</a><br><a href="geol11.html">Geology 12: landslides</a> · <a href="geol9.html">Geology 12: earthquakes</a></p>
+ <div class="hint">Swipe left or tap Next →</div>
+</section>
+
+<!-- 2 -->
+<section class="pg" data-t="Get ready">
+ <div class="cm"><span class="nar">Kitchen table, North Vancouver</span>
+  <div class="say j" data-mood="think"><div>Hazards. Is this the scary chapter?</div></div>
+  <div class="say d" data-mood="happy"><div>It is the <b>planning</b> chapter. Numbers turn worry into choices. Six checks first.</div></div></div>
+ <div class="ready"><div class="from">Geology 12 · mass wasting</div><h4>1 &nbsp;What is a debris flow?</h4><div class="part"><button class="reveal" data-a="A fast, wet mix of soil, rock and water that runs down a gully, a bit like thick concrete.">Show answer</button> <a class="geolu8go" href="geol11.html#p17">Rusty?</a></div></div>
+ <div class="ready"><div class="from">Geology 12 · slopes</div><h4>2 &nbsp;What does a factor of safety below 1 mean?</h4><div class="part"><button class="reveal" data-a="The pull downhill is bigger than the grip, so the block slides. #FS = grip ÷ pull#.">Show answer</button> <a class="geolu8go" href="geol11.html#p18">Rusty?</a></div></div>
+ <div class="ready"><div class="from">Geology 12 · magnitude</div><h4>3 &nbsp;One step up in magnitude gives about how much more energy?</h4><div class="part"><button class="reveal" data-a="About 32 times more (and 10 times the wiggle).">Show answer</button> <a class="geolu8go" href="geol9.html#p18">Rusty?</a></div></div>
+ <div class="ready"><div class="from">Geology U4 · water</div><h4>4 &nbsp;Water pressure in pores is 30 kPa and total stress is 100 kPa. Effective stress?</h4><div class="part"><button class="reveal" data-a="#100 − 30 = 70# kPa. Only this part presses the grains together.">Show answer</button> <a class="geolu8go" href="geolu4.html#p6">Rusty?</a></div></div>
+ <div class="ready"><div class="from">Calculus 12 · logs</div><h4>5 &nbsp;What is <m>log_{10} 0.01</m>?</h4><div class="part"><button class="reveal" data-a="#−2#, because #10^{−2} = 0.01#.">Show answer</button> <a class="geolu8go" href="w2.html#p9">Rusty?</a></div></div>
+ <div class="ready"><div class="from">Statistics idea</div><h4>6 &nbsp;The chance of rain today is 0.3. The chance of no rain?</h4><div class="part"><button class="reveal" data-a="#1 − 0.3 = 0.7#. A thing and its opposite add to 1.">Show answer</button> <a class="geolu8go" href="u4.html#p28">Rusty?</a></div></div>
+</section>
+
+<!-- 3 -->
+<section class="pg" data-t="01 Hazard and risk" data-ep="1">
+ <div class="strip"><div class="n">01</div><div><small>Episode 1 <span class="stars" data-ep="1"></span></small><h1>Hazard and risk</h1></div></div>
+ <div class="goal"><b>Learning<br>goal</b><div>Tell hazard from risk, turn a record of past events into a chance, and compare the risk with a limit.</div></div>
+ <p class="lead">“Is it dangerous?” is too vague. Ask: how often, how big, and what is in the way?</p>
+ <div class="cm"><span class="nar">A family looks at a house below a creek (made-up)</span>
+ <svg class="fig" viewBox="0 0 360 150" id="geolu8_house"></svg>
+  <div class="say j" data-mood="wow"><div>Lovely creek! Also a lot of big boulders in the garden…</div></div>
+  <div class="say d" data-mood="point"><div>Those boulders are a diary. Water and rock came here before.</div></div></div>
+ <div class="think"><div class="tag">Think first</div>
+  <div class="q"><b>1</b><div>A big rockfall happens in a valley with no people and no road. Is the risk to people large? <button class="reveal" data-a="No. The event is real, but nobody is in the way. Risk needs something that can be harmed.">Answer</button></div></div>
+  <div class="q"><b>2</b><div>Name two ways to lower the risk at this house without changing the mountain. <button class="reveal" data-a="Keep people out of the path (move the house, warnings and leaving early in storms), or make the house and ground around it tougher (a berm, raised openings).">Answer</button></div></div></div>
+</section>
+
+<!-- 4 -->
+<section class="pg" data-t="01 Words that matter" data-ep="1">
+ <h2 class="sec">Hazard, exposure, vulnerability, risk</h2>
+ <div class="board"><h4>Exact definitions</h4>
+  <b style="color:#ffe48a">Hazard</b>: a natural process that could cause harm, described by its size and how likely it is.<br>
+  <b style="color:#ffe48a">Exposure</b>: the people, buildings or roads in its path.<br>
+  <b style="color:#ffe48a">Vulnerability</b> <m>V</m>: how badly they are harmed if hit, from 0 (not at all) to 1 (total loss).<br>
+  <b style="color:#ffe48a">Risk</b>: the chance of harm, combining all three.</div>
+ <svg class="fig" viewBox="0 0 360 200" id="geolu8_venn"></svg>
+ <div class="cap">Where all three overlap, there is risk. Shrink any one circle and risk shrinks.</div>
+ <div class="box"><h4>Risk to one person, per year</h4><div style="font-size:15px">
+  <span class="m eq">R = P_H × P_S × P_T × V</span>
+  <m>P_H</m> = chance of the event in a year<br>
+  <m>P_S</m> = chance it reaches the spot, if it happens<br>
+  <m>P_T</m> = chance the person is there then<br>
+  <m>V</m> = chance of death if caught</div></div>
+ <p class="t"><b>Why multiply?</b> Picture 10 000 years. With <m>P_H</m> = 0.01 there are about 100 events. If half reach the house (<m>P_S</m> = 0.5), 50 arrive. If someone is home half the time, 25 catch a person. With <m>V</m> = 0.2, about 5 deaths in 10 000 years: <m>0.01 × 0.5 × 0.5 × 0.2 = 0.0005</m> per year.</p>
+</section>
+
+<!-- 5 -->
+<section class="pg" data-t="01 Return period" data-ep="1">
+ <h2 class="sec">“Once in 100 years”</h2>
+ <div class="board"><h4>Return period</h4>
+  The <b style="color:#ffe48a">return period</b> <m>T</m> is the <b>average</b> gap between events of at least a given size. The chance in any one year is <m>p = \frac{1}{T}</m>.</div>
+ <div class="cm"><div class="say j" data-mood="proud"><div>One hit in 1996, so we are safe until 2096!</div></div>
+  <div class="say d shout" data-mood="facepalm"><div>Nature keeps no calendar. It is 1% <b>every</b> year.</div></div></div>
+ <div class="proof"><h4>Why: chance of at least one in n years</h4><ol>
+  <li>No event in one year: <m>1 − p</m>.</li>
+  <li>Treat years as independent (they do not remember). No event in <m>n</m> years: <m>(1 − p)^n</m>.</li>
+  <li>“At least one” is the opposite of “none”.</li></ol>
+  <span class="m eq">P = 1 − (1 − \frac{1}{T})^n</span><div class="qed">∎</div></div>
+ <div class="see"><b>The cover question</b> <m>T</m> = 100, <m>n</m> = 30: <m>P = 1 − 0.99^{30} ≈ 0.26</m>. About one family in four.</div>
+ <svg class="fig" viewBox="0 0 360 190" id="geolu8_curve"></svg>
+ <div class="cap">Chance of at least one “100-year” event. In 100 years it is 63%, not 100%.</div>
+ <div class="side tip"><b>Model</b><span>For big <m>T</m> this is close to <m>1 − e^{−n/T}</m>, the <a href="u4.html#p30">waiting-time law</a>. Real quakes on one fault are not fully independent, so this is a first model.</span></div>
+</section>
+
+<!-- 6 -->
+<section class="pg tool" data-t="Tool: chance in n years" data-ep="1">
+ <div class="strip"><div class="n">⚙</div><div><small>Simulation</small><h1>Chance in n years</h1></div></div>
+ <p class="t">Pick a return period and a time. Try <m>T</m> = 475, then 2475, with <m>n</m> = 50.</p>
+ <svg class="fig" viewBox="0 0 360 200" id="geolu8_sim1"></svg>
+ <label for="geolu8T">return period T: <span id="geolu8Tv">100</span> years</label>
+ <input type="range" id="geolu8T" min="25" max="2500" step="25" value="100">
+ <label for="geolu8N">time n: <span id="geolu8Nv">30</span> years</label>
+ <input type="range" id="geolu8N" min="1" max="100" step="1" value="30">
+ <div class="read">
+  <div>chance each year<b id="geolu8p">1.000%</b></div>
+  <div>chance of none<b id="geolu8q">74.0%</b></div>
+  <div style="grid-column:1/3">at least one in n years<b id="geolu8P">26.0%</b></div></div>
+ <div class="box"><h4>The building code uses this</h4><div style="font-size:15px">Canada’s national building code designs ordinary buildings for the shaking with a <b>2% chance of being exceeded in 50 years</b>. That is <m>T ≈ 2475</m> years. Set the sliders and check.</div></div>
+ <p style="font-size:11.5px;color:var(--dim);margin:4px 0">Source: Natural Resources Canada, Earthquakes Canada: low-probability hazard and the National Building Code.</p>
+</section>
+
+<!-- 7 -->
+<section class="pg" data-t="01 Big and small events" data-ep="1">
+ <h2 class="sec">Small often, big rarely</h2>
+ <p class="t">Count earthquakes in a region for many years. For each step down in magnitude there are about ten times more of them.</p>
+ <div class="board"><h4>Gutenberg–Richter law</h4>
+  <span class="m eq">log_{10} N = a − b M</span>
+  <small><m>N</m> = number per year with magnitude <m>M</m> <b>or larger</b>. <m>a</m> = how busy the region is. <m>b</m> = how fast the count falls, often close to 1.</small></div>
+ <svg class="fig" viewBox="0 0 360 230" id="geolu8_gr"></svg>
+ <div class="cap">Made-up region with a = 4, b = 1. On a log scale the law is a straight line.</div>
+ <table class="tbl tblx"><tr><th>M or more</th><th>N per year</th><th>T (years)</th></tr>
+  <tr><td>4</td><td>1</td><td>1</td></tr><tr><td>5</td><td>0.1</td><td>10</td></tr><tr><td>6</td><td>0.01</td><td>100</td></tr><tr><td>7</td><td>0.001</td><td>1000</td></tr></table>
+ <p class="t">The return period is <m>T = \frac{1}{N} = 10^{bM − a}</m>. The line lets us estimate rare quakes from common small ones.</p>
+ <div class="side"><b>Honest note</b><span>Stretching the line far past the data is risky. A fault has a largest quake it can make, and very big ones may not follow the line.</span></div>
+</section>
+
+<!-- 8 -->
+<section class="pg" data-t="01 How we know: mapping a hazard" data-ep="1">
+ <h2 class="sec">How we know how often</h2>
+ <p class="t">Records are short, so geologists read the ground:</p>
+ <table class="tbl tblx"><tr><th>clue</th><th>what it tells</th></tr>
+  <tr><td><b>written records</b>, photos, air photos</td><td>recent events and their reach</td></tr>
+  <tr><td><b>scarred trees</b> and tree ages</td><td>year of a debris flow</td></tr>
+  <tr><td><b>layers</b> in a trench, dated by carbon-14</td><td>events over thousands of years</td></tr>
+  <tr><td><b>laser terrain maps</b> (LiDAR)</td><td>old scars and fans under forest</td></tr></table>
+ <p class="t">The results become a <b>hazard map</b>: zones by how often an area is likely to be reached.</p>
+ <svg class="fig" viewBox="0 0 360 230" id="geolu8_map"></svg>
+ <div class="cap">A made-up creek fan. Real maps come from field work and computer runout models.</div>
+ <div class="box"><h4>Cascadia, offshore</h4><div style="font-size:15px">Drowned forests and seafloor layers show repeated great quakes. One published estimate (Onur and Seemann, 2004) put the chance of the next one at about <b>11% in 50 years</b>; later figures quoted by Natural Resources Canada scientists are similar, about 10 to 15%. It is not overdue on a timetable, and it is worth preparing for.</div></div>
+ <p style="font-size:11.5px;color:var(--dim);margin:4px 0">Sources: T. Onur and M. Seemann (2004), 13th World Conference on Earthquake Engineering, Vancouver; NRCan seismologist quoted by CTV News. Estimates differ with the method.</p>
+</section>
+
+<!-- 9 -->
+<section class="pg" data-t="01 How much risk is okay" data-ep="1">
+ <h2 class="sec">How small is small enough?</h2>
+ <p class="t">No slope or coast has zero risk. A community has to choose a limit. Scientists estimate risk; elected councils set the limit.</p>
+ <div class="box"><h4>A BC example: District of North Vancouver</h4><div style="font-size:15px">A 2009 staff report to council set out limits for landslide risk of death per year, in interim use since early 2005:<br>• <b>1 in 10 000</b> at most for small additions to existing homes (floor area up by 25% or less)<br>• <b>1 in 100 000</b> at most for new development<br>and in every case <b>ALARP</b>: as low as reasonably practicable.</div></div>
+ <svg class="fig" viewBox="0 0 360 170" id="geolu8_limits"></svg>
+ <div class="cap">Longer bar = more risk. Each grid step is 10 times. Both houses are made-up.</div>
+ <p class="t"><b>ALARP</b> means: keep lowering risk until the next step would cost far more than it is worth.</p>
+ <p class="t">For money, engineers add up <b>expected annual loss</b>: <m>chance per year × cost</m>, over all events. A 0.01 chance of a $200 000 loss is <b>$2000 a year</b> on average. That helps decide whether a $30 000 berm pays off.</p>
+ <p style="font-size:11.5px;color:var(--dim);margin:4px 0">Source: District of North Vancouver, Report to Council, 10 November 2009, “Natural Hazards Risk Tolerance Criteria”.</p>
+</section>
+
+<!-- 10 -->
+<section class="pg" data-t="01 Examples 1–3" data-ep="1">
+ <div class="ex"><h4><span>Example 1</span>A creek had 4 debris flows in 100 years of records (made-up). Find <m>T</m> and the chance of at least one in 10 years.</h4><div class="sol">
+  <b>Solution</b>Rate <m>p = 4 ÷ 100 = 0.04</m> per year, so <m>T = 25</m> years.
+  <span class="why">Average gap = years ÷ events.</span>
+  <m>P = 1 − 0.96^{10} = 1 − 0.665 = 0.335</m>
+  <span class="why">None for 10 years, then take the opposite.</span>
+  <div class="ans">25 years; about 34%</div></div></div>
+ <div class="ex"><h4><span>Example 2</span>A region has <m>a = 4</m>, <m>b = 1</m>. What is the chance of at least one quake of M6 or larger in 50 years?</h4><div class="sol">
+  <b>Solution</b><m>log N = 4 − 6 = −2</m>, so <m>N = 0.01</m> per year, <m>T = 100</m>.
+  <span class="why">Gutenberg–Richter gives the yearly rate.</span>
+  <m>P = 1 − 0.99^{50} = 1 − 0.605 = 0.395</m>
+  <span class="why">Same “at least one” formula.</span>
+  <div class="ans">about 40%</div></div></div>
+ <div class="ex"><h4><span>Example 3</span>Existing house: <m>P_H</m> = 0.04, <m>P_S</m> = 0.2, <m>P_T</m> = 0.5, <m>V</m> = 0.1 (made-up). Compare with the limits. A berm then lowers <m>P_S</m> to 0.01.</h4><div class="sol">
+  <b>Solution</b><m>R = 0.04 × 0.2 × 0.5 × 0.1 = 0.0004</m> = 1 in 2500.
+  <span class="why">Multiply the four chances.</span>
+  That is above 1 in 10 000, so act.
+  <span class="why">A bigger number than the limit means too much risk.</span>
+  With the berm: <m>0.04 × 0.01 × 0.5 × 0.1 = 0.00002</m> = 1 in 50 000.
+  <span class="why">Only the chance of reaching changed: 20 times smaller.</span>
+  <div class="ans">passes 1 in 10 000; not yet 1 in 100 000</div></div></div>
+</section>
+
+<!-- 11 -->
+<section class="pg" data-t="01 Practice and mistakes" data-ep="1">
+ <div class="prob"><h4>Problem set 1</h4><div class="parts">
+  <div class="part">(1) <m>T</m> = 200 years. Chance in any one year? <button class="reveal" data-a="#p = \frac{1}{200} = 0.005#, or 0.5%.">Answer</button></div>
+  <div class="part">(2) Same creek. Chance of at least one in 30 years? <button class="reveal" data-a="#1 − 0.995^{30} ≈ 0.14#, about 14%.">Answer</button></div>
+  <div class="part">(3) With <m>b</m> = 1, how many M4-or-larger quakes per one M6-or-larger? <button class="reveal" data-a="Two steps of 10: #10^2 = 100#.">Answer</button></div>
+  <div class="part">(4) <m>a</m> = 3, <m>b</m> = 1. Return period for M5 or larger? <button class="reveal" data-a="#log N = 3 − 5 = −2#, #N = 0.01#, so #T = 100# years.">Answer</button></div>
+  <div class="part">(5) <m>P_H</m> = 0.002, <m>P_S</m> = 0.5, <m>P_T</m> = 0.4, <m>V</m> = 0.25. Risk? <button class="reveal" data-a="#0.002 × 0.5 × 0.4 × 0.25 = 0.0001#: exactly 1 in 10 000.">Answer</button></div></div></div>
+ <div class="cm"><span class="nar">Jun reports on the creek</span>
+  <div class="say j" data-mood="proud"><div>100-year flood, so in 100 years the chance is 100 × 1% = 100%!</div></div>
+  <div class="say d shout" data-mood="sad"><div><span class="sfx s">Meow no!</span> Some centuries have none, some have two.</div></div></div>
+ <div class="warn"><h4>Common mistake: adding chances</h4>
+  <p class="no">In <m>n</m> years the chance is <m>n × p</m>.</p>
+  <p class="yes">It is <m>1 − (1 − p)^n</m>: here 63%.</p>
+  <p style="font-size:14.5px">Tiny check: a coin, 2 tosses. Adding gives 100% for a head, but two tails happens 1 time in 4. <b>Rule:</b> find “none”, then subtract from 1.</p></div>
+ <div class="further"><div class="tag">Think further</div>
+  <p>A warmer climate brings more heavy rain. What happens to a return period worked out from old records?</p>
+  <div class="part"><button class="reveal" data-a="It may no longer be right. If heavy storms become more frequent, the same size of flood or flow has a shorter return period than the old records suggest.">Show idea</button></div></div>
+</section>
+
+<!-- 12 -->
+<section class="pg" data-t="02 Engineering geology" data-ep="2">
+ <div class="strip"><div class="n">02</div><div><small>Episode 2 <span class="stars" data-ep="2"></span></small><h1>Engineering geology</h1></div></div>
+ <div class="goal"><b>Learning<br>goal</b><div>Find out what is under a site, work out whether a slope holds when wet, and choose a fix.</div></div>
+ <p class="lead"><b>Engineering geology</b> uses geology to build safely: roads, dams, bridges, tunnels and homes.</p>
+ <div class="cm"><span class="nar">A new road cut near Squamish (made-up project)</span>
+ <svg class="fig" viewBox="0 0 360 160" id="geolu8_site"></svg>
+  <div class="say j" data-mood="confused"><div>The rock looks solid. Why drill holes first?</div></div>
+  <div class="say d" data-mood="point"><div>The face shows the skin. The trouble is usually a weak layer or water <b>inside</b>.</div></div></div>
+ <div class="think"><div class="tag">Think first</div>
+  <div class="q"><b>1</b><div>Which is easier to hold up: a dry sand pile or a soaked one? <button class="reveal" data-a="The dry one. Water under pressure pushes the grains apart, so they grip each other less.">Answer</button></div></div>
+  <div class="q"><b>2</b><div>Two drill holes are 50 m apart. Do you know what lies between them? <button class="reveal" data-a="Not for sure. You draw the most likely picture, then check it with more holes or geophysics.">Answer</button></div></div></div>
+</section>
+
+<!-- 13 -->
+<section class="pg" data-t="02 Site investigation" data-ep="2">
+ <h2 class="sec">Look before you build</h2>
+ <table class="tbl tblx"><tr><th>step</th><th>what is done</th></tr>
+  <tr><td><b>1 desk study</b></td><td>maps, air photos, old reports</td></tr>
+  <tr><td><b>2 walkover</b></td><td>outcrops, springs, leaning trees, cracks</td></tr>
+  <tr><td><b>3 boreholes</b></td><td>drill, take cores, measure water level</td></tr>
+  <tr><td><b>4 field tests</b></td><td>push a cone (CPT) or drive a sampler (SPT) and measure resistance</td></tr>
+  <tr><td><b>5 geophysics, lab</b></td><td>seismic waves between holes; strength tests</td></tr></table>
+ <svg class="fig" viewBox="0 0 360 200" id="geolu8_bore"></svg>
+ <div class="cap">Made-up ground model from three boreholes. The dashed lines are a best guess between holes.</div>
+ <div class="box"><h4>Rock core quality: RQD</h4><div style="font-size:15px">Rock Quality Designation (D. Deere, 1960s). “Long” means 10 cm or more; add their lengths.<span class="m eq">RQD = \frac{\t{long pieces}}{\t{drilled}} × 100%</span>Under 25 very poor · 25–50 poor · 50–75 fair · 75–90 good · over 90 excellent.</div></div>
+ <svg class="fig" viewBox="0 0 360 90" id="geolu8_core"></svg>
+</section>
+
+<!-- 14 -->
+<section class="pg" data-t="02 Strength and water" data-ep="2">
+ <h2 class="sec">What holds soil together</h2>
+ <div class="board"><h4>Mohr–Coulomb strength</h4>
+  <span class="m eq">τ_f = c + (σ − u) tan φ</span>
+  <small><m>τ_f</m> = shear strength, <m>c</m> = <b>cohesion</b> (stickiness), <m>σ</m> = total stress pressing the surface, <m>u</m> = <b>pore water pressure</b>, <m>φ</m> = friction angle. Units: kPa (1000 N on each m²).</small></div>
+ <p class="t">The part <m>σ′ = σ − u</m> is the <b>effective stress</b> (<a href="geolu4.html#p6">U4</a>). Water carries the rest and cannot resist sliding.</p>
+ <p class="t"><b>How we know:</b> a <b>shear box</b> test. Put soil in a split box, press down, push the top half sideways until it gives. Repeat with more load and plot the results: a nearly straight line.</p>
+ <svg class="fig" viewBox="0 0 360 220" id="geolu8_mc"></svg>
+ <div class="cap">Made-up soil: c = 5 kPa, φ = 35°. The three dots are three shear box runs on drained soil.</div>
+ <div class="see"><b>See</b> <m>σ</m> = 60 kPa, <m>u</m> = 0: <m>τ_f = 5 + 60 × 0.700 = 47</m> kPa. With <m>u</m> = 20 kPa: <m>τ_f = 5 + 40 × 0.700 = 33</m> kPa. Same soil, more water, less strength.</div>
+ <div class="side tip"><b>Richmond</b><span>Shaking can raise <m>u</m> in loose wet sand until <m>σ′</m> is nearly zero. That is <a href="geol9.html#p20">liquefaction</a>. Engineers densify the ground or use deep foundations.</span></div>
+</section>
+
+<!-- 15 -->
+<section class="pg" data-t="02 A wet slope" data-ep="2">
+ <h2 class="sec">The long slope formula</h2>
+ <p class="t">A thin soil layer on a long slope: depth <m>z</m> (vertical), slope <m>β</m>. Water fills the lower fraction <m>m</m> of it (0 dry, 1 full) and seeps downslope.</p>
+ <svg class="fig" viewBox="0 0 360 264" id="geolu8_inf"></svg>
+ <div class="proof"><h4>Why: one slice, width 1 m along the slope</h4><ol>
+  <li>Its weight is <m>γ z cos β</m>. <m>γ</m> = unit weight (weight of 1 m³, in kN).</li>
+  <li>Split it: along the slope <m>τ = γ z sin β cos β</m>, pressing in <m>σ = γ z cos^2 β</m>.</li>
+  <li>Seeping water gives <m>u = m γ_w z cos^2 β</m>, with <m>γ_w</m> = 9.81 kN/m³.</li>
+  <li>Divide strength by pull.</li></ol>
+  <span class="m eq">FS = \frac{c + (γ − m γ_w) z cos^2 β tan φ}{γ z sin β cos β}</span><div class="qed">∎</div></div>
+ <div class="see"><b>Check</b> Dry, no cohesion: it reduces to <m>FS = \frac{tan φ}{tan β}</m>, the block rule from <a href="geol11.html#p18">Geology 12</a>.</div>
+ <div class="side tip"><b>Calculus</b><span><m>FS</m> is a straight line in <m>m</m> with a negative slope: <m>\frac{dFS}{dm} = −\frac{γ_w tan φ}{γ tan β}</m>. Every bit of water costs the same amount of safety.</span></div>
+</section>
+
+<!-- 16 -->
+<section class="pg tool" data-t="Tool: wet slope" data-ep="2">
+ <div class="strip"><div class="n">⚙</div><div><small>Simulation</small><h1>Wet slope</h1></div></div>
+ <p class="t">Made-up soil: <m>φ</m> = 35°, <m>γ</m> = 19 kN/m³. Raise the water and watch.</p>
+ <svg class="fig" viewBox="0 0 360 190" id="geolu8_sim2"></svg>
+ <label for="geolu8B">slope β: <span id="geolu8Bv">35</span>°</label>
+ <input type="range" id="geolu8B" min="15" max="45" step="1" value="35">
+ <label for="geolu8M">water fraction m: <span id="geolu8Mv">0.00</span></label>
+ <input type="range" id="geolu8M" min="0" max="1" step="0.05" value="0">
+ <label for="geolu8C">cohesion c (roots, clay): <span id="geolu8Cv">5</span> kPa</label>
+ <input type="range" id="geolu8C" min="0" max="15" step="1" value="5">
+ <label for="geolu8Z">soil depth z: <span id="geolu8Zv">3</span> m</label>
+ <input type="range" id="geolu8Z" min="1" max="8" step="1" value="3">
+ <div class="read">
+  <div>strength<b id="geolu8S">31.8 kPa</b></div>
+  <div>pull<b id="geolu8D">26.8 kPa</b></div>
+  <div>factor of safety<b id="geolu8F">1.19</b></div>
+  <div>result<b id="geolu8V">holds, small margin</b></div></div>
+ <div class="cm"><div class="say j" data-mood="wow"><div>Same slope, only rain, and it goes from 1.19 to below 1.</div></div>
+  <div class="say d" data-mood="point"><div>So the cheapest fix is often a <b>drain</b>.</div></div></div>
+</section>
+
+<!-- 17 -->
+<section class="pg" data-t="02 Fixes and leftover risk" data-ep="2">
+ <h2 class="sec">Choose a fix, then check it</h2>
+ <p class="t">Engineers set a target above 1, because soil is uneven. The North Vancouver report asks for static <m>FS</m> above <b>1.3</b> (small additions) or <b>1.5</b> (new development), and checks earthquake shaking too.</p>
+ <svg class="fig" viewBox="0 0 360 200" id="geolu8_fix"></svg>
+ <div class="cap">Common fixes. Each lowers the pull, raises the grip, catches material, or keeps people away.</div>
+ <p class="t">More methods: <a href="geol11.html#p20">Geology 12, controlling slopes</a>.</p>
+ <div class="box"><h4>Leftover (residual) risk</h4><div style="font-size:15px">A basin or channel is built for a chosen size of flow. A bigger one can overtop it. So fixes come with inspection, cleaning out, storm warnings and an exit plan.</div></div>
+ <div class="box"><h4>BC: Lions Bay</h4><div style="font-size:15px">In February 1983 a debris flow on Alberta Creek damaged homes, the road, a bridge and the railway, and two young brothers died. Works followed: a concrete channel to pass flows on Alberta Creek, and a structure to hold back boulders and logs on Harvey Creek.</div></div>
+ <p style="font-size:11.5px;color:var(--dim);margin:4px 0">Sources: S. Earle, Vancouver Island University, photo tour of Howe Sound debris-flow structures; CBC News.</p>
+</section>
+
+<!-- 18 -->
+<section class="pg" data-t="02 Examples 4–6" data-ep="2">
+ <div class="ex"><h4><span>Example 4</span>A 1.50 m core run has pieces of 35, 22, 18, 45 and 12 cm that are 10 cm or longer (made-up). Find RQD.</h4><div class="sol">
+  <b>Solution</b>Sum <m>= 35 + 22 + 18 + 45 + 12 = 132</m> cm.
+  <span class="why">Only pieces 10 cm or longer count.</span>
+  <m>RQD = 132 ÷ 150 × 100 = 88%</m>
+  <span class="why">Divide by the length drilled, same units.</span>
+  <div class="ans">88%: good rock</div></div></div>
+ <div class="ex"><h4><span>Example 5</span>Slope 35°, <m>z</m> = 3 m, <m>c</m> = 5 kPa, <m>φ</m> = 35°, <m>γ</m> = 19 kN/m³, half wet (<m>m</m> = 0.5). Find <m>FS</m>.</h4><div class="sol">
+  <b>Solution</b><m>σ = 19 × 3 × cos^2 35° = 38.2</m> kPa, <m>u = 0.5 × 9.81 × 3 × 0.671 = 9.9</m> kPa.
+  <span class="why">cos² 35° ≈ 0.671.</span>
+  Strength <m>= 5 + (38.2 − 9.9) × 0.700 = 24.9</m> kPa.
+  <span class="why">tan 35° ≈ 0.700.</span>
+  Pull <m>= 19 × 3 × sin 35° cos 35° = 26.8</m> kPa, so <m>FS = 24.9 ÷ 26.8 = 0.93</m>.
+  <span class="why">Strength over pull.</span>
+  <div class="ans">0.93: it can slide</div></div></div>
+ <div class="ex"><h4><span>Example 6</span>Fix it: cut back to 28° and add drains so <m>m</m> = 0.2. Is the 1.3 target met?</h4><div class="sol">
+  <b>Solution</b><m>σ = 19 × 3 × cos^2 28° = 44.4</m>, <m>u = 0.2 × 9.81 × 3 × 0.780 = 4.6</m> kPa.
+  <span class="why">Both changes enter here.</span>
+  Strength <m>= 5 + 39.8 × 0.700 = 32.9</m>; pull <m>= 57 × sin 28° cos 28° = 23.6</m>.
+  <span class="why">Gentler slope, less pull.</span>
+  <m>FS = 32.9 ÷ 23.6 = 1.39</m>
+  <span class="why">Above 1.3, below 1.5.</span>
+  <div class="ans">1.39: meets 1.3, not 1.5</div></div></div>
+</section>
+
+<!-- 19 -->
+<section class="pg" data-t="02 Practice and mistakes" data-ep="2">
+ <div class="prob"><h4>Problem set 2</h4><div class="parts">
+  <div class="part">(1) Long pieces total 0.90 m in a 1.50 m run. RQD and class? <button class="reveal" data-a="#0.90 ÷ 1.50 = 60%#: fair.">Answer</button></div>
+  <div class="part">(2) <m>σ</m> = 100 kPa, <m>u</m> = 30 kPa, <m>c</m> = 5 kPa, <m>φ</m> = 30°. Strength? <button class="reveal" data-a="#5 + 70 × 0.577 ≈ 45# kPa.">Answer</button></div>
+  <div class="part">(3) Dry, no cohesion, <m>φ</m> = 35°, slope 30°. FS? <button class="reveal" data-a="#tan 35° ÷ tan 30° = 0.700 ÷ 0.577 ≈ 1.21#.">Answer</button></div>
+  <div class="part">(4) Which two numbers does a drain change in the slope formula? <button class="reveal" data-a="It lowers #m#, so #u# falls. The effective stress and the strength rise.">Answer</button></div>
+  <div class="part">(5) Name one test done inside or from the ground surface to measure soil resistance. <button class="reveal" data-a="The cone penetration test (CPT) or the standard penetration test (SPT).">Answer</button></div></div></div>
+ <div class="cm"><span class="nar">Jun checks a slope in August</span>
+  <div class="say j" data-mood="happy"><div>FS is 1.19. Stamp it safe!</div></div>
+  <div class="say d shout" data-mood="facepalm"><div>You measured it <b>dry</b>. This is coastal BC.</div></div></div>
+ <div class="warn"><h4>Common mistake: designing for a dry day</h4>
+  <p class="no">Use today’s water level.</p>
+  <p class="yes">Use the wettest level the slope is designed for.</p>
+  <p style="font-size:14.5px">Tiny check: the same slope gives 1.19 dry, 0.93 half wet, 0.67 full. <b>Rule:</b> check the worst reasonable water first.</p></div>
+ <div class="further"><div class="tag">Think further</div>
+  <p>A fire burns the forest on a steep slope. Which terms in the slope picture may change over the next years?</p>
+  <div class="part"><button class="reveal" data-a="Roots decay, so the extra cohesion falls. Less canopy and changed soil can let water arrive faster. Both can lower stability, so burned slopes are watched in storms.">Show idea</button></div></div>
+</section>
+
+<!-- 20 -->
+<section class="pg" data-t="Together: assess a fan" data-ep="2">
+ <div class="together"><div class="tag">Together</div>
+  <p><b>Goal:</b> is the risk to a new cabin on a creek fan acceptable? Plan: yearly rate, 30-year chance, risk per year, compare.</p>
+  <p style="font-size:14px">5 debris flows in 200 years of tree-ring and layer records. <m>P_S</m> = 0.4, <m>P_T</m> = 0.5, <m>V</m> = 0.2 (all made-up). Limit for new development: 1 in 100 000.</p>
+  <p><b>1</b> Rate <m>p = 5 ÷ 200</m> = <span class="blank" data-k="0.025" data-h="Events divided by years."></span></p>
+  <p><b>2</b> At least one in 30 years: <m>1 − (1 − p)^{30}</m> = <span class="blank" data-k="53%" data-h="Find the chance of none, 0.975 to the power 30, then subtract from 1."></span></p>
+  <p><b>3</b> <m>R = p × 0.4 × 0.5 × 0.2</m> = <span class="blank" data-k="1 in 1000" data-h="Multiply, then write as 1 in something."></span></p>
+  <p><b>4</b> That is <span class="blank" data-k="100 times" data-h="How many times does 0.00001 fit into 0.001?"></span> over the limit.</p>
+  <div class="picks"><button>53%</button><button>75%</button><button>100 times</button><button>0.025</button><button>1 in 1000</button><button>40</button><button>1 in 40</button></div>
+  <p class="done">Too high for a new cabin here. Better: build off the fan, or show a fix that cuts the risk at least 100 times, plus ALARP.</p></div>
+ <svg class="fig" viewBox="0 0 360 150" id="geolu8_fan"></svg>
+ <div class="further"><div class="tag">Think further</div>
+  <p>The record is only 200 years and may miss flows. Which way could your answer be wrong?</p>
+  <div class="part"><button class="reveal" data-a="Missed events mean the true rate and risk are higher. Very rare, very large flows may not be in the record at all. Say this in the report.">Show idea</button></div></div>
+ <div class="side tip"><b>A good report says</b><span>What could happen, how often, who is exposed, the number, the uncertainty, and the options.</span></div>
+</section>
+
+<!-- 21 -->
+<section class="pg explore" data-t="Explore: hazards in BC">
+ <div class="strip"><div class="n">✦</div><div><small>Explore &amp; connect · BC</small><h1>Hazards on the BC map</h1></div></div>
+ <svg class="fig" viewBox="0 0 360 290" id="geolu8_bc"></svg>
+ <div class="cap">Simplified map of southwest BC. Places and coastlines are approximate.</div>
+ <table class="tbl tblx"><tr><th>place, year</th><th>what happened</th></tr>
+  <tr><td><b>Hope, 1965</b></td><td>rockslide over Highway 3 (<a href="geol11.html#p16">G12</a>)</td></tr>
+  <tr><td><b>Lions Bay, 1983</b></td><td>debris flow on Alberta Creek</td></tr>
+  <tr><td><b>Sumas Prairie, 2021</b></td><td>river floods covered farmland on an old lake bed, drained in the 1920s</td></tr>
+  <tr><td><b>Near Lytton, 2021</b></td><td>in record rain, a debris flow from fire-burned slopes washed out Highway 1 at Tank Hill</td></tr>
+  <tr><td><b>Offshore</b></td><td>Cascadia subduction zone: great quakes, the last in 1700 (<a href="geol9.html#p17">G12</a>)</td></tr></table>
+ <p style="font-size:11.5px;color:var(--dim);margin:4px 0">Sources: BC Ministry of Transportation, 2021 flood recovery (Highway 1, Tank Hill); BC flood and landslide event lists.</p>
+ <div class="think"><div class="tag">Think first</div>
+  <div class="q"><b>1</b><div>Sumas Prairie is flat, fertile farmland. Which word describes the farms: hazard or exposure? <button class="reveal" data-a="Exposure. The flood is the hazard; the farms and homes on the low ground are what is exposed.">Answer</button></div></div>
+  <div class="q"><b>2</b><div>After a flood cuts a highway, what besides buildings is lost? <button class="reveal" data-a="Connection: food and fuel deliveries, ambulances, work trips. Engineers count these when choosing a design.">Answer</button></div></div></div>
+</section>
+
+<!-- 22 -->
+<section class="pg explore" data-t="Explore: being ready">
+ <h2 class="sec">Being ready: the part you control</h2>
+ <p class="t">Nobody can stop a quake. A household can still lower its <b>vulnerability</b>.</p>
+ <div class="board"><h4>When the shaking starts indoors</h4>
+  <span style="font-size:21px;font-weight:900;color:#ffe48a">DROP · COVER · HOLD ON</span><br>
+  <small>Drop to hands and knees, get under a sturdy table, hold it until the shaking stops. On a coast, after strong or long shaking, move to high ground without waiting for an alert.</small></div>
+ <svg class="fig" viewBox="0 0 360 110" id="geolu8_drop"></svg>
+ <p class="t">Practise at the <b>Great BC ShakeOut</b>, held each year on the third Thursday of October.</p>
+ <table class="tbl tblx"><tr><th>PreparedBC kit (some items)</th><th>how much</th></tr>
+  <tr><td>water</td><td>4 L per person per day</td></tr>
+  <tr><td>food that keeps, can opener</td><td>3 days to 1 week</td></tr>
+  <tr><td>radio and flashlight (battery or crank), extra batteries</td><td>✓</td></tr>
+  <tr><td>first-aid kit, medicines, glasses</td><td>✓</td></tr>
+  <tr><td>copies of documents, cash in small bills, emergency plan</td><td>✓</td></tr></table>
+ <div class="see"><b>See</b> A family of 4, for 3 days: <m>4 × 4 × 3 = 48</m> L of water. Also pack a grab-and-go bag and agree on a meeting place.</div>
+ <p style="font-size:11.5px;color:var(--dim);margin:4px 0">Source: PreparedBC, “Build an emergency kit and grab-and-go bag”; Great BC ShakeOut.</p>
+</section>
+
+<!-- 23 -->
+<section class="pg review" data-t="Review: summary">
+ <div class="strip"><div class="n">✔</div><div><small>Chapter U8 · Natural hazards</small><h1>Review</h1></div></div>
+ <div class="board"><h4>Delta’s summary</h4>
+  <p><m>R = P_H × P_S × P_T × V</m></p>
+  <p><m>p = \frac{1}{T}</m>, <m>P = 1 − (1 − p)^n</m></p>
+  <p><m>log_{10} N = a − b M</m></p>
+  <p><m>τ_f = c + (σ − u) tan φ</m></p>
+  <p><m>FS = \frac{c + (γ − m γ_w) z cos^2 β tan φ}{γ z sin β cos β}</m></p>
+  <p><m>RQD = \frac{\t{long pieces}}{\t{run}} × 100%</m></p></div>
+ <svg class="fig" viewBox="0 0 360 170" id="geolu8_sum"></svg>
+ <div class="sum"><h4>Three things to keep</h4><p class="t"><span class="hl">hazard is not risk</span>, <span class="hl">water lowers strength</span>, <span class="hl">a plan beats worry</span>.</p></div>
+ <div class="cm"><div class="say d" data-mood="point"><div>Eleven questions, then the <b>Boss</b>. Paper first.</div></div></div>
+</section>
+
+<!-- 24 -->
+<section class="pg review" data-t="Review: 1–6">
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>01 &nbsp;A rockfall slope above an empty valley has…</h4>
+  <div class="mc">
+   <button data-r="Events happen, but nothing is exposed.">high hazard, very low risk to people</button>
+   <button data-w="Risk needs exposure. With 0 people, #P_T = 0#, so #R = 0# whatever the rate. Rule: no exposure, no risk to people.">high hazard and high risk</button>
+   <button data-w="The rocks still fall, maybe 1 time a year. The hazard is real. Rule: hazard is the process, risk is the harm it may do.">no hazard</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>02 &nbsp;<m>T</m> = 500 years. Chance per year, and in 50 years?</h4>
+  <div class="part"><button class="reveal" data-a="#p = 0.002#. #P = 1 − 0.998^{50} ≈ 0.095#, about 10%.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>03 &nbsp;A “100-year flood” means…</h4>
+  <div class="mc">
+   <button data-w="T is an average gap. Two such floods can come 1 year apart. Rule: read T as a yearly chance 1/T.">it comes exactly every 100 years</button>
+   <button data-r="#p = 1 ÷ 100 = 0.01#.">a 1% chance in any year</button>
+   <button data-w="That would be a rate of 100, not #1 ÷ 100 = 0.01#. Rule: rate per year is 1/T.">100 floods per year</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>04 &nbsp;Find the return period for a 2% chance in 50 years.</h4>
+  <div class="part"><button class="reveal" data-a="#(1 − p)^{50} = 0.98#, so #p = 1 − 0.98^{1/50} ≈ 0.000404#, and #T = 1/p ≈ 2475# years.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>05 &nbsp;<m>FS</m> = 0.9 means…</h4>
+  <div class="mc">
+   <button data-w="FS is a ratio, not a chance: strength 9 kPa over pull 10 kPa is 0.9. Rule: FS = strength ÷ pull.">90% chance of holding</button>
+   <button data-w="A margin needs FS above 1. Here 9 kPa resists 10 kPa, 1 kPa short. Rule: below 1 means sliding.">it holds with a 10% margin</button>
+   <button data-r="Strength is 0.9 of the pull, so the model slides.">strength is less than pull</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>06 &nbsp;<m>a</m> = 3.5, <m>b</m> = 1. Return period for M5.5 or larger?</h4>
+  <div class="part"><button class="reveal" data-a="#log N = 3.5 − 5.5 = −2#, #N = 0.01# per year, #T = 100# years.">Show solution</button></div></div>
+</section>
+
+<!-- 25 -->
+<section class="pg review" data-t="Review: 7–11">
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>07 &nbsp;A “100-year” event: chance of at least one in 100 years?</h4>
+  <div class="mc">
+   <button data-w="You added 1% a hundred times. Check 2 years: #1 − 0.99^2 = 1.99%#, not 2%. Rule: find “none”, then subtract from 1.">100%</button>
+   <button data-r="#1 − 0.99^{100} ≈ 0.634#.">about 63%</button>
+   <button data-w="That is the chance of none: #0.99^{100} ≈ 0.37#. Rule: “at least one” is 1 minus “none”.">about 37%</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>08 &nbsp;<m>σ</m> = 120 kPa, <m>u</m> = 50 kPa, <m>c</m> = 10 kPa, <m>φ</m> = 30°. Find the strength.</h4>
+  <div class="part"><button class="reveal" data-a="#10 + (120 − 50) × 0.577 ≈ 50# kPa.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>09 &nbsp;Heavy rain lowers <m>FS</m> mainly because…</h4>
+  <div class="mc">
+   <button data-r="Less grain-to-grain pressing means less friction.">pore pressure lowers the effective stress</button>
+   <button data-w="The friction angle stays near 35°. What drops is #σ − u#, e.g. 38 to 28 kPa. Rule: water acts through pore pressure.">water greases the grains away from all friction</button>
+   <button data-w="Rain does not change β: it is still 35° before and after. Rule: check which term changed, here u.">the slope gets steeper</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>10 &nbsp;A 1.20 m run has 0.66 m in pieces 10 cm or longer. RQD and class?</h4>
+  <div class="part"><button class="reveal" data-a="#0.66 ÷ 1.20 = 55%#: fair.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>11 &nbsp;An existing house has risk 1 in 20 000 per year. Under the North Vancouver limits…</h4>
+  <div class="mc">
+   <button data-w="#1/20 000 = 0.00005# is smaller than #0.0001#. A bigger “1 in” number is a smaller risk. Rule: compare the decimals.">it is above the 1 in 10 000 limit</button>
+   <button data-r="#0.00005 < 0.0001#, but #> 0.00001#.">it is within 1 in 10 000, but would not pass for a new house</button>
+   <button data-w="New development needs #0.00001# or less; #0.00005# is 5 times that. Rule: check which limit applies.">it passes both limits</button></div></div>
+</section>
+
+<!-- 26 -->
+<section class="pg review boss" data-t="Boss battle and chapter clear">
+ <div class="strip"><div class="n">👊</div><div><small>Challenge</small><h1>Boss battle</h1></div></div>
+ <div class="hp">BOSS HP <i></i></div>
+ <div class="prob"><h4><span class="lvl" style="background:#7a2335">Boss</span>12 &nbsp;Dry, no cohesion, <m>φ</m> = 38°, slope 30°. <m>FS</m>?</h4>
+  <div class="mc">
+   <button data-w="Upside down: #tan 30° ÷ tan 38° = 0.74#. A slope gentler than φ must have FS above 1. Rule: FS = tan φ ÷ tan β.">0.74</button>
+   <button data-r="#0.781 ÷ 0.577 ≈ 1.35#.">1.35</button>
+   <button data-w="You divided the angles: #38 ÷ 30 = 1.27#. Use tangents: #0.781 ÷ 0.577 = 1.35#. Rule: take tan first.">1.27</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:#7a2335">Boss</span>13 &nbsp;Slope 35°, <m>c</m> = 5 kPa (as in Example 5). Dry strength is 31.8 kPa and pull 26.8 kPa. Full water costs 13.8 kPa. At what <m>m</m> is <m>FS</m> = 1?</h4>
+  <div class="part"><button class="reveal" data-a="Strength #= 31.8 − 13.8 m#. Set it to 26.8: #13.8 m = 5.0#, so #m ≈ 0.36#. Barely a third wet.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:#7a2335">Boss</span>14 &nbsp;You are at home and strong shaking starts. Best first action?</h4>
+  <div class="mc">
+   <button data-w="Falling glass and brick are near walls, and you can trip in the first 2 seconds. Rule: indoors, Drop, Cover, Hold On.">run outside at once</button>
+   <button data-r="Get low, get under something sturdy, hold it.">Drop, Cover and Hold On</button>
+   <button data-w="A doorway does not stop swinging doors or flying things, and you may fall. 1 table over your head beats an open frame. Rule: Drop, Cover, Hold On.">stand in a doorway</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:#7a2335">Boss</span>15 &nbsp;Which deserves money first? A: 0.1 per year, $20 000 loss. B: 0.002 per year, $3 000 000 loss (made-up).</h4>
+  <div class="part"><button class="reveal" data-a="A: #0.1 × 20000 = 2000# dollars a year. B: #0.002 × 3000000 = 6000#. B has 3 times the expected loss. Also ask about risk to life.">Show solution</button></div></div>
+ <div class="cm clear"><span class="sfx">Chapter clear!</span>
+ <svg class="fig" viewBox="0 0 360 110" id="geolu8_clear"></svg>
+  <div class="say j" data-mood="cheer"><div>I can turn a creek’s diary into a number, and a number into a plan!</div></div></div>
+ <div class="side tip"><b>Progress</b><span>Progress toward Milestone 5: <b>Assess a hazard</b>.</span></div>
+ <p style="font-size:13.5px;text-align:center"><a href="geolu7.html">← Chapter U7</a> · <a href="geolu9.html">Chapter U9: economic geology →</a><br><a href="geol11.html">Geology 12: landslides</a> · <a href="geol9.html">Geology 12: earthquakes</a></p>
+</section>
+
+</div>
+<nav id="bar"><button id="cbtn">☰</button><button id="prev">‹</button><span id="pno"></span><button id="next" class="nx">Next ›</button></nav>
+<div id="toc"><div><h3>Contents</h3><div id="tocl"></div></div></div>
+<script src="book.js"></script>
+<script src="toon.js"></script>
+<script>
+toonFeedback.right=['j','happy'];
+document.querySelectorAll('[data-go]').forEach(e=>{const i=P.findIndex(p=>p.dataset.t.startsWith(e.dataset.go));e.textContent='p. '+(i+1)});
+
+const geolu8_K='#1d2433',geolu8_D='#5b6576',geolu8_R='#c02d3c',geolu8_B='#1f4f9a',geolu8_G='#2b7a47';
+const geolu8_t=(x,y,s,o={})=>label(x,y,s,{s:o.s||11,w:o.w||800,c:o.c,a:o.a,halo:o.halo});
+const geolu8_p=(d,f='none',w=2,c=geolu8_K,x='')=>`<path d="${d}" fill="${f}" stroke="${c}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round" ${x}/>`;
+const geolu8_c=(x,y,r,f,w=1.5)=>`<circle cx="${(+x).toFixed(1)}" cy="${(+y).toFixed(1)}" r="${r}" fill="${f}" stroke="${geolu8_K}" stroke-width="${w}"/>`;
+const geolu8_r=(x,y,w,h,f,rx=0,sw=1.5)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${f}" stroke="${geolu8_K}" stroke-width="${sw}"/>`;
+const geolu8_a=(x1,y1,x2,y2,c=geolu8_K,w=2.5)=>arrow(x1,y1,x2,y2,c,w);
+const geolu8_dash='stroke-dasharray="5 4"';
+const geolu8_rad=d=>d*Math.PI/180;
+const geolu8_house=(x,y,k=1,f='#ffd0a8')=>`<g transform="translate(${x} ${y}) scale(${k})">${geolu8_r(0,0,30,22,f)}${geolu8_p('M-4 0L15 -16L34 0Z','#c4574a')}${geolu8_r(11,9,9,13,'#6b4a2f')}</g>`;
+const geolu8_tree=(x,y,k=1)=>`<g transform="translate(${x} ${y}) scale(${k})">${geolu8_p('M0 0V-8','none',3,'#6b4a2f')}${geolu8_p('M-9 -7L0 -30L9 -7Z','#3f7f52')}</g>`;
+const geolu8_rocks=a=>a.map(([x,y,r])=>geolu8_c(x,y,r,'#9aa1af')).join('');
+
+/* cover: mountain, creek, fan, house */
+{let s=`<rect width="360" height="180" fill="#bfe3f5"/>`;
+ s+=geolu8_p('M0 150L70 40 110 80 170 12 250 120 300 70 360 120V180H0Z','#56706a',1.5);
+ s+=geolu8_p('M170 12L152 36 165 32 173 44 183 34 192 42Z','#fff',1.2);
+ s+=geolu8_p('M170 60Q185 90 168 112Q155 130 175 145','none',7,'#7fc0e8');
+ s+=geolu8_p('M175 130L90 180H270Z','#d9b27a',1.5)+geolu8_rocks([[160,160,6],[190,166,8],[210,174,5]]);
+ s+=geolu8_house(240,150,.9)+geolu8_tree(286,172)+geolu8_tree(304,176,1.2)+toonAt('j','wow',6,96,.85)+toonAt('d','point',292,92,.82);S('geolu8_cover',s)}
+
+/* house below creek */
+S('geolu8_house',`${bg(150,'#dff1fb')}${geolu8_p('M0 140V70L60 20 110 72 150 100 200 126 360 134V150H0Z','#8fa58f',1.5)}${geolu8_p('M62 24Q80 66 118 90T230 140','none',6,'#7fc0e8')}${geolu8_house(252,112,1.1)}${geolu8_rocks([[196,126,9],[214,135,6],[232,128,7],[300,136,8],[175,118,5]])}${geolu8_tree(322,134,1.3)}${geolu8_tree(140,106)}${geolu8_t(96,40,'creek',{a:'start',c:geolu8_B,halo:1})}${geolu8_t(204,112,'old boulders',{halo:1})}`);
+
+/* three circles */
+{let s=bg(200);const circ=(x,y,f)=>`<circle cx="${x}" cy="${y}" r="62" fill="${f}" fill-opacity=".55" stroke="${geolu8_K}" stroke-width="2"/>`;
+ s+=circ(142,78,'#f3b7b0')+circ(218,78,'#cfe0fa')+circ(180,128,'#ffe48a');
+ s+=geolu8_t(115,66,'hazard',{s:13})+geolu8_t(246,66,'exposure',{s:13})+geolu8_t(180,166,'vulnerability',{s:13})+geolu8_t(180,100,'RISK',{s:17,c:geolu8_R,halo:1});S('geolu8_venn',s)}
+
+/* chance curve T=100 */
+{const X=n=>44+n*1.0,Y=p=>156-p*130;const XX=n=>44+n*1.5;let s=bg(190);
+ [0,.25,.5,.75,1].forEach(p=>s+=geolu8_p(`M44 ${Y(p)}H344`,'none',1,'#dde1e8')+geolu8_t(40,Y(p)+4,p*100+'%',{a:'end',s:10}));
+ [0,50,100,150,200].forEach(n=>s+=geolu8_p(`M${XX(n)} 156v5`,'none',1.4)+geolu8_t(XX(n),172,n,{s:10}));
+ let d='';for(let n=0;n<=200;n+=2)d+=(n?'L':'M')+XX(n)+' '+Y(1-.99**n).toFixed(1);
+ s+=geolu8_p('M44 20V156H348','none',1.6)+geolu8_p(d,'none',3,geolu8_B);
+ [[30,'30 y: 26%'],[100,'100 y: 63%']].forEach(([n,t])=>{const p=1-.99**n;s+=geolu8_p(`M${XX(n)} 156V${Y(p)}`,'none',1.5,geolu8_R,geolu8_dash)+geolu8_c(XX(n),Y(p),5,'#ffc93c')+geolu8_t(XX(n)+7,Y(p)+13,t,{a:'start',halo:1})});
+ s+=geolu8_t(196,186,'years n',{s:10});S('geolu8_curve',s)}
+
+/* tool 1 */
+function geolu8_tool1(){
+ const T=+geolu8T.value,n=+geolu8N.value,p=1/T,P1=1-(1-p)**n;
+ const X=k=>44+k*3,Y=v=>166-v*140;let s=bg(200);
+ [0,.25,.5,.75,1].forEach(v=>s+=geolu8_p(`M44 ${Y(v)}H344`,'none',1,'#dde1e8')+geolu8_t(40,Y(v)+4,v*100+'%',{a:'end',s:10}));
+ [0,25,50,75,100].forEach(k=>s+=geolu8_t(X(k),182,k,{s:10}));
+ let d='';for(let k=0;k<=100;k++)d+=(k?'L':'M')+X(k)+' '+Y(1-(1-p)**k).toFixed(1);
+ s+=geolu8_p('M44 26V166H348','none',1.6)+geolu8_p(d,'none',3,geolu8_B)+geolu8_c(X(n),Y(P1),6,'#ffc93c',2)+geolu8_t(196,196,'years n',{s:10})+geolu8_t(52,18,'chance of at least one',{a:'start'});
+ S('geolu8_sim1',s);geolu8Tv.textContent=T;geolu8Nv.textContent=n;
+ geolu8p.textContent=(p*100).toFixed(p<.001?4:3)+'%';geolu8q.textContent=((1-P1)*100).toFixed(1)+'%';geolu8P.textContent=(P1*100).toFixed(1)+'%'}
+geolu8T.oninput=geolu8N.oninput=geolu8_tool1;geolu8_tool1();
+
+/* Gutenberg-Richter, a=4 b=1 */
+{const X=M=>60+(M-4)*90,Y=l=>30-l*55;let s=bg(230);
+ [0,-1,-2,-3].forEach(l=>s+=geolu8_p(`M60 ${Y(l)}H340`,'none',1,'#dde1e8')+geolu8_t(48,Y(l)+4,['1','0.1','0.01','0.001'][-l],{a:'end',s:10}));
+ [4,5,6,7].forEach(M=>s+=geolu8_p(`M${X(M)} 195v5`,'none',1.4)+geolu8_t(X(M),212,M,{s:11}));
+ s+=geolu8_p('M60 24V195H344','none',1.6)+geolu8_p(`M${X(4)} ${Y(0)}L${X(7)} ${Y(-3)}`,'none',3,geolu8_R);
+ [4,5,6,7].forEach(M=>s+=geolu8_c(X(M),Y(4-M),5,'#ffc93c'));
+ s+=geolu8_t(68,16,'N per year (log scale)',{a:'start'})+geolu8_t(200,226,'magnitude M or larger',{s:10});S('geolu8_gr',s)}
+
+/* hazard zone map of a fan */
+{let s=bg(230,'#e3efd9');
+ s+=geolu8_p('M0 0H360V46Q260 70 180 52Q90 40 0 66Z','#8fa58f',1.5);
+ s+=geolu8_p('M180 52L40 205Q180 235 320 205Z','#ffe9b0',1.5)+geolu8_p('M180 52L95 164Q180 188 265 164Z','#ffc08a',1.5)+geolu8_p('M180 52L148 118Q180 130 212 118Z','#f28b82',1.5);
+ s+=geolu8_p('M184 6Q166 30 180 52Q192 90 176 130T186 228','none',5,'#4f9fd6');
+ s+=geolu8_house(236,126,.7)+geolu8_house(100,190,.7)+geolu8_house(320,110,.7,'#cfe0fa');
+ s+=geolu8_t(146,104,'often',{a:'end',halo:1})+geolu8_t(128,160,'rarely',{halo:1})+geolu8_t(236,205,'very rarely',{halo:1})+geolu8_t(330,100,'off the fan',{halo:1,s:10})+geolu8_t(200,24,'gully',{a:'start',c:'#fff'});S('geolu8_map',s)}
+
+/* risk limits, log scale 1e-6..1e-2 */
+{const X=e=>30+(e+6)*75;let s=bg(170);
+ [-6,-5,-4,-3,-2].forEach(e=>s+=geolu8_p(`M${X(e)} 26V140`,'none',1,'#cbd1db')+geolu8_t(X(e),154,['1e6','1e5','10 000','1000','100'][e+6].replace('1e6','million').replace('1e5','100 000'),{s:10}));
+ const bar=(y,v,c,n)=>geolu8_r(30,y,X(Math.log10(v))-30,18,c,3)+geolu8_t(36,y+13,n,{a:'start',halo:1});
+ s+=bar(34,4e-4,'#f3b7b0','house: 1 in 2500')+bar(60,2e-5,'#d9efc9','with berm: 1 in 50 000');
+ s+=geolu8_p(`M${X(-4)} 22V140`,'none',3,geolu8_R)+geolu8_p(`M${X(-5)} 90V140`,'none',3,geolu8_B,geolu8_dash);
+ s+=geolu8_t(X(-4),16,'existing limit',{c:geolu8_R})+geolu8_t(X(-5)-6,110,'new limit',{c:geolu8_B,a:'end'});
+ s+=geolu8_t(180,167,'risk of death per year: “1 in …”',{s:10});S('geolu8_limits',s)}
+
+/* road cut with weak layer */
+S('geolu8_site',`${bg(160,'#dff1fb')}${geolu8_p('M80 138L130 30 250 14 360 40V138Z','#b9bfca')}${geolu8_p('M108 86L360 112','none',7,'#7a4a3a')}${geolu8_p('M118 66Q220 50 360 72','none',2,geolu8_B,geolu8_dash)}${geolu8_p('M270 18V128','none',3,geolu8_K)}${geolu8_r(254,4,32,14,'#ffc93c')}${geolu8_t(268,62,'water',{a:'end',c:geolu8_B,halo:1})}${geolu8_t(190,112,'weak clay seam',{halo:1})}${geolu8_t(300,14,'drill',{a:'start'})}<rect y="138" width="360" height="22" fill="#6b7280"/>${geolu8_p('M0 149H360','none',2,'#ffe48a','stroke-dasharray="14 10"')}${toonAt('j','confused',2,74,.75)}${toonAt('d','point',50,80,.6)}`);
+
+/* boreholes */
+{let s=bg(200,'#f4f6f9');const xs=[60,180,300],top=[34,44,56],sand=[70,92,104],rock=[120,150,166];
+ const band=(a,b,f)=>geolu8_p('M'+xs.map((x,i)=>x+' '+a[i]).join('L')+'L'+[...xs].reverse().map((x,i)=>x+' '+b[2-i]).join('L')+'Z',f,1.2,geolu8_D,geolu8_dash);
+ s+=band(top,sand,'#ffe2a8')+band(sand,rock,'#c9b3a0')+band(rock,[186,186,186],'#b9bfca');
+ xs.forEach((x,i)=>{s+=geolu8_r(x-6,top[i],12,186-top[i],'none',0,2)+geolu8_t(x,top[i]-7,'BH'+(i+1));s+=geolu8_p(`M${x-10} ${sand[i]-10}H${x+10}`,'none',3,geolu8_B)});
+ s+=geolu8_t(120,70,'sand',{halo:1})+geolu8_t(120,120,'clay',{halo:1})+geolu8_t(120,170,'bedrock',{halo:1})+geolu8_t(352,196,'blue line: water level',{a:'end',s:10,c:geolu8_B});S('geolu8_bore',s)}
+
+/* core run of Example 4: 150 cm */
+{let s=bg(90);const k=2.2,x0=15;let x=x0;
+ [[35,1],[6,0],[22,1],[5,0],[18,1],[7,0],[45,1],[12,1]].forEach(([L,g])=>{s+=geolu8_r(x,28,L*k,26,g?'#9fc7a0':'#d9c2b0',3);if(g)s+=geolu8_t(x+L*k/2,46,L,{s:11});x+=L*k});
+ s+=geolu8_t(15,19,'core from Example 4 (cm)',{a:'start'})+geolu8_t(15,74,'green: 10 cm or longer · brown: short bits',{a:'start',s:10,c:geolu8_D})+geolu8_t(345,19,'run 150 cm',{a:'end',s:10});S('geolu8_core',s)}
+
+/* Mohr-Coulomb line */
+{const X=v=>46+v*3,Y=t=>180-t*2.2;let s=bg(220);
+ [0,20,40,60].forEach(t=>s+=geolu8_p(`M46 ${Y(t)}H346`,'none',1,'#dde1e8')+geolu8_t(40,Y(t)+4,t,{a:'end',s:10}));
+ [0,20,40,60,80,100].forEach(v=>s+=geolu8_t(X(v),196,v,{s:10}));
+ const f=v=>5+v*Math.tan(geolu8_rad(35));
+ s+=geolu8_p('M46 14V180H350','none',1.6)+geolu8_p(`M${X(0)} ${Y(f(0))}L${X(95)} ${Y(f(95))}`,'none',3,geolu8_R);
+ [20,40,60].forEach(v=>s+=geolu8_c(X(v),Y(f(v)),5,'#ffc93c'));
+ s+=geolu8_t(X(0)+6,Y(5)+16,'c = 5',{a:'start',halo:1})+geolu8_t(X(72),Y(f(72))+22,'slope tan φ',{a:'start',c:geolu8_R,halo:1})+geolu8_t(54,20,'strength τ (kPa)',{a:'start'})+geolu8_t(196,212,'effective stress σ − u (kPa)',{s:10});S('geolu8_mc',s)}
+
+/* infinite slope free body, beta=26 */
+{let s=bg(264);const b=geolu8_rad(26),c=Math.cos(b),n=Math.sin(b),Yg=x=>34+(x-20)*n/c;
+ s+=geolu8_p(`M20 ${Yg(20)}L340 ${Yg(340)}V${Yg(340)+64}L20 ${Yg(20)+64}Z`,'#e8c48a',1.5);
+ s+=geolu8_p(`M20 ${Yg(20)+64}L340 ${Yg(340)+64}V256H20Z`,'#b9bfca',1.5);
+ s+=geolu8_p(`M20 ${Yg(20)+32}L340 ${Yg(340)+32}`,'none',2,geolu8_B,geolu8_dash)+geolu8_t(26,Yg(20)+26,'water table',{a:'start',c:geolu8_B,halo:1});
+ const x1=140,x2=200;s+=geolu8_p(`M${x1} ${Yg(x1)}L${x2} ${Yg(x2)}V${Yg(x2)+64}L${x1} ${Yg(x1)+64}Z`,'#ffe48a',2.5);
+ const mx=170,my=Yg(170)+64;
+ s+=geolu8_a(mx,my-40,mx,my+26,geolu8_K,3)+geolu8_t(mx+6,my+30,'weight',{a:'start',halo:1});
+ s+=geolu8_a(mx-4,my-2,mx-4-48*c,my-2-48*n,geolu8_G,3.5)+geolu8_t(mx-58,my-4,'strength',{a:'end',c:geolu8_G,halo:1});
+ s+=geolu8_a(212,Yg(212)+44,212+48*c,Yg(212)+44+48*n,geolu8_R,3.5)+geolu8_t(212+56*c,Yg(212)+42+40*n,'pull τ',{a:'start',c:geolu8_R,halo:1});
+ s+=geolu8_a(306,Yg(306)+32,306,Yg(306)+2,geolu8_K,1.5)+geolu8_a(306,Yg(306)+32,306,Yg(306)+62,geolu8_K,1.5)+geolu8_t(314,Yg(306)+24,'z',{a:'start',s:14,halo:1});
+ s+=geolu8_p(`M20 ${Yg(20)}H84`,'none',1.5,geolu8_D,geolu8_dash)+geolu8_t(92,Yg(20)+14,'β',{s:14,halo:1})+geolu8_t(58,226,'bedrock',{s:12})+geolu8_t(348,16,'not to scale',{a:'end',s:10,c:geolu8_D});S('geolu8_inf',s)}
+
+/* tool 2 */
+function geolu8_tool2(){
+ const b=+geolu8B.value,m=+geolu8M.value,c=+geolu8C.value,z=+geolu8Z.value,r=geolu8_rad(b);
+ const sig=19*z*Math.cos(r)**2,u=m*9.81*z*Math.cos(r)**2,st=c+(sig-u)*Math.tan(geolu8_rad(35)),pull=19*z*Math.sin(r)*Math.cos(r),F=st/pull;
+ const k=Math.tan(r),h=14+z*4,x2=20+Math.min(220,(150-h)/k),Y=x=>24+(x-20)*k;let s=bg(190,'#eaf6fd');
+ s+=geolu8_p(`M20 ${Y(20)}L${x2} ${Y(x2)}V${Y(x2)+h}L20 ${Y(20)+h}Z`,'#e8c48a',1.5);
+ if(m>0)s+=geolu8_p(`M20 ${Y(20)+h*(1-m)}L${x2} ${Y(x2)+h*(1-m)}V${Y(x2)+h}L20 ${Y(20)+h}Z`,'#8ec5ee',1,geolu8_B,'opacity=".75"');
+ s+=geolu8_p(`M20 ${Y(20)+h}L${x2} ${Y(x2)+h}`,'none',4,'#4a4f5e');
+ const col=F<1?'#f28b82':F<1.3?'#ffe48a':'#9fd8a0';
+ s+=geolu8_r(262,56,84,56,col,10,2)+geolu8_t(304,80,'FS',{s:12})+geolu8_t(304,102,F.toFixed(2),{s:20});
+ s+=geolu8_t(348,18,b+'° slope',{a:'end',s:12})+geolu8_t(348,182,'yellow: soil · blue: water',{a:'end',s:10,halo:1});
+ S('geolu8_sim2',s);geolu8Bv.textContent=b;geolu8Mv.textContent=m.toFixed(2);geolu8Cv.textContent=c;geolu8Zv.textContent=z;
+ geolu8S.textContent=st.toFixed(1)+' kPa';geolu8D.textContent=pull.toFixed(1)+' kPa';geolu8F.textContent=F.toFixed(2);geolu8V.textContent=F<1?'slides':F<1.3?'holds, small margin':'holds'}
+geolu8B.oninput=geolu8M.oninput=geolu8C.oninput=geolu8Z.oninput=geolu8_tool2;geolu8_tool2();
+
+/* fixes */
+{let s=bg(200,'#eaf6fd');
+ s+=geolu8_p('M0 30H70L230 150H360V200H0Z','#e8c48a',1.8);
+ s+=geolu8_p('M150 90L96 126','none',5,'#4f9fd6')+geolu8_a(100,123,72,142,'#4f9fd6',3)+geolu8_t(60,158,'drain',{c:geolu8_B});
+ [[92,47],[116,65]].forEach(([x,y])=>s+=geolu8_p(`M${x} ${y}l-34 34`,'none',4,geolu8_D)+geolu8_c(x,y,4,'#ffc93c'));
+ s+=geolu8_t(50,58,'anchors',{a:'end',halo:1});
+ s+=geolu8_p('M108 40L142 66','none',2.5,geolu8_R,geolu8_dash)+geolu8_t(146,52,'cut back the top',{a:'start',c:geolu8_R});
+ s+=geolu8_p('M254 150L268 118 284 150Z','#9aa1af')+geolu8_t(268,110,'berm')+geolu8_rocks([[244,144,6],[234,142,5]])+geolu8_house(310,128,.95)+geolu8_t(326,100,'keep clear',{s:10});
+ s+=geolu8_t(180,190,'simplified section',{s:10,c:geolu8_D});S('geolu8_fix',s)}
+
+/* together: fan */
+S('geolu8_fan',`${bg(150,'#dff1fb')}${geolu8_p('M0 150V60L60 12 120 90 360 140V150Z','#8fa58f',1.5)}${geolu8_p('M70 40Q100 80 140 96','none',6,'#4f9fd6')}${geolu8_p('M128 92L360 142V150H90Z','#d9b27a',1.5)}${geolu8_rocks([[160,108,7],[186,116,5],[212,122,8]])}${geolu8_house(248,108,1,'#cfe0fa')}${geolu8_tree(326,138,1.2)}${geolu8_t(263,82,'new cabin?',{halo:1})}${geolu8_t(150,146,'fan: built by past flows',{s:10,halo:1})}${toonAt('j','think',292,8,.75)}`);
+
+/* BC map: southwest BC only, lon/lat to px (sketch) */
+{const X=lo=>14+(lo+128.6)*41,Y=la=>22+(51.6-la)*63,L=a=>a.map(([p,q],i)=>(i?'L':'M')+X(p).toFixed(1)+' '+Y(q).toFixed(1)).join('');
+ let s=bg(290,'#cfe8fb');
+ s+=geolu8_p(L([[-120.3,49],[-122.76,49],[-122.6,48.5],[-122.9,48.1],[-123.3,48.12],[-124.7,48.38],[-124.75,47.7],[-120.3,47.7]])+'Z','#ece6d6',1.2,geolu8_D);
+ s+=geolu8_p(L([[-122.76,49],[-123.1,49.06],[-123.26,49.27],[-123.3,49.36],[-123.24,49.46],[-123.2,49.7],[-123.5,49.45],[-123.8,49.47],[-124.5,49.84],[-125,50.1],[-125.9,50.5],[-127,50.9],[-127.8,51.2],[-128,51.7],[-120.3,51.7],[-120.3,49]])+'Z','#f6e7c1',1.8);
+ s+=geolu8_p(L([[-123.37,48.42],[-123.73,48.37],[-124.42,48.55],[-125.13,48.83],[-125.9,49.15],[-126.55,49.38],[-127.9,50.1],[-128.42,50.78],[-127.5,50.72],[-127.08,50.59],[-125.95,50.4],[-125.25,50.02],[-124.9,49.67],[-123.94,49.17],[-123.65,48.86],[-123.4,48.65]])+'Z','#f6e7c1',1.8);
+ s+=geolu8_p(L([[-123.12,49.1],[-122.9,49.2],[-122.3,49.13],[-121.95,49.18],[-121.44,49.38],[-121.43,49.56],[-121.44,49.87],[-121.58,50.23],[-121.9,50.7],[-122.2,51.7]]),'none',3,'#4f9fd6')+geolu8_p(L([[-121.58,50.23],[-121.35,50.42],[-121.28,50.72],[-120.3,50.7]]),'none',3,'#4f9fd6');
+ s+=geolu8_p(L([[-125.6,48],[-126.6,48.8],[-127.6,49.6],[-128.4,50.3]]),'none',4,geolu8_R,geolu8_dash)+geolu8_t(X(-127.1),Y(48.6),'Cascadia',{c:geolu8_R,halo:1})+geolu8_t(X(-127.1),Y(48.6)+13,'subduction zone',{c:geolu8_R,s:10,halo:1});
+ const dot=(lo,la,n,dx,dy,a)=>geolu8_c(X(lo),Y(la),5,'#ffc93c')+geolu8_t(X(lo)+dx,Y(la)+dy,n,{a:a,halo:1});
+ s+=dot(-123.24,49.46,'Lions Bay',-8,-4,'end')+dot(-123.08,49.33,'North Shore',4,-12,'start')+geolu8_c(X(-123.12),Y(49.26),3,geolu8_K)+geolu8_t(X(-123.12)-6,Y(49.26)+12,'Vancouver',{a:'end',s:10,halo:1});
+ s+=dot(-122.15,49.06,'Sumas Prairie',-6,16,'end')+dot(-121.44,49.38,'Hope',8,4,'start')+dot(-121.5,50.29,'Tank Hill, near Lytton',-8,-6,'end');
+ s+=geolu8_t(X(-121.95)-2,Y(49.18)+18,'Fraser Valley',{a:'start',s:10,c:geolu8_B,halo:1})+geolu8_t(X(-122.1)+8,Y(51.25),'Fraser R.',{a:'start',s:10,c:geolu8_B,halo:1})+geolu8_t(350,Y(50.72)-6,'Thompson R.',{a:'end',s:10,c:geolu8_B,halo:1});
+ s+=geolu8_t(X(-126.2),Y(49.95),'Vancouver Island',{s:10,halo:1})+geolu8_t(X(-124),Y(51.2),'British Columbia',{s:13})+geolu8_t(X(-121.4),Y(48.3),'Washington, USA',{s:10,c:geolu8_D})+geolu8_t(348,18,'N ↑',{a:'end'})+geolu8_t(14,282,'Pacific Ocean',{a:'start',c:'#1f5f8a'})+geolu8_p('M290 270h57M290 266v8M347 266v8','none',2)+geolu8_t(318,284,'100 km',{s:10});S('geolu8_bc',s)}
+
+/* drop cover hold on: three stick figures */
+{let s=bg(110,'#fff7e0');const head=(x,y)=>geolu8_c(x,y,9,'#ffd0a8',2);
+ s+=head(62,42)+geolu8_p('M66 50L52 70 34 78M52 70L70 80M66 54L82 78','none',4)+geolu8_a(96,30,96,66,geolu8_R,3)+geolu8_t(60,102,'DROP',{s:13});
+ s+=geolu8_r(142,28,76,8,'#a0703f')+geolu8_p('M148 36V84M212 36V84','none',5,'#a0703f')+head(168,52)+geolu8_p('M175 58L194 66 188 82M194 66L206 82M178 60L170 80','none',4)+geolu8_t(180,102,'COVER',{s:13});
+ s+=geolu8_r(262,28,76,8,'#a0703f')+geolu8_p('M268 36V84M332 36V84','none',5,'#a0703f')+head(296,54)+geolu8_p('M303 60L318 68 312 82M318 68L326 82M300 62L270 62','none',4)+geolu8_t(300,102,'HOLD ON',{s:13});S('geolu8_drop',s)}
+
+/* summary flow */
+{const box=(x,y,a,b,f)=>geolu8_r(x,y,104,44,f,8)+geolu8_t(x+52,y+19,a)+geolu8_t(x+52,y+34,b,{s:10,w:600});
+ S('geolu8_sum',bg(170)+box(8,12,'clues','records, layers','#d9efc9')+box(128,12,'hazard','how often, how big','#f3b7b0')+box(248,12,'risk','P·P·P·V','#ffd0a8')+box(248,108,'limit','is it too much?','#ffe48a')+box(128,108,'fix','drain, berm, move','#cfe0fa')+box(8,108,'ready','plan, kit, drill','#e3d3ee')+geolu8_a(113,34,126,34)+geolu8_a(233,34,246,34)+geolu8_a(300,58,300,105)+geolu8_a(247,130,234,130)+geolu8_a(127,130,114,130))}
+
+S('geolu8_clear',`${toonAt('j','cheer',100,10,1.2)}${toonAt('d','happy',170,10,1.2)}<g fill="#ffc93c" stroke="${geolu8_K}" stroke-width="2">${[[40,40],[70,80],[290,35],[320,80]].map(([x,y])=>`<path d="M${x} ${y-14}l4 9 10 1-8 7 3 10-9-6-9 6 3-10-8-7 10-1z"/>`).join('')}</g>`);
+</script>
+</body>
+</html>

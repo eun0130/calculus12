@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Geology U10: Field mapping and GIS</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=STIX+Two+Text:ital,wght@0,500;1,500&family=Bangers&display=swap">
+<link rel="stylesheet" href="book.css">
+<style>
+/* this chapter only (shared look: book.css) */
+.cover{background:linear-gradient(160deg,#173f2c,#3f8a5a 55%,#ffe0a0)}
+.mapc em{margin-left:auto;color:var(--dim);font-style:normal;white-space:nowrap}
+.mapc b i{font-style:normal}
+.pg .tbl{font-size:13px}
+.together .blank,.picks button{font-family:Inter,sans-serif;font-size:14px}
+.pg p.t{font-size:15px}
+.board p{margin-top:8px}
+.ex h4 .m,.ex h4 .m span{color:inherit;font-weight:inherit;margin:0}
+.geolu10go{font-size:13px;font-weight:700}
+.board a{color:#ffe48a}
+.geolu10src{font-size:12.5px;color:var(--dim)}
+</style>
+</head>
+<body>
+<div id="book">
+
+<!-- 1 -->
+<section class="pg" data-t="Cover">
+ <div class="cm cover">
+  <span class="six">U10</span>
+  <span class="ep">GEOLOGY<br>UNIVERSITY YEAR 2<br>APPLIED GEOLOGY</span>
+  <h1>Field mapping<br>and GIS</h1>
+  <p style="color:#1d2433;font-weight:700">A geologist’s day outdoors</p>
+  <svg class="fig" viewBox="0 0 360 180" id="geolu10_cover"></svg>
+ </div>
+ <div class="quote">One rock layer peeks out at three places on a hillside. How deep is it under the fourth?<small>You will work it out, then put it on a digital map.</small></div>
+ <div class="cast">
+  <div><svg viewBox="0 0 80 80" data-who="j" data-mood="happy"></svg><span><b>Jun</b><br>New boots, new notebook. Ready to walk anywhere. Too ready.</span></div>
+  <div><svg viewBox="0 0 80 80" data-who="d" data-mood="point"></svg><span><b>Professor Delta</b><br>A cat shaped like Δ. Measures Δz over Δx, even while napping.</span></div>
+ </div>
+ <div class="mapc">
+  <div><b>?</b><span>Get ready</span><em data-go="Get ready"></em></div>
+  <div><b>01</b><span>Field methods</span><em data-go="01"></em></div>
+  <div><b><i style="color:var(--blue)">⚙</i></b><span>Tech tool: three-point lab</span><em data-go="Tech"></em></div>
+  <div><b>02</b><span>GIS maps</span><em data-go="02"></em></div>
+  <div><b><i style="color:var(--teal)">✎</i></b><span>Together: a hidden layer</span><em data-go="Together"></em></div>
+  <div><b><i style="color:var(--coral)">✦</i></b><span>Explore: mapping BC</span><em data-go="Explore"></em></div>
+  <div><b><i style="color:var(--violet)">✔</i></b><span>Review and boss battle</span><em data-go="Review"></em></div>
+  <div><b><i style="color:var(--violet)">★</i></b><span>Milestone 5 and your road</span><em data-go="Milestone"></em></div>
+ </div>
+ <p style="font-size:13.5px;text-align:center"><a href="geolu9.html">← Chapter U9: economic geology</a> · <a href="geol10.html#p16">Geology 12: geologic maps</a></p>
+ <div class="hint">Swipe left or tap Next →</div>
+</section>
+
+<!-- 2 -->
+<section class="pg" data-t="Get ready">
+ <div class="cm"><span class="nar">The last Geology chapter</span>
+  <div class="say j" data-mood="proud"><div>Minerals, rocks, faults, hazards, groundwater. What is left?</div></div>
+  <div class="say d" data-mood="point"><div>Putting it <b>on a map</b>, from your own observations. Six checks first.</div></div></div>
+ <div class="ready"><div class="from">Foundations 3 · contours</div><h4>1 &nbsp;What does a contour line join?</h4><div class="part"><button class="reveal" data-a="Points of the same height above sea level.">Show answer</button> <a class="geolu10go" href="geolf3.html#p5">Rusty?</a></div></div>
+ <div class="ready"><div class="from">Foundations 3 · scale</div><h4>2 &nbsp;On a 1:50 000 map, how far on the ground is 2 cm?</h4><div class="part"><button class="reveal" data-a="#2 × 50 000 = 100 000# cm = 1 km.">Show answer</button> <a class="geolu10go" href="geolf3.html#p12">Rusty?</a></div></div>
+ <div class="ready"><div class="from">Geology 12 · strike and dip</div><h4>3 &nbsp;Which is the level line on a tilted layer: strike or dip?</h4><div class="part"><button class="reveal" data-a="Strike. Dip is the downhill angle, at right angles to strike.">Show answer</button> <a class="geolu10go" href="geol10.html#p17">Rusty?</a></div></div>
+ <div class="ready"><div class="from">Geology 12 · depth</div><h4>4 &nbsp;A layer dips 30°. How much deeper is its top after 100 m down-dip on flat ground?</h4><div class="part"><button class="reveal" data-a="#100 × tan 30° ≈ 58# m.">Show answer</button> <a class="geolu10go" href="geol10.html#p19">Rusty?</a></div></div>
+ <div class="ready"><div class="from">Calculus · vectors</div><h4>5 &nbsp;Length of the arrow (3, 4)?</h4><div class="part"><button class="reveal" data-a="#\sqrt{3^2 + 4^2} = 5#.">Show answer</button> <a class="geolu10go" href="u7.html#p6">Rusty?</a></div></div>
+ <div class="ready"><div class="from">Calculus · gradient</div><h4>6 &nbsp;Which way does <m>∇z</m> point on a hill <m>z(x, y)</m>?</h4><div class="part"><button class="reveal" data-a="Straight uphill, at right angles to the contours. Its length is the steepness.">Show answer</button> <a class="geolu10go" href="u9.html#p24">Rusty?</a></div></div>
+</section>
+
+<!-- 3 -->
+<section class="pg" data-t="01 A day in the field" data-ep="1">
+ <div class="strip"><div class="n">01</div><div><small>Episode 1 <span class="stars" data-ep="1"></span></small><h1>Field methods</h1></div></div>
+ <div class="goal"><b>Learning<br>goal</b><div>Plan a safe field day, fix your position, measure tilted layers and write notes another person can trust.</div></div>
+ <p class="lead">Every geologic map began with someone standing beside a rock, writing down what was there.</p>
+ <div class="cm"><span class="nar">A creek valley near Squamish (made-up outing)</span>
+  <svg class="fig" viewBox="0 0 360 170" id="geolu10_scene"></svg>
+  <div class="say j" data-mood="cheer"><div>I’ll hike up the creek alone, hit some rocks, and be back whenever!</div></div>
+  <div class="say d shout" data-mood="facepalm"><div><span class="sfx">Stop!</span> “Alone” and “whenever” are the two most dangerous words on your list.</div></div></div>
+ <div class="think"><div class="tag">Think first</div>
+  <div class="q"><b>1</b><div>Your phone has no signal in the valley. Who would know that you are late? <button class="reveal" data-a="Only someone who was told where you are going and when you will be back. Set that up before you leave.">Answer</button></div></div>
+  <div class="q"><b>2</b><div>You see a rock cliff with stripes. What can you write down as fact? <button class="reveal" data-a="What you see and measure: colour, grain size, layer angles, position. How the stripes formed is an interpretation.">Answer</button></div></div></div>
+</section>
+
+<!-- 4 -->
+<section class="pg" data-t="01 Safety: plan to come back" data-ep="1">
+ <h2 class="sec">Plan to come back</h2>
+ <p class="t">The BC group <b>AdventureSmart</b> teaches three Ts: <b>Trip planning, Training, Taking the essentials</b>. A trip plan left with a person says who, when, why, where, what and how.</p>
+ <svg class="fig" viewBox="0 0 360 200" id="geolu10_safe"></svg>
+ <div class="box"><h4>The ten essentials (AdventureSmart)</h4><div style="font-size:14.5px">Flashlight · fire-making kit · whistle or other signal · extra food and water · extra clothing · navigation and communication · first aid kit · emergency blanket or shelter · pocket knife · sun protection.</div></div>
+ <div class="side"><b>At work</b><span>In BC, an employer must have a written <b>check-in procedure</b> for people working alone or in isolation (OHS Regulation, sections 4.20.1 to 4.23): a named person, set times, a check at the end of the shift, and what to do if there is no answer.</span></div>
+ <div class="side tip"><b>Bears</b><span>WildSafeBC: talk or sing so you do not surprise one, do not hike alone, carry bear spray within reach. If you meet a bear, stop, stay calm and never run.</span></div>
+ <div class="side"><b>Rocks</b><span>Safety glasses before any hammer blow; chips fly. Stay out from under loose cliffs. Check creek levels, tides and weather.</span></div>
+ <div class="side"><b>Permission</b><span>Before mapping, learn whose territory and whose land you will be on, and ask for permission. Parks and private land have rules about taking samples.</span></div>
+ <p class="geolu10src">Sources: <a href="https://www.adventuresmart.ca/the-three-ts/" target="_blank" rel="noopener">AdventureSmart</a> · <a href="https://www.worksafebc.com/en/law-policy/occupational-health-safety/searchable-ohs-regulation/ohs-regulation/part-04-general-conditions" target="_blank" rel="noopener">WorkSafeBC, Part 4</a> · <a href="https://wildsafebc.com/species/black-bear/" target="_blank" rel="noopener">WildSafeBC</a></p>
+</section>
+
+<!-- 5 -->
+<section class="pg" data-t="01 Where am I?" data-ep="1">
+ <h2 class="sec">Where am I, and which way is north?</h2>
+ <p class="t">Field maps use <b>UTM</b> coordinates: the world is cut into zones 6° of longitude wide. In each zone you give an <b>easting</b> and a <b>northing</b> in metres. Vancouver is in zone 10, whose middle line (123° W) is given easting 500 000 m.</p>
+ <svg class="fig" viewBox="0 0 360 200" id="geolu10_utm"></svg>
+ <div class="cap">Two made-up outcrops. Grid squares are 100 m.</div>
+ <div class="board"><h4>Distance and bearing from the grid</h4>
+  <span class="m eq">d = \sqrt{ΔE^2 + ΔN^2}</span>
+  <span class="m eq">tan β = \frac{ΔE}{ΔN}</span>
+  <small><m>β</m> = <b>bearing</b>: the angle clockwise from north, written with three digits (000° to 360°). The formula for <m>tan β</m> is for points to the north-east; sketch to get the right quarter.</small></div>
+ <h2 class="sec">Compass north is not map north</h2>
+ <p class="t">A compass needle follows Earth’s magnetic field. The angle from true north to magnetic north is the <b>declination</b>. Around Vancouver it is roughly 16° <b>east</b> and it slowly changes: look up today’s value with Natural Resources Canada’s calculator.</p>
+ <svg class="fig" viewBox="0 0 360 140" id="geolu10_dec"></svg>
+ <div class="board"><h4>East declination</h4><span class="m eq">T = C + D</span><small><m>T</m> = true bearing, <m>C</m> = compass bearing, <m>D</m> = east declination. For a west declination you subtract. Some compasses can be set to do this for you: record whether yours is set.</small></div>
+</section>
+
+<!-- 6 -->
+<section class="pg" data-t="01 Strike and dip, properly" data-ep="1">
+ <h2 class="sec">Strike and dip, properly</h2>
+ <p class="t">You met them in <a href="geol10.html#p17">Geology 12</a>. Field notes need one number for each, with no confusion.</p>
+ <svg class="fig" viewBox="0 0 360 210" id="geolu10_sd"></svg>
+ <div class="cap">A layer with strike 000° dips to the east.</div>
+ <div class="board"><h4>Right-hand rule (one common convention)</h4>
+  <span class="m eq">dip direction = strike + 90°</span>
+  <small>Choose the end of the strike line so that the layer dips to your <b>right</b>. Write 030°/25° SE: strike 030°, dip 25°, towards the south-east as a check.</small></div>
+ <div class="box"><h4>True dip and apparent dip</h4><div style="font-size:15px">A cliff that cuts the layer at an angle <m>β</m> to strike shows a gentler <b>apparent dip</b> <m>α</m>: <m>tan α = tan δ × sin β</m>.</div></div>
+ <div class="proof"><h4>Why it is gentler</h4><ol>
+  <li>Walk <m>L</m> along the cliff. Only <m>L sin β</m> of that is in the dip direction.</li>
+  <li>So the layer drops <m>L sin β × tan δ</m>.</li>
+  <li>Apparent dip: <m>tan α = drop ÷ L = tan δ sin β</m>.</li></ol><div class="qed">∎</div></div>
+ <div class="see"><b>See</b> <m>β</m> = 90° shows the true dip. <m>β</m> = 0° (cliff along strike) shows a level line.</div>
+</section>
+
+<!-- 7 -->
+<section class="pg" data-t="01 The notebook" data-ep="1">
+ <h2 class="sec">Notes a stranger can use</h2>
+ <p class="t">At each stop: a number, date, UTM position and datum, what you see, measurements, a sketch with scale and north, and a photo number.</p>
+ <svg class="fig" viewBox="0 0 360 230" id="geolu10_note"></svg>
+ <div class="cap">A made-up page. Seeing and guessing are kept apart.</div>
+ <table class="tbl"><tr><th>Observation (keep forever)</th><th>Interpretation (may change)</th></tr>
+  <tr><td>grey, sand-sized grains, sloping layers</td><td>river sandstone</td></tr>
+  <tr><td>rock A touches rock B along a sharp line</td><td>fault, intrusion or old erosion surface</td></tr>
+  <tr><td>scratched, polished surface</td><td>fault movement, or a glacier</td></tr></table>
+ <div class="side tip"><b>On the map</b><span>A solid contact line means seen or closely located. A <b>dashed</b> line means approximate or inferred; a dotted line often means hidden under cover. The legend says which.</span></div>
+ <div class="see"><b>See</b> An <i>outcrop</i> is rock you can see at the surface. Between outcrops, soil and trees hide the answer, and you must say you are guessing.</div>
+</section>
+
+<!-- 8 -->
+<section class="pg" data-t="01 The three-point problem" data-ep="1">
+ <h2 class="sec">Three points fix a plane</h2>
+ <p class="t">You find the top of one sandstone layer at three places. If the layer is flat like a board (a <b>plane</b>), that is enough to get strike and dip.</p>
+ <svg class="fig" viewBox="0 0 360 260" id="geolu10_three"></svg>
+ <div class="cap">Made-up points, seen from above. Heights are those of the layer’s top.</div>
+ <div class="board"><h4>Plane through three points</h4>
+  <span class="m eq">z = z_A + a x + b y</span>
+  <span class="m eq">tan δ = \sqrt{a^2 + b^2}</span>
+  <small><m>x</m> = metres east of A, <m>y</m> = metres north. <m>a</m> = rise per metre going east, <m>b</m> = going north. <m>(a, b)</m> is the <a href="u9.html#p24">gradient</a> of the layer; the layer dips <b>opposite</b> to it, towards <m>(−a, −b)</m>.</small></div>
+ <div class="proof"><h4>Why, with the points in the picture</h4><ol>
+  <li>A to B goes 400 m east and drops 40 m: <m>a = −40 ÷ 400 = −0.10</m>.</li>
+  <li>A to C goes 300 m north and drops 30 m: <m>b = −30 ÷ 300 = −0.10</m>.</li>
+  <li>Steepest slope: <m>\sqrt{0.10^2 + 0.10^2} ≈ 0.141</m>, so <m>δ ≈ 8°</m>.</li>
+  <li>It goes down towards <m>(+0.10, +0.10)</m>: north-east, 045°. Strike is 90° less: 315°.</li></ol><div class="qed">∎</div></div>
+ <div class="see"><b>See</b> Level lines on the layer (<i>structure contours</i>) run parallel to strike, evenly spaced.</div>
+</section>
+
+<!-- 9 tool -->
+<section class="pg tool" data-t="Tech tool: three-point lab" data-ep="1">
+ <div class="strip"><div class="n">⚙</div><div><small>Simulation</small><h1>Three-point lab</h1></div></div>
+ <p class="t">A stays at 300 m. Change the layer’s height at B and C and watch the strike swing.</p>
+ <svg class="fig" viewBox="0 0 360 260" id="geolu10_sim"></svg>
+ <label for="geolu10B">height at B: <span id="geolu10Bv">260</span> m</label>
+ <input type="range" id="geolu10B" min="220" max="380" step="10" value="260">
+ <label for="geolu10C">height at C: <span id="geolu10Cv">270</span> m</label>
+ <input type="range" id="geolu10C" min="220" max="380" step="10" value="270">
+ <div class="read">
+  <div>dip<b id="geolu10dip">8.0°</b></div>
+  <div>dips towards<b id="geolu10dir">045°</b></div>
+  <div style="grid-column:1/3">strike (right-hand rule)<b id="geolu10str">315°</b></div></div>
+ <div class="think"><div class="tag">Try</div>
+  <div class="q"><b>1</b><div>Set B to 300 m. What is the strike line now? <button class="reveal" data-a="A and B are level, so the line AB is a strike line: east–west.">Answer</button></div></div>
+  <div class="q"><b>2</b><div>Set B and C both to 300 m. Why is there no strike? <button class="reveal" data-a="The layer is flat: every line on it is level, so no single direction is special.">Answer</button></div></div></div>
+</section>
+
+<!-- 10 -->
+<section class="pg" data-t="01 Examples 1–3" data-ep="1">
+ <p class="t">All numbers in the examples are made up for practice.</p>
+ <div class="ex"><h4><span>Example 1</span>Stop 1 is at 492 300 E, 5 455 100 N. Stop 2 is at 492 600 E, 5 455 500 N (same zone). How far, and on what bearing?</h4><div class="sol">
+  <b>Solution</b><m>ΔE = 300</m> m, <m>ΔN = 400</m> m.
+  <span class="why">Subtract matching coordinates.</span>
+  <m>d = \sqrt{300^2 + 400^2} = 500</m> m.
+  <span class="why">Pythagoras on the grid.</span>
+  <m>tan β = 300 ÷ 400 = 0.75</m>, so <m>β ≈ 37°</m>.
+  <span class="why">East over north, because bearings start at north.</span>
+  <div class="ans">500 m on a bearing of 037°</div></div></div>
+ <div class="ex"><h4><span>Example 2</span>Your compass (not adjusted) gives strike 014° for a bed dipping 25°. Declination is 16° E. Write the measurement.</h4><div class="sol">
+  <b>Solution</b><m>014° + 16° = 030°</m>.
+  <span class="why">East declination is added.</span>
+  Dip direction <m>= 030° + 90° = 120°</m>, east-south-east.
+  <span class="why">Right-hand rule.</span>
+  <div class="ans">030°/25°, dipping towards 120° (true)</div></div></div>
+ <div class="ex"><h4><span>Example 3</span>A layer top is at 150 m at A, 150 m at B (200 m east of A) and 125 m at C (100 m north of A). Strike and dip?</h4><div class="sol">
+  <b>Solution</b><m>a = 0 ÷ 200 = 0</m>, <m>b = −25 ÷ 100 = −0.25</m>.
+  <span class="why">Rise per metre east, then north.</span>
+  <m>tan δ = 0.25</m>, <m>δ ≈ 14°</m>.
+  <span class="why">Only the north slope is left.</span>
+  It drops towards north (000°), so strike <m>= 000° − 90° = 270°</m>.
+  <span class="why">A negative angle: add 360°.</span>
+  <div class="ans">270°/14° N</div></div></div>
+</section>
+
+<!-- 11 -->
+<section class="pg" data-t="01 Practice and mistakes" data-ep="1">
+ <div class="prob"><h4>Problem set 1</h4><div class="parts">
+  <div class="part">(1) <m>ΔE</m> = 600 m, <m>ΔN</m> = 800 m. Distance? <button class="reveal" data-a="#\sqrt{600^2 + 800^2} = 1000# m.">Answer</button></div>
+  <div class="part">(2) Compass 350°, declination 16° E. True bearing? <button class="reveal" data-a="#350 + 16 = 366#, and #366 − 360 = 6#: 006°.">Answer</button></div>
+  <div class="part">(3) Strike 200° (right-hand rule). Dip direction? <button class="reveal" data-a="#200 + 90 = 290°#, west-north-west.">Answer</button></div>
+  <div class="part">(4) One layer top is at 410 m at two places. What does the line joining them give? <button class="reveal" data-a="A strike line: it is level and lies in the layer (if the layer is a plane).">Answer</button></div>
+  <div class="part">(5) A layer drops 30 m over 100 m measured down-dip. Dip? <button class="reveal" data-a="#tan δ = 0.30#, #δ ≈ 17°#.">Answer</button></div></div></div>
+ <div class="cm"><span class="nar">Jun walks to stop 3</span>
+  <div class="say j" data-mood="proud"><div>Map bearing 090°. Declination 16° east, so I set my compass to 106°.</div></div>
+  <div class="say d shout" data-mood="sad"><div><span class="sfx">Crunch!</span> Wrong way. Compass = true − 16° = <b>074°</b>. At 106° you walk 32° off.</div></div></div>
+ <svg class="fig" viewBox="0 0 360 170" id="geolu10_miss"></svg>
+ <div class="warn"><h4>Common mistake: declination with the wrong sign</h4>
+  <p class="no">Always add the declination, whichever way you are converting.</p>
+  <p class="yes">Compass → map: add east. Map → compass: subtract east.</p>
+  <p style="font-size:14.5px">Tiny check: 32° wrong over 500 m leaves you <m>2 × 500 × sin 16° ≈ 280</m> m from the stop. <b>Rule:</b> write which north every number uses.</p></div>
+ <div class="further"><div class="tag">Think further</div>
+  <p>Why might three points on a folded layer give a wrong strike?</p>
+  <div class="part"><button class="reveal" data-a="A fold is not a plane. Three points still define a flat surface, but it matches no real bed. Check with a fourth point or field dips.">Show idea</button></div></div>
+</section>
+
+<!-- 12 -->
+<section class="pg" data-t="02 From notebook to map" data-ep="2">
+ <div class="strip"><div class="n">02</div><div><small>Episode 2 <span class="stars" data-ep="2"></span></small><h1>GIS maps</h1></div></div>
+ <div class="goal"><b>Learning<br>goal</b><div>Draw contacts over hills and valleys, store them as GIS layers, and measure from a digital map without fooling yourself.</div></div>
+ <p class="lead">A contact is where two rock units meet. Its shape on the map tells you which way the layer tilts.</p>
+ <svg class="fig" viewBox="0 0 360 300" id="geolu10_vs"></svg>
+ <div class="cap">Map views of one valley. The stream flows down the page. Blue = stream, thin lines = contours, thick = contact.</div>
+ <div class="board"><h4>Rule of Vs</h4><small>Where a contact crosses a valley:<br>① flat layer: follows the contours, V points upstream.<br>② vertical layer: straight line, no V.<br>③ dipping upstream: V points upstream.<br>④ dipping downstream, steeper than the stream: V points downstream.</small></div>
+ <div class="cm"><div class="say j" data-mood="wow"><div>So the V is an arrow!</div></div>
+  <div class="say d" data-mood="think"><div>Often it points down-dip. A flat layer, or a gentle downstream dip, breaks that shortcut. Think, do not memorise.</div></div></div>
+</section>
+
+<!-- 13 -->
+<section class="pg" data-t="02 What is a GIS?" data-ep="2">
+ <h2 class="sec">A map made of layers</h2>
+ <p class="t">A <b>GIS</b> (geographic information system) stores map data with coordinates, so layers line up and can be measured, searched and combined.</p>
+ <svg class="fig" viewBox="0 0 360 230" id="geolu10_layers"></svg>
+ <div class="board"><h4>Two kinds of data</h4><small><b>Vector</b>: points (boreholes, stops), lines (faults, roads), polygons (rock units), each with a table of <b>attributes</b>.<br><b>Raster</b>: a grid of cells, one value per cell. A <b>DEM</b> (digital elevation model) is a raster of ground heights.</small></div>
+ <svg class="fig" viewBox="0 0 360 160" id="geolu10_vr"></svg>
+ <div class="cap">The same made-up pond: smooth polygon (vector), or filled cells (raster).</div>
+ <div class="side"><b>Cell size</b><span>A 2 km by 1 km area has <m>200 × 100 = 20 000</m> cells at 10 m, and 2 000 000 at 1 m. Halve the cell and you get four times the cells.</span></div>
+ <div class="side tip"><b>Lidar</b><span>An aircraft laser times its echoes off the ground. Some pulses slip between leaves, so BC’s forests can be stripped away to show landslide scars and faults.</span></div>
+</section>
+
+<!-- 14 -->
+<section class="pg" data-t="02 Flat maps stretch" data-ep="2">
+ <h2 class="sec">A flat map always lies a little</h2>
+ <p class="t">You cannot flatten a ball without stretching it. A <b>projection</b> chooses what to keep. A <b>datum</b> fixes the model of Earth the coordinates hang on.</p>
+ <svg class="fig" viewBox="0 0 360 170" id="geolu10_proj"></svg>
+ <table class="tbl"><tr><th>Projection</th><th>Good for</th><th>Catch</th></tr>
+  <tr><td>UTM (zone 10: Vancouver)</td><td>field distances</td><td>breaks at zone edges</td></tr>
+  <tr><td>BC Albers (EPSG 3005)</td><td>areas over all of BC</td><td>shapes bend a little</td></tr>
+  <tr><td>Web Mercator</td><td>web map tiles</td><td>sizes blow up north</td></tr></table>
+ <div class="proof"><h4>Why Web Mercator swells</h4><ol>
+  <li>The circle of latitude <m>φ</m> has radius <m>R cos φ</m>: shorter than the equator.</li>
+  <li>The map draws it as long as the equator: stretched by <m>1 ÷ cos φ</m>.</li>
+  <li>To keep shapes, north–south is stretched as much, so areas grow by <m>1 ÷ cos^2 φ</m>.</li></ol><div class="qed">∎</div></div>
+ <div class="see"><b>See</b> At 49° N: lengths × 1.52, areas × 2.32. In UTM the scale at the middle of a zone is 0.9996: 1000 m on the ground plots as 999.6 m.</div>
+ <div class="side"><b>Datum</b><span>Modern Canadian maps mostly use <b>NAD83</b>; GPS uses WGS84 (close, about a metre or two apart). Old NAD27 maps can be off by about 100 m or more. Always record the datum.</span></div>
+</section>
+
+<!-- 15 -->
+<section class="pg" data-t="02 Filling the gaps" data-ep="2">
+ <h2 class="sec">Interpolation: guessing with rules</h2>
+ <p class="t">Boreholes give thickness at a few spots. <b>Interpolation</b> estimates the values between them.</p>
+ <svg class="fig" viewBox="0 0 360 170" id="geolu10_interp"></svg>
+ <div class="cap">Two made-up boreholes 300 m apart: till is 40 m and 70 m thick.</div>
+ <div class="board"><h4>Two common methods</h4>
+  <p>Linear: <m>v = v_1 + (v_2 − v_1) \frac{d_1}{D}</m></p>
+  <p>Inverse distance: <m>v = \frac{v_1 w_1 + v_2 w_2}{w_1 + w_2}, &nbsp; w = \frac{1}{d^2}</m></p>
+  <small><m>D</m> = distance between the holes, <m>d_1, d_2</m> = distances from your spot to each hole.</small></div>
+ <div class="see"><b>See</b> At 100 m from the first hole: linear gives <m>40 + 30 × \frac{100}{300} = 50</m> m. Inverse distance: weights are 4 and 1, so <m>(4 × 40 + 70) ÷ 5 = 46</m> m. Same data, two answers.</div>
+ <div class="side"><b>Honesty</b><span>Say which method you used. The surface is a model; only the boreholes are measurements. Other methods (such as <b>kriging</b>) also estimate the uncertainty.</span></div>
+</section>
+
+<!-- 16 -->
+<section class="pg" data-t="02 Slope and overlay" data-ep="2">
+ <h2 class="sec">Ask the map a question</h2>
+ <p class="t">From a DEM, the slope of a cell comes from its neighbours. It is the <a href="u9.html#p24">gradient</a>, done with differences.</p>
+ <svg class="fig" viewBox="0 0 360 180" id="geolu10_dem"></svg>
+ <div class="board"><h4>Slope of a cell (cell size c)</h4>
+  <span class="m eq">a = \frac{z_E − z_W}{2c}, &nbsp; b = \frac{z_N − z_S}{2c}</span>
+  <span class="m eq">tan s = \sqrt{a^2 + b^2}</span>
+  <small>A simple version; GIS programs often average more neighbours.</small></div>
+ <div class="see"><b>See</b> In the picture (<m>c</m> = 10 m): <m>a = 12 ÷ 20 = 0.6</m>, <m>b = 10 ÷ 20 = 0.5</m>, <m>tan s ≈ 0.78</m>, <m>s ≈ 38°</m>.</div>
+ <p class="t"><b>Overlay</b> stacks layers and keeps places that meet every test.</p>
+ <svg class="fig" viewBox="0 0 360 140" id="geolu10_over"></svg>
+ <div class="cap">Made-up test: steeper than 35° AND weak rock → visit first. It flags places; it does not prove danger (see <a href="geolu8.html">U8 hazards</a>).</div>
+</section>
+
+<!-- 17 -->
+<section class="pg" data-t="02 Examples 4–6" data-ep="2">
+ <div class="ex"><h4><span>Example 4</span>A UTM grid distance is 2000 m where the scale factor is 0.9996. Ground distance (at sea level)?</h4><div class="sol">
+  <b>Solution</b><m>ground = grid ÷ k = 2000 ÷ 0.9996</m>.
+  <span class="why">Grid = k × ground.</span>
+  <div class="ans">2000.8 m: under 1 m difference</div></div></div>
+ <div class="ex"><h4><span>Example 5</span>Till is 12 m thick in a hole 50 m away, 20 m in one 100 m away, 30 m in one 200 m away (made-up). Estimate by inverse distance squared.</h4><div class="sol">
+  <b>Solution</b>Weights <m>16 : 4 : 1</m>.
+  <span class="why">1/50², 1/100², 1/200², each divided by the smallest.</span>
+  <m>v = \frac{16 × 12 + 4 × 20 + 1 × 30}{21} = \frac{302}{21}</m>
+  <div class="ans">about 14 m: the nearest hole dominates</div></div></div>
+ <div class="ex"><h4><span>Example 6</span>Cell size 10 m. Heights: east 118, west 110, north 117, south 111 m. Slope, and which way is downhill?</h4><div class="sol">
+  <b>Solution</b><m>a = 8 ÷ 20 = 0.4</m>, <m>b = 6 ÷ 20 = 0.3</m>.
+  <span class="why">Rise per metre east and north.</span>
+  <m>tan s = 0.5</m>, <m>s ≈ 27°</m>.
+  <span class="why">Length of the arrow (0.4, 0.3).</span>
+  Downhill is <m>(−0.4, −0.3)</m>: bearing <m>180° + 53° = 233°</m>.
+  <span class="why">South-west quarter; tan of 53° = 0.4 ÷ 0.3.</span>
+  <div class="ans">27°, facing south-west (233°)</div></div></div>
+</section>
+
+<!-- 18 -->
+<section class="pg" data-t="02 Practice and mistakes" data-ep="2">
+ <div class="prob"><h4>Problem set 2</h4><div class="parts">
+  <div class="part">(1) A 5 km by 4 km DEM with 20 m cells. How many cells? <button class="reveal" data-a="#250 × 200 = 50 000#.">Answer</button></div>
+  <div class="part">(2) Vector type for a borehole, a fault, a rock unit? <button class="reveal" data-a="Point, line, polygon.">Answer</button></div>
+  <div class="part">(3) Web Mercator at 60° N: how much are lengths and areas stretched? <button class="reveal" data-a="#1 ÷ cos 60° = 2# for length, #2^2 = 4# for area.">Answer</button></div>
+  <div class="part">(4) Linear interpolation halfway between 10 m and 16 m? <button class="reveal" data-a="13 m.">Answer</button></div>
+  <div class="part">(5) East minus west is 10 m, north minus south is 0, cell 10 m. Slope? <button class="reveal" data-a="#a = 10 ÷ 20 = 0.5#, #s ≈ 27°#.">Answer</button></div></div></div>
+ <div class="cm"><span class="nar">Jun admires a coloured surface</span>
+  <div class="say j" data-mood="proud"><div>The computer drew a perfect round hill of thick till. So it is there!</div></div>
+  <div class="say d shout" data-mood="facepalm"><div><span class="sfx">Bonk!</span> One borehole in the middle of nothing. Inverse distance paints a <b>bull’s-eye</b> around it.</div></div></div>
+ <svg class="fig" viewBox="0 0 360 160" id="geolu10_bull"></svg>
+ <div class="warn"><h4>Common mistake: smooth means known</h4>
+  <p class="no">A colourful surface is as good as data everywhere.</p>
+  <p class="yes">It is only as good as the points under it: show them on the map.</p>
+  <p style="font-size:14.5px">Tiny check: a spot 1000 m from the only hole gets that hole’s value exactly: <m>\frac{w × v}{w} = v</m>. No new knowledge. <b>Rule:</b> no points, no confidence.</p></div>
+ <div class="further"><div class="tag">Think further</div>
+  <p>A lidar DEM has 1 m cells, but your contacts were located to about 20 m. How precise is the finished geologic map?</p>
+  <div class="part"><button class="reveal" data-a="The contacts are still about 20 m. A sharp base map does not sharpen the geology drawn on it.">Show idea</button></div></div>
+</section>
+
+<!-- 19 -->
+<section class="pg" data-t="Together: a hidden layer" data-ep="2">
+ <div class="strip"><div class="n">✎</div><div><small>Put it all together</small><h1>The hidden layer</h1></div></div>
+ <svg class="fig" viewBox="0 0 360 200" id="geolu10_tog"></svg>
+ <div class="together"><div class="tag">Together</div>
+  <p><b>Goal:</b> find how deep a coal-bearing contact lies under point D. Plan: slopes, dip, strike, contact height at D, depth.</p>
+  <p>Made-up: contact at A 520 m; B (500 m east of A) 470 m; C (500 m north of A) 520 m. D is 800 m east and 200 m north of A, ground 500 m.</p>
+  <p>1. Rise per metre east <m>a</m> = <span class="blank" data-k="−0.10" data-h="(470 − 520) ÷ 500. Keep the sign."></span></p>
+  <p>2. Dip = <span class="blank" data-k="about 6°" data-h="b = 0, so tan δ = 0.10."></span></p>
+  <p>3. Strike (right-hand rule) = <span class="blank" data-k="000°" data-h="It dips east (090°). Take away 90°."></span></p>
+  <p>4. Contact height under D = <span class="blank" data-k="440 m" data-h="520 − 0.10 × 800. North makes no change."></span></p>
+  <p>5. Depth at D = <span class="blank" data-k="60 m" data-h="Ground height minus contact height."></span></p>
+  <div class="picks"><button>440 m</button><button>+0.10</button><button>about 6°</button><button>090°</button><button>60 m</button><button>600 m</button><button>−0.10</button><button>000°</button><button>80 m</button></div>
+  <p class="done">A borehole at D should meet the contact near 60 m down. If it does not, the plane idea is wrong: look for a fold or fault.</p></div>
+</section>
+
+<!-- 20 -->
+<section class="pg explore" data-t="Explore: mapping BC">
+ <div class="strip"><div class="n">✦</div><div><small>Explore &amp; connect · BC</small><h1>Mapping BC</h1></div></div>
+ <p class="t">BC is so wide that it crosses UTM zones 7 to 11. That is why province-wide maps use one projection, <b>BC Albers</b>.</p>
+ <svg class="fig" viewBox="0 0 360 292" id="geolu10_bc"></svg>
+ <div class="cap">Simplified outline of BC, not for navigation. Dashed lines: zone edges every 6° of longitude.</div>
+ <div class="box"><h4>Free places to look</h4><div style="font-size:14.5px"><b>BC Geological Survey</b> (MapPlace and the BC Digital Geology map) · <b>LidarBC</b> (elevation data) · <b>iMapBC</b> and the <b>BC Data Catalogue</b> (DataBC: provincial layers) · <b>Natural Resources Canada</b> (topographic maps; the Vancouver sheet series is 92G).</div></div>
+ <p class="t">Maps also carry choices: whose place names appear, what is left out, who may see a location. For a real project, learn whose territory it covers, ask permission, and ask how the data may be shared.</p>
+ <div class="think"><div class="tag">Your turn</div>
+  <div class="q"><b>1</b><div>A claim straddles 120° W. What goes wrong if you use zone 10 eastings for one half and zone 11 for the other? <button class="reveal" data-a="The two sets of numbers have different origins, so distances between them are nonsense. Convert everything to one system first.">Answer</button></div></div>
+  <div class="q"><b>2</b><div>Why is BC Albers a good choice for comparing areas of rock units? <button class="reveal" data-a="It is an equal-area projection: a square kilometre stays the same size on the map everywhere.">Answer</button></div></div></div>
+</section>
+
+<!-- 21 -->
+<section class="pg review" data-t="Review: summary">
+ <div class="strip"><div class="n">✔</div><div><small>Chapter U10 · Field mapping and GIS</small><h1>Review</h1></div></div>
+ <div class="board"><h4>Delta’s summary</h4>
+  <p><m>d = \sqrt{ΔE^2 + ΔN^2}</m></p>
+  <p>true = compass + east declination</p>
+  <p>dip direction = strike + 90°</p>
+  <p><m>z = z_A + a x + b y</m>, <m>tan δ = \sqrt{a^2 + b^2}</m></p>
+  <p><m>tan α = tan δ sin β</m></p>
+  <p><m>w = \frac{1}{d^2}</m> (inverse distance)</p></div>
+ <svg class="fig" viewBox="0 0 360 120" id="geolu10_sum"></svg>
+ <div class="sum"><h4>Three things to keep</h4><p class="t"><span class="hl">come back safely</span>, <span class="hl">keep seeing and guessing apart</span>, <span class="hl">every map has a datum, a projection and a doubt</span>.</p></div>
+ <div class="cm"><div class="say d" data-mood="point"><div>Seven warm-ups, then the <b>Boss</b>. Sketch first.</div></div></div>
+</section>
+
+<!-- 22 -->
+<section class="pg review" data-t="Review: 1–7">
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>01 &nbsp;Vancouver’s UTM zone 10 has its middle line at…</h4>
+  <div class="mc">
+   <button data-w="126° W is the west edge of zone 10 (and the middle line of BC Albers). #126 − 123 = 3°#, half a zone. Rule: a zone is 6° wide, centre in the middle.">126° W</button>
+   <button data-r="Zone 10 runs 126° W to 120° W, so its middle is 123° W.">123° W</button>
+   <button data-w="120° W is the edge between zones 10 and 11: #120 = 123 − 3#. Rule: a zone is 6° wide, centre in the middle.">120° W</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>02 &nbsp;<m>ΔE</m> = 500 m, <m>ΔN</m> = 1200 m. Distance and bearing?</h4>
+  <div class="part"><button class="reveal" data-a="#d = \sqrt{500^2 + 1200^2} = 1300# m; #tan β = 500 ÷ 1200#, #β ≈ 23°#: 023°.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>03 &nbsp;Strike 150°, right-hand rule. The layer dips towards…</h4>
+  <div class="mc">
+   <button data-r="#150 + 90 = 240°#, south-west.">240°</button>
+   <button data-w="You took away 90: #150 − 90 = 60°#. That is left-handed. Rule: dip direction = strike + 90°.">060°</button>
+   <button data-w="That is the other end of the strike line: #150 + 180 = 330°#. Water on the layer would not flow along a level line. Rule: dip is at 90° to strike.">330°</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>04 &nbsp;Compass 120°, declination 16° E, compass not adjusted. True bearing?</h4>
+  <div class="part"><button class="reveal" data-a="#120 + 16 = 136°#.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>05 &nbsp;A contact follows the contours exactly through a valley. The layer is…</h4>
+  <div class="mc">
+   <button data-w="A vertical layer ignores the hills and runs straight: across a valley its height changes but its line does not bend. Rule: no V means vertical.">vertical</button>
+   <button data-r="Following one contour means one height everywhere: a flat layer.">flat</button>
+   <button data-w="Then the contact would cross contours: it would drop as you go downstream, for example from 500 m to 480 m. Rule: following contours means no dip.">dipping steeply downstream</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>06 &nbsp;Layer top: A 80 m, B (100 m east) 80 m, C (200 m north) 40 m. Strike and dip?</h4>
+  <div class="part"><button class="reveal" data-a="#a = 0#, #b = −40 ÷ 200 = −0.20#, #δ ≈ 11°#. Dips north, so strike is 270°: 270°/11° N.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>07 &nbsp;In a GIS, borehole locations are best stored as…</h4>
+  <div class="mc">
+   <button data-r="Each hole is one location with its own attributes: a vector point.">points</button>
+   <button data-w="A polygon encloses an area; a hole 0.1 m wide on a 2 km map has none to speak of. Rule: locations are points, areas are polygons.">polygons</button>
+   <button data-w="A raster stores every cell: a 2 km by 1 km area at 10 m is 20 000 cells to hold perhaps 5 holes. Rule: raster for continuous values.">a raster</button></div></div>
+</section>
+
+<!-- 23 -->
+<section class="pg review boss" data-t="Review: boss battle 8–14">
+ <div class="strip"><div class="n">👊</div><div><small>Challenge</small><h1>Boss battle</h1></div></div>
+ <div class="hp">BOSS HP <i></i></div>
+ <div class="prob"><h4><span class="lvl" style="background:#7a2335">Boss</span>08 &nbsp;True dip 40°. A road cut runs at 30° to strike. Apparent dip?</h4>
+  <div class="part"><button class="reveal" data-a="#tan α = tan 40° × sin 30° = 0.839 × 0.5 = 0.420#, #α ≈ 23°#.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:#7a2335">Boss</span>09 &nbsp;On Web Mercator at 49° N, areas are drawn about … too big.</h4>
+  <div class="mc">
+   <button data-w="That is the length stretch: #1 ÷ cos 49° = 1.52#. Area stretches in two directions. Rule: area factor = length factor squared.">1.5 times</button>
+   <button data-r="#1 ÷ cos^2 49° ≈ 2.3#.">2.3 times</button>
+   <button data-w="Upside down: #cos^2 49° = 0.43# would shrink the north. Rule: Mercator stretches by 1 ÷ cos φ.">0.43 times</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:#7a2335">Boss</span>10 &nbsp;6 m of clay in a hole 100 m away, 18 m in a hole 300 m away. Inverse distance squared estimate?</h4>
+  <div class="part"><button class="reveal" data-a="Weights 9 : 1. #(9 × 6 + 18) ÷ 10 = 7.2# m.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:#7a2335">Boss</span>11 &nbsp;Cell size 5 m. East minus west = 6 m, north minus south = 8 m. Slope?</h4>
+  <div class="mc">
+   <button data-w="You divided by one cell: #6 ÷ 5 = 1.2#, #8 ÷ 5 = 1.6#, giving #tan s = 2#. East to west is two cells, 10 m. Rule: divide by 2c.">about 63°</button>
+   <button data-r="#a = 0.6#, #b = 0.8#, #tan s = 1#.">45°</button>
+   <button data-w="You added the slopes: #0.6 + 0.8 = 1.4#. They are at right angles. Rule: tan s = √(a² + b²).">about 54°</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:#7a2335">Boss</span>12 &nbsp;Layer top: A 200 m, B (300 m east) 230 m, C (400 m north) 240 m. Find strike, dip, and the depth at P (200 m east, 200 m north), ground 270 m.</h4>
+  <div class="part"><button class="reveal" data-a="#a = 0.10#, #b = 0.10#, #δ ≈ 8°#. It rises to the north-east, so dips south-west (225°): strike 135°. Height at P: #200 + 20 + 20 = 240# m, depth 30 m.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:#7a2335">Boss</span>13 &nbsp;A contact is drawn dashed. That usually means…</h4>
+  <div class="mc">
+   <button data-w="Faults have their own symbols, usually a heavier line, and a fault can be solid or dashed. A dashed line can be any kind of boundary. Rule: dashes tell certainty, not type.">it is a fault</button>
+   <button data-r="Its position is approximate or inferred. Check the legend.">its position is less certain</button>
+   <button data-w="Ages are given in the legend, oldest at the bottom; the line style carries no age. Rule: dashes tell certainty, not age.">it is younger</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:#7a2335">Boss</span>14 &nbsp;Plan a day mapping a creek. What goes in the trip plan, and what happens at check-in time if you are silent?</h4>
+  <div class="part"><button class="reveal" data-a="Who is going, when you leave and return, why, where (route and area), what you carry and how you travel. The named contact tries to reach you and, if they cannot, calls for help as agreed: 911 in an emergency in BC.">Show solution</button></div></div>
+ <div class="cm clear"><span class="sfx">Boss down!</span>
+  <div class="say j" data-mood="cheer"><div>Walk, measure, draw, check, come home.</div></div>
+  <div class="say d" data-mood="happy"><div>In that order, except that coming home is the one you plan first.</div></div></div>
+</section>
+
+<!-- 24 -->
+<section class="pg review" data-t="Milestone check and your Geology road">
+ <div class="strip"><div class="n">★</div><div><small>End of the last chapter</small><h1>Milestone check</h1></div></div>
+ <h2 class="sec">Milestone 5: ready for upper-year geology</h2>
+ <div class="prob"><h4>Assess a hazard</h4>
+  <div class="part">What is the difference between hazard and risk? <button class="reveal" data-a="A <b>hazard</b> is the damaging event and how likely it is. <b>Risk</b> also counts who and what is exposed, and how badly they would be harmed.">Check</button></div>
+  <a class="geolu10go" href="geolu8.html">Not yet? U8 Natural hazards ›</a></div>
+ <div class="prob"><h4>Model groundwater flow</h4>
+  <div class="part">Head falls 2 m over 400 m, <m>K</m> = 1 × 10⁻⁴ m/s. Darcy flux <m>q</m>? <button class="reveal" data-a="#q = 10^{−4} × 2 ÷ 400 = 5 × 10^{−7}# m/s, towards the lower head.">Check</button></div>
+  <a class="geolu10go" href="geolu7.html#p5">Not yet? U7 Hydrogeology ›</a></div>
+ <div class="prob"><h4>Make a geologic map</h4>
+  <div class="part">From field stops to finished map: name the steps. <button class="reveal" data-a="Plan safely and get permission; record positions, rocks and strike/dip; plot on a base map; draw contacts using the terrain (solid or dashed); add units, legend, scale, north, datum and projection; check with a section.">Check</button></div>
+  <a class="geolu10go" href="#p12">Not yet? Episode 2 ›</a></div>
+ <h2 class="sec">Your Geology road</h2>
+ <svg class="fig" viewBox="0 0 360 200" id="geolu10_road"></svg>
+ <p class="t">You started with <a href="geolf1.html">Earth’s systems (Foundations 1)</a>, learned <a href="geol1.html">minerals (Geology 12)</a>, looked at them down a microscope in <a href="geolu1.html">mineralogy (University 1)</a>, and now you can walk a valley and map what is under it. Environment, mining, hazards and water careers all build on this.</p>
+ <div class="cm clear"><span class="sfx">Geology complete!</span>
+  <div class="say j" data-mood="cheer"><div>From “what is a rock?” to my own geologic map!</div></div>
+  <div class="say d" data-mood="happy"><div><span class="sfx s">PURR!</span> The Earth is not finished being read. Go and look.</div></div></div>
+ <a class="geolu10go" href="geolu9.html">‹ Back: U9 Economic geology</a>
+</section>
+
+</div>
+<nav id="bar"><button id="cbtn">☰</button><button id="prev">‹</button><span id="pno"></span><button id="next" class="nx">Next ›</button></nav>
+<div id="toc"><div><h3>Contents</h3><div id="tocl"></div></div></div>
+<script src="book.js"></script>
+<script src="toon.js"></script>
+<script>
+toonFeedback.right=['j','happy'];
+document.querySelectorAll('[data-go]').forEach(e=>{const i=P.findIndex(p=>p.dataset.t.startsWith(e.dataset.go));e.textContent='p. '+(i+1)});
+
+const geolu10_K='#1d2433',geolu10_D='#5b6576',geolu10_R='#c02d3c',geolu10_B='#1f4f9a',geolu10_G='#0e7c75',geolu10_O='#c76a00',geolu10_W='#3b9fd8';
+const geolu10_S=(id,h)=>S('geolu10_'+id,h);
+const geolu10_t=(x,y,t,s=11,c=geolu10_K,a='middle')=>label(x,y,t,{s,c,a});
+const geolu10_l=(x,y,t,s=11,c=geolu10_K)=>label(x,y,t,{s,c,a:'start'});
+const geolu10_h=(x,y,t,s=11,c=geolu10_K,a='middle')=>label(x,y,t,{s,c,a,halo:true});
+const geolu10_r=(x,y,w,h,f,rx=6,sw=1.4,c=geolu10_K)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${f}" stroke="${c}" stroke-width="${sw}"/>`;
+const geolu10_c=(x,y,r,f,sw=1.4,c=geolu10_K)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" stroke="${c}" stroke-width="${sw}"/>`;
+const geolu10_p=(d,f='none',sw=2,c=geolu10_K,x='')=>`<path d="${d}" fill="${f}" stroke="${c}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" ${x}/>`;
+const geolu10_dash='stroke-dasharray="6 4"';
+const geolu10_tree=(x,y,k=1)=>geolu10_p(`M${x} ${y}v${-8*k}`,'none',3,'#7a5230')+geolu10_p(`M${x-10*k} ${y-6*k}L${x} ${y-32*k}L${x+10*k} ${y-6*k}Z`,'#3f8a5a',1.2);
+
+/* cover */
+{let s=bg(180,'#eaf6ee')+geolu10_p('M0 150L80 70L150 126L235 44L360 140V180H0Z','#cdb48a',2)+geolu10_p('M28 122L80 92L150 140L235 76L320 128','none',8,'#e0884a')
+ +geolu10_p('M150 126Q170 150 140 180','none',6,geolu10_W)+[[30,150],[52,160],[300,162],[330,152]].map(([x,y])=>geolu10_tree(x,y)).join('')
+ +toonAt('j','wow',76,108,.85)+toonAt('d','point',226,106,.85);
+ [[80,92,'A'],[150,140,'B'],[235,76,'C']].forEach(([x,y,n])=>s+=geolu10_c(x,y,9,'#ffd23f',2)+geolu10_t(x,y+4,n,12));
+ geolu10_S('cover',s)}
+/* creek scene */
+{let s=bg(170,'#dcecf8')+geolu10_p('M0 60L70 20L150 100L130 170H0Z','#9fbf8f',1.5)+geolu10_p('M360 50L290 14L200 110L220 170H360Z','#8fb184',1.5)+geolu10_p('M150 100Q190 130 160 170H210Q230 130 180 96Z','#8fd0f0',1.5)
+ +geolu10_p('M286 60L336 48L356 100L300 112Z','#b9a58c',1.6)+geolu10_p('M292 74L344 62M296 90L350 79','none',3,'#7d6a55')+[[24,100],[52,122],[100,100],[250,130]].map(([x,y])=>geolu10_tree(x,y,.9)).join('')
+ +toonAt('j','cheer',66,92,.9)+toonAt('d','facepalm',238,98,.8)+geolu10_h(318,128,'outcrop',11);
+ geolu10_S('scene',s)}
+/* safety flow */
+{let s=bg(200,'#fbfcfe');const box=(x,y,f,a,b)=>geolu10_r(x,y,150,44,f)+geolu10_t(x+75,y+19,a,12)+geolu10_t(x+75,y+35,b,10.5,geolu10_D);
+ s+=box(10,10,'#e3f4e7','1  Trip plan','route, return 5:00 pm')+box(200,10,'#fff3d6','2  Named contact','has a copy')+arrow(162,32,198,32)
+  +box(200,82,'#dbeafe','3  Check-ins','12:00 and 5:00 pm')+arrow(275,56,275,80)+box(10,82,'#e3f4e7','4a  You call','all good')+arrow(198,104,162,104)
+  +geolu10_r(80,148,200,44,'#fde1e4')+geolu10_t(180,167,'4b  No answer',12)+geolu10_t(180,183,'start the agreed rescue steps',10.5,geolu10_D)+arrow(275,128,240,146,geolu10_R);
+ geolu10_S('safe',s)}
+/* UTM grid */
+{let s=bg(200,'#fbfcfe');const X=e=>60+(e-492200)*.45,Y=n=>172-(n-5455000)*.3;
+ for(let e=492200;e<=492700;e+=100)s+=geolu10_p(`M${X(e)} ${Y(5455000)}V${Y(5455500)}`,'none',1,'#c4cbd8')+geolu10_t(X(e),188,(e/1000).toFixed(1),10,geolu10_D);
+ for(let n=5455000;n<=5455500;n+=100)s+=geolu10_p(`M60 ${Y(n)}H${X(492700)}`,'none',1,'#c4cbd8')+geolu10_t(54,Y(n)+4,(n/1000).toFixed(1),10,geolu10_D,'end');
+ const A=[X(492300),Y(5455100)],B=[X(492600),Y(5455500)];
+ s+=geolu10_p(`M${A[0]} ${A[1]}H${B[0]}V${B[1]}`,'none',1.6,geolu10_D,geolu10_dash)+arrow(A[0],A[1],B[0],B[1],geolu10_R,2.5)+geolu10_c(A[0],A[1],5,'#ffd23f')+geolu10_c(B[0],B[1],5,'#ffd23f')
+  +geolu10_h(A[0]-12,A[1]+4,'1',13)+geolu10_h(B[0]+12,B[1]+4,'2',13)+geolu10_h((A[0]+B[0])/2,A[1]+14,'ΔE = 300 m',11)+geolu10_l(B[0]+6,(A[1]+B[1])/2,'ΔN = 400 m',11)+geolu10_h((A[0]+B[0])/2-30,(A[1]+B[1])/2,'500 m',12,geolu10_R)
+  +geolu10_l(302,100,'E and N',10,geolu10_D)+geolu10_l(302,114,'in km',10,geolu10_D);
+ geolu10_S('utm',s)}
+/* declination */
+{let s=bg(140,'#fbfcfe');const o=[120,122],L=96,d=16*Math.PI/180;
+ s+=arrow(o[0],o[1],o[0],o[1]-L,geolu10_K,3)+arrow(o[0],o[1],o[0]+L*Math.sin(d),o[1]-L*Math.cos(d),geolu10_R,3)+geolu10_p(`M${o[0]} ${o[1]-52}A52 52 0 0 1 ${o[0]+52*Math.sin(d)} ${o[1]-52*Math.cos(d)}`,'none',2,geolu10_O)
+  +geolu10_t(o[0]-8,24,'true north',11,geolu10_K,'end')+geolu10_l(o[0]+34,32,'magnetic north',11,geolu10_R)+geolu10_l(o[0]+22,70,'16° E',12,geolu10_O)+geolu10_c(o[0],o[1],5,'#ffd23f')+toonAt('d','think',280,54,.9);
+ geolu10_S('dec',s)}
+/* strike and dip block */
+{let s=bg(210,'#fbfcfe');
+ s+=geolu10_p('M40 90L130 40H320L230 90Z','#e8dcc0',1.6)+geolu10_p('M40 90H230V180H40Z','#f1e7d0',1.6)+geolu10_p('M230 90L320 40V130L230 180Z','#d9ccae',1.6)
+  +geolu10_p('M100 90L190 40L223 56L133 106Z','#e0884a',1.6)+geolu10_p('M100 90L200 180H228L133 90Z','#e0884a',1.6)
+  +geolu10_p('M100 90L190 40','none',4,geolu10_B)+geolu10_h(100,34,'strike 000° (level line)',12,geolu10_B)+geolu10_p('M128 46L150 60','none',1,geolu10_B)
+  +arrow(150,66,186,70,geolu10_R,3)+geolu10_h(250,62,'dip direction E',12,geolu10_R)+geolu10_p('M128 90A28 28 0 0 1 121 109','none',2,geolu10_R)+geolu10_h(150,108,'δ',14,geolu10_R)
+  +arrow(30,196,90,196)+geolu10_l(94,200,'east',11)+arrow(262,190,306,166)+geolu10_l(310,166,'north',11);
+ geolu10_S('sd',s)}
+/* notebook */
+{let s=bg(230,'#e9eef5')+geolu10_r(20,10,320,210,'#fffdf4',8,2);for(let y=44;y<215;y+=24)s+=geolu10_p(`M32 ${y+5}H328`,'none',.8,'#cfd8ea');
+ ['Stop 7 · 14 June · NAD83 zone 10','492 600 E  5 455 500 N  (±5 m)','SEE: grey sandstone, coarse grains','MEASURE: bed 030°/25° (true north)','THINK: river deposit? not sure'].forEach((t,i)=>s+=geolu10_l(34,42+i*24,t,12,i===4?geolu10_O:geolu10_K));
+ s+=geolu10_p('M40 200L80 160H190L230 200Z','#e8dcc0',1.4)+geolu10_p('M55 185L180 202M66 174L200 192','none',2,'#a08050')+arrow(262,204,262,164)+geolu10_t(262,160,'N',11)+geolu10_p('M286 196h36M286 192v8M322 192v8')+geolu10_t(304,188,'1 m',10);
+ geolu10_S('note',s)}
+/* three points: shared map drawing; layer z = 300 + a x + b y */
+function geolu10_plane(zB,zC){
+ const a=(zB-300)/400,b=(zC-300)/300,X=x=>68+x*.6,Y=y=>218-y*.6;let s=bg(260,'#f4f8ef');
+ const flat=!a&&!b;
+ if(!flat){const zs=[300,zB,zC,300+400*a+300*b],lo=Math.ceil(Math.min(...zs)/10)*10,hi=Math.max(...zs);
+  /* keep contour numbers clear of the down-dip arrow and its label */
+  const h=Math.hypot(a,b),busy=[0,26,52,66].map(r=>[X(160)-r*a/h,Y(120)+r*b/h]);let last=[];
+  const step=hi-lo>100?20:10;
+  for(let z=lo;z<=hi+.1;z+=step){const pts=[],d=z-300;
+   if(b)[0,400].forEach(x=>{const y=(d-a*x)/b;if(y>=-.01&&y<=300.01)pts.push([x,y])});
+   if(a)[0,300].forEach(y=>{const x=(d-b*y)/a;if(x>-.01&&x<400.01)pts.push([x,y])});
+   if(pts.length<2)continue;const [p,q]=[pts[0],pts.reduce((m,r)=>Math.hypot(r[0]-pts[0][0],r[1]-pts[0][1])>Math.hypot(m[0]-pts[0][0],m[1]-pts[0][1])?r:m)];
+   if(Math.hypot(q[0]-p[0],q[1]-p[1])<60)continue;
+   s+=geolu10_p(`M${X(p[0])} ${Y(p[1])}L${X(q[0])} ${Y(q[1])}`,'none',1.2,'#8a9a7a');
+   const m=[X(p[0]*.6+q[0]*.4),Y(p[1]*.6+q[1]*.4)];if(last.every(l=>Math.hypot(l[0]-m[0],l[1]-m[1])>16)&&busy.every(l=>Math.hypot(l[0]-m[0],l[1]-m[1])>22)){s+=geolu10_h(m[0],m[1]+3,z,9.5,geolu10_D);last.push(m)}}
+  const g=Math.hypot(a,b),ux=-a/g,uy=-b/g,cx=X(160),cy=Y(120);
+  s+=arrow(cx,cy,cx+52*ux,cy-52*uy,geolu10_R,3.5)+geolu10_h(cx+66*ux,cy-66*uy+4,'down-dip',11,geolu10_R);
+ }else s+=geolu10_h(188,150,'flat layer at 300 m',13,geolu10_R);
+ s+=geolu10_p(`M${X(0)} ${Y(0)}L${X(400)} ${Y(0)}L${X(0)} ${Y(300)}Z`,'none',1.6,geolu10_K,geolu10_dash);
+ [[0,0,'A',300,-1,1],[400,0,'B',zB,1,1],[0,300,'C',zC,-1,-1]].forEach(([x,y,n,z,dx,dy])=>s+=geolu10_c(X(x),Y(y),9,'#ffd23f',1.8)+geolu10_t(X(x),Y(y)+4,n,11)+geolu10_h(X(x)+dx*4,Y(y)+(dy>0?25:-15),z+' m',12));
+ s+=geolu10_h(188,250,'400 m east →',10.5,geolu10_D)+geolu10_l(6,130,'300 m',10.5,geolu10_D)+geolu10_l(6,143,'north ↑',10.5,geolu10_D)+arrow(336,62,336,24)+geolu10_t(336,18,'N',12);
+ return s}
+geolu10_S('three',geolu10_plane(260,270));
+const geolu10_az=v=>String(Math.round(v)%360).padStart(3,'0')+'°';
+function geolu10_sim(){
+ const zB=+geolu10B.value,zC=+geolu10C.value,a=(zB-300)/400,b=(zC-300)/300;
+ geolu10Bv.textContent=zB;geolu10Cv.textContent=zC;
+ if(!a&&!b){geolu10dip.textContent='0°';geolu10dir.textContent='none';geolu10str.textContent='none (flat)'}
+ else{const dir=(Math.atan2(-a,-b)*180/Math.PI+360)%360;geolu10dip.textContent=(Math.atan(Math.hypot(a,b))*180/Math.PI).toFixed(1)+'°';geolu10dir.textContent=geolu10_az(dir);geolu10str.textContent=geolu10_az((Math.round(dir)+270)%360)}
+ geolu10_S('sim',geolu10_plane(zB,zC))}
+geolu10B.oninput=geolu10C.oninput=geolu10_sim;geolu10_sim();
+/* declination mistake */
+{const o=[40,70];let s;
+ s=bg(220,'#fbfcfe')+arrow(o[0],o[1],o[0]+250,o[1],geolu10_G,3)+arrow(o[0],o[1],o[0]+250*.848,o[1]+250*.530,geolu10_R,3)+geolu10_p(`M${o[0]+250} ${o[1]}L${o[0]+212} ${o[1]+132.5}`,'none',1.5,geolu10_D,geolu10_dash)
+  +geolu10_c(o[0],o[1],5,'#ffd23f')+geolu10_c(o[0]+250,o[1],7,'#ffd23f')+geolu10_t(o[0]+250,o[1]-14,'stop 3',12)+geolu10_t(150,58,'true 090°, 500 m',11,geolu10_G)+geolu10_t(120,152,'Jun: 32° off',11,geolu10_R)+geolu10_l(286,142,'≈ 280 m',12,geolu10_D)+toonAt('j','confused',272,150,.8);
+ document.getElementById('geolu10_miss').setAttribute('viewBox','0 0 360 220');geolu10_S('miss',s)}
+/* rule of Vs: four map panels, valley axis in the middle, stream flows down */
+{let s=bg(300,'#fbfcfe');
+ [['① flat','V upstream',34],['② vertical','no V',0],['③ dips upstream','V upstream',18],['④ dips downstream','V downstream',-30]].forEach(([n,m,v],i)=>{
+  const x=8+(i%2)*176,y=6+Math.floor(i/2)*148,cx=x+84;s+=geolu10_r(x,y,168,140,'#f4f8ef',8,1.2);
+  [34,62,90,118].forEach(h=>s+=geolu10_p(`M${x+10} ${y+h+26>y+134?y+134:y+h+26}L${cx} ${y+h-8}L${x+158} ${y+h+26>y+134?y+134:y+h+26}`,'none',.9,'#a8b59a'));
+  s+=geolu10_p(`M${cx} ${y+24}V${y+136}`,'none',3,geolu10_W)+arrow(cx,y+112,cx,y+132,geolu10_W,2.5);
+  const ym=y+74;s+=geolu10_p(`M${x+14} ${ym+v/2}L${cx} ${ym-v/2}L${x+154} ${ym+v/2}`,'none',4.5,'#d0642a')+geolu10_h(cx,y+15,n,12)+geolu10_h(cx+38,y+128,m,10.5,geolu10_D)});
+ geolu10_S('vs',s)}
+/* layer stack */
+{let s=bg(230,'#fbfcfe');const plate=(y,f)=>geolu10_p(`M40 ${y+34}L100 ${y}H270L210 ${y+34}Z`,f,1.6);
+ s+=plate(160,'#cfe0c2')+plate(112,'#f1d9b0')+plate(64,'#e8f0fa')+plate(16,'#ffffff');
+ s+=geolu10_p('M75 180L150 190L190 166M120 196L200 172','none',1.4,'#6f8a5c')+geolu10_p('M95 140L130 116H180L150 142Z','#e0884a',1.2)+geolu10_p('M160 144L200 118H245L212 142Z','#9c7bd0',1.2)
+  +geolu10_p('M90 92Q140 60 190 82T248 66','none',3,geolu10_R)+[[110,40],[160,30],[200,42],[230,24]].map(([x,y])=>geolu10_c(x,y,5,'#ffd23f')).join('');
+ [['boreholes','points',32],['faults','lines',80],['rock units','polygons',128],['DEM','raster',176]].forEach(([n,k,y])=>s+=geolu10_l(280,y,n,12)+geolu10_l(280,y+14,k,10.5,geolu10_D));
+ geolu10_S('layers',s)}
+/* vector vs raster */
+{let s=bg(160,'#fbfcfe');const pond=(ox)=>`M${ox+20} 80C${ox+20} 30 ${ox+80} 20 ${ox+110} 50S${ox+150} 110 ${ox+95} 124S${ox+20} 126 ${ox+20} 80Z`;
+ s+=geolu10_p(pond(10),'#8fd0f0',2)+geolu10_t(90,150,'vector: an outline',11);
+ const inP=(u,v)=>((u-78)/62)**2+((v-78)/48)**2<1;for(let i=0;i<9;i++)for(let j=0;j<7;j++){const u=12+i*16,v=20+j*16;s+=`<rect x="${190+u}" y="${v}" width="16" height="16" fill="${inP(u+8,v+8)?'#3b9fd8':'#eef1f5'}" stroke="#aab3c2" stroke-width=".7"/>`}
+ s+=geolu10_t(274,150,'raster: cells',11);geolu10_S('vr',s)}
+/* projections */
+{let s=bg(170,'#fbfcfe')+geolu10_c(70,84,58,'#dbeafe',2);
+ s+=geolu10_p('M12 84H128','none',2,geolu10_B)+geolu10_p('M36 45H104','none',2,geolu10_R)+geolu10_t(70,100,'equator',10,geolu10_B)+geolu10_t(70,16,'49° N: shorter',10,geolu10_R)+arrow(136,84,168,84);
+ s+=geolu10_r(180,26,170,116,'#f4f8ef')+geolu10_p('M186 106H344','none',2,geolu10_B)+geolu10_p('M186 62H344','none',2,geolu10_R)+geolu10_t(265,121,'equator',10,geolu10_B)+geolu10_t(265,55,'49° N: drawn just as long',10,geolu10_R)+geolu10_t(265,160,'flat map (Mercator)',11)+geolu10_t(70,160,'globe',11);
+ geolu10_S('proj',s)}
+/* interpolation graph */
+{const X=d=>50+d,Y=v=>136-(v-30)*2.4;let s=bg(170,'#fbfcfe')+geolu10_p('M50 16V136H356','none',1.5,'#8a93a3');
+ [30,40,50,60,70].forEach(v=>s+=geolu10_p(`M50 ${Y(v)}H350`,'none',.6,'#dde1e8')+geolu10_t(44,Y(v)+4,v,10,geolu10_D,'end'));
+ [0,100,200,300].forEach(d=>s+=geolu10_t(X(d),150,d,10,geolu10_D));
+ s+=geolu10_t(200,165,'distance from hole 1 (m)',10.5,geolu10_D)+geolu10_l(8,12,'thickness (m)',10.5,geolu10_D);
+ let q='';for(let d=0;d<=300;d+=5){const v=d===0?40:d===300?70:(40/d**2+70/(300-d)**2)/(1/d**2+1/(300-d)**2);q+=(d?'L':'M')+X(d)+' '+Y(v).toFixed(1)}
+ s+=geolu10_p(q,'none',3,geolu10_O)+geolu10_p(`M${X(0)} ${Y(40)}L${X(300)} ${Y(70)}`,'none',2,geolu10_B,geolu10_dash)+geolu10_c(X(0),Y(40),5,'#ffd23f')+geolu10_c(X(300),Y(70),5,'#ffd23f')
+  +geolu10_c(X(100),Y(50),4,geolu10_B)+geolu10_c(X(100),Y(46),4,geolu10_O)+geolu10_h(X(100)-6,Y(50)-6,'50',11,geolu10_B)+geolu10_h(X(100)+8,Y(46)+14,'46',11,geolu10_O)+geolu10_l(70,30,'linear (dashed)',11,geolu10_B)+geolu10_l(70,45,'inverse distance',11,geolu10_O);
+ geolu10_S('interp',s)}
+/* DEM cells */
+{let s=bg(180,'#fbfcfe');const v=[[null,205,null],[200,'?',212],[null,195,null]];
+ v.forEach((r,j)=>r.forEach((z,i)=>{const x=105+i*50,y=14+j*50;s+=geolu10_r(x,y,50,50,z==='?'?'#ffd23f':z?'#e8dcc0':'#f1f3f7',0,1.2)+(z?geolu10_t(x+25,y+30,z==='?'?'slope?':z+' m',12):'')}));
+ s+=geolu10_t(180,11,'N',11)+geolu10_t(92,93,'W',11)+geolu10_t(268,93,'E',11)+geolu10_t(180,176,'S',11)+geolu10_t(315,55,'cell 10 m',11,geolu10_D)+toonAt('d','think',18,110,.75);
+ geolu10_S('dem',s)}
+/* overlay */
+{let s=bg(140,'#fbfcfe');const grid=(x,on,f,n)=>{let o='';for(let i=0;i<5;i++)for(let j=0;j<4;j++)o+=`<rect x="${x+i*17}" y="${14+j*22}" width="17" height="22" fill="${on.includes(j*5+i)?f:'#eef1f5'}" stroke="#aab3c2" stroke-width=".8"/>`;return o+geolu10_t(x+42,120,n,11)};
+ const A=[2,3,4,7,8,9,13,14],B=[1,2,6,7,8,11,12];
+ s+=grid(12,A,'#f0a35a','steeper than 35°')+geolu10_t(112,62,'+',22)+grid(137,B,'#9c7bd0','weak rock')+geolu10_t(236,62,'=',22)+grid(260,A.filter(k=>B.includes(k)),'#c02d3c','visit first');
+ geolu10_S('over',s)}
+/* bull's-eye */
+{let s=bg(160,'#e8f0fa')+[[62,'#fbe3c0'],[44,'#f6c27a'],[28,'#e8913c'],[14,'#c76a00']].map(([r,f])=>geolu10_c(100,78,r,f,1,'#a05a10')).join('')+geolu10_c(100,78,4,geolu10_K)
+ +geolu10_t(100,154,'one hole, a “hill” of till?',11)+toonAt('j','proud',196,56,.95)+toonAt('d','facepalm',272,62,.9);geolu10_S('bull',s)}
+/* together map */
+{let s=bg(200,'#f4f8ef');const X=x=>40+x*.3,Y=y=>176-y*.3;
+ s+=geolu10_p(`M${X(0)} ${Y(0)}L${X(500)} ${Y(0)}L${X(0)} ${Y(500)}Z`,'none',1.6,geolu10_K,geolu10_dash);
+ [[0,0,'A','520 m',8,18],[500,0,'B','470 m',0,18],[0,500,'C','520 m',34,4],[800,200,'D','ground 500 m',0,-14]].forEach(([x,y,n,z,dx,dy])=>s+=geolu10_c(X(x),Y(y),9,n==='D'?'#f4a3ab':'#ffd23f',1.8)+geolu10_t(X(x),Y(y)+4,n,11)+geolu10_h(X(x)+dx,Y(y)+dy+4,z,11));
+ s+=arrow(336,60,336,22)+geolu10_t(336,16,'N',12)+geolu10_t(X(250),196,'500 m',10,geolu10_D)+geolu10_h(X(800),Y(200)+28,'800 m E, 200 m N',10.5,geolu10_D)+toonAt('d','point',182,20,.8);
+ geolu10_S('tog',s)}
+/* BC map */
+{const X=l=>30+(l+139)*12,Y=a=>14+(60-a)*21;const path=p=>p.map(([l,a],i)=>(i?'L':'M')+X(l).toFixed(1)+' '+Y(a).toFixed(1)).join('')+'Z';
+ let s=bg(292,'#dcecf8')+geolu10_p(path([[-139,60],[-120,60],[-120,53.8],[-118,52.4],[-116,51],[-114.5,49.8],[-114,49],[-123,49],[-123.3,49.3],[-124.8,50],[-127,51],[-128,52.3],[-130,54],[-130.3,55.2],[-130,56],[-132,57],[-133.5,58.4],[-135.3,59.4],[-137.5,59]]),'#e8dcc0',1.8)
+  +geolu10_p(path([[-123.3,48.5],[-124.7,48.6],[-126.5,49.4],[-128.4,50.8],[-126.2,50.4],[-124.5,49.5]]),'#e8dcc0',1.5)+geolu10_p(path([[-133,54.1],[-131.7,54.1],[-131.2,52.3],[-132,52.6]]),'#e8dcc0',1.2);
+ [-138,-132,-126,-120].forEach(l=>s+=geolu10_p(`M${X(l)} 14V${Y(48.2)}`,'none',1.3,geolu10_R,geolu10_dash));
+ [[-138.6,7],[-135,8],[-129,9],[-123,10],[-117,11]].forEach(([l,n])=>s+=geolu10_h(X(l),Y(48)+10,n,12,geolu10_R));
+ s+=geolu10_c(X(-123.1),Y(49.25),4.5,'#ffd23f')+geolu10_h(X(-123.1)+6,Y(49.25)-8,'Vancouver',11)+geolu10_c(X(-122.75),Y(53.9),4,'#ffd23f')+geolu10_h(X(-122.75),Y(53.9)-8,'Prince George',11)+geolu10_l(276,40,'UTM zones',11,geolu10_R)+geolu10_l(276,55,'7 to 11',11,geolu10_R);
+ geolu10_S('bc',s)}
+/* summary flow */
+{let s=bg(120,'#fbfcfe');[['walk','#e3f4e7'],['measure','#fff3d6'],['plot','#dbeafe'],['model','#e8defb'],['check','#fde1e4']].forEach(([n,f],i)=>{const x=6+i*71;s+=geolu10_r(x,40,62,40,f,10)+geolu10_t(x+31,65,n,11.5);if(i<4)s+=arrow(x+62,60,x+71,60)});
+ s+=geolu10_p('M321 82Q321 108 180 108T39 84','none',1.6,geolu10_D,geolu10_dash)+arrow(39,92,37,82,geolu10_D,1.6)+geolu10_t(180,24,'the mapping loop',12,geolu10_G);geolu10_S('sum',s)}
+/* road */
+{let s=bg(200,'#f0ecfb')+geolu10_p('M40 168C130 168 80 126 150 124S200 82 250 82S290 40 320 40','none',5,'#6a48c9');
+ [[40,168],[138,126],[238,83],[320,40]].forEach(([x,y],i)=>s+=geolu10_c(x,y,9,i===3?'#ffd23f':'#4fd1a5',2));
+ s+=geolu10_t(56,192,'F1 Earth’s systems',11.5)+geolu10_l(150,143,'Gr. 12 Minerals',11.5)+geolu10_l(250,100,'U1 Mineralogy',11.5)+geolu10_t(296,28,'U10 Mapping',11.5,geolu10_K,'end')
+  +geolu10_p('M320 31V10l24 6-24 7','#ffd23f',2)+toonAt('j','cheer',20,30,.9)+toonAt('d','happy',282,122,.9);geolu10_S('road',s)}
+</script>
+</body>
+</html>
