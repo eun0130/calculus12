@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Geology U3: Sedimentology and stratigraphy</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=STIX+Two+Text:ital,wght@0,500;1,500&family=Bangers&display=swap">
+<link rel="stylesheet" href="book.css">
+<style>
+/* this chapter only (shared look: book.css) */
+.cover{background:linear-gradient(160deg,#123a52,#1f8a8a 55%,#ffd27a)}
+.toc9>div{justify-content:flex-start}.toc9 em{margin-left:auto;color:var(--dim);font-style:normal;white-space:nowrap}
+.tblx td,.tblx th{font-family:Inter,sans-serif;font-size:13px}
+.together .blank,.picks button{font-family:Inter,sans-serif;font-size:14px}
+.pg p.t{font-size:15px}
+.cover h1{font-size:33px}
+.geolu3go{display:inline-block;margin-top:6px;font-size:13px;font-weight:700}
+</style>
+</head>
+<body>
+<div id="book">
+
+<!-- 1 -->
+<section class="pg" data-t="Cover">
+ <div class="cm cover">
+  <span class="six">U3</span>
+  <span class="ep">GEOLOGY · UNIVERSITY YEAR 1</span>
+  <h1>Sedimentology<br>and<br>stratigraphy</h1>
+  <p style="color:#1d2433;font-weight:700">Layers as a history book</p>
+  <svg class="fig" viewBox="0 0 360 180" id="geolu3_cover"></svg>
+ </div>
+ <div class="quote">One cliff shows a sea, then a river cutting into its floor, then the sea again. How can anyone tell, from sand and mud alone?<small>You will read such a column on page 19.</small></div>
+ <div class="cast">
+  <div><svg viewBox="0 0 80 80" data-who="j" data-mood="happy"></svg><span><b>Jun</b><br>Knows sandstone from shale. Now wants to know where the beach was.</span></div>
+  <div><svg viewBox="0 0 80 80" data-who="d" data-mood="point"></svg><span><b>Professor Delta</b><br>A cat shaped like Δ. Today: a river delta, named for that very shape.</span></div>
+ </div>
+ <div class="mapc toc9">
+  <div><b>?</b>Get ready<em>p. 2</em></div>
+  <div><b>01</b>Depositional environments<em>p. 3</em></div>
+  <div><b>02</b>Sequence stratigraphy<em>p. 12</em></div>
+  <div><b style="color:var(--blue)">⚙</b>Tech tool: move the sea<em>p. 16</em></div>
+  <div><b style="color:var(--coral)">✦</b>Explore: the Fraser delta<em>p. 21</em></div>
+  <div><b style="color:var(--violet)">✔</b>Review and boss battle<em>p. 22</em></div>
+  <div><b style="color:var(--violet)">⚑</b>Milestone check<em>p. 25</em></div>
+ </div>
+ <p style="font-size:13.5px;text-align:center"><a href="geolu2.html">← Chapter U2</a> · <a href="geol3.html">Geology 12: sedimentary rocks</a> · <a href="geolu4.html">Chapter U4 →</a></p>
+ <div class="hint">Swipe left or tap Next to turn the page →</div>
+</section>
+
+<!-- 2 -->
+<section class="pg" data-t="Get ready">
+ <div class="cm"><span class="nar">On the ferry out of Tsawwassen</span>
+  <div class="say j" data-mood="proud"><div>Brown river water meeting blue sea. Mud is mud. Next topic?</div></div>
+  <div class="say d" data-mood="point"><div>That mud is tomorrow's rock, and it keeps records. Six checks first. <b>Rusty?</b> Follow the links.</div></div></div>
+ <div class="ready"><div class="from">Geology 12 · clastic rocks</div><h4>1 &nbsp;Which settles first from slowing water, sand or clay?</h4><div class="part"><button class="reveal" data-a="Sand: bigger grains sink faster.">Show answer</button> <a href="geol3.html#p5">Rusty?</a></div></div>
+ <div class="ready"><div class="from">Geology 12 · structures</div><h4>2 &nbsp;Cross-beds dip toward the east. Which way did the current flow?</h4><div class="part"><button class="reveal" data-a="East: cross-beds dip downstream.">Show answer</button> <a href="geol3.html#p10">Rusty?</a></div></div>
+ <div class="ready"><div class="from">Geology 12 · columns</div><h4>3 &nbsp;In an undisturbed column, which bed is oldest?</h4><div class="part"><button class="reveal" data-a="The bottom one (superposition).">Show answer</button> <a href="geol7.html#p4">Rusty?</a></div></div>
+ <div class="ready"><div class="from">Geology 12 · unconformities</div><h4>4 &nbsp;What is an <b>unconformity</b>?</h4><div class="part"><button class="reveal" data-a="A surface where time is missing: erosion or no deposition.">Show answer</button> <a href="geol7.html#p5">Rusty?</a></div></div>
+ <div class="ready"><div class="from">Calculus 12 · rising and falling</div><h4>5 &nbsp;If <m>f′(t) &lt; 0</m>, what is <m>f</m> doing?</h4><div class="part"><button class="reveal" data-a="Falling (decreasing).">Show answer</button> <a href="w8.html#p4">Rusty?</a></div></div>
+ <div class="ready"><div class="from">Calculus 12 · trig derivatives</div><h4>6 &nbsp;Differentiate <m>sin(3t)</m>.</h4><div class="part"><button class="reveal" data-a="#3 cos(3t)# (chain rule).">Show answer</button> <a href="w7.html#p18">Rusty?</a></div></div>
+</section>
+
+<!-- 3 -->
+<section class="pg" data-t="01 The river meets the sea" data-ep="1">
+ <div class="strip"><div class="n">01</div><div><small>Episode 1 <span class="stars" data-ep="1"></span></small><h1>Depositional environments</h1></div></div>
+ <div class="goal"><b>Learning<br>goal</b><div>Read grain size and structures to work out how fast the water moved and what place it was: river, delta, beach or deep sea.</div></div>
+ <p class="lead">Water, oil, gas and many metals sit in old sands. To find them you must know what the sand once was.</p>
+ <div class="cm"><span class="nar">The mouth of the Fraser River, from above</span>
+  <svg class="fig" viewBox="0 0 360 170" id="geolu3_mouth"></svg>
+  <div class="say j" data-mood="confused"><div>The river just stops. Where does all its sand go?</div></div>
+  <div class="say d" data-mood="point"><div>It slows, so it drops its load. Coarse first, fine farther out. Each spot makes its own kind of layer.</div></div></div>
+ <div class="think"><div class="tag">Think first</div>
+  <div class="q"><b>1</b><div>Where is mud more likely: a wavy beach or quiet deep water? <button class="reveal" data-a="Quiet deep water. Waves keep fine grains moving.">Answer</button></div></div>
+  <div class="q"><b>2</b><div>A rock has ripple marks and mud cracks. Was it always under water? <button class="reveal" data-a="No. Ripples need moving water, cracks need drying. It was wet, then exposed.">Answer</button></div></div></div>
+</section>
+
+<!-- 4 facies and Walther -->
+<section class="pg" data-t="01 Facies and Walther's law" data-ep="1">
+ <h2 class="sec">Facies: a rock's address</h2>
+ <div class="board"><h4>Exact definitions</h4>
+  A <b style="color:#ffe48a">depositional environment</b> is a place where sediment collects, with its own physical, chemical and living conditions.<br>
+  A <b style="color:#ffe48a">sedimentary facies</b> is a body of rock with its own features (grain size, structures, fossils) that record those conditions.</div>
+ <p class="t">This “facies” is about deposition. In <a href="geolu2.html#p14">chapter U2</a> a metamorphic facies meant pressure and temperature.</p>
+ <svg class="fig" viewBox="0 0 360 230" id="geolu3_walther"></svg>
+ <div class="cap">Three belts side by side today. As the shore moves seaward, they pile up in the same order.</div>
+ <div class="box"><h4>Walther's law (Johannes Walther, 1894)</h4><div style="font-size:15px">In a stack with <b>no break</b>, only facies that form side by side can lie directly one above the other.</div></div>
+ <div class="proof"><h4>Why it is true</h4><ol>
+  <li>Each belt lays down only its own kind of sediment.</li>
+  <li>A bed changes upward only when a different belt moves over that spot.</li>
+  <li>A belt moves over gradually, so the neighbour arrives first. A jump past a neighbour means erosion or a gap.</li></ol><div class="qed">∎</div></div>
+</section>
+
+<!-- 5 flow and bedforms -->
+<section class="pg" data-t="01 How we know: the flume" data-ep="1">
+ <h2 class="sec">How we know: the flume</h2>
+ <p class="t">A <b>flume</b> is a long glass-sided channel. Run water over sand, speed it up, and watch the bed change shape.</p>
+ <svg class="fig" viewBox="0 0 360 250" id="geolu3_bed"></svg>
+ <div class="cap">Sand about 0.3 mm across. Ripples form only in sand finer than about 0.7 mm.</div>
+ <div class="board"><h4>Froude number</h4><m>Fr = \frac{U}{\sqrt{g h}}</m><br><small><m>U</m> = flow speed, <m>h</m> = water depth. <m>\sqrt{g h}</m> is the speed of a long wave in shallow water.</small></div>
+ <p class="t"><b>Fr below 1</b>: waves can travel upstream; ripples and dunes (<b>lower flow regime</b>). <b>Fr near or above 1</b>: flat beds and antidunes (<b>upper flow regime</b>). The changeover also depends on grain size, so treat 1 as a guide.</p>
+ <div class="side tip"><b>Units</b><span><m>g h</m> is (m/s²)(m) = m²/s², so <m>\sqrt{g h}</m> is in m/s. <m>Fr</m> has no unit: a small flume and a big river can be compared.</span></div>
+ <div class="side"><b>Read it backwards</b><span>Dune cross-beds in a rock mean a steady, moderate current. Antidunes are rarely kept, because they wash out as the flow slows.</span></div>
+</section>
+
+<!-- 6 rivers -->
+<section class="pg" data-t="01 Rivers" data-ep="1">
+ <h2 class="sec">A river bend writes “fining up”</h2>
+ <p class="t">In a <b>meandering</b> (looping) river the fast, deep flow eats the outer bank. Sediment builds on the inner bank as a <b>point bar</b>, so the channel creeps sideways.</p>
+ <svg class="fig" viewBox="0 0 360 140" id="geolu3_bend"></svg>
+ <svg class="fig" viewBox="0 0 360 220" id="geolu3_bar"></svg>
+ <div class="cap">The column a moving bend leaves behind, a few metres thick.</div>
+ <div class="proof"><h4>Why it gets finer upward</h4><ol>
+  <li>The deepest part of the channel has the strongest flow: only gravel stays there.</li>
+  <li>Higher up the bar, the flow is shallower and weaker: finer sand stays.</li>
+  <li>As the bend moves, shallow places move over old deep places. By Walther's law, finer lands on coarser.</li></ol><div class="qed">∎</div></div>
+ <div class="side"><b>Braided</b><span>A <b>braided</b> river splits round many gravel bars. It leaves thick sand and gravel with little mud, typical below melting glaciers.</span></div>
+</section>
+
+<!-- 7 deltas and shores -->
+<section class="pg" data-t="01 Deltas and shores" data-ep="1">
+ <h2 class="sec">Deltas build outward</h2>
+ <svg class="fig" viewBox="0 0 360 190" id="geolu3_delta"></svg>
+ <p class="t"><b>Topset</b> beds lie flat on top, <b>foreset</b> beds slope down the front, <b>bottomset</b> beds lie flat ahead (G. K. Gilbert's three parts). As the front advances, the column <b>coarsens upward</b>. Big sea deltas have much gentler slopes than this sketch. River, waves or tides may rule a delta's shape.</p>
+ <h2 class="sec">How deep do waves reach?</h2>
+ <p class="t">Waves stir the bed down to about half a wavelength: the <b>wave base</b>. For deep-water waves, the wavelength is <m>L = \frac{g T^2}{2π}</m>, with period <m>T</m>.</p>
+ <svg class="fig" viewBox="0 0 360 200" id="geolu3_shore"></svg>
+ <table class="tbl tblx"><tr><th>waves</th><th>period T</th><th>L</th><th>wave base L/2</th></tr>
+  <tr><td>fair weather</td><td>6 s</td><td>56 m</td><td>about 28 m</td></tr>
+  <tr><td>storm</td><td>10 s</td><td>156 m</td><td>about 78 m</td></tr></table>
+ <p class="t"><b>Hummocky cross-stratification</b> (low, humped layers) forms from storm waves, between the two bases.</p>
+ <div class="side"><b>Note</b><span>These depths are for open ocean waves. A sheltered strait has shorter waves and a shallower wave base.</span></div>
+</section>
+
+<!-- 8 deep water -->
+<section class="pg" data-t="01 Deep water" data-ep="1">
+ <h2 class="sec">Avalanches under the sea</h2>
+ <p class="t">A <b>turbidity current</b> is a cloud of muddy water, heavier than clear water, that rushes downslope. As it slows, it drops one graded bed: a <b>turbidite</b>.</p>
+ <svg class="fig" viewBox="0 0 360 250" id="geolu3_bouma"></svg>
+ <div class="cap">The Bouma sequence (Arnold Bouma, 1962). Real beds often lack the bottom or the top divisions.</div>
+ <div class="box"><h4>How long does mud take to land?</h4><div style="font-size:15px">Small grains obey <b>Stokes' law</b> (<a href="geolu2.html#p8">used for crystals in magma</a>): <m>v = \frac{2 Δρ g r^2}{9 η}</m></div></div>
+ <div class="see"><b>See</b> Quartz silt, <m>r</m> = 0.01 mm, in water (<m>η</m> = 0.001 Pa·s, <m>Δρ</m> = 1650 kg/m³): <m>v</m> ≈ 3.6 × 10⁻⁴ m/s. From 100 m up it needs about 3 days. Clay with <m>r</m> = 0.001 mm is 100 times slower: about 11 months.</div>
+ <div class="side tip"><b>Flocs</b><span>In salty water clay often clumps together and sinks much faster than single grains would.</span></div>
+ <div class="cm"><div class="say j" data-mood="wow"><div>So one bed can take minutes at the bottom and weeks at the top!</div></div></div>
+</section>
+
+<!-- 9 examples 1-3 -->
+<section class="pg" data-t="01 Examples 1–3" data-ep="1">
+ <div class="ex"><h4><span>Example 1</span>A river flows at 0.5 m/s, 2.0 m deep. A shallow sheet flow runs at 2.0 m/s, 0.20 m deep. Which regime is each? (made-up flows)</h4><div class="sol">
+  <b>Solution</b>River: <m>Fr = 0.5 ÷ \sqrt{9.8 × 2.0} = 0.5 ÷ 4.43 ≈ 0.11</m>.
+  <span class="why">Far below 1: lower regime.</span>
+  Sheet: <m>Fr = 2.0 ÷ \sqrt{9.8 × 0.20} = 2.0 ÷ 1.40 ≈ 1.4</m>.
+  <span class="why">Above 1: upper regime.</span>
+  <div class="ans">river: ripples or dunes; sheet flow: flat bed or antidunes</div></div></div>
+ <div class="ex"><h4><span>Example 2</span>Ancient waves had a period of 8 s. How deep could they stir the bed?</h4><div class="sol">
+  <b>Solution</b><m>L = \frac{9.8 × 8^2}{2π} ≈ 100</m> m.
+  <span class="why">Deep-water wavelength.</span>
+  Wave base <m>≈ L ÷ 2 ≈ 50 m</m>.
+  <span class="why">Below this, the water at the bed hardly moves.</span>
+  <div class="ans">about 50 m</div></div></div>
+ <div class="ex"><h4><span>Example 3</span>A delta front is 100 m high and 5 km wide. The river supplies 2.0 × 10⁶ m³ of sediment a year (made-up delta). How fast does the front advance?</h4><div class="sol">
+  <b>Solution</b>In time <m>dt</m> the front moves <m>dx</m> and fills a slab: <m>dV = W h dx</m>.
+  <span class="why">Volume = width × height × advance.</span>
+  <m>\frac{dx}{dt} = \frac{dV/dt}{W h} = \frac{2.0 × 10^6}{5000 × 100} = 4</m> m/yr.
+  <span class="why">This assumes the shape stays the same and nothing is carried away.</span>
+  <div class="ans">4 m per year, or 4 km in 1000 years</div></div></div>
+</section>
+
+<!-- 10 practice -->
+<section class="pg" data-t="01 Practice and mistakes" data-ep="1">
+ <div class="prob"><h4>Problem 1 &nbsp;Name the place</h4><div class="parts">
+  <div class="part">(1) Fining-up sand with a gravel base, then mud with root traces. <button class="reveal" data-a="A meandering river: channel, point bar, floodplain.">Answer</button></div>
+  <div class="part">(2) Graded beds repeated many times, between dark shales with deep-sea fossils. <button class="reveal" data-a="Turbidites in deep water.">Answer</button></div>
+  <div class="part">(3) Shale at the bottom, then hummocky sandstone, then cross-bedded sandstone on top. <button class="reveal" data-a="A shore building seaward: offshore, lower shoreface, upper shoreface.">Answer</button></div>
+  <div class="part">(4) <m>U</m> = 3 m/s, <m>h</m> = 0.5 m. Find <m>Fr</m>. <button class="reveal" data-a="#Fr = 3 ÷ \sqrt{9.8 × 0.5} = 3 ÷ 2.21 ≈ 1.36#: upper regime.">Answer</button></div>
+  <div class="part">(5) A front advances 4 m a year. The supply doubles. New rate? <button class="reveal" data-a="8 m a year, if width and height stay the same.">Answer</button></div></div></div>
+ <div class="cm"><span class="nar">Jun meets a red sandstone</span>
+  <div class="say j" data-mood="proud"><div>Cross-beds! Cross-beds mean river. Case closed.</div></div>
+  <div class="say d shout" data-mood="facepalm"><div><span class="sfx">Bonk!</span> Wind dunes, tides and beaches make cross-beds too.</div></div></div>
+ <div class="warn"><h4>Common mistake: one clue, one verdict</h4>
+  <p class="no">Cross-beds, so it must be a river.</p>
+  <p class="yes">Use <b>several</b> clues together: grain size, rounding, structures, fossils and the beds above and below.</p>
+  <p style="font-size:14.5px"><b>Rule:</b> an environment is read from a facies <b>stack</b>, not from one feature.</p></div>
+</section>
+
+<!-- 11 together -->
+<section class="pg" data-t="01 Together: the river cliff" data-ep="1">
+ <div class="together"><div class="tag">Together</div>
+  <p><b>Goal:</b> name the environment of a cliff and the depth of its old channel. Plan: read the base, read the trend, name it, measure it.</p>
+  <p style="font-size:14px">Bottom to top (made-up cliff): a scoured surface with pebbles, 3 m of trough cross-bedded sand, 1 m of rippled fine sand, then mud with roots.</p>
+  <p><b>1</b> The scoured pebbly base was cut by a <span class="blank" data-k="channel" data-h="Only fast flow in a confined path scours and carries pebbles."></span></p>
+  <p><b>2</b> Upward the grains get <span class="blank" data-k="finer" data-h="Compare pebbles, sand, then mud."></span></p>
+  <p><b>3</b> The whole stack is a <span class="blank" data-k="point bar" data-h="Fining up with mud on top: the inner bank of a bend."></span></p>
+  <p><b>4</b> Channel depth ≈ channel beds below the floodplain mud: <m>3 + 1</m> = <span class="blank" data-k="4 m" data-h="Add the two sand units, not the mud."></span></p>
+  <div class="picks"><button>finer</button><button>reef</button><button>4 m</button><button>coarser</button><button>point bar</button><button>3 m</button><button>channel</button></div>
+  <p class="done">A river bend about 4 m deep swept past here. (Compaction means the real depth was a bit more.)</p></div>
+ <div class="further"><div class="tag">Think further</div>
+  <p>A coal bed often sits above delta sandstones. What does that say about the place?</p>
+  <div class="part"><button class="reveal" data-a="The delta had built up to water level and grew swamps: plants piled up faster than they rotted. Coal marks land or very shallow water.">Show idea</button></div></div>
+ <div class="cm"><div class="say j" data-mood="happy"><div>So I can walk an old riverbed that is now a cliff.</div></div>
+  <div class="say d" data-mood="point"><div>Next: watch whole coastlines march back and forth over millions of years.</div></div></div>
+</section>
+
+<!-- 12 ep2 -->
+<section class="pg" data-t="02 A cliff with a broken story" data-ep="2">
+ <div class="strip"><div class="n">02</div><div><small>Episode 2 <span class="stars" data-ep="2"></span></small><h1>Sequence stratigraphy</h1></div></div>
+ <div class="goal"><b>Learning<br>goal</b><div>Explain how sea level, sinking ground and sediment supply move the shoreline, and find the surfaces that split a column into chapters.</div></div>
+ <p class="lead">It links far-apart rocks by time, and predicts where hidden sand bodies are.</p>
+ <div class="cm"><span class="nar">A river cliff, somewhere east of the Rockies (made-up)</span>
+  <svg class="fig" viewBox="0 0 360 160" id="geolu3_cliff"></svg>
+  <div class="say j" data-mood="confused"><div>River gravel sits right on sea mud. No beach in between!</div></div>
+  <div class="say d" data-mood="point"><div>Walther says: then something is <b>missing</b>. The sea dropped, and a river cut into its old floor.</div></div></div>
+ <div class="think"><div class="tag">Think first</div>
+  <div class="q"><b>1</b><div>The sea stays still but the ground sinks. What does a beach see? <button class="reveal" data-a="Deeper water, the same as if the sea had risen.">Answer</button></div></div>
+  <div class="q"><b>2</b><div>Sea level rises, but a river dumps sand very fast. Can the shore still move seaward? <button class="reveal" data-a="Yes, if the sand fills space faster than the rise makes it.">Answer</button></div></div></div>
+</section>
+
+<!-- 13 accommodation -->
+<section class="pg" data-t="02 Room for sediment" data-ep="2">
+ <h2 class="sec">Accommodation: room to fill</h2>
+ <svg class="fig" viewBox="0 0 360 200" id="geolu3_acc"></svg>
+ <div class="board"><h4>Exact definitions</h4>
+  <b style="color:#ffe48a">Accommodation</b>: the space available for sediment to build up, roughly the space under sea level (or a river's grade level).<br>
+  <b style="color:#ffe48a">Eustatic</b> sea level <m>E</m>: the worldwide level of the sea.<br>
+  <b style="color:#ffe48a">Subsidence</b> <m>S</m>: how far the basin floor has sunk.<br>
+  <b style="color:#ffe48a">Relative sea level</b>: <m>R = E + S</m> (change from the start).</div>
+ <p class="t">At one spot, the change in water depth is what is made minus what is filled: <m>Δd = ΔE + ΔS − ΔH</m>, where <m>H</m> is sediment thickness.</p>
+ <p class="t">So accommodation is made at the rate <m>R′(t) = E′(t) + S′(t)</m>. Compare it with the supply rate <m>P</m>:</p>
+ <table class="tbl tblx"><tr><th>case</th><th>shoreline</th><th>name</th></tr>
+  <tr><td><m>R′ &gt; P</m></td><td>moves landward</td><td>retrogradation (transgression)</td></tr>
+  <tr><td><m>R′ = P</m></td><td>stays put</td><td>aggradation</td></tr>
+  <tr><td><m>0 ≤ R′ &lt; P</m></td><td>moves seaward</td><td>progradation (normal regression)</td></tr>
+  <tr><td><m>R′ &lt; 0</m></td><td>forced seaward</td><td>forced regression, with erosion</td></tr></table>
+ <div class="cm"><div class="say j" data-mood="wow"><div>So one word, “regression”, can happen while the sea is rising!</div></div>
+  <div class="say d" data-mood="happy"><div>Yes. The shore follows a <b>race</b>, not the sea alone.</div></div></div>
+</section>
+
+<!-- 14 how we know -->
+<section class="pg" data-t="02 How we know: seismic lines" data-ep="2">
+ <h2 class="sec">How we know: echoes from below</h2>
+ <p class="t">Ships and trucks send sound into the ground and time the echoes. The reflecting surfaces mostly follow old sea floors, so they act like time lines. In 1977 Peter Vail's team at Exxon showed how their <b>ends</b> form patterns.</p>
+ <svg class="fig" viewBox="0 0 360 240" id="geolu3_term"></svg>
+ <table class="tbl tblx"><tr><th>ending</th><th>meaning</th></tr>
+  <tr><td><b>onlap</b></td><td>flat beds end against a rising surface below</td></tr>
+  <tr><td><b>downlap</b></td><td>sloping beds end on a flatter surface below</td></tr>
+  <tr><td><b>toplap</b></td><td>sloping beds end upward with little erosion</td></tr>
+  <tr><td><b>truncation</b></td><td>beds are cut off by erosion above</td></tr></table>
+ <div class="box"><h4>From time to depth</h4><div style="font-size:15px">The sound goes down and back, so <m>z = \frac{v t}{2}</m>, with <m>v</m> the sound speed and <m>t</m> the two-way time.</div></div>
+ <div class="see"><b>Another record</b> Old corals that grew near the surface, now dated, show that about 20 000 years ago the world's sea stood roughly 120 m lower than today, while ice sheets held the water.</div>
+</section>
+
+<!-- 15 systems tracts -->
+<section class="pg" data-t="02 Surfaces and systems tracts" data-ep="2">
+ <h2 class="sec">Cutting the story into chapters</h2>
+ <div class="board"><h4>Exact definition (after Mitchum, 1977)</h4>A <b style="color:#ffe48a">depositional sequence</b> is a stack of related beds without major breaks, bounded above and below by unconformities or the surfaces that carry on from them.</div>
+ <svg class="fig" viewBox="0 0 360 230" id="geolu3_tract"></svg>
+ <div class="cap">One cycle, land to the left. Sketch, heights greatly stretched.</div>
+ <table class="tbl tblx"><tr><th>surface</th><th>what it marks</th></tr>
+  <tr><td><b>SB</b> sequence boundary</td><td>relative fall: erosion on land</td></tr>
+  <tr><td><b>TS</b> transgressive surface</td><td>first big flooding after the lowstand</td></tr>
+  <tr><td><b>MFS</b> maximum flooding surface</td><td>shore farthest inland; slow, fossil-rich mud; downlap above</td></tr></table>
+ <table class="tbl tblx"><tr><th>systems tract</th><th>shoreline</th></tr>
+  <tr><td><b>falling stage</b> (FSST)</td><td>forced seaward as <m>R</m> falls</td></tr>
+  <tr><td><b>lowstand</b> (LST)</td><td>slowly seaward, <m>R</m> low, then rising</td></tr>
+  <tr><td><b>transgressive</b> (TST)</td><td>landward</td></tr>
+  <tr><td><b>highstand</b> (HST)</td><td>seaward again, rise slowing</td></tr></table>
+ <div class="side tip"><b>Schools</b><span>Geologists place the sequence boundary at slightly different moments in the cycle. Always say which scheme you use.</span></div>
+</section>
+
+<!-- 16 tool -->
+<section class="pg tool" data-t="02 Tool: move the sea" data-ep="2">
+ <div class="strip"><div class="n">⚙</div><div><small>Simulation</small><h1>Move the sea</h1></div></div>
+ <p class="t">The sea swings once in 1 million years (Myr): <m>E = a sin(2π t)</m>. The floor sinks steadily: <m>S = s t</m>. Sediment arrives at rate <m>P</m>.</p>
+ <svg class="fig" viewBox="0 0 360 310" id="geolu3_sim"></svg>
+ <label for="geolu3A">sea-level swing a: <span id="geolu3Av">20</span> m</label>
+ <input type="range" id="geolu3A" min="0" max="50" step="1" value="20">
+ <label for="geolu3S">subsidence s: <span id="geolu3Sv">50</span> m/Myr</label>
+ <input type="range" id="geolu3S" min="0" max="150" step="5" value="50">
+ <label for="geolu3P">sediment supply P: <span id="geolu3Pv">80</span> m/Myr</label>
+ <input type="range" id="geolu3P" min="10" max="150" step="5" value="80">
+ <label for="geolu3T">time t: <span id="geolu3Tv">0.50</span> Myr</label>
+ <input type="range" id="geolu3T" min="0" max="1" step="0.01" value="0.5">
+ <div class="read">
+  <div>relative sea level R<b id="geolu3R">25 m</b></div>
+  <div>rate R′ (m/Myr)<b id="geolu3V">−76</b></div>
+  <div>shoreline now<b id="geolu3W">forced regression</b></div>
+  <div>time R is falling<b id="geolu3F">37%</b></div></div>
+ <div class="cm"><div class="say j" data-mood="wow"><div>Sink the floor fast enough and the sea level never falls here at all!</div></div></div>
+ <p class="t" style="font-size:13.5px">A toy model: one spot, a perfect wave, steady supply.</p>
+</section>
+
+<!-- 17 examples 4-6 -->
+<section class="pg" data-t="02 Examples 4–6" data-ep="2">
+ <div class="ex"><h4><span>Example 4</span>With <m>a</m> = 20 m and <m>s</m> = 50 m/Myr (made-up basin), when is relative sea level falling?</h4><div class="sol">
+  <b>Solution</b><m>R = 20 sin(2π t) + 50t</m>, so <m>R′ = 40π cos(2π t) + 50</m>.
+  <span class="why">Chain rule (<a href="w6.html#p5">why we multiply</a>): the inside has slope 2π.</span>
+  Falling means <m>R′ &lt; 0</m>: <m>cos(2π t) &lt; −\frac{50}{40π} = −0.398</m>.
+  <span class="why">40π ≈ 125.7.</span>
+  So <m>2π t</m> is between 113.4° and 246.6°.
+  <div class="ans">from t ≈ 0.32 to 0.68 Myr, about 37% of the cycle</div></div></div>
+ <svg class="fig" viewBox="0 0 360 170" id="geolu3_rate"></svg>
+ <div class="ex"><h4><span>Example 5</span>Same basin, <m>P</m> = 80 m/Myr. What does the shore do at <m>t</m> = 0?</h4><div class="sol">
+  <b>Solution</b><m>R′(0) = 125.7 + 50 = 175.7</m> m/Myr.
+  <span class="why">cos 0 = 1.</span>
+  This beats the supply of 80.
+  <span class="why">Room is made faster than it is filled.</span>
+  <div class="ans">retrogradation: the shore moves landward</div></div></div>
+ <div class="ex"><h4><span>Example 6</span>On a seismic line two surfaces have two-way times 1.20 s and 1.28 s. Sound speed 3000 m/s (made-up line). How thick is the unit between them?</h4><div class="sol">
+  <b>Solution</b><m>Δz = \frac{v Δt}{2} = \frac{3000 × 0.08}{2} = 120</m> m.
+  <span class="why">Halve it: the sound crosses the unit twice.</span>
+  <div class="ans">120 m</div></div></div>
+</section>
+
+<!-- 18 practice -->
+<section class="pg" data-t="02 Practice and mistakes" data-ep="2">
+ <div class="prob"><h4>Problem 2 &nbsp;Who wins the race?</h4><div class="parts">
+  <div class="part">(1) Sea rises 30 m/Myr, floor sinks 40 m/Myr. Find <m>R′</m>. <button class="reveal" data-a="#30 + 40 = 70# m/Myr.">Answer</button></div>
+  <div class="part">(2) Same place, <m>P</m> = 100 m/Myr. Shoreline? <button class="reveal" data-a="70 is below 100: progradation (normal regression).">Answer</button></div>
+  <div class="part">(3) Sea falls 90 m/Myr, floor sinks 40 m/Myr. <button class="reveal" data-a="#R′ = −50#: forced regression, with erosion.">Answer</button></div>
+  <div class="part">(4) Which surface marks the farthest inland shore? <button class="reveal" data-a="The maximum flooding surface (MFS).">Answer</button></div>
+  <div class="part">(5) Two-way time 0.60 s, <m>v</m> = 2000 m/s. Depth? <button class="reveal" data-a="#2000 × 0.60 ÷ 2 = 600# m.">Answer</button></div></div></div>
+ <div class="cm"><span class="nar">Jun reads the sea off a single rock</span>
+  <div class="say j" data-mood="proud"><div>The shore moved seaward, so the sea level fell.</div></div>
+  <div class="say d shout" data-mood="facepalm"><div><span class="sfx">Splosh!</span> A fast river can push a shore out while the sea rises.</div></div></div>
+ <div class="warn"><h4>Common mistake: regression = falling sea</h4>
+  <p class="no">Shore went seaward, so <m>R′ &lt; 0</m>.</p>
+  <p class="yes">Regression only needs <m>R′ &lt; P</m>. Forced regression needs <m>R′ &lt; 0</m>.</p>
+  <p style="font-size:14.5px">Tiny check: <m>R′</m> = 20, <m>P</m> = 80: the sea rises, yet the shore moves out. <b>Rule:</b> look for erosion before you claim a fall.</p></div>
+</section>
+
+<!-- 19 column -->
+<section class="pg" data-t="02 Reading a stratigraphic column" data-ep="2">
+ <h2 class="sec">Read a stratigraphic column</h2>
+ <p class="t">A <b>stratigraphic column</b> draws the beds in order, oldest at the bottom. A wider bar means coarser grains. You met a simple one in <a href="geol3.html#p13">Geology 12</a>.</p>
+ <svg class="fig" viewBox="0 0 360 430" id="geolu3_log"></svg>
+ <div class="cap">A made-up column, 100 m thick.</div>
+ <div class="box"><h4>Five-step reading</h4><div style="font-size:15px"><b>1</b> Start at the bottom. <b>2</b> Name each unit's facies. <b>3</b> Mark coarsening-up and fining-up. <b>4</b> Look for jumps that break Walther's law. <b>5</b> Label SB, TS, MFS and the tracts.</div></div>
+ <div class="see"><b>Read it</b> 0–40 m coarsens up: the shore builds out (HST). At 40 m river gravel cuts into beach sand: an <b>SB</b>. 40–55 m river fill (LST). At 55 m the sea floods back: <b>TS</b>. 55–75 m deepens (TST) to the <b>MFS</b>. 75–100 m builds out again (HST).</div>
+</section>
+
+<!-- 20 practice column -->
+<section class="pg" data-t="02 Column practice" data-ep="2">
+ <div class="prob"><h4>Problem 3 &nbsp;Use the column on page 19</h4><div class="parts">
+  <div class="part">(1) Is the gravel at 40 m older or younger than the offshore shale at 10 m? <button class="reveal" data-a="Younger: it lies above.">Answer</button></div>
+  <div class="part">(2) What facies should lie between beach sand and offshore mud if nothing is missing? <button class="reveal" data-a="Shoreface sand, as at 20–35 m.">Answer</button></div>
+  <div class="part">(3) How thick is the transgressive unit? <button class="reveal" data-a="#75 − 55 = 20# m.">Answer</button></div>
+  <div class="part">(4) Why is the shell bed at 75 m a good marker to match between cliffs? <button class="reveal" data-a="It formed when the sea reached farthest inland and mud piled up slowly, so it spreads widely at about one time.">Answer</button></div>
+  <div class="part">(5) 100 m in 2.5 million years (made-up). Average rate? <button class="reveal" data-a="#100 ÷ 2.5 = 40# m/Myr. It is an average: the gap at 40 m hides time.">Answer</button></div></div></div>
+ <div class="further"><div class="tag">Think further</div>
+  <p>The same cycle gives a column near land many gaps, and a column in deep water few. Why?</p>
+  <div class="part"><button class="reveal" data-a="Near land, every relative fall exposes and erodes the surface. Deep water stays under the sea, so mud keeps arriving.">Show idea</button></div></div>
+ <div class="cm"><div class="say j" data-mood="wow"><div>So a column is a book with some pages torn out, and I can find the tears.</div></div></div>
+</section>
+
+<!-- 21 explore -->
+<section class="pg explore" data-t="Explore: the Fraser delta">
+ <div class="strip"><div class="n">✦</div><div><small>Explore &amp; connect</small><h1>Living on a delta</h1></div></div>
+ <svg class="fig" viewBox="0 0 360 250" id="geolu3_map"></svg>
+ <div class="cap">Simplified sketch map, not to scale.</div>
+ <p class="t">Richmond and Delta stand on sediment the Fraser laid down since the ice left. In roughly 10 000 years the delta has built out from near New Westminster to today's front, roughly 20 to 25 km: on average about 2 m a year. The Tsawwassen ferry terminal sits at the end of a causeway across its shallow edge.</p>
+ <div class="see"><b>Estimate</b> The river brings roughly 17 million tonnes (measured at Mission) of sediment in a typical year. At 1600 kg/m³ settled, that is about 1.1 × 10⁷ m³: a cube roughly 220 m on each side.</div>
+ <p class="t"><b>Relative, not global:</b> just after the ice melted, about 13 000 years ago, the sea in the Fraser Lowland reached up to roughly 200 m above today's shore, though the world ocean was lower. The ice had pushed the land down, and it was still rising back.</p>
+ <p class="t"><b>Why it matters:</b> loose, wet delta sand can turn to soup in strong shaking (<a href="geol9.html#p20">liquefaction</a>). East of the Rockies, old shore and shelf sands and silts of the Western Canada Sedimentary Basin hold oil and gas, for example the Cardium and Montney formations (<a href="geol5.html#p12">BC resources</a>).</p>
+</section>
+
+<!-- 22 summary -->
+<section class="pg review" data-t="Review: summary">
+ <div class="strip"><div class="n">✔</div><div><small>Chapter review</small><h1>Summary</h1></div></div>
+ <div class="sum"><h4>Environments</h4>
+  <p><span class="hl">Facies</span> record the place. <span class="hl">Walther's law</span>: with no break, only neighbours stack.</p>
+  <p><span class="hl"><m>Fr = \frac{U}{\sqrt{g h}}</m></span>: below 1 ripples and dunes, above 1 flat beds and antidunes.</p>
+  <p><span class="hl">River bend</span> fines up. <span class="hl">Delta or shore</span> building out coarsens up. <span class="hl">Turbidite</span> is graded.</p></div>
+ <div class="sum"><h4>Sequence stratigraphy</h4>
+  <p><span class="hl"><m>R = E + S</m></span>, and water depth <m>Δd = ΔE + ΔS − ΔH</m>.</p>
+  <p><span class="hl"><m>R′ &gt; P</m></span> landward; <span class="hl"><m>0 ≤ R′ &lt; P</m></span> seaward; <span class="hl"><m>R′ &lt; 0</m></span> forced seaward.</p>
+  <p><span class="hl">SB</span> (fall), <span class="hl">TS</span> (flooding starts), <span class="hl">MFS</span> (farthest inland). Depth: <m>z = \frac{v t}{2}</m>.</p></div>
+ <svg class="fig" viewBox="0 0 360 170" id="geolu3_sum"></svg>
+</section>
+
+<!-- 23 review 1-7 -->
+<section class="pg review" data-t="Review: 1–7">
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>01 &nbsp;Which column is typical of a meandering river bend?</h4>
+  <div class="mc">
+   <button data-w="Coarsening up is what a building delta or shore leaves: mud below, sand above (grain 0.01 mm to 0.3 mm). Rule: a moving river bend puts fine on top.">mud at the base, coarsening up to sand</button>
+   <button data-r="Deep, fast channel below; shallow, weak flow and floodplain mud above.">pebbly base, fining up to mud</button>
+   <button data-w="One thick limestone needs clear water with little mud or sand; a river channel carries 2 mm pebbles and sand. Rule: read the grains first.">thick clean limestone</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>02 &nbsp;State Walther's law in your own words.</h4>
+  <div class="part"><button class="reveal" data-a="Without a break, the facies stacked one directly on another are ones that formed side by side.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>03 &nbsp;<m>U</m> = 1.4 m/s, <m>h</m> = 0.80 m. The Froude number is about…</h4>
+  <div class="mc">
+   <button data-r="#1.4 ÷ \sqrt{9.8 × 0.80} = 1.4 ÷ 2.80 = 0.50#.">0.50</button>
+   <button data-w="You left out the square root: #1.4 ÷ 7.84 = 0.18#. Check units: m/s over m²/s² is not a pure number. Rule: divide by √(gh).">0.18</button>
+   <button data-w="Upside down: #2.80 ÷ 1.4 = 2.0#. Check: a slower flow would then give a bigger Fr. Rule: flow speed goes on top.">2.0</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>04 &nbsp;What is accommodation?</h4>
+  <div class="part"><button class="reveal" data-a="The space available for sediment to build up, made by rising sea level and sinking ground.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>05 &nbsp;Sea falls 20 m/Myr while the floor sinks 60 m/Myr. <m>P</m> = 25 m/Myr. The shore…</h4>
+  <div class="mc">
+   <button data-w="You looked only at the sea: it falls 20, but the floor sinks 60, so #R′ = +40#. Rule: add subsidence before judging.">is forced seaward</button>
+   <button data-w="Seaward needs #R′ &lt; P#, but #R′ = 40# beats #P = 25#. Check: 15 m/Myr of room stays unfilled. Rule: compare R′ with P.">builds out seaward</button>
+   <button data-r="#R′ = −20 + 60 = 40 &gt; 25#: retrogradation.">moves landward</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>06 &nbsp;Explain why a building delta leaves a coarsening-up column.</h4>
+  <div class="part"><button class="reveal" data-a="Fine mud settles far ahead of the mouth and sand near it. As the front advances, the near-mouth sand moves over the earlier far-off mud (Walther).">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>07 &nbsp;Two-way time 0.90 s, sound speed 2400 m/s. Depth?</h4>
+  <div class="mc">
+   <button data-w="You forgot the return trip: #2400 × 0.90 = 2160# m is down and back. Rule: z = vt ÷ 2.">2160 m</button>
+   <button data-r="#2400 × 0.90 ÷ 2 = 1080# m.">1080 m</button>
+   <button data-w="You divided speed by time: #2400 ÷ 0.90 ≈ 2667#. Check units: that is m/s², not metres. Rule: distance = speed × time.">2667 m</button></div></div>
+</section>
+
+<!-- 24 boss -->
+<section class="pg review boss" data-t="Boss battle and chapter clear">
+ <div class="strip"><div class="n">👊</div><div><small>Challenge</small><h1>Boss battle</h1></div></div>
+ <div class="hp">BOSS HP <i></i></div>
+ <div class="prob"><h4><span class="lvl" style="background:#7a2335">Boss</span>08 &nbsp;Storm waves have <m>T</m> = 12 s. The wave base is about…</h4>
+  <div class="mc">
+   <button data-w="That is the whole wavelength: #9.8 × 144 ÷ 6.28 ≈ 225# m. Waves stir to about half of it. Rule: wave base = L ÷ 2.">225 m</button>
+   <button data-w="You used T, not T²: #9.8 × 12 ÷ 6.28 ≈ 19# m, then halved to 9. Check: 9 m is shallower than even the 28 m fair-weather base of 6 s waves. Rule: L = gT² ÷ 2π.">9 m</button>
+   <button data-r="#L = 9.8 × 144 ÷ 6.28 ≈ 225# m, half is about 112 m.">112 m</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:#7a2335">Boss</span>09 &nbsp;For <m>R = a sin(2π t) + s t</m> (<m>t</m> in Myr), what smallest <m>s</m> stops <m>R</m> from ever falling when <m>a</m> = 10 m?</h4>
+  <div class="part"><button class="reveal" data-a="#R′ = 2π a cos(2π t) + s#. Its smallest value is #s − 2π a#. Need #s ≥ 20π ≈ 63# m/Myr.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:#7a2335">Boss</span>10 &nbsp;Upward: beach sand, then a sharp eroded surface, then river gravel. The surface is most likely…</h4>
+  <div class="mc">
+   <button data-r="River cutting into marine sand means a relative fall: a sequence boundary.">a sequence boundary</button>
+   <button data-w="A maximum flooding surface lies in deep, fine mud, about 0.004 mm grains; here gravel over 2 mm sits above. Rule: flooding brings finer, deeper beds.">a maximum flooding surface</button>
+   <button data-w="Transgression deepens upward: beach, then shoreface, then mud. Here a land bed, above 0 m water depth, sits on the beach. Rule: land over sea means a fall.">a transgressive surface</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:#7a2335">Boss</span>11 &nbsp;A silt grain (<m>v</m> = 0.36 mm/s) and a grain 4 times wider fall 50 m. Compare the times.</h4>
+  <div class="part"><button class="reveal" data-a="#50 ÷ 0.00036 ≈ 139 000# s, about 39 h. Speed goes with #r^2#, so the wider grain is 16 times faster: about 2.4 h (if Stokes still holds).">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:#7a2335">Boss</span>12 &nbsp;Delta: 8.0 × 10⁶ m³/yr, front 4 km wide and 50 m high (made-up). Advance rate?</h4>
+  <div class="mc">
+   <button data-w="Unit slip: you used 4 for 4000 m: #8 000 000 ÷ 200 = 40 000# m/yr, 40 km a year. Rule: put every length in metres.">40 000 m/yr</button>
+   <button data-r="#8.0 × 10^6 ÷ (4000 × 50) = 40# m/yr.">40 m/yr</button>
+   <button data-w="You divided by the width only: #8 000 000 ÷ 4000 = 2000# m²/yr, not a speed. Rule: divide by width × height.">2000 m/yr</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:#7a2335">Boss</span>13 &nbsp;A column goes up: offshore shale, shoreface sandstone, coal. Then shale with a shell bed. Tell its story.</h4>
+  <div class="part"><button class="reveal" data-a="The shore built out until swamps grew here (regression). Then the sea flooded the swamp and deepened (transgression); the shell bed may mark the maximum flooding.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:#7a2335">Boss</span>14 &nbsp;Why can the same sand body be older in one place than in another?</h4>
+  <div class="part"><button class="reveal" data-a="The beach moved. A shore that builds seaward lays sand first near land and later farther out, so one sand sheet crosses time lines.">Show solution</button></div></div>
+ <div class="cm clear"><span class="sfx">Chapter clear!</span>
+  <svg class="fig" viewBox="0 0 360 110" id="geolu3_clear"></svg>
+  <div class="say j" data-mood="cheer"><div>I can read the history book, torn pages and all!</div></div></div>
+</section>
+
+<!-- 25 milestone -->
+<section class="pg" data-t="Milestone check">
+ <h2 class="sec">Milestone 3: physical geology</h2>
+ <div class="cm"><svg class="fig" viewBox="0 0 360 100" id="geolu3_mile"></svg>
+  <div class="say d" data-mood="point"><div>Three skills from three chapters. Say each answer aloud before you tap.</div></div></div>
+ <div class="prob"><h4>Identify minerals by their properties</h4>
+  <div class="parts">
+  <div class="part">(a) Glassy, scratches steel, six-sided crystals, breaks without cleavage. <button class="reveal" data-a="<b>Quartz</b>.">Check</button></div>
+  <div class="part">(b) A grain stays black at every angle between crossed polars. What does that tell you? <button class="reveal" data-a="It is isotropic (glass or a cubic mineral such as garnet), or it is being viewed down an optic axis.">Check</button></div></div>
+  <a class="geolu3go" href="geolu1.html#p14">Not yet? U1, page 14 ›</a> · <a class="geolu3go" href="geol1.html#p4">the five tests ›</a></div>
+ <div class="prob"><h4>Interpret igneous and metamorphic rocks</h4>
+  <div class="parts">
+  <div class="part">(a) A fine-grained volcanic rock has 72 wt% SiO₂. Mafic or felsic, and cooled how? <button class="reveal" data-a="<b>Felsic</b>; fine grains mean it cooled fast, at or near the surface.">Check</button></div>
+  <div class="part">(b) A basalt now holds glaucophane (blue amphibole). What setting? <button class="reveal" data-a="<b>Blueschist facies</b>: high pressure, low temperature, as in a subduction zone.">Check</button></div></div>
+  <a class="geolu3go" href="geolu2.html#p4">Not yet? U2, page 4 ›</a> · <a class="geolu3go" href="geolu2.html#p14">page 14 ›</a></div>
+ <div class="prob"><h4>Read a stratigraphic column</h4>
+  <div class="parts">
+  <div class="part">(a) Upward: shale, then siltstone, then sandstone with no break. Shoreline? <button class="reveal" data-a="It built <b>seaward</b> (coarsening up: regression).">Check</button></div>
+  <div class="part">(b) Then river conglomerate cuts sharply into that sandstone. Name the surface. <button class="reveal" data-a="A <b>sequence boundary</b>: relative sea level fell.">Check</button></div></div>
+  <a class="geolu3go" href="#p19">Not yet? Page 19 ›</a></div>
+ <div class="cm"><div class="say j" data-mood="proud"><div>Milestone 3! Grain, rock, then the whole stack.</div></div>
+  <div class="say d" data-mood="happy"><div>Physical geology is complete. Next, still in Year 1: Earth structure. How do these rocks bend, break and ring like bells?</div></div></div>
+ <p style="font-size:13.5px;text-align:center"><a href="geolu2.html">← Chapter U2</a> · <a href="geol13.html">Geology 12 review</a> · <a href="geolu4.html">Next: Chapter U4, structural geology →</a></p>
+</section>
+
+</div>
+<nav id="bar"><button id="cbtn">☰</button><button id="prev">‹</button><span id="pno"></span><button id="next" class="nx">Next ›</button></nav>
+<div id="toc"><div><h3>Contents</h3><div id="tocl"></div></div></div>
+<script src="book.js"></script>
+<script src="toon.js"></script>
+<script>
+toonFeedback.right=['j','happy'];
+
+const geolu3_K='#1d2433';
+const geolu3_t=(x,y,s,o={})=>label(x,y,s,{s:o.s||12,w:o.w||800,c:o.c,a:o.a,halo:o.halo});
+const geolu3_p=(d,f='none',w=2,c=geolu3_K,x='')=>`<path d="${d}" fill="${f}" stroke="${c}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round" ${x}/>`;
+const geolu3_c=(x,y,r,f,w=1.5,c=geolu3_K)=>`<circle cx="${(+x).toFixed(1)}" cy="${(+y).toFixed(1)}" r="${r}" fill="${f}" stroke="${c}" stroke-width="${w}"/>`;
+const geolu3_r=(x,y,w,h,f,rx=0,sw=1.5)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${f}" stroke="${geolu3_K}" stroke-width="${sw}"/>`;
+const geolu3_dash='stroke-dasharray="5 4"';
+const geolu3_dots=(x,y,w,h,r,step,col='#8a6a2a')=>{let s='';for(let j=y+step/2,k=0;j<y+h;j+=step,k++)for(let i=x+step/2+(k%2)*step/2;i<x+w-r;i+=step)s+=geolu3_c(i,j,r,col,0);return s};
+const geolu3_pts=(a,X,Y)=>a.map(([x,y],i)=>(i?'L':'M')+X(x).toFixed(1)+' '+Y(y).toFixed(1)).join('');
+
+/* cover: layered cliff, sea, delta shape */
+S('geolu3_cover',`<rect width="360" height="180" fill="#bfe6f5"/>${geolu3_p('M0 40H190L204 70 196 96 214 130 206 180H0Z','#d9c08a')}${[['#8a8fa0',150,30],['#e8c77a',118,32],['#b9875a',96,22],['#c9d29a',70,26],['#e8c77a',40,30]].map(([f,y,h])=>`<path d="M0 ${y}H${y<60?188:y<100?200:208}V${y+h}H0Z" fill="${f}" stroke="${geolu3_K}" stroke-width="1.5"/>`).join('')}${geolu3_dots(0,120,190,28,2,11)}${geolu3_p('M0 96q30 10 60 0t60 2 76-2','none',3,'#a8322a')}${geolu3_p('M206 140q20-8 40 0t40 0 40 0 34 0V180H206Z','#2f7fa8')}${geolu3_c(318,30,16,'#ffc93c',2)}${toonAt('j','wow',222,48,1)}${toonAt('d','point',288,52,.95)}`);
+
+/* river mouth from above */
+S('geolu3_mouth',`${bg(170,'#2f7fa8')}${geolu3_p('M0 0H120q20 36 56 52L150 74l48 10-36 24 30 14-60 20-10 28H0Z','#cfe0a8')}${geolu3_p('M130 80q56-44 86-30t40 34q-6 40-40 44t-82-30Z','#d8b98a',0,geolu3_K,'opacity=".75"')}${geolu3_p('M0 80q50-16 92 4t58 0','none',10,'#8a6a3d')}${geolu3_p('M140 84q24-30 56-30M146 86q40 4 76 0M140 88q22 28 52 34','none',5,'#8a6a3d')}${geolu3_t(48,62,'Fraser River',{halo:1,s:11})}${geolu3_t(96,30,'land',{s:12})}${geolu3_t(218,108,'sand',{s:11})}${geolu3_t(292,70,'mud',{c:'#fff',s:12})}${geolu3_t(300,150,'Strait of Georgia',{c:'#fff',s:11})}${arrow(232,82,274,74,'#fff',2)}`);
+
+/* Walther: side by side, then stacked */
+{let h=bg(230,'#f4f6f9');
+ const sand='#f2d57e',silt='#c9bd93',mud='#8a8fa0';
+ /* today's floor: sand (near shore), silt, mud */
+ h+=geolu3_p('M14 40H90L346 92','none',2)+geolu3_p('M90 40L160 54','none',9,sand)+geolu3_p('M168 56L252 73','none',9,silt)+geolu3_p('M260 75L346 92','none',9,mud)+geolu3_p('M14 56H170','none',1.5,'#2f7fa8',geolu3_dash);
+ h+=geolu3_t(122,30,'beach sand',{s:11})+geolu3_t(222,48,'silt',{s:11})+geolu3_t(312,66,'mud',{s:11})+geolu3_t(14,28,'land',{a:'start',s:11})+arrow(128,86,220,104,'#d23c4a',3)+geolu3_t(116,104,'shore builds out',{s:11,c:'#c02d3c'});
+ /* column */
+ [[sand,'beach sand (top)',124],[silt,'silt',154],[mud,'mud (bottom)',184]].forEach(([f,n,y])=>h+=geolu3_r(146,y,68,30,f)+geolu3_t(224,y+19,n,{a:'start',s:11}));
+ h+=arrow(130,212,130,128,'#1d2433',2)+geolu3_t(122,174,'younger',{a:'end',s:11});S('geolu3_walther',h)}
+
+/* bedforms: speed rising downward */
+{let h=bg(250);
+ const row=(y,name,d,note)=>{h+=geolu3_p(`M12 ${y-28}H236`,'none',1.5,'#2f7fa8')+geolu3_p(d+`V${y+16}H12Z`,'#f2d57e',2)+geolu3_t(246,y-8,name,{a:'start',s:12})+geolu3_t(246,y+8,note,{a:'start',s:10,c:'#5b6576'})};
+ let d='M12 46';for(let x=12;x<236;x+=32)d+=`L${x+24} 38L${x+32} 46`;row(46,'ripples',d,'few cm high');
+ d='M12 104';for(let x=12;x<230;x+=74.6)d+=`Q${x+40} 100 ${x+56} 84L${x+74.6} 104`;row(104,'dunes',d,'bigger, faster flow');
+ row(166,'flat bed','M12 162H236','thin flat layers');
+ d='M12 218';for(let x=12;x<236;x+=56)d+=`Q${x+14} 204 ${x+28} 218T${x+56} 218`;row(220,'antidunes',d,'waves in step');
+ h+=arrow(346,30,346,224,'#d23c4a',3)+geolu3_t(352,244,'faster ↓',{a:'end',s:11,c:'#c02d3c'})+arrow(40,30,90,30,'#2f7fa8',2)+geolu3_t(12,244,'water flows left to right',{a:'start',s:10});S('geolu3_bed',h)}
+
+/* river bend from above */
+S('geolu3_bend',`${bg(140,'#cfe0a8')}${geolu3_p('M10 110C100 112 110 34 180 34S262 112 350 110','none',34,'#2f7fa8')}${geolu3_p('M140 70q40-34 80 0q-40-12-80 0Z','#f2d57e',1.5)}${arrow(180,6,180,20,'#d23c4a',3)}${geolu3_t(130,18,'outer bank eats',{a:'end',s:11,c:'#c02d3c'})}${geolu3_t(180,84,'point bar',{s:12})}${geolu3_t(180,99,'builds outward too',{s:10})}${arrow(32,110,66,108,'#fff',2.5)}${geolu3_t(350,132,'view from above',{a:'end',s:10})}`);
+
+/* point bar column */
+{let h=bg(220);
+ h+=geolu3_r(60,18,70,48,'#9a8f7a')+geolu3_p('M80 24v30M96 30v28M112 22v32','none',1.5,'#3b5a2a')+geolu3_r(60,66,96,44,'#f7e3a0')+geolu3_p('M68 82q12-8 24 0t24 0 24 0M68 98q12-8 24 0t24 0 24 0','none',1.5)+geolu3_r(60,110,128,70,'#f2d57e')+geolu3_p('M66 122q30 24 60 0M112 140q30 24 62 0M70 154q30 22 58 0','none',1.8)+geolu3_r(60,180,154,18,'#d9c08a')+[72,92,114,136,158,180,200].map((x,i)=>geolu3_c(x,189,i%2?5:6.5,'#8a7a66')).join('')+geolu3_p('M54 198q20 8 40 0t40 0 40 0 46 0','none',2.5,'#a8322a');
+ h+=geolu3_t(226,46,'floodplain mud, roots',{a:'start',s:11})+geolu3_t(226,92,'rippled fine sand',{a:'start',s:11})+geolu3_t(226,148,'cross-bedded sand',{a:'start',s:11})+geolu3_t(226,193,'pebbles, scour base',{a:'start',s:11})+arrow(36,192,36,26,'#1d2433',2)+geolu3_t(30,214,'finer upward',{a:'start',s:11});S('geolu3_bar',h)}
+
+/* Gilbert delta */
+{let h=bg(190,'#f4f6f9');
+ h+=`<rect x="120" y="52" width="232" height="112" fill="#bfe0ef"/>`+geolu3_p('M8 170H352','none',3,'#6b4a3a');
+ h+=geolu3_p('M8 52H170L262 150 348 162V170H8Z','#e8d4a0',0);
+ h+=geolu3_p('M8 52H170','none',7,'#c99a4a')+geolu3_p('M8 66H183','none',3,'#c99a4a');
+ [0,26,52,78].forEach(o=>h+=geolu3_p(`M${170-o} 56L${262-o} 150`,'none',3,'#a8322a'));
+ h+=geolu3_p('M150 154q60 0 110-2t88 10M60 162H352','none',3,'#6b7390');
+ h+=geolu3_p('M120 52H352','none',1.5,'#2f7fa8')+geolu3_t(40,40,'topset',{s:12})+geolu3_t(236,92,'foreset',{a:'start',s:12,c:'#a8322a'})+geolu3_t(310,146,'bottomset',{s:12,c:'#3b4466'})+arrow(20,26,110,26,'#8a6a3d',3)+geolu3_t(20,18,'river brings sediment',{a:'start',s:11})+arrow(200,30,290,30,'#1d2433',2.5)+geolu3_t(245,20,'front advances',{s:11})+geolu3_t(12,186,'finer and deeper to the right',{a:'start',s:10});S('geolu3_delta',h)}
+
+/* shore profile with two wave bases */
+{let h=bg(200,'#f4f6f9');
+ h+=`<path d="M70 40H352V190H330Z" fill="#cfe9f5"/>`+geolu3_p('M8 24L70 40Q190 80 352 182V194H8Z','#d9c08a',1.5);
+ h+=geolu3_p('M70 40q18-7 36 0t36 0 36 0 36 0 36 0 36 0 36 0 30 0','none',1.8,'#2f7fa8');
+ h+=geolu3_p('M70 84H352','none',1.8,'#1f7a46',geolu3_dash)+geolu3_p('M70 140H352','none',1.8,'#a8322a',geolu3_dash);
+ h+=geolu3_t(350,78,'fair-weather wave base',{a:'end',s:11,c:'#1f7a46'})+geolu3_t(350,134,'storm wave base',{a:'end',s:11,c:'#a8322a'});
+ h+=geolu3_t(96,30,'beach',{s:11})+geolu3_t(92,100,'shoreface',{s:12,halo:1})+geolu3_t(178,120,'storm zone',{s:11,halo:1})+geolu3_t(312,188,'offshore mud',{s:11,a:'end',halo:1});S('geolu3_shore',h)}
+
+/* Bouma */
+{let h=bg(250);const U=[['Te','#8a8fa0',24,28,70,'mud settles from still water'],['Td','#b4ae9c',52,32,86,'fine flat laminae, silt'],['Tc','#d9c99a',84,40,104,'ripples'],['Tb','#eacb7a',124,42,120,'flat laminae, fast flow'],['Ta','#f2b85a',166,62,136,'coarse, graded or massive']];
+ U.forEach(([n,f,y,ht,w,txt])=>h+=geolu3_r(40,y,w,ht,f)+geolu3_t(26,y+ht/2+4,n)+geolu3_t(186,y+ht/2+4,txt,{a:'start',s:11}));
+ h+=geolu3_p('M44 62h76M44 70h76M44 77h76','none',1)+geolu3_p('M46 112q10-12 22 0t22 0 22 0 22 0M46 100q10-12 22 0t22 0 22 0 22 0','none',1.5)+geolu3_p('M44 136h110M44 146h110M44 156h110','none',1.2);
+ [[60,216,6],[84,218,5],[108,214,6],[136,219,5],[70,204,4],[100,202,3.5],[126,206,4],[154,210,3],[64,190,3],[92,188,2.5],[122,192,2],[148,186,2],[80,176,1.5],[110,175,1.5],[140,174,1.5]].forEach(([x,y,r])=>h+=geolu3_c(x,y,r,'#7a5a2a',0));
+ h+=geolu3_p('M34 228q20 6 44 0t44 0 60 0','none',2.5,'#a8322a')+geolu3_t(40,244,'sharp, often scoured base',{a:'start',s:11})+geolu3_t(186,16,'flow slows ↑',{a:'start',s:11});S('geolu3_bouma',h)}
+
+/* cliff with gravel on marine mud */
+S('geolu3_cliff',`${bg(160,'#dff1fb')}${geolu3_p('M40 150L50 24 300 20 318 150Z','#d9c08a')}${geolu3_p('M45 92L310 92 318 150H40Z','#8a8fa0')}${geolu3_p('M45 100H310M44 116H312M43 132H314','none',1,'#c6cbd8')}${geolu3_p('M46 70Q80 72 100 98T170 100Q200 70 240 86T308 74L305 52H47Z','#e8b95a')}${[[80,70],[110,84],[128,92],[150,90],[140,78],[118,70],[220,70],[250,74],[100,62],[200,64],[280,62],[170,66]].map(([x,y],i)=>geolu3_c(x,y,i%3?5:7,'#8a7a66')).join('')}${geolu3_p('M46 70Q80 72 100 98T170 100Q200 70 240 86T308 74','none',3.5,'#a8322a')}${geolu3_t(180,42,'river gravel',{s:12})}${geolu3_t(180,142,'dark mud with sea shells',{s:12,c:'#fff'})}${toonAt('j','confused',0,84,.7)}${toonAt('d','point',308,8,.62)}`);
+
+/* accommodation */
+{let h=bg(200,'#f4f6f9');
+ h+=`<rect x="44" y="56" width="300" height="70" fill="#bfe0ef"/>`+geolu3_r(44,126,300,32,'#f2d57e')+geolu3_r(44,158,300,28,'#9a8f7a')+geolu3_p('M44 56H344','none',2.5,'#2f7fa8');
+ h+=geolu3_t(150,96,'water depth d',{s:12})+geolu3_t(150,146,'sediment H',{s:12})+geolu3_t(150,177,'basement',{s:12,c:'#fff'})+geolu3_t(52,50,'sea level',{a:'start',s:11});
+ h+=arrow(236,56,236,24,'#1f5fd0',3)+geolu3_t(244,34,'ΔE: sea rises',{a:'start',s:11,c:'#1f4f9a'})+arrow(250,160,250,192,'#a8322a',3)+geolu3_t(258,178,'ΔS: floor sinks',{a:'start',s:10,c:'#fff'})+arrow(312,156,312,104,'#8a6a2a',3)+geolu3_t(304,116,'ΔH: fill',{a:'end',s:11})+geolu3_p('M28 56V158M22 56h12M22 158h12','none',2)+geolu3_t(12,40,'room',{a:'start',s:11});S('geolu3_acc',h)}
+
+/* stratal terminations */
+{let h=bg(240,'#f4f6f9');
+ /* lower surface rising to the left, onlapped */
+ h+=geolu3_p('M12 36Q70 100 160 104','none',3,'#a8322a');[58,74,90].forEach((y,i)=>{const x=[30,45,72][i];h+=geolu3_p(`M${x} ${y}H168`,'none',2)});h+=geolu3_t(96,48,'onlap',{s:13});
+ /* downlap */
+ h+=geolu3_p('M190 104H348','none',3,'#a8322a');[0,28,56].forEach(o=>h+=geolu3_p(`M${200+o} 40Q${232+o} 66 ${288+o} 103`,'none',2));h+=geolu3_t(232,120,'downlap',{s:13});
+ /* toplap */
+ h+=geolu3_p('M12 150H168','none',3,'#1d2433',geolu3_dash);[0,30,60,90].forEach(o=>h+=geolu3_p(`M${22+o} 151Q${58+o} 160 ${76+o} 214`,'none',2));h+=geolu3_t(60,140,'toplap',{s:13});
+ /* truncation */
+ [0,24,48,72].forEach(o=>h+=geolu3_p(`M${196+o} 214L${240+o} ${162+[0,6,2,8][o/24]}`,'none',2));h+=geolu3_p('M190 160q30-6 62 6t50-2 46 4','none',3.5,'#a8322a')+geolu3_t(270,148,'truncation',{s:13});
+ h+=geolu3_t(180,234,'each line is a reflector (an old sea floor)',{s:11});S('geolu3_term',h)}
+
+/* systems tracts: SB below, then FSST, LST, TST, HST stacked upward */
+{let h=bg(230,'#f4f6f9');
+ h+=geolu3_p('M10 72L140 96 165 118 200 150 350 188V208H10Z','#b9b2a0',1.5);
+ h+=geolu3_p('M165 118L215 146 330 183 200 150Z','#d98a7a',1.2);
+ h+=geolu3_p('M193 134H245L312 178 215 146Z','#f2b85a',1.2);
+ h+=geolu3_p('M55 80L140 96 165 118 193 134H245L190 108 140 86Z','#8fc79a',1.2);
+ h+=geolu3_p('M30 67L55 62H160Q205 68 235 98T282 156L245 134 190 108 140 86 55 80Z','#8fb8e8',1.2);
+ h+=geolu3_p('M10 72L140 96 165 118 200 150 350 188','none',3,'#a8322a')+geolu3_p('M245 134H193L165 118 140 96 55 80','none',2.5,'#1f7a46')+geolu3_p('M55 80L140 86 190 108 245 134 282 156','none',3,'#1f4f9a',geolu3_dash);
+ h+=geolu3_t(150,77,'HST',{s:12})+geolu3_t(170,115,'TST',{s:11})+geolu3_t(244,152,'LST',{s:11})+geolu3_t(150,178,'FSST',{s:11})+arrow(164,168,195,140,'#1d2433',1.5);
+ h+=geolu3_t(52,100,'SB',{s:13,c:'#a8322a'})+geolu3_t(306,116,'MFS',{s:12,c:'#1f4f9a'})+arrow(290,119,252,135,'#1f4f9a',1.8)+geolu3_t(108,136,'TS',{s:12,c:'#1f7a46'})+arrow(110,124,112,95,'#1f7a46',1.8);
+ h+=geolu3_t(12,30,'land',{a:'start'})+geolu3_t(348,30,'sea →',{a:'end'})+geolu3_t(180,224,'brown: older rocks under the SB',{s:10});S('geolu3_tract',h)}
+
+/* tool: R(t) on top, R'(t) below */
+const geolu3_W=2*Math.PI;
+const geolu3_state=(v,P)=>v<0?['forced regression','#d23c4a']:v<P?['regression (progradation)','#e8780c']:['transgression','#1f5fd0'];
+function geolu3_sim(){const a=+geolu3A.value,s=+geolu3S.value,P=+geolu3P.value,t=+geolu3T.value;
+ const R=x=>a*Math.sin(geolu3_W*x)+s*x,V=x=>geolu3_W*a*Math.cos(geolu3_W*x)+s;
+ let lo=-10,hi=20,fall=0;const N=200;for(let i=0;i<=N;i++){lo=Math.min(lo,R(i/N));hi=Math.max(hi,R(i/N))}
+ for(let i=0;i<1000;i++)if(V((i+.5)/1000)<0)fall++;
+ const vlo=Math.min(-20,s-geolu3_W*a)-10,vhi=Math.max(P,s+geolu3_W*a)+20;
+ const X=x=>52+x*292,Y=r=>136-(r-lo)/(hi-lo)*108,Z=v=>282-(v-vlo)/(vhi-vlo)*104;
+ let h=bg(310,'#f4f6f9')+geolu3_p(`M52 24V140H348M52 172V282`,'none',1.6)+geolu3_t(8,16,'R (m)',{a:'start',s:11})+geolu3_t(8,164,'R′ (m/Myr)',{a:'start',s:11});
+ h+=geolu3_p(`M52 ${Y(0)}H348`,'none',1,'#9aa2b4',geolu3_dash)+geolu3_t(46,Y(0)+4,'0',{a:'end',s:10})+geolu3_t(46,32,Math.round(hi),{a:'end',s:10});
+ if(Y(lo)-Y(0)>12)h+=geolu3_t(46,140,String(Math.round(lo)).replace('-','−'),{a:'end',s:10});
+ h+=geolu3_p(`M52 ${Z(0)}H348`,'none',1.5,'#d23c4a',geolu3_dash)+geolu3_t(46,Z(0)+4,'0',{a:'end',s:10})+geolu3_p(`M52 ${Z(P)}H348`,'none',1.5,'#1f5fd0',geolu3_dash)+geolu3_t(46,Z(P)+4-(Math.abs(Z(P)-Z(0))<12?8:0),'P',{a:'end',s:11,c:'#1f4f9a'});
+ for(let i=0;i<N;i++){const x=i/N,y=(i+1)/N,c=geolu3_state(V((x+y)/2),P)[1];h+=geolu3_p(`M${X(x).toFixed(1)} ${Y(R(x)).toFixed(1)}L${X(y).toFixed(1)} ${Y(R(y)).toFixed(1)}`,'none',3.5,c)+geolu3_p(`M${X(x).toFixed(1)} ${Z(V(x)).toFixed(1)}L${X(y).toFixed(1)} ${Z(V(y)).toFixed(1)}`,'none',3,c)}
+ [0,.25,.5,.75,1].forEach(x=>h+=geolu3_p(`M${X(x)} 140v5M${X(x)} 282v5`,'none',1.4)+geolu3_t(X(x),154,x,{s:10}));
+ const st=geolu3_state(V(t),P);
+ h+=geolu3_p(`M${X(t)} 24V282`,'none',1.2,'#5b6576',geolu3_dash)+geolu3_c(X(t),Y(R(t)),6,'#fff',3)+geolu3_c(X(t),Z(V(t)),6,'#fff',3)+geolu3_t(348,164,'time (Myr) →',{a:'end',s:10});
+ h+=geolu3_t(52,304,'blue: landward · orange: seaward · red: forced',{a:'start',s:10});
+ S('geolu3_sim',h);const m=x=>String(Math.round(x)||0).replace('-','−');
+ geolu3Av.textContent=a;geolu3Sv.textContent=s;geolu3Pv.textContent=P;geolu3Tv.textContent=t.toFixed(2);geolu3R.textContent=m(R(t))+' m';geolu3V.textContent=m(V(t));geolu3W_.textContent=st[0];geolu3W_.style.color=st[1];geolu3F.textContent=Math.round(fall/10)+'%'}
+const geolu3W_=document.getElementById('geolu3W');
+geolu3A.oninput=geolu3S.oninput=geolu3P.oninput=geolu3T.oninput=geolu3_sim;geolu3_sim();
+
+/* R' graph for the examples */
+{const X=t=>52+t*292,Y=v=>146-(v+100)/300*130,c=[];for(let i=0;i<=100;i++)c.push([i/100,40*Math.PI*Math.cos(geolu3_W*i/100)+50]);
+ let h=bg(170,'#f4f6f9')+`<rect x="${X(.315)}" y="16" width="${X(.685)-X(.315)}" height="130" fill="#ffd9d9"/>`;
+ h+=geolu3_p('M52 14V146H346','none',1.6)+geolu3_p(`M52 ${Y(0)}H344`,'none',1.2,geolu3_K,geolu3_dash)+geolu3_p(`M52 ${Y(80)}H344`,'none',1.5,'#1f5fd0',geolu3_dash)+geolu3_p(geolu3_pts(c,X,Y),'none',3,'#7a2fa8');
+ [-100,0,80,176].forEach(v=>h+=geolu3_t(46,Y(v)+4,v<0?'−100':v,{a:'end',s:10}));[0,.32,.68,1].forEach(t=>h+=geolu3_p(`M${X(t)} 146v4`,'none',1.4)+geolu3_t(X(t),161,t,{s:10}));
+ h+=geolu3_t(X(.5),30,'R falls',{s:11,c:'#c02d3c'})+geolu3_t(X(.5),Y(80)-6,'P = 80',{s:11,c:'#1f4f9a'})+geolu3_t(60,12,'R′ (m/Myr)',{a:'start',s:10})+geolu3_t(X(.5),161,'t (Myr)',{s:10});S('geolu3_rate',h)}
+
+/* stratigraphic column, 0 m at bottom */
+{const Y=m=>404-m*3.8,x=62;let h=bg(430,'#fff');
+ const unit=(a,b,f,w0,w1)=>geolu3_p(`M${x} ${Y(a)}H${x+w0}L${x+w1} ${Y(b)}H${x}Z`,f,1.5);
+ const mud='#8a8fa0',sand='#f2d57e';
+ h+=unit(0,20,mud,34,44)+unit(20,35,sand,52,80)+unit(35,40,'#fae9ae',84,84)+unit(40,55,'#e8b95a',118,66)+unit(55,65,'#c9bd93',62,44)+unit(65,85,mud,40,34)+unit(85,100,sand,48,80);
+ [[10,40],[70,36],[80,36]].forEach(([m,w])=>[10,24].forEach(dx=>h+=geolu3_p(`M${x+dx} ${Y(m)}q5-8 10 0z`,'#fff',1)));
+ [4,8,13,17,68,82].forEach(m=>h+=geolu3_p(`M${x+4} ${Y(m)}h22`,'none',1,'#fff'));
+ h+=geolu3_p(`M${x+8} ${Y(23)}q10-10 20 0t20 0M${x+10} ${Y(27)}q10-10 20 0t20 0`,'none',1.3)+geolu3_p(`M${x+10} ${Y(33)}l12 10M${x+30} ${Y(33)}l12 10M${x+50} ${Y(33)}l12 10`,'none',1.3)+geolu3_p(`M${x+8} ${Y(37)}l60 -3`,'none',1.2);
+ for(let i=0;i<7;i++)h+=geolu3_c(x+10+i*15,Y(41.8),4.5,'#8a7a66',1);
+ h+=geolu3_p(`M${x+14} ${Y(49)}l12 10M${x+32} ${Y(49)}l12 10M${x+50} ${Y(49)}l12 10M${x+8} ${Y(59)}q8-6 16 0t16 0`,'none',1.3);
+ [8,22,36].forEach(dx=>h+=geolu3_c(x+dx,Y(75),3,'#fff',1));
+ h+=geolu3_p(`M${x} ${Y(40)}q14 7 28 0t28 0 28 0 36 0`,'none',3.5,'#d23c4a')+geolu3_p(`M${x} ${Y(55)}h66`,'none',3,'#1f7a46')+geolu3_p(`M${x} ${Y(75)}h38`,'none',3,'#1f4f9a');
+ [0,20,40,55,75,100].forEach(m=>h+=geolu3_p(`M${x} ${Y(m)}h-6`,'none',1.4)+geolu3_t(x-9,Y(m)+4,m,{a:'end',s:10}));
+ h+=geolu3_t(14,18,'height (m)',{a:'start',s:10});
+ [[10,'offshore shale, shells'],[27,'shoreface sandstone'],[37,'beach sand'],[47,'river gravel and sand'],[60,'tidal flat silt'],[68,'offshore shale'],[93,'shoreface sandstone']].forEach(([m,n])=>h+=geolu3_t(194,Y(m)+4,n,{a:'start',s:11,w:600}));
+ h+=geolu3_t(194,Y(40)+4,'◀ SB',{a:'start',s:12,c:'#c02d3c'})+geolu3_t(194,Y(55)+4,'◀ TS',{a:'start',s:12,c:'#1f7a46'})+geolu3_t(194,Y(75)+4,'◀ MFS, shell bed',{a:'start',s:12,c:'#1f4f9a'});
+ h+=arrow(62,420,180,420,'#1d2433',2)+geolu3_t(188,424,'coarser grains',{a:'start',s:11});S('geolu3_log',h)}
+
+/* Fraser delta sketch map */
+S('geolu3_map',`${bg(250,'#bfe0ef')}${geolu3_p('M0 0H360V250H200Q190 222 150 214L112 222 104 196Q140 190 150 172 96 160 94 120T140 62Q110 50 60 40L0 30Z','#e4e0d6',1.5)}${geolu3_p('M262 104Q190 82 140 62Q96 84 94 120T150 172Q136 192 104 196Q180 206 214 170T262 104Z','#e8d4a0',1.5)}${geolu3_p('M360 70Q300 76 262 104Q196 110 98 100M262 104Q210 140 146 176','none',6,'#2f7fa8')}${geolu3_p('M140 62Q96 84 94 120T150 172','none',10,'#d8b98a','opacity=".8"')}${geolu3_p('M112 196L66 214','none',4,'#6b4a3a')}${geolu3_c(64,215,5,'#d23c4a')}${geolu3_c(268,100,5,geolu3_K)}${geolu3_t(300,128,'New Westminster',{s:11,halo:1})}${geolu3_t(160,92,'Richmond',{s:12,halo:1})}${geolu3_t(164,148,'Delta (city)',{s:12,halo:1})}${geolu3_t(64,234,'Tsawwassen ferry',{s:11,halo:1})}${geolu3_t(46,118,'Strait of',{s:11,c:'#1f5f8a'})}${geolu3_t(46,133,'Georgia',{s:11,c:'#1f5f8a'})}${geolu3_t(228,28,'Vancouver area',{s:11})}${geolu3_t(328,62,'Fraser',{s:11,halo:1})}${arrow(250,110,120,126,'#a8322a',2)}${geolu3_t(206,196,'delta grew west',{s:11,c:'#a8322a',halo:1})}${geolu3_t(348,240,'N ↑',{a:'end'})}`);
+
+/* summary flow */
+{const box=(x,y,w,a,b,f)=>geolu3_r(x,y,w,44,f,8)+geolu3_t(x+w/2,y+19,a,{s:11})+geolu3_t(x+w/2,y+34,b,{s:10,w:600});
+ S('geolu3_sum',bg(170)+box(8,12,104,'flow and life','leave clues','#cfe0fa')+box(128,12,104,'facies','one place','#f2d57e')+box(248,12,104,'stacked facies','shore moved','#d9efc9')+box(8,108,104,'sea + sinking','make room R′','#e3d3ee')+box(128,108,104,'race with P','which way?','#ffd0a8')+box(248,108,104,'surfaces','SB · TS · MFS','#f3b7b0')+arrow(113,34,126,34)+arrow(233,34,246,34)+arrow(113,130,126,130)+arrow(233,130,246,130)+arrow(300,59,300,105,'#5b6576',2))}
+
+S('geolu3_clear',`${toonAt('j','cheer',100,10,1.2)}${toonAt('d','happy',170,10,1.2)}<g fill="#ffc93c" stroke="${geolu3_K}" stroke-width="2">${[[40,40],[70,80],[290,35],[320,80]].map(([x,y])=>`<path d="M${x} ${y-14}l4 9 10 1-8 7 3 10-9-6-9 6 3-10-8-7 10-1z"/>`).join('')}</g>`);
+S('geolu3_mile',bg(100)+stroke('M60 46H300',geolu3_K,4)+[['minerals','U1'],['igneous, metamorphic','U2'],['layers','U3']].map(([n,u],i)=>{const x=70+i*110;return geolu3_c(x,46,i===2?20:15,i===2?'#ffc93c':'#fff',2.5)+geolu3_t(x,51,u)+geolu3_t(x,84,n,{s:11})}).join('')+geolu3_t(290,17,'you are here',{s:11,c:'#c02d3c'}));
+</script>
+</body>
+</html>

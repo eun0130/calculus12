@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Geology U4: Structural geology</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=STIX+Two+Text:ital,wght@0,500;1,500&family=Bangers&display=swap">
+<link rel="stylesheet" href="book.css">
+<style>
+/* this chapter only (shared look: book.css) */
+.cover{background:linear-gradient(160deg,#1c3a4a,#8a5a3d 58%,#ffc978)}
+.mapc em{margin-left:auto;color:var(--dim);font-style:normal;white-space:nowrap}
+.mapc b i{font-style:normal}
+.tblx td,.tblx th{font-family:Inter,sans-serif;font-size:13px}
+.together .blank,.picks button{font-family:Inter,sans-serif;font-size:14px}
+.pg p.t{font-size:15px}
+.board p{margin-top:8px}
+.ex h4 .m,.ex h4 .m span{color:inherit;font-weight:inherit;margin:0}
+.geolu4go{font-size:13px;font-weight:700}
+</style>
+</head>
+<body>
+<div id="book">
+
+<!-- 1 -->
+<section class="pg" data-t="Cover">
+ <div class="cm cover">
+  <span class="six">U4</span>
+  <span class="ep">GEOLOGY · UNIVERSITY YEAR 1<br>EARTH STRUCTURE</span>
+  <h1>Structural<br>geology</h1>
+  <p style="color:#1d2433;font-weight:700">How rocks bend and break</p>
+  <svg class="fig" viewBox="0 0 360 180" id="geolu4_cover"></svg>
+ </div>
+ <div class="quote">A road cut shows a coal bed sloping 23°. The bed really slopes 40°. Nobody measured wrong. What happened?<small>You will solve it in Episode 2.</small></div>
+ <div class="cast">
+  <div><svg viewBox="0 0 80 80" data-who="j" data-mood="happy"></svg><span><b>Jun</b><br>Can name a fold. Now has to calculate one.</span></div>
+  <div><svg viewBox="0 0 80 80" data-who="d" data-mood="point"></svg><span><b>Professor Delta</b><br>A cat shaped like Δ, the sign for “change”. Strain is change of shape.</span></div>
+ </div>
+ <div class="mapc">
+  <div><b>?</b><span>Get ready</span><em data-go="Get ready"></em></div>
+  <div><b>01</b><span>Stress and strain</span><em data-go="01"></em></div>
+  <div><b><i style="color:var(--blue)">⚙</i></b><span>Tech tool: break a rock</span><em data-go="Tech"></em></div>
+  <div><b>02</b><span>Fold and fault geometry</span><em data-go="02"></em></div>
+  <div><b><i style="color:var(--teal)">✎</i></b><span>Together: find the coal</span><em data-go="Together"></em></div>
+  <div><b><i style="color:var(--coral)">✦</i></b><span>Explore: across BC</span><em data-go="Explore"></em></div>
+  <div><b><i style="color:var(--violet)">✔</i></b><span>Review and boss battle</span><em data-go="Review"></em></div>
+ </div>
+ <p style="font-size:13.5px;text-align:center"><a href="geolu3.html">← Chapter U3: sedimentology</a> · <a href="geol10.html">Geology 12: folds, faults and maps</a></p>
+ <div class="hint">Swipe left or tap Next →</div>
+</section>
+
+<!-- 2 -->
+<section class="pg" data-t="Get ready">
+ <div class="cm"><span class="nar">A new part of Year 1: Earth structure</span>
+  <div class="say j" data-mood="proud"><div>Anticline, syncline, normal fault. Geology 12 done!</div></div>
+  <div class="say d" data-mood="point"><div>University asks: <b>how much force, which angle, how far?</b> Six checks first.</div></div></div>
+ <div class="ready"><div class="from">Geology 12 · stress</div><h4>1 &nbsp;What is stress?</h4><div class="part"><button class="reveal" data-a="Force on each square metre: #\t{stress} = \frac{F}{A}#, in pascals.">Show answer</button> <a class="geolu4go" href="geol10.html#p4">Rusty?</a></div></div>
+ <div class="ready"><div class="from">Geology 12 · behaviour</div><h4>2 &nbsp;Which favours bending over breaking: cold or hot rock?</h4><div class="part"><button class="reveal" data-a="Hot rock. Also high confining pressure and slow stress.">Show answer</button> <a class="geolu4go" href="geol10.html#p5">Rusty?</a></div></div>
+ <div class="ready"><div class="from">Geology 12 · faults</div><h4>3 &nbsp;In a normal fault, which way does the hanging wall move?</h4><div class="part"><button class="reveal" data-a="Down. The hanging wall is the block above the fault surface.">Show answer</button> <a class="geolu4go" href="geol10.html#p11">Rusty?</a></div></div>
+ <div class="ready"><div class="from">Geology 12 · maps</div><h4>4 &nbsp;What are strike and dip?</h4><div class="part"><button class="reveal" data-a="Strike: the direction of a level line on the layer. Dip: the downhill angle, at right angles to strike.">Show answer</button> <a class="geolu4go" href="geol10.html#p17">Rusty?</a></div></div>
+ <div class="ready"><div class="from">Trigonometry</div><h4>5 &nbsp;Find <m>cos 120°</m> and <m>sin 120°</m>.</h4><div class="part"><button class="reveal" data-a="#cos 120° = −0.5# and #sin 120° ≈ 0.866#.">Show answer</button> <a class="geolu4go" href="w3.html#p4">Rusty?</a></div></div>
+ <div class="ready"><div class="from">Calculus 12 · biggest value</div><h4>6 &nbsp;At the top of a smooth hill-shaped graph, what is the derivative?</h4><div class="part"><button class="reveal" data-a="Zero. Set #f′ = 0# to find a largest value.">Show answer</button> <a class="geolu4go" href="w8.html#p10">Rusty?</a></div></div>
+</section>
+
+<!-- 3 -->
+<section class="pg" data-t="01 Stress and strain" data-ep="1">
+ <div class="strip"><div class="n">01</div><div><small>Episode 1 <span class="stars" data-ep="1"></span></small><h1>Stress and strain</h1></div></div>
+ <div class="goal"><b>Learning<br>goal</b><div>Find the stress on any tilted plane, predict when rock breaks, and measure how much it has changed shape.</div></div>
+ <p class="lead">A rock does not feel “a force”. Every plane inside it feels its own push and its own sideways drag.</p>
+ <div class="cm"><span class="nar">A rock cut on the Sea to Sky Highway</span>
+  <svg class="fig" viewBox="0 0 360 150" id="geolu4_cut"></svg>
+  <div class="say j" data-mood="confused"><div>Crews bolt some slabs and ignore others. Same rock, same mountain. Why?</div></div>
+  <div class="say d" data-mood="point"><div>Because of the <b>angle</b>. Gravity pulls straight down, but a tilted crack splits that pull in two.</div></div></div>
+ <div class="think"><div class="tag">Think first</div>
+  <div class="q"><b>1</b><div>A book rests on a board. You tilt the board. When does it slide? <button class="reveal" data-a="When the downhill part of its weight beats friction. The steeper the board, the bigger that part and the smaller the grip.">Answer</button></div></div>
+  <div class="q"><b>2</b><div>Squeeze a rock equally from all sides. Is there any sideways drag inside? <button class="reveal" data-a="No. Equal squeezing gives no shear on any plane. You will prove it on the next two pages.">Answer</button></div></div></div>
+</section>
+
+<!-- 4 -->
+<section class="pg" data-t="01 Stress on a plane" data-ep="1">
+ <h2 class="sec">Two parts of one stress</h2>
+ <div class="board"><h4>Exact definitions</h4>
+  <b style="color:#ffe48a">Traction</b>: force per unit area on one chosen plane.<br>
+  <b style="color:#ffe48a">Normal stress</b> <m>σ_n</m>: the part at right angles to the plane.<br>
+  <b style="color:#ffe48a">Shear stress</b> <m>τ</m>: the part along the plane.<br>
+  <b style="color:#ffe48a">Principal stresses</b> <m>σ_1 ≥ σ_2 ≥ σ_3</m>: the normal stresses on the three special planes that feel no shear. These planes are at right angles to each other.<br>
+  <small>Geology counts <b>squeezing as positive</b>.</small></div>
+ <p class="t">Cut a thin wedge of rock. The <b>normal</b> (the arrow sticking out) of its sloping face makes an angle <m>θ</m> with <m>σ_1</m>.</p>
+ <svg class="fig" viewBox="0 0 360 230" id="geolu4_wedge"></svg>
+ <div class="proof"><h4>Why: balance the wedge</h4><ol>
+  <li>Let the sloping face have area <m>A</m>. The face that feels <m>σ_1</m> has area <m>A cos θ</m>, the face that feels <m>σ_3</m> has <m>A sin θ</m>.</li>
+  <li>The wedge is not moving. Add forces along the normal: <m>σ_n A = σ_1 A cos^2 θ + σ_3 A sin^2 θ</m></li>
+  <li>Add forces along the face: <m>τ A = (σ_1 − σ_3) A sin θ cos θ</m></li>
+  <li>Cancel <m>A</m> and use <m>cos^2 θ = \frac{1 + cos 2θ}{2}</m>, <m>sin θ cos θ = \frac{sin 2θ}{2}</m>.</li></ol><div class="qed">∎</div></div>
+ <div class="board"><h4>Stress on a plane</h4>
+  <span class="m eq">σ_n = \frac{σ_1 + σ_3}{2} + \frac{σ_1 − σ_3}{2} cos 2θ</span>
+  <span class="m eq">τ = \frac{σ_1 − σ_3}{2} sin 2θ</span></div>
+ <div class="see"><b>See</b> <m>σ_1 = σ_3</m> gives <m>τ = 0</m> on every plane. Equal squeezing never shears.</div>
+</section>
+
+<!-- 5 -->
+<section class="pg" data-t="01 The Mohr circle" data-ep="1">
+ <h2 class="sec">One circle holds every plane</h2>
+ <p class="t">Move the middle term left, then square and add the two formulas. Because <m>cos^2 + sin^2 = 1</m>:</p>
+ <span class="m eq">(σ_n − σ_m)^2 + τ^2 = R^2</span>
+ <p class="t">That is a circle with centre <m>σ_m = \frac{σ_1 + σ_3}{2}</m> (the <b>mean stress</b>) and radius <m>R = \frac{σ_1 − σ_3}{2}</m>. It is the <b>Mohr circle</b> (Otto Mohr, 1880s). The width <m>σ_1 − σ_3</m> is the <b>differential stress</b>.</p>
+ <svg class="fig" viewBox="0 0 360 250" id="geolu4_mohr"></svg>
+ <div class="cap">Drawn for <m>σ_1</m> = 100 MPa, <m>σ_3</m> = 40 MPa (made-up). The dot is the plane with <m>θ</m> = 30°: it sits at angle <m>2θ</m> = 60° on the circle.</div>
+ <div class="see"><b>Check</b> <m>σ_n = 70 + 30 cos 60° = 85</m> MPa and <m>τ = 30 sin 60° ≈ 26</m> MPa.</div>
+ <table class="tbl tblx"><tr><th>θ</th><th>σₙ (MPa)</th><th>τ (MPa)</th></tr>
+  <tr><td>0°</td><td>100</td><td>0</td></tr><tr><td>30°</td><td>85</td><td>26</td></tr><tr><td><b>45°</b></td><td>70</td><td><b>30 (largest)</b></td></tr><tr><td>90°</td><td>40</td><td>0</td></tr></table>
+ <div class="cm"><div class="say j" data-mood="proud"><div>Shear is biggest at 45°. So rocks must break at 45°!</div></div>
+  <div class="say d" data-mood="think"><div>Hold that thought. Friction has a vote.</div></div></div>
+</section>
+
+<!-- 6 -->
+<section class="pg" data-t="01 Depth and fluid pressure" data-ep="1">
+ <h2 class="sec">How hard is it squeezed down there?</h2>
+ <p class="t">A thin slice of thickness <m>dz</m> adds weight <m>ρ g dz</m> to each square metre below it. Add every slice with an <a href="w10.html#p12">integral</a>:</p>
+ <div class="board"><h4>Lithostatic stress</h4>
+  <span class="m eq">σ_v(z) = ∫_0^z ρ(s) g ds</span>
+  <small><m>σ_v</m> = vertical stress from the weight of rock above, <m>ρ(s)</m> = density at depth <m>s</m>, <m>g</m> = 9.8 m/s². With constant density it is simply <m>ρ g z</m>.</small></div>
+ <svg class="fig" viewBox="0 0 360 232" id="geolu4_depth"></svg>
+ <div class="cap">Rock of 2700 kg/m³ adds about 26 MPa per km; fresh water only 9.8 MPa per km.</div>
+ <div class="see"><b>See</b> Sediment compacts, so let <m>ρ = 2300 + 0.1 z</m> kg/m³ (made-up, <m>z</m> in metres). At 3000 m the integral gives <m>9.8 × (2300 z + 0.05 z^2)</m>, about <b>72 MPa</b>.</div>
+ <div class="box"><h4>Pore pressure and effective stress</h4><div style="font-size:15px">Water in cracks and pores pushes outward with pressure <m>P_f</m>. It holds the rock apart. The rock grains feel only the <b>effective stress</b><span class="m eq">σ′ = σ − P_f</span>This is Karl Terzaghi's idea (1920s, soils). On the Mohr diagram the whole circle slides left by <m>P_f</m>, and its size stays the same. Shear is unchanged.</div></div>
+</section>
+
+<!-- 7 -->
+<section class="pg" data-t="01 When rock breaks" data-ep="1">
+ <h2 class="sec">The breaking law</h2>
+ <p class="t"><b>How we know:</b> a lab seals a rock cylinder in a jacket, squeezes its sides with oil (<m>σ_3</m>), then pushes the ends (<m>σ_1</m>) until it breaks. This is a <b>triaxial test</b>. Repeat with more side pressure and the rock gets stronger.</p>
+ <svg class="fig" viewBox="0 0 360 150" id="geolu4_tri"></svg>
+ <div class="board"><h4>Coulomb failure law</h4>
+  <span class="m eq">τ = c + μ σ′_n</span>
+  <small><m>c</m> = <b>cohesion</b> (glue strength), <m>μ = tan φ</m> = <b>coefficient of internal friction</b>, <m>φ</m> = friction angle. A plane fails when its shear reaches this value.</small></div>
+ <div class="proof"><h4>Which plane breaks first? Use calculus</h4><ol>
+  <li>The plane closest to failing has the largest <m>f(θ) = τ − μ σ_n</m>.</li>
+  <li><m>f = R sin 2θ − μ(σ_m + R cos 2θ)</m></li>
+  <li>Set the derivative to zero (<a href="w6.html#p5">chain rule</a>): <m>2R cos 2θ + 2μR sin 2θ = 0</m></li>
+  <li>So <m>tan 2θ = −\frac{1}{μ}</m>, which gives <m>2θ = 90° + φ</m>:</li></ol>
+  <span class="m eq">θ = 45° + \frac{φ}{2}</span><div class="qed">∎</div></div>
+ <div class="see"><b>See</b> <m>μ</m> = 0.6 gives <m>φ</m> ≈ 31° and <m>θ</m> ≈ 60.5°. That <m>θ</m> belongs to the plane's <b>normal</b>. The fracture itself lies <m>90° − θ ≈ 30°</m> from <m>σ_1</m>, not 45°.</div>
+ <div class="side tip"><b>Data</b><span>Sliding on existing rock surfaces mostly has <m>μ</m> from about 0.6 to 0.85 (Byerlee, 1978), for most rock types.</span></div>
+</section>
+
+<!-- 8 tool -->
+<section class="pg tool" data-t="Tech tool: break a rock" data-ep="1">
+ <div class="strip"><div class="n">⚙</div><div><small>Simulation</small><h1>Break a rock</h1></div></div>
+ <p class="t">Model rock: <m>c</m> = 10 MPa, <m>μ</m> = 0.6 (chosen numbers). When the circle reaches past the red line, some plane can slip.</p>
+ <svg class="fig" viewBox="0 0 360 210" id="geolu4_sim"></svg>
+ <label for="geolu4A">side stress σ₃: <span id="geolu4Av">30</span> MPa</label>
+ <input type="range" id="geolu4A" min="20" max="80" step="5" value="30">
+ <label for="geolu4D">differential stress σ₁ − σ₃: <span id="geolu4Dv">60</span> MPa</label>
+ <input type="range" id="geolu4D" min="0" max="160" step="5" value="60">
+ <label for="geolu4P">pore pressure P<sub>f</sub>: <span id="geolu4Pv">0</span> MPa</label>
+ <input type="range" id="geolu4P" min="0" max="20" step="1" value="0">
+ <label for="geolu4T">your plane θ: <span id="geolu4Tv">60</span>°</label>
+ <input type="range" id="geolu4T" min="0" max="90" step="1" value="60">
+ <div class="read">
+  <div>σₙ′ on your plane<b id="geolu4N">45.0 MPa</b></div>
+  <div>τ on your plane<b id="geolu4S">26.0 MPa</b></div>
+  <div>strength there<b id="geolu4K">37.0 MPa</b></div>
+  <div>your plane<b id="geolu4V">holds</b></div>
+  <div style="grid-column:1/3">whole rock<b id="geolu4W">holds</b></div></div>
+ <div class="cm"><div class="say j" data-mood="wow"><div>I only added water pressure and the circle walked into the line!</div></div>
+  <div class="say d" data-mood="point"><div>Yes. In the Montney gas field of northeast BC, the regulator (now the BC Energy Regulator) has linked some quakes to fracking and wastewater disposal.</div></div></div>
+</section>
+
+<!-- 9 -->
+<section class="pg" data-t="01 Strain" data-ep="1">
+ <h2 class="sec">Strain: the change you can measure</h2>
+ <p class="t">Stress is gone when the push stops. Strain stays in the rock, so geologists can still measure it.</p>
+ <table class="tbl tblx"><tr><th>measure</th><th>formula</th></tr>
+  <tr><td><b>extension</b> e</td><td><m>e = \frac{l − l_0}{l_0}</m> (negative = shortened)</td></tr>
+  <tr><td><b>stretch</b> S</td><td><m>S = \frac{l}{l_0} = 1 + e</m></td></tr>
+  <tr><td><b>shear strain</b> γ</td><td><m>γ = tan ψ</m>, ψ = change of a right angle</td></tr>
+  <tr><td><b>natural strain</b> ε</td><td><m>ε = ∫_{l_0}^{l} \frac{dL}{L} = ln S</m></td></tr></table>
+ <div class="side"><b>Why ln</b><span>Each tiny step is compared with the length <b>right now</b>. 100 → 80 → 70 m: <m>ln 0.8 + ln 0.875 = ln 0.70</m>. Natural strains add; the <m>e</m> values do not (<m>−0.20 − 0.125</m> is not <m>−0.30</m>). <a href="w2.html#p17">ln refresher</a></span></div>
+ <svg class="fig" viewBox="0 0 360 190" id="geolu4_strain"></svg>
+ <div class="box"><h4>Strain ellipse</h4><div style="font-size:15px">Draw a circle on rock, deform it evenly, and it becomes an <b>ellipse</b>. Its long and short half-axes, divided by the old radius, are <m>S_1</m> and <m>S_3</m>. In a flat section with no area change, <m>S_1 S_3 = 1</m>.</div></div>
+ <div class="side tip"><b>Two recipes</b><span><b>Pure shear</b>: squash one way, spread the other; the axes keep their direction. <b>Simple shear</b>: slide like a deck of cards; the axes rotate. Ooids, pebbles and fossils act as ready-made circles and marks.</span></div>
+</section>
+
+<!-- 10 -->
+<section class="pg" data-t="01 Flow and time" data-ep="1">
+ <h2 class="sec">Why time matters</h2>
+ <div class="board"><h4>Two simple rocks</h4>
+  <b style="color:#ffe48a">Elastic</b>: <m>σ = E e</m>. Springs back. <m>E</m> = Young's modulus, tens of GPa for granite.<br>
+  <b style="color:#ffe48a">Viscous</b>: <m>σ = η \frac{de}{dt}</m>. Flows for good. <m>η</m> = viscosity (Pa·s); <m>\frac{de}{dt}</m> = <b>strain rate</b>.</div>
+ <p class="t">A <b>Maxwell material</b> is both in a row: springy for fast pushes, runny for slow ones. It changes over at about the <b>Maxwell time</b></p>
+ <span class="m eq">t_M = \frac{η}{G}</span>
+ <p class="t"><m>G</m> is the shear modulus. For mantle with <m>η</m> = 10²¹ Pa·s and <m>G</m> = 7 × 10¹⁰ Pa, <m>t_M ≈ 1.4 × 10^{10}</m> s, about 450 years. A seismic wave sees solid rock; plate motion sees a fluid.</p>
+ <svg class="fig" viewBox="0 0 360 230" id="geolu4_rheo"></svg>
+ <div class="cap">A schematic strength profile (shape only, not measured values).</div>
+ <p class="t">Friction strength <b>grows</b> with depth because <m>σ_n</m> grows. Flow strength <b>falls fast</b> because rock gets hotter. Rock takes the weaker way. They cross at the <b>brittle–ductile transition</b>, often roughly 10 to 20 km down in continental crust.</p>
+ <div class="cm"><div class="say d" data-mood="happy"><div>Above: faults and earthquakes. Below: folds and slow creep.</div></div></div>
+</section>
+
+<!-- 11 -->
+<section class="pg" data-t="01 Examples 1–3" data-ep="1">
+ <div class="ex"><h4><span>Example 1</span><m>σ_1</m> = 150 MPa, <m>σ_3</m> = 50 MPa. Find <m>σ_n</m> and <m>τ</m> on a plane with <m>θ</m> = 60°. Does it slip if <m>c</m> = 10 MPa, <m>μ</m> = 0.6, dry?</h4><div class="sol">
+  <b>Solution</b><m>σ_m = 100</m>, <m>R = 50</m>.
+  <span class="why">Centre and radius first.</span>
+  <m>σ_n = 100 + 50 cos 120° = 75</m> MPa, <m>τ = 50 sin 120° ≈ 43.3</m> MPa.
+  <span class="why">The angle in the formulas is 2θ.</span>
+  Strength <m>= 10 + 0.6 × 75 = 55</m> MPa, more than 43.3.
+  <span class="why">Compare shear with the Coulomb line.</span>
+  <div class="ans">75 MPa, 43 MPa; it holds</div></div></div>
+ <div class="ex"><h4><span>Example 2</span><m>σ_1</m> = 90, <m>σ_3</m> = 30 MPa, same rock. Fluid raises <m>P_f</m> to 20 MPa. Does the rock fail?</h4><div class="sol">
+  <b>Solution</b><m>σ′_1 = 70</m>, <m>σ′_3 = 10</m> MPa, so <m>σ_m = 40</m>, <m>R = 30</m>.
+  <span class="why">Subtract Pf from both principal stresses.</span>
+  The circle touches the line when <m>R = c cos φ + σ_m sin φ</m>, with <m>φ</m> = 30.96°.
+  <span class="why">This is the circle radius at the angle found by calculus.</span>
+  Limit <m>= 10 × 0.857 + 40 × 0.514 ≈ 29.2</m> MPa. Our <m>R = 30</m> is bigger.
+  <span class="why">Dry, the limit was 39.4 MPa and the rock held.</span>
+  <div class="ans">it fails: fluid pressure alone broke it</div></div></div>
+ <div class="ex"><h4><span>Example 3</span>A round ooid (tiny limestone ball) is now 13 mm by 8 mm, same area (made-up). Find <m>S_1</m>, <m>S_3</m>, and the average extension rate if it took 2 million years.</h4><div class="sol">
+  <b>Solution</b>Old diameter <m>= \sqrt{13 × 8} ≈ 10.2</m> mm.
+  <span class="why">Same area: the two axes multiply to the old diameter squared.</span>
+  <m>S_1 = 13 ÷ 10.2 ≈ 1.27</m>, <m>S_3 = 8 ÷ 10.2 ≈ 0.78</m>
+  <span class="why">New length ÷ old length.</span>
+  2 million years ≈ <m>6.3 × 10^{13}</m> s, so rate <m>≈ 0.27 ÷ 6.3 × 10^{13}</m>.
+  <span class="why">e₁ = S₁ − 1 = 0.27.</span>
+  <div class="ans">1.27, 0.78; about 4 × 10⁻¹⁵ per second</div></div></div>
+</section>
+
+<!-- 12 -->
+<section class="pg" data-t="01 Practice and mistakes" data-ep="1">
+ <div class="prob"><h4>Problem set 1</h4><div class="parts">
+  <div class="part">(1) <m>σ_1</m> = 80, <m>σ_3</m> = 20 MPa. Mean stress and largest shear? <button class="reveal" data-a="#σ_m = 50# MPa; largest #τ = R = 30# MPa, at #θ = 45°#.">Answer</button></div>
+  <div class="part">(2) Vertical stress at 4 km for <m>ρ</m> = 2600 kg/m³? <button class="reveal" data-a="#2600 × 9.8 × 4000 ≈ 1.02 × 10^8# Pa = 102 MPa.">Answer</button></div>
+  <div class="part">(3) A plane with <m>θ = 0°</m>: <m>σ_n</m> and <m>τ</m>? <button class="reveal" data-a="#σ_n = σ_1#, #τ = 0#. It is a principal plane.">Answer</button></div>
+  <div class="part">(4) A bed stretches from 200 m to 250 m. Find <m>e</m>, <m>S</m>, <m>ε</m>. <button class="reveal" data-a="#e = 0.25#, #S = 1.25#, #ε = ln 1.25 ≈ 0.223#.">Answer</button></div>
+  <div class="part">(5) A rock has <m>μ</m> = 0.75. At what angle to <m>σ_1</m> does the fracture lie? <button class="reveal" data-a="#φ = tan^{−1} 0.75 ≈ 36.9°#. Fracture to #σ_1# is #45° − φ/2 ≈ 26.6°#.">Answer</button></div></div></div>
+ <div class="cm"><span class="nar">Jun predicts a fracture</span>
+  <div class="say j" data-mood="proud"><div>θ is 60°, so the crack is 60° from σ₁. Easy.</div></div>
+  <div class="say d shout" data-mood="facepalm"><div><span class="sfx">Clonk!</span> θ points along the <b>normal</b>, not the crack.</div></div></div>
+ <div class="warn"><h4>Common mistake: the plane or its normal?</h4>
+  <p class="no">A plane with <m>θ</m> = 60° lies 60° from <m>σ_1</m>.</p>
+  <p class="yes">Its normal is 60° from <m>σ_1</m>, so the plane is 30° from <m>σ_1</m>.</p>
+  <p style="font-size:14.5px">Tiny check: at <m>θ = 0°</m> the face is square to <m>σ_1</m> (90° from it), not along it. <b>Rule:</b> plane angle = 90° − θ.</p></div>
+ <div class="further"><div class="tag">Think further</div>
+  <p>Why can a dam reservoir sometimes be followed by small earthquakes?</p>
+  <div class="part"><button class="reveal" data-a="The water adds load and, more slowly, raises pore pressure in cracks below. A higher #P_f# moves the circle toward failure on faults that were already close.">Show idea</button></div></div>
+</section>
+
+<!-- 13 -->
+<section class="pg" data-t="02 Fold and fault geometry" data-ep="2">
+ <div class="strip"><div class="n">02</div><div><small>Episode 2 <span class="stars" data-ep="2"></span></small><h1>Fold and fault geometry</h1></div></div>
+ <div class="goal"><b>Learning<br>goal</b><div>Describe folds with numbers, correct dips on a section, predict fault angles, and draw a cross-section that could really be true.</div></div>
+ <p class="lead">Geometry comes first. Before asking why a mountain formed, say exactly what shape is in it.</p>
+ <div class="cm"><span class="nar">A cliff in the Rocky Mountains (drawing)</span>
+  <svg class="fig" viewBox="0 0 360 160" id="geolu4_cliff"></svg>
+  <div class="say j" data-mood="wow"><div>The grey layers ride up over the dark ones, and they are folded too!</div></div>
+  <div class="say d" data-mood="point"><div>A fold and a fault working as a team. Measure each, then connect them.</div></div></div>
+ <div class="think"><div class="tag">Think first</div>
+  <div class="q"><b>1</b><div>Slice a tilted stack of books straight down, then slantwise. Do the layers look equally steep? <button class="reveal" data-a="No. A slanting cut makes them look gentler. A cut along the level direction makes them look flat.">Answer</button></div></div>
+  <div class="q"><b>2</b><div>Push a tablecloth into folds. Is the cloth longer or shorter than before? <button class="reveal" data-a="The cloth is the same length. Only the distance end to end got shorter. Geologists use exactly this.">Answer</button></div></div></div>
+</section>
+
+<!-- 14 -->
+<section class="pg" data-t="02 Fold anatomy" data-ep="2">
+ <h2 class="sec">The parts of a fold</h2>
+ <svg class="fig" viewBox="0 0 360 210" id="geolu4_fold"></svg>
+ <div class="board"><h4>Exact definitions</h4>
+  <b style="color:#ffe48a">Hinge line</b>: the line of tightest curve on one folded layer.<br>
+  <b style="color:#ffe48a">Axial surface</b>: the surface joining the hinge lines of all layers.<br>
+  <b style="color:#ffe48a">Limbs</b>: the flatter sides between hinges.<br>
+  <b style="color:#ffe48a">Interlimb angle</b>: the angle between the two limbs, inside the fold.</div>
+ <table class="tbl tblx"><tr><th>interlimb angle</th><th>name (Fleuty, 1964)</th></tr>
+  <tr><td>180° to 120°</td><td>gentle</td></tr><tr><td>120° to 70°</td><td>open</td></tr><tr><td>70° to 30°</td><td>close</td></tr><tr><td>30° to 0°</td><td>tight</td></tr><tr><td>0° (limbs parallel)</td><td>isoclinal</td></tr></table>
+ <div class="see"><b>See</b> An upright fold with limbs dipping 40° each way: <m>180° − 40° − 40° = 100°</m>, so it is <b>open</b>.</div>
+ <div class="side"><b>Why folds have a size</b><span>A stiff layer of thickness <m>h</m> in weak rock buckles with a favoured wavelength (M. Biot, 1950s–60s): <m>L = 2πh \root{3}{\frac{η_L}{6 η_m}}</m>, layer over matrix viscosity. Thicker layer, longer folds. For <m>h</m> = 2 m and a ratio of 100: <m>L</m> ≈ 32 m.</span></div>
+</section>
+
+<!-- 15 -->
+<section class="pg" data-t="02 Tilted and plunging folds" data-ep="2">
+ <h2 class="sec">Which way does the fold lie?</h2>
+ <p class="t">Two numbers orient a fold: the <b>dip of the axial surface</b>, and the <b>plunge</b> (how steeply the hinge line goes down, and toward where).</p>
+ <svg class="fig" viewBox="0 0 360 130" id="geolu4_types"></svg>
+ <div class="cap">Upright: axial surface about vertical. Inclined: tipped. Overturned: one limb has gone past vertical. Recumbent: lying almost flat.</div>
+ <p class="t">A level fold makes <b>straight stripes</b> on flat ground. A <b>plunging</b> fold makes stripes that close up into a <b>V or U shape</b>.</p>
+ <svg class="fig" viewBox="0 0 360 230" id="geolu4_plunge"></svg>
+ <div class="cap">Map of flat ground, made-up folds, both plunging north. 1 = oldest.</div>
+ <div class="box"><h4>Reading the nose</h4><div style="font-size:15px">In a plunging <b>anticline</b> the nose of the V points <b>toward</b> the plunge. In a plunging <b>syncline</b> the V <b>opens</b> toward the plunge. Check the ages: oldest in the core means anticline.</div></div>
+ <div class="cm"><div class="say j" data-mood="think"><div>So a map can tell me which way the hinge goes down, without any drilling.</div></div></div>
+</section>
+
+<!-- 16 -->
+<section class="pg" data-t="02 Apparent dip" data-ep="2">
+ <h2 class="sec">The dip you see may be a fake</h2>
+ <p class="t">The <b>true dip</b> <m>δ</m> is measured at right angles to strike. A road cut or section at another angle shows a gentler <b>apparent dip</b> <m>α</m>.</p>
+ <svg class="fig" viewBox="0 0 360 230" id="geolu4_app"></svg>
+ <div class="cap">Top: the map view. Bottom: the cliff you see along the road.</div>
+ <div class="proof"><h4>Why</h4><ol>
+  <li><m>β</m> = angle between the road and the strike line.</li>
+  <li>Walk a distance <m>L</m> along the road. You have moved <m>L sin β</m> straight down-dip.</li>
+  <li>The bed is now deeper by <m>z = L sin β × tan δ</m>.</li>
+  <li>The road sees <m>tan α = \frac{z}{L}</m>.</li></ol><div class="qed">∎</div></div>
+ <div class="board"><h4>Apparent dip</h4><span class="m eq">tan α = tan δ × sin β</span></div>
+ <div class="see"><b>The cover mystery</b> <m>δ</m> = 40°, road at <m>β</m> = 30° to strike: <m>tan α = 0.839 × 0.50 = 0.420</m>, so <m>α</m> ≈ 23°. Nobody measured wrong.</div>
+ <div class="side tip"><b>Two ends</b><span><m>β = 90°</m>: you see the true dip. <m>β = 0°</m>: along strike, the bed looks level.</span></div>
+</section>
+
+<!-- 17 -->
+<section class="pg" data-t="02 Why faults have angles" data-ep="2">
+ <h2 class="sec">Why faults choose their angles</h2>
+ <p class="t">The ground surface is free: air cannot drag on it. So near the surface one principal stress is about <b>vertical</b> (E. M. Anderson, 1905). Add the Coulomb result, faults about 30° from <m>σ_1</m>:</p>
+ <svg class="fig" viewBox="0 0 360 390" id="geolu4_and"></svg>
+ <table class="tbl tblx"><tr><th>vertical stress is</th><th>fault</th><th>predicted dip</th></tr>
+  <tr><td><b>σ₁</b></td><td>normal</td><td>about 60°</td></tr>
+  <tr><td><b>σ₂</b></td><td>strike-slip</td><td>about 90°</td></tr>
+  <tr><td><b>σ₃</b></td><td>reverse / thrust</td><td>about 30°</td></tr></table>
+ <div class="side"><b>Honest note</b><span>It is a first guess for fresh, uniform rock. Old weak faults can slip at other angles, and very low-angle faults are still being studied.</span></div>
+ <div class="cm"><div class="say j" data-mood="wow"><div>One friction number explains three kinds of fault?</div></div>
+  <div class="say d" data-mood="happy"><div>Friction plus a free surface. Not bad for a pencil and a circle.</div></div></div>
+</section>
+
+<!-- 18 -->
+<section class="pg" data-t="02 Slip, throw and heave" data-ep="2">
+ <h2 class="sec">How far did it move?</h2>
+ <p class="t">For a fault that moved straight down its slope by <b>dip slip</b> <m>d</m>, with fault dip <m>δ</m>:</p>
+ <svg class="fig" viewBox="0 0 360 220" id="geolu4_slip"></svg>
+ <div class="board"><h4>Exact definitions</h4>
+  <b style="color:#ffe48a">Throw</b>: the vertical part, <m>d sin δ</m>.<br>
+  <b style="color:#ffe48a">Heave</b>: the horizontal part, <m>d cos δ</m>.<br>
+  <b style="color:#ffe48a">Slip</b>: the true movement of two points that once touched. <b style="color:#ffe48a">Separation</b>: the offset you see on a map or section, which may differ.</div>
+ <table class="tbl tblx"><tr><th>a vertical drill hole…</th><th>suggests</th></tr>
+  <tr><td>meets a bed <b>twice</b></td><td>reverse or thrust fault (or a tight fold)</td></tr>
+  <tr><td><b>misses</b> a bed that should be there</td><td>normal fault (or erosion, or the bed thinned out)</td></tr></table>
+ <div class="side tip"><b>BC link</b><span>On a <a href="geol10.html#p12">strike-slip fault</a> the slip is mostly sideways, so throw is tiny even when the offset is huge.</span></div>
+</section>
+
+<!-- 19 -->
+<section class="pg" data-t="02 How we know: balanced sections" data-ep="2">
+ <h2 class="sec">How we know a section is possible</h2>
+ <p class="t">Nobody can see 5 km down. But rock does not appear or vanish, so a drawing can be tested. Unfold it in your head: it must fit together. This is a <b>balanced cross-section</b> (C. Dahlstrom, 1969, from the Canadian Rockies).</p>
+ <svg class="fig" viewBox="0 0 360 250" id="geolu4_bal"></svg>
+ <div class="board"><h4>Two balance rules</h4>
+  <p><b style="color:#ffe48a">Bed length</b>: <m>s = L_{bed} − W</m>. Shortening equals the unfolded length minus today's width. For a layer <m>z(x)</m>:</p>
+  <span class="m eq">L_{bed} = ∫_0^W \sqrt{1 + (dz/dx)^2} dx</span>
+  <p><b style="color:#ffe48a">Area</b>: <m>A = s h</m>, so the depth to the flat fault under it (the <b>detachment</b>) is <m>h = \frac{A}{s}</m>.</p></div>
+ <div class="proof"><h4>Why A = s h</h4><ol>
+  <li>Layers above the detachment, thickness <m>h</m>, are pushed in by distance <m>s</m>.</li>
+  <li>The area that enters is <m>s h</m>. Rock area is kept (no loss out of the section).</li>
+  <li>It must reappear as the area <m>A</m> lifted above the old level.</li></ol><div class="qed">∎</div></div>
+ <div class="see"><b>See</b> A smooth sine fold, width 1000 m, height 100 m above and below the middle: the integral gives a bed about 1092 m long. So <m>s</m> ≈ 92 m.</div>
+</section>
+
+<!-- 20 -->
+<section class="pg" data-t="02 Examples 4–6" data-ep="2">
+ <div class="ex"><h4><span>Example 4</span>A bed has true dip 35°. A section runs 60° from strike. What dip should you draw?</h4><div class="sol">
+  <b>Solution</b><m>tan α = tan δ sin β</m>, so <m>0.700 × 0.866</m>
+  <span class="why">β is measured from the strike line.</span>
+  <m>tan α = 0.606</m>, so <m>α</m> ≈ 31°.
+  <span class="why">Inverse tan, degree mode.</span>
+  <div class="ans">about 31°</div></div></div>
+ <div class="ex"><h4><span>Example 5</span>A thrust dips 25° and has 800 m of dip slip. Find throw and heave.</h4><div class="sol">
+  <b>Solution</b>Throw <m>= 800 sin 25° ≈ 338</m> m.
+  <span class="why">Vertical side of the triangle.</span>
+  Heave <m>= 800 cos 25° ≈ 725</m> m.
+  <span class="why">Flat side. A gentle fault moves mostly sideways.</span>
+  <div class="ans">throw 340 m, heave 730 m (2 figures)</div></div></div>
+ <div class="ex"><h4><span>Example 6</span>A folded belt is 12 km wide. A marker bed unfolds to 16 km. The area lifted above its old level is 8 km² (made-up). Find shortening and detachment depth.</h4><div class="sol">
+  <b>Solution</b><m>s = 16 − 12 = 4</m> km, which is <m>4 ÷ 16 = 25%</m>.
+  <span class="why">Percent shortening uses the old length.</span>
+  <m>h = \frac{A}{s} = \frac{8}{4} = 2</m> km
+  <span class="why">Area balance.</span>
+  <div class="ans">4 km (25%); detachment 2 km below the old bed level</div></div></div>
+</section>
+
+<!-- 21 -->
+<section class="pg" data-t="02 Practice and mistakes" data-ep="2">
+ <div class="prob"><h4>Problem set 2</h4><div class="parts">
+  <div class="part">(1) Upright fold, limbs dip 25° each way. Interlimb angle and name? <button class="reveal" data-a="#180° − 50° = 130°#: gentle.">Answer</button></div>
+  <div class="part">(2) A road runs along strike. What apparent dip? <button class="reveal" data-a="#β = 0#, so #α = 0°#. The bed looks level.">Answer</button></div>
+  <div class="part">(3) Normal fault, dip 60°, slip 40 m. Throw and heave? <button class="reveal" data-a="Throw #40 sin 60° ≈ 35# m; heave #40 cos 60° = 20# m.">Answer</button></div>
+  <div class="part">(4) <m>σ_2</m> is vertical. Which fault type? <button class="reveal" data-a="Strike-slip, close to vertical.">Answer</button></div>
+  <div class="part">(5) Bed length 50 km, present width 35 km. Shortening? <button class="reveal" data-a="#50 − 35 = 15# km, which is #15 ÷ 50 = 30#%.">Answer</button></div></div></div>
+ <div class="cm"><span class="nar">Jun draws a section</span>
+  <div class="say j" data-mood="proud"><div>The map says 40°. My section line gets 40°.</div></div>
+  <div class="say d shout" data-mood="sad"><div><span class="sfx">Meow no!</span> Your line runs only 30° from strike.</div></div></div>
+ <svg class="fig" viewBox="0 0 360 120" id="geolu4_wrong"></svg>
+ <div class="warn"><h4>Common mistake: true dip on a slanted section</h4>
+  <p class="no">Draw <m>δ</m> = 40° whatever the direction of the section.</p>
+  <p class="yes">Draw the apparent dip: <m>α</m> ≈ 23° for <m>β</m> = 30°.</p>
+  <p style="font-size:14.5px">Tiny check: 100 m along this line, 23° puts the bed 42 m down; 40° would say 84 m, twice too deep. <b>Rule:</b> only a section square to strike shows the true dip.</p></div>
+</section>
+
+<!-- 22 -->
+<section class="pg" data-t="Together: find the coal" data-ep="2">
+ <div class="together"><div class="tag">Together</div>
+  <p><b>Goal:</b> find how deep a coal bed is under a drill site on section A–B. Plan: get <m>sin β</m>, then apparent dip, then depth.</p>
+  <p style="font-size:14px">The bed shows at the surface at A, on flat ground. True dip 30°. The section runs 50° from strike. The drill is 400 m from A along the section, on the down-dip side (made-up site).</p>
+  <p><b>1</b> <m>sin β = sin 50°</m> = <span class="blank" data-k="0.766" data-h="Sine of the angle from the strike line, not cosine."></span></p>
+  <p><b>2</b> <m>tan α = 0.577 × 0.766</m> = <span class="blank" data-k="0.442" data-h="Multiply the two numbers. It must be smaller than tan 30°."></span></p>
+  <p><b>3</b> <m>α</m> = <span class="blank" data-k="24°" data-h="Inverse tan of your answer to step 2."></span></p>
+  <p><b>4</b> Depth <m>= 400 × tan α</m> = <span class="blank" data-k="177 m" data-h="Use tan α from step 2, not tan 30°."></span></p>
+  <div class="picks"><button>0.442</button><button>231 m</button><button>0.643</button><button>177 m</button><button>30°</button><button>0.766</button><button>24°</button></div>
+  <p class="done">177 m. With the true dip you would have expected 231 m and missed by 54 m.</p></div>
+ <svg class="fig" viewBox="0 0 360 140" id="geolu4_coal"></svg>
+ <div class="further"><div class="tag">Think further</div>
+  <p>The drill finds coal at 150 m, not 177 m. Name two honest explanations.</p>
+  <div class="part"><button class="reveal" data-a="The dip may change with depth (a fold), a fault may have moved the bed up, or the dip or strike measurement had some error. More holes would test which.">Show idea</button></div></div>
+</section>
+
+<!-- 23 -->
+<section class="pg explore" data-t="Explore: across BC">
+ <div class="strip"><div class="n">✦</div><div><small>Explore &amp; connect · BC</small><h1>A slice across British Columbia</h1></div></div>
+ <svg class="fig" viewBox="0 0 360 300" id="geolu4_map"></svg>
+ <div class="cap">Simplified map. Places and lines are approximate.</div>
+ <svg class="fig" viewBox="0 0 360 180" id="geolu4_sec"></svg>
+ <div class="cap">Cartoon section from Vancouver Island to the Alberta plains: the five belts of the Cordillera. Not to scale; most structures are left out.</div>
+ <table class="tbl tblx"><tr><th>structure</th><th>what it shows</th></tr>
+  <tr><td><b>Rocky Mountain fold and thrust belt</b> (southeast BC, Alberta)</td><td>Thrust sheets moved east and stacked up. Total shortening roughly 170 to 200 km (R. Price).</td></tr>
+  <tr><td><b>Lewis Thrust</b></td><td>Precambrian rock carried over Cretaceous rock</td></tr>
+  <tr><td><b>Fraser River Fault</b></td><td>Old right-lateral strike-slip; the canyon follows it</td></tr>
+  <tr><td><b>Queen Charlotte Fault</b></td><td>Active right-lateral boundary; M 8.1 in 1949</td></tr></table>
+ <div class="box"><h4>Haida Gwaii, 2012</h4><div style="font-size:15px">Off Haida Gwaii the Pacific plate moves mostly sideways past North America, but also pushes in a little. In October 2012 a magnitude 7.7 to 7.8 quake (agencies differ) there was a <b>thrust</b>, not strike-slip. One boundary can use two kinds of fault to share the motion.</div></div>
+ <div class="think"><div class="tag">Think first</div>
+  <div class="q"><b>1</b><div>By Anderson's idea, which stress was vertical while the Rockies thrusts formed? <button class="reveal" data-a="#σ_3#, the smallest. #σ_1# was horizontal, roughly east–west across the belt.">Answer</button></div></div>
+  <div class="q"><b>2</b><div>Why do gas explorers in the foothills draw balanced sections? <button class="reveal" data-a="Gas is often trapped in folds on top of thrust sheets. A section that balances is more likely to put the drill in the right place.">Answer</button></div></div></div>
+</section>
+
+<!-- 24 -->
+<section class="pg review" data-t="Review: summary">
+ <div class="strip"><div class="n">✔</div><div><small>Chapter U4 · Structural geology</small><h1>Review</h1></div></div>
+ <div class="board"><h4>Delta's summary</h4>
+  <p><m>σ_n = σ_m + R cos 2θ</m>, <m>τ = R sin 2θ</m></p>
+  <p><m>σ_v = ∫_0^z ρ g ds</m>, <m>σ′ = σ − P_f</m></p>
+  <p><m>τ = c + μ σ′_n</m>, <m>θ = 45° + \frac{φ}{2}</m></p>
+  <p><m>ε = ln S</m>, <m>t_M = \frac{η}{G}</m></p>
+  <p><m>tan α = tan δ sin β</m></p>
+  <p>throw <m>d sin δ</m>, heave <m>d cos δ</m>, <m>h = \frac{A}{s}</m></p></div>
+ <svg class="fig" viewBox="0 0 360 170" id="geolu4_sum"></svg>
+ <div class="sum"><h4>Three things to keep</h4><p class="t"><span class="hl">stress depends on the plane</span>, <span class="hl">friction sets the fault angle</span>, <span class="hl">a section must balance</span>.</p></div>
+ <div class="cm"><div class="say d" data-mood="point"><div>Seven warm-ups, then the <b>Boss</b>. Paper first.</div></div></div>
+</section>
+
+<!-- 25 -->
+<section class="pg review" data-t="Review: 1–7">
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>01 &nbsp;A plane whose normal points along <m>σ_1</m> has shear stress…</h4>
+  <div class="mc">
+   <button data-r="#sin 0° = 0#: it is a principal plane.">zero</button>
+   <button data-w="That is the largest shear, reached at θ = 45°. At θ = 0 the factor is #sin 0° = 0#. Rule: principal planes feel no shear.">(σ₁ − σ₃)/2</button>
+   <button data-w="That is its normal stress, not shear: with σ₁ = 100 MPa, σₙ = 100 and τ = 0. Rule: along the normal is σₙ, along the plane is τ.">σ₁</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>02 &nbsp;<m>σ_1</m> = 120, <m>σ_3</m> = 40 MPa, <m>θ</m> = 45°. Find <m>σ_n</m> and <m>τ</m>.</h4>
+  <div class="part"><button class="reveal" data-a="#σ_n = 80 + 40 cos 90° = 80# MPa and #τ = 40 sin 90° = 40# MPa.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>03 &nbsp;A bed shortens from 80 m to 60 m. Its extension <m>e</m> is…</h4>
+  <div class="mc">
+   <button data-w="That is the stretch S = 60 ÷ 80 = 0.75. Extension is S − 1. Rule: e = (new − old) ÷ old.">0.75</button>
+   <button data-r="#(60 − 80) ÷ 80 = −0.25#.">−0.25</button>
+   <button data-w="You divided by the new length: #−20 ÷ 60 = −0.33#. Check: #80 × (1 − 0.33) = 53.6#, not 60. Rule: divide by the old length.">−0.33</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>04 &nbsp;Find the vertical stress 8 km down for <m>ρ</m> = 2700 kg/m³.</h4>
+  <div class="part"><button class="reveal" data-a="#2700 × 9.8 × 8000 ≈ 2.12 × 10^8# Pa, about 212 MPa.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>05 &nbsp;Upright fold, both limbs dip 60°. It is…</h4>
+  <div class="mc">
+   <button data-w="Open is 70° to 120°. Here the angle is #180 − 120 = 60°#. Rule: subtract both dips from 180°.">open</button>
+   <button data-r="#180° − 60° − 60° = 60°#, inside 30° to 70°.">close</button>
+   <button data-w="Gentle is over 120°: that is the sum of the two dips, not the angle between limbs, which is #180 − 120 = 60°#. Rule: interlimb = 180° − both dips.">gentle</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>06 &nbsp;True dip 50°, section 40° from strike. Apparent dip?</h4>
+  <div class="part"><button class="reveal" data-a="#tan α = tan 50° × sin 40° = 1.192 × 0.643 ≈ 0.766#, so #α ≈ 37°#.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>07 &nbsp;<m>σ_1</m> is vertical. Expect…</h4>
+  <div class="mc">
+   <button data-w="Thrusts need σ₁ flat: the fault is about 30° from σ₁, so a 30° dip means σ₁ is horizontal. Rule: fault sits about 30° from σ₁.">thrusts dipping 30°</button>
+   <button data-r="Faults 30° from a vertical #σ_1# dip about 60°, hanging wall down.">normal faults dipping 60°</button>
+   <button data-w="Vertical strike-slip faults need σ₂ vertical, with σ₁ flat at 30° to the fault. Rule: name the vertical stress first.">strike-slip faults dipping 90°</button></div></div>
+</section>
+
+<!-- 26 -->
+<section class="pg review boss" data-t="Boss battle and chapter clear">
+ <div class="strip"><div class="n">👊</div><div><small>Challenge</small><h1>Boss battle</h1></div></div>
+ <div class="hp">BOSS HP <i></i></div>
+ <div class="prob"><h4><span class="lvl" style="background:#7a2335">Boss</span>08 &nbsp;Dry rock, <m>c</m> = 10 MPa, <m>μ</m> = 0.6, <m>σ_3</m> = 10 MPa. At what <m>σ_1</m> does it fail? (<m>sin φ</m> = 0.514, <m>cos φ</m> = 0.857)</h4>
+  <div class="mc">
+   <button data-r="#σ_m + R#: solve #\frac{σ_1 − 10}{2} = 8.57 + 0.514 × \frac{σ_1 + 10}{2}#, giving #σ_1 ≈ 66# MPa.">66 MPa</button>
+   <button data-w="That is the strength with σ₃ = 0: #2 × 10 × 0.857 ÷ 0.486 ≈ 35#. Side pressure adds about #3.1 × 10 = 31#. Rule: keep σ₃ in the circle.">35 MPa</button>
+   <button data-w="You put σ₃ in the line as if it were σₙ: #10 + 0.6 × 10 = 16#. That is a shear strength on one plane, not σ₁. Rule: use the whole circle.">16 MPa</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:#7a2335">Boss</span>09 &nbsp;Same rock, <m>σ_1</m> = 120, <m>σ_3</m> = 40 MPa. What pore pressure makes it fail?</h4>
+  <div class="part"><button class="reveal" data-a="#R = 40# stays. Fail when #40 = 8.57 + 0.514 σ′_m#, so #σ′_m ≈ 61.1#. Dry #σ_m = 80#, so #P_f ≈ 19# MPa.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:#7a2335">Boss</span>10 &nbsp;A vertical drill hole passes through the same sandstone at 200 m and at 450 m, both right way up. Most likely…</h4>
+  <div class="mc">
+   <button data-w="A normal fault pulls blocks apart and can remove a bed from a vertical hole, 0 copies, not 2. Rule: repeat means shortening.">a normal fault</button>
+   <button data-r="Shortening stacks one copy on another: a reverse or thrust fault.">a thrust fault</button>
+   <button data-w="Pure sideways slip of flat beds leaves them at the same depth, so the hole meets the bed 1 time. Rule: repeats need vertical stacking.">a strike-slip fault in flat beds</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:#7a2335">Boss</span>11 &nbsp;A thrust dips 30° with 6 km of dip slip. Throw and heave?</h4>
+  <div class="part"><button class="reveal" data-a="Throw #6 sin 30° = 3.0# km; heave #6 cos 30° ≈ 5.2# km.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:#7a2335">Boss</span>12 &nbsp;Shortening 10 km, lifted area 25 km². Depth to detachment?</h4>
+  <div class="mc">
+   <button data-w="You multiplied: #25 × 10 = 250#. The units would be km³, not km. Rule: h = A ÷ s.">250 km</button>
+   <button data-r="#h = 25 ÷ 10 = 2.5# km.">2.5 km</button>
+   <button data-w="Upside down: #10 ÷ 25 = 0.4#. Check: #0.4 × 10 = 4# km², not 25. Rule: h = A ÷ s.">0.4 km</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:#7a2335">Boss</span>13 &nbsp;A line goes 100 → 50 → 25 m. Give the natural strain of each step and the total.</h4>
+  <div class="part"><button class="reveal" data-a="Each step #ln 0.5 ≈ −0.693#. Total #ln 0.25 ≈ −1.386#, exactly their sum.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:#7a2335">Boss</span>14 &nbsp;Shear is largest at 45°. Explain why new faults form nearer 30° from <m>σ_1</m>.</h4>
+  <div class="part"><button class="reveal" data-a="Failure needs the largest #τ − μσ_n#, not the largest #τ#. A plane 30° from #σ_1# has a little less shear but much less normal stress, so less friction.">Show solution</button></div></div>
+ <div class="cm clear"><span class="sfx">Chapter clear!</span>
+  <svg class="fig" viewBox="0 0 360 110" id="geolu4_clear"></svg>
+  <div class="say j" data-mood="cheer"><div>I can find the stress, the angle and the hidden coal!</div></div></div>
+ <div class="side tip"><b>Progress</b><span>Progress toward Milestone 4: <b>Draw cross-sections</b>.</span></div>
+ <p style="font-size:13.5px;text-align:center"><a href="geolu3.html">← Chapter U3</a> · <a href="geol10.html">Geology 12: folds, faults and maps</a></p>
+</section>
+
+</div>
+<nav id="bar"><button id="cbtn">☰</button><button id="prev">‹</button><span id="pno"></span><button id="next" class="nx">Next ›</button></nav>
+<div id="toc"><div><h3>Contents</h3><div id="tocl"></div></div></div>
+<script src="book.js"></script>
+<script src="toon.js"></script>
+<script>
+toonFeedback.right=['j','happy'];
+document.querySelectorAll('[data-go]').forEach(e=>{const i=P.findIndex(p=>p.dataset.t.startsWith(e.dataset.go));e.textContent='p. '+(i+1)});
+
+const geolu4_K='#1d2433',geolu4_D='#5b6576',geolu4_R='#c02d3c',geolu4_B='#1f4f9a';
+const geolu4_t=(x,y,s,o={})=>label(x,y,s,{s:o.s||11,w:o.w||800,c:o.c,a:o.a,halo:o.halo});
+const geolu4_p=(d,f='none',w=2,c=geolu4_K,x='')=>`<path d="${d}" fill="${f}" stroke="${c}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round" ${x}/>`;
+const geolu4_c=(x,y,r,f,w=1.5)=>`<circle cx="${(+x).toFixed(1)}" cy="${(+y).toFixed(1)}" r="${r}" fill="${f}" stroke="${geolu4_K}" stroke-width="${w}"/>`;
+const geolu4_r=(x,y,w,h,f,rx=0,sw=1.5)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${f}" stroke="${geolu4_K}" stroke-width="${sw}"/>`;
+const geolu4_line=a=>a.map(([x,y],i)=>(i?'L':'M')+x.toFixed(1)+' '+y.toFixed(1)).join('');
+const geolu4_dash='stroke-dasharray="5 4"';
+const geolu4_a=(x1,y1,x2,y2,c=geolu4_K,w=2.5)=>arrow(x1,y1,x2,y2,c,w);
+const geolu4_rad=d=>d*Math.PI/180;
+
+/* cover: folded layers, a thrust, two cast members */
+{let s=`<rect width="360" height="180" fill="#bfe3f5"/>`;
+ const y=(x,k)=>k-34*Math.exp(-((x-140)**2)/3200)+20*Math.exp(-((x-250)**2)/2400);
+ [['#d9a066',80],['#8b93a8',100],['#4a4f5e',120],['#c4824a',140],['#7a4a3a',160]].forEach(([f,k])=>{const a=[];for(let x=0;x<=360;x+=12)a.push([x,y(x,k)]);s+=geolu4_p(geolu4_line(a)+'L360 180L0 180Z',f,1.5)});
+ s+=geolu4_p('M190 180L300 66','none',4,'#ffe48a')+geolu4_a(262,128,290,100,'#fff',3)+toonAt('j','wow',6,4,.85)+toonAt('d','point',286,2,.82);S('geolu4_cover',s)}
+
+/* rock cut with a tilted joint */
+S('geolu4_cut',`${bg(150,'#dff1fb')}${geolu4_p('M70 126L96 20 190 12 268 34 290 126Z','#a7adba')}${geolu4_p('M96 46L250 116','none',2.5)}${geolu4_p('M96 46L96 20 190 12 268 34 282 100 250 116Z','#c3c8d3')}${geolu4_a(190,56,190,104,geolu4_R,3)}${geolu4_a(190,56,213,66,geolu4_B,3)}${geolu4_a(190,56,168,103,'#2b7a47',3)}${geolu4_p('M213 66L190 104L168 103','none',1,geolu4_D,geolu4_dash)}${geolu4_t(196,110,'weight',{a:'start',c:geolu4_R,halo:1})}${geolu4_t(220,66,'downhill part',{a:'start',c:geolu4_B,halo:1})}${geolu4_t(164,98,'grip part',{a:'end',c:'#2b7a47',halo:1})}<rect y="126" width="360" height="24" fill="#6b7280"/>${geolu4_p('M0 138H360','none',2,'#ffe48a','stroke-dasharray="14 10"')}${toonAt('j','confused',2,66,.75)}${toonAt('d','point',298,68,.72)}`);
+
+/* wedge: normal of the slope at theta=30 from sigma1 (sigma1 horizontal) */
+{let s=bg(230);const Ox=110,Oy=170,w=90,h=w*Math.tan(geolu4_rad(60));/* slope normal (cos30,-sin30) */
+ s+=geolu4_p(`M${Ox} ${Oy}H${Ox+w}L${Ox} ${Oy-h}Z`,'#f7d9a0',2);
+ const mx=Ox+w/2,my=Oy-h/2,c=Math.cos(geolu4_rad(30)),n=Math.sin(geolu4_rad(30));
+ s+=geolu4_a(Ox-64,my+20,Ox-4,my+20,geolu4_R,4)+geolu4_t(Ox-66,my+12,'σ₁',{s:14,c:geolu4_R,a:'start'});
+ s+=geolu4_a(mx,Oy+44,mx,Oy+4,geolu4_B,4)+geolu4_t(mx+10,Oy+38,'σ₃',{s:14,c:geolu4_B,a:'start'});
+ s+=geolu4_p(`M${mx} ${my}h96`,'none',1.5,geolu4_R,geolu4_dash)+geolu4_a(mx+82*c,my-82*n,mx+4*c,my-4*n,'#2b7a47',3.5)+geolu4_t(mx+86*c,my-82*n-4,'σₙ (pushes on the face)',{a:'middle',c:'#2b7a47'})+geolu4_p(`M${mx+40} ${my}A40 40 0 0 0 ${mx+40*c} ${my-40*n}`,'none',1.8)+geolu4_t(mx+52,my-8,'θ = 30°',{a:'start'});
+ /* shear along the face */
+ s+=geolu4_a(mx+29+18*n,my+30+18*c,mx+29-18*n,my+30-18*c,'#7a2fa8',3.5)+geolu4_t(mx+46,my+40,'τ along face',{a:'start',c:'#7a2fa8'});
+ s+=geolu4_t(346,222,'not to scale',{a:'end',s:10,c:geolu4_D});S('geolu4_wedge',s)}
+
+/* Mohr circle 100/40 */
+{const X=v=>30+v*2.7,Y=t=>150-t*2.7;let s=bg(250);
+ s+=`<circle cx="${X(70)}" cy="${Y(0)}" r="${30*2.7}" fill="#e3eefc" stroke="${geolu4_B}" stroke-width="3"/>`;
+ s+=geolu4_p(`M${X(0)} ${Y(0)}H348M${X(0)} ${Y(-34)}V${Y(42)}`,'none',1.6);
+ [0,20,40,60,80,100].forEach(v=>s+=geolu4_p(`M${X(v)} 150v5`,'none',1.4)+geolu4_t(X(v),166,v,{s:10,halo:1}));
+ [30,-30].forEach(v=>s+=geolu4_p(`M${X(0)-4} ${Y(v)}h8`,'none',1.4)+geolu4_t(X(0)-6,Y(v)+4,v,{a:'end',s:10}));
+ const px=X(85),py=Y(30*Math.sin(geolu4_rad(60)));
+ s+=geolu4_p(`M${X(70)} ${Y(0)}L${px} ${py}`,'none',2.5)+geolu4_p(`M${X(70)+24} 150A24 24 0 0 0 ${X(70)+12} ${150-20.8}`,'none',1.5)+geolu4_t(X(70)+28,138,'2θ',{a:'start'})+geolu4_c(px,py,6,'#ffc93c',2)+geolu4_t(px+8,py-7,'(85, 26)',{a:'start',halo:1});
+ s+=geolu4_c(X(70),Y(0),3,geolu4_K)+geolu4_t(X(70),185,'σₘ = 70',{halo:1})+geolu4_t(X(40)+4,142,'σ₃',{a:'start',s:13,c:geolu4_B})+geolu4_t(X(100)-4,142,'σ₁',{a:'end',s:13,c:geolu4_R})+geolu4_t(346,142,'σₙ',{a:'end',s:12})+geolu4_t(X(0)+8,24,'τ (MPa)',{a:'start'})+geolu4_t(180,244,'normal stress σₙ (MPa) across, shear τ up',{s:10});S('geolu4_mohr',s)}
+
+/* stress with depth */
+{const X=v=>50+v*2,Y=z=>34+z*34;let s=bg(232);
+ [0,1,2,3,4,5].forEach(z=>s+=geolu4_p(`M50 ${Y(z)}H342`,'none',1,'#dde1e8')+geolu4_t(42,Y(z)+4,z,{a:'end',s:10}));
+ [0,40,80,120].forEach(v=>s+=geolu4_t(X(v),25,v,{s:10}));
+ s+=geolu4_p('M50 204V34H346','none',1.6)+geolu4_p(`M${X(0)} ${Y(0)}L${X(132.3)} ${Y(5)}`,'none',3,geolu4_R)+geolu4_p(`M${X(0)} ${Y(0)}L${X(49)} ${Y(5)}`,'none',3,geolu4_B);
+ s+=geolu4_t(X(92),Y(3),'rock: ρgz',{a:'start',c:geolu4_R,halo:1})+geolu4_t(X(36),Y(4.45),'water',{a:'start',c:geolu4_B,halo:1})+geolu4_t(200,12,'vertical stress (MPa)')+geolu4_t(8,227,'depth (km) ↓',{a:'start'});S('geolu4_depth',s)}
+
+/* triaxial test */
+{let s=bg(150);
+ s+=geolu4_r(140,30,80,90,'#cfe0fa',8)+geolu4_r(158,30,44,90,'#d9b27a')+geolu4_p('M160 108L200 46','none',3,geolu4_R);
+ s+=geolu4_r(152,16,56,14,'#6b7280')+geolu4_r(152,120,56,14,'#6b7280')+geolu4_a(180,0,180,15,geolu4_R,4)+geolu4_a(180,150,180,135,geolu4_R,4);
+ [55,95].forEach(y=>s+=geolu4_a(100,y,155,y,geolu4_B,3)+geolu4_a(260,y,205,y,geolu4_B,3));
+ s+=geolu4_t(70,79,'oil: σ₃',{s:13,c:geolu4_B})+geolu4_t(292,79,'ends: σ₁',{s:13,c:geolu4_R})+geolu4_t(292,110,'jacketed',{s:10,c:geolu4_D})+geolu4_t(292,123,'rock core',{s:10,c:geolu4_D});S('geolu4_tri',s)}
+
+/* tool: Mohr circle against Coulomb line */
+function geolu4_sim(){
+ const a=+geolu4A.value,d=+geolu4D.value,p=+geolu4P.value,th=+geolu4T.value;
+ const s3=a-p,R=d/2,m=s3+R,k=1.2,X=v=>36+v*k,Y=t=>170-t*k;
+ const sn=m+R*Math.cos(geolu4_rad(2*th)),tau=Math.abs(R*Math.sin(geolu4_rad(2*th))),str=10+.6*sn,phi=Math.atan(.6),lim=10*Math.cos(phi)+m*Math.sin(phi);
+ const whole=R>=lim-1e-9,plane=tau>=str-1e-9;
+ let h=bg(210)+`<path d="M${X(s3)} ${Y(0)}A${(R*k).toFixed(1)} ${(R*k).toFixed(1)} 0 0 1 ${X(s3+d)} ${Y(0)}" fill="${whole?'#ffd9d9':'#e3eefc'}" stroke="${geolu4_B}" stroke-width="3"/>`;
+ h+=geolu4_p(`M${X(0)} ${Y(10)}L${X(200)} ${Y(130)}`,'none',2.5,geolu4_R)+geolu4_p(`M36 16V170H348`,'none',1.6);
+ [0,50,100,150,200,250].forEach(v=>h+=geolu4_p(`M${X(v)} 170v5`,'none',1.4)+geolu4_t(X(v),186,v,{s:10}));
+ [50,100].forEach(v=>h+=geolu4_t(30,Y(v)+4,v,{a:'end',s:10}));
+ h+=geolu4_c(X(sn),Y(tau),6,'#ffc93c',2)+geolu4_t(X(150),Y(115),'failure line',{a:'end',c:geolu4_R})+geolu4_t(44,18,'τ (MPa)',{a:'start'})+geolu4_t(348,202,'effective normal stress σₙ′ (MPa)',{a:'end',s:10});
+ S('geolu4_sim',h);geolu4Av.textContent=a;geolu4Dv.textContent=d;geolu4Pv.textContent=p;geolu4Tv.textContent=th;
+ geolu4N.textContent=sn.toFixed(1)+' MPa';geolu4S.textContent=tau.toFixed(1)+' MPa';geolu4K.textContent=str.toFixed(1)+' MPa';geolu4V.textContent=plane?'slips':'holds';geolu4W.textContent=whole?'breaks: some plane slips':'holds'}
+geolu4A.oninput=geolu4D.oninput=geolu4P.oninput=geolu4T.oninput=geolu4_sim;geolu4_sim();
+
+/* strain: circle, pure shear, simple shear (all same area) */
+{let s=bg(190);const cy=88,el=(x,rx,ry,rot=0)=>`<ellipse cx="${x}" cy="${cy}" rx="${rx}" ry="${ry}" transform="rotate(${rot} ${x} ${cy})" fill="#ffe48a" stroke="${geolu4_K}" stroke-width="2"/>`;
+ s+=geolu4_r(30,58,60,60,'none',0,1.2)+el(60,30,30);
+ s+=geolu4_r(141,68,78,46,'none',0,1.2).replace('y="68"','y="65"')+el(180,39,23);
+ /* simple shear gamma=0.6 of circle r=30: axes 40.4 and 22.3, long axis 36.6 deg */
+ s+=geolu4_p('M252 118L288 58H348L312 118Z','none',1.2)+el(300,40.3,22.3,-36.7);
+ s+=geolu4_p('M141 88H219','none',1.5,geolu4_R)+geolu4_p('M180 65V111','none',1.5,geolu4_B)+geolu4_t(224,92,'S₁',{a:'start',c:geolu4_R})+geolu4_t(186,61,'S₃',{a:'start',c:geolu4_B});
+ s+=geolu4_t(60,144,'before')+geolu4_t(180,144,'pure shear')+geolu4_t(300,144,'simple shear')+geolu4_t(60,160,'circle',{s:10,c:geolu4_D})+geolu4_t(180,160,'axes stay put',{s:10,c:geolu4_D})+geolu4_t(300,160,'axes turn',{s:10,c:geolu4_D});
+ s+=geolu4_a(180,26,180,50)+geolu4_a(130,88,110,88)+geolu4_a(280,40,320,40)+geolu4_t(180,183,'same area in all three',{s:10});S('geolu4_strain',s)}
+
+/* strength profile */
+{let s=bg(230);const Y=z=>34+z*6;
+ const br=[],du=[];for(let z=0;z<=30;z+=1){br.push([60+z*11,Y(z)]);du.push([60+Math.min(280,900*Math.exp(-z/8)),Y(z)])}
+ let zc=0;while(zc*11<900*Math.exp(-zc/8))zc+=.05;
+ const low=[];for(let z=0;z<=zc;z+=.5)low.push([60+z*11,Y(z)]);for(let z=zc;z<=30;z+=1)low.push([60+900*Math.exp(-z/8),Y(z)]);
+ s+=geolu4_p('M60 34'+geolu4_line(low).replace('M','L')+`L60 ${Y(30)}Z`,'#ffe2bd',0);
+ s+=geolu4_p(geolu4_line(br.filter(q=>q[0]<=330)),'none',2.5,geolu4_B,geolu4_dash)+geolu4_p(geolu4_line(du.filter(q=>q[0]<340&&q[1]>Y(9))),'none',2.5,geolu4_R,geolu4_dash)+geolu4_p(geolu4_line(low),'none',3.5);
+ s+=geolu4_p('M60 214V34H346','none',1.6)+geolu4_c(60+zc*11,Y(zc),6,'#ffc93c',2);
+ [0,10,20,30].forEach(z=>s+=geolu4_t(52,Y(z)+4,z,{a:'end',s:10}));
+ s+=geolu4_t(195,20,'strength (differential stress) →')+geolu4_t(8,226,'km ↓',{a:'start'})+geolu4_t(215,56,'friction',{a:'start',c:geolu4_B,halo:1})+geolu4_t(286,78,'flow',{a:'start',c:geolu4_R,halo:1})+geolu4_t(64+zc*11+8,Y(zc)+4,'transition',{a:'start',halo:1})+geolu4_t(90,Y(9),'brittle',{s:12})+geolu4_t(118,Y(25),'ductile',{a:'start',s:12});S('geolu4_rheo',s)}
+
+/* cliff: thrust with drag fold */
+{let s=`<rect width="360" height="160" rx="12" fill="#dff1fb"/>`;
+ s+=geolu4_p('M0 160V96L60 60 120 70 190 20 250 34 310 66 360 74V160Z','#4a4f5e',1.5);
+ s+=geolu4_p('M0 112q90-14 170-2t190 8M0 132q90-12 170 0t190 6','none',1.5,'#8a90a0');
+ s+=geolu4_p('M58 132L60 60 120 70 190 20 250 34 310 66 326 74Q260 66 208 78Q150 92 58 132Z','#b9bfca',2);
+ s+=geolu4_p('M64 100Q130 70 186 38Q232 40 300 66M62 116Q134 84 188 56Q240 52 312 70','none',2,'#eef0f5')+geolu4_p('M58 132Q150 92 208 78Q260 66 326 74','none',3.5,'#d23c4a');
+ s+=geolu4_a(150,108,196,92,'#fff',3)+geolu4_t(230,96,'thrust fault',{a:'start',c:'#fff',s:12})+toonAt('j','wow',2,6,.62)+toonAt('d','point',308,4,.6);S('geolu4_cliff',s)}
+
+/* fold anatomy */
+{let s=bg(210);const f=(x,k)=>k+((x-180)**2)/(((x-180)**2)+3600)*90;
+ [['#e8c48a',44],['#b7c4d8',68],['#d99a6c',92]].forEach(([c,k])=>{const a=[],b=[];for(let x=30;x<=330;x+=6){a.push([x,f(x,k)]);b.unshift([x,f(x,k+24)])}s+=geolu4_p(geolu4_line(a.concat(b))+'Z',c,1.5)});
+ s+=geolu4_p('M180 18V192','none',2.5,geolu4_R,geolu4_dash)+geolu4_c(180,44,5,'#ffc93c',2);
+ s+=geolu4_t(186,24,'axial surface',{a:'start',c:geolu4_R})+geolu4_t(172,36,'hinge',{a:'end',halo:1})+geolu4_t(58,104,'limb',{s:12,halo:1})+geolu4_t(304,104,'limb',{s:12,halo:1});
+ s+=geolu4_t(180,206,'three folded layers, seen end-on',{s:10,c:geolu4_D});S('geolu4_fold',s)}
+
+/* four fold attitudes */
+{let s=bg(130);const one=(x,path,axis,name)=>{s+=geolu4_p(path,'none',7,'#d99a6c')+geolu4_p(axis,'none',2,geolu4_R,geolu4_dash)+geolu4_t(x,118,name)};
+ one(48,'M14 86Q48 -6 82 86','M48 24V94','upright');
+ one(136,'M102 90Q154 -10 168 88','M154 34L130 94','inclined');
+ one(224,'M194 92Q284 6 232 92','M250 38L208 96','overturned');
+ one(316,'M286 34Q392 62 286 80','M284 57H352','recumbent');S('geolu4_types',s)}
+
+/* plunging folds map: anticline (V nose north) west, syncline (opens north) east */
+{let s=bg(230,'#eef2e8');const col=['#7a4a3a','#c4824a','#e8c48a','#b7c4d8'];
+ const U=(cx,apex,half,up)=>up?`M${cx-half} 196L${cx-half*.25} ${apex+10}Q${cx} ${apex-12} ${cx+half*.25} ${apex+10}L${cx+half} 196Z`:`M${cx-half} 30L${cx-half*.25} ${180-apex-10}Q${cx} ${180-apex+12} ${cx+half*.25} ${180-apex-10}L${cx+half} 30Z`;
+ /* anticline: outer = youngest, inner = oldest */
+ s+=geolu4_r(12,30,160,166,col[3]);[[2,44,78],[1,76,54],[0,108,30]].forEach(([i,ap,h])=>s+=geolu4_p(U(92,ap,h,1),col[i],1.5));
+ /* syncline: inner = youngest */
+ s+=geolu4_r(188,30,160,166,col[0]);[[1,36,78],[2,68,54],[3,100,30]].forEach(([i,ap,h])=>s+=geolu4_p(U(268,ap,h,0),col[i],1.5));
+ s+=geolu4_t(92,160,'1',{c:'#fff',s:13})+geolu4_t(92,66,'3',{s:13})+geolu4_t(268,56,'4',{s:13})+geolu4_t(268,182,'1',{c:'#fff',s:13});
+ s+=geolu4_t(92,18,'plunging anticline')+geolu4_t(268,18,'plunging syncline')+geolu4_a(180,190,180,44)+geolu4_t(180,36,'N',{s:13});
+ s+=geolu4_t(180,218,'both hinges plunge north',{s:11});S('geolu4_plunge',s)}
+
+/* apparent dip */
+{let s=bg(230);s+=geolu4_r(20,20,320,92,'#f3ecd8',6);
+ s+=geolu4_p('M60 30V104','none',3)+geolu4_t(54,40,'strike',{a:'end',halo:1}).replace('x="54"','x="56"');
+ /* road at a true 30 deg from strike */
+ s+=geolu4_p('M60 100L100 30.7','none',4,geolu4_R)+geolu4_t(108,40,'road, 30° from strike',{a:'start',c:geolu4_R});
+ s+=geolu4_p('M60 68A32 32 0 0 1 77 73','none',1.6)+geolu4_t(68,64,'β',{a:'start',s:13});
+ s+=geolu4_a(200,80,300,80,geolu4_B,3)+geolu4_t(250,100,'true dip direction, 40°',{c:geolu4_B});
+ /* section */
+ s+=geolu4_p('M40 138H330','none',2.5)+geolu4_p('M40 138L240 223','none',4,geolu4_R)+geolu4_p('M40 138L140 222','none',2.5,geolu4_B,geolu4_dash);
+ s+=geolu4_t(252,218,'seen: 23°',{a:'start',c:geolu4_R,s:12})+geolu4_t(146,227,'true 40°',{a:'start',c:geolu4_B,s:12})+geolu4_t(334,132,'ground',{a:'end',s:10});S('geolu4_app',s)}
+
+/* Anderson's three cases */
+{let s=bg(390);
+ const block=(y,name)=>{s+=geolu4_r(70,y+24,220,80,'#e8c48a',0,1.8)+geolu4_t(180,y+16,name,{s:12})};
+ block(0,'σ₁ vertical: normal faults');
+ s+=geolu4_p('M157 24L203 104','none',3,'#d23c4a')+geolu4_a(115,26,115,56,geolu4_R,3.5)+geolu4_t(122,40,'σ₁',{a:'start',c:geolu4_R,s:13})+geolu4_a(66,66,28,66,geolu4_B,3.5)+geolu4_a(294,66,332,66,geolu4_B,3.5)+geolu4_t(40,56,'σ₃',{c:geolu4_B,s:13})+geolu4_a(215,48,236,84)+geolu4_t(248,72,'down',{a:'start'})+geolu4_t(160,98,'60°',{s:12});
+ block(130,'σ₃ vertical: thrust faults');
+ s+=geolu4_p('M111 234L249 154','none',3,'#d23c4a')+geolu4_a(28,196,66,196,geolu4_R,3.5)+geolu4_a(332,196,294,196,geolu4_R,3.5)+geolu4_t(40,186,'σ₁',{c:geolu4_R,s:13})+geolu4_a(105,184,105,158,geolu4_B,3.5)+geolu4_t(112,172,'σ₃',{a:'start',c:geolu4_B,s:13})+geolu4_a(170,178,214,152)+geolu4_t(148,228,'30°',{s:12})+geolu4_t(166,174,'up',{a:'end'});
+ /* map view */
+ s+=geolu4_t(180,262,'σ₂ vertical: strike-slip (map view)',{s:12})+geolu4_r(70,272,220,100,'#d9efc9',0,1.8);
+ s+=geolu4_p('M110 362L250 281','none',3,'#d23c4a')+geolu4_a(28,322,66,322,geolu4_R,3.5)+geolu4_a(332,322,294,322,geolu4_R,3.5)+geolu4_t(40,312,'σ₁',{c:geolu4_R,s:13})+geolu4_a(180,292,180,276,geolu4_B,3).replace(/#1f4f9a/g,geolu4_B)+geolu4_t(188,292,'σ₃',{a:'start',c:geolu4_B,s:13})+geolu4_a(139,328,175,307)+geolu4_a(220,316,184,337)+geolu4_t(150,362,'30° to σ₁',{a:'start'})+geolu4_t(180,386,'arrows on the fault show which way each side moved',{s:10,c:geolu4_D});
+ S('geolu4_and',s)}
+
+/* throw and heave (normal fault 60 deg) */
+{let s=bg(220);
+ const k=1/Math.tan(geolu4_rad(60)),f=y=>140+(y-30)*k;/* fault line */
+ s+=geolu4_p(`M20 60H${f(60)}L${f(200)} 200H20Z`,'#d8d8e4',1.5);
+ s+=geolu4_p(`M${f(130)} 130H340V200H${f(200)}Z`,'#e8e0d0',1.5);
+ s+=geolu4_p(`M20 95H${f(95)}`,'none',9,'#7a4a3a')+geolu4_p(`M${f(165)} 165H340`,'none',9,'#7a4a3a');
+ s+=geolu4_p(`M${f(40)} 40L${f(205)} 205`,'none',3,'#d23c4a');
+ const x1=f(95),x2=f(165);
+ s+=geolu4_p(`M${x1} 95V165`,'none',2.5,geolu4_B,geolu4_dash)+geolu4_p(`M${x1} 165H${x2}`,'none',2.5,'#2b7a47',geolu4_dash);
+ s+=geolu4_t(x1-6,134,'throw',{a:'end',c:geolu4_B,s:12})+geolu4_t((x1+x2)/2,181,'heave',{c:'#2b7a47',s:12,halo:1})+geolu4_a(x1+12,92,x2+12,162)+geolu4_t(x2+14,122,'slip d',{a:'start',s:12,halo:1})+geolu4_t(70,48,'footwall',{s:12})+geolu4_t(286,192,'hanging wall',{s:12})+geolu4_t(346,214,'section, simplified',{a:'end',s:10,c:geolu4_D});S('geolu4_slip',s)}
+
+/* balanced section */
+{let s=bg(250);
+ s+=geolu4_t(12,18,'before: bed length L',{a:'start'})+geolu4_r(20,30,320,60,'#e8c48a')+geolu4_p('M20 30H340','none',4,'#7a4a3a')+geolu4_r(264,30,76,60,'#ffd0a8')+geolu4_t(302,64,'s × h',{s:13});
+ s+=geolu4_t(12,116,'after: pushed in by s',{a:'start'});
+ const top=x=>175-44*Math.max(0,Math.sin((x-40)/204*Math.PI*2-0))**2-44*0;
+ const a=[];for(let x=20;x<=264;x+=4){const u=(x-20)/244;a.push([x,175-46*Math.sin(Math.PI*u)**2])}
+ s+=geolu4_p(geolu4_line(a)+'L264 235H20Z','#e8c48a',1.5)+geolu4_p(geolu4_line(a)+'Z','#ffd0a8',0)+geolu4_p(geolu4_line(a),'none',4,'#7a4a3a')+geolu4_p('M20 175H264','none',1.5,geolu4_D,geolu4_dash)+geolu4_t(142,160,'area A',{s:13,halo:1});
+ s+=geolu4_p('M20 235H340','none',3,'#d23c4a')+geolu4_t(142,248,'detachment',{c:geolu4_R,s:10})+geolu4_a(276,183,276,234)+geolu4_a(276,226,276,176)+geolu4_t(284,210,'h',{a:'start',s:14});
+ s+=geolu4_p('M264 102V172','none',1.5,geolu4_D,geolu4_dash)+geolu4_p('M340 94V172','none',1.5,geolu4_D,geolu4_dash)+geolu4_a(336,112,268,112)+geolu4_t(302,106,'s',{s:14})+geolu4_t(142,196,'width W');S('geolu4_bal',s)}
+
+/* wrong vs right section */
+{let s=bg(120,'#fff7e0');s+=geolu4_p('M30 24H330','none',2.5)+geolu4_p(`M30 24L130 ${24+100*.839}`,'none',3,geolu4_R,geolu4_dash)+geolu4_p(`M30 24L230 ${24+200*.420}`,'none',3,'#2b7a47');
+ s+=geolu4_t(136,112,'Jun: 40°',{a:'start',c:geolu4_R,s:12})+geolu4_t(236,100,'right: 23°',{a:'start',c:'#2b7a47',s:12})+geolu4_t(330,18,'section at 30° to strike',{a:'end',s:10});S('geolu4_wrong',s)}
+
+/* coal section: A to drill, alpha = 23.9 deg, to scale */
+{let s=bg(140);const k=.55,x0=40,x1=x0+400*k,y0=26,y1=y0+177*k;
+ s+=geolu4_p('M20 26H340','none',2.5)+geolu4_p(`M${x0} ${y0}L${x0+440*k} ${y0+440*.442*k}`,'none',7,'#2a2a30')+geolu4_p(`M${x1} ${y0}V${y1}`,'none',3,geolu4_B,geolu4_dash)+geolu4_r(x1-7,y0-12,14,12,'#ffc93c');
+ s+=geolu4_t(x0,18,'A')+geolu4_t(x1,11,'drill')+geolu4_t(150,18,'400 m')+geolu4_t(x1+8,70,'depth ?',{a:'start',c:geolu4_B,s:12})+geolu4_t(108,44,'α',{s:14})+geolu4_t(130,96,'coal',{s:12})+geolu4_t(16,132,'section A–B, to scale',{a:'start',s:10,c:geolu4_D});S('geolu4_coal',s)}
+
+/* BC structure map */
+{const X=lo=>20+(lo+139.2)*12.6,Y=la=>14+(60-la)*24,poly=a=>geolu4_line(a.map(([p,q])=>[X(p),Y(q)]))+'Z',ln=a=>geolu4_line(a.map(([p,q])=>[X(p),Y(q)]));
+ let h=bg(300,'#cfe8fb')+`<path d="${poly([[-141,61],[-139.5,59.9],[-137.6,59.1],[-136,58.2],[-134.6,56.9],[-133.2,55.7],[-131.6,55],[-130.3,54.6],[-127,54],[-124,50.5],[-123.1,49.1],[-122.6,48.3],[-124.7,48.4],[-124.4,47.9],[-108,47.9],[-108,61]])}" fill="#e4e0d6"/>`;
+ h+=geolu4_p(poly([[-139,60],[-120,60],[-120,53.8],[-118.6,52.9],[-117.6,52.2],[-116.25,51.45],[-115.6,50.85],[-114.7,50.1],[-114.6,49.6],[-114.05,49],[-123.1,49],[-123.3,49.4],[-124.8,50.1],[-126.5,50.8],[-127.8,51.5],[-128.6,52.8],[-130,53.6],[-130.3,54.6],[-130,55.9],[-131.8,56.7],[-133.4,58.4],[-135.2,59.3],[-136.6,59.1],[-137.6,59.1]]),'#f6e7c1',2)+geolu4_p(poly([[-123.3,48.4],[-124.7,48.6],[-126,49.3],[-127.9,50.1],[-128.4,50.8],[-126.5,50.5],[-125.2,50.1],[-124,49.3]]),'#f6e7c1',2);
+ /* thrust belt */
+ h+=geolu4_p(ln([[-125.5,58.8],[-122.5,56],[-119.5,53.3],[-116.8,51.2],[-114.8,49.3]]),'none',15,'#b7a0d8','opacity=".8"');
+ h+=geolu4_p(poly([[-133.1,54.1],[-132,54.2],[-131.6,54.1],[-131.7,53.6],[-132,53.2],[-131.5,52.6],[-131,52],[-131.4,52.1],[-132.5,52.9],[-132.9,53.5]]),'#f6e7c1',1.5)+geolu4_p(ln([[-134.6,55.8],[-133.4,54.2],[-133.2,53.3],[-131.9,51.8]]),'none',3,'#d23c4a')+geolu4_p(ln([[-121.4,49.2],[-121.9,50.6],[-122.8,52.4]]),'none',3,'#1f4f9a');
+ h+=geolu4_t(X(-132.4),Y(50.6),'Queen',{a:'end',c:geolu4_R})+geolu4_t(X(-132.4),Y(50.05),'Charlotte Fault',{a:'end',c:geolu4_R})+geolu4_t(X(-131.4),Y(51.5),'Haida Gwaii',{s:10,halo:1});
+ h+=geolu4_t(X(-122.9),Y(52.7),'Fraser Fault',{a:'end',c:geolu4_B,halo:1})+geolu4_t(X(-119),Y(55.6),'fold and thrust',{a:'start',halo:1})+geolu4_t(X(-119),Y(55.05),'belt',{a:'start',halo:1});
+ h+=geolu4_p(`M${X(-125.4)} ${Y(49.8)}L${X(-123.1)} ${Y(49.45)}L${X(-114.1)} ${Y(51.05)}`,'none',2,geolu4_K,geolu4_dash)+geolu4_c(X(-123.1),Y(49.45),4,'#ffc93c')+geolu4_c(X(-114.1),Y(51.05),4,'#ffc93c')+geolu4_t(X(-123.1)-4,Y(49.45)+16,'Vancouver',{a:'end',s:10,halo:1})+geolu4_t(X(-114.1)+4,Y(51.05)-8,'Calgary',{s:10,halo:1})+geolu4_t(14,288,'Pacific Ocean',{a:'start',c:'#1f5f8a'})+geolu4_t(346,24,'N ↑',{a:'end'})+geolu4_t(X(-118.6),Y(48.45),'dashed: section below',{s:10});S('geolu4_map',h)}
+
+/* BC section, west to east: five belts; foreland thrusts dip west and join a flat detachment (thin-skinned) */
+{let s=bg(180,'#eaf6fd');
+ const P=[[8,78],[20,62],[32,70],[46,54],[60,68],[70,80],[84,80],[92,58],[104,40],[116,52],[128,34],[140,62],[156,70],[176,66],[196,72],[208,54],[222,46],[234,64],[240,86],[246,66],[260,40],[274,58],[288,36],[302,56],[316,48],[330,78],[352,84]];
+ const zy=x=>{for(let k=1;k<P.length;k++)if(x<=P[k][0]){const [a,b]=P[k-1],[c,d]=P[k];return b+(d-b)*(x-a)/(c-a)}return P[P.length-1][1]};
+ const belt=(x0,x1,f,bot=150)=>{const q=[[x0,zy(x0)]].concat(P.filter(([x])=>x>x0&&x<x1),[[x1,zy(x1)]]);return geolu4_p(geolu4_line(q)+`L${x1} ${bot}L${x0} ${bot}Z`,f,1.5)};
+ s+=belt(8,70,'#9fd3c7')+belt(70,84,'#9fd3c7')+belt(84,142,'#e8a0b0')+belt(142,200,'#b9c9a8')+belt(200,240,'#d8b4e0')+belt(240,330,'#cdbf9e',132)+belt(330,352,'#e8dcb0',132)+geolu4_r(240,132,112,18,'#8b8f9a',0,1.5);
+ s+=`<rect x="70" y="80" width="14" height="10" fill="#7fb8de"/>`;
+ s+=geolu4_p('M144 64L150 150','none',3,'#1f4f9a');
+ [[262,52],[290,46],[318,56]].forEach(([x,y])=>s+=geolu4_p(`M${x-34} 132Q${x-6} 128 ${x} ${y+12}`,'none',2.5,'#d23c4a')+geolu4_p(`M${x-26} 124Q${x-6} 112 ${x-6} ${y+16}`,'none',4,'#8b6f4a'));
+ s+=geolu4_p('M240 132H352','none',3,'#d23c4a')+geolu4_a(250,26,296,26)+geolu4_t(273,19,'sheets moved east',{s:10});
+ [[39,'Insular',''],[113,'Coast','granite'],[168,'Intermontane',''],[223,'Omineca',''],[292,'Foreland','thin-skinned thrusts'],[342,'Plains','']].forEach(([x,a,b])=>s+=geolu4_t(x,164,a,{s:9})+(b?geolu4_t(x,176,b,{s:9,w:600,c:geolu4_D}):''));
+ s+=geolu4_t(150,28,'Fraser Fault',{c:geolu4_B,s:10,halo:1})+geolu4_t(240,102,'Trench',{s:9,halo:1})+geolu4_t(296,146,'detachment',{c:'#fff',s:10})+geolu4_t(77,74,'strait',{s:8,c:'#1f5f8a'})+geolu4_t(10,16,'W',{a:'start',s:13})+geolu4_t(350,16,'E',{a:'end',s:13});S('geolu4_sec',s)}
+
+/* summary flow */
+{const box=(x,y,a,b,f)=>geolu4_r(x,y,104,44,f,8)+geolu4_t(x+52,y+19,a)+geolu4_t(x+52,y+34,b,{s:10,w:600});
+ S('geolu4_sum',bg(170)+box(8,12,'stress','σ on a plane','#ffd0a8')+box(128,12,'strength','c + μσₙ′','#ffe48a')+box(248,12,'fault or fold','break or flow','#f3b7b0')+box(248,108,'geometry','dip, slip, hinge','#e3d3ee')+box(128,108,'section','must balance','#cfe0fa')+box(8,108,'history','how far, how much','#d9efc9')+geolu4_a(113,34,126,34)+geolu4_a(233,34,246,34)+geolu4_a(300,58,300,105)+geolu4_a(247,130,234,130)+geolu4_a(127,130,114,130))}
+
+S('geolu4_clear',`${toonAt('j','cheer',100,10,1.2)}${toonAt('d','happy',170,10,1.2)}<g fill="#ffc93c" stroke="${geolu4_K}" stroke-width="2">${[[40,40],[70,80],[290,35],[320,80]].map(([x,y])=>`<path d="M${x} ${y-14}l4 9 10 1-8 7 3 10-9-6-9 6 3-10-8-7 10-1z"/>`).join('')}</g>`);
+</script>
+</body>
+</html>
