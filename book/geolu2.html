@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Geology U2: Igneous and metamorphic petrology</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=STIX+Two+Text:ital,wght@0,500;1,500&family=Bangers&display=swap">
+<link rel="stylesheet" href="book.css">
+<style>
+/* this chapter only (shared look: book.css) */
+.cover{background:linear-gradient(160deg,#3b1f4a,#a8324a 55%,#ffb45c)}
+.toc9>div{justify-content:flex-start}.toc9 em{margin-left:auto;color:var(--dim);font-style:normal;white-space:nowrap}
+.tblx td,.tblx th{font-family:Inter,sans-serif;font-size:13px}
+.together .blank,.picks button{font-family:Inter,sans-serif;font-size:14px}
+.pg p.t{font-size:15px}
+.geolu2go{display:inline-block;margin-top:6px;font-size:13px;font-weight:700}
+</style>
+</head>
+<body>
+<div id="book">
+
+<!-- 1 -->
+<section class="pg" data-t="Cover">
+ <div class="cm cover">
+  <span class="six">U2</span>
+  <span class="ep">GEOLOGY · UNIVERSITY YEAR 1</span>
+  <h1>Igneous and<br>metamorphic<br>petrology</h1>
+  <p style="color:#1d2433;font-weight:700">Reading a rock's life story</p>
+  <svg class="fig" viewBox="0 0 360 180" id="geolu2_cover"></svg>
+ </div>
+ <div class="quote">A dull grey stone says: “I was 25 km deep and about 500 °C.” How can a rock keep a thermometer and a depth gauge inside it?<small>You will read one on page 18.</small></div>
+ <div class="cast">
+  <div><svg viewBox="0 0 80 80" data-who="j" data-mood="happy"></svg><span><b>Jun</b><br>Finished Geology 12. Now wants numbers, not just names.</span></div>
+  <div><svg viewBox="0 0 80 80" data-who="d" data-mood="point"></svg><span><b>Professor Delta</b><br>A cat shaped like Δ, the sign for “change”. Rocks change a lot.</span></div>
+ </div>
+ <div class="mapc toc9">
+  <div><b>?</b>Get ready<em>p. 2</em></div>
+  <div><b>01</b>Magma chemistry<em>p. 3</em></div>
+  <div><b style="color:var(--blue)">⚙</b>Tech tool: cool a melt<em>p. 7</em></div>
+  <div><b>02</b>Metamorphic facies<em>p. 13</em></div>
+  <div><b style="color:var(--coral)">✦</b>Explore: BC's rock stories<em>p. 22</em></div>
+  <div><b style="color:var(--violet)">✔</b>Review and boss battle<em>p. 23</em></div>
+  <div><b style="color:var(--violet)">⚑</b>Progress check<em>p. 26</em></div>
+ </div>
+ <p style="font-size:13.5px;text-align:center"><a href="geolu1.html">← Chapter U1</a> · <a href="geol13.html">Geology 12 review</a></p>
+ <div class="hint">Swipe left or tap Next to turn the page →</div>
+</section>
+
+<!-- 2 -->
+<section class="pg" data-t="Get ready">
+ <div class="cm"><span class="nar">First lab of the year</span>
+  <div class="say j" data-mood="proud"><div>Granite, basalt, schist. I can name them all. Done!</div></div>
+  <div class="say d" data-mood="point"><div>University asks more: <b>how hot, how deep, how much?</b> Six checks first. <b>Rusty?</b> Follow the links.</div></div></div>
+ <div class="ready"><div class="from">Geology 12 · Bowen</div><h4>1 &nbsp;As basalt magma cools, which mineral usually crystallises first: olivine or quartz?</h4><div class="part"><button class="reveal" data-a="Olivine. Quartz is last.">Show answer</button> <a href="geol2.html#p3">Rusty?</a></div></div>
+ <div class="ready"><div class="from">Geology 12 · texture</div><h4>2 &nbsp;Large crystals mean the magma cooled how?</h4><div class="part"><button class="reveal" data-a="Slowly, usually deep underground.">Show answer</button> <a href="geol2.html#p11">Rusty?</a></div></div>
+ <div class="ready"><div class="from">Geology 12 · silicates</div><h4>3 &nbsp;What shape is the basic unit of a silicate mineral?</h4><div class="part"><button class="reveal" data-a="A tetrahedron: one Si with four O around it.">Show answer</button> <a href="geol1.html#p17">Rusty?</a></div></div>
+ <div class="ready"><div class="from">Geology 12 · metamorphism</div><h4>4 &nbsp;Does a metamorphic rock melt while it forms?</h4><div class="part"><button class="reveal" data-a="No. It changes while staying solid.">Show answer</button> <a href="geol4.html#p4">Rusty?</a></div></div>
+ <div class="ready"><div class="from">Calculus 12 · logs</div><h4>5 &nbsp;Solve <m>ln y = 2</m> for <m>y</m>.</h4><div class="part"><button class="reveal" data-a="#y = e^2 ≈ 7.39#.">Show answer</button> <a href="w2.html#p9">Rusty?</a></div></div>
+ <div class="ready"><div class="from">Calculus 12 · integrals</div><h4>6 &nbsp;What is <m>∫ \frac{1}{x} dx</m> for <m>x</m> &gt; 0?</h4><div class="part"><button class="reveal" data-a="#ln x + C#.">Show answer</button> <a href="w10.html#p7">Rusty?</a></div></div>
+</section>
+
+<!-- 3 -->
+<section class="pg" data-t="01 Magma chemistry" data-ep="1">
+ <div class="strip"><div class="n">01</div><div><small>Episode 1 <span class="stars" data-ep="1"></span></small><h1>Magma chemistry</h1></div></div>
+ <div class="goal"><b>Learning<br>goal</b><div>Classify a magma from its analysis, explain why it is runny or sticky, and calculate how crystallising and melting change it.</div></div>
+ <p class="lead">Chemistry decides whether a volcano pours quietly or explodes, and where metals end up.</p>
+ <div class="cm"><span class="nar">A gravel bar near Squamish, two stones</span>
+  <svg class="fig" viewBox="0 0 360 140" id="geolu2_stones"></svg>
+  <div class="say j" data-mood="confused"><div>One black, one pale. Both came from magma?</div></div>
+  <div class="say d" data-mood="point"><div>Yes. But the magmas had different <b>recipes</b>. A lab reports the recipe as <b>weight percent of oxides</b>.</div></div></div>
+ <div class="think"><div class="tag">Think first</div>
+  <div class="q"><b>1</b><div>Honey and water: which lets a marble sink faster? <button class="reveal" data-a="Water. It is less viscous: it resists flow less.">Answer</button></div></div>
+  <div class="q"><b>2</b><div>Crystals of one kind leave a melt. Does the leftover melt keep the same recipe? <button class="reveal" data-a="No. It loses what the crystals took, and gets richer in the rest.">Answer</button></div></div></div>
+</section>
+
+<!-- 4 TAS -->
+<section class="pg" data-t="01 Oxides and names" data-ep="1">
+ <h2 class="sec">The recipe: oxides</h2>
+ <p class="t">A <b>weight percent (wt%)</b> says how many grams of an oxide are in 100 g of rock. Silica, SiO₂, is the biggest part.</p>
+ <table class="tbl tblx"><tr><th>oxide (wt%, typical)</th><th>basalt</th><th>andesite</th><th>rhyolite</th></tr>
+  <tr><td>SiO₂</td><td>49.5</td><td>59</td><td>73.5</td></tr>
+  <tr><td>MgO</td><td>8</td><td>3</td><td>0.3</td></tr>
+  <tr><td>FeO (all iron)</td><td>10</td><td>6</td><td>2</td></tr>
+  <tr><td>CaO</td><td>11</td><td>6.5</td><td>1.2</td></tr>
+  <tr><td>Na₂O + K₂O</td><td>3</td><td>5</td><td>8.2</td></tr></table>
+ <div class="board"><h4>Exact definitions (by SiO₂)</h4>
+  <b style="color:#ffe48a">Ultramafic</b>: under 45 wt%. <b style="color:#ffe48a">Mafic</b>: 45 to 52.<br>
+  <b style="color:#ffe48a">Intermediate</b>: 52 to 63. <b style="color:#ffe48a">Felsic</b>: over 63.<br>
+  <b style="color:#ffe48a">TAS diagram</b>: plots total alkalis (Na₂O + K₂O) against SiO₂ to name volcanic rocks.</div>
+ <svg class="fig" viewBox="0 0 360 296" id="geolu2_tas"></svg>
+ <div class="cap">TAS diagram (IUGS), lower fields drawn from the published corner points. The alkali-rich (trachy-) fields above are outlined but not named.</div>
+</section>
+
+<!-- 5 structure and viscosity -->
+<section class="pg" data-t="01 Chains and viscosity" data-ep="1">
+ <h2 class="sec">Why silica makes magma sticky</h2>
+ <p class="t">In a melt, tetrahedra link by sharing corner oxygens. A shared oxygen is a <b>bridging</b> oxygen. More bridges make a tangled net that resists flow.</p>
+ <svg class="fig" viewBox="0 0 360 150" id="geolu2_tet"></svg>
+ <div class="box"><h4>NBO/T</h4><div style="font-size:15px"><b>NBO/T</b> = non-bridging oxygens per tetrahedral cation (Si, and Al in tetrahedra). Big value: loose melt. Zero: fully linked net.</div></div>
+ <div class="proof"><h4>Why NBO/T = 2O/T − 4</h4><ol>
+  <li>Each tetrahedron has 4 corners: <m>N</m> loose and <m>4 − N</m> bridging.</li>
+  <li>A loose O counts fully. A bridging O is shared, so it counts half: <m>\frac{O}{T} = N + \frac{4 − N}{2} = 2 + \frac{N}{2}</m></li>
+  <li>Solve for <m>N</m>: <m>N = 2\frac{O}{T} − 4</m></li></ol><div class="qed">∎</div></div>
+ <table class="tbl tblx"><tr><th>lava</th><th>erupts near</th><th>viscosity η (Pa·s), rough</th></tr>
+  <tr><td>basalt</td><td>1200 °C</td><td>10 to 100</td></tr>
+  <tr><td>andesite</td><td>1000 °C</td><td>10³ to 10⁵</td></tr>
+  <tr><td>rhyolite</td><td>800 °C</td><td>10⁸ or more</td></tr></table>
+ <div class="see"><b>Check</b> Forsterite Mg₂SiO₄: O/T = 4, so NBO/T = 4 (lone tetrahedra). Quartz SiO₂: O/T = 2, so NBO/T = 0.</div>
+ <div class="side tip"><b>Water</b><span>Dissolved water breaks bridges. It makes melt runnier and lowers its melting point.</span></div>
+ <div class="cm"><div class="say j" data-mood="wow"><div>So sticky lava traps gas, then bursts. That is why rhyolite can explode!</div></div></div>
+</section>
+
+<!-- 6 phase diagram -->
+<section class="pg" data-t="01 How we know: melting experiments" data-ep="1">
+ <h2 class="sec">How we know: cooking melts</h2>
+ <p class="t">From about 1915, <b>N. L. Bowen</b> melted mixtures, froze them fast, and looked at what was inside. Here is a classic two-mineral system: <b>diopside</b> (a pyroxene) and <b>anorthite</b> (Ca plagioclase), at surface pressure.</p>
+ <svg class="fig" viewBox="0 0 360 270" id="geolu2_di"></svg>
+ <div class="cap">Simplified from the measured diagram. Diopside melts at 1391 °C, anorthite at 1553 °C.</div>
+ <div class="board"><h4>Exact definitions</h4>
+  <b style="color:#ffe48a">Liquidus</b>: above it, all liquid.<br>
+  <b style="color:#ffe48a">Solidus</b>: below it, all solid.<br>
+  <b style="color:#ffe48a">Eutectic</b>: the lowest melting mixture, here 58% diopside + 42% anorthite at 1274 °C.<br>
+  <b style="color:#ffe48a">Lever rule</b>: <m>f_L = \frac{C_S − C_0}{C_S − C_L}</m></div>
+ <div class="proof"><h4>Why the lever rule is true</h4><ol>
+  <li>Anorthite in the whole = in the liquid + in the crystals.</li>
+  <li><m>C_0 = f_L C_L + (1 − f_L) C_S</m></li>
+  <li>Solve for the liquid fraction <m>f_L</m>.</li></ol><div class="qed">∎</div></div>
+ <p class="t"><m>C_0</m> is the whole mixture, <m>C_L</m> the liquid, <m>C_S</m> the crystals, all in % anorthite.</p>
+</section>
+
+<!-- 7 tool -->
+<section class="pg tool" data-t="01 Tool: cool a melt" data-ep="1">
+ <div class="strip"><div class="n">⚙</div><div><small>Simulation</small><h1>Cool a melt</h1></div></div>
+ <p class="t">Pick a mixture. Then lower the temperature and watch the crystals appear.</p>
+ <svg class="fig" viewBox="0 0 360 330" id="geolu2_sim"></svg>
+ <label for="geolu2C">anorthite in the mixture: <span id="geolu2Cv">70</span>%</label>
+ <input type="range" id="geolu2C" min="0" max="100" step="1" value="70">
+ <label for="geolu2T">temperature: <span id="geolu2Tv">1420</span> °C</label>
+ <input type="range" id="geolu2T" min="1200" max="1600" step="2" value="1420">
+ <div class="read">
+  <div>what is there<b id="geolu2S">liquid + anorthite</b></div>
+  <div>liquid fraction<b id="geolu2F">75%</b></div>
+  <div>anorthite in liquid<b id="geolu2L">60%</b></div>
+  <div>crystal fraction<b id="geolu2X">25%</b></div></div>
+ <div class="cm"><div class="say j" data-mood="wow"><div>The liquid always slides down toward 42%, then freezes all at once at 1274 °C.</div></div></div>
+</section>
+
+<!-- 8 fractional crystallisation -->
+<section class="pg" data-t="01 Fractional crystallisation" data-ep="1">
+ <h2 class="sec">Take the crystals away</h2>
+ <p class="t">If crystals sink or are left behind, they stop reacting with the melt. This is <b>fractional crystallisation</b>.</p>
+ <div class="box"><h4>How fast do crystals sink?</h4><div style="font-size:15px">Weight minus buoyancy balances drag, giving <b>Stokes' law</b>: <m>v = \frac{2 Δρ g r^2}{9 η}</m> (small slow spheres; <m>Δρ</m> = density difference, <m>r</m> = radius).</div></div>
+ <div class="see"><b>See</b> Olivine, <m>r</m> = 1 mm, <m>Δρ</m> = 600 kg/m³. In basalt (<m>η</m> = 100 Pa·s), <m>v</m> ≈ 1.3 × 10⁻⁵ m/s, about 1 m a day. In a melt with <m>η</m> = 10⁸ Pa·s: under 1 mm a year.</div>
+ <p class="t">A <b>partition coefficient</b> <m>D</m> = (amount of an element in crystals) ÷ (amount in melt). <m>D</m> &gt; 1: <b>compatible</b>, likes the crystals. <m>D</m> &lt; 1: <b>incompatible</b>, stays in the melt.</p>
+ <div class="board"><h4>Rayleigh law</h4><m>C_L = C_0 F^{D − 1}</m><br><small><m>F</m> = fraction of the magma still liquid, <m>C_0</m> = starting amount, <m>D</m> constant.</small></div>
+ <div class="proof"><h4>Why: a short integral</h4><ol>
+  <li>Liquid mass <m>M</m> holds <m>C_L M</m> of the element.</li>
+  <li>A thin slice <m>dM</m> of crystals carries <m>D C_L dM</m> away, so <m>d(C_L M) = D C_L dM</m>.</li>
+  <li>Product rule on the left: <m>M dC_L = (D − 1) C_L dM</m>.</li>
+  <li>Integrate (<a href="w10.html#p7">∫ 1/x</a>): <m>ln \frac{C_L}{C_0} = (D − 1) ln F</m>.</li></ol><div class="qed">∎</div></div>
+ <svg class="fig" viewBox="0 0 360 220" id="geolu2_ray"></svg>
+ <div class="cap">Amount in the melt compared with the start, for Rb-like (D = 0) and Ni-like (D = 7) behaviour. Values of D are illustrations.</div>
+</section>
+
+<!-- 9 birth of magma -->
+<section class="pg" data-t="01 Where melt is born" data-ep="1">
+ <h2 class="sec">Where melt is born</h2>
+ <p class="t">The mantle melts mostly without extra heat: rising rock loses pressure faster than it loses temperature (<a href="geol8.html#p17">three ways to melt</a>).</p>
+ <svg class="fig" viewBox="0 0 360 250" id="geolu2_melt"></svg>
+ <div class="cap">Dry mantle solidus: the lab fit <m>T = 1121 + 133P − 5.1P^2</m> (Hirschmann, 2000). The rising-mantle line <m>T = 1350 + 15P</m> is a model choice.</div>
+ <div class="see"><b>See</b> The lines cross where <m>5.1P^2 − 118P + 229 = 0</m>, so <m>P</m> ≈ 2.1 GPa. With density 3300 kg/m³, that is about 65 km down.</div>
+ <div class="box"><h4>Batch melting</h4><div style="font-size:15px">Melt a fraction <m>F</m> and keep it touching the rock until it leaves. Mass balance <m>C_0 = F C_L + (1 − F) D C_L</m> gives <m>C_L = \frac{C_0}{D + F(1 − D)}</m>.</div></div>
+ <div class="see"><b>See</b> <m>D</m> = 0.01, <m>F</m> = 0.10: <m>C_L ÷ C_0 = 1 ÷ 0.109</m> ≈ 9. A little melting concentrates an incompatible element about 9 times.</div>
+</section>
+
+<!-- 10 examples 1-3 -->
+<section class="pg" data-t="01 Examples 1–3" data-ep="1">
+ <div class="ex"><h4><span>Example 1</span>A lava has SiO₂ 49.5, Na₂O 2.4, K₂O 0.6, MgO 8.0, FeO 10.0 wt% (made-up analysis). Name it and find its Mg number. Molar masses: MgO 40.30, FeO 71.84.</h4><div class="sol">
+  <b>Solution</b>Alkalis = 2.4 + 0.6 = 3.0. At SiO₂ 49.5 this is in the <b>basalt</b> field.
+  <span class="why">Read the point (49.5, 3.0) on the TAS diagram.</span>
+  Moles: MgO 8.0 ÷ 40.30 = 0.199. FeO 10.0 ÷ 71.84 = 0.139.
+  <span class="why">Change grams to moles first.</span>
+  Mg number = 100 × 0.199 ÷ (0.199 + 0.139) ≈ 59.
+  <span class="why">Fresh mantle melts are about 70, so this magma has probably lost some olivine.</span>
+  <div class="ans">basalt, Mg number 59</div></div></div>
+ <div class="ex"><h4><span>Example 2</span>A melt with 70% anorthite cools to 1350 °C, where the liquid has 50% anorthite. How much is liquid? What happens at 1274 °C?</h4><div class="sol">
+  <b>Solution</b><m>f_L = \frac{100 − 70}{100 − 50} = \frac{30}{50} = 0.60</m>
+  <span class="why">The crystals are pure anorthite, so <m>C_S = 100</m>.</span>
+  Just above 1274 °C: <m>f_L = \frac{30}{58} ≈ 0.52</m>.
+  <span class="why">That last half freezes at one temperature, as diopside and anorthite together.</span>
+  <div class="ans">60% liquid at 1350 °C; 52% freezes at the eutectic</div></div></div>
+ <div class="ex"><h4><span>Example 3</span>A magma has 300 ppm Ni. Crystals remove Ni with <m>D</m> = 7 (illustration). How much Ni is left when 10% has crystallised?</h4><div class="sol">
+  <b>Solution</b><m>F = 0.90</m>, so <m>C_L = 300 × 0.90^6</m>.
+  <span class="why">The power is D − 1 = 6.</span>
+  <m>0.90^6 = 0.531</m>, so <m>C_L ≈ 159</m> ppm.
+  <span class="why">ppm means grams per million grams.</span>
+  <div class="ans">about 160 ppm: nearly half gone after only 10%</div></div></div>
+</section>
+
+<!-- 11 practice 1 -->
+<section class="pg" data-t="01 Practice and mistakes" data-ep="1">
+ <div class="prob"><h4>Problem 1 &nbsp;Melt detective</h4><div class="parts">
+  <div class="part">(1) SiO₂ = 68 wt%: mafic, intermediate or felsic? <button class="reveal" data-a="Felsic (over 63).">Answer</button></div>
+  <div class="part">(2) Find NBO/T for a chain silicate with Si₂O₆. <button class="reveal" data-a="#O/T = 6 ÷ 2 = 3#, so #2 × 3 − 4 = 2#.">Answer</button></div>
+  <div class="part">(3) 30% anorthite, 1320 °C: liquid has 30% anorthite. How much is crystal? <button class="reveal" data-a="The point is on the liquidus, so 0%: the first diopside is just forming.">Answer</button></div>
+  <div class="part">(4) An element with <m>D = 0</m>. What is <m>C_L ÷ C_0</m> at <m>F = 0.25</m>? <button class="reveal" data-a="#0.25^{−1} = 4#.">Answer</button></div>
+  <div class="part">(5) Crystal radius doubles. What happens to the Stokes speed? <button class="reveal" data-a="It becomes 4 times faster, because #v# goes with #r^2#.">Answer</button></div></div></div>
+ <div class="cm"><span class="nar">Jun reads the lever backwards</span>
+  <div class="say j" data-mood="proud"><div>70% mixture, liquid at 60, crystals at 100. Liquid = 10 ÷ 40 = 25%!</div></div>
+  <div class="say d shout" data-mood="facepalm"><div><span class="sfx">Clonk!</span> You used the arm on your own side.</div></div></div>
+ <svg class="fig" viewBox="0 0 360 110" id="geolu2_lever"></svg>
+ <div class="warn"><h4>Common mistake: the wrong arm</h4>
+  <p class="no"><m>f_L = (C_0 − C_L) ÷ (C_S − C_L) = 10 ÷ 40</m></p>
+  <p class="yes">Liquid uses the <b>far</b> arm: <m>(100 − 70) ÷ 40 = 0.75</m>.</p>
+  <p style="font-size:14.5px">Tiny check: <m>0.75 × 60 + 0.25 × 100 = 70</m>. <b>Rule:</b> the mixture near the liquid end is mostly liquid.</p></div>
+</section>
+
+<!-- 12 together -->
+<section class="pg" data-t="01 Together: a cooling chamber" data-ep="1">
+ <div class="together"><div class="tag">Together</div>
+  <p><b>Goal:</b> find the liquid left in a chamber with 80% anorthite at 1420 °C, and its Rb. Plan: read the liquid, use the lever, then Rayleigh.</p>
+  <p style="font-size:14px">At 1420 °C the liquid has 60% anorthite. Start: Rb = 10 ppm, <m>D</m> = 0 (made-up chamber).</p>
+  <p><b>1</b> Crystals are pure anorthite, <m>C_S</m> = <span class="blank" data-k="100%" data-h="Pure anorthite is all anorthite."></span></p>
+  <p><b>2</b> Liquid fraction <m>\frac{100 − 80}{100 − 60}</m> = <span class="blank" data-k="0.50" data-h="20 divided by 40."></span></p>
+  <p><b>3</b> Rayleigh power <m>D − 1</m> = <span class="blank" data-k="−1" data-h="D is 0 here."></span></p>
+  <p><b>4</b> Rb in the liquid <m>10 × 0.50^{−1}</m> = <span class="blank" data-k="20 ppm" data-h="A power of −1 means divide by F."></span></p>
+  <div class="picks"><button>0.50</button><button>5 ppm</button><button>100%</button><button>0.80</button><button>20 ppm</button><button>1</button><button>−1</button></div>
+  <p class="done">Half the liquid, double the Rb. Incompatible elements pile up in the last melt.</p></div>
+ <div class="further"><div class="tag">Think further</div>
+  <p>Granite pegmatites often carry rare elements such as lithium. Use <m>D</m> to say why.</p>
+  <div class="part"><button class="reveal" data-a="Those elements have #D# below 1, so each crystallisation step leaves them behind. The very last, small, watery melt is rich in them.">Show idea</button></div></div>
+ <div class="cm"><div class="say j" data-mood="happy"><div>So the last drop of magma is where the treasure collects.</div></div>
+  <div class="say d" data-mood="point"><div>Often, yes. Now let us cook solid rock instead.</div></div></div>
+</section>
+
+<!-- 13 ep2 -->
+<section class="pg" data-t="02 Metamorphic facies" data-ep="2">
+ <div class="strip"><div class="n">02</div><div><small>Episode 2 <span class="stars" data-ep="2"></span></small><h1>Metamorphic facies</h1></div></div>
+ <div class="goal"><b>Learning<br>goal</b><div>Use minerals to find the pressure and temperature a rock reached, and tell what tectonic setting it records.</div></div>
+ <p class="lead">A metamorphic rock is a solid-state diary. Its minerals record depth and heat (<a href="geol4.html#p7">grade, first look</a>).</p>
+ <div class="cm"><span class="nar">A road cut in the interior of BC</span>
+  <svg class="fig" viewBox="0 0 360 150" id="geolu2_cut"></svg>
+  <div class="say j" data-mood="wow"><div>Red garnets! Stuck in shiny rock like raisins in a bun.</div></div>
+  <div class="say d" data-mood="point"><div>Each one grew while the rock stayed <b>solid</b>. Its chemistry is a clue.</div></div></div>
+ <div class="think"><div class="tag">Think first</div>
+  <div class="q"><b>1</b><div>Diamond and graphite are both carbon. Which needs high pressure? <button class="reveal" data-a="Diamond: it is denser.">Answer</button></div></div>
+  <div class="q"><b>2</b><div>Squeeze harder. Do atoms prefer a packing with larger or smaller volume? <button class="reveal" data-a="Smaller volume: the denser mineral.">Answer</button></div></div></div>
+</section>
+
+<!-- 14 facies diagram -->
+<section class="pg" data-t="02 The facies map" data-ep="2">
+ <h2 class="sec">A map of pressure and temperature</h2>
+ <div class="board"><h4>Exact definition</h4>
+  A <b style="color:#ffe48a">metamorphic facies</b> is a set of mineral assemblages that form in a certain range of pressure (P) and temperature (T), for any starting rock. (Pentti Eskola, 1915–1920)</div>
+ <svg class="fig" viewBox="0 0 360 340" id="geolu2_fac"></svg>
+ <div class="cap">Boundaries are broad in nature and approximate here. Pressure increases downward, like depth. 1 GPa is about 36 km of crust.</div>
+ <table class="tbl tblx"><tr><th>path</th><th>°C per km</th><th>setting</th></tr>
+  <tr><td><b style="color:#2f7de1">blue</b></td><td>about 7</td><td>subduction: cold slab goes down fast</td></tr>
+  <tr><td><b style="color:#2f8f5a">green</b></td><td>about 18</td><td>mountain building (regional)</td></tr>
+  <tr><td><b style="color:#d23c4a">red</b></td><td>about 90</td><td>contact: next to hot magma</td></tr></table>
+</section>
+
+<!-- 15 minerals -->
+<section class="pg" data-t="02 Index minerals" data-ep="2">
+ <h2 class="sec">Who lives where</h2>
+ <p class="t">Facies are named after what happens to <b>basalt</b> (a mafic rock).</p>
+ <table class="tbl tblx"><tr><th>facies</th><th>key minerals in mafic rock</th></tr>
+  <tr><td><b>greenschist</b></td><td>chlorite, actinolite, epidote, albite</td></tr>
+  <tr><td><b>amphibolite</b></td><td>hornblende, plagioclase</td></tr>
+  <tr><td><b>granulite</b></td><td>orthopyroxene, clinopyroxene, plagioclase</td></tr>
+  <tr><td><b>blueschist</b></td><td>glaucophane (blue amphibole), lawsonite or epidote</td></tr>
+  <tr><td><b>eclogite</b></td><td>red garnet, green omphacite; no plagioclase</td></tr></table>
+ <svg class="fig" viewBox="0 0 360 130" id="geolu2_thin"></svg>
+ <div class="cap">Cartoon hand samples, not to scale.</div>
+ <h2 class="sec">Mud keeps a finer diary</h2>
+ <p class="t">In 1893 and 1912 <b>George Barrow</b> mapped new minerals appearing, one by one, in Scottish mudstones. A line where one first appears is an <b>isograd</b>.</p>
+ <svg class="fig" viewBox="0 0 360 110" id="geolu2_barrow"></svg>
+ <div class="box"><h4>Index mineral</h4><div style="font-size:15px">A mineral that marks a grade. Its first appearance means the rock crossed a certain P–T condition, given the right rock chemistry.</div></div>
+</section>
+
+<!-- 16 Al2SiO5 -->
+<section class="pg" data-t="02 How we know: three twins" data-ep="2">
+ <h2 class="sec">How we know: three twins</h2>
+ <p class="t"><b>Kyanite, andalusite and sillimanite</b> all have the formula Al₂SiO₅. They are <b>polymorphs</b>: same recipe, different crystal structure. Experiments squeeze and heat them to find which one survives.</p>
+ <svg class="fig" viewBox="0 0 360 260" id="geolu2_als"></svg>
+ <div class="cap">After Holdaway (1971). The triple point, about 501 °C and 0.376 GPa (±20 °C, ±0.03 GPa), is still debated.</div>
+ <table class="tbl tblx"><tr><th>mineral</th><th>volume V (cm³/mol)</th><th>entropy S (J/mol·K)</th></tr>
+  <tr><td>kyanite</td><td>44.2</td><td>83</td></tr>
+  <tr><td>andalusite</td><td>51.5</td><td>91</td></tr>
+  <tr><td>sillimanite</td><td>49.9</td><td>95</td></tr></table>
+ <div class="cap">Rounded room-temperature values. <b>Entropy</b> measures how spread out energy and arrangements are.</div>
+ <div class="side"><b>Read it</b><span>Kyanite is densest (smallest V): high P. Sillimanite has the most entropy: high T. Andalusite is bulkiest: low P.</span></div>
+ <div class="cm"><div class="say j" data-mood="wow"><div>So finding kyanite already tells me the rock was under pressure.</div></div></div>
+</section>
+
+<!-- 17 Clapeyron -->
+<section class="pg" data-t="02 Why the lines slope" data-ep="2">
+ <h2 class="sec">Why the lines slope</h2>
+ <p class="t">Nature picks the phase with the lowest <b>Gibbs free energy</b> <m>G</m> (<a href="chemu7.html#p10">chemistry U7</a>). On a boundary, both phases have the same <m>G</m>.</p>
+ <div class="board"><h4>Clapeyron equation</h4><m>\frac{dP}{dT} = \frac{ΔS}{ΔV}</m><br><small>Δ = (the new phase) − (the old phase).</small></div>
+ <div class="proof"><h4>Why it is true</h4><ol>
+  <li>For each phase, a small step changes <m>G</m> by <m>dG = V dP − S dT</m> (two <a href="u9.html#p11">partial derivatives</a>).</li>
+  <li>Stay on the boundary: both change equally. <m>V_1 dP − S_1 dT = V_2 dP − S_2 dT</m></li>
+  <li>Collect: <m>ΔV dP = ΔS dT</m></li></ol><div class="qed">∎</div></div>
+ <svg class="fig" viewBox="0 0 360 180" id="geolu2_g"></svg>
+ <div class="cap">Sketch at one pressure: G falls as T rises, faster for the phase with more entropy. The crossing is the boundary.</div>
+ <div class="see"><b>Check</b> Kyanite → sillimanite: <m>ΔS</m> = 95 − 83 = 12 J/(mol·K). <m>ΔV</m> = 49.9 − 44.2 = 5.7 cm³/mol = 5.7 × 10⁻⁶ m³/mol. J/m³ = Pa, so the slope = 2.1 × 10⁶ Pa/K = 2.1 MPa per degree, close to the diagram.</div>
+ <div class="side"><b>Honest note</b><span>Andalusite → sillimanite gives 4 J/(mol·K) ÷ (−1.6 × 10⁻⁶ m³/mol) = −2.5 MPa/K. The sign is right; the measured line is gentler (about −1.4), because S and V shift with T.</span></div>
+</section>
+
+<!-- 18 thermometer -->
+<section class="pg" data-t="02 A thermometer in a rock" data-ep="2">
+ <h2 class="sec">A thermometer in a rock</h2>
+ <p class="t">Where garnet touches biotite, the two swap Fe and Mg. How they share depends on temperature. After cooling, the split stays frozen in.</p>
+ <svg class="fig" viewBox="0 0 360 150" id="geolu2_swap"></svg>
+ <div class="board"><h4>Garnet–biotite thermometer</h4>
+  <m>K = \frac{(\t{Mg}/\t{Fe})_{garnet}}{(\t{Mg}/\t{Fe})_{biotite}}</m><br>
+  <m>ln K = 0.782 − \frac{2147}{T}</m><br>
+  <small><m>T</m> in kelvin. Ferry and Spear (1978) measured <m>ln K = 0.782 − 2109/T</m> at 0.2 GPa; their pressure term turns 2109 into 2147 at 0.6 GPa. <m>K</m> uses mole amounts.</small></div>
+ <div class="see"><b>See</b> <m>K</m> = 0.13: <m>ln K</m> = −2.04, so <m>T = 2147 ÷ (0.782 + 2.04)</m> ≈ 761 K ≈ 490 °C.</div>
+ <div class="box"><h4>And a depth gauge</h4><div style="font-size:15px">A reaction with a <b>large ΔV</b> reacts strongly to pressure, so it makes a good <b>barometer</b>. One with a small ΔV and large ΔS makes a good <b>thermometer</b>. Together: <b>thermobarometry</b>.</div></div>
+ <div class="side tip"><b>Limits</b><span>Good to perhaps ±50 °C. It assumes the two minerals were in balance and simple in chemistry.</span></div>
+ <div class="cm"><div class="say j" data-mood="wow"><div>That is the grey stone from the cover, confessing its temperature!</div></div></div>
+</section>
+
+<!-- 19 PTt -->
+<section class="pg" data-t="02 Pressure–temperature–time" data-ep="2">
+ <h2 class="sec">The rock's journey</h2>
+ <p class="t">A rock does not sit at one point. It follows a <b>P–T–t path</b>: pressure and temperature through time. Minerals mostly record the hottest stage.</p>
+ <svg class="fig" viewBox="0 0 360 250" id="geolu2_path"></svg>
+ <div class="cap">Sketch of a collision path (schematic, not data). It is called “clockwise” because of how it looks with pressure drawn upward.</div>
+ <table class="tbl tblx"><tr><th>stage</th><th>what happens</th></tr>
+  <tr><td><b>1 burial</b></td><td>rock is stacked deeper fast; P rises first</td></tr>
+  <tr><td><b>2 heating</b></td><td>heat catches up slowly; peak T</td></tr>
+  <tr><td><b>3 uplift</b></td><td>erosion and faults remove the load; P falls, then T</td></tr></table>
+ <div class="box"><h4>Why heat lags</h4><div style="font-size:15px">Heat spreads by conduction. Time is about <m>t ≈ \frac{L^2}{κ}</m>, with <m>κ</m> ≈ 10⁻⁶ m²/s for rock. For <m>L</m> = 30 km: about 29 million years. For 1 km beside a magma body: about 32,000 years.</div></div>
+ <div class="cm"><div class="say d" data-mood="point"><div>Burial can be quick. Warming is slow. That is why the path loops.</div></div></div>
+</section>
+
+<!-- 20 examples 4-6 -->
+<section class="pg" data-t="02 Examples 4–6" data-ep="2">
+ <div class="ex"><h4><span>Example 4</span>A rock records 0.9 GPa and 600 °C. How deep was it, and what thermal gradient is that? Use density 2800 kg/m³.</h4><div class="sol">
+  <b>Solution</b><m>z = \frac{P}{ρ g} = \frac{0.9 × 10^9}{2800 × 9.8}</m> ≈ 33,000 m.
+  <span class="why">Pressure from a column of rock is P = ρgz.</span>
+  Gradient ≈ 600 ÷ 33 ≈ 18 °C/km.
+  <span class="why">Surface temperature is small beside 600, so we ignore it.</span>
+  <div class="ans">about 33 km; a mountain-building (amphibolite) setting</div></div></div>
+ <div class="ex"><h4><span>Example 5</span>From the triple point (500 °C, 0.38 GPa), find the pressure on the kyanite–sillimanite line at 700 °C.</h4><div class="sol">
+  <b>Solution</b><m>ΔP = 2.1</m> MPa/K × 200 K = 420 MPa.
+  <span class="why">A 200 °C change is a 200 K change. We treat the slope as constant.</span>
+  <m>P = 0.38 + 0.42 = 0.80</m> GPa.
+  <div class="ans">about 0.8 GPa</div></div></div>
+ <div class="ex"><h4><span>Example 6</span>Garnet has Mg/Fe = 0.12 and the biotite touching it has 0.80 (made-up). Find T at 0.6 GPa.</h4><div class="sol">
+  <b>Solution</b><m>K = 0.12 ÷ 0.80 = 0.15</m>, <m>ln K</m> = −1.897.
+  <span class="why">Garnet on top, biotite underneath.</span>
+  <m>T = \frac{2147}{0.782 + 1.897}</m> ≈ 801 K.
+  <span class="why">Rearranged from ln K = 0.782 − 2147/T.</span>
+  <div class="ans">801 − 273 ≈ 530 °C</div></div></div>
+</section>
+
+<!-- 21 practice 2 -->
+<section class="pg" data-t="02 Practice and mistakes" data-ep="2">
+ <div class="prob"><h4>Problem 2 &nbsp;Read the rock</h4><div class="parts">
+  <div class="part">(1) Basalt now has glaucophane. Which facies and setting? <button class="reveal" data-a="Blueschist: high P, low T, so subduction.">Answer</button></div>
+  <div class="part">(2) Limestone next to a pluton becomes marble. Which facies family? <button class="reveal" data-a="Hornfels (contact): low P, high T.">Answer</button></div>
+  <div class="part">(3) A schist has sillimanite. High or low grade? <button class="reveal" data-a="High grade: sillimanite is the high-temperature twin.">Answer</button></div>
+  <div class="part">(4) Depth of 1.5 GPa at 36 km per GPa? <button class="reveal" data-a="#1.5 × 36 = 54# km.">Answer</button></div>
+  <div class="part">(5) <m>ΔS</m> = 20 J/(mol·K), <m>ΔV</m> = 1 × 10⁻⁵ m³/mol. Slope? <button class="reveal" data-a="#20 ÷ 10^{−5} = 2 × 10^6# Pa/K = 2 MPa/K.">Answer</button></div></div></div>
+ <div class="cm"><span class="nar">Jun sorts the rock box</span>
+  <div class="say j" data-mood="proud"><div>This one is white marble. So it cannot be greenschist facies. It is not green!</div></div>
+  <div class="say d shout" data-mood="facepalm"><div><span class="sfx">Meow no!</span> A facies is a P–T window, not a colour.</div></div></div>
+ <div class="warn"><h4>Common mistake: facies = rock name</h4>
+  <p class="no">Every rock in the greenschist facies is a green schist.</p>
+  <p class="yes">Different starting rocks in the same window give different minerals.</p>
+  <p style="font-size:14.5px">Tiny check: at 400 °C and 0.5 GPa, basalt gives chlorite + actinolite, mudstone gives phyllite or schist, limestone gives marble. <b>Rule:</b> facies tells conditions, the protolith (parent rock) tells ingredients.</p></div>
+ <div class="further"><div class="tag">Think further</div>
+  <p>Why do blueschists survive at all? Heating them on the way up should destroy them.</p>
+  <div class="part"><button class="reveal" data-a="They must come up quickly or stay cold, before heat can catch up. Reactions are slow in cold, dry rock.">Show idea</button></div></div>
+</section>
+
+<!-- 22 explore -->
+<section class="pg explore" data-t="Explore: BC's rock stories">
+ <div class="strip"><div class="n">✦</div><div><small>Explore &amp; connect · BC and First Peoples</small><h1>Glass, blue rock and deep crust</h1></div></div>
+ <svg class="fig" viewBox="0 0 360 300" id="geolu2_bc"></svg>
+ <div class="cap">Simplified map, places approximate.</div>
+ <div class="box"><h4>Obsidian from Mount Edziza</h4><div style="font-size:15px">Mount Edziza, in Tahltan territory, is a source of <b>obsidian</b>: glass from silica-rich lava. Indigenous peoples made blades and points from it and traded it widely in the northwest, long before Europeans arrived.<br><small style="color:var(--dim)">Sources: Royal BC Museum; BC Parks, Mount Edziza Park.</small></div></div>
+ <p class="t"><b>Why glass?</b> Very viscous lava moves atoms so slowly that, on cooling, crystals have no time to grow. A broken edge is extremely sharp.</p>
+ <table class="tbl tblx"><tr><th>place</th><th>rock story</th></tr>
+  <tr><td><b>Pinchi Lake</b> area (central BC)</td><td>lawsonite–glaucophane blueschist (eclogite blocks nearby): an old subduction zone, about 220 million years ago</td></tr>
+  <tr><td><b>Shuswap</b> complex (southeast)</td><td>deep crust with sillimanite, later lifted up</td></tr>
+  <tr><td><b>Coast Mountains</b></td><td>huge granitic batholiths, with contact and regional metamorphism around them</td></tr></table>
+ <div class="think"><div class="tag">Think first</div>
+  <div class="q"><b>1</b><div>Blueschist is found far inland. What does it say about BC's past coast? <button class="reveal" data-a="A plate once sank there. The continent has grown westward since, by adding terranes.">Answer</button></div></div></div>
+</section>
+
+<!-- 23 summary -->
+<section class="pg review" data-t="Review: summary">
+ <div class="strip"><div class="n">✔</div><div><small>Chapter U2 · Petrology</small><h1>Review</h1></div></div>
+ <div class="board"><h4>Delta's summary</h4>
+  <p><m>\t{NBO/T} = 2\frac{O}{T} − 4</m></p>
+  <p><m>f_L = \frac{C_S − C_0}{C_S − C_L}</m></p>
+  <p><m>C_L = C_0 F^{D − 1}</m>, <m>C_L = \frac{C_0}{D + F(1 − D)}</m></p>
+  <p><m>v = \frac{2 Δρ g r^2}{9 η}</m></p>
+  <p><m>\frac{dP}{dT} = \frac{ΔS}{ΔV}</m>, <m>P = ρ g z</m></p></div>
+ <svg class="fig" viewBox="0 0 360 170" id="geolu2_sum"></svg>
+ <div class="sum"><h4>Three things to keep</h4><p class="t"><span class="hl">chemistry controls how magma flows and changes</span>, <span class="hl">a facies is a P–T window</span>, <span class="hl">minerals are frozen thermometers and barometers</span>.</p></div>
+ <div class="cm"><div class="say d" data-mood="point"><div>Seven warm-ups, then the <b>Boss</b>. Paper first.</div></div></div>
+</section>
+
+<!-- 24 review 1-7 -->
+<section class="pg review" data-t="Review: 1–7">
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>01 &nbsp;A rock with 49 wt% SiO₂ and 3 wt% alkalis is a…</h4>
+  <div class="mc">
+   <button data-w="Rhyolite needs about 70 wt% SiO₂ or more; this has 49. Check: #70 − 49 = 21# points short. Rule: silica decides the family first.">rhyolite</button>
+   <button data-r="SiO₂ 45 to 52 with 3 wt% alkalis is in the basalt field.">basalt</button>
+   <button data-w="Andesite starts near 57 wt% SiO₂; 49 is 8 points below. Rule: read x (silica) before y (alkalis).">andesite</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>02 &nbsp;Why is rhyolite lava stickier than basalt?</h4>
+  <div class="part"><button class="reveal" data-a="More silica (and cooler): more bridging oxygens link the tetrahedra into a net, so NBO/T is lower and viscosity higher.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>03 &nbsp;NBO/T for a sheet silicate unit Si₂O₅ is…</h4>
+  <div class="mc">
+   <button data-r="#O/T = 2.5#, so #2 × 2.5 − 4 = 1#.">1</button>
+   <button data-w="You used O/T itself: 5 ÷ 2 = 2.5. Each tetrahedron has 4 corners and 3 are bridged, leaving 1. Rule: NBO/T = 2O/T − 4.">2.5</button>
+   <button data-w="Zero means every corner is shared, which needs O/T = 2 as in quartz; here O/T = 2.5. Rule: more O per Si means more loose corners.">0</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>04 &nbsp;Define a metamorphic facies in one sentence.</h4>
+  <div class="part"><button class="reveal" data-a="A set of mineral assemblages formed within a particular range of pressure and temperature, whatever the starting rock.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>05 &nbsp;Mixture 60% anorthite; liquid 50% anorthite; crystals 100%. Liquid fraction?</h4>
+  <div class="mc">
+   <button data-w="Wrong arm: #(60 − 50) ÷ 50 = 0.20# is the crystal fraction. Check: #0.8 × 50 + 0.2 × 100 = 60#. Rule: liquid uses the far arm.">20%</button>
+   <button data-w="You divided the two compositions: #50 ÷ 60 = 0.83#. Check: #0.83 × 50 + 0.17 × 100 = 58.5#, not 60. Rule: use differences, not ratios.">83%</button>
+   <button data-r="#(100 − 60) ÷ (100 − 50) = 40 ÷ 50 = 0.80#.">80%</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>06 &nbsp;A magma has 100 ppm of an element with <m>D</m> = 3. Find the amount left at <m>F</m> = 0.5.</h4>
+  <div class="part"><button class="reveal" data-a="#C_L = 100 × 0.5^2 = 25# ppm. It is compatible, so it falls.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>07 &nbsp;Raising pressure favours the phase with…</h4>
+  <div class="mc">
+   <button data-w="More entropy wins when T rises: in G, the entropy term is −S dT. Pressure enters as V dP. Rule: heat favours large S.">larger entropy</button>
+   <button data-r="#dG = V dP − S dT#: with smaller #V#, G rises less as P rises.">smaller volume</button>
+   <button data-w="A bulkier phase gains G fastest under pressure: andalusite (51.5 cm³) gives way to kyanite (44.2). Rule: pressure favours dense phases.">larger volume</button></div></div>
+</section>
+
+<!-- 25 boss -->
+<section class="pg review boss" data-t="Boss battle and chapter clear">
+ <div class="strip"><div class="n">👊</div><div><small>Challenge</small><h1>Boss battle</h1></div></div>
+ <div class="hp">BOSS HP <i></i></div>
+ <div class="prob"><h4><span class="lvl" style="background:#7a2335">Boss</span>08 &nbsp;An element with <m>D</m> = 0.1 has 20 ppm in the mantle. Batch melt 10%. Amount in the melt?</h4>
+  <div class="mc">
+   <button data-w="You divided by F alone: #20 ÷ 0.10 = 200#. That ignores the part held in the solid. Rule: the bottom is D + F(1 − D).">200 ppm</button>
+   <button data-r="#20 ÷ (0.1 + 0.1 × 0.9) = 20 ÷ 0.19 ≈ 105# ppm.">105 ppm</button>
+   <button data-w="You multiplied instead of dividing: #20 × 0.19 = 3.8#. An incompatible element must rise in the melt, above 20. Rule: check the direction.">3.8 ppm</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:#7a2335">Boss</span>09 &nbsp;Melt viscosity is 1000 times higher. Same crystal, same Δρ. What happens to its sinking time over 100 m?</h4>
+  <div class="part"><button class="reveal" data-a="#v# is 1000 times smaller, so the time is 1000 times longer.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:#7a2335">Boss</span>10 &nbsp;A basalt is now garnet + omphacite with no plagioclase, about 550 °C and 2 GPa. It is…</h4>
+  <div class="mc">
+   <button data-w="Granulite has pyroxenes with plagioclase at over about 700 °C. Here plagioclase is gone and T is 550. Rule: plagioclase out means very high P.">granulite</button>
+   <button data-w="Amphibolite is hornblende + plagioclase near 0.2 to 1.2 GPa; this is 2 GPa. Check: #2 × 36 = 72# km. Rule: match minerals and depth.">amphibolite</button>
+   <button data-r="Dense garnet and omphacite replace plagioclase at high pressure.">eclogite</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:#7a2335">Boss</span>11 &nbsp;A schist has andalusite; nearby rock has kyanite. What differed?</h4>
+  <div class="part"><button class="reveal" data-a="Pressure (or the path). Kyanite is the dense, higher-P form; andalusite forms at low P, for example near a shallow intrusion.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:#7a2335">Boss</span>12 &nbsp;Garnet–biotite gives <m>K</m> = 0.20 at 0.6 GPa. Temperature?</h4>
+  <div class="mc">
+   <button data-w="That is kelvin: #2147 ÷ 2.391 ≈ 898# K. In Celsius subtract 273. Rule: the formula gives kelvin.">898 °C</button>
+   <button data-r="#ln 0.20 = −1.609#, #T = 2147 ÷ 2.391 ≈ 898# K ≈ 625 °C.">625 °C</button>
+   <button data-w="Sign slip: #2147 ÷ (1.609 − 0.782) = 2596# K is about 2300 °C, far above melting. Rule: T = 2147 ÷ (0.782 − ln K).">2300 °C</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:#7a2335">Boss</span>13 &nbsp;A rock shows blueschist minerals partly replaced by greenschist ones. Tell its story.</h4>
+  <div class="part"><button class="reveal" data-a="It was subducted (high P, low T), then came up and warmed at lower pressure, where greenschist minerals began to grow before the change finished.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:#7a2335">Boss</span>14 &nbsp;Using <m>t ≈ L^2 / κ</m>, a layer twice as thick takes how much longer to warm? Explain.</h4>
+  <div class="part"><button class="reveal" data-a="Four times longer, because time grows with the square of the distance.">Show solution</button></div></div>
+ <div class="cm clear"><span class="sfx">Chapter clear!</span>
+  <svg class="fig" viewBox="0 0 360 110" id="geolu2_clear"></svg>
+  <div class="say j" data-mood="cheer"><div>Now a rock tells me how hot, how deep and how long!</div></div></div>
+</section>
+
+<!-- 26 milestone -->
+<section class="pg" data-t="Progress check">
+ <h2 class="sec">Progress check toward Milestone 3</h2>
+ <div class="cm"><svg class="fig" viewBox="0 0 360 100" id="geolu2_mile"></svg>
+  <div class="say d" data-mood="point"><div>This chapter covers one Milestone 3 item: <b>Interpret igneous and metamorphic rocks</b>. Four quick checks, without looking back.</div></div></div>
+ <div class="prob"><h4>Check 1: classify a magma</h4>
+  <div class="part">SiO₂ 66, alkalis 5.5 wt%. Name it. <button class="reveal" data-a="<b>Dacite</b>.">Check</button></div>
+  <a class="geolu2go" href="#p4">Not yet? Page 4 ›</a></div>
+ <div class="prob"><h4>Check 2: follow a cooling melt</h4>
+  <div class="part">20% anorthite, below 1274 °C. What is there? <button class="reveal" data-a="All solid: 80% diopside and 20% anorthite.">Check</button></div>
+  <a class="geolu2go" href="#p6">Not yet? Page 6 ›</a></div>
+ <div class="prob"><h4>Check 3: read a facies</h4>
+  <div class="part">Hornblende + plagioclase in a metamorphosed basalt means? <button class="reveal" data-a="<b>Amphibolite facies</b>: medium P, fairly high T.">Check</button></div>
+  <a class="geolu2go" href="#p14">Not yet? Page 14 ›</a></div>
+ <div class="prob"><h4>Check 4: turn pressure into depth</h4>
+  <div class="part">0.6 GPa, at 36 km per GPa? <button class="reveal" data-a="#0.6 × 36 ≈ 22# km.">Check</button></div>
+  <a class="geolu2go" href="#p20">Not yet? Page 20 ›</a></div>
+ <div class="cm"><div class="say j" data-mood="proud"><div>Four ticks. My rock box is in trouble.</div></div></div>
+ <p style="font-size:13.5px;text-align:center"><a href="geolu1.html">← Chapter U1</a> · <a href="geol13.html">Geology 12 review</a></p>
+</section>
+
+</div>
+<nav id="bar"><button id="cbtn">☰</button><button id="prev">‹</button><span id="pno"></span><button id="next" class="nx">Next ›</button></nav>
+<div id="toc"><div><h3>Contents</h3><div id="tocl"></div></div></div>
+<script src="book.js"></script>
+<script src="toon.js"></script>
+<script>
+toonFeedback.right=['j','happy'];
+
+const geolu2_K='#1d2433';
+const geolu2_t=(x,y,s,o={})=>label(x,y,s,{s:o.s||12,w:o.w||800,c:o.c,a:o.a,halo:o.halo});
+const geolu2_p=(d,f='none',w=2,c=geolu2_K,x='')=>`<path d="${d}" fill="${f}" stroke="${c}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round" ${x}/>`;
+const geolu2_c=(x,y,r,f,w=1.5,c=geolu2_K)=>`<circle cx="${(+x).toFixed(1)}" cy="${(+y).toFixed(1)}" r="${r}" fill="${f}" stroke="${c}" stroke-width="${w}"/>`;
+const geolu2_r=(x,y,w,h,f,rx=0,sw=1.5)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${f}" stroke="${geolu2_K}" stroke-width="${sw}"/>`;
+const geolu2_line=(pts,X,Y)=>pts.map(([a,b],i)=>(i?'L':'M')+X(a).toFixed(1)+' '+Y(b).toFixed(1)).join('');
+const geolu2_dash='stroke-dasharray="5 4"';
+/* red garnet: a small hexagon */
+const geolu2_gar=(x,y,r)=>geolu2_p(`M${x-r} ${y}l${r/2}-${r*.87}h${r}l${r/2} ${r*.87}-${r/2} ${r*.87}h-${r}Z`,'#c0394b',1.5);
+
+/* cover: volcano, magma chamber, buried layers */
+S('geolu2_cover',`<rect width="360" height="180" fill="#2a2048"/><rect y="96" width="360" height="84" fill="#8a5a3d"/><rect y="128" width="360" height="24" fill="#6d4a66"/><rect y="152" width="360" height="28" fill="#4a3050"/>${geolu2_p('M110 96L168 34H192L250 96Z','#6b4a3a')}${geolu2_p('M180 150V36','none',6,'#ff8a3c')}${geolu2_p('M124 152q56-42 112 0q-56 26-112 0Z','#ff8a3c')}${[[150,150],[176,156],[202,148]].map(([x,y])=>geolu2_p(`M${x} ${y-7}l7 7-7 7-7-7Z`,'#8fbf4a',1.2)).join('')}${geolu2_gar(30,166,8)}${geolu2_gar(320,162,7)}${geolu2_gar(296,142,5)}${geolu2_c(166,22,7,'#cfd6e2',0)}${geolu2_c(184,14,10,'#cfd6e2',0)}${toonAt('j','wow',8,26,1)}${toonAt('d','point',272,26,1)}`);
+
+/* two stones */
+S('geolu2_stones',`${bg(140,'#dff1fb')}${geolu2_p('M0 112q90-14 180 0t180-4V140H0Z','#c9b18a')}${geolu2_p('M60 108q-8-50 44-52t52 36q0 22-48 22T60 108Z','#3b3f46')}${geolu2_p('M208 108q-6-52 46-54t50 34q4 24-46 24t-50-4Z','#e4d8cc')}${[[232,82],[252,70],[270,92],[246,98],[282,78],[222,96]].map(([x,y],i)=>geolu2_c(x,y,4,i%2?'#3b3f46':'#e8a0a0',0)).join('')}${[[82,80],[112,72],[130,92],[96,98]].map(([x,y])=>geolu2_c(x,y,2.5,'#8fbf4a',0)).join('')}${geolu2_t(108,132,'dark: basalt')}${geolu2_t(256,132,'pale: granite')}${toonAt('j','confused',2,8,.65)}${toonAt('d','point',306,8,.65)}`);
+
+/* TAS diagram: published field corners (lower fields) */
+{const X=s=>34+(s-40)/38*312,Y=a=>236-a*16;let h=bg(296,'#f4f6f9');
+ const poly=(pts,f)=>geolu2_p(geolu2_line(pts,X,Y)+'Z',f,1.3);
+ h+=poly([[45,0],[52,0],[52,5],[45,5]],'#9ec0e8')+poly([[52,0],[57,0],[57,5.9],[52,5]],'#b7d8c0')+poly([[57,0],[63,0],[63,7],[57,5.9]],'#ffe48a')+poly([[63,0],[77,0],[69,8],[63,7]],'#f7c38a')+poly([[77,0],[78,0],[78,12.5],[69,12.5],[69,8]],'#f3a3a8')+poly([[41,0],[45,0],[45,3],[41,3]],'#d8d8e4');
+ h+=geolu2_p(geolu2_line([[45,5],[49.4,7.3],[53,9.3],[57.6,11.7]],X,Y)+geolu2_line([[52,5],[49.4,7.3]],X,Y)+geolu2_line([[57,5.9],[53,9.3]],X,Y)+geolu2_line([[63,7],[57.6,11.7]],X,Y),'none',1,'#7a8294');
+ h+=geolu2_p(`M${X(40)} ${Y(13)}V${Y(0)}H${X(78)}`,'none',1.6);
+ [41,45,52,57,63,69,77].forEach(s=>h+=geolu2_p(`M${X(s)} ${Y(0)}v5`,'none',1.4)+geolu2_t(X(s),251,s,{s:10}));
+ [0,4,8,12].forEach(a=>h+=geolu2_p(`M${X(40)} ${Y(a)}h-5`,'none',1.4)+geolu2_t(X(40)-8,Y(a)+4,a,{s:10,a:'end'}));
+ h+=geolu2_t(X(48.5),Y(1),'basalt',{s:11})+geolu2_t(X(54.5),Y(2.6),'basaltic',{s:9})+geolu2_t(X(54.5),Y(1.7),'andesite',{s:9})+geolu2_t(X(60),Y(1),'andesite',{s:10})+geolu2_t(X(67),Y(1),'dacite',{s:11})+geolu2_t(X(74),Y(9),'rhyolite',{s:11})+geolu2_t(X(52),Y(11),'alkali-rich fields',{s:11,c:'#5b6576'});
+ [['1',49.5,3],['2',59,5],['3',73.5,8.2]].forEach(([n,s,a])=>h+=geolu2_c(X(s),Y(a),7,'#fff',2)+geolu2_t(X(s),Y(a)+4,n,{s:10}));
+ h+=geolu2_t(190,268,'SiO₂ (wt%)',{s:11})+geolu2_t(8,18,'Na₂O + K₂O (wt%)',{a:'start',s:11})+geolu2_t(352,288,'1, 2, 3: basalt, andesite, rhyolite above',{a:'end',s:10});S('geolu2_tas',h)}
+
+/* tetrahedra: lone, chain, net */
+{const tri=(x,y,up=1)=>geolu2_p(`M${x} ${y-18*up}L${x+18} ${y+12*up}H${x-18}Z`,'#f7d9a0',1.6)+geolu2_c(x,y,4,'#5a3fb0',1);
+ const o=(x,y,b)=>geolu2_c(x,y,5,b?'#ef5f6b':'#fff',1.6);
+ let h=bg(150);
+ h+=tri(56,60)+o(56,42)+o(74,72)+o(38,72)+geolu2_t(56,104,'lone')+geolu2_t(56,119,'NBO/T = 4',{s:11});
+ [140,176,212].forEach(x=>h+=tri(x,60));
+ h+=[140,176,212].map(x=>o(x,42)).join('')+o(122,72)+o(230,72)+o(158,72,1)+o(194,72,1)+geolu2_t(176,104,'chain')+geolu2_t(176,119,'NBO/T = 2',{s:11});
+ h+=tri(290,48)+tri(326,48)+tri(308,78,-1);
+ h+=[[308,60],[290,30],[326,30],[308,96]].map(([x,y])=>o(x,y,1)).join('')+[[272,60],[344,60]].map(([x,y])=>o(x,y,1)).join('')+geolu2_t(308,119,'net: NBO/T = 0',{s:11});
+ h+=o(20,138,1)+geolu2_t(30,142,'bridging O (shared)',{a:'start',s:10})+o(176,138)+geolu2_t(186,142,'loose O',{a:'start',s:10})+geolu2_t(352,142,'net goes on',{a:'end',s:10});
+ S('geolu2_tet',h)}
+
+/* diopside–anorthite (simplified): [anorthite %, °C] */
+const geolu2_DI=[[0,1391],[10,1375],[20,1350],[30,1320],[42,1274]],geolu2_AN=[[42,1274],[50,1350],[60,1420],[70,1465],[80,1500],[90,1528],[100,1553]];
+const geolu2_interp=(pts,v,i,o)=>{for(let k=1;k<pts.length;k++){const a=pts[k-1],b=pts[k];if((v-a[i])*(v-b[i])<=0)return a[o]+(v-a[i])/(b[i]-a[i])*(b[o]-a[o])}return pts[pts.length-1][o]};
+const geolu2_liq=c=>c<=42?geolu2_interp(geolu2_DI,c,0,1):geolu2_interp(geolu2_AN,c,0,1);
+const geolu2_X=c=>48+c/100*296,geolu2_Y=t=>232-(t-1200)/400*204;
+function geolu2_diagram(H){const X=geolu2_X,Y=geolu2_Y;let h=bg(H,'#f4f6f9');
+ h+=geolu2_p(geolu2_line([...geolu2_DI,...geolu2_AN],X,Y)+`L${X(100)} ${Y(1600)}H${X(0)}Z`,'#ffe2bd',0)+`<rect x="${X(0)}" y="${Y(1274)}" width="296" height="${Y(1200)-Y(1274)}" fill="#cfd6e2"/>`;
+ h+=geolu2_p(geolu2_line(geolu2_DI,X,Y),'none',3,'#d23c4a')+geolu2_p(geolu2_line(geolu2_AN,X,Y),'none',3,'#d23c4a')+geolu2_p(`M${X(0)} ${Y(1274)}H${X(100)}`,'none',2.5,'#2f7de1')+geolu2_p(`M${X(0)} ${Y(1600)}V${Y(1200)}H${X(100)}`,'none',1.6);
+ [0,20,42,60,80,100].forEach(c=>h+=geolu2_p(`M${X(c)} ${Y(1200)}v5`,'none',1.4)+geolu2_t(X(c),247,c,{s:10}));
+ [1200,1300,1400,1500,1600].forEach(t=>h+=geolu2_p(`M48 ${Y(t)}h-5`,'none',1.4)+geolu2_t(40,Y(t)+4,t,{s:10,a:'end'}));
+ h+=geolu2_t(196,263,'anorthite (%)  ·  left end = all diopside',{s:11})+geolu2_t(6,16,'°C',{a:'start',s:11});return h}
+{const X=geolu2_X,Y=geolu2_Y;let h=geolu2_diagram(270);
+ h+=geolu2_t(X(40),Y(1540),'all liquid')+geolu2_t(X(13),Y(1318),'liquid +',{s:10})+geolu2_t(X(13),Y(1299),'diopside',{s:10})+geolu2_t(X(79),Y(1370),'liquid + anorthite',{s:11})+geolu2_t(X(62),Y(1230),'all solid',{s:11})+geolu2_t(X(42),Y(1250),'E: 1274 °C',{s:10,c:'#1f4f9a'})+geolu2_c(X(42),Y(1274),5,'#fff',2)+geolu2_t(X(0)+4,Y(1391)-7,'1391',{a:'start',s:10})+geolu2_t(X(100)-2,Y(1553)-7,'1553',{a:'end',s:10})+geolu2_t(X(74),Y(1520),'liquidus',{s:11,c:'#c02d3c'})+geolu2_t(X(90),Y(1274)-6,'solidus',{s:11,c:'#1f4f9a'});
+ S('geolu2_di',h)}
+
+/* tool */
+function geolu2_sim(){const c=+geolu2C.value,T=+geolu2T.value,X=geolu2_X,Y=geolu2_Y,liq=geolu2_liq(c);
+ let f,cl,state;
+ if(T>=liq){f=1;cl=c;state='all liquid'}
+ else if(T<=1274||c===0||c===100){f=0;cl=null;state='all solid'}
+ else if(c>42){cl=geolu2_interp(geolu2_AN,T,1,0);f=(100-c)/(100-cl);state='liquid + anorthite'}
+ else{cl=geolu2_interp(geolu2_DI,T,1,0);f=c/cl;state='liquid + diopside'}
+ let h=geolu2_diagram(330)+geolu2_p(`M${X(c)} ${Y(1600)}V${Y(1200)}`,'none',1.5,'#5b6576',geolu2_dash);
+ if(f>0&&f<1){const cs=c>42?100:0;h+=geolu2_p(`M${X(cl)} ${Y(T)}H${X(cs)}`,'none',2,geolu2_K)+geolu2_c(X(cl),Y(T),5,'#ff8a3c')+geolu2_c(X(cs),Y(T),5,cs?'#e9edf5':'#8fbf4a')}
+ h+=geolu2_c(X(c),Y(T),6,'#fff',3);
+ /* jar: 100 squares */
+ const n=Math.round(f*100);for(let i=0;i<100;i++){const x=48+(i%50)*5.9,y=278+Math.floor(i/50)*14,col=i<n?'#ff8a3c':cl===null?(i-n<100-c?'#8fbf4a':'#e9edf5'):c>42?'#e9edf5':'#8fbf4a';h+=`<rect x="${x.toFixed(1)}" y="${y}" width="5" height="12" fill="${col}" stroke="#1d2433" stroke-width=".5"/>`}
+ h+=geolu2_t(48,320,'orange liquid · white anorthite · green diopside',{a:'start',s:10});
+ S('geolu2_sim',h);geolu2Cv.textContent=c;geolu2Tv.textContent=T;geolu2S.textContent=state;geolu2F.textContent=Math.round(f*100)+'%';geolu2L.textContent=cl===null?'no liquid':Math.round(cl)+'%';geolu2X.textContent=100-Math.round(f*100)+'%'}
+geolu2C.oninput=geolu2T.oninput=geolu2_sim;geolu2_sim();
+
+/* Rayleigh curves: C/C0 against F, 1 down to 0.2 */
+{const X=F=>52+(1-F)/.8*292,Y=v=>180-v/5*160;let h=bg(220);
+ [0,1,2,3,4,5].forEach(v=>h+=geolu2_p(`M52 ${Y(v)}H344`,'none',1,'#dde1e8')+geolu2_t(44,Y(v)+4,v,{a:'end',s:10}));
+ [1,.8,.6,.4,.2].forEach(F=>h+=geolu2_t(X(F),196,F.toFixed(1),{s:10}));
+ const curve=D=>{const a=[];for(let i=0;i<=40;i++){const F=1-i*.02;a.push([F,Math.pow(F,D-1)])}return a};
+ h+=geolu2_p(geolu2_line(curve(0),X,Y),'none',3,'#d23c4a')+geolu2_p(geolu2_line(curve(7),X,Y),'none',3,'#2f7de1')+geolu2_p(`M52 20V180H346`,'none',1.6)+geolu2_t(X(.36),Y(4),'D = 0',{c:'#c02d3c'})+geolu2_t(X(.5),Y(0)-8,'D = 7',{c:'#1f4f9a'})+geolu2_t(198,212,'F, liquid fraction left (cooling →)',{s:11})+geolu2_t(6,14,'amount ÷ start',{a:'start',s:11});S('geolu2_ray',h)}
+
+/* solidus and rising mantle: pressure downward */
+{const X=t=>52+(t-1100)/400*292,Y=p=>30+p/4*180;let h=bg(250);
+ const sol=[],ad=[];for(let p=0;p<=3.6;p+=.1){sol.push([1121+132.9*p-5.104*p*p,p]);ad.push([1350+15*p,p])}
+ h+=geolu2_p(geolu2_line(sol.filter(([t,p])=>p<=2.15),X,Y)+geolu2_line(ad.filter(([t,p])=>p<=2.15).reverse(),X,Y).replace('M','L')+'Z','#ffd0a8',0);
+ h+=geolu2_p(geolu2_line(sol,X,Y),'none',3,'#1d2433')+geolu2_p(geolu2_line(ad,X,Y),'none',3,'#d23c4a')+geolu2_p('M52 210V30H346','none',1.6);
+ [1100,1200,1300,1400,1500].forEach(t=>h+=geolu2_t(X(t),22,t,{s:10}));[0,1,2,3,4].forEach(p=>h+=geolu2_t(44,Y(p)+4,p,{a:'end',s:10}));
+ h+=geolu2_c(X(1382),Y(2.14),6,'#ffc93c',2)+geolu2_t(X(1398),Y(1.75),'melting starts',{a:'start',s:11})+geolu2_t(X(1330),Y(.55),'melt',{c:'#8a3d12'})+geolu2_t(X(1210),Y(1.6),'solid',{})+geolu2_t(X(1480),Y(3.75),'solidus',{s:11,a:'end'})+arrow(X(1366),Y(3.05),X(1356),Y(2.45),'#c02d3c')+geolu2_t(X(1370),Y(3.4),'rising mantle',{s:11,c:'#c02d3c',a:'end'});
+ h+=geolu2_t(198,232,'temperature (°C) along the top',{s:11})+geolu2_t(10,232,'P (GPa) ↓',{a:'start',s:11});S('geolu2_melt',h)}
+
+/* the lever */
+S('geolu2_lever',`${bg(110,'#fff7e0')}${geolu2_p('M40 56H320','none',5)}${geolu2_p('M110 60l-14 22h28Z','#ffc93c')}${geolu2_c(40,56,8,'#ff8a3c')}${geolu2_c(320,56,8,'#e9edf5')}${geolu2_t(40,36,'liquid 60',{s:11})}${geolu2_t(320,36,'crystals 100',{s:11,a:'middle'})}${geolu2_t(110,100,'mixture 70',{s:11})}${geolu2_t(75,75,'10',{c:'#c02d3c'})}${geolu2_t(215,75,'30 (far arm)',{c:'#2b7a47'})}`);
+
+/* road cut with garnets */
+S('geolu2_cut',`${bg(150,'#dff1fb')}${geolu2_p('M50 150L76 52 150 26 236 34 298 62 316 150Z','#8b93a8')}${geolu2_p('M68 82q60-22 120-6t116-4M62 108q70-20 130-2t118-8M58 132q70-16 130-2t124-8','none',2,'#dfe4ee')}${[[110,66,8],[170,54,6],[232,72,9],[140,96,7],[206,104,8],[266,110,6],[100,122,6],[176,124,7]].map(a=>geolu2_gar(...a)).join('')}${toonAt('j','wow',0,70,.75)}${toonAt('d','point',300,6,.7)}`);
+
+/* facies diagram: T across, P downward */
+{const X=t=>44+t/900*306,Y=p=>36+p*108;let h=bg(340);
+ const F=[['#e3d3ee',[[0,0],[200,0],[200,.2],[250,.2],[230,.45],[80,.3],[0,.2]]],
+  ['#d9e7d2',[[250,.2],[320,.2],[320,.7],[230,.45]]],['#a9d8a0',[[320,.2],[500,.2],[500,1],[320,.7]]],
+  ['#f5d68a',[[500,.2],[700,.2],[720,1.2],[500,1]]],['#f3ae86',[[700,.2],[900,.2],[900,1.4],[720,1.2]]],
+  ['#9fc6f0',[[80,.3],[230,.45],[320,.7],[500,1],[500,1.6],[330,2],[80,.9]]],['#c9dd8a',[[500,1],[720,1.2],[900,1.4],[900,2.5],[330,2.5],[330,2],[500,1.6]]],['#f0a0b0',[[200,0],[900,0],[900,.2],[200,.2]]]];
+ F.forEach(([c,a])=>h+=geolu2_p(geolu2_line(a,X,Y)+'Z',c,1,'#6b7280'));
+ const geo=(g,pmax,c)=>geolu2_p(geolu2_line([[0,0],[g*36*pmax,pmax]],X,Y),'none',3,c);
+ h+=geo(7,2.4,'#1f5fd0')+geo(18,1.35,'#1f7a46')+geo(90,.26,'#d23c4a');
+ h+=geolu2_t(X(650),Y(.1)+4,'hornfels (contact)',{s:10})+geolu2_t(X(120),Y(.14)+4,'zeolite',{s:10,halo:1})+geolu2_t(X(245),Y(.66),'P–P',{s:9,halo:1})+geolu2_t(X(410),Y(.38),'green-',{s:11})+geolu2_t(X(410),Y(.5),'schist',{s:11})+geolu2_t(X(605),Y(.55),'amphibolite',{s:11})+geolu2_t(X(810),Y(.55),'granulite',{s:11})+geolu2_t(X(310),Y(1.2),'blueschist',{s:11,halo:1})+geolu2_t(X(670),Y(1.85),'eclogite',{s:12});
+ h+=geolu2_p(`M${X(0)} ${Y(2.5)}V36H${X(900)}`,'none',1.6);
+ [0,200,400,600,800].forEach(t=>h+=geolu2_p(`M${X(t)} 36v-5`,'none',1.4)+geolu2_t(X(t),26,t,{s:10}));
+ [0,.5,1,1.5,2,2.5].forEach(p=>h+=geolu2_p(`M44 ${Y(p)}h-5`,'none',1.4)+geolu2_t(36,Y(p)+4,p,{a:'end',s:10}));
+ h+=geolu2_t(198,12,'temperature (°C)',{s:11})+geolu2_t(10,328,'P (GPa) ↓',{a:'start',s:11})+geolu2_t(350,328,'P–P = prehnite–pumpellyite',{a:'end',s:10});S('geolu2_fac',h)}
+
+/* hand samples */
+{let h=bg(130);const blob=(x,f)=>geolu2_p(`M${x-30} 80q-4-50 30-52t32 34q0 32-30 32t-32-14Z`,f,1.8);
+ [['#7faa6a','greenschist'],['#3f4a40','amphibolite'],['#6b86c4','blueschist'],['#9bbd6a','eclogite']].forEach(([f,n],i)=>{const x=48+i*88;h+=blob(x,f)+geolu2_t(x,118,n,{s:11});
+  if(i===0)h+=geolu2_p(`M${x-20} 52l22 6M${x-14} 68l26 6M${x} 40l16 6M${x-22} 80l18 4`,'none',3,'#cfe6b8');
+  if(i===1)h+=geolu2_p(`M${x-18} 50l10-6M${x+2} 64l12-7M${x-14} 76l10-6M${x+8} 42l8-5`,'none',5,'#0f1712')+[[x-4,56],[x+14,80]].map(([a,b])=>geolu2_c(a,b,4,'#e9edf5',0)).join('');
+  if(i===2)h+=geolu2_p(`M${x-18} 56l24-10M${x-16} 76l30-12M${x-2} 88l18-8`,'none',4,'#2b3f86');
+  if(i===3)h+=geolu2_gar(x-10,52,7)+geolu2_gar(x+10,72,8)+geolu2_gar(x-12,80,6)+geolu2_gar(x+12,46,5)});
+ S('geolu2_thin',h)}
+
+/* Barrow zones */
+{let h=bg(110,'#fff7e0');['chlorite','biotite','garnet','staurolite','kyanite','sillimanite'].forEach((n,i)=>{const x=6+i*58;h+=geolu2_r(x,18,56,44,['#d9efc9','#e8d9b0','#f3b7b0','#e6c089','#aecbf0','#d9c3e8'][i],4)+geolu2_t(x+28,45,i+1,{s:14})+`<text x="${x+28}" y="${i%2?92:76}" font-size="11" font-weight="800" fill="#1d2433" text-anchor="middle">${n}</text>`});
+ h+=arrow(20,102,340,102)+geolu2_t(180,12,'grade rises: first appearance of each, in order',{s:10});S('geolu2_barrow',h)}
+
+/* Al2SiO5 */
+{const X=t=>50+(t-100)/800*296,Y=p=>222-p*200;let h=bg(260);
+ h+=geolu2_p(geolu2_line([[100,0],[190,0],[500,.38],[800,1],[100,1]],X,Y)+'Z','#cfe0fa',0)+geolu2_p(geolu2_line([[190,0],[500,.38],[770,0]],X,Y)+'Z','#ffe2bd',0)+geolu2_p(geolu2_line([[770,0],[500,.38],[800,1],[900,1],[900,0]],X,Y)+'Z','#e3d3ee',0);
+ h+=geolu2_p(geolu2_line([[190,0],[500,.38],[800,1]],X,Y),'none',2.5)+geolu2_p(geolu2_line([[500,.38],[770,0]],X,Y),'none',2.5);
+ h+=geolu2_p(`M50 22V222H346`,'none',1.6);[100,300,500,700,900].forEach(t=>h+=geolu2_p(`M${X(t)} 222v5`,'none',1.4)+geolu2_t(X(t),238,t,{s:10}));[0,.2,.4,.6,.8,1].forEach(p=>h+=geolu2_p(`M50 ${Y(p)}h-5`,'none',1.4)+geolu2_t(42,Y(p)+4,p,{a:'end',s:10}));
+ h+=geolu2_t(X(310),Y(.68),'kyanite',{s:13})+geolu2_t(X(470),Y(.09),'andalusite',{s:12})+geolu2_t(X(765),Y(.45),'sillimanite',{s:13})+geolu2_c(X(500),Y(.38),5,'#ef5f6b',2)+geolu2_t(X(500)-10,Y(.38)-8,'triple point',{s:10,a:'end'})+geolu2_t(198,253,'temperature (°C)',{s:11})+geolu2_t(6,14,'P (GPa), upward here',{a:'start',s:11});S('geolu2_als',h)}
+
+/* G against T */
+{let h=bg(180);h+=geolu2_p('M40 16V146H344','none',1.6)+geolu2_p('M52 46L330 104','none',3,'#2f7de1')+geolu2_p('M52 24L330 134','none',3,'#7a2fa8')+geolu2_c(159,68.3,6,'#ffc93c',2)+geolu2_p(`M159 68V146`,'none',1.5,geolu2_K,geolu2_dash)+geolu2_t(96,30,'sillimanite (more S)',{s:11,c:'#7a2fa8',a:'start'})+geolu2_t(62,70,'kyanite',{s:11,c:'#1f4f9a',a:'start'})+geolu2_t(159,162,'boundary T',{s:11})+geolu2_t(95,128,'kyanite lower: stable',{s:10})+geolu2_t(256,136,'sillimanite lower: stable',{s:10,halo:1})+geolu2_t(14,24,'G',{s:13})+geolu2_t(332,162,'T →',{s:11});S('geolu2_g',h)}
+
+/* Fe–Mg swap */
+S('geolu2_swap',`${bg(150,'#fff7e0')}${geolu2_gar(100,74,52)}${geolu2_p('M204 40h112l-12 70H192Z','#6b4a3a')}${geolu2_p('M202 56h108M199 74h108M196 92h108','none',1.5,'#c9a27a')}${geolu2_t(100,78,'garnet',{c:'#fff',s:13})}${geolu2_t(254,34,'biotite',{s:12})}${arrow(148,58,196,58,'#2f8f5a',3)}${arrow(196,94,148,94,'#d23c4a',3)}${geolu2_t(172,50,'Fe',{c:'#2b7a47'})}${geolu2_t(172,112,'Mg',{c:'#c02d3c'})}${geolu2_t(180,140,'on heating, more Mg moves into garnet',{s:11})}`);
+
+/* P–T–t loop */
+{let h=bg(250);h+=geolu2_p('M40 220V30H346','none',1.6)+geolu2_t(190,20,'temperature →',{s:11})+geolu2_t(10,238,'pressure ↓',{a:'start',s:11});
+ h+=geolu2_p('M58 44C90 140 130 196 190 194C250 192 292 170 296 140C300 96 180 58 68 40','none',3.5,'#d23c4a')+arrow(96,130,110,152,'#d23c4a',3)+arrow(262,184,282,170,'#d23c4a',3)+arrow(202,82,178,72,'#d23c4a',3);
+ h+=geolu2_c(192,194,6,'#2f7de1',2)+geolu2_t(192,214,'peak pressure',{s:11})+geolu2_c(297,138,6,'#ffc93c',2)+geolu2_t(290,120,'peak T',{s:11,halo:1})+geolu2_t(46,164,'1 burial',{s:11,a:'start',halo:1})+geolu2_t(256,206,'2 heating',{s:11,a:'start',halo:1})+geolu2_t(170,58,'3 uplift',{s:11,a:'start',halo:1});S('geolu2_path',h)}
+
+/* BC map */
+{const X=lo=>20+(lo+139.2)*12.6,Y=la=>14+(60-la)*24,poly=a=>geolu2_line(a,X,Y)+'Z';
+ let h=bg(300,'#cfe8fb')+`<path d="${poly([[-141,61],[-139.5,59.9],[-137.6,59.1],[-136,58.2],[-134.6,56.9],[-133.2,55.7],[-131.6,55],[-130.3,54.6],[-127,54],[-124,50.5],[-123.1,49.1],[-122.6,48.3],[-124.7,48.4],[-124.4,47.9],[-108,47.9],[-108,61]])}" fill="#e4e0d6"/>`;
+ h+=geolu2_p(poly([[-139,60],[-120,60],[-120,53.8],[-118.6,52.9],[-117.6,52.2],[-116.25,51.45],[-115.6,50.85],[-114.7,50.1],[-114.6,49.6],[-114.05,49],[-123.1,49],[-123.3,49.4],[-124.8,50.1],[-126.5,50.8],[-127.8,51.5],[-128.6,52.8],[-130,53.6],[-130.3,54.6],[-130,55.9],[-131.8,56.7],[-133.4,58.4],[-135.2,59.3],[-136.6,59.1],[-137.6,59.1]]),'#f6e7c1',2)+geolu2_p(poly([[-123.3,48.4],[-124.7,48.6],[-126,49.3],[-127.9,50.1],[-128.4,50.8],[-126.5,50.5],[-125.2,50.1],[-124,49.3]]),'#f6e7c1',2);
+ h+=geolu2_p(geolu2_line([[-130.5,55.5],[-127.5,52.8],[-124.5,50.8],[-122,49.6]],X,Y),'none',14,'#e8a0b0','opacity=".75"')+geolu2_t(X(-128.6),Y(51.9),'Coast',{s:11,a:'end'})+geolu2_t(X(-128.6),Y(51.35),'Mountains',{s:11,a:'end'});
+ h+=geolu2_p(`M${X(-130.6)-8} ${Y(57.7)+7}l8-15 8 15Z`,'#3b3f46')+geolu2_t(X(-130.6)+12,Y(57.7)+2,'Mt Edziza (obsidian)',{s:11,a:'start',halo:1});
+ h+=geolu2_c(X(-124.3),Y(54.6),7,'#6b86c4',2)+geolu2_t(X(-124.3)+12,Y(54.6)+4,'Pinchi Lake (blueschist)',{s:11,a:'start',halo:1});
+ h+=geolu2_gar(X(-118.8),Y(50.9),8)+geolu2_t(X(-118.8),Y(50.9)-13,'Shuswap',{s:11,halo:1})+geolu2_c(X(-123.1),Y(49.25),3,geolu2_K)+geolu2_t(X(-123.1)-6,Y(49.25)+16,'Vancouver',{s:10,a:'end',halo:1})+geolu2_t(14,230,'Pacific Ocean',{a:'start',s:11,c:'#1f5f8a'})+geolu2_t(346,24,'N ↑',{a:'end'});S('geolu2_bc',h)}
+
+/* summary flow */
+{const box=(x,y,w,a,b,f)=>geolu2_r(x,y,w,44,f,8)+geolu2_t(x+w/2,y+19,a,{s:11})+geolu2_t(x+w/2,y+34,b,{s:10,w:600});
+ S('geolu2_sum',bg(170)+box(8,12,104,'mantle','melts a little','#ffd0a8')+box(128,12,104,'magma','loses crystals','#ffc08a')+box(248,12,104,'igneous rock','name by TAS','#e4d8cc')+box(8,108,104,'any rock','buried, heated','#d9efc9')+box(128,108,104,'new minerals','P–T window','#cfe0fa')+box(248,108,104,'facies','tells setting','#e3d3ee')+arrow(113,34,126,34)+arrow(233,34,246,34)+arrow(113,130,126,130)+arrow(233,130,246,130)+arrow(280,60,80,104,'#5b6576',2)+geolu2_t(214,86,'can be changed again',{s:10,halo:1}))}
+
+S('geolu2_clear',`${toonAt('j','cheer',100,10,1.2)}${toonAt('d','happy',170,10,1.2)}<g fill="#ffc93c" stroke="${geolu2_K}" stroke-width="2">${[[40,40],[70,80],[290,35],[320,80]].map(([x,y])=>`<path d="M${x} ${y-14}l4 9 10 1-8 7 3 10-9-6-9 6 3-10-8-7 10-1z"/>`).join('')}</g>`);
+S('geolu2_mile',bg(100)+stroke('M60 46H300',geolu2_K,4)+[['minerals','U1'],['igneous, metamorphic','U2'],['layers','U3']].map(([n,u],i)=>{const x=70+i*110;return geolu2_c(x,46,i===1?20:15,i===1?'#ffc93c':'#fff',2.5)+geolu2_t(x,51,u)+geolu2_t(x,84,n,{s:11})}).join('')+geolu2_t(180,17,'you are here',{s:11,c:'#c02d3c'}));
+</script>
+</body>
+</html>
