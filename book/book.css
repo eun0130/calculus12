@@ -12,6 +12,9 @@ nav#bar{position:fixed;left:0;right:0;bottom:0;height:58px;padding:0 10px env(sa
 nav#bar button{border:0;border-radius:12px;height:42px;padding:0 14px;font-weight:700;background:var(--card)}
 nav#bar .nx{flex:1;background:var(--teal);color:#fff}
 #pno{font-size:13px;color:var(--dim);min-width:72px;text-align:center;font-weight:600}
+/* bottom bar: one line on every button; small or zoomed screens (150% zoom) get tighter spacing */
+nav#bar button,#pno{white-space:nowrap}nav#bar .nx{min-width:0}
+@media(max-width:300px){nav#bar{gap:4px;padding-left:6px;padding-right:6px}nav#bar button{padding:0 9px}#pno{min-width:0;font-size:12px}.cast{grid-template-columns:1fr}#book .m{white-space:normal}.cover .ep{max-width:calc(100% - 64px)}}
 /* contents sheet */
 #toc{position:fixed;inset:0;background:rgba(20,26,38,.45);display:none;align-items:flex-end;z-index:9}
 #toc.on{display:flex}
@@ -156,7 +159,7 @@ input[type=range]{width:100%;accent-color:var(--blue)}
 .cover h1{font-family:Bangers,Impact,sans-serif;letter-spacing:1.5px;font-size:46px;line-height:.95;font-weight:400;-webkit-text-stroke:1.2px #1d2433;color:#fff}
 .cover .ep{font-weight:900;font-size:15px;color:#1d2433;background:#fff;border:2px solid #1d2433;display:inline-block;padding:1px 8px;border-radius:4px}
 .cover .six{position:absolute;right:12px;top:4px;font-family:Bangers,Impact,sans-serif;font-size:84px;line-height:1;color:#ffe48a;-webkit-text-stroke:2px #1d2433}
-.cast{display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:13px}
+.cast{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;font-size:13px}
 .cast>div{display:flex;gap:6px;align-items:center;background:var(--card);border-radius:10px;padding:6px}
 .cast svg{width:52px;height:52px;flex:none}
 .mc .fb svg{width:36px;height:36px;float:left;margin:0 6px 0 0}

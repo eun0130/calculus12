@@ -29,7 +29,7 @@ LESSON({id:'u38',min:40,init:{},
 easy:{
 goals:[['Test if a vector is an eigenvector',''],['Find eigenvalues from a short equation',''],['Find an eigenvector for each eigenvalue','']],
 idea:[
-sc('why','Directions that stay',[say('A matrix usually turns arrows. For a few special arrows it only **stretches** them. Those show what the machine really does.'),{uses:[['Bridges','','Which shaking patterns a structure has.',''],['Web search','','Ranking pages uses one big eigenvector.',''],['Growth','','Long-run behaviour of populations.','']]},p('In #[a, b; c, d]# the rows are (a, b) and (c, d).')]),
+sc('why','Directions that stay',[say('A matrix usually turns arrows. For a few special arrows it only **stretches** them. Those show what the map really does.'),{uses:[['Bridges','','Which shaking patterns a structure has.',''],['Web search','','Ranking pages uses one big eigenvector.',''],['Growth','','Long-run behaviour of populations.','']]},p('In #[a, b; c, d]# the rows are (a, b) and (c, d).')]),
 sc('book1','The idea, in full',[p('**Statement.** If #v# is not zero and #A v = λ v#, then v is an **eigenvector** and the number #λ# (lambda) is its [[ueigen|eigenvalue]].'),p('**Reason.** #λ v# points along the same line as v. So on that line the matrix is just multiplying by λ.'),p('**Tiny check.** #A = [2, 1; 1, 2]#, v = (1, 1): #Av = (2 + 1, 1 + 2) = (3, 3) = 3 v#. So λ = 3.')]),
 sc('book2','One full example',[p('**Question.** Find λ for #A = [2, 1; 1, 2]#.'),p('**Idea.** #Av = λv# means #(A − λI)v = 0#. A non-zero v exists only if #A − λI# squashes: #\\t{det} = 0#.'),p('**Solve.** #(2 − λ)^2 − 1 = 0#, so #2 − λ = ±1#: λ = 1 or 3.'),p('**Check.** (1, −1) gives #(2 − 1, 1 − 2) = (1, −1)#, so λ = 1.')]),
 sc('pic','The picture',[{fig:()=>vFig(1,1)},say('#[2, 1; 1, 2]# sends v = (1, 1) to Av = (3, 3). Same line, three times as long: λ = 3.')]),
@@ -150,7 +150,7 @@ mix:[
 qq('hs2','Inverse eigenvalues','A has eigenvalues 2 and 5. Eigenvalues of #A^{−1}#?',2,['#\\frac{1}{2}# and #\\frac{1}{5}#','A⁻¹v = v/λ, so 2 and 5 become ½ and ⅕.'],[
 ['−2 and −5','You read ⁻¹ as a minus. A⁻¹ undoes A: from Av = 2v we get A⁻¹v = ½ v. Check: ½ · 2 = 1. Rule: invert each λ.'],
 ['4 and 25','These are the eigenvalues of A², since A²v = λ²v. The inverse divides instead: ½ and ⅕. Check: 2 · ½ = 1. Rule: A⁻¹ has 1/λ.'],
-['2 and 5','The inverse is not the same machine. Av = 2v means A⁻¹ halves v: A⁻¹(2v) = v. Rule: the eigenvectors stay, the values are reciprocals.']],
+['2 and 5','The inverse is not the same map. Av = 2v means A⁻¹ halves v: A⁻¹(2v) = v. Rule: the eigenvectors stay, the values are reciprocals.']],
 ()=>{const A=M_('2,0;0,5'),I=[[.5,0],[0,.2]];return mv(A,mv(I,[1,1])).every(v=>near(v,1))},'A^{−1} v = \\frac{v}{λ}',[['Av = λv','This is the definition of the eigenvector.'],['v = λ A^{−1} v','Apply A inverse to both sides, which undoes A on the left.'],['A^{−1} v = \\frac{v}{λ}','Divide by λ, which is allowed because λ is not 0 when A is invertible.']]),
 qq('hs2','Shifted eigenvalues','A has eigenvalues 1 and 4. Eigenvalues of #A + 3I#?',1,['4 and 7','(A + 3I)v = λv + 3v, so each λ moves up by 3.'],[
 ['3 and 12','You multiplied by 3, which is for 3A. For A + 3I: (A + 3I)v = λv + 3v = (λ + 3)v, so 4 and 7. Check: trace 5 → 11. Rule: a shift adds.'],

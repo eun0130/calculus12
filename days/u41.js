@@ -22,7 +22,7 @@ steps:[
 drill:[
 {q:'f = x^2 − y^2, f(3, 2)',chk:()=>{const f=(x,y)=>x*x-y*y;return f(3,2)===5&&f(2,3)===-5},hint:['#x# is 3 and #y# is 2.',''],
  steps:[['3^2 − 2^2','Put 3 for #x# and 2 for #y#.',''],['9 − 4 = 5','Square each one before subtracting.','']],
- help:[{say:['#f(x, y)# is a machine with two inputs. In the pair (a, b), a goes in for #x# and b goes in for #y#. Find the output.',''],q:'f = x − y, f(5, 1)',
+ help:[{say:['#f(x, y)# is a function with two inputs. In the pair (a, b), a goes in for #x# and b goes in for #y#. Find the output.',''],q:'f = x − y, f(5, 1)',
   steps:[['5 − 1','#x# is 5 and #y# is 1, so the rule gives #5 − 1#.',''],['= 4','Your problem also squares each input first.','']],
   ck:{ask:['In #f(a, b)# the first number is #x#. What is #x + 2y# at #(1, 3)#?',''],q:'x + 2y',o:['7','5','8'],why:['#1 + 2 · 3 = 7#. The 5 swapped them: #3 + 2 · 1 = 5#. The 8 doubled the whole sum: #2 · 4 = 8#. Rule: first number is #x#, second is #y#.','']}}]},
 {q:'x^2 + y^2 = 25',ask:['This is a level curve. Give its radius.',''],chk:()=>R(25)===5&&3*3+4*4===25,hint:['A circle of radius #r# is #x² + y² = r²#.',''],

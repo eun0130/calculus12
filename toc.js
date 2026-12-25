@@ -3,7 +3,7 @@
 const TEST=['Weekly test and weak-spot review','주간 시험, 약점 복습'];
 const C=[
 {n:['Calculus 12','고3 과정'],id:'d',w:[
-['Functions and powers','함수와 거듭제곱',0,'Many calculus mistakes are really algebra mistakes.','미적분 오답은 기초 계산에서 많이 나와요.',[['A function is a machine','함수는 기계'],['Two machines in a row, f(g(x))','기계 이어 붙이기 f(g(x))',1],['Factoring and fractions','인수분해와 분수식'],['Negative and fraction powers','음수 지수, 분수 지수',1]]],
+['Functions and powers','함수와 거듭제곱',0,'Many calculus mistakes are really algebra mistakes.','미적분 오답은 기초 계산에서 많이 나와요.',[['A function is a rule','함수는 기계'],['Two functions in a row, f(g(x))','기계 이어 붙이기 f(g(x))',1],['Factoring and fractions','인수분해와 분수식'],['Negative and fraction powers','음수 지수, 분수 지수',1]]],
 ['Log and ln','로그와 자연로그',1,'A log asks one question: which power?','로그의 질문은 하나예요. "몇 제곱?"',[['Exponential growth','지수함수와 증가'],['What a log asks','로그가 묻는 것',1],['The number e and ln','수 e와 ln',1],['Log laws and equations','로그 법칙과 방정식',1]]],
 ['Limits','극한',0,'A limit asks where you are heading, not where you are.','극한은 지금 위치가 아니라 향하는 곳이에요.',[['Unit circle and inverse trig','단위원과 역삼각함수'],['Limits from tables and graphs','표와 그래프로 극한'],['Limits by algebra','식으로 극한'],['One-sided limits, piecewise functions','한쪽 극한, 조각 함수']]],
 ['Derivative begins','미분의 시작',0,'Average speed over a tiny time becomes speed right now.','아주 짧은 시간의 평균 속도가 순간 속도예요.',[['Limits at infinity','무한대 극한'],['Continuity and the IVT','연속과 중간값 정리'],['Average to instantaneous rate','평균에서 순간 변화율로'],['Derivative from the definition','정의로 미분하기']]],
@@ -23,7 +23,7 @@ const C=[
 ['Integration skills 2','적분 기법 2',0,'What if the area never ends?','끝이 없는 넓이는 얼마일까?',[['Partial fractions and ln','부분분수와 ln',1],['Improper integrals','이상적분'],['Arc length and work','곡선 길이와 일'],['Probability with integrals','적분과 확률']]],
 ['Sequences and series','수열과 급수',0,'Add forever and still get a number.','영원히 더해도 수 하나가 나와요.',[['Sequences','수열의 극한'],['Geometric series','등비급수'],['Comparison and integral tests','비교, 적분 판정법'],['Ratio and alternating tests','비율, 교대 판정법']]],
 ['Taylor series','테일러 급수',0,'Copy any smooth curve with powers of x.','x의 거듭제곱으로 곡선을 따라 그려요.',[['Power series','거듭제곱급수'],['Taylor polynomials','테일러 다항식'],['Series of e, sin, cos, ln','e, sin, cos, ln의 급수',1],['How big is the error?','오차의 크기']]],
-['Vectors and matrices','벡터와 행렬',0,'A second subject begins: linear algebra.','새 과목, 선형대수의 시작.',[['Vectors and the dot product','벡터와 내적'],['Systems and row reduction','연립방정식과 행 줄이기'],['Matrices as machines','기계로 보는 행렬'],['Inverse matrices','역행렬']]],
+['Vectors and matrices','벡터와 행렬',0,'A second subject begins: linear algebra.','새 과목, 선형대수의 시작.',[['Vectors and the dot product','벡터와 내적'],['Systems and row reduction','연립방정식과 행 줄이기'],['Matrices as maps','기계로 보는 행렬'],['Inverse matrices','역행렬']]],
 ['Eigenvalues','고유값',0,'Find the directions a matrix only stretches.','행렬이 늘리기만 하는 방향을 찾아요.',[['Determinants as area','넓이로 보는 행렬식'],['Span, basis, dimension','생성, 기저, 차원'],['Eigenvalues and eigenvectors','고유값과 고유벡터'],['Diagonalization','대각화']]],
 ['Many variables','다변수 미분',0,'Year 2 starts: hills instead of curves.','2학년 시작. 곡선 대신 언덕.',[['Surfaces and level curves','곡면과 등고선'],['Partial derivatives','편미분'],['Chain rule with many inputs','다변수 chain rule',1],['Gradient and best values','기울기 벡터와 최적화']]],
 ['Multiple integrals','중적분',0,'Volume under a surface, slice by slice.','곡면 아래 부피를 조각내어.',[['Double integrals','이중적분'],['Swapping the order','적분 순서 바꾸기'],['Polar coordinates','극좌표'],['Triple integrals','삼중적분']]],

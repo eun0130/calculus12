@@ -21,7 +21,7 @@ body>#app{height:100%!important}
 #gm-bar.gm-lesson #gm-crumb span{display:block;overflow:hidden;text-overflow:ellipsis}
 #gm-bar.gm-lesson~#app>#top{position:fixed;top:env(safe-area-inset-top,0px);height:44px;left:max(112px,calc(50% - 264px));right:max(0px,calc(50% - 280px));padding:0 8px 0 0;gap:6px;z-index:9}
 /* the step button never wraps letter by letter: one line, cut with … ; side buttons keep their size */
-#gm-bar.gm-lesson~#app>#top>#sec{min-width:0;overflow:hidden}
+#gm-bar.gm-lesson~#app>#top>#sec{flex:0 1 auto;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 #gm-bar.gm-lesson~#app>#top>#sec .lbl{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #gm-bar.gm-lesson~#app>#top>#lvl,#gm-bar.gm-lesson~#app>#top>#bk{flex:none}
 #gm-bar.gm-lesson~#app>#top>#bk{width:44px}
@@ -56,7 +56,12 @@ body>#app{height:100%!important}
 .gm-row.gm-cur{background:var(--gm-on);color:#14233f;border-radius:8px}
 .gm-row.gm-cur *,:root.gm-dark .gm-row.gm-cur>.gm-b{color:#14233f!important}
 #gm-bar :focus-visible,#gm-sheet :focus-visible{outline:3px solid #2f8fb8;outline-offset:-3px}
-#gm-list p{padding:16px 2px;color:var(--gm-dim)}`;
+#gm-list p{padding:16px 2px;color:var(--gm-dim)}
+/* textbook chapters: previous / next chapter links at the end of the last page */
+.gm-chap{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 6px;font-family:Inter,system-ui,sans-serif}
+.gm-chap a{flex:1 1 140px;min-width:0;min-height:44px;display:flex;flex-direction:column;justify-content:center;gap:2px;padding:8px 12px;border:1.5px solid #c9d3e2;border-radius:10px;background:#fff;color:#14233f;text-decoration:none;font-size:14px;font-weight:800;line-height:1.25;overflow-wrap:anywhere}
+.gm-chap a small{font-size:11.5px;font-weight:700;color:#5b6576;letter-spacing:.02em}
+.gm-chap a.gm-nx{text-align:right;background:#fff7d6;border-color:#e8c440}`;
 document.head.append(css);
 
 const bar=document.createElement('nav');bar.id='gm-bar';bar.setAttribute('aria-label','Site');
@@ -108,6 +113,13 @@ function here(courses){
 }
 const crumb=()=>data.then(c=>{const t=here(c).crumb,el=bar.lastChild;el.innerHTML=t.map(p=>`<span>${esc(p)}</span>`).join('<i> › </i>');el.title=t.join(' › ')});
 crumb();
+/* a textbook chapter ends with links to the chapters before and after it, in the course's own order */
+const chapLinks=courses=>{const id=(/^book\/([a-z0-9]+)\.html$/.exec(rel())||[])[1],last=[...document.querySelectorAll('#book>.pg')].pop();if(!id||!last||last.querySelector('.gm-chap'))return;
+ for(const c of courses){const list=/^[du]$/.test(c.key)?c.groups.filter(g=>g.rows.some(r=>r.book)).map(g=>({id:(c.key==='d'?'w':'u')+(+g.key+1),title:g.name})):c.groups.flatMap(g=>g.rows.filter(r=>r.book).map(r=>({id:r.id,title:`${g.name} · ${r.title}`})));
+  const i=list.findIndex(x=>x.id===id);if(i<0)continue;const p=list[i-1],n=list[i+1];if(!p&&!n)return;
+  const a=(x,k,w)=>x?`<a class="${k}" href="${x.id}.html"><small>${w}</small>${esc(x.title)}</a>`:'';
+  last.insertAdjacentHTML('beforeend',`<nav class="gm-chap" aria-label="Other chapters">${a(p,'gm-pv','‹ Previous chapter')}${a(n,'gm-nx','Next chapter ›')}</nav>`);return}};
+data.then(chapLinks);
 addEventListener('hashchange',()=>setTimeout(crumb));addEventListener('load',crumb);
 /* some screens change place without changing the address (week list, next day) */
 document.addEventListener('click',()=>setTimeout(crumb),true);

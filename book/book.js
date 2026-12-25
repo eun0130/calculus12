@@ -102,6 +102,8 @@ const mark=()=>{const n=cur();pno.textContent=`p. ${n+1} / ${P.length}`;prev.dis
 book.addEventListener('scroll',()=>{clearTimeout(book.t);book.t=setTimeout(mark,80)});
 prev.onclick=()=>go(cur()-1);next.onclick=()=>go(cur()+1);
 tocl.innerHTML=P.map((p,i)=>`<button data-p="${i}"><span>${i+1}</span>${p.dataset.t}<em>p. ${i+1}</em></button>`).join('');
+/* the top bar already has the site's "Contents"; this one lists the pages of this chapter only */
+cbtn.textContent='Pages';cbtn.setAttribute('aria-label','Pages in this chapter');{const h=toc.querySelector('h3');if(h)h.textContent='Pages in this chapter'}
 cbtn.onclick=()=>toc.classList.add('on');toc.onclick=e=>{const b=e.target.closest('[data-p]');if(b){toc.classList.remove('on');book.scrollTo({left:b.dataset.p*book.clientWidth})}else if(e.target===toc)toc.classList.remove('on')};
 /* #p3 = page 3; #d26 or #u12 = first page of that lesson day (data-day on the page) */
 const start=()=>{const h=location.hash.slice(1);let n=/^p\d+$/.test(h)?+h.slice(1)-1:P.findIndex(p=>(p.dataset.day||'').split(' ').includes(h));if(n<0)n=0;book.scrollTo({left:n*book.clientWidth});mark()};

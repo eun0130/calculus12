@@ -30,8 +30,8 @@ qq('week','Area and flatness','#A = [2, 4; 1, k]# squashes the plane. A square o
 ()=>det(M_('2,4;1,2'))===0&&Math.abs(det(M_('2,4;1,5')))*3===18,'2k − 4 = 0, 3 · 6 = 18',[['2k − 4 = 0, k = 2','A squashing matrix has det 2k − 4 = 0.'],['\\t{det} [2, 4; 1, 5] = 6','ad − bc = 10 − 4 gives the area factor.'],['3 · 6 = 18','The old area 3 grows 6 times.']]),
 qq('week','Area and flatness','#\\t{det} A = −4#, #\\t{det} B = 5#. A shape of area 2 goes through B, then A. New area?',3,['40','B makes the area 2 · 5 = 10, then A multiplies by |−4| = 4: 40.'],[
 ['−40','You kept the sign of det A. Areas cannot be negative: the minus says A flips, the size 4 scales: 2 · 5 · 4 = 40. Rule: use |det| for area.'],
-['18','You added the factors: (4 + 5) · 2 = 18. Machines in a row multiply: after B 2 · 5 = 10, after A 10 · 4 = 40. Rule: det(AB) = det A · det B.'],
-['10','You stopped after B: 2 · 5 = 10. A then multiplies by |−4| = 4, giving 40. Rule: every machine in the row scales the area.']],
+['18','You added the factors: (4 + 5) · 2 = 18. Maps in a row multiply: after B 2 · 5 = 10, after A 10 · 4 = 40. Rule: det(AB) = det A · det B.'],
+['10','You stopped after B: 2 · 5 = 10. A then multiplies by |−4| = 4, giving 40. Rule: every map in the row scales the area.']],
 ()=>Math.abs(det(mm(M_('-4,0;0,1'),M_('5,0;0,1'))))*2===40,'2 · 5 · 4 = 40',[['2 · 5 = 10','B multiplies every area by |det B| = 5.'],['10 · 4 = 40','A multiplies by |−4| = 4, and the minus only flips.']])],
 help:[H('The determinant size is the area factor. Flat means det = 0.','[3, 0; 0, 2], \\t{area } 5',[['\\t{det} 6, \\t{area} 30','det 6 times area 5 gives the new area.']],'det [1, 2; 2, k] = 0?','k − 4 = 0',['4','1','−4'],'1 · k − 2 · 2 = k − 4 = 0, so k = 4. The 1 solves k − 1 = 0, dropping the 2 · 2; −4 solves k + 4 = 0, adding bc. Check k = 4: 4 − 4 = 0. Rule: flat means ad − bc = 0.')]},
 {v:[

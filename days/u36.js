@@ -18,23 +18,23 @@ const mv=(A,v)=>A.map(r=>r.reduce((s,x,i)=>s+x*v[i],0));
 const area=P=>Math.abs(P.reduce((s,[x,y],i)=>{const [u,v]=P[(i+1)%P.length];return s+x*v-u*y},0))/2;
 const near=(a,b)=>Math.abs(a-b)<1e-9;
 
-/* the unit square after the machine: sides are the two columns (a, c) and (b, d) */
+/* the unit square after the map: sides are the two columns (a, c) and (b, d) */
 const para=(a,b,c,d,{h=190,x=[-2,8],y=[-.6,4.4],label}={})=>plot({x,y,h,items:[['seg',0,0,1,0,'dim',true],['seg',1,0,1,1,'dim',true],['seg',1,1,0,1,'dim',true],['seg',0,0,a,c,'red'],['seg',b,d,a+b,c+d,'red'],['seg',0,0,b,d,'blue'],['seg',a,c,a+b,c+d,'blue'],['dot',a,c,'('+neg(a)+', '+neg(c)+')'],['dot',b,d,'('+neg(b)+', '+neg(d)+')'],...(label?[['t',(a+b)/2,(c+d)/2,label]]:[])]});
 
 LESSON({id:'u36',min:40,init:{},
 easy:{
 goals:[['Work out the determinant of a 2 by 2 matrix',''],['Read it as how many times areas grow',''],['Know what 0 and a minus sign mean','']],
 idea:[
-sc('why','How much does it stretch?',[say('A matrix is a machine that moves points. Some machines make shapes bigger, some smaller, some flat. One number tells which: the **determinant**.'),{uses:[['Graphics','','How much a picture is scaled or mirrored.',''],['Equations','','Is there exactly one answer?',''],['Calculus','','Changing variables in area integrals.','']]},p('Here #[a, b; c, d]# means top row a, b and bottom row c, d.')]),
+sc('why','How much does it stretch?',[say('A matrix is a map that moves points. Some maps make shapes bigger, some smaller, some flat. One number tells which: the **determinant**.'),{uses:[['Graphics','','How much a picture is scaled or mirrored.',''],['Equations','','Is there exactly one answer?',''],['Calculus','','Changing variables in area integrals.','']]},p('Here #[a, b; c, d]# means top row a, b and bottom row c, d.')]),
 sc('book1','The idea, in full',[p('**Statement.** For #A = [a, b; c, d]# the [[udet]] is #\\t{det} A = ad − bc#. A square of area 1 is sent to a parallelogram of area #|\\t{det} A|#.'),p('**Reason.** A sends (1, 0) to the first column (a, c) and (0, 1) to the second column (b, d). Those are the two sides of the new shape.'),p('**Tiny check.** #[3, 0; 0, 2]# makes width 3 and height 2: area 6. The formula gives #3 · 2 − 0 · 0 = 6#.')]),
 sc('book2','One full example',[p('**Question.** How big is the unit square after #A = [4, 2; 1, 3]#?'),p('**Formula.** #\\t{det} A = 4 · 3 − 2 · 1 = 12 − 2 = 10#.'),p('**Check by cutting.** The corners are (0, 0), (4, 1), (6, 4), (2, 3). A 6 by 4 box has area 24. Cut off four triangles (areas 2, 2, 3, 3) and two 2 by 1 rectangles (areas 2, 2): #24 − 10 − 4 = 10#.'),p('**Meaning.** Every shape becomes 10 times larger in area.')]),
 sc('pic','The picture',[{fig:()=>para(3,1,0,2)},say('#[3, 1; 0, 2]#: the dashed unit square becomes the slanted shape with sides (3, 0) and (1, 2). Base 3, height 2, so area 6 = #3 · 2 − 1 · 0#.')]),
 sc('live','Move one number',[{slide:{min:0,max:4,step:1,v:2,t:['Number d',''],},live:v=>({fig:para(3,1,0,v,{h:170}),math:'\\t{det} = 3 · '+v+' − 1 · 0 = '+3*v,say:[v?'Height is d. Area = 3 × height.':'d = 0: the shape is flat. Area 0.','']})}]),
 sc('sign','A minus sign',[{fig:()=>para(1,2,1,0,{x:[-1,5],y:[-.5,2.5],h:170})},say('#[1, 2; 1, 0]# has #\\t{det} = 1 · 0 − 2 · 1 = −2#. The area is 2. The minus says the red and blue sides swapped order: the plane was **flipped**, like a mirror.')]),
-sc('zero','Determinant 0',[{fig:()=>plot({x:[-1,7],y:[-.6,3.4],h:150,items:[['f',x=>x/2,'sky'],['seg',0,0,2,1,'red'],['dot',2,1,'(2, 1)'],['dot',4,2,'(4, 2)'],['dot',6,3]]})},say('#[2, 4; 1, 2]#: #2 · 2 − 4 · 1 = 0#. Both sides lie on one line, so the square is squashed flat. Many points land on the same spot, so the machine **cannot be undone**.')]),
+sc('zero','Determinant 0',[{fig:()=>plot({x:[-1,7],y:[-.6,3.4],h:150,items:[['f',x=>x/2,'sky'],['seg',0,0,2,1,'red'],['dot',2,1,'(2, 1)'],['dot',4,2,'(4, 2)'],['dot',6,3]]})},say('#[2, 4; 1, 2]#: #2 · 2 − 4 · 1 = 0#. Both sides lie on one line, so the square is squashed flat. Many points land on the same spot, so the map **cannot be undone**.')]),
 sc('map','How it connects',[{map:[['udet','Today: the area factor',''],['udetrules','Rules for products and rows',''],['uspan','Next: what the columns reach',''],['uchar','Used to find eigenvalues','']]}])],
 steps:[
-sc('s1','Area after a machine',[walk('A = [3, 1; 2, 4], \\t{square of area } 5',[['\\t{det} A = 3 · 4 − 1 · 2','Main diagonal minus the other diagonal.'],['= 10','So the unit square becomes area 10.'],['5 · 10 = 50','Every small square grows 10 times, so the whole square does too.']])]),
+sc('s1','Area after a map',[walk('A = [3, 1; 2, 4], \\t{square of area } 5',[['\\t{det} A = 3 · 4 − 1 · 2','Main diagonal minus the other diagonal.'],['= 10','So the unit square becomes area 10.'],['5 · 10 = 50','Every small square grows 10 times, so the whole square does too.']])]),
 sc('s2','Negative determinant',[walk('B = [1, 2; 3, 1]',[['\\t{det} B = 1 · 1 − 2 · 3','Keep the order: ad first, then take away bc.'],['= −5','Negative: the plane is flipped over.'],['\\t{area factor } = 5','Areas are never negative, so use the size |−5|.']])]),
 sc('s3','Make it flat',[walk('C = [2, 4; 3, k], \\t{det} C = 0',[['2k − 4 · 3 = 0','A flat shape has no area, so ad − bc must be 0.'],['2k = 12, k = 6','Add 12 to both sides, then halve: 12 ÷ 2 = 6.'],['(4, 6) = 2 · (2, 3)','Check: the second column is twice the first, so they lie on one line.']])])],
 drill:[
@@ -43,9 +43,9 @@ D('A = [5, 2; 1, 3], \\t{det} A = ?','Main diagonal minus the other one.',[['5 �
 D('\\t{parallelogram with sides } (4, 1), (1, 2): \\t{area} = ?','Put the sides in as columns.',[['A = [4, 1; 1, 2]','Each side of the shape is one column of the matrix.'],['4 · 2 − 1 · 1 = 7','The unit square goes to these two sides, so det measures the shape.'],['\\t{area} = 7','Area is the size of det, and 7 is already positive.']],
  H('A parallelogram with sides (a, c) and (b, d) has area |ad − bc|.','\\t{sides } (2, 0), (1, 3)',[['2 · 3 − 1 · 0 = 6','Sides (2, 0) and (1, 3) give base 2 and height 3.']],'Area with sides (3, 0) and (0, 4)?','[3, 0; 0, 4]',['12','7','6'],'A 3 by 4 rectangle holds 12 unit squares: 3 · 4 − 0 · 0 = 12. The 7 adds the sides, 3 + 4; the 6 is half, a triangle. Check sides (1, 0), (0, 1): area 1. Rule: area = |ad − bc|.'),()=>area([[0,0],[4,1],[5,3],[1,2]])===7),
 D('D = [2, 6; 3, 4]: \\t{det} D, \\t{area factor} = ?','The area factor is never negative.',[['2 · 4 − 6 · 3 = 8 − 18','ad = 8 and bc = 18, so ad is the smaller one.'],['\\t{det} D = −10','8 − 18 is below zero, which means the plane is flipped.'],['\\t{area factor } 10','An area factor drops the sign: |−10| = 10.']],
- H('A negative determinant means a flip. The area factor is the size without the sign.','\\t{det} [1, 3; 2, 1]',[['1 − 6 = −5','ad − bc with a = 1, d = 1, b = 3, c = 2.'],['\\t{factor } 5','An area cannot be negative, so keep only the size 5.']],'det = −4. A square of area 1 has area…?','\\t{area}',['4','−4','#\\frac{1}{4}#'],'The area is the size, |−4| = 4; the minus only says flipped. −4 keeps the sign, but no shape has negative area; ¼ belongs to the undo machine. Check [−4, 0; 0, 1]: a 4 by 1 rectangle, area 4. Rule: area factor = |det|.'),()=>det(M_('2,6;3,4'))===-10&&area([[0,0],[2,3],[8,7],[6,4]])===10),
+ H('A negative determinant means a flip. The area factor is the size without the sign.','\\t{det} [1, 3; 2, 1]',[['1 − 6 = −5','ad − bc with a = 1, d = 1, b = 3, c = 2.'],['\\t{factor } 5','An area cannot be negative, so keep only the size 5.']],'det = −4. A square of area 1 has area…?','\\t{area}',['4','−4','#\\frac{1}{4}#'],'The area is the size, |−4| = 4; the minus only says flipped. −4 keeps the sign, but no shape has negative area; ¼ belongs to the undo map. Check [−4, 0; 0, 1]: a 4 by 1 rectangle, area 4. Rule: area factor = |det|.'),()=>det(M_('2,6;3,4'))===-10&&area([[0,0],[2,3],[8,7],[6,4]])===10),
 D('[k, 3; 4, 6] \\t{ squashes the plane}: k = ?','Squash means det = 0.',[['6k − 12 = 0','ad is 6k and bc is 3 · 4 = 12, and a squashing matrix has det 0.'],['k = 2','6k = 12, so divide both sides by 6.']],
- H('A machine squashes exactly when ad − bc = 0. Write that equation and solve for the unknown.','\\t{det} [k, 1; 2, 1] = 0',[['k · 1 − 1 · 2 = 0, k = 2','ad is k and bc is 2, and k − 2 = 0 gives 2.']],'For which k is det [k, 2; 3, 1] = 0?','k − 6 = 0',['6','#\\frac{2}{3}#','−6'],'k · 1 − 2 · 3 = k − 6 = 0, so k = 6. The ⅔ solves 3k − 2 = 0, pairing k with 3; −6 solves k + 6 = 0, a lost sign. Check k = 6: 6 − 6 = 0. Rule: set ad − bc = 0 and solve.'),()=>det(M_('2,3;4,6'))===0)],
+ H('A map squashes exactly when ad − bc = 0. Write that equation and solve for the unknown.','\\t{det} [k, 1; 2, 1] = 0',[['k · 1 − 1 · 2 = 0, k = 2','ad is k and bc is 2, and k − 2 = 0 gives 2.']],'For which k is det [k, 2; 3, 1] = 0?','k − 6 = 0',['6','#\\frac{2}{3}#','−6'],'k · 1 − 2 · 3 = k − 6 = 0, so k = 6. The ⅔ solves 3k − 2 = 0, pairing k with 3; −6 solves k + 6 = 0, a lost sign. Check k = 6: 6 − 6 = 0. Rule: set ad − bc = 0 and solve.'),()=>det(M_('2,3;4,6'))===0)],
 memo:{t:['Determinant',''],cards:[['#\\t{det} [a, b; c, d]#','#ad − bc#'],['Area factor',['#|\\t{det} A|#','']],['Negative',['the plane is flipped','']],['#\\t{det} = 0#',['flat, cannot be undone','']]]},
 mix:[
 {v:[
@@ -56,14 +56,14 @@ qq('s1','Area of a moved shape','A triangle of area 4 is moved by #[3, 1; 1, 2]#
 ()=>area([[0,0],[4,0],[0,2]].map(v=>mv(M_('3,1;1,2'),v)))===20,'\\t{det} = 5, \\t{area} = 4 · 5 = 20',[['\\t{det} = 3 · 2 − 1 · 1 = 5','det tells how many times every area grows.'],['4 · 5 = 20','Every small piece of the triangle grows 5 times, so the whole does.']]),
 qq('s1','Area backwards','After #[4, 1; 2, 3]# a shape has area 30. What was its area before?',3,['3','det = 12 − 2 = 10, and 30 ÷ 10 = 3.'],[
 ['300','You multiplied 30 by 10. The 30 is already the new area, so divide. Check: an old area of 300 would become 3000, not 30. Rule: old area = new area ÷ |det|.'],
-['20','You subtracted the factor: 30 − 10 = 20. Area factors multiply: old 20 would become 200. Rule: the machine multiplies areas by 10, so undo it by dividing by 10.'],
+['20','You subtracted the factor: 30 − 10 = 20. Area factors multiply: old 20 would become 200. Rule: the map multiplies areas by 10, so undo it by dividing by 10.'],
 ['#\\frac{15}{7}#','You added the diagonals, 12 + 2 = 14, then 30 ÷ 14. The determinant subtracts: 12 − 2 = 10. Check [1, 1; 1, 1]: 1 + 1 = 2 but the shape is flat. Rule: det = ad − bc.']],
-()=>det(M_('4,1;2,3'))*3===30,'30 ÷ 10 = 3',[['\\t{det} = 10','12 − 2 = 10: areas become 10 times bigger.'],['30 ÷ 10 = 3','The machine multiplied by 10, so dividing by 10 goes back.']])],
-help:[H('A machine multiplies every area by the size of its determinant. New area = old area × factor. To go back, divide.','\\t{det} = 3, \\t{old area } 2',[['2 · 3 = 6','Each of the 2 unit squares becomes area 3.']],'Factor 4, new area 12. Old area?','12 ÷ 4',['3','48','8'],'12 ÷ 4 = 3. The 48 = 12 · 4 multiplies again instead of undoing; the 8 = 12 − 4 subtracts. Check: old area 3 times 4 gives 12 back. Rule: old area = new area ÷ |det|.')]},
+()=>det(M_('4,1;2,3'))*3===30,'30 ÷ 10 = 3',[['\\t{det} = 10','12 − 2 = 10: areas become 10 times bigger.'],['30 ÷ 10 = 3','The map multiplied by 10, so dividing by 10 goes back.']])],
+help:[H('A map multiplies every area by the size of its determinant. New area = old area × factor. To go back, divide.','\\t{det} = 3, \\t{old area } 2',[['2 · 3 = 6','Each of the 2 unit squares becomes area 3.']],'Factor 4, new area 12. Old area?','12 ÷ 4',['3','48','8'],'12 ÷ 4 = 3. The 48 = 12 · 4 multiplies again instead of undoing; the 8 = 12 − 4 subtracts. Check: old area 3 times 4 gives 12 back. Rule: old area = new area ÷ |det|.')]},
 {v:[
 qq('zero','Which squashes?','Which matrix squashes the plane onto a line?',0,['#[2, 4; 1, 2]#','det = 2 · 2 − 4 · 1 = 0, so the columns (2, 1) and (4, 2) lie on one line.'],[
 ['#[2, 4; 2, 1]#','You saw a repeated number, but det = 2 · 1 − 4 · 2 = −6, not 0. Columns (2, 2) and (4, 1) point different ways. Rule: flat only when ad − bc = 0.'],
-['#[1, 0; 0, 1]#','You saw zeros inside and read them as determinant 0. But det = 1 · 1 − 0 · 0 = 1: this machine moves nothing. Rule: zeros in the matrix do not mean det 0; compute ad − bc.'],
+['#[1, 0; 0, 1]#','You saw zeros inside and read them as determinant 0. But det = 1 · 1 − 0 · 0 = 1: this map moves nothing. Rule: zeros in the matrix do not mean det 0; compute ad − bc.'],
 ['#[0, 1; 1, 0]#','You saw the zero diagonal. det = 0 · 0 − 1 · 1 = −1: it flips the plane but keeps area, (1, 0) goes to (0, 1). Rule: negative means flipped, only 0 means flat.']],
 ()=>det(M_('2,4;1,2'))===0,'2 · 2 − 4 · 1 = 0',[['\\t{det} = 4 − 4 = 0','Only this matrix has ad equal to bc, so only it is flat.'],['(4, 2) = 2 · (2, 1)','One column is twice the other, so both lie on one line.']]),
 qq('zero','No inverse','For which positive k can #[k, 2; 8, k]# not be undone?',2,['4','Cannot be undone means det = 0: k² − 16 = 0, and the positive root is 4.'],[
@@ -71,7 +71,7 @@ qq('zero','No inverse','For which positive k can #[k, 2; 8, k]# not be undone?',
 ['8','You copied the 8 in the matrix. At k = 8, det = 64 − 16 = 48, so it can still be undone. Rule: set ad − bc = 0, here k · k − 2 · 8 = 0.'],
 ['2','You copied the 2. At k = 2, det = 4 − 16 = −12, not 0. Columns (2, 8) and (2, 2) point different ways. Rule: cannot be undone only when the determinant is 0.']],
 ()=>det([[4,2],[8,4]])===0,'k^2 − 16 = 0',[['\\t{det} = k^2 − 16','ad is k times k, and bc is 2 times 8.'],['k^2 = 16','Cannot be undone means det = 0, so k² must be 16.'],['k = 4','The question asks for a positive k, so take 4 and not −4.']])],
-help:[H('A machine cannot be undone exactly when its determinant ad − bc is 0, because it flattens the plane.','\\t{det} [k, 1; 4, k] = 0',[['k^2 − 4 = 0','k² = 4 has the two roots 2 and −2.']],'Positive k with det [k, 3; 3, k] = 0?','k^2 − 9 = 0',['3','9','6'],'k² − 9 = 0 gives k² = 9, so k = 3. The 9 is k², not k; the 6 adds 3 + 3. Check k = 3: 9 − 9 = 0, while k = 9 gives 81 − 9 = 72. Rule: solve ad − bc = 0, then take the square root.')]}],
+help:[H('A map cannot be undone exactly when its determinant ad − bc is 0, because it flattens the plane.','\\t{det} [k, 1; 4, k] = 0',[['k^2 − 4 = 0','k² = 4 has the two roots 2 and −2.']],'Positive k with det [k, 3; 3, k] = 0?','k^2 − 9 = 0',['3','9','6'],'k² − 9 = 0 gives k² = 9, so k = 3. The 9 is k², not k; the 6 adds 3 + 3. Check k = 3: 9 − 9 = 0, while k = 9 gives 81 − 9 = 72. Rule: solve ad − bc = 0, then take the square root.')]}],
 test:[
 {v:[
 qq('book1','Computing det','What is #\\t{det} [6, 2; 4, 5]#?',1,['22','ad − bc = 6 · 5 − 2 · 4 = 30 − 8 = 22.'],[
@@ -107,14 +107,14 @@ qq('book2','Triangle area','Area of the triangle with corners (0, 0), (4, 2), (1
 ['6','You did half of 4 · 3, base times height of a right triangle. No side here lies along an axis, so subtract 1 · 2: (12 − 2) ÷ 2 = 5. Rule: triangle = |ad − bc| ÷ 2.']],
 ()=>area([[0,0],[4,2],[1,3]])===5)]},
 {v:[
-qq('s1','Two machines','#\\t{det} A = 3# and #\\t{det} B = 4#. A square of area 1 goes through B, then A. Its area?',0,['12','B makes it 4, then A makes that 3 times as big.'],[
+qq('s1','Two maps','#\\t{det} A = 3# and #\\t{det} B = 4#. A square of area 1 goes through B, then A. Its area?',0,['12','B makes it 4, then A makes that 3 times as big.'],[
 ['7','You added the factors. After B the area is 4; A multiplies each of those 4 squares by 3: 4 · 3 = 12. Rule: #\\t{det}(AB) = \\t{det} A · \\t{det} B#.'],
 ['1','You subtracted 4 − 3, as if A undid B. A still enlarges: 4 unit squares times 3 is 12. Only a factor like ⅓ shrinks. Rule: area factors multiply.'],
-['4','You counted only B, the first machine. The square of area 4 then goes through A, which triples it to 12. Rule: every machine in the line multiplies the area.']],
+['4','You counted only B, the first map. The square of area 4 then goes through A, which triples it to 12. Rule: every map in the line multiplies the area.']],
 ()=>det(mm(M_('3,0;0,1'),M_('2,0;0,2')))===12),
-qq('s1','Two machines','#\\t{det} A = 5#. A shape of area 2 goes through A twice. Its new area?',3,['50','Each run multiplies the area by 5: 2 · 5 · 5 = 50.'],[
+qq('s1','Two maps','#\\t{det} A = 5#. A shape of area 2 goes through A twice. Its new area?',3,['50','Each run multiplies the area by 5: 2 · 5 · 5 = 50.'],[
 ['20','You added the two factors, 5 + 5 = 10. After once the area is 10; the second run multiplies 10 by 5: 50. Rule: factors multiply, so twice means 5 · 5.'],
-['10','You ran the machine once: 2 · 5. The second run acts on the new shape: 10 · 5 = 50. Rule: each run multiplies by |det A|.'],
+['10','You ran the map once: 2 · 5. The second run acts on the new shape: 10 · 5 = 50. Rule: each run multiplies by |det A|.'],
 ['32','You raised the area to the power of the factor, 2⁵. The factor multiplies the area, and the number of runs is the power: 2 · 5² = 50. Rule: area × |det|ⁿ.']],
 ()=>2*det(mm(M_('5,0;0,1'),M_('5,0;0,1')))===50)]}]},
 
@@ -138,7 +138,7 @@ D('\\t{det} A = 2, \\t{det} B = 6: \\t{det}(A^{−1} B^2) = ?','Use one rule per
 teach:[
 ['What does the determinant measure?','','It is the signed factor by which a matrix scales area in 2D or volume in 3D. The columns are the images of the unit vectors, so they span the image of the unit square. Example: [3, 1; 0, 2] gives base 3, height 2, det 6. Trap: the sign is orientation, not area.',''],
 ['Why is det(AB) = det A · det B?','','AB means: first B, then A. B multiplies every area by det B, and A multiplies every area by det A, so together the factor is the product, signs included since two flips cancel. Trap: there is no such rule for A + B.',''],
-['Why does det = 0 mean no inverse?','','det 0 means the image of the unit square has no area, so the columns lie on one line. Two different inputs then give the same output, and no machine can tell them apart again. Conversely det not 0 gives the formula for the inverse.',''],
+['Why does det = 0 mean no inverse?','','det 0 means the image of the unit square has no area, so the columns lie on one line. Two different inputs then give the same output, and no map can tell them apart again. Conversely det not 0 gives the formula for the inverse.',''],
 ['Why does a shear keep the area?','','Adding a multiple of one column to the other slides one side along a parallel line. The base stays the same and so does the height, so base times height is unchanged. That is why row operations of this type keep the determinant.','']],
 mix:[
 {v:[
@@ -162,7 +162,7 @@ qq('hprops','Product rules','A is 3 by 3 with det A = 2. What is det(2A)?',3,['1
 qq('hprops','Product rules','det A = 12 and det B = 3. What is det(A B^{−1})?',0,['4','det B⁻¹ = ⅓, and dets multiply: 12 · ⅓ = 4.'],[
 ['36','You multiplied by det B instead of its inverse. B⁻¹ undoes B, so its factor is ⅓: B = [3, 0; 0, 1] has inverse with det ⅓. So 12 ÷ 3 = 4. Rule: det B⁻¹ = 1 ÷ det B.'],
 ['9','You subtracted 12 − 3. Factors multiply and divide, they never add or subtract: after scaling 3 and unscaling it, 12 ÷ 3 = 4. Rule: det(AB⁻¹) = det A ÷ det B.'],
-['−36','You read the −1 in B⁻¹ as a minus sign. B⁻¹ is the undo machine, not −B: its det is ⅓. Check B = [3, 0; 0, 1]: B⁻¹ = [⅓, 0; 0, 1]. Rule: det B⁻¹ = 1 ÷ det B.']],
+['−36','You read the −1 in B⁻¹ as a minus sign. B⁻¹ is the undo map, not −B: its det is ⅓. Check B = [3, 0; 0, 1]: B⁻¹ = [⅓, 0; 0, 1]. Rule: det B⁻¹ = 1 ÷ det B.']],
 ()=>near(det(mm(M_('12,0;0,1'),[[1/3,0],[0,1]])),4),'12 · \\frac{1}{3} = 4',[['\\t{det} B^{−1} = \\frac{1}{3}','det of B inverse is one over det B = 3.'],['12 · \\frac{1}{3} = 4','The dets of a product multiply: 12 · ⅓.']])],
 help:[H('Three rules: det(AB) = det A · det B, det(A⁻¹) = 1 ÷ det A, det(kA) = kⁿ det A for n by n.','\\t{det} A = 6, \\t{det}(A^{−1})',[['\\frac{1}{6}','det of A inverse is one over det A = 6.']],'2 by 2, det A = 1. det(5A)?','5^2 · 1',['25','5','10'],'5A multiplies both rows by 5: 5² · 1 = 25. The 5 scales one row only; the 10 doubles 5. Check A = I: 5I = [5, 0; 0, 5], det 25. Rule: det(kA) = kⁿ det A for n by n.')]},
 {v:[
