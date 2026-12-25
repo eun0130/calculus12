@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Science 10, Chapter 2: Inheritance</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=STIX+Two+Text:ital,wght@0,500;1,500&family=Bangers&display=swap">
+<link rel="stylesheet" href="book.css">
+<style>
+/* this chapter only (shared look: book.css) */
+.g{font-family:"STIX Two Text",serif;font-weight:700;white-space:nowrap}
+.tool select{font:inherit;font-weight:700;padding:6px;border-radius:10px;border:2px solid #1d2433;width:100%;margin-bottom:6px}
+</style>
+</head>
+<body>
+<div id="book">
+
+<section class="pg" data-t="Cover">
+<div class="cm cover"><span class="six">2</span><span class="ep">SCIENCE 10 · CHAPTER 2</span><h1>Inheritance</h1><p style="color:#1d2433;font-weight:700">Why you have your grandma’s eyes</p><svg class="fig" viewBox="0 0 360 200" id="sci2_cover"></svg></div>
+<div class="quote">Two black dogs have a chocolate brown puppy. Where did the brown come from?<small>You will answer this on page 3.</small></div>
+<div class="cast"><div><svg viewBox="0 0 80 80" data-who="j" data-mood="happy"></svg><span><b>Jun</b><br>Wants to predict puppies. Refreshing science before Grade 12.</span></div><div><svg viewBox="0 0 80 80" data-who="d" data-mood="point"></svg><span><b>Professor Delta</b><br>A cat shaped like Δ. Draws squares on everything.</span></div></div>
+<div class="mapc"><div><b>01</b>Punnett squares<em style="margin-left:auto;color:var(--dim);font-style:normal;white-space:nowrap">p. 3</em></div><div><b>02</b>Dominance patterns<em style="margin-left:auto;color:var(--dim);font-style:normal;white-space:nowrap">p. 10</em></div><div><b>03</b>Sex-linked traits<em style="margin-left:auto;color:var(--dim);font-style:normal;white-space:nowrap">p. 16</em></div><div><b>✦</b>Explore: family trees<em style="margin-left:auto;color:var(--dim);font-style:normal;white-space:nowrap">p. 20</em></div><div><b>⚙</b>Tech tool: cross lab<em style="margin-left:auto;color:var(--dim);font-style:normal;white-space:nowrap">p. 21</em></div><div><b>✔</b>Review and boss battle<em style="margin-left:auto;color:var(--dim);font-style:normal;white-space:nowrap">p. 22</em></div></div>
+<div class="hint">Swipe left or tap Next to turn the page →</div>
+</section>
+
+<section class="pg" data-t="Get ready">
+<div class="cm"><span class="nar">Before we start</span><div class="say d" data-mood="happy"><div><b class="who">PROF. DELTA</b>Six warm-ups. No marks. Guess first, then tap.</div></div></div>
+<div class="ready"><div class="from"><a href="sci1.html#p4">Chapter 1 · genes</a></div><h4>1 &nbsp;What is a gene?</h4><div class="part"><button class="reveal" data-a="A section of DNA with instructions for a product, usually a protein.">Show answer</button></div></div>
+<div class="ready"><div class="from"><a href="sci1.html#p6">Chapter 1 · pairs</a></div><h4>2 &nbsp;How many copies of most genes does a body cell have?</h4><div class="part"><button class="reveal" data-a="Two: one on each chromosome of a pair, one from each parent.">Show answer</button></div></div>
+<div class="ready"><div class="from"><a href="scif2.html#p13">F2 · meiosis</a></div><h4>3 &nbsp;How many of each pair go into an egg or sperm?</h4><div class="part"><button class="reveal" data-a="One. So a sex cell carries one copy of each gene.">Show answer</button></div></div>
+<div class="ready"><div class="from">Grade 9 maths · probability</div><h4>4 &nbsp;Toss a fair coin. Chance of heads?</h4><div class="part"><button class="reveal" data-a="#\frac{1}{2}#, or 50%.">Show answer</button></div></div>
+<div class="ready"><div class="from">Grade 9 maths · two events</div><h4>5 &nbsp;Toss two coins. Chance of two heads?</h4><div class="part"><button class="reveal" data-a="#\frac{1}{2} × \frac{1}{2} = \frac{1}{4}#. Multiply for “this and that” when one does not affect the other.">Show answer</button></div></div>
+<div class="ready"><div class="from">Grade 8 maths · ratios</div><h4>6 &nbsp;Write 30 to 10 as a simple ratio.</h4><div class="part"><button class="reveal" data-a="#30 : 10 = 3 : 1#.">Show answer</button></div></div>
+<div class="cm"><div class="say j" data-mood="happy"><div><b class="who">JUN</b>Coins and genes? Weird mix.</div></div><div class="say d" data-mood="point"><div><b class="who">PROF. DELTA</b>You will see. A sex cell is a coin toss.</div></div></div>
+</section>
+
+<section class="pg" data-t="01 Punnett squares" data-ep="1">
+<div class="strip"><div class="n">01</div><div><small>Episode 1</small><h1>Punnett squares</h1></div></div>
+<div class="goal"><b>Learning<br>goal</b><div>Predict the chances of traits in offspring with a Punnett square.</div></div>
+<p class="lead"><b>Heredity</b> is the passing of traits from parents to <b>offspring</b> (children, puppies, seedlings). Farmers, dog breeders and doctors use it to predict what may come next.</p>
+<div class="cm"><span class="nar">A litter in Victoria (a made-up story)</span><svg class="fig" viewBox="0 0 360 170" id="sci2_dogs"></svg><div class="say j" data-mood="confused"><div><b class="who">JUN</b>Both Labrador parents are black. Where did the chocolate puppy come from?</div></div><div class="say d" data-mood="point"><div><b class="who">PROF. DELTA</b>Each parent carried a hidden brown version. The puppy got it twice.</div></div><div class="say j" data-mood="think"><div><b class="who">JUN</b>Hidden? A gene can hide?</div></div></div>
+<div class="think"><div class="tag">Think first</div><div class="q"><b>1</b><div>Can the puppy’s brown come from just one parent? <button class="reveal" data-a="No. In this gene it needs a brown version from each parent.">Answer</button></div></div><div class="q"><b>2</b><div>If they have another litter, must a brown pup appear? <button class="reveal" data-a="No. It is a chance each time, not a promise.">Answer</button></div></div></div>
+</section>
+
+<section class="pg" data-t="01 Words for crosses">
+<h2 class="sec">The words you need</h2>
+<svg class="fig" viewBox="0 0 360 170" id="sci2_alleles"></svg><div class="cap">A pair of chromosomes with the gene for coat colour.</div>
+<div class="box"><h4>Definitions</h4><div style="font-size:15px">An <b>allele</b> is one version of a gene.<br><b>Genotype</b>: the alleles an organism has, such as <span class="g">Bb</span>.<br><b>Phenotype</b>: what you can see or measure, such as black fur.<br><b>Homozygous</b>: two same alleles (<span class="g">BB</span> or <span class="g">bb</span>).<br><b>Heterozygous</b>: two different ones (<span class="g">Bb</span>).<br><b>Dominant</b> allele: shows even with one copy. <b>Recessive</b>: shows only with two.</div></div>
+<table class="tbl"><tr><th>genotype</th><th>name</th><th>coat</th></tr><tr><td class="g">BB</td><td>homozygous dominant</td><td>black</td></tr><tr><td class="g">Bb</td><td>heterozygous (a <b>carrier</b> of b)</td><td>black</td></tr><tr><td class="g">bb</td><td>homozygous recessive</td><td>chocolate</td></tr></table>
+<div class="side"><b>Careful</b><span>Capital letter = dominant allele. Dominant does not mean “common” or “better”. (A third coat colour, yellow, comes from another gene.)</span></div>
+</section>
+
+<section class="pg" data-t="01 Build the square">
+<h2 class="sec">Build a Punnett square</h2>
+<p style="font-size:15px">Cross two carriers: <span class="g">Bb × Bb</span>. A parent gives <b>one</b> allele to each sex cell, B or b, with equal chance.</p>
+<svg class="fig" viewBox="0 0 360 290" id="sci2_steps"></svg>
+<div class="board"><h4>Read the square</h4><p>Genotypes: <b>1 BB : 2 Bb : 1 bb</b></p><p>Phenotypes: <b>3 black : 1 chocolate</b></p><p>Chance of a chocolate pup: <m>\frac{1}{4}</m> = 25%</p><small>Each box is one equally likely result, not one puppy.</small></div>
+<p style="font-size:14px">Go deeper: <a href="anatu3.html#p4">University 3: segregation ›</a></p>
+</section>
+
+<section class="pg" data-t="01 How we know: Mendel">
+<h2 class="sec">How we know</h2>
+<div class="cm"><span class="nar">A monastery garden, 1850s–1860s</span><div class="say d" data-mood="point"><div><b class="who">PROF. DELTA</b>Gregor Mendel crossed thousands of pea plants and <b>counted</b>. He reported it in talks in 1865 and published in 1866, long before anyone had heard the word “gene”.</div></div></div>
+<table class="tbl"><tr><th>trait (second generation)</th><th>dominant</th><th>recessive</th><th>ratio</th></tr><tr><td>round / wrinkled seed</td><td>5474</td><td>1850</td><td>2.96 : 1</td></tr><tr><td>yellow / green seed</td><td>6022</td><td>2001</td><td>3.01 : 1</td></tr><tr><td>purple / white flower</td><td>705</td><td>224</td><td>3.15 : 1</td></tr></table>
+<svg class="fig" viewBox="0 0 360 190" id="sci2_mendel"></svg><div class="cap">All three are close to 3 : 1.</div>
+<p style="font-size:15px">His idea: each plant holds two “factors” (our alleles). They separate when sex cells form. That explains why a trait can vanish in one generation and return in the next.</p>
+<div class="side tip"><b>Note</b><span>Big counts come close to 3 : 1. A family of four often does not.</span></div>
+<p style="font-size:14px">Go deeper: two genes at once give 9 : 3 : 3 : 1. <a href="anatu3.html#p5">University 3: independent assortment ›</a></p>
+</section>
+
+<section class="pg" data-t="01 Examples 1–3">
+<div class="ex"><h4><span>Example 1</span>In peas, purple P is dominant to white p. Cross <span class="g">PP × pp</span>. <em class="on">on-ramp</em></h4><div class="sol"><b>Solution</b><span class="why">PP can give only P; pp can give only p.</span><p>All four boxes are <span class="g">Pp</span>.</p><div class="ans">100% purple (all carry white)</div></div></div>
+<div class="ex"><h4><span>Example 2</span>Cross <span class="g">Bb × bb</span>. Chance of a chocolate pup? <em>standard</em></h4><div class="sol"><b>Solution</b><table class="tbl" style="max-width:220px"><tr><th></th><th class="g">b</th><th class="g">b</th></tr><tr><th class="g">B</th><td class="g">Bb</td><td class="g">Bb</td></tr><tr><th class="g">b</th><td class="g">bb</td><td class="g">bb</td></tr></table><span class="why">2 of 4 boxes are bb.</span><div class="ans">50%</div></div></div>
+<div class="ex"><h4><span>Example 3</span>A black dog of unknown genotype is crossed with a chocolate dog. One pup is chocolate. What is the black parent’s genotype? <em class="tr">trap</em></h4><div class="sol"><b>Solution</b><span class="why">The chocolate pup is bb. It needs a b from each parent.</span><p>So the black parent has a b. It is black, so it also has B.</p><div class="ans">Bb</div></div></div>
+</section>
+
+<section class="pg" data-t="01 Practice">
+<div class="prob"><div class="goalmini">You can fill in a square and read it.</div><h4>Problem 1 &nbsp;<span class="g">Bb × Bb</span>: chance of a black pup?</h4><div class="mc"><button data-w="That is the chocolate share, #\frac{1}{4}#. Black is BB or Bb, 3 boxes of 4. Rule: count every box that shows the trait.">25%</button><button data-w="That counts only Bb, 2 of 4. BB is black too: #1 + 2 = 3# boxes. Rule: phenotype includes all genotypes that look the same.">50%</button><button data-r="BB, Bb, Bb are black: 3 of 4.">75%</button></div></div>
+<div class="prob"><h4>Problem 2 &nbsp;<span class="g">Pp × pp</span> peas: what fraction is white?</h4><div class="part"><button class="reveal" data-a="Boxes: Pp, Pp, pp, pp. White is #\frac{2}{4} = \frac{1}{2}#.">Show solution</button></div></div>
+<div class="prob"><h4>Problem 3 &nbsp;<span class="g">BB × Bb</span>: can a pup be chocolate?</h4><div class="part"><button class="reveal" data-a="No. The BB parent always gives B, so every pup has at least one B.">Show solution</button></div></div>
+<div class="prob"><h4>Problem 4 &nbsp;Which genotype is heterozygous?</h4><div class="mc"><button data-w="BB has two same alleles, which is homozygous. Rule: hetero means different, as in Bb.">BB</button><button data-r="Two different alleles.">Bb</button><button data-w="bb is two same alleles too: homozygous recessive. Rule: hetero means different, as in Bb.">bb</button></div></div>
+<div class="prob"><h4>Problem 5 &nbsp;Two carriers have 80 pups in all (a made-up big family). About how many are chocolate?</h4><div class="part"><button class="reveal" data-a="#80 × \frac{1}{4} = 20#, about 20. Real counts vary around that.">Show solution</button></div></div>
+</section>
+
+<section class="pg" data-t="01 Mistake and think further">
+<div class="cm"><span class="nar">Jun plans a litter</span><div class="say j" data-mood="proud"><div><b class="who">JUN</b>Four puppies, so exactly three black and one brown!</div></div><div class="say d shout" data-mood="facepalm"><div><b class="who">PROF. DELTA</b>Toss two coins four times. Do you always get the same pattern?</div></div><div class="say j" data-mood="wow"><div><b class="who">JUN</b>No. So each pup is a fresh toss.</div></div></div>
+<div class="warn"><h4>Common mistake: 3 : 1 is a promise</h4><p class="no">4 pups = exactly 3 black, 1 chocolate.</p><p class="yes">Each pup has a 1 in 4 chance of chocolate.</p><p style="font-size:14.5px">Chance of no chocolate pup in 4: <m>0.75 × 0.75 × 0.75 × 0.75 ≈ 0.32</m>. That happens about 1 time in 3! <b>Rule:</b> squares give chances, not counts.</p></div>
+<div class="further"><div class="tag">Think further</div><p>You own a black dog. Is it <span class="g">BB</span> or <span class="g">Bb</span>? A breeder crosses it with a chocolate dog. This is a <b>test cross</b>. Why does that partner help?</p><svg class="fig" viewBox="0 0 360 120" id="sci2_test"></svg><div class="part"><button class="reveal" data-a="The chocolate partner gives only b, so every pup shows what the black parent gave. Any chocolate pup proves Bb. Many black pups and none chocolate suggests BB, but can never fully prove it.">Show idea</button></div></div>
+</section>
+
+<section class="pg" data-t="02 Dominance patterns" data-ep="2">
+<div class="strip"><div class="n">02</div><div><small>Episode 2</small><h1>Dominance patterns</h1></div></div>
+<div class="goal"><b>Learning<br>goal</b><div>Tell complete dominance, incomplete dominance and codominance apart.</div></div>
+<p class="lead">So far one allele hid the other. That is <b>complete dominance</b>. Nature does not always work that way.</p>
+<div class="cm"><span class="nar">A garden in Vancouver</span><svg class="fig" viewBox="0 0 360 170" id="sci2_snap"></svg><div class="say j" data-mood="wow"><div><b class="who">JUN</b>Red snapdragon × white snapdragon. All the seedlings are <b>pink</b>! Did the alleles mix like paint?</div></div><div class="say d" data-mood="point"><div><b class="who">PROF. DELTA</b>Cross two pink ones, then look.</div></div></div>
+<div class="think"><div class="tag">Think first</div><div class="q"><b>1</b><div>If the alleles melted together like paint, could red ever come back? <button class="reveal" data-a="No, you could not un-mix paint. But red and white do come back, so the alleles stay separate.">Answer</button></div></div></div>
+</section>
+
+<section class="pg" data-t="02 Incomplete dominance">
+<div class="box"><h4>Incomplete dominance</h4><div style="font-size:15px">The heterozygote (the organism with two different alleles) shows a phenotype <b>in between</b> the two homozygotes.</div></div>
+<p style="font-size:15px">Snapdragons: <span class="g">C<sup>R</sup></span> = red allele, <span class="g">C<sup>W</sup></span> = white allele. Both get capital letters, because neither wins.</p>
+<svg class="fig" viewBox="0 0 360 250" id="sci2_pink"></svg><div class="cap">Pink × pink: 1 red : 2 pink : 1 white.</div>
+<p style="font-size:15px">Why pink? One red allele makes only about enough pigment for half the colour. The alleles themselves never blend: red and white come back in the next generation.</p>
+<div class="side tip"><b>Note</b><span>Here genotype ratio and phenotype ratio are both 1 : 2 : 1.</span></div>
+</section>
+
+<section class="pg" data-t="02 Codominance and blood types">
+<div class="box"><h4>Codominance</h4><div style="font-size:15px">Both alleles show <b>fully</b>, side by side. Not a blend.</div></div>
+<svg class="fig" viewBox="0 0 360 140" id="sci2_roan"></svg><div class="cap">Roan cattle have red hairs and white hairs together.</div>
+<p style="font-size:15px"><b>Human ABO blood groups.</b> There are <b>three</b> alleles in people: <span class="g">I<sup>A</sup></span>, <span class="g">I<sup>B</sup></span> and <span class="g">i</span>. Each person has two of them. They set which sugar tags sit on red blood cells. I<sup>A</sup> and I<sup>B</sup> are codominant; both are dominant to i.</p>
+<table class="tbl"><tr><th>genotype</th><th>blood group</th></tr><tr><td class="g">I<sup>A</sup>I<sup>A</sup> or I<sup>A</sup>i</td><td>A</td></tr><tr><td class="g">I<sup>B</sup>I<sup>B</sup> or I<sup>B</sup>i</td><td>B</td></tr><tr><td class="g">I<sup>A</sup>I<sup>B</sup></td><td><b>AB</b> (both)</td></tr><tr><td class="g">ii</td><td>O</td></tr></table>
+<div class="side"><b>How we know</b><span>In 1901 Karl Landsteiner mixed blood from different people and saw that some mixtures clumped and some did not. That showed blood groups, and later made safer transfusions possible. He won the 1930 Nobel Prize for it.</span></div>
+</section>
+
+<section class="pg" data-t="02 Examples 4–6">
+<table class="tbl"><tr><th>pattern</th><th>heterozygote looks</th><th>example</th></tr><tr><td>complete</td><td>like the dominant parent</td><td>black Lab Bb</td></tr><tr><td>incomplete</td><td>in between</td><td>pink snapdragon</td></tr><tr><td>codominant</td><td>both at once</td><td>AB blood, roan</td></tr></table>
+<div class="ex"><h4><span>Example 4</span>Pink × white snapdragons. Offspring? <em class="on">on-ramp</em></h4><div class="sol"><b>Solution</b><span class="why">Pink gives C<sup>R</sup> or C<sup>W</sup>. White gives only C<sup>W</sup>.</span><p>Half <span class="g">C<sup>R</sup>C<sup>W</sup></span>, half <span class="g">C<sup>W</sup>C<sup>W</sup></span>.</p><div class="ans">50% pink, 50% white</div></div></div>
+<div class="ex"><h4><span>Example 5</span>A parent with <span class="g">I<sup>A</sup>i</span> and one with <span class="g">I<sup>B</sup>i</span>. Which blood groups can their child have? <em>standard</em></h4><div class="sol"><b>Solution</b><table class="tbl" style="max-width:240px"><tr><th></th><th class="g">I<sup>B</sup></th><th class="g">i</th></tr><tr><th class="g">I<sup>A</sup></th><td>AB</td><td>A</td></tr><tr><th class="g">i</th><td>B</td><td>O</td></tr></table><div class="ans">A, B, AB or O: 25% each</div></div></div>
+<div class="ex"><h4><span>Example 6</span>A child has blood group O. The mother is group A. What can we say about the father? <em class="tr">trap</em></h4><div class="sol"><b>Solution</b><span class="why">The child is ii, so got an i from each parent.</span><p>Mother: <span class="g">I<sup>A</sup>i</span>. Father must carry an i.</p><span class="why">He could be A (I<sup>A</sup>i), B (I<sup>B</sup>i) or O (ii), but not AB.</span><div class="ans">He is not AB</div></div></div>
+</section>
+
+<section class="pg" data-t="02 Practice and mistake">
+<div class="prob"><div class="goalmini">You can name the pattern and cross it.</div><h4>Problem 1 &nbsp;A red flower and a white flower give flowers with red and white patches. Pattern?</h4><div class="mc"><button data-w="Incomplete dominance gives an in-between colour, such as pink. Patches show both colours. Rule: blend-like = incomplete, side by side = codominance.">incomplete dominance</button><button data-r="Both colours show fully.">codominance</button><button data-w="Complete dominance would give all one colour, like all red. Here both show. Rule: one hides the other in complete dominance.">complete dominance</button></div></div>
+<div class="prob"><h4>Problem 2 &nbsp;Red × pink snapdragons. Chance of white?</h4><div class="part"><button class="reveal" data-a="Red gives only Cᴿ. Offspring: half CᴿCᴿ (red), half CᴿCᵂ (pink). White: 0%.">Show solution</button></div></div>
+<div class="prob"><h4>Problem 3 &nbsp;Parents are AB and O. Can a child be O?</h4><div class="part"><button class="reveal" data-a="No. The AB parent gives Iᴬ or Iᴮ, never i. Children are A or B.">Show solution</button></div></div>
+<div class="cm"><div class="say j" data-mood="proud"><div><b class="who">JUN</b>Pink means the red allele got weaker forever.</div></div><div class="say d" data-mood="point"><div><b class="who">PROF. DELTA</b>Cross two pinks. A quarter are bright red again.</div></div></div>
+<div class="warn"><h4>Common mistake: alleles blend</h4><p class="no">Red and white alleles mix into one pink allele.</p><p class="yes">Pink plants still have one red and one white allele.</p><p style="font-size:14.5px"><b>Rule:</b> alleles are passed on unchanged; only the look is in between.</p></div>
+</section>
+
+<section class="pg" data-t="02 Together">
+<div class="together"><div class="tag">Together</div><p><b>Goal:</b> find the chance that two group-AB parents have a group-A child. Plan: list each parent’s alleles, fill the square, count.</p><p><b>1</b> Each parent’s sex cells carry <span class="blank" data-k="Iᴬ or Iᴮ" data-h="An AB parent has one of each allele and gives just one."></span></p><p><b>2</b> Box from Iᴬ and Iᴬ: group <span class="blank" data-k="A" data-h="Two Iᴬ alleles give one tag."></span></p><p><b>3</b> Box from Iᴬ and Iᴮ: group <span class="blank" data-k="AB" data-h="Codominance: both tags show."></span></p><p><b>4</b> Group A boxes out of 4: <span class="blank" data-k="1" data-h="Only the Iᴬ with Iᴬ box is group A."></span></p><p><b>5</b> So the chance of group A is <span class="blank" data-k="25%" data-h="1 box out of 4, written as a percent."></span></p><div class="picks"><button>AB</button><button>i only</button><button>50%</button><button>A</button><button>25%</button><button>Iᴬ or Iᴮ</button><button>1</button><button>2</button></div><p class="done">Children: 25% A, 50% AB, 25% B. Never O.</p></div>
+<div class="further"><div class="tag">Think further</div><p>Blood groups can rule a person <b>out</b> as a parent. Can they prove who a parent is?</p><svg class="fig" viewBox="0 0 360 110" id="sci2_drop"></svg><div class="part"><button class="reveal" data-a="No. Many people share a blood group. They can only show that some choices are impossible. Modern DNA tests compare many places in the DNA.">Show idea</button></div></div>
+</section>
+
+<section class="pg" data-t="03 Sex-linked traits" data-ep="3">
+<div class="strip"><div class="n">03</div><div><small>Episode 3</small><h1>Sex-linked traits</h1></div></div>
+<div class="goal"><b>Learning<br>goal</b><div>Explain why X-linked recessive traits are more common in males, and cross them.</div></div>
+<p class="lead">A gene that sits on a sex chromosome is <b>sex-linked</b>. Most known examples sit on the X, and are called <b>X-linked</b>.</p>
+<div class="cm"><span class="nar">A phone on the charger</span><svg class="fig" viewBox="0 0 360 160" id="sci2_charger"></svg><div class="say j" data-mood="confused"><div><b class="who">JUN</b>My uncle cannot tell if the charger light is red or green. His sister sees it fine.</div></div><div class="say d" data-mood="point"><div><b class="who">PROF. DELTA</b>Red-green colour vision deficiency. Its genes are on the X chromosome.</div></div><div class="say j" data-mood="think"><div><b class="who">JUN</b>Why would it matter which chromosome?</div></div></div>
+<div class="think"><div class="tag">Think first</div><div class="q"><b>1</b><div>How many X chromosomes does a male usually have? <button class="reveal" data-a="One (XY). So he has no second copy of X genes.">Answer</button></div></div><div class="q"><b>2</b><div>Which parent gives a son his Y? <button class="reveal" data-a="His father. So a son’s X comes from his mother.">Answer</button></div></div></div>
+</section>
+
+<section class="pg" data-t="03 X, Y and notation">
+<svg class="fig" viewBox="0 0 360 180" id="sci2_xy"></svg><div class="cap">The Y is much smaller and has far fewer genes than the X.</div>
+<div class="board"><h4>Writing X-linked alleles</h4><p><span class="g">X<sup>N</sup></span> = normal colour vision (dominant)</p><p><span class="g">X<sup>n</sup></span> = red-green deficiency (recessive)</p><p><span class="g">Y</span> has no copy of this gene</p></div>
+<table class="tbl"><tr><th>genotype</th><th>person</th><th>colour vision</th></tr><tr><td class="g">X<sup>N</sup>X<sup>N</sup></td><td>female</td><td>typical</td></tr><tr><td class="g">X<sup>N</sup>X<sup>n</sup></td><td>female, carrier</td><td>usually typical</td></tr><tr><td class="g">X<sup>n</sup>X<sup>n</sup></td><td>female</td><td>deficient</td></tr><tr><td class="g">X<sup>N</sup>Y</td><td>male</td><td>typical</td></tr><tr><td class="g">X<sup>n</sup>Y</td><td>male</td><td>deficient</td></tr></table>
+<p style="font-size:15px">A male needs just <b>one</b> X<sup>n</sup> to show the trait. A female needs <b>two</b>. So it is much more common in males: about 8 in 100 males of northern European ancestry, and fewer than 1 in 100 females.</p>
+<div class="side"><b>Note</b><span>“Male” and “female” here mean the usual chromosome sets, XY and XX.</span></div>
+</section>
+
+<section class="pg" data-t="03 How we know and examples">
+<div class="cm"><span class="nar">New York, 1910</span><div class="say d" data-mood="point"><div><b class="who">PROF. DELTA</b>Thomas Hunt Morgan found a white-eyed male fruit fly. He crossed it with red-eyed females. All their young had red eyes. In the next generation the white eyes came back, but only in males (grandsons). The pattern fit a gene on the X.</div></div></div>
+<svg class="fig" viewBox="0 0 360 150" id="sci2_flies"></svg><div class="cap">Red-eyed female × white-eyed male, then the next generation crossed together.</div>
+<div class="ex"><h4><span>Example 7</span>A carrier woman <span class="g">X<sup>N</sup>X<sup>n</sup></span> and a man <span class="g">X<sup>N</sup>Y</span>. <em>standard</em></h4><div class="sol"><b>Solution</b><table class="tbl" style="max-width:260px"><tr><th></th><th class="g">X<sup>N</sup></th><th class="g">Y</th></tr><tr><th class="g">X<sup>N</sup></th><td class="g">X<sup>N</sup>X<sup>N</sup></td><td class="g">X<sup>N</sup>Y</td></tr><tr><th class="g">X<sup>n</sup></th><td class="g">X<sup>N</sup>X<sup>n</sup></td><td class="g">X<sup>n</sup>Y</td></tr></table><span class="why">Daughters: both see colour; half are carriers. Sons: half are deficient.</span><div class="ans">Each son: 50%. Any child: 25%</div></div></div>
+<div class="ex"><h4><span>Example 8</span>A man with the deficiency and a woman <span class="g">X<sup>N</sup>X<sup>N</sup></span>. Do their sons have it? <em class="tr">trap</em></h4><div class="sol"><b>Solution</b><span class="why">Sons get Y from the father and X<sup>N</sup> from the mother.</span><p>No son has it. Every daughter gets his X<sup>n</sup>, so every daughter is a carrier.</p><div class="ans">Sons 0%; daughters all carriers</div></div></div>
+</section>
+
+<section class="pg" data-t="03 Practice and mistake">
+<div class="prob"><div class="goalmini">You can cross X-linked traits.</div><h4>Problem 1 &nbsp;Who passes an X-linked allele to a son?</h4><div class="mc"><button data-w="The father gives his son a Y, so his X never reaches the boy. A son of XⁿY and XᴺXᴺ is XᴺY. Rule: a son’s X is from his mother.">his father</button><button data-r="The son’s only X comes from her.">his mother</button><button data-w="Only the mother’s X reaches him; the father gives Y. Rule: sons get X from mum, Y from dad.">both parents equally</button></div></div>
+<div class="prob"><h4>Problem 2 &nbsp;<span class="g">X<sup>n</sup>X<sup>n</sup></span> × <span class="g">X<sup>N</sup>Y</span>. Chance a son is deficient?</h4><div class="part"><button class="reveal" data-a="Every son gets Xⁿ from his mother: 100%. Every daughter is a carrier.">Show solution</button></div></div>
+<div class="prob"><h4>Problem 3 &nbsp;Haemophilia (slow blood clotting) is X-linked recessive. A carrier woman and an unaffected man: chance a daughter has it?</h4><div class="part"><button class="reveal" data-a="0%. Each daughter gets the father’s normal X, though half are carriers.">Show solution</button></div></div>
+<div class="cm"><div class="say j" data-mood="sad"><div><b class="who">JUN</b>So my uncle got it from grandpa?</div></div><div class="say d shout" data-mood="sad"><div><b class="who">PROF. DELTA</b>He got grandpa’s Y. His X came from grandma!</div></div></div>
+<div class="warn"><h4>Common mistake: father to son</h4><p class="no">A father hands an X-linked trait to his son.</p><p class="yes">He hands his X to daughters only.</p><p style="font-size:14.5px"><b>Rule:</b> Y to sons, X to daughters.</p></div>
+</section>
+
+<section class="pg explore" data-t="Explore: family trees">
+<div class="strip"><div class="n">✦</div><div><small>Explore &amp; connect</small><h1>Read a family tree</h1></div></div>
+<p style="font-size:15px">A <b>pedigree</b> is a family tree for one trait. Squares are males, circles are females, filled means “has the trait”. A line between two people joins parents; their children hang below. Some trees half-shade a person known to be a carrier. Here you find the carriers yourself.</p>
+<svg class="fig" viewBox="0 0 360 250" id="sci2_tree"></svg><div class="cap">A made-up family with red-green colour vision deficiency.</div>
+<div class="think"><div class="tag">Connect</div><div class="q"><b>1</b><div>Person 2 is a woman who sees colour. Person 5, her son, does not. What is her genotype? <button class="reveal" data-a="XᴺXⁿ: her son’s Xⁿ came from her, and she sees colour, so she is a carrier.">Answer</button></div></div><div class="q"><b>2</b><div>Why is person 3 surely a carrier? <button class="reveal" data-a="Her father (person 1) is deficient, so he gave her Xⁿ. She sees colour, so her other X is Xᴺ.">Answer</button></div></div></div>
+<div class="box"><h4>In British Columbia</h4><div style="font-size:15px"><b>Genetic counsellors</b> draw pedigrees like this and explain risks to families, for example in the Provincial Medical Genetics Program, based at BC Women’s Hospital on the BC Children’s and Women’s site in Vancouver. A test result is private, and each person chooses what to do with it.</div></div>
+</section>
+
+<section class="pg tool" data-t="Tech tool: cross lab">
+<div class="strip"><div class="n">⚙</div><div><small>Tech tool</small><h1>Cross lab</h1></div></div>
+<p style="font-size:15px">Set each parent’s number of “A” alleles, then grow a made-up batch of offspring.</p>
+<label for="sci2_mode">Pattern</label><select id="sci2_mode"><option value="c">complete dominance</option><option value="i">incomplete dominance</option></select>
+<label for="sci2_p1">Parent 1: <span id="sci2_v1"></span></label><input type="range" id="sci2_p1" min="0" max="2" step="1" value="1">
+<label for="sci2_p2">Parent 2: <span id="sci2_v2"></span></label><input type="range" id="sci2_p2" min="0" max="2" step="1" value="1">
+<svg class="fig" viewBox="0 0 360 170" id="sci2_sim"></svg>
+<label for="sci2_n">Offspring grown: <span id="sci2_vn"></span></label><input type="range" id="sci2_n" min="4" max="400" step="4" value="4">
+<svg class="fig" viewBox="0 0 360 150" id="sci2_bars"></svg>
+<div class="read"><div>predicted A-look<b id="sci2_pred"></b></div><div>grown A-look<b id="sci2_got"></b></div></div>
+<div class="see"><b>Try</b><div style="font-size:14.5px">Set both parents to Aa and slide from 4 to 400. When is the count closest to the prediction? <button class="reveal" data-a="Usually with many offspring. Small batches can be far off, just like 4 coin tosses.">Answer</button></div></div>
+</section>
+
+<section class="pg review" data-t="Review: summary and Basic 01–05">
+<div class="strip"><div class="n">✔</div><div><small>Review</small><h1>Chapter 2 in one board</h1></div></div>
+<div class="board"><h4>Remember</h4><p>Allele, genotype, phenotype</p><p><span class="g">Bb × Bb</span> → 1 : 2 : 1, looks 3 : 1</p><p>Incomplete: in between. Codominant: both.</p><p>X-linked recessive: more in males</p><p>Dad gives sons Y, daughters X</p><small>Each child is a new chance.</small></div>
+<div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>01 &nbsp;“Black coat” is a…</h4><div class="mc"><button data-r="It is the visible trait.">phenotype</button><button data-w="Genotype is the allele pair, such as BB or Bb. Black is what you see. Rule: letters = genotype, looks = phenotype.">genotype</button><button data-w="An allele is a gene version, such as B. Black fur is the result you see. Rule: phenotype is the look.">allele</button></div></div>
+<div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>02 &nbsp;Cross <span class="g">Bb × BB</span>. List the genotypes.</h4><div class="part"><button class="reveal" data-a="#\t{BB}# and #\t{Bb}#, 50% each. All black.">Show solution</button></div></div>
+<div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>03 &nbsp;A carrier for a recessive trait is…</h4><div class="mc"><button data-w="Two recessive copies (bb) shows the trait, so that person is affected, not a carrier. Rule: carrier = Bb.">bb</button><button data-w="BB has no recessive allele to pass on. A carrier has one: Bb. Rule: a carrier can give b.">BB</button><button data-r="One hidden recessive allele.">Bb</button></div></div>
+<div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>04 &nbsp;Name the pattern in pink snapdragons.</h4><div class="part"><button class="reveal" data-a="Incomplete dominance.">Show answer</button></div></div>
+<div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>05 &nbsp;A male with an X-linked recessive allele…</h4><div class="mc"><button data-w="He has one X, so nothing can hide the allele: XⁿY shows the trait. Rule: one X, no back-up.">is a silent carrier</button><button data-r="He has no second X to cover it.">shows the trait</button><button data-w="Two copies is the rule for females (XⁿXⁿ). A male has one X and the Y has no copy, so XⁿY already shows it. Rule: in males, one Xⁿ is enough.">needs two copies</button></div></div>
+</section>
+
+<section class="pg review" data-t="Review: Standard 06–10">
+<div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>06 &nbsp;Two carriers. Chance their next child has the recessive trait?</h4><div class="part"><button class="reveal" data-a="#\frac{1}{4}#, or 25%.">Show solution</button></div></div>
+<div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>07 &nbsp;Pink × pink snapdragons. Share of pink?</h4><div class="mc"><button data-w="25% is the red share (CᴿCᴿ) or the white share. Pink is the CᴿCᵂ boxes, 2 of 4. Rule: heterozygotes get 2 boxes.">25%</button><button data-r="2 of 4 boxes are CᴿCᵂ.">50%</button><button data-w="75% is complete dominance for 3 : 1. Here the heterozygote looks different: 1 : 2 : 1, pink = 2 of 4. Rule: incomplete gives 1 : 2 : 1.">75%</button></div></div>
+<div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>08 &nbsp;Mother AB, father B (<span class="g">I<sup>B</sup>i</span>). Possible child groups?</h4><div class="part"><button class="reveal" data-a="Boxes: IᴬIᴮ (AB), Iᴬi (A), IᴮIᴮ (B), Iᴮi (B). So AB 25%, A 25%, B 50%.">Show solution</button></div></div>
+<div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>09 &nbsp;Parents: <span class="g">X<sup>N</sup>X<sup>n</sup></span> × <span class="g">X<sup>n</sup>Y</span>. Chance a daughter is deficient?</h4><div class="mc"><button data-w="0% would be true if the father had Xᴺ. Here he has Xⁿ, so a daughter with mum’s Xⁿ has two. Rule: check the father’s X.">0%</button><button data-r="Daughters get Xⁿ from dad, and Xᴺ or Xⁿ from mum: half are XⁿXⁿ.">50%</button><button data-w="All daughters get dad’s Xⁿ, but mum’s Xᴺ covers it in half of them. Rule: a female needs two Xⁿ.">100%</button></div></div>
+<div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>10 &nbsp;Why did Mendel’s counts come close to 3 : 1?</h4><div class="part"><button class="reveal" data-a="He counted thousands of plants, so chance variation averaged out.">Show answer</button></div></div>
+<svg class="fig" viewBox="0 0 360 100" id="sci2_rev"></svg>
+</section>
+
+<section class="pg review boss" data-t="Boss battle and chapter clear">
+<div class="strip"><div class="n">☠</div><div><small>Challenge 11–14</small><h1>Boss battle!</h1></div></div>
+<div class="cm"><svg class="fig" viewBox="0 0 360 140" id="sci2_boss"></svg><div class="hp">BOSS HP <i></i></div><div class="say d" data-mood="point"><div><b class="who">PROF. DELTA</b>The Gene Juggler shuffles alleles! Each boss problem you open takes a quarter of its HP.</div></div></div>
+<div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>11 &nbsp;Two carriers. Chance their first two children both have the recessive trait?</h4><div class="mc"><button data-w="That adds #\frac{1}{4} + \frac{1}{4}#. For both to happen, multiply: #\frac{1}{4} × \frac{1}{4} = \frac{1}{16}#. Rule: “and” means multiply.">1 in 2</button><button data-w="#\frac{1}{4}# is for one child. Two children: #\frac{1}{4} × \frac{1}{4} = \frac{1}{16}#. Rule: each child is its own chance.">1 in 4</button><button data-r="#\frac{1}{4} × \frac{1}{4} = \frac{1}{16}#.">1 in 16</button></div></div>
+<div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>12 &nbsp;A black Lab and a chocolate Lab have 6 black pups and 1 chocolate. Parent genotypes?</h4><div class="part"><button class="reveal" data-a="The chocolate pup is bb, so the black parent gave b: it is Bb. The other parent is bb. (6 to 1 is luck: the prediction is 1 : 1.)">Show solution</button></div></div>
+<div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>13 &nbsp;A colour-deficient daughter is born. Which must be true?</h4><div class="mc"><button data-w="A mother can be a carrier (XᴺXⁿ) and see colour. Only the father must be deficient, because he has one X. Rule: daughter XⁿXⁿ needs Xⁿ from each.">Her mother is deficient</button><button data-r="She has XⁿXⁿ, so dad gave Xⁿ. His only X, so he is XⁿY.">Her father is deficient</button><button data-w="Her brothers get mum’s X: Xᴺ or Xⁿ. A carrier mum gives Xⁿ to about half. Rule: not every son must be affected.">All her brothers are deficient</button></div></div>
+<div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>14 &nbsp;Roan × roan cattle, <span class="g">C<sup>R</sup>C<sup>W</sup></span> each. Expected share of roan calves and of solid-colour calves?</h4><div class="part"><button class="reveal" data-a="1 red : 2 roan : 1 white. Roan 50%; solid colour (red or white) 50%.">Show solution</button></div></div>
+<div class="cm clear"><span class="sfx">Chapter clear!</span><svg class="fig" viewBox="0 0 360 110" id="sci2_clear"></svg><div class="say j" data-mood="cheer"><div><b class="who">JUN</b>Squares for dogs, flowers, blood and X!</div></div><div class="say d" data-mood="happy"><div><b class="who">PROF. DELTA</b><a href="sci3.html">Next chapter: mutation and selection ›</a></div></div></div>
+<p style="text-align:center;font-weight:700"><a href="sci1.html">← Back: Chapter 1, DNA and genes</a> · <a href="sci3.html">Next: Chapter 3, Mutation and selection →</a></p>
+</section>
+
+</div>
+<nav id="bar"><button id="prev">‹</button><button id="cbtn">Contents</button><span id="pno"></span><button class="nx" id="next">Next ›</button></nav>
+<div id="toc"><div><h3>Contents</h3><div id="tocl"></div></div></div>
+<script src="book.js"></script>
+<script src="toon.js"></script>
+<script>
+toonFeedback.right=['d','happy'];toonFeedback.wrong=['d','sad'];
+const K='#1d2433';
+const sci2_t=(x,y,s,o={})=>label(x,y,s,o);
+const sci2_box=(x,y,w,h,c,r=8,sw=2)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${c}" stroke="${K}" stroke-width="${sw}"/>`;
+const sci2_dot=(x,y,r,c,sw=2)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" stroke="${K}" stroke-width="${sw}"/>`;
+const sci2_sup=(a,b)=>`${a}<tspan baseline-shift="super" font-size="70%">${b}</tspan>`;
+/* a dog face, centre (x,y), scale k, coat c */
+const sci2_dog=(x,y,k,c)=>`<g transform="translate(${x} ${y}) scale(${k})"><ellipse cx="-24" cy="-2" rx="10" ry="22" fill="${c}" stroke="${K}" stroke-width="2.5" transform="rotate(18 -24 -2)"/><ellipse cx="24" cy="-2" rx="10" ry="22" fill="${c}" stroke="${K}" stroke-width="2.5" transform="rotate(-18 24 -2)"/><circle r="25" fill="${c}" stroke="${K}" stroke-width="2.5"/><ellipse cy="10" rx="14" ry="11" fill="#d9b99b" stroke="${K}" stroke-width="2"/><circle cx="-9" cy="-6" r="4" fill="#fff"/><circle cx="9" cy="-6" r="4" fill="#fff"/><circle cx="-9" cy="-5" r="2" fill="${K}"/><circle cx="9" cy="-5" r="2" fill="${K}"/><ellipse cy="5" rx="5" ry="4" fill="${K}"/></g>`;
+const sci2_black='#3a3f4d', sci2_choc='#8a5a3b';
+const sci2_flower=(x,y,c,r=13)=>stroke(`M${x} ${y+r}v26`,'#2e8b57',4)+[0,72,144,216,288].map(a=>`<circle cx="${(x+r*.8*Math.sin(a*Math.PI/180)).toFixed(1)}" cy="${(y-r*.8*Math.cos(a*Math.PI/180)).toFixed(1)}" r="${r*.65}" fill="${c}" stroke="${K}" stroke-width="1.8"/>`).join('')+sci2_dot(x,y,r*.4,'#ffc93c',1.5);
+/* a 2×2 Punnett square: heads for parent 1 (left) and parent 2 (top) */
+function sci2_square(x,y,s,top,left,cell){let h='';for(let i=0;i<2;i++){h+=sci2_t(x+s*i+s/2,y-8,top[i],{s:15,c:'#2f7de1'})+sci2_t(x-14,y+s*i+s/2+5,left[i],{s:15,c:'#c9414c'});for(let j=0;j<2;j++){const [txt,col]=cell(i,j);h+=sci2_box(x+j*s,y+i*s,s,s,col,4)+sci2_t(x+j*s+s/2,y+i*s+s/2+5,txt,{s:15,c:col===sci2_black||col===sci2_choc?'#fff':K})}}return h}
+
+S('sci2_cover',bg(200,'#fff7e0')+sci2_dog(70,66,1.2,sci2_black)+sci2_dog(290,66,1.2,sci2_black)+sci2_dog(180,142,1,sci2_choc)+sci2_t(180,62,'+',{s:36,c:'#c9414c'})+arrow(180,76,180,108,'#c9414c')+sci2_t(180,28,'SURPRISE!',{s:20,c:'#c9414c'})+toonAt('j','wow',18,116,1)+toonAt('d','think',262,116,1));
+
+S('sci2_dogs',bg(170,'#dff4ff')+sci2_dog(70,50,1,sci2_black)+sci2_t(70,96,'mum: black')+sci2_dog(290,50,1,sci2_black)+sci2_t(290,96,'dad: black')+[60,140,220].map(x=>sci2_dog(x,128,.7,sci2_black)).join('')+sci2_dog(300,128,.7,sci2_choc)+sci2_t(300,163,'chocolate!',{c:'#c9414c'}));
+
+{const chr=(x,c,a)=>sci2_box(x-12,14,24,130,c,12)+sci2_box(x-16,60,32,28,'#ffc93c',6)+sci2_t(x,80,a,{s:18});
+ S('sci2_alleles',bg(170)+chr(140,'#cfe2ff','B')+chr(220,'#ffd0d4','b')+sci2_t(78,62,'from mum',{s:11,c:'#5b6576'})+sci2_t(294,62,'from dad',{s:11,c:'#5b6576'})+sci2_t(180,164,'same gene, two alleles: genotype Bb')+arrow(108,100,124,82,'#c9414c')+sci2_t(70,112,'same place',{s:11})+sci2_t(70,126,'on the pair',{s:11}))}
+
+{let h=bg(290,'#fff');const step=(x,y,n,title,fill)=>{const s=42,X=x+44,Y=y+42;h+=sci2_t(x+8,y+14,n+'  '+title,{a:'start',s:11})+sci2_t(X+s/2,Y-6,'B',{s:14,c:'#2f7de1'})+sci2_t(X+s*1.5,Y-6,'b',{s:14,c:'#2f7de1'})+sci2_t(X-12,Y+s/2+5,'B',{s:14,c:'#c9414c'})+sci2_t(X-12,Y+s*1.5+5,'b',{s:14,c:'#c9414c'});
+ [['BB','Bb'],['Bb','bb']].forEach((r,i)=>r.forEach((v,j)=>{const t=fill===0?'':fill===1?['B','b'][j]:v,c=fill===3?(v==='bb'?sci2_choc:'#c8ccd6'):'#f4f6f9';h+=sci2_box(X+j*s,Y+i*s,s,s,c,4)+sci2_t(X+j*s+s/2,Y+i*s+s/2+5,t,{s:14,c:c===sci2_choc?'#fff':K})}))};
+ step(8,6,'1','parents on the edges',0);step(188,6,'2','copy top letters',1);step(8,148,'3','add side letters',2);step(188,148,'4','shade chocolate',3);S('sci2_steps',h)}
+
+{const Y=v=>150-v*30;let h=bg(190)+stroke('M44 24V150H340','#9aa3b2',1.5)+[0,1,2,3,4].map(v=>stroke(`M39 ${Y(v)}h5`,'#9aa3b2',1.5)+sci2_t(34,Y(v)+4,v,{a:'end',s:11})).join('')+stroke(`M44 ${Y(3)}H340`,'#c9414c',1.5,'stroke-dasharray="6 4"');
+ [['seed shape',2.96],['seed colour',3.01],['flower',3.15]].forEach(([n,v],i)=>{const x=70+i*94;h+=sci2_box(x,Y(v),56,150-Y(v),['#2f7de1','#16a39a','#8a63d2'][i],3)+sci2_t(x+28,Y(v)-6,v,{s:12,halo:true})+sci2_t(x+28,168,n,{s:11})});
+ S('sci2_mendel',h+sci2_t(8,14,'dominant : recessive',{a:'start',s:11})+sci2_t(340,14,'dashed = 3',{a:'end',s:11,c:'#c9414c'}))}
+
+S('sci2_test',bg(120,'#fff')+sci2_dog(60,52,.9,sci2_black)+sci2_t(60,100,'BB or Bb?')+sci2_t(130,58,'×',{s:26})+sci2_dog(196,52,.9,sci2_choc)+sci2_t(196,100,'bb')+arrow(236,52,270,52,'#c9414c')+sci2_t(315,62,'?',{s:40,c:'#c9414c'})+sci2_t(315,100,'pups'));
+
+S('sci2_snap',bg(170,'#eaf8f0')+sci2_flower(60,50,'#e0394b',18)+sci2_t(60,116,'red')+sci2_t(122,58,'×',{s:26})+sci2_flower(180,50,'#fff',18)+sci2_t(180,116,'white')+arrow(216,54,246,54,'#c9414c')+[268,300,332].map(x=>sci2_flower(x,54,'#ff9ab5',14)).join('')+sci2_t(300,116,'all pink')+toonAt('j','wow',210,108,.75));
+
+{const col={RR:'#e0394b',RW:'#ff9ab5',WW:'#fff'},a=['R','W'];
+ let h=bg(250,'#fff')+sci2_t(180,18,'pink C^R C^W × pink C^R C^W'.replace(/C\^([RW])/g,(m,x)=>sci2_sup('C',x)),{s:13});
+ h+=sci2_t(140,44,sci2_sup('C','R'),{s:15,c:'#2f7de1'})+sci2_t(228,44,sci2_sup('C','W'),{s:15,c:'#2f7de1'});
+ a.forEach((r,i)=>{h+=sci2_t(72,96+i*94,sci2_sup('C',r),{s:15,c:'#c9414c'});a.forEach((c,j)=>{const g=[r,c].sort().join(''),x=96+j*88,y=52+i*94;h+=sci2_box(x,y,88,94,'#f4f6f9',4)+sci2_flower(x+44,y+34,col[g],17)+sci2_t(x+44,y+86,sci2_sup('C',g[0])+sci2_sup('C',g[1]),{s:13,halo:true})})});
+ S('sci2_pink',h)}
+
+{let h=bg(140,'#eaf8f0');const cow=(x,c,roan)=>`<ellipse cx="${x}" cy="66" rx="40" ry="26" fill="${c}" stroke="${K}" stroke-width="2.5"/>`+sci2_box(x-28,86,9,24,c,3,2)+sci2_box(x+18,86,9,24,c,3,2)+sci2_box(x+26,30,30,30,c,9)+stroke(`M${x+28} 32l-6-10M${x+54} 32l6-10`,K,3)+sci2_dot(x+37,42,2,K)+sci2_dot(x+48,42,2,K)+(roan?Array.from({length:44},(_,i)=>`<circle cx="${x-32+(i%11)*6.4+(i%3)}" cy="${52+Math.floor(i/11)*9}" r="2.2" fill="#fff"/>`).join(''):'');
+ h+=cow(52,'#b5452f')+sci2_t(52,130,'red')+cow(172,'#f7f4ee')+sci2_t(172,130,'white')+cow(292,'#b5452f',1)+sci2_t(292,130,'roan: both hairs');S('sci2_roan',h)}
+
+S('sci2_drop',bg(110,'#fff')+[['A','#e0394b'],['B','#e0394b'],['AB','#e0394b'],['O','#e0394b']].map(([n,c],i)=>`<path d="M${52+i*85} 14q28 34 28 50a28 28 0 1 1-56 0q0-16 28-50z" fill="${c}" stroke="${K}" stroke-width="2.5"/>`+sci2_t(52+i*85,72,n,{s:18,c:'#fff'})).join(''));
+
+{const dev=sci2_box(36,30,70,110,'#3a3f4d',12)+sci2_box(44,40,54,86,'#cfe2ff',4)+sci2_dot(71,133,4,'#fff')+stroke('M71 140q0 18 40 8','#5b6576',4);
+ S('sci2_charger',bg(160,'#fff7e0')+dev+sci2_dot(130,142,10,'#e0394b')+arrow(146,110,134,132,'#c9414c')+sci2_t(186,40,'what one sees',{s:11})+sci2_dot(166,66,13,'#e0394b')+sci2_dot(206,66,13,'#2e9e4f')+sci2_t(186,96,'red ≠ green',{s:11})+sci2_t(290,40,'what uncle sees',{s:11})+sci2_dot(270,66,13,'#9c8a3c')+sci2_dot(310,66,13,'#9c8a3c')+sci2_t(290,96,'look alike',{s:11})+sci2_t(250,130,'(a rough picture)',{s:11,c:'#5b6576'}))}
+
+{const rod=(x,y,h,c,w=34)=>sci2_box(x-w/2,y,w,h,c,w/2);
+ S('sci2_xy',bg(180)+rod(110,16,134,'#cfe2ff')+sci2_box(93,100,34,14,'#ffc93c',2)+rod(230,94,56,'#ffd0d4',30)+sci2_t(110,170,'X',{s:18})+sci2_t(230,170,'Y',{s:18})+arrow(56,107,90,107,'#c9414c')+sci2_t(46,96,'colour',{s:11})+sci2_t(46,126,'vision',{s:11})+sci2_t(46,140,'genes',{s:11})+sci2_t(294,110,'no copy',{s:11,c:'#c9414c'})+sci2_t(294,126,'on the Y',{s:11,c:'#c9414c'}))}
+
+{const fly=(x,y,eye,m)=>`<ellipse cx="${x-9}" cy="${y-10}" rx="9" ry="17" fill="#dbe7f5" stroke="${K}" transform="rotate(-35 ${x-9} ${y-10})"/><ellipse cx="${x+9}" cy="${y-10}" rx="9" ry="17" fill="#dbe7f5" stroke="${K}" transform="rotate(35 ${x+9} ${y-10})"/><ellipse cx="${x}" cy="${y+8}" rx="${m?8:11}" ry="17" fill="#c9a27a" stroke="${K}" stroke-width="2"/>`+sci2_dot(x-7,y-13,6,eye,1.5)+sci2_dot(x+7,y-13,6,eye,1.5);
+ S('sci2_flies',bg(150,'#fff')+fly(34,54,'#e0394b')+fly(84,54,'#fff',1)+sci2_t(58,100,'parents',{s:11})+arrow(108,54,134,54)+fly(164,54,'#e0394b')+fly(206,54,'#e0394b',1)+sci2_t(185,100,'all red-eyed',{s:11})+arrow(228,54,254,54)+fly(278,54,'#e0394b')+fly(322,54,'#fff',1)+sci2_t(300,100,'white: males',{s:11,c:'#c9414c'})+sci2_t(180,134,'about 3 red : 1 white; every white one was male'))}
+
+{const sq=(x,y,f)=>sci2_box(x-16,y-16,32,32,f?K:'#fff',3,2.5),ci=(x,y,f)=>sci2_dot(x,y,17,f?K:'#fff',2.5);
+ S('sci2_tree',bg(250,'#fff')+'<g transform="translate(0 20)">'+stroke('M136 34H224M180 34V72M105 72H215M105 72V97M215 72V97M57 114H88M72 114V181M232 114H264M248 114V158M188 158H308M188 158V182M248 158V182M308 158V182',K,2)+
+ sq(120,34,1)+ci(240,34,0)+sq(40,114,0)+ci(105,114,0)+ci(215,114,0)+sq(280,114,0)+sq(72,198,1)+sq(188,198,0)+ci(248,198,0)+sq(308,198,0)+
+ [[120,68,'1'],[105,148,'2'],[215,148,'3'],[280,148,'4'],[72,228,'5'],[188,228,'6'],[248,228,'7'],[308,228,'8']].map(([x,y,n])=>sci2_t(x,y,n,{s:12,halo:true})).join('')+'</g>'+sci2_t(180,16,'□ male   ○ female   ■ ● has the trait',{s:11}))}
+
+S('sci2_rev',bg(100,'#ece6ff')+[[14,'complete','Bb = B look','#e2eeff'],[132,'incomplete','in between','#fdecee'],[250,'codominant','both show','#fff2c4']].map(([x,a,b,c])=>sci2_box(x,18,96,62,c,10)+sci2_t(x+48,42,a,{s:12})+sci2_t(x+48,64,b,{s:11})).join(''));
+
+S('sci2_boss',bg(140,'#2b1d33')+sci2_dot(180,76,36,'#ffc93c',3)+stroke('M160 66l16 8M200 66l-16 8M162 96q18-14 36 0',K,4)+`<path d="M152 46l8-30 20 20 20-20 8 30z" fill="#ef5f6b" stroke="${K}" stroke-width="2.5"/>`+[['B',122,30],['b',238,30],['X',126,100],['Y',234,100]].map(([a,x,y])=>sci2_dot(x,y,13,'#fff')+sci2_t(x,y+5,a,{s:14})).join('')+toonAt('j','point',20,50,1)+toonAt('d','point',262,50,1));
+
+S('sci2_clear',bg(110,'#fff6d9')+toonAt('j','cheer',90,14,1.05)+toonAt('d','happy',186,14,1.05)+[[36,30],[60,80],[310,34],[330,82],[180,20]].map(([x,y])=>sci2_t(x,y,'★',{s:22,c:'#e79b00'})).join(''));
+
+/* cross lab: parents carry k copies of A (0, 1, 2); offspring drawn from a fixed random sequence */
+function sci2_rand(i){const x=Math.sin(i*127.1+311.7)*43758.5453;return x-Math.floor(x)}
+function sci2_sim(){
+ const inc=sci2_mode.value==='i',k=[+sci2_p1.value,+sci2_p2.value],n=+sci2_n.value,name=['aa','Aa','AA'];
+ const al=v=>v===2?['A','A']:v===1?['A','a']:['a','a'],p1=al(k[0]),p2=al(k[1]);
+ const col=g=>g==='AA'?'#e0394b':g==='aa'?'#fff':inc?'#ff9ab5':'#e0394b';
+ sci2_v1.textContent=name[k[0]];sci2_v2.textContent=name[k[1]];sci2_vn.textContent=n;
+ S('sci2_sim',bg(170,'#fff')+sci2_t(180,16,'top: parent 2 · side: parent 1',{s:11,c:'#5b6576'})+sci2_square(108,44,60,p2,p1,(i,j)=>{const g=[p1[i],p2[j]].sort().join('');return [g,col(g)==='#e0394b'?(inc?'#f26572':'#ffb3bb'):col(g)]}));
+ const c={AA:0,Aa:0,aa:0};for(let t=0;t<n;t++){const g=[p1[sci2_rand(2*t+1)<.5?0:1],p2[sci2_rand(2*t+2)<.5?0:1]].sort().join('');c[g]++}
+ const e={AA:0,Aa:0,aa:0};p1.forEach(a=>p2.forEach(b=>e[[a,b].sort().join('')]+=.25));
+ const groups=inc?[['red',c.AA,e.AA,'#e0394b'],['pink',c.Aa,e.Aa,'#ff9ab5'],['white',c.aa,e.aa,'#fff']]:[['A look',c.AA+c.Aa,e.AA+e.Aa,'#e0394b'],['a look',c.aa,e.aa,'#fff']];
+ S('sci2_bars',bg(150)+groups.map(([g,got,exp,f],i)=>{const y=14+i*44,w=got/n*220;return sci2_t(70,y+18,g,{a:'end'})+sci2_box(78,y+2,w,22,f,3,1.5)+stroke(`M${78+exp*220} ${y-2}v30`,K,3,'stroke-dasharray="4 3"')+sci2_t(84+Math.max(w,exp*220),y+18,got,{a:'start',halo:true})}).join('')+sci2_t(180,146,'dashed line = prediction',{s:11,c:'#5b6576'}));
+ const first=inc?c.AA:c.AA+c.Aa,pf=inc?e.AA:e.AA+e.Aa;
+ document.querySelector('#sci2_pred').parentNode.firstChild.textContent=inc?'predicted red':'predicted A look';
+ document.querySelector('#sci2_got').parentNode.firstChild.textContent=inc?'grown red':'grown A look';
+ sci2_pred.textContent=Math.round(pf*100)+'%';sci2_got.textContent=Math.round(first/n*100)+'%'}
+sci2_p1.oninput=sci2_p2.oninput=sci2_n.oninput=sci2_mode.onchange=sci2_sim;sci2_sim();
+</script>
+</body>
+</html>
