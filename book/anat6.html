@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Anatomy &amp; Physiology 12, Chapter 6: Genomics and biotechnology</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=STIX+Two+Text:ital,wght@0,500;1,500&family=Bangers&display=swap">
+<link rel="stylesheet" href="book.css">
+<style>
+/* this chapter only (shared look: book.css) */
+.together .blank,.picks button{font-family:Inter,sans-serif;font-size:14px}
+.ex ol,.prob ol,.board ol,.box ol,.board ul{padding-left:20px}
+.review .mc{gap:6px;margin-top:8px}
+.tool .read b{font-size:15px;overflow-wrap:anywhere}
+.anat6go{display:inline-block;font-size:12.5px;font-weight:700;margin-top:4px;color:var(--teal2)}
+p.t{font-size:15px}
+.seq{font-family:ui-monospace,Consolas,monospace;font-weight:800;font-size:13.5px;white-space:nowrap}
+</style>
+</head>
+<body>
+<div id="book">
+
+<section class="pg" data-t="Cover">
+ <div class="cm cover">
+  <span class="six">6</span>
+  <span class="ep">ANATOMY &amp; PHYSIOLOGY 12</span>
+  <h1>Genomics &amp;<br>biotech</h1>
+  <p style="color:#1d2433;font-weight:700">Reading, cutting and copying DNA</p>
+  <svg class="fig" viewBox="0 0 360 180" id="cover"></svg>
+ </div>
+ <div class="quote">Some bacteria in a steel tank are making human insulin right now. Bacteria have no pancreas. How did they learn the job?<small>The answer starts on page 12.</small></div>
+ <div class="cast">
+  <div><svg viewBox="0 0 80 80" data-who="j" data-mood="happy"></svg><span><b>Jun</b><br>Grade 12. Asks big questions.</span></div>
+  <div><svg viewBox="0 0 80 80" data-who="d" data-mood="happy"></svg><span><b>Professor Delta</b><br>Δ means change. Today we Δ DNA, carefully.</span></div>
+ </div>
+ <div class="mapc">
+  <div><b>01</b>The Human Genome Project<em data-go="01" style="margin-left:auto;color:var(--dim);font-style:normal"></em></div>
+  <div><b>02</b>Recombinant DNA and GMOs<em data-go="02" style="margin-left:auto;color:var(--dim);font-style:normal"></em></div>
+  <div><b style="color:var(--blue)">⚙</b>Tool: cut and run a gel<em data-go="Tool" style="margin-left:auto;color:var(--dim);font-style:normal"></em></div>
+  <div><b>03</b>Cloning and ethics<em data-go="03" style="margin-left:auto;color:var(--dim);font-style:normal"></em></div>
+  <div><b style="color:var(--coral)">✦</b>Explore and connect<em data-go="Explore" style="margin-left:auto;color:var(--dim);font-style:normal"></em></div>
+  <div><b style="color:var(--violet)">✔</b>Review and boss battle<em data-go="Review" style="margin-left:auto;color:var(--dim);font-style:normal"></em></div>
+ </div>
+ <div class="hint">Last time: <a href="anat5.html">Chapter 5, Protein synthesis</a>. Swipe left or tap Next →</div>
+</section>
+
+<section class="pg" data-t="Get ready">
+ <div class="strip"><div class="n">★</div><div><small>Warm-up</small><h1>Get ready</h1></div></div>
+ <div class="cm">
+  <div class="say j" data-mood="wow"><div>So we can edit DNA now? Like fixing a typo?</div></div>
+  <div class="say d" data-mood="point"><div>Sometimes. First, six quick checks. Tap to see.</div></div>
+ </div>
+ <div class="ready"><div class="from">Chapter 4 · DNA</div><h4>1 &nbsp;In DNA, which base pairs with A, and which with G?</h4>
+  <div class="part"><button class="reveal" data-a="<b>A with T</b> and <b>G with C</b>, held by hydrogen bonds.">Show answer</button></div><a class="anat6go" href="anat4.html#p6">Rusty? Chapter 4 ›</a></div>
+ <div class="ready"><div class="from">Chapter 4 · Replication</div><h4>2 &nbsp;Which enzyme joins pieces of DNA backbone?</h4>
+  <div class="part"><button class="reveal" data-a="<b>DNA ligase</b>. In replication it joins the short fragments of the lagging strand.">Show answer</button></div><a class="anat6go" href="anat4.html#p14">Rusty? Chapter 4, enzyme team ›</a></div>
+ <div class="ready"><div class="from">Chapter 5 · Genes</div><h4>3 &nbsp;What is a gene?</h4>
+  <div class="part"><button class="reveal" data-a="A section of DNA with the instructions for a product, usually one protein chain.">Show answer</button></div><a class="anat6go" href="anat5.html#p4">Rusty? Chapter 5 ›</a></div>
+ <div class="ready"><div class="from">Chapter 2 · Enzymes</div><h4>4 &nbsp;Why does an enzyme act on only certain molecules?</h4>
+  <div class="part"><button class="reveal" data-a="The shape of its <b>active site</b> fits only certain substrates.">Show answer</button></div><a class="anat6go" href="anat2.html#p10">Rusty? Chapter 2 ›</a></div>
+ <div class="ready"><div class="from">Biology · Chromosomes</div><h4>5 &nbsp;How many chromosomes are in a usual human body cell? In an egg?</h4>
+  <div class="part"><button class="reveal" data-a="<b>46</b> in a body cell (23 pairs), <b>23</b> in an egg.">Show answer</button></div><a class="anat6go" href="anatf2.html#p12">Rusty? Biology F2 ›</a></div>
+ <div class="ready"><div class="from">Biology · Bacteria</div><h4>6 &nbsp;Does a bacterium have a nucleus?</h4>
+  <div class="part"><button class="reveal" data-a="<b>No</b>. Its DNA sits in the cytoplasm. Many also carry small extra DNA rings.">Show answer</button></div><a class="anat6go" href="anatf4.html#p13">Rusty? Biology F4 ›</a></div>
+</section>
+
+<!-- episode 1 -->
+<section class="pg" data-t="01 Three billion letters" data-ep="1">
+ <div class="strip"><div class="n">01</div><div><small>Episode 1 <span class="stars" data-ep="1"></span></small><h1>The Human Genome Project</h1></div></div>
+ <div class="goal"><b>Learning<br>goal</b><div>Explain what a genome is, how it was read, and what reading it can and cannot tell us.</div></div>
+ <div class="cm">
+  <span class="nar">SkyTrain, Expo Line</span>
+  <svg class="fig" viewBox="0 0 360 165" id="skytrain"></svg>
+  <div class="say j" data-mood="wow"><div>My DNA is how long? Three billion letters?</div></div>
+  <div class="say d" data-mood="point"><div>About that, in one set of chromosomes. Most cells carry two sets.</div></div>
+ </div>
+ <div class="think"><div class="tag">Think first</div>
+  <div class="q"><b>1</b><div>Do you think all your DNA is genes for proteins? <button class="reveal" data-a="<b>No</b>. Only about 1 to 2% codes for protein. The rest includes switches, introns, repeats and RNA genes.">Answer</button></div></div>
+  <div class="q"><b>2</b><div>A sequencer reads only short pieces at a time. How could you get the whole text? <button class="reveal" data-a="Read many <b>overlapping</b> pieces and let a computer fit them together, like a jigsaw.">Answer</button></div></div>
+ </div>
+</section>
+
+<section class="pg" data-t="01 Genome words" data-ep="1">
+ <div class="box"><h4>Definitions</h4><div style="font-size:15px">A <b>genome</b> is all the DNA of an organism (one full set). <b>Genomics</b> is the study of whole genomes. A <b>base pair</b> (bp) is one A–T or G–C rung.</div></div>
+ <svg class="fig" viewBox="0 0 360 150" id="parts"></svg>
+ <div class="cap">Human genome, rounded. About 3.1 billion bp and about 20,000 protein-coding genes.</div>
+ <table class="tbl"><tr><th>Fact</th><th>About</th></tr>
+  <tr><td>base pairs, one set</td><td>3.1 billion</td></tr>
+  <tr><td>protein-coding genes</td><td>about 20,000</td></tr>
+  <tr><td>DNA that codes protein</td><td>1 to 2%</td></tr>
+  <tr><td>same between two people</td><td>about 99.9% of single letters</td></tr></table>
+ <a class="anat6go" href="anat1.html#p19">Rusty? Nucleic acids: Chapter 1 ›</a>
+ <div class="side tip"><b>SNP</b><span>A <b>SNP</b> (“snip”) is a spot where people differ by one letter. Most do nothing. Some change a trait or a disease risk.</span></div>
+ <a class="anat6go" href="anat5.html#p19">How one letter can matter: Chapter 5, mutations ›</a>
+</section>
+
+<section class="pg" data-t="01 How we read DNA" data-ep="1">
+ <h2 class="sec">How we know: reading letters</h2>
+ <p class="t">In 1977 Frederick Sanger’s team made a method to read DNA. Copy a strand many times, but slip in a few special <b>stop nucleotides</b>. When one is added, the copy cannot grow further. Today each stop letter carries its own coloured tag.</p>
+ <svg class="fig" viewBox="0 0 360 255" id="sanger"></svg>
+ <div class="cap">A made-up 5-letter example. Short pieces move farthest in the gel. Read from the bottom up: 5′-TACGG-3′.</div>
+ <div class="board"><h4>Why it works</h4>
+  <ol><li>Each piece ends at a different position.</li><li>Sorting by length puts the positions in order.</li><li>The colour of the end tells the letter at that position.</li></ol></div>
+ <p class="t">The new strand pairs with the one being read, so the template is 3′-ATGCC-5′. <a class="anat6go" href="anat4.html#p7">Rusty? Antiparallel strands ›</a></p>
+</section>
+
+<section class="pg" data-t="01 The Project" data-ep="1">
+ <p class="lead">The <b>Human Genome Project</b> (1990 to 2003) was an international effort to read the human genome and share it freely.</p>
+ <svg class="fig" viewBox="0 0 360 150" id="timeline"></svg>
+ <p class="t">The trick: cut many copies of the DNA into random small pieces, read them, then find the overlaps.</p>
+ <svg class="fig" viewBox="0 0 360 140" id="shotgun"></svg>
+ <div class="cap">Assembly: matching ends join the pieces. Real reads are far longer than these.</div>
+ <p class="t">A first draft was published in 2001, and the project was declared complete in 2003 with some gaps left. The first gap-free human sequence came in 2022.</p>
+ <svg class="fig" viewBox="0 0 360 195" id="cost"></svg>
+ <div class="cap">Cost of reading one human genome, US dollars, rounded (US National Human Genome Research Institute). Each labelled step up the axis is 100 times more.</div>
+</section>
+
+<section class="pg" data-t="01 Your own genome" data-ep="1">
+ <div class="box"><h4>Personal genomics</h4><div style="font-size:15px">Reading one person’s DNA (all of it, or many SNPs) to learn about ancestry, traits or health risk.</div></div>
+ <table class="tbl"><tr><th>It can</th><th>It cannot</th></tr>
+  <tr><td>find some single-gene conditions, such as cystic fibrosis</td><td>tell you for sure you will get a disease driven by many genes and your life</td></tr>
+  <tr><td>help choose some drugs (pharmacogenomics)</td><td>replace a doctor or a follow-up test</td></tr>
+  <tr><td>show ancestry estimates</td><td>give exact answers about ancestry</td></tr></table>
+ <svg class="fig" viewBox="0 0 360 150" id="risk"></svg>
+ <div class="cap">Made-up numbers. A higher risk is still not a sure thing.</div>
+ <div class="side tip"><b>Law</b><span>Canada’s <b>Genetic Non-Discrimination Act</b> (2017) forbids anyone from requiring a genetic test, or its results, to provide goods, services or a contract.</span></div>
+ <div class="further"><div class="tag">Talk about it</div><p>Your DNA is shared with relatives. Whose business is your test result?</p>
+  <div class="part"><button class="reveal" data-a="There is no single right answer. One point to weigh: a result can reveal risks for your family too, so consent and privacy matter beyond one person.">Show idea</button></div></div>
+</section>
+
+<section class="pg" data-t="01 Examples" data-ep="1">
+ <div class="ex"><h4><span>Example 1</span>Read one genome of 3.1 billion bp at one letter each second. How many years?</h4><div class="sol">
+  <b>Solution</b>One year is <m>365 × 24 × 3600 = 31 536 000</m> s.
+  <br><m>3 100 000 000 ÷ 31 536 000 ≈ 98</m>
+  <span class="why">Time = number of letters ÷ rate.</span>
+  <div class="ans">about 98 years, without sleeping</div></div></div>
+ <div class="ex"><h4><span>Example 2</span>Take 1.5% as protein-coding. How many base pairs is that?</h4><div class="sol">
+  <b>Solution</b><m>0.015 × 3.1 × 10^9 = 4.65 × 10^7</m>
+  <span class="why">A percent is a number out of 100, so 1.5% = 0.015.</span>
+  <div class="ans">about 47 million bp</div></div></div>
+ <div class="ex"><h4><span>Example 3</span>Two people differ in about 0.1% of single letters. How many letters?</h4><div class="sol">
+  <b>Solution</b><m>0.001 × 3.1 × 10^9 = 3.1 × 10^6</m>
+  <span class="why">99.9% the same leaves 0.1% different.</span>
+  <div class="ans">about 3 million letters</div></div></div>
+ <div class="ex"><h4><span>Example 4</span>Join the reads <span class="seq">ATGCGT</span>, <span class="seq">ACCTGA</span>, <span class="seq">CGTACC</span>.</h4><div class="sol">
+  <b>Solution</b>ATG<b>CGT</b> ends the first and <b>CGT</b> starts CGTACC: ATGCGTACC. Then <b>ACC</b> ends it and starts ACCTGA.
+  <span class="why">Overlapping ends show which piece comes next.</span>
+  <div class="ans"><span class="seq">ATGCGTACCTGA</span> (12 letters)</div></div></div>
+</section>
+
+<section class="pg" data-t="01 Practice and mistakes" data-ep="1">
+ <div class="prob"><h4>Problem 1 &nbsp;Genome check</h4>
+  <div class="parts">
+   <div class="part">(1) What is a genome? <button class="reveal" data-a="All of an organism’s DNA (one full set).">Answer</button></div>
+   <div class="part">(2) About how many protein-coding genes do humans have? <button class="reveal" data-a="About <b>20,000</b>.">Answer</button></div>
+   <div class="part">(3) What is a SNP? <button class="reveal" data-a="A spot where people differ by <b>one letter</b>.">Answer</button></div>
+   <div class="part">(4) In Sanger’s method, why does a copy stop? <button class="reveal" data-a="A special <b>stop nucleotide</b> was added. No further nucleotide can join it.">Answer</button></div>
+   <div class="part">(5) Which piece moves farthest in the gel, the short or long one? <button class="reveal" data-a="The <b>shortest</b> one.">Answer</button></div>
+  </div></div>
+ <div class="cm">
+  <div class="say j" data-mood="proud"><div>They read the genome, so we know what every part does!</div></div>
+  <div class="say d" data-mood="facepalm"><div>Reading a book is not understanding it. Many functions are still being studied.</div></div></div>
+ <div class="warn"><h4>Common mistake: sequence = meaning</h4>
+  <p class="no">Sequencing tells us what every gene does.</p>
+  <p class="yes">It gives the order of letters. Function needs more experiments.</p>
+  <p style="font-size:14.5px">Check: 20,000 genes and 1 to 2% coding leave about 98% of letters that are not protein code. <b>Rule:</b> sequence first, function next.</p></div>
+ <div class="further"><div class="tag">Think further</div>
+  <p>Why did the price drop matter for medicine?</p>
+  <div class="part"><button class="reveal" data-a="Cheap reading lets doctors test tumours and rare diseases, and compare many people’s DNA to find links.">Show idea</button></div></div>
+</section>
+
+<!-- episode 2 -->
+<section class="pg" data-t="02 The apple that stays white" data-ep="2">
+ <div class="strip"><div class="n">02</div><div><small>Episode 2 <span class="stars" data-ep="2"></span></small><h1>Recombinant DNA and GMOs</h1></div></div>
+ <div class="goal"><b>Learning<br>goal</b><div>Explain how DNA is cut, joined and copied, and judge uses of genetic engineering.</div></div>
+ <div class="cm">
+  <span class="nar">Okanagan orchard, BC</span>
+  <svg class="fig" viewBox="0 0 360 165" id="orchard"></svg>
+  <div class="say j" data-mood="wow"><div>I sliced this apple an hour ago. It’s still white!</div></div>
+  <div class="say d" data-mood="happy"><div>An <b>Arctic apple</b>, developed in Summerland, BC. Its browning genes are turned down.</div></div>
+ </div>
+ <div class="think"><div class="tag">Think first</div>
+  <div class="q"><b>1</b><div>To move a gene between living things, what two tools would you need? <button class="reveal" data-a="Something to <b>cut</b> DNA at chosen places, and something to <b>join</b> the pieces.">Answer</button></div></div>
+  <div class="q"><b>2</b><div>Could a bacterium read a human gene? <button class="reveal" data-a="Yes: the genetic code is nearly universal. (Introns are a catch: see page 12.)">Answer</button></div></div>
+ </div>
+</section>
+
+<section class="pg" data-t="02 Cut and paste" data-ep="2">
+ <div class="box"><h4>Definition: recombinant DNA</h4><div><b>Recombinant DNA</b> is DNA joined from two different sources. Making it is part of <b>genetic engineering</b>.</div></div>
+ <p class="t">A <b>restriction enzyme</b> cuts DNA only at its own short sequence. Bacteria use them to chop up invading virus DNA. <b>EcoRI</b> looks for <span class="seq">GAATTC</span> and cuts between G and A on each strand.</p>
+ <svg class="fig" viewBox="0 0 360 250" id="ecori"></svg>
+ <div class="cap">The sequence reads the same 5′ → 3′ on both strands (a <b>palindrome</b>). The single-stranded tails are <b>sticky ends</b>.</div>
+ <div class="board"><h4>Why sticky ends help</h4>
+  <ol><li>Two pieces cut by the same enzyme have matching tails.</li><li>The tails pair by hydrogen bonds (A–T).</li><li><b>DNA ligase</b> then seals the backbone with covalent bonds.</li></ol></div>
+ <a class="anat6go" href="anatf3.html#p6">Rusty? Hydrogen and covalent bonds ›</a>
+</section>
+
+<section class="pg" data-t="02 Making human insulin" data-ep="2">
+ <p class="t">A <b>plasmid</b> is a small ring of DNA in a bacterium that copies itself. It works well as a <b>vector</b>: a carrier for a new gene.</p>
+ <svg class="fig" viewBox="0 0 360 440" id="plasmid"></svg>
+ <p class="t"><b>Why cDNA?</b> Bacteria cannot cut out introns. So scientists copy the mature mRNA back into DNA with the enzyme <b>reverse transcriptase</b>. This <b>cDNA</b> has no introns.</p>
+ <h2 class="sec">How we know</h2>
+ <p class="t">In 1973 Stanley Cohen and Herbert Boyer put new DNA into plasmids, and bacteria copied it. Human insulin made this way was approved as a medicine in 1982. Some makers use yeast instead.</p>
+ <a class="anat6go" href="anat5.html#p18">How cells ship insulin: Chapter 5 ›</a><br>
+ <a class="anat6go" href="anatf5.html#p15">Rusty? What hormones do ›</a><br>
+ <a class="anat6go" href="anat3.html#p4">DNA must cross a membrane: Chapter 3 ›</a>
+</section>
+
+<section class="pg" data-t="02 PCR and gels" data-ep="2">
+ <div class="box"><h4>PCR (polymerase chain reaction)</h4><div style="font-size:15px">Copies a chosen stretch of DNA again and again. Kary Mullis invented it in 1983. It uses <b>primers</b>, nucleotides and a heat-proof DNA polymerase (<b>Taq</b>).</div></div>
+ <svg class="fig" viewBox="0 0 360 200" id="pcr"></svg>
+ <div class="cap">About 95 °C splits the strands; about 55 °C lets primers bind; about 72 °C builds new DNA. Each cycle can double the target.</div>
+ <p class="t"><b>Gel electrophoresis</b> sorts DNA by size. DNA carries a negative charge, so it moves toward the positive end. Small pieces slip through the gel faster.</p>
+ <svg class="fig" viewBox="0 0 360 200" id="gel"></svg>
+ <div class="cap">Made-up sample. A <b>ladder</b> of known sizes lets you estimate the unknown ones.</div>
+</section>
+
+<section class="pg" data-t="02 GMOs and gene therapy" data-ep="2">
+ <div class="box"><h4>Definitions</h4><div style="font-size:15px">A <b>GMO</b> (genetically modified organism) has had its DNA changed by genetic engineering. A <b>transgenic</b> organism carries a gene from another species.</div></div>
+ <table class="tbl"><tr><th>Example</th><th>Change</th><th>Why</th></tr>
+  <tr><td>Arctic apple (BC)</td><td>added apple gene pieces turn down browning (lab marker genes too)</td><td>less waste</td></tr>
+  <tr><td>gene-edited mushroom (US lab, 2016)</td><td>CRISPR disabled one of its own browning genes; no DNA added</td><td>less browning</td></tr>
+  <tr><td>Bt corn</td><td>gene from a soil bacterium</td><td>resists some insects</td></tr>
+  <tr><td>AquAdvantage salmon (approved in Canada 2016)</td><td>Atlantic salmon with a Chinook growth gene</td><td>grows faster</td></tr>
+  <tr><td>golden rice</td><td>genes that make beta-carotene</td><td>vitamin A source</td></tr></table>
+ <p class="t">Real questions: allergy testing, gene flow to wild plants or fish, who owns the seeds, and labels. Each product is judged on its own.</p>
+ <h2 class="sec">Gene therapy</h2>
+ <svg class="fig" viewBox="0 0 360 190" id="therapy"></svg>
+ <p class="t"><b>Gene therapy</b> treats disease by changing genes in a patient’s cells: adding a working copy, often carried by a harmless virus shell, or editing with <b>CRISPR-Cas9</b> (a guide RNA leads the Cas9 enzyme to a chosen spot, where it cuts). <a class="anat6go" href="anatf4.html#p14">Rusty? Viruses ›</a></p>
+ <p class="t">Jennifer Doudna and Emmanuelle Charpentier shared the 2020 Nobel Prize for CRISPR editing. In 2024 Health Canada approved a CRISPR treatment (Casgevy) for sickle cell disease and β-thalassemia.</p>
+</section>
+
+<section class="pg" data-t="02 Examples" data-ep="2">
+ <div class="ex"><h4><span>Example 5</span>A made-up 5000 bp linear DNA is cut at 1200 and 3500 bp. Piece sizes?</h4><div class="sol">
+  <b>Solution</b><m>1200 − 0 = 1200</m>, <m>3500 − 1200 = 2300</m>, <m>5000 − 3500 = 1500</m>.
+  <span class="why">A line with 2 cuts falls into 3 pieces. Check: 1200 + 2300 + 1500 = 5000.</span>
+  <div class="ans">1200, 2300 and 1500 bp</div></div></div>
+ <div class="ex"><h4><span>Example 6</span>The same DNA is a ring, cut at the same two places. Sizes?</h4><div class="sol">
+  <b>Solution</b>One piece runs from 1200 to 3500: <m>2300</m>. The other wraps round: <m>5000 − 2300 = 2700</m>.
+  <span class="why">A ring with 2 cuts gives 2 pieces, not 3.</span>
+  <div class="ans">2300 and 2700 bp</div></div></div>
+ <div class="ex"><h4><span>Example 7</span>In ideal PCR, 100 copies go through 20 cycles. How many after?</h4><div class="sol">
+  <b>Solution</b><m>100 × 2^{20} = 104 857 600</m>
+  <span class="why">Each cycle doubles the number. Real runs fall short of this.</span>
+  <div class="ans">about <m>1.0 × 10^8</m> copies</div></div></div>
+ <div class="ex"><h4><span>Example 8</span>Human insulin has 51 amino acids in two chains. How many bases code just those amino acids?</h4><div class="sol">
+  <b>Solution</b><m>51 × 3 = 153</m>
+  <span class="why">One codon (3 bases) per amino acid. Stops and other signals are extra.</span>
+  <div class="ans">153 bases</div></div></div>
+</section>
+
+<section class="pg" data-t="02 Practice and mistakes" data-ep="2">
+ <div class="prob"><h4>Problem 2 &nbsp;Tool kit</h4>
+  <div class="parts">
+   <div class="part">(1) Which enzyme cuts at a specific sequence? <button class="reveal" data-a="A <b>restriction enzyme</b>.">Answer</button></div>
+   <div class="part">(2) Which enzyme seals the backbone? <button class="reveal" data-a="<b>DNA ligase</b>.">Answer</button></div>
+   <div class="part">(3) What is a plasmid used as? <button class="reveal" data-a="A <b>vector</b> that carries a gene into a cell.">Answer</button></div>
+   <div class="part">(4) Toward which end of a gel does DNA move, and why? <button class="reveal" data-a="The <b>positive</b> end, because DNA is negative (its phosphates).">Answer</button></div>
+   <div class="part">(5) What is cDNA, and why use it in bacteria? <button class="reveal" data-a="DNA copied from mRNA. It has <b>no introns</b>, which bacteria cannot remove.">Answer</button></div>
+  </div></div>
+ <div class="cm">
+  <div class="say j" data-mood="happy"><div>Every GMO has a gene from another species.</div></div>
+  <div class="say d" data-mood="point"><div>Not so. Some are only edited in their own genes.</div></div></div>
+ <div class="warn"><h4>Common mistake: GMO = transgenic</h4>
+  <p class="no">All GMOs are transgenic.</p>
+  <p class="yes">Transgenic organisms are one kind of GMO.</p>
+  <p style="font-size:14.5px">Check: the edited mushroom has no added gene; Bt corn has a bacterium gene. <b>Rule:</b> ask what was changed, then name it.</p></div>
+ <div class="further"><div class="tag">Think further</div>
+  <p>A plate has antibiotic in it. Why do only some bacteria grow?</p>
+  <div class="part"><button class="reveal" data-a="Only those that took up the plasmid carry its <b>resistance gene</b>. That picks out the transformed cells. A plate with no antibiotic is a control: all should grow.">Show idea</button></div><a class="anat6go" href="anatf6.html#p7">Rusty? Controls ›</a></div>
+</section>
+
+<section class="pg tool" data-t="Tool: cut and run">
+ <div class="strip"><div class="n">⚙</div><div><small>Simulation</small><h1>Cut it, run it</h1></div></div>
+ <p class="t">A made-up 5000 bp DNA. Put up to three cuts (0 = no cut). Switch from a line to a ring, then watch the gel.</p>
+ <svg class="fig" viewBox="0 0 360 300" id="tool"></svg>
+ <label>DNA shape: <span id="vs"></span><input type="range" id="ss" min="0" max="1" step="1" value="0"></label>
+ <label>Cut 1 at: <span id="v1"></span><input type="range" id="s1" min="0" max="4900" step="100" value="1200"></label>
+ <label>Cut 2 at: <span id="v2"></span><input type="range" id="s2" min="0" max="4900" step="100" value="3500"></label>
+ <label>Cut 3 at: <span id="v3"></span><input type="range" id="s3" min="0" max="4900" step="100" value="0"></label>
+ <div class="read"><div>Cut sites<b id="rN"></b></div><div>Pieces<b id="rP"></b></div><div>Sizes (bp)<b id="rS"></b></div></div>
+ <div class="cm"><div class="say d" data-mood="point"><div id="rMsg"></div></div></div>
+ <div class="further"><div class="tag">Try it</div>
+  <p>Find two cuts that make two bands the same size on a ring.</p>
+  <div class="part"><button class="reveal" data-a="Any two cuts 2500 bp apart, such as 1000 and 3500. Both pieces are 2500 bp and sit in one thick band.">Show idea</button></div></div>
+</section>
+
+<!-- episode 3 -->
+<section class="pg" data-t="03 A sheep called Dolly" data-ep="3">
+ <div class="strip"><div class="n">03</div><div><small>Episode 3 <span class="stars" data-ep="3"></span></small><h1>Cloning and ethics</h1></div></div>
+ <div class="goal"><b>Learning<br>goal</b><div>Describe cloning methods and discuss them with facts and values.</div></div>
+ <div class="cm">
+  <span class="nar">A farm, Scotland, 1996 (story retold)</span>
+  <svg class="fig" viewBox="0 0 360 165" id="farm"></svg>
+  <div class="say j" data-mood="wow"><div>A white-faced lamb born to a black-faced mother?</div></div>
+  <div class="say d" data-mood="point"><div>Her name was <b>Dolly</b>. Her DNA came from a different sheep.</div></div>
+ </div>
+ <div class="think"><div class="tag">Think first</div>
+  <div class="q"><b>1</b><div>A skin cell and an egg both have a nucleus. Which holds a full set of chromosomes? <button class="reveal" data-a="The <b>body (skin) cell</b>: two sets (46 in humans). The egg has one set.">Answer</button></div></div>
+  <div class="q"><b>2</b><div>Identical twins: are they clones? <button class="reveal" data-a="<b>Yes, natural ones</b>: one embryo splits, so they share the same nuclear DNA.">Answer</button></div></div>
+ </div>
+</section>
+
+<section class="pg" data-t="03 How to clone" data-ep="3">
+ <div class="box"><h4>Definition: clone</h4><div><b>Clones</b> are copies with the same genetic information. <b>Somatic cell nuclear transfer (SCNT)</b> moves the nucleus of a body cell into an egg whose own nucleus was removed.</div></div>
+ <svg class="fig" viewBox="0 0 360 360" id="scnt"></svg>
+ <a class="anat6go" href="anatf1.html#p9">Rusty? The animal cell and its nucleus ›</a>
+ <h2 class="sec">How we know</h2>
+ <p class="t">In 1962 John Gurdon put the nucleus of a tadpole’s gut cell into a frog egg without its own nucleus. Some eggs grew into swimming tadpoles. So a specialised cell still holds all the instructions. He shared the 2012 Nobel Prize.</p>
+ <p class="t">Dolly (born 1996, Roslin Institute) was the first mammal cloned from an adult cell. It was very inefficient: 277 eggs with new nuclei gave <b>1 lamb</b>.</p>
+ <table class="tbl"><tr><th>Kind of cloning</th><th>Result</th></tr>
+  <tr><td><b>DNA (gene) cloning</b></td><td>many copies of one DNA piece, as with plasmids</td></tr>
+  <tr><td><b>reproductive</b></td><td>a whole new animal</td></tr>
+  <tr><td><b>therapeutic</b></td><td>cells for research or treatment, not a baby</td></tr></table>
+</section>
+
+<section class="pg" data-t="03 Ethics and law" data-ep="3">
+ <p class="lead"><b>Ethics</b> asks what we <i>should</i> do. Science can tell us what will likely happen. People weigh it with their values.</p>
+ <svg class="fig" viewBox="0 0 360 205" id="germ"></svg>
+ <div class="cap">Somatic changes stay in one person. Germline changes can be passed on.</div>
+ <table class="tbl"><tr><th>Question</th><th>Worry</th><th>Possible good</th></tr>
+  <tr><td>clone farm animals?</td><td>suffering, low success, less variety</td><td>save rare lines, medicine</td></tr>
+  <tr><td>edit embryos?</td><td>errors passed to children; unfair access</td><td>prevent severe disease</td></tr>
+  <tr><td>gene therapy?</td><td>cost, side effects</td><td>treat disease at its cause</td></tr></table>
+ <div class="side tip"><b>Canada</b><span>The <b>Assisted Human Reproduction Act</b> (2004) bans creating a human clone by any technique, and altering human DNA in a way that can be passed to descendants.</span></div>
+ <div class="further"><div class="tag">Talk about it</div><p>A fact and a value: how do you tell them apart?</p>
+  <div class="part"><button class="reveal" data-a="A fact can be checked (a cloned animal often fails to develop). A value says what matters (animal suffering counts). Good debates use both, and say which is which.">Show idea</button></div></div>
+</section>
+
+<section class="pg" data-t="03 Examples and practice" data-ep="3">
+ <div class="ex"><h4><span>Example 9</span>277 reconstructed eggs gave 1 lamb. What percent succeeded?</h4><div class="sol">
+  <b>Solution</b><m>\frac{1}{277} × 100 ≈ 0.36</m>
+  <span class="why">Percent = successes ÷ tries × 100.</span>
+  <div class="ans">about 0.36%</div></div></div>
+ <div class="ex"><h4><span>Example 10</span>A nucleus from sheep A goes into an egg from sheep B; sheep C carries the embryo. Whose nuclear DNA does the lamb have?</h4><div class="sol">
+  <b>Solution</b>The nuclear DNA came from the donated nucleus: <b>A</b>. B supplies the cytoplasm and its mitochondria (with a little DNA). C supplies the womb.
+  <span class="why">Only the nucleus carries the chromosomes.</span>
+  <div class="ans">sheep A (nuclear DNA)</div></div></div>
+ <div class="prob"><h4>Problem 3 &nbsp;Copy and judge</h4>
+  <div class="parts">
+   <div class="part">(1) What is removed from the egg before transfer? <button class="reveal" data-a="Its own <b>nucleus</b>.">Answer</button></div>
+   <div class="part">(2) Which cloning makes copies of one gene? <button class="reveal" data-a="<b>DNA (gene) cloning</b>.">Answer</button></div>
+   <div class="part">(3) Why is a clone not a perfect copy? <button class="reveal" data-a="Mitochondrial DNA comes from the egg, and environment and gene switching differ.">Answer</button></div>
+   <div class="part">(4) Somatic or germline: editing blood stem cells? <button class="reveal" data-a="<b>Somatic</b>. It is not passed to children.">Answer</button></div>
+  </div></div>
+ <div class="cm">
+  <div class="say j" data-mood="sad"><div>So a clone of my cat would be my cat again?</div></div>
+  <div class="say d" data-mood="happy"><div>Same genes, new cat. No memories, maybe different markings.</div></div></div>
+ <div class="warn"><h4>Common mistake: a clone is a photocopy</h4>
+  <p class="no">A clone is the same individual.</p>
+  <p class="yes">It is a separate individual with matching nuclear DNA.</p>
+  <p style="font-size:14.5px">Identical twins share DNA, yet they are 2 people. <b>Rule:</b> genes are not the whole story.</p></div>
+ <div class="further"><div class="tag">Think further</div>
+  <p>Why might a fish farm or an orchard worry if every individual were a clone?</p>
+  <div class="part"><button class="reveal" data-a="Low variety: one disease that beats one could beat all. Many fruit trees are grown from cuttings, so growers watch for this.">Show idea</button></div></div>
+</section>
+
+<section class="pg explore" data-t="Explore and connect">
+ <div class="strip"><div class="n">✦</div><div><small>Explore and connect</small><h1>DNA in British Columbia</h1></div></div>
+ <div class="together"><div class="tag">Together</div>
+  <p><b>Goal:</b> put a human gene into bacteria and find the ones that have it. Plan: cut, join, move in, select, then count.</p>
+  <p style="margin-top:8px"><b>1</b> Cut the gene and the plasmid with the same <span class="blank" data-k="restriction enzyme" data-h="It cuts only at its own short sequence."></span>.</p>
+  <p><b>2</b> Seal them with <span class="blank" data-k="ligase" data-h="The enzyme that joins DNA backbones."></span>.</p>
+  <p><b>3</b> Bacteria taking it in is <span class="blank" data-k="transformation" data-h="Not transcription: the word for a cell taking in outside DNA."></span>.</p>
+  <p><b>4</b> Grow them with an <span class="blank" data-k="antibiotic" data-h="Only cells with the resistance gene survive it."></span>.</p>
+  <p><b>5</b> One cell that divides 10 times gives <span class="blank" data-k="1024" data-h="Double ten times: 2, 4, 8, and so on."></span> cells.</p>
+  <div class="picks"><button>ligase</button><button>20</button><button>antibiotic</button><button>transcription</button><button>restriction enzyme</button><button>1024</button><button>transformation</button><button>helicase</button></div>
+  <p class="done">A colony of 1024 cells, each with your gene. That is gene cloning!</p>
+ </div>
+ <h2 class="sec">BC science with genomes</h2>
+ <svg class="fig" viewBox="0 0 360 140" id="bc"></svg>
+ <p class="t"><b>Vancouver:</b> in April 2003, a team at BC Cancer’s Michael Smith Genome Sciences Centre was the first to finish and post online the genome sequence of the SARS coronavirus (about 29,700 letters), with labs in Winnipeg and the BC Centre for Disease Control. <b>Nanaimo:</b> at the Pacific Biological Station, Fisheries and Oceans Canada scientists use DNA to tell which river population a Pacific salmon comes from.</p>
+ <h2 class="sec">Consent and First Nations DNA</h2>
+ <p class="t">In the 1980s, hundreds of Nuu-chah-nulth people on Vancouver Island gave blood to a university study of rheumatoid arthritis. The samples were later taken to other universities and used for ancestry studies the donors had not agreed to (reported in the Nuu-chah-nulth newspaper <i>Ha-Shilth-Sa</i> and in <i>Nature</i>, 2002). Many samples were returned in 2004, and the Nuu-chah-nulth set up their own research ethics committee. The <b>First Nations principles of OCAP®</b> (ownership, control, access and possession; First Nations Information Governance Centre) state that First Nations have control over how data about them are collected, used and shared.</p>
+ <div class="further"><div class="tag">Think further</div><p>Before giving a DNA sample, what would you ask?</p>
+  <div class="part"><button class="reveal" data-a="For example: What will it be used for? Who keeps it? May it be used again? Can I take it back? Who benefits?">Show idea</button></div></div>
+</section>
+
+<section class="pg review" data-t="Review: summary">
+ <div class="strip"><div class="n">✔</div><div><small>Review</small><h1>Everything on one board</h1></div></div>
+ <div class="board"><h4>Chapter 6 on one board</h4>
+  <ol><li><b>Genome</b>: all the DNA; humans about 3.1 billion bp, about 20,000 protein genes.</li>
+  <li><b>HGP</b> 1990 to 2003: cut, read, overlap. Cost fell hugely.</li>
+  <li><b>Restriction enzyme</b> cuts, <b>ligase</b> joins, <b>plasmid</b> carries.</li>
+  <li><b>PCR</b> copies (doubling); <b>gel</b> sorts by size.</li>
+  <li><b>GMO</b>: engineered; <b>transgenic</b>: other species’ gene.</li>
+  <li><b>Gene therapy</b>: somatic or germline.</li>
+  <li><b>SCNT</b>: body-cell nucleus into an egg without its nucleus.</li>
+  <li>Ethics: separate facts from values; consent and privacy matter.</li></ol></div>
+ <svg class="fig" viewBox="0 0 360 190" id="sumFig"></svg>
+ <div class="cm"><div class="say j" data-mood="proud"><div>Cut, join, copy, check. And ask first!</div></div>
+ <div class="say d" data-mood="happy"><div>Now the problems: Basic, Standard, and the boss.</div></div></div>
+</section>
+
+<section class="pg review" data-t="Review: Basic 01–05">
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>01 &nbsp;A genome is…</h4>
+  <div class="mc">
+   <button data-w="One gene is a small part: humans have about 20,000 of them. A genome holds all of them and more. Rule: genome means all the DNA.">one gene</button>
+   <button data-r="All of an organism’s DNA, about 3.1 billion bp in one human set.">all the DNA of an organism</button>
+   <button data-w="Proteins are built from genes. A genome is DNA, such as 3.1 billion bp. Rule: genomes are made of DNA, not protein.">all of its proteins</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>02 &nbsp;What does DNA ligase do?</h4>
+  <div class="part"><button class="reveal" data-a="It <b>joins</b> DNA pieces by sealing the sugar–phosphate backbone.">Show answer</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>03 &nbsp;A plasmid is…</h4>
+  <div class="mc">
+   <button data-r="A small DNA ring that copies itself, used to carry genes.">a small DNA ring in bacteria</button>
+   <button data-w="A ribosome builds protein from mRNA codons like AUG. It is not DNA. Rule: a plasmid is DNA.">a small ribosome</button>
+   <button data-w="Human chromosomes are long and linear: 46 per body cell. Plasmids are tiny rings. Rule: plasmids are small rings, not chromosomes.">a human chromosome</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>04 &nbsp;Name the method that sorts DNA fragments by size.</h4>
+  <div class="part"><button class="reveal" data-a="<b>Gel electrophoresis</b>.">Show answer</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>05 &nbsp;In SCNT, the nuclear DNA of the clone comes from…</h4>
+  <div class="mc">
+   <button data-w="The egg’s nucleus is removed first, so its chromosomes are gone. Only mitochondrial DNA stays. Rule: nuclear DNA follows the donated nucleus.">the egg donor</button>
+   <button data-r="The body-cell donor’s nucleus supplies the chromosomes.">the body-cell donor</button>
+   <button data-w="The surrogate only carries the pregnancy. In Dolly’s case the white-faced lamb came from a black-faced mother. Rule: a surrogate adds no nuclear DNA.">the surrogate mother</button></div></div>
+</section>
+
+<section class="pg review" data-t="Review: Standard 06–10">
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>06 &nbsp;One DNA molecule goes through 10 ideal PCR cycles. How many copies?</h4>
+  <div class="mc">
+   <button data-w="You added 2 each time: 10 × 2 = 20. PCR doubles: 1, 2, 4, 8, and so on. Rule: copies = 2 to the power of the cycles.">20</button>
+   <button data-r="2 multiplied by itself 10 times is 1024.">1024</button>
+   <button data-w="You squared 10: 10 × 10 = 100. Three cycles give 8, not 9. Rule: the cycle number is the exponent.">100</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>07 &nbsp;EcoRI cuts <span class="seq">5′-GAATTC-3′</span>. Where, and what ends result?</h4>
+  <div class="part"><button class="reveal" data-a="Between <b>G and A</b> on both strands, leaving single-stranded <b>AATT</b> sticky ends.">Show answer</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>08 &nbsp;A ring of 8000 bp (made up) is cut 3 times. How many pieces?</h4>
+  <div class="mc">
+   <button data-w="Four pieces is what a line gets from 3 cuts. A ring has no ends: 1 cut just opens it, giving 1 piece. Rule: a ring gives as many pieces as cuts.">4</button>
+   <button data-r="A ring cut 3 times gives 3 pieces.">3</button>
+   <button data-w="Two pieces comes from 2 cuts on a ring. Count 3 cuts: 3 pieces. Rule: ring pieces = cuts.">2</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>09 &nbsp;Why can a plate with antibiotic pick out the bacteria that took in the plasmid?</h4>
+  <div class="part"><button class="reveal" data-a="The plasmid carries a <b>resistance gene</b>. Cells without it die, so colonies that grow have the plasmid.">Show answer</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>10 &nbsp;Why is a change to a body cell different from a change to an embryo?</h4>
+  <div class="part"><button class="reveal" data-a="A <b>somatic</b> change stays in that person. A change to an embryo can enter its eggs or sperm (<b>germline</b>) and pass to children.">Show answer</button></div></div>
+</section>
+
+<section class="pg review boss" data-t="Review: Boss battle">
+ <div class="strip"><div class="n">☠</div><div><small>Challenge 11–14</small><h1>Boss battle!</h1></div></div>
+ <div class="cm"><svg class="fig" viewBox="0 0 360 130" id="boss"></svg>
+  <div class="say d" data-mood="point"><div>The Scissor King cuts in all the wrong places. Four hits!</div></div></div>
+ <div class="hp" data-hits="4">BOSS HP <i></i></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>11 &nbsp;A 6000 bp line (made up) is cut at 1000 and 4500 bp. Which gel bands appear?</h4>
+  <div class="mc">
+   <button data-w="Those are the cut positions, not the lengths: 4500 − 1000 = 3500. Rule: size = distance between neighbouring cuts or ends.">1000 and 4500 bp</button>
+   <button data-r="1000, 3500 and 1500 bp, which add to 6000.">1000, 3500, 1500 bp</button>
+   <button data-w="You treated a line as a ring: 3500 and 2500 need the two end pieces (1500 and 1000) joined. Rule: a line with 2 cuts gives 3 pieces.">3500 and 2500 bp</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>12 &nbsp;Explain how bacteria are made to produce human insulin.</h4>
+  <div class="part"><button class="reveal" data-a="Make cDNA from insulin mRNA (or a synthetic gene), cut it and a plasmid with the same enzyme, join with ligase, transform bacteria, select with antibiotic, grow them in tanks, then purify the protein. The chains are folded and joined into working insulin.">Show answer</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>13 &nbsp;Why must the gene for a bacterium have no introns?</h4>
+  <div class="mc">
+   <button data-w="Both DNAs use the same 4 letters, A, T, G and C. The problem is editing the message. Rule: the code is shared, splicing is not.">bacteria use different DNA letters</button>
+   <button data-r="Bacteria cannot splice, so introns would be read as code and give a wrong protein.">bacteria cannot splice out introns</button>
+   <button data-w="Introns do not block ligase, which joins backbones of any sequence, such as GATC ends. Rule: ligase does not care about introns.">ligase cannot join introns</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--violet)">Challenge</span>14 &nbsp;Give one fact and one value question about editing a human embryo.</h4>
+  <div class="part"><button class="reveal" data-a="Fact: an edit in an embryo can be passed to later generations. Value question: who may decide for children not yet born? (In Canada such editing is banned.) Other good answers are fine.">Show answer</button></div></div>
+ <div class="cm" style="text-align:center"><span class="sfx">CHAPTER CLEAR!</span>
+  <div class="say j" data-mood="cheer"><div>I can cut, copy, and still ask if I should!</div></div>
+  <a class="anat6go" href="anat7.html">Next: Chapter 7, Homeostasis ›</a></div>
+</section>
+
+</div>
+<nav id="bar"><button id="prev">‹</button><button id="cbtn">Contents</button><span id="pno"></span><button class="nx" id="next">Next ›</button></nav>
+<div id="toc"><div><h3>Contents</h3><div id="tocl"></div></div></div>
+<script src="book.js"></script>
+<script src="toon.js"></script>
+<script>
+toonFeedback.right=['j','happy'];
+document.querySelectorAll('[data-go]').forEach(e=>{const i=P.findIndex(p=>p.dataset.t.startsWith(e.dataset.go));e.textContent='p. '+(i+1)});
+
+/* ---- helpers ---- */
+const anat6_t=(x,y,t,s=12,c=INK,a='middle')=>label(x,y,t,{s,c,a});
+const anat6_dim='#5b6576';
+const anat6_box=(x,y,w,h,f,r=8,sw=2)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${f}" stroke="${INK}" stroke-width="${sw}"/>`;
+const anat6_c=(x,y,r,f,sw=1.5)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" stroke="${INK}" stroke-width="${sw}"/>`;
+const anat6_e=(x,y,rx,ry,f,sw=2)=>`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${f}" stroke="${INK}" stroke-width="${sw}"/>`;
+const anat6_p=(d,f='none',sw=2,c=INK)=>`<path d="${d}" fill="${f}" stroke="${c}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round"/>`;
+const anat6_base={A:'#ffb3a7',T:'#ffd08a',G:'#a8d8b9',C:'#b9cdf6'};
+const anat6_nt=(x,y,b,w=18)=>anat6_box(x-w/2,y-10,w,20,anat6_base[b],4,1.2)+anat6_t(x,y+4.5,b,12);
+/* ring of DNA with one coloured insert arc from angle a0 to a1 (degrees, 0 = top) */
+const anat6_pt=(cx,cy,r,a)=>[cx+r*Math.sin(a*Math.PI/180),cy-r*Math.cos(a*Math.PI/180)];
+const anat6_arc=(cx,cy,r,a0,a1,c,w=7)=>{const p=anat6_pt(cx,cy,r,a0),q=anat6_pt(cx,cy,r,a1);return anat6_p(`M${p}A${r} ${r} 0 ${a1-a0>180?1:0} 1 ${q}`,'none',w,c)};
+const anat6_ring=(cx,cy,r,ins)=>anat6_arc(cx,cy,r,0,359.9,'#7a5cd6',6)+(ins?anat6_arc(cx,cy,r,60,130,'#e5564f',7):'');
+const anat6_sheep=(x,y,face,k=1)=>`<g transform="translate(${x} ${y}) scale(${k})">`+[[0,0,20],[18,-6,18],[34,2,18],[16,10,20]].map(([a,b,r])=>anat6_c(a,b,r,'#fff',2)).join('')+anat6_e(52,-4,13,15,face)+anat6_c(48,-8,2,face==='#fff'?INK:'#fff',0)+anat6_c(56,-8,2,face==='#fff'?INK:'#fff',0)+anat6_p('M2 24v18M16 28v16M30 24v18','none',4)+'</g>';
+const anat6_apple=(x,y,k,f)=>`<g transform="translate(${x} ${y}) scale(${k})">`+anat6_p('M0-20C-30-34-44 8-18 30Q-8 38 0 28Q8 38 18 30C44 8 30-34 0-20Z',f,2)+anat6_p('M0-20q0-12 8-16','none',3,'#6b4a2b')+'</g>';
+
+/* ---- cover and scenes ---- */
+S('cover',bg(180,'#eaf0ff')+anat6_ring(96,86,46,true)+anat6_t(96,90,'plasmid',12,anat6_dim)+
+ anat6_p('M150 56l20 22M170 56l-20 22','none',4)+anat6_c(146,54,7,'#ef5f6b')+anat6_c(174,54,7,'#ef5f6b')+anat6_t(160,100,'cut!',13,'#c9414c')+
+ anat6_e(252,70,62,30,'#c9eadb')+anat6_ring(232,70,13,true)+anat6_t(276,74,'human gene',10,anat6_dim)+arrow(146,126,200,100,'#0e7c75')+
+ toonAt('j','wow',20,114,.75)+toonAt('d','point',288,112,.8)+anat6_t(184,166,'insulin factory in a bacterium',11,anat6_dim));
+S('skytrain',bg(165,'#dff1fb')+anat6_p('M0 128H360','none',5,'#7b8794')+[60,180,300].map(x=>anat6_p(`M${x} 128v37`,'none',9,'#b4bcc8')).join('')+anat6_box(24,56,250,66,'#eef2f7',18)+anat6_box(24,100,250,10,'#2f7de1',0,0)+[46,102,158,214].map(x=>anat6_box(x,68,40,26,'#9fd0f5',5,1.5)).join('')+
+ toonAt('j','wow',44,62,.55)+toonAt('d','point',158,62,.55)+anat6_t(150,26,'ATGCGTACCTGA…',15,'#5b43ad')+anat6_t(150,44,'3,100,000,000 letters',11,anat6_dim)+anat6_c(70,122,7,'#333')+anat6_c(230,122,7,'#333'));
+/* genome composition bar (to scale: 1.5% coding) */
+S('parts',bg(150)+anat6_t(10,20,'one set of human DNA',12,INK,'start')+anat6_box(10,32,340,34,'#d9ccf6',6,1.5)+`<rect x="10" y="32" width="${340*.015}" height="34" fill="#e5564f"/>`+
+ anat6_p('M13 70v24h16','none',1.5)+anat6_t(34,98,'protein-coding, 1 to 2%',12,'#c9414c','start')+anat6_t(350,120,'everything else: switches, introns,',11,anat6_dim,'end')+anat6_t(350,136,'repeats, RNA genes, and more',11,anat6_dim,'end'));
+/* Sanger ladder: new strand TACGG */
+{const L=['T','A','C','G','G'],c={T:'#c9414c',A:'#1c8f5f',C:'#2f5fd0',G:'#8a6d00'};
+ let s=bg(255)+anat6_t(10,18,'copies that stopped',12,INK,'start')+anat6_t(350,18,'sorted in a gel',12,INK,'end');
+ L.forEach((b,i)=>{const y=36+i*36,seq=L.slice(0,i+1).join('');s+=anat6_t(14,y+12,'5′-'+seq,13,INK,'start')+anat6_c(14+40+(i+1)*11,y+8,8,c[b],0)+anat6_t(14+40+(i+1)*11,y+12,b,11,'#fff')});
+ s+=anat6_box(250,28,90,200,'#e8eef8',8)+anat6_t(264,42,'−',16)+anat6_t(264,222,'+',16);
+ L.forEach((b,i)=>{const y=58+(4-i)*36+0;const yy=196-i*36;s+=`<rect x="276" y="${200-i*36}" width="40" height="9" rx="3" fill="${c[b]}"/>`});
+ L.forEach((b,i)=>{s+=anat6_t(330,208-i*36,b,13,c[b])});
+ s+=arrow(206,80,206,190,'#0e7c75')+anat6_t(200,212,'short pieces',10,'#0e7c75')+anat6_t(200,226,'run farthest',10,'#0e7c75')+anat6_t(180,246,'read from bottom to top: T, A, C, G, G',11,anat6_dim);
+ S('sanger',s)}
+{const ev=[[1953,'double helix'],[1977,'Sanger reads DNA'],[1990,'HGP starts'],[2001,'draft'],[2003,'declared done'],[2022,'gap-free']];
+ let s=bg(150)+anat6_p('M16 76H344','none',4);const X=y=>20+(y-1953)/(2022-1953)*320;
+ ev.forEach(([y,n],i)=>{const x=X(y),up=[1,1,0,1,0,1][i];s+=anat6_c(x,76,6,'#ffe48a')+anat6_p(`M${x} ${up?70:82}V${up?46:108}`,'none',1.5)+anat6_t(Math.min(Math.max(x,38),316)+[0,0,-20,0,20,0][i],up?26:122,String(y),12)+anat6_t(Math.min(Math.max(x,48),312)+[0,0,-20,0,20,0][i],up?40:136,n,10,anat6_dim)});
+ S('timeline',s)}
+S('shotgun',bg(140)+[['ATGCGT',20,16],['CGTACC',80,44],['ACCTGA',140,72]].map(([w,x,y])=>[...w].map((b,i)=>anat6_nt(x+i*20+9,y+10,b,18)).join('')).join('')+
+ anat6_p('M78 8V66M138 36V94','none',1.5,anat6_dim)+arrow(268,30,268,96,'#0e7c75')+anat6_t(298,58,'overlaps',11,'#0e7c75')+anat6_t(298,72,'line up',11,'#0e7c75')+
+ anat6_t(180,128,'joined: ATGCGTACCTGA',13,'#5b43ad'));
+{const pts=[[2001,1e8],[2008,3e6],[2011,2e4],[2015,1300],[2022,500]];
+ const X=y=>52+(y-2000)/23*292,Y=v=>160-(Math.log10(v)-2)/6*140;
+ let s=bg(195)+anat6_p('M52 14V160H348');
+ [[1e2,'$100'],[1e4,'$10 k'],[1e6,'$1 M'],[1e8,'$100 M']].forEach(([v,n])=>s+=anat6_p(`M48 ${Y(v)}H52`)+anat6_t(46,Y(v)+4,n,10,INK,'end'));
+ [2001,2008,2015,2022].forEach(y=>s+=anat6_p(`M${X(y)} 160v4`)+anat6_t(X(y),178,String(y),10));
+ s+=anat6_p('M'+pts.map(([y,v])=>`${X(y)} ${Y(v)}`).join('L'),'none',3,'#c9414c')+pts.map(([y,v])=>anat6_c(X(y),Y(v),4,'#ffe48a')).join('')+anat6_t(200,192,'year',10,anat6_dim)+anat6_t(230,40,'log scale',11,anat6_dim);
+ S('cost',s)}
+S('risk',bg(150)+anat6_t(10,18,'100 people without the variant',11,INK,'start')+anat6_t(10,84,'100 people with the variant',11,INK,'start')+
+ [0,1].map(g=>Array.from({length:100},(_,i)=>anat6_c(16+(i%25)*13.5,30+g*66+Math.floor(i/25)*11,4.2,i<(g?20:10)?'#e5564f':'#d7dce6',0)).join('')).join('')+
+ anat6_t(350,18,'10 get ill',11,'#c9414c','end')+anat6_t(350,84,'20 get ill',11,'#c9414c','end'));
+S('orchard',bg(165,'#e6f6ea')+`<rect y="128" width="360" height="37" fill="#9bcf8a"/>`+[60,300].map(x=>anat6_p(`M${x} 130V80`,'none',10,'#8a5a32')+anat6_c(x,62,36,'#5fae6a',2)+[[-14,-10],[12,4],[2,-22]].map(([a,b])=>anat6_c(x+a,62+b,6,'#e5564f')).join('')).join('')+
+ anat6_apple(160,86,.9,'#e5564f')+anat6_e(214,94,24,30,'#fffbe8')+anat6_e(214,94,4,9,'#8a5a32',0)+anat6_t(160,140,'Arctic apple',11)+anat6_t(196,156,'the slice stays white',11)+toonAt('j','wow',6,92,.8)+toonAt('d','happy',300,100,.75));
+/* EcoRI cut */
+{const top='GAATTC',bot='CTTAAG';
+ const X=i=>100+i*32;
+ let s=bg(250)+anat6_t(10,18,'before',12,INK,'start');
+ const row=(y,w,off=0,skip)=>[...w].map((b,i)=>anat6_nt(X(i)+off,y,b,26)).join('');
+ s+=row(40,top)+row(66,bot)+anat6_t(76,44,'5′',11,'#5b43ad')+anat6_t(286,44,'3′',11,'#5b43ad')+anat6_t(76,70,'3′',11,'#c9414c')+anat6_t(286,70,'5′',11,'#c9414c');
+ s+=anat6_p(`M${X(0)+16} 24V53H${X(4)+16}V82`,'none',3,'#e5564f')+arrow(180,86,180,108)+anat6_t(188,102,'EcoRI cuts',11,'#c9414c','start')+anat6_t(10,128,'after',12,INK,'start');
+ /* left piece */
+ s+=anat6_nt(30,150,'G',26)+[...'CTTAA'].map((b,i)=>anat6_nt(30+i*30,176,b,26)).join('');
+ /* right piece */
+ s+=[...'AATTC'].map((b,i)=>anat6_nt(204+i*30,150,b,26)).join('')+anat6_nt(324,176,'G',26);
+ s+=anat6_t(90,206,'overhang 3′-TTAA-5′',11,'#c9414c')+anat6_t(264,206,'overhang 5′-AATT-3′',11,'#c9414c')+anat6_t(180,234,'matching tails can pair again (or with new DNA)',11,anat6_dim);
+ S('ecori',s)}
+/* plasmid cloning flow */
+{const panel=(y0,title,body)=>`<g transform="translate(0 ${y0})">${bg(100)}${anat6_t(10,17,title,12,INK,'start')}${body}</g>`;
+ const gene=(x,y,w)=>anat6_p(`M${x} ${y}h${w}`,'none',7,'#e5564f');
+ S('plasmid',panel(0,'1 Cut gene and plasmid, same enzyme',anat6_ring(90,60,28,false)+anat6_p('M112 36l20-12M118 24l8 24','none',3,'#c9414c')+anat6_t(90,64,'plasmid',10,anat6_dim)+gene(230,58,60)+anat6_t(260,44,'insulin cDNA',11,'#c9414c'))+
+  panel(110,'2 Ligase joins them',anat6_ring(100,60,28,true)+arrow(160,60,210,60)+anat6_t(284,52,'recombinant',12,'#c9414c')+anat6_t(284,70,'plasmid',12,'#c9414c'))+
+  panel(220,'3 Transformation, then antibiotic selection',anat6_e(90,58,64,28,'#c9eadb')+anat6_ring(70,58,14,true)+anat6_t(114,62,'bacterium',10)+anat6_e(256,58,64,28,'#e3e6ee')+anat6_p('M226 40l60 36M286 40l-60 36','none',4,'#c9414c')+anat6_t(256,96,'no plasmid: dies',10,anat6_dim))+
+  panel(330,'4 Grow in tanks, collect insulin',anat6_box(30,30,90,62,'#e8eef8',14)+[0,1,2,3,4,5].map(i=>anat6_e(48+(i%3)*27,54+Math.floor(i/3)*18,11,6,'#c9eadb',1)).join('')+arrow(134,60,186,60)+[[216,52],[240,66],[264,50],[288,68]].map(([x,y])=>anat6_c(x,y,8,'#ffe48a')).join('')+anat6_t(252,92,'purified insulin',11,'#8a6d00')))}
+S('pcr',bg(200)+[['1 heat ~95 °C','strands split'],['2 cool ~55 °C','primers bind'],['3 warm ~72 °C','Taq builds']].map(([a,b],i)=>{const x=6+i*118;let g=anat6_box(x,8,112,120,'#fff',10,1.5)+anat6_t(x+56,26,a,11)+anat6_t(x+56,120,b,11,anat6_dim);
+  if(i===0)g+=anat6_p(`M${x+12} 54h88`,'none',5,'#7a5cd6')+anat6_p(`M${x+12} 86h88`,'none',5,'#e5564f')+arrow(x+56,66,x+56,48,'#888',2)+arrow(x+56,74,x+56,94,'#888',2);
+  if(i===1)g+=anat6_p(`M${x+12} 54h88`,'none',5,'#7a5cd6')+anat6_p(`M${x+12} 68h22`,'none',5,'#ffb400')+anat6_p(`M${x+12} 90h88`,'none',5,'#e5564f')+anat6_p(`M${x+78} 76h22`,'none',5,'#ffb400');
+  if(i===2)g+=anat6_p(`M${x+12} 54h88`,'none',5,'#7a5cd6')+anat6_p(`M${x+12} 68h22`,'none',5,'#ffb400')+anat6_p(`M${x+34} 68h52`,'none',5,'#e5564f')+arrow(x+78,68,x+100,68,'#e5564f',2)+anat6_p(`M${x+12} 90h88`,'none',5,'#e5564f')+anat6_p(`M${x+78} 76h22`,'none',5,'#ffb400')+anat6_p(`M${x+26} 76h52`,'none',5,'#7a5cd6')+arrow(x+34,76,x+12,76,'#7a5cd6',2);
+  return g}).join('')+anat6_t(10,156,'copies after each cycle:',12,INK,'start')+[1,2,4,8,16].map((n,i)=>anat6_box(10+i*70,166,58,24,'#ffe48a',6,1.3)+anat6_t(39+i*70,183,String(n),13)+(i<4?arrow(69+i*70,178,79+i*70,178,INK,2):'')).join(''));
+{const Y=v=>40+(Math.log10(5000)-Math.log10(v))/(Math.log10(5000)-Math.log10(500))*120;
+ let s=bg(200)+anat6_box(108,22,172,164,'#dbe7ff',8)+anat6_t(72,36,'−',20)+anat6_t(72,184,'+',20)+anat6_t(138,18,'ladder',11)+anat6_t(230,18,'sample',11);
+ [3000,2000,1000,500].forEach(v=>{s+=`<rect x="116" y="${Y(v)}" width="44" height="6" rx="2" fill="#4b5568"/>`+anat6_t(102,Y(v)+6,v+' bp',10,INK,'end')});
+ [3000,1000].forEach(v=>s+=`<rect x="205" y="${Y(v)}" width="50" height="7" rx="2" fill="#e5564f"/>`+anat6_t(286,Y(v)+6,v,10,'#c9414c','start'));
+ s+=arrow(330,60,330,150,'#0e7c75')+anat6_t(328,170,'DNA runs',10,'#0e7c75')+anat6_t(328,184,'to +',10,'#0e7c75');S('gel',s)}
+S('therapy',bg(190)+anat6_e(70,72,42,30,'#ffd08a')+anat6_p('M52 72h36','none',5,'#2fae86')+anat6_t(70,122,'virus shell carries',11)+anat6_t(70,136,'a working gene',11)+arrow(118,72,170,72)+
+ anat6_e(252,86,88,62,'#f7d3da')+anat6_c(252,86,32,'#d9ccf6')+anat6_p('M236 82h32','none',5,'#2fae86')+anat6_t(252,104,'nucleus',10,anat6_dim)+anat6_t(252,170,'patient’s cell makes the protein',11)+anat6_t(10,20,'adding a gene (one approach)',12,INK,'start'));
+S('farm',bg(165,'#e6f3fc')+`<rect y="118" width="360" height="47" fill="#9bcf8a"/>`+anat6_sheep(70,90,'#2b2b38',.95)+anat6_sheep(196,108,'#fff',.62)+anat6_t(92,150,'mother who carried',11)+anat6_t(222,150,'Dolly',12)+toonAt('j','wow',4,20,.8)+toonAt('d','point',292,30,.8));
+/* SCNT flow */
+{const cell=(x,y,r,f,nf)=>anat6_c(x,y,r,f,2)+(nf?anat6_c(x,y,r*.4,nf):'');
+ let s=bg(360)+anat6_sheep(20,46,'#fff',.6)+anat6_t(60,92,'sheep A: body cell',11)+anat6_sheep(226,46,'#2b2b38',.6)+anat6_t(256,92,'sheep B: egg',11)+
+ cell(60,132,24,'#ffe0e8','#7a5cd6')+cell(262,132,32,'#fff3c4','#8a8a8a')+anat6_t(60,172,'nucleus from A',11)+anat6_t(292,196,'remove egg’s nucleus',11)+
+ arrow(286,152,330,170,'#c9414c')+anat6_c(336,176,7,'#8a8a8a')+
+ arrow(86,140,150,196,'#5b43ad')+arrow(240,152,192,196)+cell(170,214,30,'#fff3c4','#7a5cd6')+anat6_t(214,224,'fused egg',11,INK,'start')+anat6_t(214,238,'(a small pulse starts it)',10,anat6_dim,'start')+
+ arrow(170,248,170,266)+[[158,282],[178,282],[168,296],[188,296]].map(([x,y])=>cell(x,y,9,'#fff3c4','#7a5cd6')).join('')+anat6_t(206,292,'early embryo',11,INK,'start')+
+ arrow(150,304,112,322)+anat6_sheep(30,316,'#2b2b38',.55)+anat6_t(116,344,'surrogate C',11,INK,'start')+anat6_sheep(230,316,'#fff',.45)+arrow(186,334,224,326)+anat6_t(300,352,'clone of A',11);
+ S('scnt',s)}
+S('germ',bg(205)+[['somatic','body cell edited','#c9eadb','stays in this person'],['germline','egg, sperm or embryo edited','#ffd5d5','can pass to children']].map(([n,w,f,o],i)=>{const x=10+i*175;return anat6_box(x,10,165,185,f,12,1.5)+anat6_t(x+82,32,n,14)+anat6_t(x+82,50,w,10,anat6_dim)+anat6_c(x+82,86,22,'#fff')+anat6_c(x+82,86,8,'#e5564f')+arrow(x+82,112,x+82,132)+
+  (i?anat6_c(x+56,154,13,'#e5564f')+anat6_c(x+108,154,13,'#e5564f'):anat6_c(x+56,154,13,'#d7dce6')+anat6_c(x+108,154,13,'#d7dce6'))+anat6_t(x+82,186,o,11)}).join(''));
+S('bc',bg(140,'#dff1fb')+anat6_p('M0 100Q50 70 100 96T200 92T360 80V140H0Z','#3f8fd6',0,'none')+anat6_p('M36 56h70v34H36z','#fff',2)+[0,1,2].map(i=>anat6_box(42+i*21,62,15,14,'#9fd0f5',2,1)).join('')+anat6_t(71,48,'Vancouver genome lab',11)+anat6_p('M212 112q26-24 56 0q-28 22-56 0zm56 0l20-14v28z','#ef8b94',2)+anat6_c(224,108,3,INK,0)+anat6_t(262,62,'which river?',12,'#0e5ba8')+anat6_p('M300 40q18 12 0 24t0 24','none',3,'#7a5cd6')+anat6_p('M314 40q-18 12 0 24t0 24','none',3,'#e5564f'));
+S('sumFig',bg(190)+[['read','HGP, sequencing','#d9ccf6'],['cut and join','restriction, ligase','#ffd9b0'],['carry and grow','plasmid, bacteria','#c9eadb'],['copy and sort','PCR, gel','#ffe48a'],['clone and judge','SCNT, ethics','#ffd5d5']].map(([n,w,f],i)=>anat6_box(30,4+i*37,150,29,f,7,1.5)+anat6_t(105,23+i*37,n,13)+anat6_t(196,23+i*37,w,11,anat6_dim,'start')+(i<4?arrow(105,33+i*37,105,41+i*37,INK,2):'')).join(''));
+S('boss',bg(130,'#3a1d2b')+anat6_p('M150 130Q140 44 244 14Q356 34 352 130Z','#7a2338',2.5,'#ef5f6b')+anat6_p('M210 24l8 14 10-16 12 16 12-14','none',4,'#ffc93c')+anat6_c(230,52,8,'#ffe48a')+anat6_c(264,52,8,'#ffe48a')+anat6_c(232,54,3,INK,0)+anat6_c(262,54,3,INK,0)+
+ anat6_p('M200 112L310 70M200 70L310 112','none',6,'#cfd6e2')+anat6_c(196,116,10,'none')+anat6_p('M196 116m-10 0a10 10 0 1 0 20 0a10 10 0 1 0 -20 0','none',4,'#ef5f6b')+anat6_p('M196 66m-10 0a10 10 0 1 0 20 0a10 10 0 1 0 -20 0','none',4,'#ef5f6b')+
+ toonAt('j','wow',8,44,1)+toonAt('d','point',80,42,1.05)+`<text x="12" y="28" font-family="Bangers,Impact,sans-serif" font-size="22" fill="#ffe48a" letter-spacing="1">THE SCISSOR KING</text>`);
+
+/* ---- tool: restriction cuts and gel ---- */
+{const L=5000,col=['#e5564f','#2f7de1','#2fae86','#ffb400'];
+ const draw=()=>{const ring=+ss.value===1,raw=[+s1.value,+s2.value,+s3.value];
+  const cuts=[...new Set(raw.filter(v=>v>0))].sort((a,b)=>a-b),n=cuts.length;
+  let pieces=[];/* [start, length] */
+  if(!ring){const e=[0,...cuts,L];for(let i=0;i<e.length-1;i++)pieces.push([e[i],e[i+1]-e[i]])}
+  else if(!n)pieces=[[0,L]];
+  else cuts.forEach((c,i)=>pieces.push([c,(cuts[(i+1)%n]-c+L)%L||L]));
+  let s=bg(300);
+  if(ring){const cx=100,cy=110,r=52;pieces.forEach(([a,len],i)=>s+=anat6_arc(cx,cy,r,a/L*360,a/L*360+Math.min(len/L*360,359.9),col[i%4],10));
+   cuts.forEach(c=>{const p=anat6_pt(cx,cy,r-12,c/L*360),q=anat6_pt(cx,cy,r+12,c/L*360),t=anat6_pt(cx,cy,r+26,c/L*360);s+=anat6_p(`M${p}L${q}`,'none',3)+anat6_t(t[0],t[1]+4,String(c),10)});
+   s+=anat6_t(cx,cy+4,'5000 bp ring',11,anat6_dim)}
+  else{const X=v=>14+v/L*170;pieces.forEach(([a,len],i)=>s+=`<rect x="${X(a)}" y="96" width="${X(a+len)-X(a)}" height="16" fill="${col[i%4]}" stroke="${INK}"/>`);
+   cuts.forEach((c,i)=>s+=anat6_p(`M${X(c)} 82v44`,'none',3)+anat6_t(Math.max(24,X(c)),i%2?142:74,String(c),10));
+   s+=anat6_t(14,170,'0',10,anat6_dim,'start')+anat6_t(184,170,'5000 bp line',10,anat6_dim,'end')}
+  /* gel: log size scale, 100 to 5000 bp */
+  const Y=v=>48+(Math.log10(L)-Math.log10(v))/(Math.log10(L)-2)*232;
+  s+=anat6_box(206,32,146,262,'#dbe7ff',8,1.5)+anat6_t(232,22,'ladder',11)+anat6_t(310,22,'your DNA',11)+anat6_t(279,45,'−',14)+anat6_t(279,292,'+',14);
+  [5000,3000,2000,1000,500,100].forEach(v=>s+=`<rect x="212" y="${Y(v)-2}" width="24" height="4" fill="#4b5568"/>`+anat6_t(240,Y(v)+4,String(v),10,INK,'start'));
+  pieces.forEach(([a,len],i)=>{const k=pieces.slice(0,i).filter(p=>p[1]===len).length;s+=`<rect x="${286+k*3}" y="${Y(len)-3+k*2}" width="48" height="${6}" rx="2" fill="${col[i%4]}"/>`});
+  S('tool',s);
+  const sizes=pieces.map(p=>p[1]);
+  vs.textContent=ring?'ring':'line';[v1,v2,v3].forEach((e,i)=>e.textContent=raw[i]?raw[i]+' bp':'no cut');
+  rN.textContent=n;rP.textContent=ring&&!n?'1 (uncut ring)':pieces.length;rS.textContent=sizes.slice().sort((a,b)=>b-a).join(', ');
+  const same=new Set(sizes).size<sizes.length;
+  rMsg.textContent=!n?(ring?'No cuts: the ring stays closed. A real uncut ring runs differently in a gel, so do not read its size from this band.':'No cuts: one piece of 5000 bp.'):(ring?'Ring: '+n+' cut'+(n>1?'s give ':' gives ')+pieces.length+' piece'+(pieces.length>1?'s':'')+'.':'Line: '+n+' cut'+(n>1?'s give ':' gives ')+pieces.length+' pieces.')+(same?' Equal sizes land in the same band.':'')+' All pieces add to 5000 bp.'+(new Set(raw.filter(v=>v>0)).size<raw.filter(v=>v>0).length?' Two sliders on one spot count as one cut.':'')};
+ [ss,s1,s2,s3].forEach(e=>e.oninput=draw);draw()}
+</script>
+</body>
+</html>
