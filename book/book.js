@@ -36,6 +36,7 @@
                  (exactly one data-r; every data-w ends with a "Rule:" sentence; the feedback shows a face)
         fill-in: <div class="together"><div class="tag">Together</div> .. <span class="blank" data-k="18x + 6"></span> ..
                  <div class="picks"><button>18x + 6</button>..</div><p class="done">shown when every blank here is full</p></div>
+                 optional data-h="hint #maths#" on a .blank: shown when a wrong tile is put there. book.js adds a "How to play" line and a hint line.
         boss:    on the "pg review boss" page: <div class="hp" [data-hits="5"]>BOSS HP <i></i></div>
                  each answer opened or choice got right on that page takes 1/data-hits off (default: 1/number of questions there)
         stars:   <span class="stars" data-ep="1"></span> shows "★ got / all" for that episode; <span class="startotal">0</span> all stars
@@ -114,12 +115,20 @@ document.querySelectorAll('.reveal').forEach(b=>b.onclick=()=>{if(b.classList.co
 /* multiple choice: each option explains itself */
 document.querySelectorAll('.mc').forEach(g=>{const fb=document.createElement('div');fb.className='fb';g.append(fb);
  g.querySelectorAll('button').forEach(b=>b.onclick=()=>{g.querySelectorAll('button').forEach(x=>x.classList.remove('r','w'));const r='r' in b.dataset;b.classList.add(r?'r':'w');fb.className='fb on '+(r?'r':'w');fb.innerHTML=(r?'<b>Right.</b> ':'<b>Not quite.</b> ')+fmt(r?b.dataset.r:b.dataset.w)})});
-/* together: tap a tile, then a box */
-{let pick=null;const tiles=[...document.querySelectorAll('.picks button')],blanks=[...document.querySelectorAll('.blank')];
- tiles.forEach(t=>t.onclick=()=>{if(t.classList.contains('used'))return;tiles.forEach(x=>x.style.outline='');pick=t;t.style.outline='2px solid var(--teal)'});
- blanks.forEach(b=>b.onclick=()=>{if(!pick||b.classList.contains('ok'))return;if(pick.textContent===b.dataset.k){b.textContent=pick.textContent;b.classList.add('ok');pick.classList.add('used');pick.style.outline='';pick=null}else{b.animate([{transform:'translateX(-4px)'},{transform:'translateX(4px)'},{transform:'none'}],{duration:220})}})}
-/* each Together box shows its own .done line when all its blanks are full */
-document.querySelectorAll('.together').forEach(t=>t.addEventListener('click',()=>{const d=t.querySelector('.done');if(d&&[...t.querySelectorAll('.blank')].every(x=>x.classList.contains('ok')))d.style.display='block'}));
+/* together: tap a tile, then a box. Each box has its own tiles. A filled box can be tapped again to take the tile back.
+   A wrong box says why (data-h on the .blank, else a general hint). A "How to" line is added at the top of every box. */
+document.querySelectorAll('.together').forEach(t=>{let pick=null;const tiles=[...t.querySelectorAll('.picks button')],blanks=[...t.querySelectorAll('.blank')],d=t.querySelector('.done');
+ const how=document.createElement('p');how.className='how';how.innerHTML='<b>How to play:</b> each empty box is one step. Tap a tile at the bottom, then tap the box it fits. Wrong box? You get a hint. Tap a filled box to take its tile back.';
+ const tag=t.querySelector('.tag'),first=tag&&tag.nextElementSibling;first&&first.tagName==='P'?first.after(how):tag?tag.after(how):t.prepend(how);
+ const msg=document.createElement('p');msg.className='hint';(t.querySelector('.picks')||t).after(msg);
+ const say=(h,ok)=>{msg.className='hint on'+(ok?' ok':'');msg.innerHTML=h};
+ const check=()=>{if(d)d.style.display=blanks.every(x=>x.classList.contains('ok'))?'block':'none'};
+ tiles.forEach(x=>x.onclick=()=>{if(x.classList.contains('used'))return;tiles.forEach(y=>y.classList.remove('sel'));pick=x;x.classList.add('sel');say('Now tap the box where <b>'+x.textContent+'</b> belongs.',1)});
+ blanks.forEach(b=>b.onclick=()=>{
+  if(b.classList.contains('ok')){const back=tiles.find(y=>y.classList.contains('used')&&y.textContent===b.textContent);if(back)back.classList.remove('used');b.textContent='';b.classList.remove('ok');check();say('Tile taken back. Pick again.',1);return}
+  if(!pick){say('First tap a tile at the bottom.');return}
+  if(pick.textContent===b.dataset.k){b.textContent=pick.textContent;b.classList.add('ok');pick.classList.add('used');pick.classList.remove('sel');pick=null;check();say(blanks.every(x=>x.classList.contains('ok'))?'All boxes done!':'Right! Next box.',1)}
+  else{b.animate([{transform:'translateX(-4px)'},{transform:'translateX(4px)'},{transform:'none'}],{duration:220});say('<b>'+pick.textContent+'</b> does not fit here. '+(b.dataset.h?fmt(b.dataset.h):'Read this step again, work it out on paper, then try another tile.'))}})});
 /* links #pN inside the book turn to page N */
 document.querySelectorAll('a[href^="#p"]').forEach(a=>a.onclick=e=>{e.preventDefault();go(+a.getAttribute('href').slice(2)-1)});
 /* stars: one for each answer opened or choice got right, per episode (data-ep); boss HP; nothing is stored */
