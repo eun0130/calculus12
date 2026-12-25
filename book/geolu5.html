@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Geology U5: Geophysics</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=STIX+Two+Text:ital,wght@0,500;1,500&family=Bangers&display=swap">
+<link rel="stylesheet" href="book.css">
+<style>
+/* this chapter only (shared look: book.css) */
+.cover{background:linear-gradient(160deg,#14233f,#2c5f7c 55%,#ffc978)}
+.mapc em{margin-left:auto;color:var(--dim);font-style:normal;white-space:nowrap}
+.mapc b i{font-style:normal}
+.tblx td,.tblx th{font-family:Inter,sans-serif;font-size:13px}
+.together .blank,.picks button{font-family:Inter,sans-serif;font-size:14px}
+.pg p.t{font-size:15px}
+.board p{margin-top:8px}
+.ex h4 .m,.ex h4 .m span{color:inherit;font-weight:inherit;margin:0}
+.geolu5go{font-size:13px;font-weight:700}
+</style>
+</head>
+<body>
+<div id="book">
+
+<!-- 1 -->
+<section class="pg" data-t="Cover">
+ <div class="cm cover">
+  <span class="six">U5</span>
+  <span class="ep">GEOLOGY · UNIVERSITY YEAR 1<br>EARTH STRUCTURE</span>
+  <h1>Geophysics</h1>
+  <p style="color:#fff;font-weight:700">Seeing inside the Earth</p>
+  <svg class="fig" viewBox="0 0 360 180" id="geolu5_cover"></svg>
+ </div>
+ <div class="quote">No drill has gone much past 12 km. So how does anyone know what lies 2900 km down?<small>Waves, weight and magnets. You will use all three.</small></div>
+ <div class="cast">
+  <div><svg viewBox="0 0 80 80" data-who="j" data-mood="happy"></svg><span><b>Jun</b><br>Wants to see underground without digging.</span></div>
+  <div><svg viewBox="0 0 80 80" data-who="d" data-mood="point"></svg><span><b>Professor Delta</b><br>A cat shaped like Δ, the sign for “change”. Geophysics hunts for changes in rock.</span></div>
+ </div>
+ <div class="mapc">
+  <div><b>?</b><span>Get ready</span><em data-go="Get ready"></em></div>
+  <div><b>01</b><span>Seismology</span><em data-go="01"></em></div>
+  <div><b><i style="color:var(--blue)">⚙</i></b><span>Tech tool: refraction survey</span><em data-go="Tech"></em></div>
+  <div><b>02</b><span>Gravity and magnetism</span><em data-go="02"></em></div>
+  <div><b><i style="color:var(--teal)">✎</i></b><span>Together: find the ore</span><em data-go="Together"></em></div>
+  <div><b><i style="color:var(--coral)">✦</i></b><span>Explore: under British Columbia</span><em data-go="Explore"></em></div>
+  <div><b><i style="color:var(--violet)">✔</i></b><span>Review and boss battle</span><em data-go="Review"></em></div>
+ </div>
+ <p style="font-size:13.5px;text-align:center"><a href="geolu4.html">← Chapter U4: structural geology</a> · <a href="geolu6.html">Next: U6 plate tectonics →</a> · <a href="geol9.html">Geology 12: earthquakes</a></p>
+ <div class="hint">Swipe left or tap Next →</div>
+</section>
+
+<!-- 2 -->
+<section class="pg" data-t="Get ready">
+ <div class="cm"><div class="say j" data-mood="proud"><div>P waves, S waves, three circles. I know earthquakes!</div></div>
+  <div class="say d" data-mood="point"><div>Now we use quakes as a <b>lamp</b> to look inside. Six checks first.</div></div></div>
+ <div class="ready"><div class="from">Geology 12 · waves</div><h4>1 &nbsp;Which wave is faster, P or S, and which cannot cross a liquid?</h4><div class="part"><button class="reveal" data-a="P is faster. S cannot cross a liquid.">Show answer</button> <a class="geolu5go" href="geol9.html#p5">Rusty?</a></div></div>
+ <div class="ready"><div class="from">Geology 12 · layers</div><h4>2 &nbsp;What do the S waves tell us about the outer core?</h4><div class="part"><button class="reveal" data-a="It is liquid: S waves do not get through it.">Show answer</button> <a class="geolu5go" href="geol8.html#p7">Rusty?</a></div></div>
+ <div class="ready"><div class="from">Geology 12 · epicentre</div><h4>3 &nbsp;Why do you need three stations to locate a quake?</h4><div class="part"><button class="reveal" data-a="Each gives only a distance, so a circle. Three circles meet at one point.">Show answer</button> <a class="geolu5go" href="geol9.html#p12">Rusty?</a></div></div>
+ <div class="ready"><div class="from">Physics · refraction</div><h4>4 &nbsp;A wave crosses into a faster material at a slant. Which way does it bend?</h4><div class="part"><button class="reveal" data-a="Away from the normal (the line at right angles to the boundary).">Show answer</button> <a class="geolu5go" href="physu15.html#p4">Rusty?</a></div></div>
+ <div class="ready"><div class="from">Physics 12 · gravity</div><h4>5 &nbsp;Write <m>g</m> near a planet of mass <m>M</m> at distance <m>r</m> from its centre.</h4><div class="part"><button class="reveal" data-a="#g = \frac{GM}{r^2}#, with #G = 6.674 × 10^{−11}# N·m²/kg².">Show answer</button> <a class="geolu5go" href="phys8.html#p8">Rusty?</a></div></div>
+ <div class="ready"><div class="from">Calculus 12 · smallest value</div><h4>6 &nbsp;At the lowest point of a smooth curve, what is the derivative?</h4><div class="part"><button class="reveal" data-a="Zero. Set #f′ = 0# to find a smallest value.">Show answer</button> <a class="geolu5go" href="w8.html#p10">Rusty?</a></div></div>
+</section>
+
+<!-- 3 -->
+<section class="pg" data-t="01 Seismology" data-ep="1">
+ <div class="strip"><div class="n">01</div><div><small>Episode 1 <span class="stars" data-ep="1"></span></small><h1>Seismology</h1></div></div>
+ <div class="goal"><b>Learning<br>goal</b><div>Work out wave speeds, bend rays at boundaries, and turn arrival times into depths and distances.</div></div>
+ <p class="lead">Seismology is the study of waves in the Earth. It is used to find faults, groundwater, gas and the layers of the planet.</p>
+ <div class="cm"><span class="nar">A school seismometer in Vancouver (made-up reading)</span>
+  <svg class="fig" viewBox="0 0 360 150" id="geolu5_lab"></svg>
+  <div class="say j" data-mood="wow"><div>One wiggle, then a much bigger one 15 seconds later!</div></div>
+  <div class="say d" data-mood="point"><div>That gap is a ruler. By the end of this episode you will read it.</div></div></div>
+ <div class="think"><div class="tag">Think first</div>
+  <div class="q"><b>1</b><div>Tap one end of a long steel rail. Does the sound arrive sooner through the rail or through the air? <button class="reveal" data-a="Through the rail. Steel is very stiff, so it passes a push along fast.">Answer</button></div></div>
+  <div class="q"><b>2</b><div>A faster road is a bit farther from you than a slow one. Can it still be the quicker trip? <button class="reveal" data-a="Yes, if the trip is long enough. A wave does exactly this underground.">Answer</button></div></div></div>
+</section>
+
+<!-- 4 -->
+<section class="pg" data-t="01 Why waves have speeds" data-ep="1">
+ <h2 class="sec">What sets the speed of a wave</h2>
+ <svg class="fig" viewBox="0 0 360 190" id="geolu5_wave"></svg>
+ <div class="board"><h4>Exact definitions</h4>
+  <b style="color:#ffe48a">Bulk modulus</b> <m>K</m>: how hard the rock is to squeeze smaller.<br>
+  <b style="color:#ffe48a">Shear modulus</b> <m>μ</m>: how hard it is to bend out of shape.<br>
+  <b style="color:#ffe48a">Density</b> <m>ρ</m>: mass in each cubic metre.
+  <span class="m eq">v_P = \sqrt{\frac{K + \frac{4}{3}μ}{ρ}}</span>
+  <span class="m eq">v_S = \sqrt{\frac{μ}{ρ}}</span></div>
+ <div class="proof"><h4>Why: push one thin slice</h4><ol>
+  <li>A slice from <m>x</m> to <m>x + dx</m>, area <m>A</m>, moves by <m>u(x, t)</m>. Its mass is <m>ρ A dx</m>.</li>
+  <li>For a P wave the stress on a face is <m>σ = M \frac{∂u}{∂x}</m>, with <m>M = K + \frac{4}{3}μ</m> (<a href="u9.html#p11">partial derivatives</a>).</li>
+  <li>Newton: mass × acceleration = difference of the two face forces: <m>ρ \frac{∂^2u}{∂t^2} = M \frac{∂^2u}{∂x^2}</m></li>
+  <li>Try <m>u = f(x − vt)</m>. It gives <m>ρ v^2 f″ = M f″</m>, so <m>v = \sqrt{M/ρ}</m>.</li></ol><div class="qed">∎</div></div>
+ <div class="see"><b>See</b> (made-up granite) <m>K</m> = 50, <m>μ</m> = 30 GPa, <m>ρ</m> = 2700 kg/m³: <m>v_P ≈ 5.8</m> km/s, <m>v_S ≈ 3.3</m> km/s. Liquid: <m>μ = 0</m>, so <m>v_S = 0</m>.</div>
+</section>
+
+<!-- 5 -->
+<section class="pg" data-t="01 Bending rays" data-ep="1">
+ <h2 class="sec">Rays bend at boundaries</h2>
+ <p class="t">A <b>ray</b> is the path a wave travels, at right angles to its wave fronts. At a boundary part of the wave <b>reflects</b> and part <b>refracts</b> (bends as it goes through).</p>
+ <svg class="fig" viewBox="0 0 360 230" id="geolu5_snell"></svg>
+ <div class="board"><h4>Snell's law</h4>
+  <span class="m eq">\frac{sin i_1}{v_1} = \frac{sin i_2}{v_2} = p</span>
+  <small><m>i</m> is measured from the normal. <m>p</m> is the <b>ray parameter</b>: it stays the same along one ray through flat layers.</small></div>
+ <div class="proof"><h4>Why: the quickest path (calculus)</h4><ol>
+  <li>Go from A, depth <m>a</m> above the boundary, to B, depth <m>b</m> below, a distance <m>d</m> across. Cross at <m>x</m>.</li>
+  <li><m>T(x) = \frac{\sqrt{x^2 + a^2}}{v_1} + \frac{\sqrt{(d − x)^2 + b^2}}{v_2}</m></li>
+  <li><m>T′(x) = 0</m> gives <m>\frac{x}{v_1 \sqrt{x^2 + a^2}} = \frac{d − x}{v_2 \sqrt{(d − x)^2 + b^2}}</m></li>
+  <li>Those fractions are <m>sin i_1</m> and <m>sin i_2</m>.</li></ol><div class="qed">∎</div></div>
+ <div class="box"><h4>Critical angle</h4><div style="font-size:15px">If <m>v_2 > v_1</m>, there is an angle where the bent ray skims along the boundary (<m>i_2 = 90°</m>):<span class="m eq">sin i_c = \frac{v_1}{v_2}</span>The skimming wave is a <b>head wave</b>. It leaks energy back up at the same angle <m>i_c</m>.</div></div>
+</section>
+
+<!-- 6 -->
+<section class="pg" data-t="01 Two routes to a station" data-ep="1">
+ <h2 class="sec">Direct wave or head wave?</h2>
+ <p class="t">Hit the ground with a hammer. A row of sensors (<b>geophones</b>) times the first shake. Soft soil of depth <m>h</m> lies on fast rock.</p>
+ <svg class="fig" viewBox="0 0 360 120" id="geolu5_rays"></svg>
+ <div class="board"><h4>Travel times</h4>
+  <p>direct: <m>t = \frac{x}{v_1}</m></p>
+  <p>head wave: <m>t = \frac{x}{v_2} + \frac{2h cos i_c}{v_1}</m></p>
+  <p>they tie at the <b>crossover distance</b><br><m>x_c = 2h \sqrt{\frac{v_2 + v_1}{v_2 − v_1}}</m></p></div>
+ <div class="proof"><h4>Why the head wave formula</h4><ol>
+  <li>Two slant legs of length <m>\frac{h}{cos i_c}</m> at <m>v_1</m>.</li>
+  <li>A flat part of length <m>x − 2h tan i_c</m> at <m>v_2</m>.</li>
+  <li>Add the times and use <m>\frac{1}{v_2} = \frac{sin i_c}{v_1}</m> and <m>1 − sin^2 = cos^2</m>.</li></ol><div class="qed">∎</div></div>
+ <svg class="fig" viewBox="0 0 360 220" id="geolu5_tt"></svg>
+ <div class="cap">Drawn for <m>v_1</m> = 1800, <m>v_2</m> = 4500 m/s, <m>h</m> = 40 m (made-up). The line slopes are <m>1/v</m>.</div>
+</section>
+
+<!-- 7 -->
+<section class="pg" data-t="01 How we know: deep Earth" data-ep="1">
+ <h2 class="sec">How we know: the Moho and the core</h2>
+ <p class="t">In 1909 Andrija Mohorovičić timed waves from a quake in Croatia. Far stations got an early arrival: a head wave from a faster layer. That boundary is the <b>Moho</b>, the base of the crust.</p>
+ <div class="see"><b>See</b> (round numbers) <m>v_1</m> = 6, <m>v_2</m> = 8 km/s, crossover 170 km: <m>h = \frac{x_c}{2} \sqrt{\frac{v_2 − v_1}{v_2 + v_1}} = 85 × 0.378 ≈ 32</m> km.</div>
+ <p class="t">Deeper down, speed mostly rises with depth, so each layer bends the ray a little more until it turns back up. On a round Earth the ray parameter is <m>p = \frac{r sin i}{v}</m>, with <m>r</m> = distance from the centre.</p>
+ <svg class="fig" viewBox="0 0 360 340" id="geolu5_earth"></svg>
+ <div class="cap">Sketch. Angles are measured at the centre, from the quake.</div>
+ <div class="box"><h4>Shadow zones</h4><div style="font-size:15px">Direct <b>S</b> waves stop at about <b>104°</b>. Direct <b>P</b> waves are missing from about <b>104° to 140°</b>: the liquid outer core slows them and bends them inward. More in <a href="geol8.html#p7">Geology 12</a>.</div></div>
+</section>
+
+<!-- 8 -->
+<section class="pg" data-t="01 Reading seismic data" data-ep="1">
+ <h2 class="sec">Reading a seismogram</h2>
+ <svg class="fig" viewBox="0 0 360 170" id="geolu5_gram"></svg>
+ <div class="cap">Made-up record. Time runs to the right from the first P arrival.</div>
+ <p class="t">P arrives first, S later. Both left together and went the same distance <m>d</m>:</p>
+ <span class="m eq">Δt = \frac{d}{v_S} − \frac{d}{v_P}</span>
+ <div class="board"><h4>Distance from the lag</h4><span class="m eq">d = \frac{Δt}{\frac{1}{v_S} − \frac{1}{v_P}}</span><small>For nearby quakes in crust with steady speeds. Far quakes need travel-time tables, because rays curve.</small></div>
+ <h2 class="sec">Echoes: seismic reflection</h2>
+ <svg class="fig" viewBox="0 0 360 150" id="geolu5_refl"></svg>
+ <p class="t">A sensor right beside the source hears the echo after a <b>two-way time</b> <m>t</m>. The wave went down <b>and</b> up:</p>
+ <span class="m eq">depth = \frac{v t}{2}</span>
+ <p class="t">Thousands of echoes side by side make a picture of the layers. This is how oil and gas companies, and earthquake scientists, map faults.</p>
+</section>
+
+<!-- 9 tool -->
+<section class="pg tool" data-t="Tech tool: refraction survey" data-ep="1">
+ <div class="strip"><div class="n">⚙</div><div><small>Simulation</small><h1>Refraction survey</h1></div></div>
+ <p class="t">Move the sliders. The yellow sensor gets whichever wave arrives <b>first</b>.</p>
+ <svg class="fig" viewBox="0 0 360 310" id="geolu5_sim"></svg>
+ <label for="geolu5H">soil depth h: <span id="geolu5Hv">40</span> m</label>
+ <input type="range" id="geolu5H" min="10" max="60" step="5" value="40">
+ <label for="geolu5A">upper speed v₁: <span id="geolu5Av">1800</span> m/s</label>
+ <input type="range" id="geolu5A" min="1000" max="2500" step="100" value="1800">
+ <label for="geolu5B">lower speed v₂: <span id="geolu5Bv">4500</span> m/s</label>
+ <input type="range" id="geolu5B" min="3000" max="6000" step="100" value="4500">
+ <label for="geolu5X">sensor distance x: <span id="geolu5Xv">200</span> m</label>
+ <input type="range" id="geolu5X" min="10" max="300" step="5" value="200">
+ <div class="read">
+  <div>critical angle<b id="geolu5I">23.6°</b></div>
+  <div>intercept time<b id="geolu5Ti">40.7 ms</b></div>
+  <div>crossover distance<b id="geolu5C">122 m</b></div>
+  <div>first arrival<b id="geolu5F">85.2 ms</b></div>
+  <div style="grid-column:1/3">which wave is first<b id="geolu5W">head wave</b></div></div>
+</section>
+
+<!-- 10 -->
+<section class="pg" data-t="01 Examples 1–3" data-ep="1">
+ <div class="ex"><h4><span>Example 1</span><m>v_1</m> = 1800, <m>v_2</m> = 4500 m/s, <m>h</m> = 40 m (made-up). Find <m>i_c</m>, the intercept time and the crossover.</h4><div class="sol">
+  <b>Solution</b><m>sin i_c = 1800 ÷ 4500 = 0.40</m>, so <m>i_c ≈ 23.6°</m>.
+  <span class="why">Critical ray from Snell's law.</span>
+  <m>t_i = \frac{2 × 40 × 0.9165}{1800} ≈ 0.0407</m> s.
+  <span class="why">The head wave line cut back to x = 0.</span>
+  <m>x_c = 80 × \sqrt{6300 ÷ 2700} ≈ 122</m> m.
+  <span class="why">Where the two times are equal.</span>
+  <div class="ans">23.6°, 41 ms, 122 m</div></div></div>
+ <div class="ex"><h4><span>Example 2</span>A survey (made-up) shows slopes that give <m>v_1</m> = 1500 and <m>v_2</m> = 3000 m/s, with intercept 40 ms. How deep is the rock?</h4><div class="sol">
+  <b>Solution</b><m>sin i_c = 0.5</m>, so <m>cos i_c = 0.866</m>.
+  <span class="why">Speeds first: they give the angle.</span>
+  <m>h = \frac{t_i v_1}{2 cos i_c} = \frac{0.040 × 1500}{1.732} ≈ 35</m> m
+  <span class="why">Turn the intercept formula around.</span>
+  <div class="ans">about 35 m</div></div></div>
+ <div class="ex"><h4><span>Example 3</span>The school record shows an S − P lag of 15 s. Use <m>v_P</m> = 6.0, <m>v_S</m> = 3.5 km/s. How far, and how long did P travel?</h4><div class="sol">
+  <b>Solution</b><m>\frac{1}{3.5} − \frac{1}{6.0} = 0.2857 − 0.1667 = 0.1190</m> s/km
+  <span class="why">Extra seconds S loses on each kilometre.</span>
+  <m>d = 15 ÷ 0.1190 ≈ 126</m> km
+  <span class="why">Total lag ÷ lag per km.</span>
+  <m>t_P = 126 ÷ 6.0 = 21</m> s
+  <span class="why">So the quake began 21 s before the first wiggle.</span>
+  <div class="ans">126 km; 21 s</div></div></div>
+</section>
+
+<!-- 11 -->
+<section class="pg" data-t="01 Practice and mistakes" data-ep="1">
+ <div class="prob"><h4>Problem set 1</h4><div class="parts">
+  <div class="part">(1) <m>μ</m> = 32 GPa, <m>ρ</m> = 2900 kg/m³. Find <m>v_S</m>. <button class="reveal" data-a="#\sqrt{32 × 10^9 ÷ 2900} ≈ 3300# m/s = 3.3 km/s.">Answer</button></div>
+  <div class="part">(2) <m>v_1</m> = 2.0, <m>v_2</m> = 4.0 km/s. Critical angle? <button class="reveal" data-a="#sin i_c = 0.5#, so #i_c = 30°#.">Answer</button></div>
+  <div class="part">(3) S − P lag 10 s, speeds 6.0 and 3.5 km/s. Distance? <button class="reveal" data-a="#10 ÷ 0.1190 ≈ 84# km.">Answer</button></div>
+  <div class="part">(4) Two-way echo time 1.2 s, speed 2500 m/s. Depth? <button class="reveal" data-a="#2500 × 1.2 ÷ 2 = 1500# m.">Answer</button></div>
+  <div class="part">(5) Why can't a head wave form if <m>v_2 < v_1</m>? <button class="reveal" data-a="Then #sin i_c = v_1/v_2# would be above 1, which no angle has. The ray bends toward the normal and never skims.">Answer</button></div></div></div>
+ <div class="cm"><span class="nar">Jun reads an echo: 0.60 s at 2000 m/s</span>
+  <div class="say j" data-mood="proud"><div>Distance is speed times time. The layer is 1200 m down!</div></div>
+  <div class="say d shout" data-mood="facepalm"><div><span class="sfx">Ping… pong!</span> The wave had to come back up too.</div></div></div>
+ <div class="warn"><h4>Common mistake: two-way time</h4>
+  <p class="no">depth = 2000 × 0.60 = 1200 m</p>
+  <p class="yes">depth = 2000 × 0.60 ÷ 2 = 600 m</p>
+  <p style="font-size:14.5px">Tiny check: 600 m down takes 0.30 s, and 600 m up takes 0.30 s. <b>Rule:</b> halve a two-way time.</p></div>
+ <div class="further"><div class="tag">Think further</div>
+  <p>A slow layer is hidden under a fast one. Why can first arrivals miss it?</p>
+  <div class="part"><button class="reveal" data-a="Going into slower rock, rays bend down, so no head wave runs along that top. The layer adds delay but sends no line of its own, and depths below come out wrong.">Show idea</button></div></div>
+</section>
+
+<!-- 12 -->
+<section class="pg" data-t="02 Gravity and magnetism" data-ep="2">
+ <div class="strip"><div class="n">02</div><div><small>Episode 2 <span class="stars" data-ep="2"></span></small><h1>Gravity and magnetism</h1></div></div>
+ <div class="goal"><b>Learning<br>goal</b><div>Correct a gravity reading, find a buried body from its anomaly, and read the magnetic record in rocks.</div></div>
+ <p class="lead">Waves need a source. Gravity and magnetism are always there: you only have to measure very carefully.</p>
+ <div class="cm"><span class="nar">A survey line across a valley (drawing)</span>
+  <svg class="fig" viewBox="0 0 360 150" id="geolu5_survey"></svg>
+  <div class="say j" data-mood="confused"><div>Gravity is 9.8. Everywhere. What is there to measure?</div></div>
+  <div class="say d" data-mood="point"><div>Look at the sixth decimal place. Heavy rock below pulls a hair harder.</div></div></div>
+ <div class="board"><h4>Exact definitions</h4>
+  <b style="color:#ffe48a">Gal</b>: 1 cm/s². <b style="color:#ffe48a">mGal</b> (milligal): <m>10^{−5}</m> m/s², about one millionth of <m>g</m>.<br>
+  <b style="color:#ffe48a">Anomaly</b>: measured value minus the value expected for a simple Earth.</div>
+ <div class="think"><div class="tag">Think first</div>
+  <div class="q"><b>1</b><div>Is <m>g</m> a little larger or smaller on top of a mountain, ignoring the mountain's own rock? <button class="reveal" data-a="Smaller: you are farther from Earth's centre.">Answer</button></div></div></div>
+</section>
+
+<!-- 13 -->
+<section class="pg" data-t="02 Correcting gravity" data-ep="2">
+ <h2 class="sec">First, weigh the planet</h2>
+ <p class="t">From <m>g = \frac{GM}{R^2}</m>: <m>M = \frac{g R^2}{G}</m> = <m>5.97 × 10^{24}</m> kg. Divide by the volume <m>\frac{4}{3}πR^3</m> (<m>R</m> = 6371 km): mean density about <b>5500 kg/m³</b>. Surface rock is about 2700, so the inside must be much denser.</p>
+ <h2 class="sec">Then, make stations comparable</h2>
+ <svg class="fig" viewBox="0 0 360 170" id="geolu5_corr"></svg>
+ <div class="proof"><h4>Free air: height alone</h4><ol>
+  <li><m>g(r) = GM r^{−2}</m>, so <m>\frac{dg}{dr} = −2GM r^{−3} = −\frac{2g}{r}</m></li>
+  <li><m>2 × 9.81 ÷ 6 371 000 = 3.08 × 10^{−6}</m> per second², about 0.308 mGal per metre. The standard value, for the real slightly flattened Earth, is 0.3086: we round to <b>0.309 mGal per metre up</b>.</li></ol><div class="qed">∎</div></div>
+ <p class="t"><b>Bouguer</b> (say “boo-gair”) correction: the slab of rock under your feet pulls you too, by <m>2πGρh</m>. For <m>ρ</m> = 2670 kg/m³ that is <b>0.112 mGal per metre</b>.</p>
+ <div class="board"><h4>Bouguer anomaly</h4>
+  <span class="m eq">Δg_B = g_{obs} − g_{model}</span>
+  <span class="m eq">+ 0.309h − 0.112h</span>
+  <small><m>h</m> in metres above sea level, answer in mGal. <m>g_{model}</m> = expected value at sea level for that latitude. Steep land also needs a terrain correction.</small></div>
+ <div class="box"><h4>Isostasy: mountains have roots</h4><div style="font-size:15px">Big mountains often show a <b>negative</b> Bouguer anomaly. Under them a light crustal root reaches into the denser mantle and floats the range. With <m>ρ</m> = 2.7 and 3.3 g/cm³ the root is <m>4.5h</m> (<a href="geol8.html#p20">shown in Geology 12</a>).</div></div>
+</section>
+
+<!-- 14 -->
+<section class="pg" data-t="02 A buried body" data-ep="2">
+ <h2 class="sec">What a hidden body looks like</h2>
+ <p class="t">A buried ball, denser than the rock round it by <m>Δρ</m>, adds an <b>excess mass</b> <m>ΔM = \frac{4}{3}πR^3 Δρ</m>. Outside the ball it pulls as if all at its centre, depth <m>z</m>.</p>
+ <svg class="fig" viewBox="0 0 360 290" id="geolu5_anom"></svg>
+ <div class="cap">Ball: <m>R</m> = 100 m, centre 200 m down, <m>Δρ</m> = 1000 kg/m³ (made-up).</div>
+ <div class="proof"><h4>Why</h4><ol>
+  <li>At distance <m>x</m> along the ground the pull is <m>\frac{G ΔM}{x^2 + z^2}</m>, aimed at the centre.</li>
+  <li>A gravity meter reads the downward part: multiply by <m>\frac{z}{\sqrt{x^2 + z^2}}</m>.</li></ol><div class="qed">∎</div></div>
+ <div class="board"><h4>Sphere anomaly</h4>
+  <span class="m eq">Δg(x) = \frac{G ΔM z}{(x^2 + z^2)^{3/2}}</span>
+  <p>peak: <m>Δg_0 = \frac{G ΔM}{z^2}</m></p>
+  <p>half the peak at <m>x_h</m>: <m>z ≈ 1.305 x_h</m></p>
+  <small>Set <m>(1 + x^2/z^2)^{−3/2} = \frac{1}{2}</m>, so <m>x_h = z \sqrt{2^{2/3} − 1} ≈ 0.766 z</m>.</small></div>
+ <div class="side tip"><b>Honest note</b><span>A small dense body near the top and a big weaker one deeper can give similar curves. Gravity alone does not give one answer: add drilling or seismic data.</span></div>
+</section>
+
+<!-- 15 -->
+<section class="pg" data-t="02 Earth's magnet" data-ep="2">
+ <h2 class="sec">A magnet with a tilt</h2>
+ <p class="t">Moving liquid iron in the outer core makes a field. Roughly, it looks like a bar magnet (a <b>dipole</b>) at the centre. The <b>inclination</b> <m>I</m> is how steeply the field dips below level.</p>
+ <svg class="fig" viewBox="0 0 360 290" id="geolu5_dip"></svg>
+ <div class="proof"><h4>Why the angle tells latitude</h4><ol>
+  <li>A dipole's potential is <m>V = C \frac{sin λ}{r^2}</m> (<m>λ</m> = magnetic latitude, <m>C</m> a constant).</li>
+  <li>Down part: from <m>\frac{∂V}{∂r}</m>, size <m>\frac{2C sin λ}{r^3}</m>.</li>
+  <li>North part: from <m>\frac{1}{r} \frac{∂V}{∂λ}</m>, size <m>\frac{C cos λ}{r^3}</m>.</li>
+  <li>Divide down by north.</li></ol><div class="qed">∎</div></div>
+ <div class="board"><h4>Dipole formula</h4><span class="m eq">tan I = 2 tan λ</span></div>
+ <div class="see"><b>See</b> Vancouver, about 49°N: the simple model gives <m>tan I = 2.30</m>, <m>I ≈ 67°</m>. The real field differs by a few degrees.</div>
+</section>
+
+<!-- 16 -->
+<section class="pg" data-t="02 Rocks that remember" data-ep="2">
+ <h2 class="sec">Rocks that remember</h2>
+ <p class="t">Hot lava holds no lasting magnetism. As magnetite cools below its <b>Curie temperature</b> (about 580 °C), its tiny magnets line up with Earth's field and freeze that way. This is <b>remanent magnetism</b>.</p>
+ <p class="t">The field has <b>flipped</b> many times: north and south swap. The last full flip was about 0.78 million years ago.</p>
+ <p class="t"><b>How we know the seafloor spreads:</b> ships towing magnetometers found stripes off British Columbia and Washington (Raff and Mason, 1961). In 1963 Vine and Matthews, and Morley on his own, explained them.</p>
+ <svg class="fig" viewBox="0 0 360 260" id="geolu5_stripes"></svg>
+ <div class="cap">Simplified: the oldest block is shown as one. Spreading at 30 km per million years on each side (made-up).</div>
+ <div class="board"><h4>Spreading rate</h4><span class="m eq">\t{half rate} = \frac{\t{distance from ridge}}{\t{age}}</span><small>1 km per million years = 1 mm per year. The <b>full</b> rate counts both sides: twice the half rate.</small></div>
+ <div class="side tip"><b>Also</b><span>Old inclinations give old latitudes. They are one line of evidence that parts of BC, such as Wrangellia on Vancouver Island, formed far from where they sit now.</span></div>
+</section>
+
+<!-- 17 -->
+<section class="pg" data-t="02 Examples 4–6" data-ep="2">
+ <div class="ex"><h4><span>Example 4</span>A station 500 m up reads 175 mGal less than the model value (made-up). Find the Bouguer anomaly.</h4><div class="sol">
+  <b>Solution</b>Free air: <m>−175 + 0.309 × 500 = −20.5</m> mGal.
+  <span class="why">Height made the reading low, so add it back.</span>
+  Slab: <m>−20.5 − 0.112 × 500 = −76.5</m> mGal.
+  <span class="why">The rock under the station made it higher, so take that away.</span>
+  <div class="ans">about −77 mGal: something light below, perhaps a root</div></div></div>
+ <div class="ex"><h4><span>Example 5</span>A peak of 0.50 mGal drops to half at 230 m. The body is 1500 kg/m³ denser than its surroundings (made-up). Find depth, excess mass and radius if it is a ball.</h4><div class="sol">
+  <b>Solution</b><m>z = 1.305 × 230 ≈ 300</m> m
+  <span class="why">The width of the curve gives depth.</span>
+  <m>ΔM = \frac{Δg_0 z^2}{G}</m>, so <m>ΔM = \frac{5.0 × 10^{−6} × 300^2}{6.674 × 10^{−11}}</m>, about <m>6.7 × 10^9</m> kg
+  <span class="why">0.50 mGal = 5.0 × 10⁻⁶ m/s².</span>
+  <m>R = \root{3}{\frac{3 ΔM}{4π Δρ}} ≈ 102</m> m
+  <span class="why">Volume = ΔM ÷ Δρ.</span>
+  <div class="ans">centre 300 m, 6.7 × 10⁹ kg, radius about 100 m</div></div></div>
+ <div class="ex"><h4><span>Example 6</span>An old lava records an inclination of 49° (made-up). What latitude did it cool at?</h4><div class="sol">
+  <b>Solution</b><m>tan λ = \frac{tan 49°}{2} = \frac{1.150}{2} = 0.575</m>
+  <span class="why">Dipole formula turned around.</span>
+  <m>λ ≈ 30°</m>
+  <span class="why">Assumes the field averaged over time and the layer was not tilted since (or we undo the tilt).</span>
+  <div class="ans">about 30° from the equator</div></div></div>
+</section>
+
+<!-- 18 -->
+<section class="pg" data-t="02 Practice and mistakes" data-ep="2">
+ <div class="prob"><h4>Problem set 2</h4><div class="parts">
+  <div class="part">(1) A ball of the same mass is moved twice as deep. What happens to the peak? <button class="reveal" data-a="#Δg_0 ∝ 1/z^2#, so it drops to one quarter.">Answer</button></div>
+  <div class="part">(2) Half the peak is at 100 m. Depth of the centre? <button class="reveal" data-a="#1.305 × 100 ≈ 130# m.">Answer</button></div>
+  <div class="part">(3) Free-air correction for a station 200 m up? <button class="reveal" data-a="#0.309 × 200 ≈ 62# mGal, added.">Answer</button></div>
+  <div class="part">(4) Dipole inclination at the magnetic equator and pole? <button class="reveal" data-a="#tan I = 0#, so 0° (level). At the pole 90° (straight down).">Answer</button></div>
+  <div class="part">(5) The 1.78 million year stripe edge lies 53 km from the ridge. Half rate? <button class="reveal" data-a="#53 ÷ 1.78 ≈ 30# km per million years, so 30 mm per year.">Answer</button></div></div></div>
+ <div class="cm"><span class="nar">Jun sizes an ore body</span>
+  <div class="say j" data-mood="proud"><div>Ore density 4500, so ΔM = volume × 4500.</div></div>
+  <div class="say d shout" data-mood="sad"><div><span class="sfx">Thud!</span> The rock that <b>would</b> be there already weighs 2700.</div></div></div>
+ <div class="warn"><h4>Common mistake: density, or density contrast?</h4>
+  <p class="no">Use the ore's full density, 4500 kg/m³.</p>
+  <p class="yes">Use the contrast: 4500 − 2700 = 1800 kg/m³.</p>
+  <p style="font-size:14.5px">Tiny check: a body with the <b>same</b> density as its surroundings, 2700 in 2700, gives no anomaly at all. <b>Rule:</b> gravity surveys see differences.</p></div>
+ <div class="further"><div class="tag">Think further</div>
+  <p>A salt body is lighter than the sediment round it. What does its gravity curve look like?</p>
+  <div class="part"><button class="reveal" data-a="A dip instead of a bump: #Δρ# and #ΔM# are negative. Geologists used such lows to search for oil trapped beside salt domes.">Show idea</button></div></div>
+</section>
+
+<!-- 19 -->
+<section class="pg" data-t="Together: find the ore" data-ep="2">
+ <div class="together"><div class="tag">Together</div>
+  <p><b>Goal:</b> find how deep the top of a buried ore ball is. Plan: depth of the centre, then excess mass, then radius, then top.</p>
+  <p style="font-size:14px">Made-up survey: peak 0.80 mGal, half the peak at <m>x_h</m> = 115 m. Ore is 2000 kg/m³ denser than the host rock.</p>
+  <p><b>1</b> Peak in SI units <m>Δg_0</m> = <span class="blank" data-k="8.0 × 10⁻⁶ m/s²" data-h="1 mGal is #10^{−5}# m/s²."></span></p>
+  <p><b>2</b> Centre depth <m>z = 1.305 × 115</m> = <span class="blank" data-k="150 m" data-h="Multiply by 1.305. The centre is deeper than #x_h# is wide."></span></p>
+  <p><b>3</b> <m>ΔM = \frac{Δg_0 z^2}{G}</m> = <span class="blank" data-k="2.7 × 10⁹ kg" data-h="#8.0 × 10^{−6} × 22500 ÷ (6.674 × 10^{−11})#."></span></p>
+  <p><b>4</b> <m>R = \root{3}{3ΔM ÷ (4π × 2000)}</m> = <span class="blank" data-k="69 m" data-h="Volume is ΔM ÷ 2000. Then take the cube root for a ball."></span></p>
+  <p><b>5</b> Depth to the top <m>= z − R</m> = <span class="blank" data-k="81 m" data-h="The top is one radius above the centre."></span></p>
+  <div class="picks"><button>69 m</button><button>88 m</button><button>2.7 × 10⁹ kg</button><button>219 m</button><button>81 m</button><button>8.0 × 10⁻³ m/s²</button><button>150 m</button><button>8.0 × 10⁻⁶ m/s²</button></div>
+  <p class="done">The top is about 81 m down. A drill hole is planned to 100 m, not 300 m.</p></div>
+ <svg class="fig" viewBox="0 0 360 170" id="geolu5_ore"></svg>
+ <div class="further"><div class="tag">Think further</div>
+  <p>Name one measurement that would test this model before money is spent on drilling.</p>
+  <div class="part"><button class="reveal" data-a="A magnetic survey (many ores are magnetic), an electrical survey, or a second gravity line at right angles to see if the body is really round.">Show idea</button></div></div>
+</section>
+
+<!-- 20 -->
+<section class="pg explore" data-t="Explore: under British Columbia">
+ <div class="strip"><div class="n">✦</div><div><small>Explore &amp; connect · BC</small><h1>Looking under British Columbia</h1></div></div>
+ <p class="t">From 1984 to 2005 the Canadian <b>Lithoprobe</b> project combined reflection, refraction, gravity and magnetic data with geology. Lines across southern BC and Vancouver Island helped image the <b>Juan de Fuca plate</b> sliding under North America.</p>
+ <svg class="fig" viewBox="0 0 360 210" id="geolu5_slab"></svg>
+ <div class="cap">Cartoon section across southwest BC. Depths are rounded and not to scale.</div>
+ <table class="tbl tblx"><tr><th>tool</th><th>what it helps show here</th></tr>
+  <tr><td><b>Earthquakes</b></td><td>Deeper quakes farther inland trace the sinking plate</td></tr>
+  <tr><td><b>Seismic reflection</b></td><td>Layers and faults in the crust</td></tr>
+  <tr><td><b>Gravity</b></td><td>Basins of loose sediment, such as under the Fraser delta, pull a little less</td></tr>
+  <tr><td><b>Magnetics</b></td><td>Stripes on the Juan de Fuca seafloor, and buried rock bodies on land</td></tr></table>
+ <div class="box"><h4>Why it matters</h4><div style="font-size:15px">Soft, deep sediment can make shaking stronger. Knowing its shape helps engineers plan for the <a href="geol9.html#p17">Big One</a>. Ocean Networks Canada also runs seafloor seismometers on cables off Vancouver Island.</div></div>
+ <div class="think"><div class="tag">Think first</div>
+  <div class="q"><b>1</b><div>Why not rely on one method only? <button class="reveal" data-a="Each senses a different property: speed, density or magnetism. A model that fits all of them is far more likely to be right.">Answer</button></div></div></div>
+</section>
+
+<!-- 21 -->
+<section class="pg review" data-t="Review: summary">
+ <div class="strip"><div class="n">✔</div><div><small>Chapter U5 · Geophysics</small><h1>Review</h1></div></div>
+ <div class="board"><h4>Delta's summary</h4>
+  <p><m>v_P = \sqrt{(K + \frac{4}{3}μ)/ρ}</m>, <m>v_S = \sqrt{μ/ρ}</m></p>
+  <p><m>\frac{sin i_1}{v_1} = \frac{sin i_2}{v_2}</m>, <m>sin i_c = v_1/v_2</m></p>
+  <p><m>t = \frac{x}{v_2} + \frac{2h cos i_c}{v_1}</m></p>
+  <p><m>d = Δt ÷ (\frac{1}{v_S} − \frac{1}{v_P})</m></p>
+  <p>Bouguer: <m>+0.309h − 0.112h</m> mGal</p>
+  <p>ball: <m>Δg_0 = \frac{G ΔM}{z^2}</m>, <m>z ≈ 1.305 x_h</m></p>
+  <p><m>tan I = 2 tan λ</m></p></div>
+ <svg class="fig" viewBox="0 0 360 170" id="geolu5_sum"></svg>
+ <div class="sum"><h4>Three things to keep</h4><p class="t"><span class="hl">times become depths</span>, <span class="hl">gravity sees density differences</span>, <span class="hl">rocks record the old field</span>.</p></div>
+ <div class="cm"><div class="say d" data-mood="point"><div>Eight warm-ups, then the <b>Boss</b>. Paper first.</div></div></div>
+</section>
+
+<!-- 22 -->
+<section class="pg review" data-t="Review: 1–4">
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>01 &nbsp;Which wave cannot cross a liquid?</h4>
+  <div class="mc">
+   <button data-w="P waves squeeze, and liquids resist squeezing: K is not zero, so v_P is above 0. Water carries P at about 1500 m/s. Rule: P crosses liquids.">P wave</button>
+   <button data-r="A liquid has #μ = 0#, so #v_S = \sqrt{0/ρ} = 0#.">S wave</button>
+   <button data-w="Sound in water is a P wave, with speed about 1500 m/s, not 0. So some waves do cross. Rule: only shear needs μ above 0.">neither can</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>02 &nbsp;<m>v_1</m> = 2000, <m>v_2</m> = 5000 m/s. Find the critical angle.</h4>
+  <div class="part"><button class="reveal" data-a="#sin i_c = 2000 ÷ 5000 = 0.40#, so #i_c ≈ 23.6°#.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>03 &nbsp;A ray at <m>i_1</m> = 20° goes from 3 km/s into 6 km/s. <m>i_2</m> is…</h4>
+  <div class="mc">
+   <button data-w="You doubled the angle: #2 × 20 = 40°#. Snell doubles the sine, and #sin 40° = 0.643#, not 0.684. Rule: scale the sine, not the angle.">40°</button>
+   <button data-r="#sin i_2 = 2 × sin 20° = 0.684#, so #i_2 ≈ 43°#.">43°</button>
+   <button data-w="Speeds upside down: #sin i_2 = 0.342 ÷ 2 = 0.171#, giving 9.8°. Faster rock bends the ray away from the normal, above 20°. Rule: sine grows with speed.">9.8°</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>04 &nbsp;<m>v_1</m> = 1600, <m>v_2</m> = 4000 m/s, intercept 50 ms. How deep is the boundary?</h4>
+  <div class="part"><button class="reveal" data-a="#cos i_c = 0.9165#. #h = \frac{0.050 × 1600}{2 × 0.9165} ≈ 44# m.">Show solution</button></div></div>
+</section>
+
+<!-- 23 -->
+<section class="pg review" data-t="Review: 5–8">
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>05 &nbsp;Over a high mountain range with a deep root, the Bouguer anomaly is usually…</h4>
+  <div class="mc">
+   <button data-w="The slab correction already removed the mountain's own pull, say 0.112 × 3000 = 336 mGal. What is left is the light root. Rule: root means less mass below.">positive</button>
+   <button data-r="Light crust replaces dense mantle: #Δρ = 2.7 − 3.3 = −0.6# g/cm³, a mass shortage.">negative</button>
+   <button data-w="Zero would need no density contrast below, but the root is 2.7 in 3.3, a gap of −0.6 g/cm³. Rule: a contrast always leaves an anomaly.">exactly zero</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>06 &nbsp;A ball of excess mass <m>2.0 × 10^9</m> kg has its centre 100 m down. Peak anomaly in mGal?</h4>
+  <div class="part"><button class="reveal" data-a="#\frac{6.674 × 10^{−11} × 2.0 × 10^9}{100^2} = 1.33 × 10^{−5}# m/s², about 1.3 mGal.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>07 &nbsp;Dipole inclination at magnetic latitude 30°?</h4>
+  <div class="mc">
+   <button data-w="That is λ itself. #tan I = 2 × 0.577 = 1.155#, not 0.577. Rule: tan I = 2 tan λ.">30°</button>
+   <button data-r="#tan I = 2 tan 30° = 1.155#, so #I ≈ 49°#.">49°</button>
+   <button data-w="You doubled the angle: #2 × 30 = 60°#, but #tan 60° = 1.73#, not 1.155. Rule: double the tangent, not the angle.">60°</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>08 &nbsp;The 3.6 million year edge lies 108 km from a ridge. Find the half and full spreading rates.</h4>
+  <div class="part"><button class="reveal" data-a="Half #108 ÷ 3.6 = 30# mm/year; full 60 mm/year.">Show solution</button></div></div>
+</section>
+
+<!-- 24 -->
+<section class="pg review boss" data-t="Boss battle and chapter clear">
+ <div class="strip"><div class="n">👊</div><div><small>Challenge</small><h1>Boss battle</h1></div></div>
+ <div class="hp">BOSS HP <i></i></div>
+ <div class="prob"><h4><span class="lvl" style="background:#7a2335">Boss</span>09 &nbsp;<m>h</m> = 20 m, <m>v_1</m> = 1000, <m>v_2</m> = 3000 m/s. Crossover distance?</h4>
+  <div class="mc">
+   <button data-r="#x_c = 40 × \sqrt{4000 ÷ 2000} ≈ 57# m.">57 m</button>
+   <button data-w="That is just 2h = 40 m. There the direct wave takes 40 ms but the head wave #13.3 + 37.7 = 51# ms. Rule: multiply 2h by the square root.">40 m</button>
+   <button data-w="You used h, not 2h: #20 × 1.414 = 28# m. There direct takes 28 ms, head wave #9.4 + 37.7 = 47# ms. Rule: crossover = 2h × root.">28 m</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:#7a2335">Boss</span>10 &nbsp;Show that a ball's anomaly falls to half at <m>x ≈ 0.766z</m>.</h4>
+  <div class="part"><button class="reveal" data-a="#Δg/Δg_0 = (1 + x^2/z^2)^{−3/2} = \frac{1}{2}#, so #1 + x^2/z^2 = 2^{2/3} = 1.587#, so #x/z = \sqrt{0.587} = 0.766#.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:#7a2335">Boss</span>11 &nbsp;S − P lag 30 s, <m>v_P</m> = 6.0, <m>v_S</m> = 3.5 km/s. Distance?</h4>
+  <div class="mc">
+   <button data-w="You did #30 × 6 = 180# km: that treats the lag as P travel time. P takes 30 s, S 51 s, lag 21 s, not 30. Rule: divide the lag by the slowness gap.">180 km</button>
+   <button data-r="#30 ÷ 0.1190 ≈ 252# km.">252 km</button>
+   <button data-w="You did #30 × 3.5 = 105# km. Then P takes 17.5 s, S 30 s, lag 12.5 s, not 30. Rule: the lag is a difference of two times.">105 km</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:#7a2335">Boss</span>12 &nbsp;Use calculus: where must a ray cross from <m>v_1</m> to <m>v_2</m> to take least time? State the condition.</h4>
+  <div class="part"><button class="reveal" data-a="Set #T′(x) = 0#: #\frac{x}{v_1 \sqrt{x^2 + a^2}} = \frac{d − x}{v_2 \sqrt{(d − x)^2 + b^2}}#, which is #\frac{sin i_1}{v_1} = \frac{sin i_2}{v_2}#.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:#7a2335">Boss</span>13 &nbsp;You climb 1000 m in a balloon. The free-air change in <m>g</m> is about…</h4>
+  <div class="mc">
+   <button data-w="That is the slab value, #0.112 × 1000 = 112# mGal, but a balloon has no rock slab under it. Rule: free air is height only, 0.309 per metre.">−112 mGal</button>
+   <button data-r="#−0.309 × 1000 = −309# mGal: farther from the centre.">−309 mGal</button>
+   <button data-w="Wrong sign: farther from the centre, g = GM/r² gets smaller. At r = 6372 km it is less than at 6371 km. Rule: up means weaker.">+309 mGal</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:#7a2335">Boss</span>14 &nbsp;A refraction survey gives only two straight lines, but drilling finds three layers. Explain how that can happen.</h4>
+  <div class="part"><button class="reveal" data-a="A slow middle layer makes no head wave, or a thin middle layer has a head wave that is never the first arrival. Both stay hidden in first-arrival data.">Show solution</button></div></div>
+ <div class="cm clear"><span class="sfx">Chapter clear!</span>
+  <svg class="fig" viewBox="0 0 360 110" id="geolu5_clear"></svg>
+  <div class="say j" data-mood="cheer"><div>I can see underground with a stopwatch and a scale!</div></div></div>
+ <div class="side tip"><b>Progress</b><span>Progress toward Milestone 4: <b>Read seismic data</b>.</span></div>
+ <p style="font-size:13.5px;text-align:center"><a href="geolu4.html">← Chapter U4</a> · <a href="geolu6.html">Next: Chapter U6 plate tectonics →</a> · <a href="geol9.html">Geology 12: earthquakes</a></p>
+</section>
+
+</div>
+<nav id="bar"><button id="cbtn">☰</button><button id="prev">‹</button><span id="pno"></span><button id="next" class="nx">Next ›</button></nav>
+<div id="toc"><div><h3>Contents</h3><div id="tocl"></div></div></div>
+<script src="book.js"></script>
+<script src="toon.js"></script>
+<script>
+toonFeedback.right=['j','happy'];
+document.querySelectorAll('[data-go]').forEach(e=>{const i=P.findIndex(p=>p.dataset.t.startsWith(e.dataset.go));e.textContent='p. '+(i+1)});
+
+const geolu5_K='#1d2433',geolu5_D='#5b6576',geolu5_R='#c02d3c',geolu5_B='#1f4f9a',geolu5_G='#2b7a47';
+const geolu5_t=(x,y,s,o={})=>label(x,y,s,{s:o.s||11,w:o.w||800,c:o.c,a:o.a,halo:o.halo});
+const geolu5_p=(d,f='none',w=2,c=geolu5_K,x='')=>`<path d="${d}" fill="${f}" stroke="${c}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round" ${x}/>`;
+const geolu5_c=(x,y,r,f,w=1.5)=>`<circle cx="${(+x).toFixed(1)}" cy="${(+y).toFixed(1)}" r="${r}" fill="${f}" stroke="${geolu5_K}" stroke-width="${w}"/>`;
+const geolu5_r=(x,y,w,h,f,rx=0,sw=1.5)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${f}" stroke="${geolu5_K}" stroke-width="${sw}"/>`;
+const geolu5_line=a=>a.map(([x,y],i)=>(i?'L':'M')+x.toFixed(1)+' '+y.toFixed(1)).join('');
+const geolu5_dash='stroke-dasharray="5 4"';
+const geolu5_rad=d=>d*Math.PI/180;
+const geolu5_sensor=(x,y,f='#ffc93c')=>geolu5_p(`M${x-6} ${y-9}H${x+6}L${x} ${y}Z`,f,1.3);
+/* a wiggly trace: list of [start, amplitude] bursts */
+const geolu5_trace=(x0,x1,y,bursts,c=geolu5_K)=>{const a=[];for(let x=x0;x<=x1;x+=1.5){let v=0;bursts.forEach(([s,A])=>{if(x>=s)v+=A*Math.exp(-(x-s)/38)*Math.sin((x-s)*.75)});a.push([x,y+v])}return geolu5_p(geolu5_line(a),'none',1.6,c)};
+
+/* cover: cutaway globe with waves */
+{let s=`<circle cx="180" cy="245" r="200" fill="#8a5a3d" stroke="${geolu5_K}" stroke-width="3"/><circle cx="180" cy="245" r="150" fill="#d9822b"/><circle cx="180" cy="245" r="105" fill="#ffc93c"/><circle cx="180" cy="245" r="55" fill="#fff1b8"/>`;
+ [34,62,90].forEach(r=>s+=`<path d="M${180-r} 47A${r} ${r} 0 0 0 ${180+r} 47" fill="none" stroke="#fff" stroke-width="2.5" opacity=".8"/>`);
+ s+=geolu5_c(180,46,8,geolu5_R,2)+toonAt('j','wow',6,6,.85)+toonAt('d','point',286,4,.82);S('geolu5_cover',s)}
+
+/* seismometer scene */
+S('geolu5_lab',`${bg(150,'#fff7e0')}${geolu5_r(72,22,216,74,'#fff',8,2)}${geolu5_trace(80,280,58,[[100,11],[176,26]],geolu5_B)}${geolu5_t(100,36,'P')}${geolu5_t(176,30,'S')}${geolu5_p('M100 84H176','none',2,geolu5_R)}${geolu5_t(138,80,'15 s',{c:geolu5_R})}${geolu5_t(180,116,'seismogram (made-up)',{s:10,c:geolu5_D})}<rect y="124" width="360" height="26" fill="#d9c3a0"/>${toonAt('j','wow',2,58,.75)}${toonAt('d','point',298,60,.72)}`);
+
+/* P and S particle motion */
+{let s=bg(190);
+ for(let i=0;i<=56;i++){const x=24+i*5.6+7*Math.sin(i*5.6/28);s+=geolu5_p(`M${x.toFixed(1)} 30V70`,'none',1.6,geolu5_B)}
+ s+=geolu5_t(24,20,'P wave: squeeze and stretch',{a:'start'});
+ const y=x=>130+18*Math.sin((x-24)/26);
+ for(let x=24;x<=336;x+=12)s+=geolu5_c(x,y(x),4,'#ffc93c',1.2);
+ s+=geolu5_t(24,102,'S wave: shake sideways',{a:'start'})+arrow(250,84,310,84)+geolu5_t(245,88,'travels',{a:'end',s:10})+arrow(12,130,12,108,geolu5_R,2)+arrow(12,130,12,152,geolu5_R,2)+geolu5_t(180,180,'the rock only wiggles; the wave moves on',{s:10,c:geolu5_D});S('geolu5_wave',s)}
+
+/* Snell: i1=30, v2/v1=1.6 -> i2=53.1 */
+{let s=`<rect width="360" height="115" fill="#f3e2c0"/><rect y="115" width="360" height="115" fill="#c9d4e6"/>`;
+ const a=geolu5_rad(30),b=Math.asin(1.6*Math.sin(a)),O=180;
+ s+=geolu5_p('M0 115H360','none',2)+geolu5_p(`M${O} 20V210`,'none',1.5,geolu5_D,geolu5_dash);
+ const L=105;
+ s+=arrow(O-L*Math.sin(a),115-L*Math.cos(a),O,115,geolu5_R,3.5)+arrow(O,115,O+L*Math.sin(b),115+L*Math.cos(b),geolu5_R,3.5)+arrow(O,115,O+80*Math.sin(a),115-80*Math.cos(a),geolu5_B,2);
+ s+=geolu5_p(`M${O} 77A38 38 0 0 0 ${O-19} ${115-33}`,'none',1.6)+geolu5_t(O-14,66,'i₁',{s:13})+geolu5_p(`M${O} 153A38 38 0 0 0 ${O+38*Math.sin(b)} ${115+38*Math.cos(b)}`,'none',1.6)+geolu5_t(O+20,170,'i₂',{s:13});
+ s+=geolu5_t(12,24,'slow: v₁',{a:'start',s:13})+geolu5_t(12,212,'fast: v₂',{a:'start',s:13})+geolu5_t(234,46,'reflected',{a:'start',c:geolu5_B})+geolu5_t(268,192,'refracted',{a:'start',c:geolu5_R})+geolu5_t(O+5,30,'normal',{a:'start',s:10,c:geolu5_D});S('geolu5_snell',s)}
+
+/* direct and head wave rays */
+{let s=`<rect width="360" height="78" fill="#f3e2c0"/><rect y="78" width="360" height="42" fill="#c9d4e6"/>`;
+ const x0=30,d=50*Math.tan(Math.asin(.4));
+ s+=geolu5_p('M0 28H360M0 78H360','none',2);
+ s+=arrow(x0,28,320,28,geolu5_B,3)+geolu5_p(`M${x0} 28L${x0+d} 78H${320-d}`,'none',3,geolu5_R)+arrow(320-d,78,320,28,geolu5_R,3)+geolu5_p(`M150 78L${150+d} 28M220 78L${220+d} 28`,'none',1.4,geolu5_R,geolu5_dash);
+ s+=geolu5_c(x0,28,6,'#ffc93c')+geolu5_t(x0,17,'hammer')+geolu5_sensor(320,28)+geolu5_t(320,14,'geophone')+geolu5_t(180,20,'direct, v₁',{c:geolu5_B})+geolu5_t(180,93,'head wave, v₂',{c:geolu5_R})+geolu5_t(12,60,'h',{s:13,a:'start'})+geolu5_t(x0+d+6,56,'i_c'.replace('_c','<tspan font-size="8" dy="3">c</tspan>'),{a:'start'});S('geolu5_rays',s)}
+
+/* travel-time graph, v1 1800 v2 4500 h 40 */
+{const X=x=>46+x*.98,Y=t=>188-t*1.4;let s=bg(220);
+ [0,50,100,150,200,250,300].forEach(x=>s+=geolu5_p(`M${X(x)} 188v5`,'none',1.4)+geolu5_t(X(x),203,x,{s:10}));
+ [0,40,80,120].forEach(t=>s+=geolu5_p(`M42 ${Y(t)}h8`,'none',1.4)+geolu5_t(38,Y(t)+4,t,{a:'end',s:10}));
+ const ti=40.73,xc=122.2;
+ s+=geolu5_p('M46 20V188H346','none',1.6);
+ s+=geolu5_p(`M${X(0)} ${Y(ti)}L${X(xc)} ${Y(xc/1.8)}`,'none',2,geolu5_R,geolu5_dash)+geolu5_p(`M${X(xc)} ${Y(xc/1.8)}L${X(216)} ${Y(120)}`,'none',2,geolu5_B,geolu5_dash);
+ s+=geolu5_p(`M${X(0)} ${Y(0)}L${X(xc)} ${Y(xc/1.8)}`,'none',3.5,geolu5_B)+geolu5_p(`M${X(xc)} ${Y(xc/1.8)}L${X(300)} ${Y(ti+300/4.5)}`,'none',3.5,geolu5_R);
+ s+=geolu5_c(X(xc),Y(xc/1.8),5,'#ffc93c')+geolu5_t(X(xc),Y(xc/1.8)+22,'crossover 122 m',{a:'start',halo:1})+geolu5_t(X(0)+6,Y(ti)+16,'41 ms',{a:'start',c:geolu5_R,halo:1})+geolu5_t(X(150),Y(100),'direct',{a:'end',c:geolu5_B,halo:1})+geolu5_t(X(280),Y(120),'head wave',{c:geolu5_R,halo:1})+geolu5_t(52,16,'first-arrival time (ms)',{a:'start'})+geolu5_t(346,216,'distance x (m)',{a:'end'});S('geolu5_tt',s)}
+
+/* whole Earth: curved rays, shadow zones */
+{const cx=180,cy=172,R=145,Ro=R*.546,Ri=R*.19;
+ const P=(deg,r=R)=>[cx+r*Math.sin(geolu5_rad(deg)),cy-r*Math.cos(geolu5_rad(deg))];
+ const arc=(a,b,r,c,w)=>{const [x1,y1]=P(a,r),[x2,y2]=P(b,r);return geolu5_p(`M${x1} ${y1}A${r} ${r} 0 0 1 ${x2} ${y2}`,'none',w,c)};
+ let s=bg(340)+geolu5_c(cx,cy,R,'#d9a066',2)+geolu5_c(cx,cy,Ro,'#ffc93c',1.5)+geolu5_c(cx,cy,Ri,'#fff1b8',1.2);
+ [-1,1].forEach(k=>{
+  [[40,R*.86],[72,R*.68],[104,R*.46]].forEach(([d,m])=>{const [x,y]=P(k*d),[qx,qy]=P(k*d/2,m);s+=geolu5_p(`M${cx} ${cy-R}Q${qx} ${qy} ${x} ${y}`,'none',2,geolu5_B)});
+  /* refracted into the core, out beyond 140 */
+  const [a1,b1]=P(k*22,Ro),[a2,b2]=P(k*135,Ro),[qx,qy]=P(k*95,R*.16),[ex,ey]=P(k*152);
+  s+=geolu5_p(`M${cx} ${cy-R}Q${P(k*9,R*.78)[0]} ${P(k*9,R*.78)[1]} ${a1} ${b1}Q${qx} ${qy} ${a2} ${b2}L${ex} ${ey}`,'none',2,geolu5_R);
+  s+=arc(k>0?104:-140,k>0?140:-104,R+6,'#7a2fa8',7)});
+ s+=geolu5_c(cx,cy-R,7,geolu5_R,2)+geolu5_t(cx,16,'quake',{c:geolu5_R});
+ [-1,1].forEach(k=>{[104,140].forEach(d=>{const [x,y]=P(k*d,R+17);s+=geolu5_t(x,y+4,d+'°',{halo:1})})});
+ s+=geolu5_t(cx,cy+4,'inner core',{s:10})+geolu5_t(cx,cy+52,'liquid outer core',{halo:1})+geolu5_t(cx,cy+100,'mantle',{halo:1})+geolu5_t(cx,336,'purple bands: no direct P or S',{c:'#7a2fa8'});S('geolu5_earth',s)}
+
+/* seismogram with time axis: 1 s = 12 px */
+{let s=bg(170),x=t=>40+t*12;
+ s+=geolu5_trace(14,346,70,[[x(0),16],[x(15),42]],geolu5_B)+geolu5_p(`M${x(0)} 20V126M${x(15)} 20V126`,'none',1.5,geolu5_R,geolu5_dash)+geolu5_t(x(0),16,'P arrives',{c:geolu5_R})+geolu5_t(x(15),16,'S arrives',{c:geolu5_R});
+ s+=geolu5_p('M14 132H346','none',1.6);[0,5,10,15,20,25].forEach(t=>s+=geolu5_p(`M${x(t)} 132v5`,'none',1.4)+geolu5_t(x(t),148,t,{s:10}));
+ s+=arrow(x(7),120,x(15),120,geolu5_R,2)+arrow(x(8),120,x(0),120,geolu5_R,2)+geolu5_t(x(7.5),114,'Δt = 15 s',{c:geolu5_R,halo:1})+geolu5_t(346,164,'time (s)',{a:'end',s:10});S('geolu5_gram',s)}
+
+/* reflection */
+{let s=`<rect width="360" height="30" fill="#dff1fb"/><rect y="30" width="360" height="80" fill="#f3e2c0"/><rect y="110" width="360" height="40" fill="#c9a07a"/>`;
+ s+=geolu5_p('M0 30H360M0 110H360','none',2)+geolu5_c(160,30,6,'#ffc93c')+geolu5_sensor(200,30)+arrow(162,36,178,108,geolu5_R,3)+arrow(182,108,199,36,geolu5_B,3);
+ s+=geolu5_t(150,22,'source',{a:'end'})+geolu5_t(210,22,'sensor',{a:'start'})+geolu5_t(150,76,'down',{a:'end',c:geolu5_R})+geolu5_t(210,76,'up',{a:'start',c:geolu5_B})+geolu5_t(180,132,'harder layer: echo')+arrow(330,70,330,109,geolu5_K,2)+arrow(330,70,330,31,geolu5_K,2)+geolu5_t(322,74,'depth',{a:'end'});S('geolu5_refl',s)}
+
+/* refraction tool */
+function geolu5_sim(){
+ const h=+geolu5H.value,v1=+geolu5A.value,v2=+geolu5B.value,x=+geolu5X.value;
+ const ic=Math.asin(v1/v2),ti=2*h*Math.cos(ic)/v1*1000,xc=2*h*Math.sqrt((v2+v1)/(v2-v1)),td=x/v1*1000,th=x/v2*1000+ti,legs=2*h*Math.tan(ic),head=x>xc&&x>=legs;
+ const X=m=>30+m*1.04,by=26+h*1.15;
+ let s=bg(310)+`<rect x="4" y="26" width="352" height="${by-26}" fill="#f3e2c0"/><rect x="4" y="${by}" width="352" height="${108-by}" fill="#c9d4e6"/>`+geolu5_p(`M4 26H356M4 ${by}H356`,'none',1.5);
+ s+=geolu5_p(`M${X(0)} 26H${X(x)}`,'none',head?2:4,geolu5_B);
+ if(x>=legs)s+=geolu5_p(`M${X(0)} 26L${X(legs/2)} ${by}H${X(x-legs/2)}L${X(x)} 26`,'none',head?4:2,geolu5_R);
+ s+=geolu5_c(X(0),26,5,'#ffc93c')+geolu5_sensor(X(x),26)+geolu5_t(350,106,'fast rock',{a:'end',s:10});
+ const tmax=Math.ceil(Math.max(300/v2*1000+ti,xc<300?xc/v1*1000:300/v1*1000)/50)*50,Y=t=>280-t*150/tmax;
+ s+=geolu5_p(`M30 122V280H346`,'none',1.6);
+ [0,100,200,300].forEach(m=>s+=geolu5_p(`M${X(m)} 280v5`,'none',1.4)+geolu5_t(X(m),295,m,{s:10}));
+ [.5,1].forEach(k=>s+=geolu5_p(`M26 ${Y(tmax*k)}h8`,'none',1.4)+geolu5_t(24,Y(tmax*k)+4,Math.round(tmax*k),{a:'end',s:9}));
+ const xd=Math.min(300,tmax*v1/1000);
+ s+=geolu5_p(`M${X(0)} ${Y(0)}L${X(xd)} ${Y(xd/v1*1000)}`,'none',2.5,geolu5_B)+geolu5_p(`M${X(0)} ${Y(ti)}L${X(300)} ${Y(300/v2*1000+ti)}`,'none',2.5,geolu5_R);
+ const first=head?th:td;
+ s+=geolu5_p(`M${X(x)} 280V${Y(first)}`,'none',1.4,geolu5_D,geolu5_dash)+geolu5_c(X(x),Y(first),6,'#ffc93c',2)+geolu5_t(36,130,'time (ms)',{a:'start',s:10})+geolu5_t(346,307,'distance (m)',{a:'end',s:10})+geolu5_t(120,130,'blue: direct',{a:'start',c:geolu5_B,s:10})+geolu5_t(206,130,'red: head wave',{a:'start',c:geolu5_R,s:10});
+ S('geolu5_sim',s);
+ geolu5Hv.textContent=h;geolu5Av.textContent=v1;geolu5Bv.textContent=v2;geolu5Xv.textContent=x;
+ geolu5I.textContent=(ic*180/Math.PI).toFixed(1)+'°';geolu5Ti.textContent=ti.toFixed(1)+' ms';geolu5C.textContent=xc.toFixed(0)+' m';geolu5F.textContent=first.toFixed(1)+' ms';geolu5W.textContent=Math.abs(x-xc)<.5?'a tie':head?'head wave':'direct wave'}
+geolu5H.oninput=geolu5A.oninput=geolu5B.oninput=geolu5X.oninput=geolu5_sim;geolu5_sim();
+
+/* gravity survey scene */
+{let s=bg(150,'#dff1fb')+geolu5_p('M0 60L50 42 90 76 130 92 250 94 300 56 360 48V150H0Z','#a7adba')+geolu5_p('M90 76L130 92 250 94 278 76Q250 130 180 136Q110 128 90 76Z','#f3e2c0')+geolu5_t(180,114,'loose sediment')+geolu5_t(320,120,'bedrock');
+ [[50,42],[130,92],[190,93],[250,94],[300,56]].forEach(([x,y])=>s+=geolu5_c(x,y-6,5,'#ffc93c'));
+ s+=toonAt('j','confused',148,28,.6)+toonAt('d','point',208,30,.56)+geolu5_t(150,18,'yellow dots: gravity stations',{s:10});S('geolu5_survey',s)}
+
+/* corrections */
+{let s=bg(170)+geolu5_p('M0 130H60L130 60H240L300 130H360','none',2.5)+geolu5_p('M60 130L130 60H240L300 130Z','#e8c48a',0)+geolu5_p('M50 60H310V130H50Z','none',1.5,geolu5_R,geolu5_dash)+geolu5_p('M0 130H360','none',1.5,geolu5_B,geolu5_dash);
+ s+=geolu5_c(185,53,6,'#ffc93c')+geolu5_t(185,40,'station')+arrow(30,95,30,62,geolu5_K,2)+arrow(30,95,30,129,geolu5_K,2)+geolu5_t(38,99,'h',{a:'start',s:14})+geolu5_t(185,100,'slab pulls: −0.112h',{c:geolu5_R})+geolu5_t(185,148,'sea level',{c:geolu5_B})+geolu5_t(12,22,'height: +0.309h',{a:'start',c:geolu5_G,s:12})+geolu5_t(180,165,'dashed red: the slab the formula assumes',{s:10,c:geolu5_D});S('geolu5_corr',s)}
+
+/* sphere anomaly: z=200, R=100, drho 1000 -> peak .70 mGal, xh=153. 0.5 px per m */
+{const X=m=>180+m*.34,Y=g=>130-g*140,z=200,GM=6.674e-11*4/3*Math.PI*1e6*1000;
+ const g=x=>GM*z/Math.pow(x*x+z*z,1.5)*1e5;
+ let s=bg(290);const a=[];for(let x=-500;x<=500;x+=10)a.push([X(x),Y(g(x))]);
+ s+=geolu5_p(`M10 130H350M180 16V130`,'none',1.4)+geolu5_p(geolu5_line(a),'none',3,geolu5_B);
+ s+=geolu5_p(`M${X(-153.3)} ${Y(g(0)/2)}H${X(153.3)}`,'none',1.5,geolu5_R,geolu5_dash)+geolu5_c(X(153.3),Y(g(0)/2),4,'#ffc93c')+geolu5_t(X(153.3)+8,Y(g(0)/2)+2,'half: x_h = 153 m'.replace('x_h','x<tspan font-size="8" dy="3">h</tspan><tspan dy="-3"> </tspan>'),{a:'start',c:geolu5_R,halo:1});
+ s+=geolu5_t(188,Y(g(0))-4,'peak 0.70 mGal',{a:'start'})+geolu5_t(14,20,'Δg (mGal)',{a:'start'});
+ [-400,-200,0,200,400].forEach(m=>s+=geolu5_p(`M${X(m)} 130v5`,'none',1.4)+geolu5_t(X(m),145,m,{s:10}));
+ /* section to the same scale */
+ s+=`<rect x="10" y="158" width="340" height="120" fill="#f3e2c0"/>`+geolu5_p('M10 158H350','none',2)+geolu5_c(180,158+200*.34,34,'#7a4a3a')+geolu5_p(`M180 158V${158+68}`,'none',1.5,geolu5_K,geolu5_dash);
+ s+=geolu5_t(188,184,'z = 200 m',{a:'start'})+geolu5_t(222,230,'dense ball',{a:'start'})+geolu5_t(350,156,'x (m)',{a:'end',s:10});S('geolu5_anom',s)}
+
+/* dipole */
+{const cx=180,cy=145,R=78;let s=bg(290);
+ [115,142].forEach(L=>[-1,1].forEach(k=>{const a=[];for(let t=8;t<=172;t+=4){const th=geolu5_rad(t),r=L*Math.sin(th)**2;a.push([cx+k*r*Math.sin(th),cy-r*Math.cos(th)])}s+=geolu5_p(geolu5_line(a),'none',1.3,'#8a90a0')}));
+ s+=`<circle cx="${cx}" cy="${cy}" r="${R}" fill="#bfe3f5" fill-opacity=".85" stroke="${geolu5_K}" stroke-width="2"/>`+geolu5_p(`M${cx-R} ${cy}H${cx+R}`,'none',1.2,geolu5_D,geolu5_dash)+geolu5_r(cx-9,cy-30,18,30,'#1f4f9a')+geolu5_r(cx-9,cy,18,30,'#c02d3c')+geolu5_t(cx,cy-12,'S',{c:'#fff'})+geolu5_t(cx,cy+20,'N',{c:'#fff'});
+ /* field arrows at latitude: direction (north, down) = (cos, 2 sin) */
+ [0,49,90,-49].forEach(l=>{const a=geolu5_rad(l),px=cx+R*Math.cos(a),py=cy-R*Math.sin(a),n=[-Math.sin(a),-Math.cos(a)],d=[-Math.cos(a),Math.sin(a)],vx=Math.cos(a)*n[0]+2*Math.sin(a)*d[0],vy=Math.cos(a)*n[1]+2*Math.sin(a)*d[1],m=Math.hypot(vx,vy);s+=arrow(px-vx/m*15,py-vy/m*15,px+vx/m*15,py+vy/m*15,geolu5_R,3)+geolu5_c(px,py,3,'#ffc93c',1)});
+ s+=geolu5_t(cx+R+20,cy+4,'I = 0°',{a:'start',halo:1})+geolu5_t(238,72,'49°N: I ≈ 67°',{a:'start',halo:1})+geolu5_t(cx+30,44,'pole: 90°',{a:'start',halo:1})+geolu5_t(cx,283,'red arrows: field direction at the surface',{s:10,c:geolu5_D});S('geolu5_dip',s)}
+
+/* stripes: half rate 30 km/Ma, 1 Ma = 44 px each side */
+{let s=bg(260);const k=44,X=(a,side)=>180+side*a*k;
+ const N=[[0,.78],[.99,1.07],[1.78,1.95],[2.58,3.6]];
+ [-1,1].forEach(d=>{const x=Math.min(X(0,d),X(3.7,d));s+=geolu5_r(x,104,3.7*k,70,'#e8ecf2',0,0);N.forEach(([a,b])=>{s+=geolu5_r(Math.min(X(a,d),X(b,d)),104,(b-a)*k,70,'#3a4256',0,0)})});
+ s+=geolu5_r(X(3.7,-1),104,7.4*k,70,'none',0,1.8)+geolu5_p('M180 96V182','none',3,geolu5_R)+geolu5_t(180,92,'ridge',{c:geolu5_R})+arrow(150,196,60,196)+arrow(210,196,300,196);
+ [0,1,2,3].forEach(a=>[-1,1].forEach(d=>{if(a||d>0)s+=geolu5_p(`M${X(a,d)} 208v5`,'none',1.4)+geolu5_t(X(a,d),224,a,{s:10})}));
+ s+=geolu5_p(`M${X(3.6,-1)} 208H${X(3.6,1)}`,'none',1.4)+geolu5_t(180,240,'age (million years)',{s:10});
+ /* magnetic profile */
+ const a=[];for(let x=X(3.6,-1);x<=X(3.6,1);x+=2){let v=0;for(let j=-6;j<=6;j+=3){const ag=Math.abs(x+j-180)/k;v+=N.some(([p,q])=>ag>=p&&ag<=q)?1:-1}a.push([x,48-v*4])}
+ s+=geolu5_p(geolu5_line(a),'none',2.5,geolu5_B)+geolu5_t(14,16,'ship reading: up = stronger field',{a:'start'})+geolu5_t(14,252,'dark: normal field · pale: reversed',{a:'start',s:10,c:geolu5_D});S('geolu5_stripes',s)}
+
+/* ore body: top 81 m, R 69, centre 150 */
+{const k=.6;let s=bg(170,'#f3e2c0')+geolu5_p('M0 30H360','none',2.5);const cy=30+150*k,r=69*k;
+ s+=geolu5_c(180,cy,r,'#7a4a3a')+geolu5_p(`M180 30V${cy}`,'none',1.5,geolu5_K,geolu5_dash)+geolu5_p(`M262 30V${cy-r}M256 ${cy-r}H268`,'none',2,geolu5_R)+geolu5_p(`M180 ${cy-r}H262`,'none',1.2,geolu5_D,geolu5_dash);
+ s+=geolu5_t(270,30+40*k+4,'top ?',{a:'start',c:geolu5_R})+geolu5_t(174,62,'z ?',{a:'end'})+geolu5_sensor(180,30)+geolu5_sensor(180+115*k,30,'#fff')+geolu5_t(180+115*k,18,'half peak')+geolu5_t(180,18,'peak')+geolu5_t(12,160,'ore ball under the survey line',{a:'start',s:10,c:geolu5_D});S('geolu5_ore',s)}
+
+/* subduction cartoon under BC */
+{let s=bg(210,'#eaf6fd')+`<rect x="0" y="50" width="110" height="16" fill="#8fc7ea"/>`;
+ s+=geolu5_p('M0 66H110L125 58 165 40 190 66 215 62 240 56 262 16 280 56 360 54V205H0Z','#e8b48a',1.5);
+ s+=geolu5_p('M0 66H112Q200 100 250 140T345 200L322 205Q270 170 230 146T108 88H0Z','#6b7280',1.8);
+ s+=geolu5_p('M262 56Q268 100 260 144','none',4,geolu5_R,geolu5_dash);
+ [[120,70],[150,84],[185,100],[215,120],[245,142],[275,164]].forEach(([x,y])=>s+=geolu5_c(x,y+4,4,'#ffc93c',1.2));
+ s+=arrow(30,77,95,77,'#fff',3)+geolu5_t(8,44,'Pacific',{a:'start'})+geolu5_t(150,32,'Vancouver Island')+geolu5_t(262,12,'volcano')+geolu5_t(345,48,'mainland',{a:'end'})+geolu5_t(20,108,'Juan de Fuca plate',{a:'start'})+geolu5_t(300,120,'magma rises',{c:geolu5_R,halo:1})+geolu5_t(120,150,'dots: quakes',{halo:1})+geolu5_t(190,186,'about 100 km',{a:'end',s:10})+arrow(195,182,252,152,geolu5_D,1.5)+geolu5_t(10,200,'W',{a:'start',s:13})+geolu5_t(350,20,'E',{a:'end',s:13});S('geolu5_slab',s)}
+
+/* summary flow */
+{const box=(x,y,a,b,f)=>geolu5_r(x,y,104,44,f,8)+geolu5_t(x+52,y+19,a)+geolu5_t(x+52,y+34,b,{s:10,w:600});
+ S('geolu5_sum',bg(170)+box(8,12,'arrival times','a stopwatch','#ffd0a8')+box(128,12,'speeds','v from slopes','#ffe48a')+box(248,12,'layers','depth, Moho','#f3b7b0')+box(248,108,'gravity','density','#e3d3ee')+box(128,108,'magnetism','old field','#cfe0fa')+box(8,108,'one model','fits them all','#d9efc9')+arrow(113,34,126,34)+arrow(233,34,246,34)+arrow(300,58,300,105)+arrow(247,130,234,130)+arrow(127,130,114,130))}
+
+S('geolu5_clear',`${toonAt('j','cheer',100,10,1.2)}${toonAt('d','happy',170,10,1.2)}<g fill="#ffc93c" stroke="${geolu5_K}" stroke-width="2">${[[40,40],[70,80],[290,35],[320,80]].map(([x,y])=>`<path d="M${x} ${y-14}l4 9 10 1-8 7 3 10-9-6-9 6 3-10-8-7 10-1z"/>`).join('')}</g>`);
+</script>
+</body>
+</html>

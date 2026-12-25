@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Geology U6: Plate tectonics in depth</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=STIX+Two+Text:ital,wght@0,500;1,500&family=Bangers&display=swap">
+<link rel="stylesheet" href="book.css">
+<style>
+/* this chapter only (shared look: book.css) */
+.cover{background:linear-gradient(160deg,#1c2f4a,#7a3d3d 58%,#ffb86b)}
+.mapc em{margin-left:auto;color:var(--dim);font-style:normal;white-space:nowrap}
+.mapc b i{font-style:normal}
+.tblx td,.tblx th{font-family:Inter,sans-serif;font-size:13px}
+.together .blank,.picks button{font-family:Inter,sans-serif;font-size:14px}
+.pg p.t{font-size:15px}
+.board p{margin-top:8px}
+.ex h4 .m,.ex h4 .m span{color:inherit;font-weight:inherit;margin:0}
+.geolu6go{font-size:13px;font-weight:700}
+</style>
+</head>
+<body>
+<div id="book">
+
+<!-- 1 -->
+<section class="pg" data-t="Cover">
+ <div class="cm cover">
+  <span class="six">U6</span>
+  <span class="ep">GEOLOGY · UNIVERSITY YEAR 1<br>EARTH STRUCTURE</span>
+  <h1>Plate<br>tectonics<br>in depth</h1>
+  <p style="color:#fff;font-weight:700">The engine under BC</p>
+  <svg class="fig" viewBox="0 0 360 180" id="geolu6_cover"></svg>
+ </div>
+ <div class="quote">The Rockies are high. You would expect a thick root of crust under them. Seismic waves find a fairly flat, thin crust instead. So what holds them up?<small>You will find out in Episode 2.</small></div>
+ <div class="cast">
+  <div><svg viewBox="0 0 80 80" data-who="j" data-mood="happy"></svg><span><b>Jun</b><br>Knows the plates. Now wants numbers.</span></div>
+  <div><svg viewBox="0 0 80 80" data-who="d" data-mood="point"></svg><span><b>Professor Delta</b><br>A cat shaped like Δ, the sign for “change”. Plates change slowly.</span></div>
+ </div>
+ <div class="mapc">
+  <div><b>?</b><span>Get ready</span><em data-go="Get ready"></em></div>
+  <div><b>01</b><span>Subduction zones</span><em data-go="01"></em></div>
+  <div><b><i style="color:var(--blue)">⚙</i></b><span>Tech tool: cool a plate</span><em data-go="Tech"></em></div>
+  <div><b>02</b><span>Mountain building</span><em data-go="02"></em></div>
+  <div><b><i style="color:var(--teal)">✎</i></b><span>Together: draw the arc</span><em data-go="Together"></em></div>
+  <div><b><i style="color:var(--coral)">✦</i></b><span>Explore: the Big One</span><em data-go="Explore"></em></div>
+  <div><b><i style="color:var(--violet)">✔</i></b><span>Review and boss battle</span><em data-go="Review"></em></div>
+  <div><b><i style="color:var(--violet)">★</i></b><span>Milestone 4</span><em data-go="Milestone"></em></div>
+ </div>
+ <p style="font-size:13.5px;text-align:center"><a href="geolu5.html">← Chapter U5: geophysics</a> · <a href="geolu4.html">U4: structures</a> · <a href="geol8.html">Geology 12: plates and layers</a></p>
+ <div class="hint">Swipe left or tap Next →</div>
+</section>
+
+<!-- 2 -->
+<section class="pg" data-t="Get ready">
+ <div class="cm"><span class="nar">The last chapter of Year 1</span>
+  <div class="say j" data-mood="proud"><div>Plates move. The sea floor sinks. Done!</div></div>
+  <div class="say d" data-mood="point"><div>Now ask <b>how cold, how deep, how fast</b>. Six checks first.</div></div></div>
+ <div class="ready"><div class="from">Geology 12 · boundaries</div><h4>1 &nbsp;What happens at a subduction zone?</h4><div class="part"><button class="reveal" data-a="One plate sinks under another and is returned to the mantle.">Show answer</button> <a class="geolu6go" href="geol8.html#p11">Rusty?</a></div></div>
+ <div class="ready"><div class="from">Geology 12 · magma</div><h4>2 &nbsp;Name one way to melt hot rock without adding heat.</h4><div class="part"><button class="reveal" data-a="Lower the pressure, or add water (flux melting).">Show answer</button> <a class="geolu6go" href="geol8.html#p17">Rusty?</a></div></div>
+ <div class="ready"><div class="from">Geology 12 · BC</div><h4>3 &nbsp;What is a terrane?</h4><div class="part"><button class="reveal" data-a="A block of crust with its own history, now joined to a continent.">Show answer</button> <a class="geolu6go" href="geol8.html#p19">Rusty?</a></div></div>
+ <div class="ready"><div class="from">Geology 12 · floating crust</div><h4>4 &nbsp;What is isostasy?</h4><div class="part"><button class="reveal" data-a="The crust floats in balance on the denser mantle, like a block of wood in water.">Show answer</button> <a class="geolu6go" href="geol8.html#p20">Rusty?</a></div></div>
+ <div class="ready"><div class="from">Calculus · integrals</div><h4>5 &nbsp;Why is a weight “density × g × thickness” added up with an integral?</h4><div class="part"><button class="reveal" data-a="Density can change with depth, so add thin slices: #∫ρ g dz#.">Show answer</button> <a class="geolu6go" href="w10.html#p12">Rusty?</a></div></div>
+ <div class="ready"><div class="from">Geology U4 · faults</div><h4>6 &nbsp;Which fault stacks one slab of rock on top of another?</h4><div class="part"><button class="reveal" data-a="A reverse or thrust fault. It shortens the crust.">Show answer</button> <a class="geolu6go" href="geolu4.html#p17">Rusty?</a></div></div>
+</section>
+
+<!-- 3 -->
+<section class="pg" data-t="01 Subduction zones" data-ep="1">
+ <div class="strip"><div class="n">01</div><div><small>Episode 1 <span class="stars" data-ep="1"></span></small><h1>Subduction zones</h1></div></div>
+ <div class="goal"><b>Learning<br>goal</b><div>Explain why cold sea floor sinks, work out where the volcanoes appear, and estimate the size of a great earthquake.</div></div>
+ <p class="lead">Off the BC coast a plate is sliding under us. It makes our volcanoes, and it stores energy for a great quake.</p>
+ <div class="cm"><span class="nar">On the SkyTrain, looking north to the mountains</span>
+  <svg class="fig" viewBox="0 0 360 150" id="geolu6_train"></svg>
+  <div class="say j" data-mood="wow"><div>Mount Garibaldi is a volcano? It is just behind Vancouver!</div></div>
+  <div class="say d" data-mood="point"><div>About 80 km north. It sits there for a reason you can <b>calculate</b>.</div></div></div>
+ <div class="think"><div class="tag">Think first</div>
+  <div class="q"><b>1</b><div>Hot soup cools from the top. Which part of new sea floor cools first? <button class="reveal" data-a="The top, which touches the cold ocean. The cold layer then grows downward.">Answer</button></div></div>
+  <div class="q"><b>2</b><div>Cold things are usually denser. What could a very old, cold plate want to do? <button class="reveal" data-a="Sink into the hotter mantle below.">Answer</button></div></div></div>
+</section>
+
+<!-- 4 -->
+<section class="pg" data-t="01 Anatomy of a zone" data-ep="1">
+ <h2 class="sec">The parts of a subduction zone</h2>
+ <svg class="fig" viewBox="0 0 360 230" id="geolu6_anat"></svg>
+ <div class="cap">Cartoon of an ocean plate sinking under a continent. Not to scale.</div>
+ <div class="board"><h4>Exact definitions</h4>
+  <b style="color:#ffe48a">Lithosphere</b>: the stiff outer layer (crust plus the cold top of the mantle) that moves as a plate.<br>
+  <b style="color:#ffe48a">Slab</b>: the part of a plate that has sunk into the mantle.<br>
+  <b style="color:#ffe48a">Trench</b>: the line where the plate bends down.<br>
+  <b style="color:#ffe48a">Accretionary wedge</b>: sediment scraped off the sinking plate and piled up.<br>
+  <b style="color:#ffe48a">Forearc / arc / back-arc</b>: the land before, on, and behind the line of volcanoes.<br>
+  <b style="color:#ffe48a">Mantle wedge</b>: the mantle between slab and upper plate.</div>
+ <div class="side tip"><b>Who melts?</b><span>Water leaves the slab as heat and pressure change its minerals. It lowers the melting point of the <b>wedge</b> above. Most of the magma comes from the wedge.</span></div>
+</section>
+
+<!-- 5 -->
+<section class="pg" data-t="01 How we know: the slab" data-ep="1">
+ <h2 class="sec">How we know there is a slab</h2>
+ <p class="t"><b>Quakes.</b> Earthquake foci (the starting points) line up along a tilted sheet. This is the <b>Wadati–Benioff zone</b>.</p>
+ <svg class="fig" viewBox="0 0 360 210" id="geolu6_wb"></svg>
+ <div class="cap">Made-up foci for a generic zone (Cascadia's slab quakes stop shallower). Plot depth against distance and the slab appears.</div>
+ <p class="t"><b>Seismic tomography.</b> Waves travel faster through cold rock. Timing many quakes gives a 3D picture: a fast, cold sheet dipping into the mantle.</p>
+ <p class="t"><b>Heat flow.</b> Low heat over the forearc (the cold slab chills it), high heat behind the arc.</p>
+ <table class="tbl tblx"><tr><th>zone</th><th>deepest quakes</th><th>plate age at trench</th></tr>
+  <tr><td>Cascadia (off BC)</td><td>mostly above 60 to 80 km</td><td>about 5 to 10 Myr</td></tr>
+  <tr><td>Japan trench</td><td>about 600 km and more</td><td>about 130 Myr</td></tr></table>
+ <div class="cap">Myr = million years. Rounded values.</div>
+ <div class="cm"><div class="say j" data-mood="think"><div>Old plate, deep quakes. Young plate, shallow quakes. Is age the key?</div></div>
+  <div class="say d" data-mood="happy"><div>Age sets temperature. Let us calculate it.</div></div></div>
+</section>
+
+<!-- 6 -->
+<section class="pg" data-t="01 How cold is the plate?" data-ep="1">
+ <h2 class="sec">A plate cools like a hot slab of rock</h2>
+ <p class="t">New sea floor starts hot (about <m>T_m</m> = 1300 °C) with cold water on top (0 °C). Heat leaks out upward by conduction. The temperature <m>T(z, t)</m> at depth <m>z</m> and age <m>t</m> obeys the <b>heat equation</b>, built from <a href="u9.html#p11">partial derivatives</a>:</p>
+ <span class="m eq">\frac{∂T}{∂t} = κ \frac{∂^2 T}{∂z^2}</span>
+ <p class="t"><m>κ</m> (kappa) is the <b>thermal diffusivity</b>, about 10⁻⁶ m²/s for rock. In words: a spot warms or cools when the temperature curve there is bent.</p>
+ <div class="board"><h4>The solution (half-space cooling)</h4>
+  <span class="m eq">T = T_m erf(η), η = \frac{z}{2\sqrt{κt}}</span>
+  <small><m>erf</m>, the “error function”, is <m>erf(η) = \frac{2}{\sqrt{π}} ∫_0^η e^{−s^2} ds</m>. It climbs from 0 to 1.</small></div>
+ <div class="proof"><h4>Why it works: differentiate</h4><ol>
+  <li>Chain rule: <m>\frac{∂T}{∂t} = T_m \frac{2}{\sqrt{π}} e^{−η^2} (−\frac{η}{2t})</m></li>
+  <li>Differentiate twice in <m>z</m>: <m>\frac{∂^2 T}{∂z^2} = T_m \frac{2}{\sqrt{π}} e^{−η^2} (−\frac{2η}{4κt})</m></li>
+  <li>Multiply line 2 by <m>κ</m>. It equals line 1.</li></ol><div class="qed">∎</div></div>
+ <svg class="fig" viewBox="0 0 360 230" id="geolu6_cool"></svg>
+ <div class="cap">Temperature with depth for three plate ages (<m>κ</m> = 10⁻⁶ m²/s).</div>
+</section>
+
+<!-- 7 -->
+<section class="pg" data-t="01 Thick, heavy, sinking" data-ep="1">
+ <h2 class="sec">Three results you can use</h2>
+ <div class="board"><h4>Plate of age t</h4>
+  <p><b style="color:#ffe48a">Thickness</b> (where <m>T = 0.9 T_m</m>, so <m>η ≈ 1.16</m>): <m>z_L ≈ 2.32\sqrt{κt}</m></p>
+  <p><b style="color:#ffe48a">Surface heat flow</b>: <m>q = \frac{k T_m}{\sqrt{πκt}}</m>, with conductivity <m>k</m> ≈ 3.3 W/m/K</p>
+  <p><b style="color:#ffe48a">Sea depth</b> (fit to real oceans, up to about 70 Myr): <m>d ≈ 2.5 + 0.35\sqrt{t}</m> km, <m>t</m> in Myr</p></div>
+ <p class="t">All three follow <m>\sqrt{t}</m>. In friendly units, <m>z_L ≈ 13 \sqrt{t}</m> km and <m>q ≈ 431 ÷ \sqrt{t}</m> mW/m², with <m>t</m> in Myr.</p>
+ <h2 class="sec">Why the slab sinks</h2>
+ <p class="t">Cold mantle is denser: <m>ρ(T) = ρ_m [1 + α (T_m − T)]</m>. But oceanic crust is light. The extra mass <m>M</m> on one square metre of plate, compared with plain hot mantle, is:</p>
+ <span class="m eq">M = ρ_m α T_m 2\sqrt{\frac{κt}{π}} − (ρ_m − ρ_c) h_c</span>
+ <p class="t">The first term is the integral of the extra density, <m>∫_0^∞ ρ_m α (T_m − T) dz</m>. With <m>ρ_m</m> = 3300, <m>ρ_c</m> = 2900 kg/m³, <m>α</m> = 3 × 10⁻⁵ per K, crust <m>h_c</m> = 7 km:</p>
+ <svg class="fig" viewBox="0 0 360 190" id="geolu6_buoy"></svg>
+ <div class="see"><b>See</b> In this simple model a plate older than about 12 Myr is heavier than the mantle below, so it can sink on its own. Real plates have extra layers, so treat 12 Myr as rough. Cascadia's plate is young: nearly neutral, warm, and slow to sink steeply.</div>
+</section>
+
+<!-- 8 tool -->
+<section class="pg tool" data-t="Tech tool: cool a plate" data-ep="1">
+ <div class="strip"><div class="n">⚙</div><div><small>Simulation</small><h1>Cool a plate</h1></div></div>
+ <p class="t">Slide the age, speed and slab dip. Same model as the last two pages.</p>
+ <svg class="fig" viewBox="0 0 360 200" id="geolu6_sim"></svg>
+ <label for="geolu6A">plate age at trench: <span id="geolu6Av">8</span> Myr</label>
+ <input type="range" id="geolu6A" min="1" max="150" step="1" value="8">
+ <label for="geolu6V">convergence speed: <span id="geolu6Vv">4</span> cm/yr</label>
+ <input type="range" id="geolu6V" min="1" max="10" step="1" value="4">
+ <label for="geolu6D">slab dip: <span id="geolu6Dv">20</span>°</label>
+ <input type="range" id="geolu6D" min="10" max="70" step="5" value="20">
+ <div class="read">
+  <div>thickness z<sub>L</sub><b id="geolu6Z"></b></div>
+  <div>heat flow q<b id="geolu6Q"></b></div>
+  <div>sea depth<b id="geolu6S"></b></div>
+  <div>versus mantle<b id="geolu6B"></b></div>
+  <div>sinking speed v sin δ<b id="geolu6W"></b></div>
+  <div>thermal number Φ<b id="geolu6F"></b></div></div>
+ <div class="side"><b>Φ</b><span>The <b>thermal parameter</b> <m>Φ = age × v sin δ</m> (in km). A large Φ means the slab's centre stays cold to great depth. Deep quakes, 300 km and below, mostly need Φ of several thousand km.</span></div>
+ <div class="cm"><div class="say j" data-mood="wow"><div>Old and fast: Φ explodes. That is Japan.</div></div></div>
+</section>
+
+<!-- 9 -->
+<section class="pg" data-t="01 Arc and megathrust" data-ep="1">
+ <h2 class="sec">Where do the volcanoes go?</h2>
+ <p class="t">Much of the water leaves the slab by the time it is roughly <b>100 km</b> deep. So the arc sits above that point. For a straight slab with dip <m>δ</m>:</p>
+ <span class="m eq">distance from trench = \frac{100}{tan δ} km</span>
+ <svg class="fig" viewBox="0 0 360 170" id="geolu6_arc"></svg>
+ <div class="cap">Steeper slab, arc closer to the trench.</div>
+ <h2 class="sec">The megathrust</h2>
+ <p class="t">The big fault between the two plates is the <b>megathrust</b>. Its shallow part is <b>locked</b> by friction. The plates keep moving, so the upper plate bends like a ruler. When it slips, the sea floor jumps: a great earthquake and a <b>tsunami</b>.</p>
+ <svg class="fig" viewBox="0 0 360 180" id="geolu6_lock"></svg>
+ <p class="t">The size of a quake comes from its <b>seismic moment</b> <m>M_0 = μ A D</m> (stiffness × fault area × slip), turned into <b>moment magnitude</b>:</p>
+ <span class="m eq">M_w = \frac{2}{3} (log_{10} M_0 − 9.1)</span>
+ <div class="side tip"><b>History</b><span>Cascadia's last great quake was on 26 January 1700, about magnitude 9. Japanese records of a tsunami with no local quake, and drowned coastal forests, fix the date.</span></div>
+</section>
+
+<!-- 10 -->
+<section class="pg" data-t="01 Examples 1–3" data-ep="1">
+ <div class="ex"><h4><span>Example 1</span>How thick is a plate 9 Myr old, and one 100 Myr old?</h4><div class="sol">
+  <b>Solution</b><m>z_L ≈ 13 \sqrt{t}</m> km: <m>13 × 3 = 39</m> and <m>13 × 10 = 130</m>.
+  <span class="why">Thickness grows with the square root of age.</span>
+  Age is 11 times bigger, thickness only 3.3 times.
+  <span class="why">√(100 ÷ 9) ≈ 3.3.</span>
+  <div class="ans">about 39 km and 130 km</div></div></div>
+ <div class="ex"><h4><span>Example 2</span>A slab dips 18°. How far from the trench is the arc?</h4><div class="sol">
+  <b>Solution</b>Distance <m>= 100 ÷ tan 18° = 100 ÷ 0.325 ≈ 308</m> km.
+  <span class="why">Slab depth 100 km under the volcanoes.</span>
+  <span class="why">This matches the roughly 300 km from the Cascadia trench to the Garibaldi volcanoes.</span>
+  <div class="ans">about 310 km</div></div></div>
+ <div class="ex"><h4><span>Example 3</span>A locked zone is 1000 km long and 100 km wide. It slips 13 m. Take <m>μ</m> = 3 × 10¹⁰ Pa. Find <m>M_w</m>.</h4><div class="sol">
+  <b>Solution</b><m>A = 10^6 × 10^5 = 10^{11}</m> m².
+  <span class="why">Change kilometres into metres first.</span>
+  <m>M_0 = 3 × 10^{10} × 10^{11} × 13 = 3.9 × 10^{22}</m> N·m
+  <span class="why">M₀ = μAD.</span>
+  <m>M_w = \frac{2}{3}(22.59 − 9.1) ≈ 9.0</m>
+  <span class="why">log₁₀(3.9 × 10²²) = 22.59.</span>
+  <div class="ans">about magnitude 9. Slip 13 m = 4 cm/yr × 325 years.</div></div></div>
+</section>
+
+<!-- 11 -->
+<section class="pg" data-t="01 Practice and mistakes" data-ep="1">
+ <div class="prob"><h4>Problem set 1</h4><div class="parts">
+  <div class="part">(1) Heat flow over sea floor 4 Myr old? <button class="reveal" data-a="#431 ÷ \sqrt{4} ≈ 215# mW/m².">Answer</button></div>
+  <div class="part">(2) Sea depth over sea floor 16 Myr old? <button class="reveal" data-a="#2.5 + 0.35 × 4 = 3.9# km.">Answer</button></div>
+  <div class="part">(3) A slab dips 45°. Trench to arc distance? <button class="reveal" data-a="#100 ÷ tan 45° = 100# km.">Answer</button></div>
+  <div class="part">(4) Plates converge 80 km per Myr, dip 30°. How long to sink to 100 km depth? <button class="reveal" data-a="Down-speed #80 sin 30° = 40# km/Myr, so #100 ÷ 40 = 2.5# Myr.">Answer</button></div>
+  <div class="part">(5) Locked for 500 years at 4 cm/yr. Slip stored? <button class="reveal" data-a="#500 × 0.04 = 20# m, if it is all released at once.">Answer</button></div></div></div>
+ <div class="cm"><span class="nar">Jun explains a volcano</span>
+  <div class="say j" data-mood="proud"><div>The sinking plate gets hot and melts into lava. Easy.</div></div>
+  <div class="say d shout" data-mood="facepalm"><div><span class="sfx">Drip!</span> The slab mostly gives off <b>water</b>. The wedge melts.</div></div></div>
+ <div class="warn"><h4>Common mistake: “the slab melts”</h4>
+  <p class="no">Volcanoes are made of melted sea floor.</p>
+  <p class="yes">Water from the slab lowers the melting point of the mantle wedge, and that melts.</p>
+  <p style="font-size:14.5px">Tiny check: ridge basalt needs no slab at all, and arc lava carries extra water and elements that travel with water. <b>Rule:</b> slab gives water, wedge gives magma. (Very young, hot slabs can melt a little.)</p></div>
+ <div class="further"><div class="tag">Think further</div>
+  <p>Why do slab quakes under Cascadia stop by about 60 to 80 km, while Japan's reach over 600 km?</p>
+  <div class="part"><button class="reveal" data-a="Cascadia's plate is young, thin and warm, and it sinks slowly, so it heats up quickly (small Φ). Japan's is old, cold and fast, so its core stays brittle and cold much deeper.">Show idea</button></div></div>
+</section>
+
+<!-- 12 -->
+<section class="pg" data-t="02 Mountain building" data-ep="2">
+ <div class="strip"><div class="n">02</div><div><small>Episode 2 <span class="stars" data-ep="2"></span></small><h1>Mountain building</h1></div></div>
+ <div class="goal"><b>Learning<br>goal</b><div>Explain how mountains are built and held up, do the floating sum (isostasy), and tell BC's terrane story.</div></div>
+ <p class="lead">Mountain building is called <b>orogeny</b>. BC is a fine example: it was built piece by piece.</p>
+ <div class="cm"><span class="nar">A chairlift above Whistler</span>
+  <svg class="fig" viewBox="0 0 360 150" id="geolu6_lift"></svg>
+  <div class="say j" data-mood="wow"><div>Peaks in every direction. Was this always here?</div></div>
+  <div class="say d" data-mood="point"><div>Much of the land west of the Rockies arrived from somewhere else.</div></div></div>
+ <div class="think"><div class="tag">Think first</div>
+  <div class="q"><b>1</b><div>Push a rug against a wall. What happens to its height and length? <button class="reveal" data-a="It gets shorter and piles up higher. Crust does the same.">Answer</button></div></div>
+  <div class="q"><b>2</b><div>Put a thicker wooden block in water. Does its bottom sit deeper? <button class="reveal" data-a="Yes, and its top stands higher too. That is the idea of a mountain root.">Answer</button></div></div></div>
+</section>
+
+<!-- 13 -->
+<section class="pg" data-t="02 Ways to build" data-ep="2">
+ <h2 class="sec">Four ways to build mountains</h2>
+ <svg class="fig" viewBox="0 0 360 260" id="geolu6_ways"></svg>
+ <div class="board"><h4>Exact definitions</h4>
+  <b style="color:#ffe48a">Arc magmatism</b>: magma adds new rock to the crust above a slab.<br>
+  <b style="color:#ffe48a">Accretion</b>: a terrane or sea-floor sediment is added to the edge of a continent.<br>
+  <b style="color:#ffe48a">Fold and thrust belt</b>: layers squeezed, folded and stacked on gently sloping faults.<br>
+  <b style="color:#ffe48a">Collision</b>: two continents meet; neither sinks easily, so the crust doubles.<br>
+  <b style="color:#ffe48a">Foreland basin</b>: a dip made where the weight of the stacked sheets bends the plate. Sediment fills it.</div>
+ <table class="tbl tblx"><tr><th>mountains</th><th>main way</th></tr>
+  <tr><td>Garibaldi volcanoes</td><td>arc magmatism</td></tr>
+  <tr><td>Coast Mountains</td><td>old arc granite, then later uplift</td></tr>
+  <tr><td>Rockies</td><td>fold and thrust belt</td></tr>
+  <tr><td>Himalaya</td><td>collision</td></tr></table>
+</section>
+
+<!-- 14 -->
+<section class="pg" data-t="02 Floating mountains" data-ep="2">
+ <h2 class="sec">Floating mountains: isostasy</h2>
+ <p class="t">Deep down, solid mantle creeps over millions of years. So below a certain <b>depth of compensation</b> every column weighs the same:</p>
+ <span class="m eq">∫_0^D ρ(z) g dz = same everywhere</span>
+ <svg class="fig" viewBox="0 0 360 230" id="geolu6_iso"></svg>
+ <div class="proof"><h4>Airy's model: thicker crust, deeper root</h4><ol>
+  <li>A mountain of height <m>h</m> has an extra root <m>r</m>. Crust density <m>ρ_c</m> = 2700, mantle <m>ρ_m</m> = 3300 kg/m³.</li>
+  <li>Cancel <m>g</m> and the shared parts: <m>ρ_c (h + r) = ρ_m r</m></li>
+  <li>So <m>r = \frac{ρ_c h}{ρ_m − ρ_c} = 4.5 h</m></li></ol><div class="qed">∎</div></div>
+ <div class="box"><h4>Another way: Pratt's model</h4><div style="font-size:15px">Columns reach the same depth but have different densities. A lighter (or hotter) column stands taller. Real mountains can use both.</div></div>
+ <div class="side tip"><b>Surprise</b><span>Deep seismic surveys (the Lithoprobe project) found that much of the southern Canadian Cordillera has a fairly flat Moho about 33 to 36 km down. The high land is held up mainly by <b>hot, light mantle</b> below, not by a deep root. This is thermal isostasy.</span></div>
+</section>
+
+<!-- 15 -->
+<section class="pg" data-t="02 Erosion and rebound" data-ep="2">
+ <h2 class="sec">Why mountains take so long to vanish</h2>
+ <p class="t">Erode a thickness <m>E</m> off the top. The root floats up by <m>E ρ_c / ρ_m</m>. The surface falls only</p>
+ <span class="m eq">drop = E (1 − \frac{ρ_c}{ρ_m}) ≈ 0.18 E</span>
+ <p class="t">Now let erosion be faster on taller land: rock removed per Myr is <m>h / τ</m>, where <m>τ</m> (tau) is a time constant. Then the height obeys</p>
+ <span class="m eq">\frac{dh}{dt} = −(1 − \frac{ρ_c}{ρ_m}) \frac{h}{τ}</span>
+ <p class="t">The solution is <a href="w2.html#p19">exponential decay</a>: <m>h = h_0 e^{−t/τ′}</m> with <m>τ′ = \frac{τ ρ_m}{ρ_m − ρ_c} = 5.5 τ</m>.</p>
+ <svg class="fig" viewBox="0 0 360 200" id="geolu6_erode"></svg>
+ <div class="cap">Made-up <m>τ</m> = 10 Myr, starting height 3 km.</div>
+ <div class="see"><b>See</b> Without rebound the height would halve in <m>10 ln 2 ≈ 7</m> Myr. With rebound it takes <m>55 ln 2 ≈ 38</m> Myr. Rock from deep down slowly comes up: <b>exhumation</b>.</div>
+</section>
+
+<!-- 16 -->
+<section class="pg" data-t="02 How we know: rock clocks" data-ep="2">
+ <h2 class="sec">How we know mountains rose and wore down</h2>
+ <p class="t">Some minerals keep a radioactive clock that starts only when they cool below a <b>closure temperature</b> <m>T_c</m>. Rock cools as erosion brings it up.</p>
+ <svg class="fig" viewBox="0 0 360 232" id="geolu6_clock"></svg>
+ <table class="tbl tblx"><tr><th>clock</th><th>T_c (rough)</th></tr>
+  <tr><td>apatite fission track</td><td>110 °C</td></tr>
+  <tr><td>biotite K–Ar</td><td>300 °C</td></tr></table>
+ <span class="m eq">depth = \frac{T_c − T_s}{G}, rate = \frac{depth}{age}</span>
+ <p class="t"><m>G</m> is the <b>geothermal gradient</b> (often about 25 °C per km) and <m>T_s</m> the surface temperature. It assumes the gradient stayed steady.</p>
+ <p class="t">Other checks: <b>GPS</b> measures shortening and uplift today. <b>Fossils</b> and <b>magnetism</b> in rocks show where a terrane began. <b>Zircon</b> ages in sandstone show when two blocks began to share sand, so they had met.</p>
+</section>
+
+<!-- 17 -->
+<section class="pg" data-t="02 BC's terranes" data-ep="2">
+ <h2 class="sec">BC, assembled from pieces</h2>
+ <svg class="fig" viewBox="0 0 360 330" id="geolu6_map"></svg>
+ <div class="cap">Simplified map of the five belts. Real boundaries are far more ragged. The far northeast (Peace River country) is really the Interior Plains, shaded here with the Foreland.</div>
+ <table class="tbl tblx"><tr><th>belt (terranes)</th><th>story</th></tr>
+  <tr><td><b>Foreland</b></td><td>Old North American sea floor, thrust east: the Rockies</td></tr>
+  <tr><td><b>Omineca</b></td><td>Deep, heated rock where the first pieces squeezed against the old edge</td></tr>
+  <tr><td><b>Intermontane</b> (Stikinia, Quesnellia, Cache Creek)</td><td>Island arcs and ocean floor, joined about 180 million years ago</td></tr>
+  <tr><td><b>Coast</b></td><td>Granite from a long-lived arc</td></tr>
+  <tr><td><b>Insular</b> (Wrangellia, Alexander)</td><td>Arrived about 100 million years ago (timing debated). Small terranes, Pacific Rim and Crescent, came after, about 50 million years ago.</td></tr></table>
+ <div class="side"><b>Clue</b><span>Limestone in the Cache Creek terrane holds tiny fossils (fusulinids) of a kind known from Asia, unlike those of the old North American edge.</span></div>
+</section>
+
+<!-- 18 -->
+<section class="pg" data-t="02 A section across BC" data-ep="2">
+ <h2 class="sec">A slice from trench to Alberta</h2>
+ <svg class="fig" viewBox="0 0 360 250" id="geolu6_sec"></svg>
+ <div class="cap">Simplified and approximate. Vertical scale stretched about 3 times. Distances are rounded.</div>
+ <table class="tbl tblx"><tr><th>read it west to east</th></tr>
+  <tr><td>1 &nbsp;The Juan de Fuca plate dips under Vancouver Island.</td></tr>
+  <tr><td>2 &nbsp;Sediment and small terranes are stuck onto the edge.</td></tr>
+  <tr><td>3 &nbsp;The arc (Garibaldi belt) sits where the slab is about 100 km deep.</td></tr>
+  <tr><td>4 &nbsp;Behind the arc, hot mantle lifts the Interior.</td></tr>
+  <tr><td>5 &nbsp;Thrust sheets ride on a flat fault and make the Rockies.</td></tr></table>
+ <div class="cm"><div class="say j" data-mood="think"><div>So the Rockies stopped growing long ago, but the coast is still working?</div></div>
+  <div class="say d" data-mood="happy"><div>Yes. Thrusting in the Rockies ended roughly 55 to 50 million years ago. Cascadia is active now.</div></div></div>
+</section>
+
+<!-- 19 -->
+<section class="pg" data-t="02 Examples 4–6" data-ep="2">
+ <div class="ex"><h4><span>Example 4</span>Airy model: normal crust is 35 km. A range stands 3 km higher. How thick is the crust under it?</h4><div class="sol">
+  <b>Solution</b><m>r = 4.5 × 3 = 13.5</m> km.
+  <span class="why">Root from the floating sum.</span>
+  Total <m>= 35 + 3 + 13.5 = 51.5</m> km.
+  <span class="why">Normal crust + mountain + root.</span>
+  <div class="ans">51.5 km</div></div></div>
+ <div class="ex"><h4><span>Example 5</span>35 km crust is shortened by 30% and thickens evenly. How high does it float?</h4><div class="sol">
+  <b>Solution</b>New length is 0.70 of old, so thickness <m>= 35 ÷ 0.70 = 50</m> km.
+  <span class="why">Area of the slice is kept: thickness × length.</span>
+  Extra crust <m>= 15</m> km. Height <m>= 15 × (1 − \frac{2.7}{3.3}) ≈ 2.7</m> km.
+  <span class="why">The other 12.3 km go into the root.</span>
+  <div class="ans">about 2.7 km higher, before erosion</div></div></div>
+ <div class="ex"><h4><span>Example 6</span>Apatite at the surface has an age of 8 Myr. Gradient 25 °C/km, surface 10 °C. How fast was the rock exhumed?</h4><div class="sol">
+  <b>Solution</b>Depth <m>= \frac{110 − 10}{25} = 4</m> km.
+  <span class="why">Where the clock started.</span>
+  Rate <m>= 4 ÷ 8 = 0.5</m> km per Myr.
+  <span class="why">1 km per Myr is the same as 1 mm per year.</span>
+  <div class="ans">0.5 mm per year</div></div></div>
+</section>
+
+<!-- 20 -->
+<section class="pg" data-t="02 Practice and mistakes" data-ep="2">
+ <div class="prob"><h4>Problem set 2</h4><div class="parts">
+  <div class="part">(1) Root under a 1.0 km high plateau (Airy)? <button class="reveal" data-a="#4.5 × 1.0 = 4.5# km.">Answer</button></div>
+  <div class="part">(2) Erosion removes 11 km of rock. How much does the surface drop? <button class="reveal" data-a="#11 × (1 − \frac{2.7}{3.3}) = 2.0# km.">Answer</button></div>
+  <div class="part">(3) Crust of 30 km is shortened 40%. New thickness and extra height? <button class="reveal" data-a="#30 ÷ 0.60 = 50# km. Height #20 × 0.182 ≈ 3.6# km.">Answer</button></div>
+  <div class="part">(4) A terrane moves 3000 km at 6 cm/yr. How long? <button class="reveal" data-a="6 cm/yr is 60 km/Myr, so #3000 ÷ 60 = 50# Myr.">Answer</button></div>
+  <div class="part">(5) Which belt lies between the Insular and Intermontane belts? <button class="reveal" data-a="The Coast Belt, full of arc granite.">Answer</button></div></div></div>
+ <div class="cm"><span class="nar">Jun explains the Rockies</span>
+  <div class="say j" data-mood="proud"><div>High land means a deep root. So a huge root under Banff!</div></div>
+  <div class="say d shout" data-mood="sad"><div><span class="sfx">Meow no!</span> Check the seismic data before the formula.</div></div></div>
+ <div class="warn"><h4>Common mistake: “every high place has a deep root”</h4>
+  <p class="no">3 km of height must mean a 13.5 km deep root.</p>
+  <p class="yes">Height can come from a root (Airy), or from light, hot rock (Pratt, thermal), and a stiff plate can carry some weight by bending.</p>
+  <p style="font-size:14.5px">Tiny check: if the Moho is only about 35 km deep where the 4.5 × rule predicts <m>35 + 13.5 ≈ 48</m> km, the rule's assumption is wrong. <b>Rule:</b> a model is a guess; the Moho is measured.</p></div>
+ <div class="further"><div class="tag">Think further</div>
+  <p>Ice sheets covered BC about 20 000 years ago. What did their weight do, and what happened after they melted?</p>
+  <div class="part"><button class="reveal" data-a="The ice pushed the lithosphere down. After melting, the land rose again (glacial rebound). Its speed tells us how runny the mantle is.">Show idea</button></div></div>
+</section>
+
+<!-- 21 -->
+<section class="pg" data-t="Together: draw the arc" data-ep="2">
+ <div class="together"><div class="tag">Together</div>
+  <p><b>Goal:</b> find where to draw the volcano on a cross-section with a bent slab. Plan: depth at the bend, depth still needed, extra distance, total.</p>
+  <p style="font-size:14px">The slab dips 10° for the first 100 km from the trench (measured flat), then 30°. The arc sits above 100 km depth. (Made-up shape, Cascadia-like. <m>tan 10°</m> = 0.176, <m>tan 30°</m> = 0.577.)</p>
+  <p><b>1</b> Depth at the bend <m>= 100 × tan 10°</m> = <span class="blank" data-k="17.6 km" data-h="Depth is distance times tan of the dip."></span></p>
+  <p><b>2</b> Depth still needed <m>= 100 − 17.6</m> = <span class="blank" data-k="82.4 km" data-h="Take the depth you already have away from 100 km."></span></p>
+  <p><b>3</b> Extra flat distance <m>= 82.4 ÷ tan 30°</m> = <span class="blank" data-k="143 km" data-h="Divide by tan 30°, not multiply."></span></p>
+  <p><b>4</b> Trench to volcano <m>= 100 + 143</m> = <span class="blank" data-k="243 km" data-h="Add the first flat 100 km to step 3."></span></p>
+  <div class="picks"><button>143 km</button><button>48 km</button><button>17.6 km</button><button>173 km</button><button>243 km</button><button>82.4 km</button><button>57.7 km</button></div>
+  <p class="done">243 km. A straight 30° slab would have put it at 173 km: the flat start pushes the arc inland.</p></div>
+ <svg class="fig" viewBox="0 0 360 170" id="geolu6_bend"></svg>
+ <div class="further"><div class="tag">Think further</div>
+  <p>In some places the slab goes almost flat for hundreds of kilometres. What would you expect of the volcanoes there?</p>
+  <div class="part"><button class="reveal" data-a="The arc moves far inland or shuts off, because the slab does not reach the right depth with hot mantle above it. Parts of Peru show such a gap.">Show idea</button></div></div>
+</section>
+
+<!-- 22 -->
+<section class="pg explore" data-t="Explore: the Big One">
+ <div class="strip"><div class="n">✦</div><div><small>Explore &amp; connect · BC</small><h1>Seconds that matter</h1></div></div>
+ <p class="t">BC has an <b>earthquake early warning</b> system, run by Natural Resources Canada. Sensors feel the fast, weaker <b>P wave</b> first and send an alert before the slower, stronger <b>S wave</b> arrives.</p>
+ <svg class="fig" viewBox="0 0 360 200" id="geolu6_warn"></svg>
+ <div class="ex"><h4><span>Worked case</span>Made-up: quake starts 150 km from a city. A sensor is 30 km from the source. P travels 6 km/s, S 3.5 km/s. The system needs 5 s to decide. How long is the warning?</h4><div class="sol">
+  <b>Solution</b>Sensor feels P at <m>30 ÷ 6 = 5</m> s. Alert at <m>5 + 5 = 10</m> s.
+  <span class="why">Radio signals are almost instant.</span>
+  S reaches the city at <m>150 ÷ 3.5 ≈ 43</m> s.
+  <div class="ans">about 33 s: enough to drop, cover and hold on</div></div></div>
+ <div class="side"><b>Long memory</b><span>First Peoples accounts collected along the Cascadia coast describe great shaking and flooding, and researchers have compared them with the 1700 date (Ludwin and others, 2005, <i>Seismological Research Letters</i>).</span></div>
+ <div class="think"><div class="tag">Think first</div>
+  <div class="q"><b>1</b><div>Why is there almost no warning right above the source? <button class="reveal" data-a="The S wave arrives before the system has detected, decided and sent the alert.">Answer</button></div></div>
+  <div class="q"><b>2</b><div>On the coast, strong shaking lasts a long time. What should you do when it stops? <button class="reveal" data-a="Move to high ground right away: a tsunami can arrive within minutes. Do not wait for an official message.">Answer</button></div></div></div>
+</section>
+
+<!-- 23 -->
+<section class="pg review" data-t="Review: summary">
+ <div class="strip"><div class="n">✔</div><div><small>Chapter U6 · Plate tectonics in depth</small><h1>Review</h1></div></div>
+ <div class="board"><h4>Delta's summary</h4>
+  <p><m>T = T_m erf(\frac{z}{2\sqrt{κt}})</m></p>
+  <p><m>z_L ≈ 2.32\sqrt{κt}</m>, <m>q = \frac{k T_m}{\sqrt{πκt}}</m></p>
+  <p><m>Φ = age × v sin δ</m></p>
+  <p>arc distance <m>= \frac{100}{tan δ}</m> km</p>
+  <p><m>M_0 = μAD</m>, <m>M_w = \frac{2}{3}(log_{10} M_0 − 9.1)</m></p>
+  <p><m>r = \frac{ρ_c h}{ρ_m − ρ_c}</m>, <m>h = h_0 e^{−t/τ′}</m></p></div>
+ <svg class="fig" viewBox="0 0 360 170" id="geolu6_sum"></svg>
+ <div class="sum"><h4>Three things to keep</h4><p class="t"><span class="hl">age sets how cold and heavy a plate is</span>, <span class="hl">water from the slab makes arc magma</span>, <span class="hl">mountains float, and BC was assembled</span>.</p></div>
+ <div class="cm"><div class="say d" data-mood="point"><div>Seven warm-ups, then the <b>Boss</b>. Paper first.</div></div></div>
+</section>
+
+<!-- 24 -->
+<section class="pg review" data-t="Review: 1–7">
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>01 &nbsp;Under arc volcanoes, how deep is the slab?</h4>
+  <div class="mc">
+   <button data-r="Water is released into hot wedge mantle at about 100 km, so the arc sits above that depth.">about 100 km</button>
+   <button data-w="At 10 km the wedge above is far too cold to melt: with 25 °C per km that is only about 250 °C. Rule: arc above the 100 km slab depth.">about 10 km</button>
+   <button data-w="600 km is where the deepest quakes of old slabs occur, 6 times too deep for arc magma. Rule: arc above the 100 km slab depth.">about 600 km</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>02 &nbsp;Most arc magma comes from…</h4>
+  <div class="mc">
+   <button data-w="A slab is colder than its surroundings and mostly loses water. A 100% melted slab would leave no slab for quakes to trace. Rule: slab gives water, wedge gives magma.">the melted slab</button>
+   <button data-r="Water lowers the melting point of the hot mantle wedge.">the mantle wedge, helped by water</button>
+   <button data-w="The core's outer part is liquid iron about 2900 km down, nearly 30 times deeper than the slab at 100 km, and it is not rock. Rule: magma starts in mantle or crust.">the outer core</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>03 &nbsp;Estimate the thickness of a 25 Myr old plate.</h4>
+  <div class="part"><button class="reveal" data-a="#13 × \sqrt{25} = 65# km.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--teal)">Basic</span>04 &nbsp;Airy root under a 3.0 km mountain? (crust 2700, mantle 3300 kg/m³)</h4>
+  <div class="part"><button class="reveal" data-a="#r = 2700 × 3.0 ÷ 600 = 13.5# km.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>05 &nbsp;Sea floor gets 4 times older. Its heat flow…</h4>
+  <div class="mc">
+   <button data-w="You used 1/t. At 1 Myr q ≈ 431 and at 4 Myr q ≈ 215, not 108. Rule: q goes as 1 over √t.">drops to a quarter</button>
+   <button data-r="#q ∝ 1/\sqrt{t}#, and #\sqrt{4} = 2#.">halves</button>
+   <button data-w="Older plates have had longer to cool, so heat flow falls: 431 at 1 Myr, 215 at 4 Myr. Rule: q goes as 1 over √t.">doubles</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>06 &nbsp;Why does Japan's slab have much deeper quakes than Cascadia's?</h4>
+  <div class="mc">
+   <button data-w="Japan's plate is about 130 Myr old, roughly 15 times older than Cascadia's 8, and colder, not hotter. Rule: cold rock can still break.">it is hotter</button>
+   <button data-w="Higher friction is not what sets depth here. Φ = 130 × 90 × sin 45° ≈ 8300 km for Japan, only about 110 km for Cascadia. Rule: compare Φ.">its crust is rougher</button>
+   <button data-r="It is old and sinks fast: a large Φ keeps the core cold to great depth.">it is older, faster and colder</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:var(--blue)">Standard</span>07 &nbsp;Apatite age 10 Myr, gradient 20 °C/km, surface 10 °C. Exhumation rate?</h4>
+  <div class="part"><button class="reveal" data-a="Depth #(110 − 10) ÷ 20 = 5# km, rate #5 ÷ 10 = 0.5# mm per year.">Show solution</button></div></div>
+</section>
+
+<!-- 25 -->
+<section class="pg review boss" data-t="Review: boss battle">
+ <div class="strip"><div class="n">👊</div><div><small>Challenge · problems 08–14</small><h1>Boss battle</h1></div></div>
+ <div class="hp" data-hits="7">BOSS HP <i></i></div>
+ <div class="prob"><h4><span class="lvl" style="background:#7a2335">Boss</span>08 &nbsp;A straight slab dips 30°. Trench to arc?</h4>
+  <div class="mc">
+   <button data-w="You used sine: #100 ÷ sin 30° = 200#. That is the length down the slab, not along the ground. Rule: flat distance uses tan.">200 km</button>
+   <button data-r="#100 ÷ tan 30° ≈ 173# km.">173 km</button>
+   <button data-w="You multiplied: #100 × tan 30° ≈ 58#. Check: 58 km across at 30° reaches only 33 km deep. Rule: distance = depth ÷ tan.">58 km</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:#7a2335">Boss</span>09 &nbsp;Locked for 400 years at 3.5 cm/yr. Stored slip?</h4>
+  <div class="part"><button class="reveal" data-a="#400 × 0.035 = 14# m.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:#7a2335">Boss</span>10 &nbsp;35 km crust is shortened 20%. Airy height gained?</h4>
+  <div class="mc">
+   <button data-w="8.75 km is all the extra crust, #35 ÷ 0.8 − 35#. Most of it forms the root. Rule: height = extra × (1 − ρc/ρm).">8.8 km</button>
+   <button data-w="You took 20% of 35 = 7 km extra, giving #7 × 0.182 = 1.3#. Shortening 20% gives #35 ÷ 0.8 = 43.75# km. Rule: divide by the new length fraction.">1.3 km</button>
+   <button data-r="Extra #8.75# km, times #1 − 2.7/3.3 = 0.182#, is 1.6 km.">1.6 km</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:#7a2335">Boss</span>11 &nbsp;Show that <m>T_m erf(\frac{z}{2\sqrt{κt}})</m> has the right values at the surface and far below.</h4>
+  <div class="part"><button class="reveal" data-a="At #z = 0#, #η = 0# and #erf 0 = 0#: 0 °C. As #z → ∞#, #erf η → 1#: #T_m#. Also at #t → 0# every depth is at #T_m#: brand new sea floor.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:#7a2335">Boss</span>12 &nbsp;The southern Canadian Cordillera is high, but its crust is about 35 km. What mainly holds it up?</h4>
+  <div class="mc">
+   <button data-w="An Airy root for 1.5 km of extra height needs #4.5 × 1.5 ≈ 7# km of extra crust, which seismic surveys do not find. Rule: test the model with data.">a deep crustal root</button>
+   <button data-r="Hot, low-density mantle behind the arc buoys it up (thermal isostasy).">hot, light mantle below</button>
+   <button data-w="Rock strength alone cannot carry a region hundreds of km wide for millions of years: the stiff plate is thin there, since it is hot. Rule: wide loads float.">its strong thick plate</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:#7a2335">Boss</span>13 &nbsp;A terrane drifts 4000 km at 5 cm/yr. How many million years?</h4>
+  <div class="part"><button class="reveal" data-a="5 cm/yr = 50 km/Myr. #4000 ÷ 50 = 80# Myr.">Show solution</button></div></div>
+ <div class="prob"><h4><span class="lvl" style="background:#7a2335">Boss</span>14 &nbsp;Describe BC's tectonic setting in four sentences.</h4>
+  <div class="part"><button class="reveal" data-a="The young Juan de Fuca plate subducts under southern BC, giving the Garibaldi volcanoes and a megathrust. Farther north the Pacific plate mostly slides past along the Queen Charlotte Fault. BC's west was built by terranes added from about 180 million years ago onward, squeezing up the Rockies. Today the high interior is held up largely by hot mantle.">Show solution</button></div></div>
+ <div class="cm clear"><span class="sfx">Chapter clear!</span>
+  <svg class="fig" viewBox="0 0 360 110" id="geolu6_clear"></svg>
+  <div class="say j" data-mood="cheer"><div>Year 1 boss down!</div></div></div>
+</section>
+
+<!-- 26 -->
+<section class="pg review" data-t="Milestone 4">
+ <div class="strip"><div class="n">★</div><div><small>End of University Year 1</small><h1>Milestone 4: Earth structure</h1></div></div>
+ <svg class="fig" viewBox="0 0 360 120" id="geolu6_mile"></svg>
+ <div class="cm"><div class="say d" data-mood="point"><div>Three skills. Say or sketch each answer <b>before</b> you tap.</div></div></div>
+ <div class="prob"><h4>Draw cross-sections</h4>
+  <div class="part">A bed has true dip 40°, and your section runs 30° from strike. What dip do you draw? Then sketch a slab dipping 45° and mark the arc. <button class="reveal" data-a="#tan α = tan 40° × sin 30° = 0.420#, so draw about 23°. The arc is 100 km from the trench, above the 100 km deep point of the slab.">Check</button></div>
+  <a class="geolu6go" href="geolu4.html#p16">Not yet? U4 Structural geology ›</a></div>
+ <div class="prob"><h4>Read seismic data</h4>
+  <div class="part">A station records the S wave 20 s after the P wave. P = 6 km/s, S = 3.5 km/s. How far is the quake? And what do foci deepening inland show? <button class="reveal" data-a="#d (\frac{1}{3.5} − \frac{1}{6}) = 20#, so #d = 168# km. Foci that deepen inland trace a sinking slab (Wadati–Benioff zone).">Check</button></div>
+  <a class="geolu6go" href="geolu5.html#p8">Not yet? U5 Geophysics ›</a></div>
+ <div class="prob"><h4>Explain BC's tectonic setting</h4>
+  <div class="part">Explain to a friend why there are volcanoes north of Vancouver, why the Rockies exist, and why a great quake is expected. <button class="reveal" data-a="The Juan de Fuca plate sinks under us and releases water at about 100 km, melting the wedge. Terranes added from the west squeezed old sea floor into thrust sheets: the Rockies. The megathrust is locked and storing slip, last released in 1700.">Check</button></div>
+  <a class="geolu6go" href="#p18">Not yet? Page 18 ›</a></div>
+ <div class="cm clear"><span class="sfx">Year 1 complete!</span>
+  <div class="say j" data-mood="proud"><div>I can draw it, read it and explain it.</div></div></div>
+ <p style="font-size:13.5px;text-align:center"><a href="geolu5.html">← Chapter U5</a> · <a href="geol8.html">Geology 12: plates and layers</a></p>
+</section>
+
+</div>
+<nav id="bar"><button id="cbtn">☰</button><button id="prev">‹</button><span id="pno"></span><button id="next" class="nx">Next ›</button></nav>
+<div id="toc"><div><h3>Contents</h3><div id="tocl"></div></div></div>
+<script src="book.js"></script>
+<script src="toon.js"></script>
+<script>
+toonFeedback.right=['j','happy'];
+document.querySelectorAll('[data-go]').forEach(e=>{const i=P.findIndex(p=>p.dataset.t.startsWith(e.dataset.go));e.textContent='p. '+(i+1)});
+
+const geolu6_K='#1d2433',geolu6_D='#5b6576',geolu6_R='#c02d3c',geolu6_B='#1f4f9a',geolu6_G='#2b7a47';
+const geolu6_t=(x,y,s,o={})=>label(x,y,s,{s:o.s||11,w:o.w||800,c:o.c,a:o.a,halo:o.halo});
+const geolu6_p=(d,f='none',w=2,c=geolu6_K,x='')=>`<path d="${d}" fill="${f}" stroke="${c}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round" ${x}/>`;
+const geolu6_c=(x,y,r,f,w=1.5)=>`<circle cx="${(+x).toFixed(1)}" cy="${(+y).toFixed(1)}" r="${r}" fill="${f}" stroke="${geolu6_K}" stroke-width="${w}"/>`;
+const geolu6_r=(x,y,w,h,f,rx=0,sw=1.5)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${f}" stroke="${geolu6_K}" stroke-width="${sw}"/>`;
+const geolu6_line=a=>a.map(([x,y],i)=>(i?'L':'M')+x.toFixed(1)+' '+y.toFixed(1)).join('');
+const geolu6_dash='stroke-dasharray="5 4"';
+const geolu6_volc=(x,y,k=1)=>geolu6_p(`M${x-18*k} ${y}L${x-4*k} ${y-22*k}H${x+4*k}L${x+18*k} ${y}Z`,'#8a5a4a',1.5)+geolu6_p(`M${x-4*k} ${y-22*k}H${x+4*k}`,'none',3,'#ef5f6b');
+const geolu6_erf=x=>{const t=1/(1+.3275911*x),y=1-(((((1.061405429*t-1.453152027)*t)+1.421413741)*t-.284496736)*t+.254829592)*t*Math.exp(-x*x);return y};
+const geolu6_eta=(z,t)=>z*1000/(2*Math.sqrt(1e-6*t*3.156e13));
+
+/* cover: ocean plate sinking under mountains */
+{let s=`<rect width="360" height="180" fill="#bfe3f5"/><rect y="112" width="360" height="68" fill="#d9895b"/><rect y="90" width="170" height="22" fill="#4a9be0"/>`;
+ s+=geolu6_p('M0 112H168L330 180H268L152 130H0Z','#5f6b7c')+geolu6_p('M168 112L190 92 214 96 238 62 262 90 288 56 312 86 338 66 360 80V142L250 146Z','#c9b18a')+geolu6_volc(262,92,1.1);
+ s+=geolu6_p('M262 66q-8-12 4-18q-4-12 10-14','none',5,'#eef0f5')+geolu6_a(30,124,96,124,'#fff')+toonAt('j','wow',4,4,.85)+toonAt('d','point',92,12,.75);S('geolu6_cover',s)}
+function geolu6_a(x1,y1,x2,y2,c=geolu6_K,w=3){return arrow(x1,y1,x2,y2,c,w)}
+
+/* SkyTrain scene */
+{let s=`<rect width="360" height="150" rx="12" fill="#dff1fb"/>`;
+ s+=geolu6_p('M0 96L50 50 90 84 140 30 178 80 214 56 262 92 310 40 360 84V150H0Z','#8fa6bd',1.5)+geolu6_p('M124 48L140 30 154 50 144 46 136 52Z','#fff',1);
+ s+=geolu6_t(140,20,'Mt Garibaldi',{s:11,halo:1})+geolu6_p('M0 112H360','none',6,'#6b7280')+geolu6_r(70,82,150,28,'#eef0f5',9)+[84,112,140,168,196].map(x=>geolu6_r(x,88,16,11,'#7cc4ff',2,1)).join('')+geolu6_p('M70 103H220','none',3,geolu6_B)+geolu6_p('M40 112V150M250 112V150','none',8,'#9aa3b2');
+ s+=toonAt('j','wow',266,86,.72)+toonAt('d','point',312,88,.66);S('geolu6_train',s)}
+
+/* anatomy */
+{let s=bg(230,'#dff1fb');
+ s+=`<rect x="0" y="84" width="360" height="146" fill="#e8a273"/><rect x="0" y="54" width="140" height="30" fill="#7cc4ff"/>`;
+ s+=geolu6_p('M0 84H138C180 92 230 140 320 224H276C220 170 180 118 132 108H0Z','#5f6b7c');
+ s+=geolu6_p('M140 85L170 64 190 74 226 66 360 66V118H190Z','#d9c39a')+geolu6_p('M140 85L170 64 188 92 178 108Z','#b9a070',1.5);
+ s+=geolu6_volc(272,66,1.1)+geolu6_p('M250 158q-10-20 8-40t12-44','none',5,'#ef5f6b')+[[226,136],[244,156],[264,174]].map(([x,y])=>geolu6_p(`M${x} ${y-4}q-5 -8 0 -13q5 5 0 13z`,'#2f7de1',1)).join('');
+ s+=geolu6_a(20,96,62,96,'#fff')+geolu6_t(64,126,'ocean plate',{s:11})+geolu6_t(140,44,'trench')+geolu6_p('M140 48V80','none',1.2)+geolu6_t(100,20,'accretionary wedge',{a:'start'})+geolu6_p('M150 24L166 70','none',1.2)+geolu6_t(204,56,'forearc')+geolu6_t(272,36,'arc')+geolu6_t(334,56,'back-arc')+geolu6_t(316,130,'mantle wedge',{s:11,halo:1})+geolu6_t(250,212,'slab',{a:'start',c:'#fff',s:13})+geolu6_t(214,160,'water',{a:'end',c:geolu6_B,halo:1})+geolu6_t(272,112,'magma',{a:'start',c:geolu6_R,halo:1})+geolu6_t(322,90,'continent',{s:11});S('geolu6_anat',s)}
+
+/* Wadati-Benioff: made-up foci */
+{let s=bg(210);const X=d=>44+d*.8,Y=z=>30+z*1.25;
+ [0,100,200,300].forEach(d=>s+=geolu6_t(X(d),22,d,{s:10}));[0,50,100].forEach(z=>s+=geolu6_t(36,Y(z)+4,z,{a:'end',s:10})+geolu6_p(`M44 ${Y(z)}H330`,'none',1,'#dde1e8'));
+ s+=geolu6_p('M44 160V30H340','none',1.6);
+ [[12,6],[30,9],[48,18],[70,20],[88,30],[105,33],[124,42],[143,47],[160,58],[178,62],[196,72],[214,74],[232,85],[248,88],[266,97],[288,100],[60,8],[120,22],[200,20]].forEach(([d,z])=>s+=geolu6_c(X(d),Y(z),4,z>25?'#ef5f6b':'#ffc93c',1));
+ s+=geolu6_p(`M${X(0)} ${Y(4)}L${X(300)} ${Y(106)}`,'none',2,geolu6_B,geolu6_dash)+geolu6_t(X(215),Y(98),'slab',{c:geolu6_B,s:13})+geolu6_t(X(200),Y(8),'upper-plate quakes',{halo:1,s:10})+geolu6_t(190,12,'distance from trench (km)',{s:10})+geolu6_t(8,190,'depth (km) ↓',{a:'start'});S('geolu6_wb',s)}
+
+/* cooling profiles */
+{let s=bg(230);const X=T=>48+T*.21,Y=z=>34+z*1.15;
+ [0,500,1000].forEach(T=>s+=geolu6_t(X(T),26,T,{s:10}));[0,50,100,150].forEach(z=>s+=geolu6_t(40,Y(z)+4,z,{a:'end',s:10})+geolu6_p(`M48 ${Y(z)}H344`,'none',1,'#dde1e8'));
+ s+=geolu6_p('M48 208V34H346','none',1.6)+geolu6_p(`M${X(1170)} 34V208`,'none',1.5,geolu6_D,geolu6_dash)+geolu6_t(X(1170)+4,48,'0.9 Tm',{a:'start',s:10,halo:1});
+ [[5,geolu6_R,'5 Myr',20],[25,'#e88a1a','25 Myr',60],[100,geolu6_B,'100 Myr',112]].forEach(([t,c,n,zl])=>{const a=[];for(let z=0;z<=150;z+=2)a.push([X(1300*geolu6_erf(geolu6_eta(z,t))),Y(z)]);s+=geolu6_p(geolu6_line(a),'none',3,c);s+=geolu6_t(X(1300*geolu6_erf(geolu6_eta(zl,t)))-6,Y(zl)+4,n,{a:'end',c,halo:1})});
+ s+=geolu6_t(196,14,'temperature (°C) →')+geolu6_t(8,224,'depth (km) ↓',{a:'start'});S('geolu6_cool',s)}
+
+/* buoyancy vs age */
+const geolu6_extra=t=>(3300*3e-5*1300*2*Math.sqrt(1e-6*t*3.156e13/Math.PI)-400*7000)/1e6;
+{let s=bg(190);const X=t=>50+t*2.8,Y=m=>120-m*13;
+ [0,25,50,75,100].forEach(t=>s+=geolu6_t(X(t),172,t,{s:10}));[-2,0,2,4,6].forEach(m=>s+=geolu6_t(42,Y(m)+4,m,{a:'end',s:10}));
+ s+=geolu6_p(`M50 ${Y(6.3)}V${Y(-3.2)}`,'none',1.6)+geolu6_p(`M50 ${Y(0)}H340`,'none',1.6);
+ const a=[];for(let t=0;t<=100;t+=1)a.push([X(t),Y(geolu6_extra(t))]);s+=geolu6_p(geolu6_line(a),'none',3.5,geolu6_B)+geolu6_c(X(11.8),Y(0),5,'#ffc93c',2)+geolu6_t(X(13),Y(0)+16,'≈ 12 Myr',{a:'start',halo:1});
+ s+=geolu6_t(X(50),Y(-1.7),'below 0: floats',{c:geolu6_D})+geolu6_t(X(34),Y(4.9),'above 0: sinks',{c:geolu6_D})+geolu6_t(56,14,'extra mass (million kg/m²)',{a:'start',s:10})+geolu6_t(196,186,'plate age (Myr)',{s:10});S('geolu6_buoy',s)}
+
+/* sim */
+function geolu6_sim(){
+ const t=+geolu6A.value,v=+geolu6V.value,d=+geolu6D.value,zl=2.32*Math.sqrt(1e-6*t*3.156e13)/1000,q=3.3*1300/Math.sqrt(Math.PI*1e-6*t*3.156e13)*1000,sea=2.5+.35*Math.sqrt(Math.min(t,70)),ex=geolu6_extra(t),w=v*10*Math.sin(d*Math.PI/180),phi=t*w;
+ let h=bg(200);const X=T=>34+T*.085,Y=z=>30+z*.95;
+ [0,50,100,150].forEach(z=>h+=geolu6_t(28,Y(z)+4,z,{a:'end',s:10}));
+ const a=[];for(let z=0;z<=170;z+=2)a.push([X(1300*geolu6_erf(geolu6_eta(z,t))),Y(z)]);
+ h+=`<rect x="34" y="30" width="111" height="${(Math.min(zl,170)*.95).toFixed(1)}" fill="#cfe0fa"/>`+geolu6_p(geolu6_line(a),'none',3,geolu6_R)+geolu6_p('M34 192V30H150','none',1.6)+geolu6_t(92,18,'0 → 1300 °C',{s:10})+geolu6_t(8,13,'km',{a:'start',s:10})+geolu6_t(96,Math.min(Y(zl)+13,194),'plate base',{s:10,c:geolu6_B,halo:1});
+ /* section on the right */
+ const x0=190,y0=50,L=130,r=d*Math.PI/180,th=Math.max(6,Math.min(zl,160)*.18),len=Math.min(L/Math.cos(r),(142-th*Math.cos(r))/Math.sin(r));
+ h+=`<rect x="166" y="${y0}" width="188" height="145" fill="#f3d2b4"/>`;
+ h+=geolu6_p(`M166 ${y0}H${x0}L${x0+len*Math.cos(r)} ${y0+len*Math.sin(r)}L${x0+len*Math.cos(r)-th*Math.sin(r)} ${y0+len*Math.sin(r)+th*Math.cos(r)}L${x0-th*Math.tan(r/2)} ${y0+th}H166Z`,'#5f6b7c',1.5)+geolu6_t(x0,y0-8,'trench',{s:10})+geolu6_t(344,y0-8,'dip '+d+'°',{a:'end'})+geolu6_a(168,y0+th+14,168+14+v*5,y0+th+14,geolu6_B)+geolu6_t(170,y0+th+30,v+' cm/yr',{a:'start',s:10,c:geolu6_B,halo:1});
+ S('geolu6_sim',h);
+ geolu6Av.textContent=t;geolu6Vv.textContent=v;geolu6Dv.textContent=d;
+ geolu6Z.textContent=zl.toFixed(0)+' km';geolu6Q.textContent=q.toFixed(0)+' mW/m²';geolu6S.textContent=sea.toFixed(1)+' km'+(t>70?' (levels off)':'');
+ geolu6B.textContent=ex>0?'heavier: sinks':'lighter: floats';geolu6W.textContent=w.toFixed(0)+' km/Myr';geolu6F.textContent=(Math.round(phi/10)*10)+' km'}
+geolu6A.oninput=geolu6V.oninput=geolu6D.oninput=geolu6_sim;geolu6_sim();
+
+/* arc distance: 1 px = 1.1 km both ways */
+{let s=bg(170);const x0=40,y0=40,k=.9,draw=(d,c)=>{const x=x0+100/Math.tan(d*Math.PI/180)*k;return geolu6_p(`M${x0} ${y0}L${x} ${y0+100*k}`,'none',5,c)+geolu6_p(`M${x} ${y0+100*k}V${y0}`,'none',1.5,c,geolu6_dash)+geolu6_volc(x,y0,.8)+geolu6_t(x,16,d+'°: '+Math.round(100/Math.tan(d*Math.PI/180))+' km',{c})};
+ s+=geolu6_p(`M20 ${y0}H345`,'none',2.5)+geolu6_p(`M20 ${y0+90}H345`,'none',1.2,geolu6_D,geolu6_dash)+geolu6_t(344,y0+106,'100 km deep',{a:'end',s:10})+draw(20,geolu6_B)+draw(45,geolu6_R)+geolu6_t(x0,y0-8,'trench');S('geolu6_arc',s)}
+
+/* megathrust cycle */
+{let s=bg(180);const half=(y,title,up)=>{s+=geolu6_t(8,y+12,title,{a:'start'});s+=geolu6_p(`M8 ${y+40}H110L300 ${y+82}H262L100 ${y+56}H8Z`,'#5f6b7c',1.5);
+  s+=geolu6_p(up?`M110 ${y+40}Q150 ${y+52} 190 ${y+26}Q250 ${y+30} 345 ${y+32}V${y+56}L200 ${y+60}Z`:`M110 ${y+40}Q140 ${y+18} 190 ${y+38}Q250 ${y+34} 345 ${y+32}V${y+56}L200 ${y+60}Z`,'#d9c39a',1.5)};
+ half(0,'between quakes: locked, bending',1);s+=geolu6_p('M116 41L190 58','none',5,geolu6_R)+geolu6_t(232,19,'bulge rises',{halo:1})+geolu6_a(20,48,60,48,'#fff');
+ half(92,'quake: the edge springs, a tsunami starts',0);s+=geolu6_a(146,130,146,112,geolu6_B,4)+geolu6_p('M60 122q10-12 20 0t20 0t20 0','none',3,geolu6_B)+geolu6_t(232,126,'coast drops',{halo:1});S('geolu6_lock',s)}
+
+/* Whistler */
+{let s=`<rect width="360" height="150" rx="12" fill="#dff1fb"/>`;
+ s+=geolu6_p('M0 100L40 52 78 90 126 34 164 82 206 46 246 88 296 30 360 90V150H0Z','#8fa6bd',1.5)+geolu6_p('M112 50L126 34 140 52 130 48 122 56ZM282 46L296 30 312 48 300 44 292 52Z','#fff',1)+geolu6_p('M0 150V118L90 104 200 130 360 108V150Z','#eef2f7',1.5);
+ s+=geolu6_p('M0 40L360 80','none',1.8)+geolu6_p('M150 57V74M128 74H176M128 74V98M176 74V98M128 98H176','none',3,geolu6_R)+toonAt('j','wow',126,68,.45)+toonAt('d','point',156,70,.42);S('geolu6_lift',s)}
+
+/* four ways */
+{let s=bg(260);const panel=(x,y,name)=>{s+=geolu6_r(x,y,170,122,'#eaf6fd',8,1.2)+geolu6_t(x+85,y+16,name,{s:12})};
+ panel(6,6,'arc magmatism');s+=geolu6_p('M14 74H70L140 120H112L60 90H14Z','#5f6b7c',1.2)+geolu6_p('M70 74L90 62H168V88H90Z','#d9c39a',1.2)+geolu6_volc(134,62,1)+geolu6_p('M118 108q4-18 16-44','none',4,'#ef5f6b');
+ panel(184,6,'accretion');s+=geolu6_p('M192 84H256L300 118H272L246 96H192Z','#5f6b7c',1.2)+geolu6_p('M256 84L268 66H346V96H268Z','#d9c39a',1.2)+geolu6_p('M206 84L214 68H238L246 84Z','#c3b2dd',1.5)+geolu6_a(206,58,240,58)+geolu6_t(226,50,'terrane',{s:10});
+ panel(6,132,'fold and thrust belt');s+=geolu6_p('M16 232H166V244H16Z','#8c8f98',1)+geolu6_p('M16 214H70L118 186 150 182 156 196 120 204 84 232H16Z','#e8c48a',1.5)+geolu6_p('M16 198H70L112 170 148 166 150 182 118 186 70 214H16Z','#8b93a8',1.5)+geolu6_p('M54 232L84 232 122 204 160 196','none',3,geolu6_R)+geolu6_a(18,176,56,176);
+ panel(184,132,'collision');s+=geolu6_p('M192 208L236 206 262 164 284 196 306 160 326 204 346 206V232L300 236 266 248 232 232 192 230Z','#d9c39a',1.5)+geolu6_a(192,190,226,190)+geolu6_a(346,190,330,190)+geolu6_t(322,151,'doubled',{s:10})+geolu6_t(322,163,'crust',{s:10});S('geolu6_ways',s)}
+
+/* isostasy */
+{let s=bg(230,'#dff1fb');const top=70,base=126;
+ s+=`<rect y="${base}" width="360" height="104" fill="#d9895b"/>`+geolu6_p(`M0 ${top}H100L140 ${top-20}H190L230 ${top}H360V${base}H230L190 ${base+90}H140L100 ${base}H0Z`,'#c9b18a');
+ s+=geolu6_p(`M100 ${top}H230M100 ${base}H230`,'none',1.5,geolu6_K,geolu6_dash)+geolu6_p('M0 220H360','none',2,geolu6_R,geolu6_dash)+geolu6_t(8,214,'depth of compensation',{a:'start',c:'#fff'});
+ s+=geolu6_p(`M250 ${top-20}V${top}M244 ${top-20}h12M244 ${top}h12M250 ${base}V${base+90}M244 ${base+90}h12M244 ${base}h12`,'none',1.8)+geolu6_t(262,top-7,'h = 2 km',{a:'start'})+geolu6_t(262,base+48,'r = 9 km',{a:'start'})+geolu6_t(50,102,'crust 2700')+geolu6_t(50,168,'mantle 3300',{c:'#fff'})+geolu6_t(165,172,'root')+geolu6_t(165,38,'mountain')+geolu6_t(312,102,'kg/m³',{s:10});S('geolu6_iso',s)}
+
+/* erosion with and without rebound */
+{let s=bg(200);const X=t=>46+t*3.6,Y=h=>160-h*42;
+ [0,20,40,60,80].forEach(t=>s+=geolu6_t(X(t),176,t,{s:10}));[0,1,2,3].forEach(h=>s+=geolu6_t(38,Y(h)+4,h,{a:'end',s:10})+geolu6_p(`M46 ${Y(h)}H340`,'none',1,'#dde1e8'));
+ s+=geolu6_p('M46 20V160H342','none',1.6);
+ const f=T=>{const a=[];for(let t=0;t<=80;t+=1)a.push([X(t),Y(3*Math.exp(-t/T))]);return geolu6_line(a)};
+ s+=geolu6_p(f(10),'none',3,geolu6_R,geolu6_dash)+geolu6_p(f(55),'none',3.5,geolu6_B)+geolu6_t(X(18),Y(.2)-4,'no rebound',{a:'start',c:geolu6_R,halo:1})+geolu6_t(X(40),Y(1.9),'with rebound',{a:'start',c:geolu6_B,halo:1})+geolu6_p(`M46 ${Y(1.5)}H${X(38.1)}V160`,'none',1.2,geolu6_D,geolu6_dash)+geolu6_t(X(38.1),154,'38 Myr',{halo:1,a:'start'})+geolu6_t(194,192,'time (Myr)',{s:10})+geolu6_t(8,13,'height (km)',{a:'start',s:10});S('geolu6_erode',s)}
+
+/* rock clock */
+{let s=bg(232,'#dff1fb');const Y=z=>50+z*28;
+ s+=`<rect y="50" width="360" height="182" fill="#d9c39a"/>`+geolu6_p('M0 50H360','none',2.5);
+ [[2,'60 °C'],[4,'110 °C'],[5,'135 °C']].forEach(([z,T])=>s+=geolu6_p(`M0 ${Y(z)}H360`,'none',z===4?2.5:1,z===4?geolu6_R:geolu6_D,geolu6_dash)+geolu6_t(354,Y(z)-4,z+' km: '+T,{a:'end',c:z===4?geolu6_R:geolu6_D}));
+ s+=geolu6_c(80,Y(5),9,'#9aa3b2')+geolu6_c(80,Y(4),9,'#ffc93c')+geolu6_c(80,59,9,'#ffc93c')+geolu6_a(80,Y(5)-10,80,Y(4)+11)+geolu6_a(80,Y(4)-11,80,71)+geolu6_t(96,Y(5)+4,'too hot: clock stays at 0',{a:'start'})+geolu6_t(96,Y(4)+17,'clock starts here',{a:'start',c:geolu6_R})+geolu6_t(96,70,'found today',{a:'start'})+geolu6_t(180,20,'erosion removes rock from the top',{s:12})+geolu6_a(130,28,130,46,geolu6_B)+geolu6_a(230,28,230,46,geolu6_B)+geolu6_t(12,224,'gradient 25 °C/km, surface 10 °C',{a:'start',s:10});S('geolu6_clock',s)}
+
+/* terrane map: lon, lat → px */
+{const X=lo=>20+(lo+139.2)*12.6,Y=la=>18+(60-la)*24,ln=a=>geolu6_line(a.map(([p,q])=>[X(p),Y(q)])),poly=a=>ln(a)+'Z';
+ const BC=[[-139,60],[-120,60],[-120,53.8],[-118.6,52.9],[-117.6,52.2],[-116.25,51.45],[-115.6,50.85],[-114.7,50.1],[-114.6,49.6],[-114.05,49],[-123.1,49],[-123.3,49.4],[-124.8,50.1],[-126.5,50.8],[-127.8,51.5],[-128.6,52.8],[-130,53.6],[-130.3,54.6],[-130,55.9],[-131.8,56.7],[-133.4,58.4],[-135.2,59.3],[-136.6,59.1],[-137.6,59.1]];
+ const VI=[[-123.3,48.4],[-124.7,48.6],[-126,49.3],[-127.9,50.1],[-128.4,50.8],[-126.5,50.5],[-125.2,50.1],[-124,49.3]],HG=[[-133,54.2],[-131.7,54],[-131.2,52.2],[-132.1,52.6]];
+ const L=[[[-141,62],[-141,47]],[[-139,61],[-136,59.5],[-132,56],[-128,52],[-124.5,49.6],[-122,48],[-121,47]],[[-134,61],[-133,60],[-129,55.5],[-125.5,52],[-121.6,49.5],[-120.5,48],[-120,47]],[[-130,61],[-129,60.5],[-125,56.5],[-121,52.5],[-118.5,50],[-117.8,48],[-117.5,47]],[[-126,61],[-125,60.5],[-122.5,56.5],[-118.8,52.8],[-116,50.3],[-115.3,48],[-115,47]],[[-108,62],[-108,47]]];
+ const col=['#f2cd80','#eaa29a','#bcd29a','#c9b4e4','#c5c3b8'];
+ let h=bg(330,'#cfe8fb')+`<path d="${poly([[-141,61],[-139.5,59.9],[-137.6,59.1],[-136,58.2],[-134.6,56.9],[-133.2,55.7],[-131.6,55],[-130.3,54.6],[-127,54],[-124,50.5],[-123.1,49.1],[-122.6,48.3],[-124.7,48.4],[-124.2,47],[-108,47],[-108,61]])}" fill="#e4e0d6"/>`;
+ h+=`<defs><clipPath id="geolu6_clip"><path d="${poly(BC)}"/></clipPath></defs><g clip-path="url(#geolu6_clip)">`+col.map((c,i)=>`<path d="${poly(L[i].concat([...L[i+1]].reverse()))}" fill="${c}" stroke="#6b5b4a" stroke-width="1.2"/>`).join('')+'</g>';
+ h+=geolu6_p(poly(BC),'none',2)+geolu6_p(poly(VI),col[0],2)+geolu6_p(poly(HG),col[0],2);
+ h+=geolu6_p(ln([[-128.5,49.9],[-126.8,48.8],[-125,48.1],[-124.9,47.2]]),'none',3,geolu6_R,geolu6_dash)+geolu6_t(X(-129),Y(48.6),'trench',{c:geolu6_R,a:'end'});
+ h+=geolu6_c(X(-123.1),Y(49.25),3.5,'#1d2433')+geolu6_t(X(-123.1)+5,Y(49.25)+14,'Vancouver',{a:'start',s:10,halo:1})+geolu6_t(346,24,'N ↑',{a:'end'})+geolu6_t(14,236,'Pacific',{a:'start',c:geolu6_B})+geolu6_t(14,250,'Ocean',{a:'start',c:geolu6_B})+geolu6_t(14,176,'Wrangellia:',{a:'start',s:10})+geolu6_t(14,189,'Vancouver Is.,',{a:'start',s:10})+geolu6_t(14,202,'Haida Gwaii',{a:'start',s:10})+arrow(76,206,X(-125.6)-8,Y(49.6)-6,geolu6_D,1.3)+geolu6_t(X(-128.6),Y(57.6),'Stikinia',{s:9,halo:1})+geolu6_t(X(-124.6),Y(54.4),'Cache Creek',{s:9,halo:1})+geolu6_t(X(-121.2),Y(51.9),'Quesnellia',{s:9,halo:1})+geolu6_t(338,232,'Alberta',{s:10,c:geolu6_D});
+ h+=geolu6_r(238,30,114,102,'#fff',8,1.5);[['Insular',col[0]],['Coast',col[1]],['Intermontane',col[2]],['Omineca',col[3]],['Foreland',col[4]]].forEach(([n,c],i)=>{const y=38+i*18;h+=geolu6_r(246,y,14,12,c,3,1)+geolu6_t(266,y+10,n,{a:'start'})});
+ S('geolu6_map',h)}
+
+/* section: x km from trench → px; depth km → px (stretched about 3x) */
+{const X=k=>8+k*.4,Y=z=>76+z*1.15;let s=bg(250,'#eaf6fd');
+ const top=[[0,3],[60,0],[140,-6],[200,0],[250,-4],[300,-14],[340,-9],[420,-6],[520,-7],[600,-11],[650,-7],[700,-13],[740,-15],[780,-8],[860,-5]];
+ s+=`<rect x="8" y="${Y(35)}" width="344" height="${240-Y(35)}" fill="#e8a273"/>`;
+ const crust=(a,b,c)=>{const t=top.filter(p=>p[0]>=a&&p[0]<=b);s+=geolu6_p(geolu6_line(t.map(([k,z])=>[X(k),Y(z)]))+`L${X(b)} ${Y(35)}L${X(a)} ${Y(35)}Z`,c,1.2)};
+ crust(60,200,'#f2cd80');crust(200,340,'#eaa29a');crust(340,520,'#bcd29a');crust(520,650,'#c9b4e4');crust(650,860,'#c5c3b8');
+ /* slab: about 10 degrees, then steeper; 100 km deep near km 300 */
+ s+=geolu6_p(`M${X(0)} ${Y(3)}L${X(140)} ${Y(28)}L${X(300)} ${Y(100)}L${X(355)} ${Y(132)}H${X(290)}L${X(130)} ${Y(50)}L${X(0)} ${Y(14)}Z`,'#5f6b7c',1.5);
+ s+=geolu6_p(`M${X(0)} ${Y(3)}L${X(60)} ${Y(0)}L${X(100)} ${Y(19)}Z`,'#a98a63',1.2);
+ s+=geolu6_volc(X(300),Y(-13),.7)+geolu6_p(`M${X(300)} ${Y(92)}Q${X(280)} ${Y(50)} ${X(300)} ${Y(-6)}`,'none',3.5,'#ef5f6b');
+ s+=geolu6_p(`M${X(650)} ${Y(14)}H${X(860)}M${X(690)} ${Y(14)}L${X(720)} ${Y(-9)}M${X(730)} ${Y(14)}L${X(765)} ${Y(-9)}M${X(775)} ${Y(14)}L${X(805)} ${Y(-6)}`,'none',2,geolu6_R);
+ s+=geolu6_p(`M${X(200)} ${Y(35)}H${X(860)}`,'none',2,geolu6_K,geolu6_dash)+geolu6_t(X(560),Y(35)+13,'Moho about 35 km',{halo:1});
+ s+=geolu6_t(X(470),Y(75),'hot, light mantle',{s:12,c:geolu6_R,halo:1})+geolu6_t(X(250),Y(120),'slab',{a:'end',s:12})+geolu6_t(X(312),Y(100)+4,'100 km',{a:'start',halo:1});
+ s+=geolu6_t(8,16,'W',{a:'start',s:13})+geolu6_t(352,16,'E',{a:'end',s:13})+[[30,'trench',30],[135,'Island',44],[275,'Coast',30],[440,'Interior',44],[590,'Omineca',30],[755,'Rockies',44]].map(([k,n,y])=>geolu6_t(X(k),y,n,{s:10})).join('')+geolu6_t(X(720),Y(24),'thrust sheets',{c:geolu6_R,halo:1,s:10});
+ s+=geolu6_t(8,246,'0 km',{a:'start',s:10})+geolu6_t(X(860),246,'about 860 km',{a:'end',s:10});S('geolu6_sec',s)}
+
+/* bent slab, to scale: 1 km = 1.15 px */
+{const X=k=>28+k*1.15,Y=z=>40+z*1.15;let s=bg(170);const x1=100*Math.tan(10*Math.PI/180);
+ s+=geolu6_p(`M20 ${Y(0)}H345`,'none',2.5)+geolu6_p(`M${X(0)} ${Y(0)}L${X(100)} ${Y(x1)}L${X(243)} ${Y(100)}`,'none',6,'#5f6b7c')+geolu6_p(`M${X(243)} ${Y(100)}V${Y(0)}`,'none',1.5,geolu6_R,geolu6_dash)+geolu6_volc(X(243),Y(0),.9)+geolu6_p(`M${X(100)} ${Y(0)}V${Y(x1)}`,'none',1.5,geolu6_D,geolu6_dash);
+ s+=geolu6_t(X(0),30,'trench')+geolu6_t(X(100),30,'bend, 100 km')+geolu6_t(X(243),12,'volcano ?')+geolu6_t(X(52),Y(9)+16,'10°',{s:12})+geolu6_t(X(150),Y(48)+22,'30°',{s:12})+geolu6_t(X(243)+6,Y(52),'100 km',{a:'start',c:geolu6_R})+geolu6_t(16,162,'to scale',{a:'start',s:10,c:geolu6_D});S('geolu6_bend',s)}
+
+/* early warning */
+{let s=bg(200);const x=k=>40+k*1.9;
+ s+=geolu6_p(`M20 120H340`,'none',2.5)+geolu6_t(x(0),76,'quake')+geolu6_t(x(30),146,'sensor',{a:'start'})+geolu6_t(x(150),146,'city');
+ s+=[14,26,38].map(r=>`<circle cx="${x(0)}" cy="120" r="${r}" fill="none" stroke="${geolu6_R}" stroke-width="2"/>`).join('')+geolu6_c(x(0),120,6,'#ffc93c')+geolu6_r(x(30)-6,108,12,12,'#2f7de1')+geolu6_r(x(150)-18,88,14,32,'#9aa3b2')+geolu6_r(x(150)-2,100,16,20,'#cfd6e2')+geolu6_p(`M${x(30)} 104Q${x(90)} 40 ${x(150)-12} 82`,'none',2.5,geolu6_B,geolu6_dash)+geolu6_a(x(150)-20,70,x(150)-12,84,geolu6_B)+geolu6_t(x(90),52,'alert at 10 s',{c:geolu6_B,s:12});
+ s+=geolu6_p(`M${x(0)} 164H${x(150)}M${x(0)} 158v12M${x(150)} 158v12`,'none',1.5)+geolu6_t(x(75),180,'150 km')+geolu6_t(344,196,'S arrives at 43 s',{c:geolu6_R,a:'end'});S('geolu6_warn',s)}
+
+/* summary flow */
+{const box=(x,y,a,b,f)=>geolu6_r(x,y,104,44,f,8)+geolu6_t(x+52,y+19,a)+geolu6_t(x+52,y+34,b,{s:10,w:600});
+ S('geolu6_sum',bg(170)+box(8,12,'age','cold and heavy','#cfe0fa')+box(128,12,'sinking slab','releases water','#ffe48a')+box(248,12,'arc','volcanoes','#f3b7b0')+box(248,108,'terranes','added on','#e3d3ee')+box(128,108,'thrust sheets','thick crust','#ffd0a8')+box(8,108,'floating','and eroding','#d9efc9')+geolu6_a(113,34,126,34)+geolu6_a(233,34,246,34)+geolu6_a(300,58,300,105)+geolu6_a(247,130,234,130)+geolu6_a(127,130,114,130))}
+
+S('geolu6_clear',`${toonAt('j','cheer',100,10,1.2)}${toonAt('d','happy',170,10,1.2)}<g fill="#ffc93c" stroke="${geolu6_K}" stroke-width="2">${[[40,40],[70,80],[290,35],[320,80]].map(([x,y])=>`<path d="M${x} ${y-14}l4 9 10 1-8 7 3 10-9-6-9 6 3-10-8-7 10-1z"/>`).join('')}</g>`);
+S('geolu6_mile',bg(120,'#f0ecfb')+geolu6_p('M20 100L90 72L170 84L250 48','none',3,'#7a2fa8')+geolu6_p('M250 48V14l30 9-30 9','#ffd23f',2)+[[90,72,'sections'],[170,84,'seismic'],[250,48,'BC']].map(([x,y,n])=>geolu6_c(x,y,7,'#4fd1a5',2)+geolu6_t(x,y+22,n)).join('')+geolu6_t(112,22,'Milestone 4 reached',{s:13,c:'#7a2fa8'})+toonAt('j','cheer',296,62,.65));
+</script>
+</body>
+</html>
